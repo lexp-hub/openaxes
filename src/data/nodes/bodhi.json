@@ -1,0 +1,341 @@
+[
+  {
+    "node_id": "SOV_BASE_001",
+    "tier": 1,
+    "category": "Sovereignty",
+    "prompt": "A centralized territorial state holding a monopoly on legitimate coercion is indispensable for preventing systemic social conflict.",
+    "epistemic_context": "Contrasts Hobbesian unitary state sovereignty against polycentric legal orders and stateless confederations.",
+    "vector_impacts": [
+      { "axis": "Sovereignty", "delta": -28.0 },
+      { "axis": "Justice & Penal Theory", "delta": -8.0 }
+    ],
+    "doubt_modifier": 1.0,
+    "conditional_routes": [
+      { "trigger_range": [-100, -45], "next_node_id": "SOV_POLY_025" },
+      { "trigger_range": [45, 100], "next_node_id": "SOV_STAT_026" }
+    ]
+  },
+  {
+    "node_id": "SOV_BASE_002",
+    "tier": 1,
+    "category": "Sovereignty",
+    "prompt": "Overlapping, voluntary polycentric jurisdictions can resolve disputes and enforce contracts more legitimately than a single sovereign parliament.",
+    "epistemic_context": "Evaluates Ostromian polycentricity and voluntaryist legal pluralism.",
+    "vector_impacts": [
+      { "axis": "Sovereignty", "delta": 26.0 },
+      { "axis": "Epistemic Institutionalism", "delta": -8.0 }
+    ],
+    "doubt_modifier": 0.95,
+    "conditional_routes": []
+  },
+  {
+    "node_id": "RES_BASE_003",
+    "tier": 1,
+    "category": "Resource Allocation",
+    "prompt": "Critical infrastructure, energy grids, and foundational industries should be held in democratic public ownership rather than private equity.",
+    "epistemic_context": "Tests foundational preference between public commons stewardship and private capital markets.",
+    "vector_impacts": [
+      { "axis": "Resource Allocation", "delta": -28.0 },
+      { "axis": "Sovereignty", "delta": -6.0 }
+    ],
+    "doubt_modifier": 1.0,
+    "conditional_routes": [
+      { "trigger_range": [50, 100], "next_node_id": "COM_PLAN_008" },
+      { "trigger_range": [-100, -50], "next_node_id": "ECO_MOD_014" }
+    ]
+  },
+  {
+    "node_id": "RES_BASE_004",
+    "tier": 1,
+    "category": "Resource Allocation",
+    "prompt": "Unregulated price discovery in competitive markets is the most reliable mechanism for coordinating distributed human needs.",
+    "epistemic_context": "Evaluates Hayekian dispersed-knowledge price signaling versus planned allocation.",
+    "vector_impacts": [
+      { "axis": "Resource Allocation", "delta": 28.0 },
+      { "axis": "Labor & Production", "delta": -6.0 }
+    ],
+    "doubt_modifier": 0.95,
+    "conditional_routes": [
+      { "trigger_range": [55, 100], "next_node_id": "MKT_EXT_032" }
+    ]
+  },
+  {
+    "node_id": "SOC_BASE_005",
+    "tier": 1,
+    "category": "Social Ordering",
+    "prompt": "Enduring cultural institutions, family structures, and inherited moral norms carry tacit wisdom that radical social experimentation destroys.",
+    "epistemic_context": "Measures Burkean traditionalist essentialism against emancipatory pluralism.",
+    "vector_impacts": [
+      { "axis": "Social Ordering", "delta": -28.0 },
+      { "axis": "Epistemic Progress", "delta": -8.0 }
+    ],
+    "doubt_modifier": 1.0,
+    "conditional_routes": [
+      { "trigger_range": [50, 100], "next_node_id": "SOC_TRAD_029" },
+      { "trigger_range": [-100, -50], "next_node_id": "SOC_PLUR_030" }
+    ]
+  },
+  {
+    "node_id": "SOC_BASE_006",
+    "tier": 1,
+    "category": "Social Ordering",
+    "prompt": "Social categories of gender, kinship, and cultural identity should be treated as fluid, self-authored constructions free from institutional prescription.",
+    "epistemic_context": "Evaluates post-structuralist emancipatory pluralism.",
+    "vector_impacts": [
+      { "axis": "Social Ordering", "delta": 28.0 },
+      { "axis": "Sovereignty", "delta": 6.0 }
+    ],
+    "doubt_modifier": 0.95,
+    "conditional_routes": []
+  },
+  {
+    "node_id": "INT_BASE_007",
+    "tier": 1,
+    "category": "International Order",
+    "prompt": "In an anarchic international system, states must prioritize national strategic autonomy and border integrity over supranational treaties.",
+    "epistemic_context": "Tests classical geopolitical realism against cosmopolitan universalism.",
+    "vector_impacts": [
+      { "axis": "International Order", "delta": -28.0 },
+      { "axis": "Sovereignty", "delta": -8.0 }
+    ],
+    "doubt_modifier": 1.0,
+    "conditional_routes": [
+      { "trigger_range": [50, 100], "next_node_id": "INT_BORD_045" },
+      { "trigger_range": [-100, -50], "next_node_id": "INT_COSM_033" }
+    ]
+  },
+  {
+    "node_id": "INT_BASE_008",
+    "tier": 1,
+    "category": "International Order",
+    "prompt": "Global human rights and cross-border mobility should be guaranteed by binding supranational institutions that override national vetoes.",
+    "epistemic_context": "Evaluates Kantian cosmopolitanism and global governance.",
+    "vector_impacts": [
+      { "axis": "International Order", "delta": 28.0 },
+      { "axis": "Social Ordering", "delta": 8.0 }
+    ],
+    "doubt_modifier": 0.95,
+    "conditional_routes": []
+  },
+  {
+    "node_id": "EPI_BASE_009",
+    "tier": 1,
+    "category": "Epistemic Progress",
+    "prompt": "Emerging technologies such as frontier AI and synthetic biology require strict precautionary moratoria until long-term systemic risks are proven negligible.",
+    "epistemic_context": "Contrasts Jonas's precautionary principle against technoscientific accelerationism.",
+    "vector_impacts": [
+      { "axis": "Epistemic Progress", "delta": -28.0 },
+      { "axis": "Ecology & Biome", "delta": 8.0 }
+    ],
+    "doubt_modifier": 1.0,
+    "conditional_routes": [
+      { "trigger_range": [-100, -50], "next_node_id": "ACC_GEO_064" }
+    ]
+  },
+  {
+    "node_id": "EPI_BASE_010",
+    "tier": 1,
+    "category": "Epistemic Progress",
+    "prompt": "Accelerating scientific and technological capability—even amid disruption—is the primary engine for overcoming material scarcity and biological limits.",
+    "epistemic_context": "Measures technoscientific accelerationism and morphological freedom.",
+    "vector_impacts": [
+      { "axis": "Epistemic Progress", "delta": 28.0 },
+      { "axis": "Labor & Production", "delta": -6.0 }
+    ],
+    "doubt_modifier": 0.95,
+    "conditional_routes": []
+  },
+  {
+    "node_id": "ECO_BASE_011",
+    "tier": 1,
+    "category": "Ecology & Biome",
+    "prompt": "Non-human ecosystems possess intrinsic moral standing and legal personhood that must constrain human industrial and agricultural expansion.",
+    "epistemic_context": "Evaluates deep ecocentrism versus anthropocentric resource extraction.",
+    "vector_impacts": [
+      { "axis": "Ecology & Biome", "delta": 28.0 },
+      { "axis": "Labor & Production", "delta": 10.0 }
+    ],
+    "doubt_modifier": 1.0,
+    "conditional_routes": [
+      { "trigger_range": [55, 100], "next_node_id": "ECO_DEEP_037" }
+    ]
+  },
+  {
+    "node_id": "ECO_BASE_012",
+    "tier": 1,
+    "category": "Ecology & Biome",
+    "prompt": "Nature's primary value lies in its capacity to sustain human prosperity; ecological preservation should be weighed strictly against human economic welfare.",
+    "epistemic_context": "Tests anthropocentric utilitarianism in resource stewardship.",
+    "vector_impacts": [
+      { "axis": "Ecology & Biome", "delta": -28.0 },
+      { "axis": "Resource Allocation", "delta": 8.0 }
+    ],
+    "doubt_modifier": 0.95,
+    "conditional_routes": []
+  },
+  {
+    "node_id": "JUS_BASE_013",
+    "tier": 1,
+    "category": "Justice & Penal Theory",
+    "prompt": "Criminal justice should center on proportional retribution and deterrence rather than therapeutic rehabilitation of offenders.",
+    "epistemic_context": "Contrasts Kantian retributivism against restorative justice.",
+    "vector_impacts": [
+      { "axis": "Justice & Penal Theory", "delta": -28.0 },
+      { "axis": "Sovereignty", "delta": -8.0 }
+    ],
+    "doubt_modifier": 1.0,
+    "conditional_routes": [
+      { "trigger_range": [-100, -50], "next_node_id": "JUS_REST_041" }
+    ]
+  },
+  {
+    "node_id": "JUS_BASE_014",
+    "tier": 1,
+    "category": "Justice & Penal Theory",
+    "prompt": "Punitive incarceration fails to heal social harm; communities should replace prisons with restorative mediation and structural prevention.",
+    "epistemic_context": "Evaluates transformative justice and carceral abolitionism.",
+    "vector_impacts": [
+      { "axis": "Justice & Penal Theory", "delta": 28.0 },
+      { "axis": "Social Ordering", "delta": 8.0 }
+    ],
+    "doubt_modifier": 0.95,
+    "conditional_routes": []
+  },
+  {
+    "node_id": "INS_BASE_015",
+    "tier": 1,
+    "category": "Epistemic Institutionalism",
+    "prompt": "Complex policy domains such as monetary policy, public health, and climate governance should be insulated from populist majorities via expert commissions.",
+    "epistemic_context": "Tests Brennan-style epistocratic meritocracy against deliberative democracy.",
+    "vector_impacts": [
+      { "axis": "Epistemic Institutionalism", "delta": 28.0 },
+      { "axis": "Sovereignty", "delta": -6.0 }
+    ],
+    "doubt_modifier": 1.0,
+    "conditional_routes": [
+      { "trigger_range": [55, 100], "next_node_id": "INST_VETO_071" }
+    ]
+  },
+  {
+    "node_id": "INS_BASE_016",
+    "tier": 1,
+    "category": "Epistemic Institutionalism",
+    "prompt": "Political legitimacy derives exclusively from equal universal suffrage and participatory citizen assemblies, regardless of technocratic efficiency.",
+    "epistemic_context": "Evaluates Rousseauian and Habermasian democratic consensualism.",
+    "vector_impacts": [
+      { "axis": "Epistemic Institutionalism", "delta": -28.0 },
+      { "axis": "Sovereignty", "delta": 8.0 }
+    ],
+    "doubt_modifier": 0.95,
+    "conditional_routes": []
+  },
+  {
+    "node_id": "LAB_BASE_017",
+    "tier": 1,
+    "category": "Labor & Production",
+    "prompt": "Expanding industrial productivity and material output remains essential for human dignity, geopolitical resilience, and rising living standards.",
+    "epistemic_context": "Contrasts productivist industrialism against post-work degrowth.",
+    "vector_impacts": [
+      { "axis": "Labor & Production", "delta": -28.0 },
+      { "axis": "Ecology & Biome", "delta": -8.0 }
+    ],
+    "doubt_modifier": 1.0,
+    "conditional_routes": [
+      { "trigger_range": [-100, -50], "next_node_id": "LAB_DEGR_047" }
+    ]
+  },
+  {
+    "node_id": "LAB_BASE_018",
+    "tier": 1,
+    "category": "Labor & Production",
+    "prompt": "Advanced societies should deliberately downscale aggregate material throughput and prioritize autonomous leisure over full-time wage labor.",
+    "epistemic_context": "Evaluates Gorzian post-work autonomy and degrowth sufficiency.",
+    "vector_impacts": [
+      { "axis": "Labor & Production", "delta": 28.0 },
+      { "axis": "Ecology & Biome", "delta": 10.0 }
+    ],
+    "doubt_modifier": 0.95,
+    "conditional_routes": []
+  },
+  {
+    "node_id": "INF_BASE_019",
+    "tier": 1,
+    "category": "Information Architecture",
+    "prompt": "Strong patent monopolies and copyright protections are necessary to incentivize capital-intensive research and creative production.",
+    "epistemic_context": "Tests Lockean-incentive IP enclosure against open-source commons.",
+    "vector_impacts": [
+      { "axis": "Information Architecture", "delta": -28.0 },
+      { "axis": "Resource Allocation", "delta": 10.0 }
+    ],
+    "doubt_modifier": 1.0,
+    "conditional_routes": [
+      { "trigger_range": [-100, -50], "next_node_id": "INF_COMM_051" }
+    ]
+  },
+  {
+    "node_id": "INF_BASE_020",
+    "tier": 1,
+    "category": "Information Architecture",
+    "prompt": "Software, scientific research, and cultural works should default to open-source commons rather than proprietary intellectual enclosure.",
+    "epistemic_context": "Evaluates Stallman/Lessig free culture and open protocol governance.",
+    "vector_impacts": [
+      { "axis": "Information Architecture", "delta": 28.0 },
+      { "axis": "Resource Allocation", "delta": -8.0 }
+    ],
+    "doubt_modifier": 0.95,
+    "conditional_routes": []
+  },
+  {
+    "node_id": "SYN_BASE_021",
+    "tier": 1,
+    "category": "Sovereignty",
+    "prompt": "Municipal federations and workplace councils should replace national ministries in administering everyday public services.",
+    "epistemic_context": "Cross-evaluates libertarian municipalism across Sovereignty and Institutionalism.",
+    "vector_impacts": [
+      { "axis": "Sovereignty", "delta": 18.0 },
+      { "axis": "Epistemic Institutionalism", "delta": -14.0 }
+    ],
+    "doubt_modifier": 0.9,
+    "conditional_routes": []
+  },
+  {
+    "node_id": "SYN_BASE_022",
+    "tier": 1,
+    "category": "Resource Allocation",
+    "prompt": "Competitive market mechanisms can coexist with universal basic dividends funded by land-value or resource-extraction taxation.",
+    "epistemic_context": "Evaluates Georgist and market-egalitarian synthesis.",
+    "vector_impacts": [
+      { "axis": "Resource Allocation", "delta": 8.0 },
+      { "axis": "Labor & Production", "delta": 12.0 }
+    ],
+    "doubt_modifier": 0.9,
+    "conditional_routes": []
+  },
+  {
+    "node_id": "SYN_BASE_023",
+    "tier": 1,
+    "category": "Epistemic Progress",
+    "prompt": "Open-weight scientific models and decentralized peer review outperform closed corporate or state laboratories in safety and innovation.",
+    "epistemic_context": "Bridges Epistemic Progress and Information Architecture.",
+    "vector_impacts": [
+      { "axis": "Epistemic Progress", "delta": 14.0 },
+      { "axis": "Information Architecture", "delta": 18.0 }
+    ],
+    "doubt_modifier": 0.9,
+    "conditional_routes": []
+  },
+  {
+    "node_id": "SYN_BASE_024",
+    "tier": 1,
+    "category": "International Order",
+    "prompt": "Transnational ecological crises justify binding international arbitration even when it restricts domestic industrial sovereignty.",
+    "epistemic_context": "Bridges International Order, Ecology & Biome, and Sovereignty.",
+    "vector_impacts": [
+      { "axis": "International Order", "delta": 16.0 },
+      { "axis": "Ecology & Biome", "delta": 14.0 },
+      { "axis": "Sovereignty", "delta": -10.0 }
+    ],
+    "doubt_modifier": 0.9,
+    "conditional_routes": []
+  }
+]

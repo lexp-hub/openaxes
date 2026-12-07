@@ -1,0 +1,122 @@
+[
+  {
+    "id": "AX_SOV",
+    "name": "Sovereignty",
+    "negative_pole": "State Centralism",
+    "positive_pole": "Polycentric Anarchism",
+    "description": "Evaluates the locus of legitimate coercive authority, ranging from unitary centralized state sovereignty to polycentric, non-territorial, or stateless confederated governance.",
+    "theoretical_anchors": [
+      "Hobbes, T. (1651). Leviathan.",
+      "Ostrom, E. (1990). Governing the Commons.",
+      "Kropotkin, P. (1892). The Conquest of Bread."
+    ]
+  },
+  {
+    "id": "AX_RES",
+    "name": "Resource Allocation",
+    "negative_pole": "Collective Public Ownership",
+    "positive_pole": "Absolute Market Disintermediation",
+    "description": "Measures preferences for capital coordination mechanisms, contrasting democratic public planning and commons stewardship with decentralized price signals and private property rights.",
+    "theoretical_anchors": [
+      "Hayek, F. A. (1945). The Use of Knowledge in Society.",
+      "Lange, O. (1936). On the Economic Theory of Socialism.",
+      "Marx, K. (1867). Capital, Vol. I."
+    ]
+  },
+  {
+    "id": "AX_SOC",
+    "name": "Social Ordering",
+    "negative_pole": "Traditionalist Essentialism",
+    "positive_pole": "Radical Emancipatory Pluralism",
+    "description": "Assesses attitudes toward cultural norms, social hierarchy, and identity structures, from inherited communitarian traditions to radical anti-essentialist self-determination.",
+    "theoretical_anchors": [
+      "Burke, E. (1790). Reflections on the Revolution in France.",
+      "Butler, J. (1990). Gender Trouble.",
+      "Mill, J. S. (1859). On Liberty."
+    ]
+  },
+  {
+    "id": "AX_INT",
+    "name": "International Order",
+    "negative_pole": "Hard Geopolitical Realism",
+    "positive_pole": "Cosmopolitan Universalism",
+    "description": "Contrasts Westphalian national-interest realism and border sovereignty against supranational institutionalism, open mobility, and universal human rights enforcement.",
+    "theoretical_anchors": [
+      "Morgenthau, H. (1948). Politics Among Nations.",
+      "Kant, I. (1795). Perpetual Peace.",
+      "Nussbaum, M. (1996). Patriotism and Cosmopolitanism."
+    ]
+  },
+  {
+    "id": "AX_EPI_PROG",
+    "name": "Epistemic Progress",
+    "negative_pole": "Pragmatic Precautionary Heuristics",
+    "positive_pole": "Unbounded Technoscientific Accelerationism",
+    "description": "Captures risk tolerance regarding technological disruption, biotechnology, and artificial intelligence, pitting precautionary governance against rapid morphological and productive acceleration.",
+    "theoretical_anchors": [
+      "Jonas, H. (1979). The Imperative of Responsibility.",
+      "Bostrom, N. (2014). Superintelligence.",
+      "Taleb, N. N. (2012). Antifragile."
+    ]
+  },
+  {
+    "id": "AX_ECO",
+    "name": "Ecology & Biome",
+    "negative_pole": "Anthropocentric Extractionism",
+    "positive_pole": "Deep Ecocentric Biospherism",
+    "description": "Evaluates the moral standing of non-human ecosystems, from treating nature as instrumental resource stock to recognizing intrinsic biocentric rights and ecological limits.",
+    "theoretical_anchors": [
+      "Naess, A. (1973). The Shallow and the Deep, Long-Range Ecology Movement.",
+      "Bookchin, M. (1982). The Ecology of Freedom.",
+      "Simon, J. (1981). The Ultimate Resource."
+    ]
+  },
+  {
+    "id": "AX_JUS",
+    "name": "Justice & Penal Theory",
+    "negative_pole": "Retributive Deterrence",
+    "positive_pole": "Restorative Rehabilitation",
+    "description": "Measures penological philosophy, contrasting punitive deterrence, proportional retribution, and incapacitation with restorative justice, mediation, and carceral abolitionism.",
+    "theoretical_anchors": [
+      "Kant, I. (1797). The Metaphysics of Morals.",
+      "Foucault, M. (1975). Discipline and Punish.",
+      "Braithwaite, J. (1989). Crime, Shame and Reintegration."
+    ]
+  },
+  {
+    "id": "AX_EPI_INST",
+    "name": "Epistemic Institutionalism",
+    "negative_pole": "Democratic Consensualism",
+    "positive_pole": "Epistocratic Meritocracy",
+    "description": "Examines how collective decisions should be legitimated: through universal equal suffrage and deliberative assemblies versus domain-expert filtering and epistemic competence weights.",
+    "theoretical_anchors": [
+      "Rousseau, J.-J. (1762). The Social Contract.",
+      "Brennan, J. (2016). Against Democracy.",
+      "Habermas, J. (1992). Between Facts and Norms."
+    ]
+  },
+  {
+    "id": "AX_LAB",
+    "name": "Labor & Production",
+    "negative_pole": "Productivist Industrialism",
+    "positive_pole": "Degrowth / Autonomous Leisure",
+    "description": "Contrasts output maximization, full-employment industrialism, and material growth with post-work automation, degrowth sufficiency, and autonomous time sovereignty.",
+    "theoretical_anchors": [
+      "Keynes, J. M. (1930). Economic Possibilities for Our Grandchildren.",
+      "Gorz, A. (1989). Critique of Economic Reason.",
+      "Hickel, J. (2020). Less is More."
+    ]
+  },
+  {
+    "id": "AX_INF",
+    "name": "Information Architecture",
+    "negative_pole": "Enclosed Intellectual Property",
+    "positive_pole": "Absolute Open-Source Commons",
+    "description": "Assesses knowledge governance, comparing strong patent, copyright, and proprietary platform enclosures against copyleft, public domain, and decentralized open-protocol commons.",
+    "theoretical_anchors": [
+      "Stallman, R. (1985). The GNU Manifesto.",
+      "Lessig, L. (2004). Free Culture.",
+      "Boldrin, M. & Levine, D. (2008). Against Intellectual Monopoly."
+    ]
+  }
+]
