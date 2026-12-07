@@ -39,10 +39,10 @@ export function CompassProjection({
     ctx.clearRect(0, 0, size, size);
 
     // Background quadrant grid
-    ctx.fillStyle = '#0d111a';
+    ctx.fillStyle = '#faf8f3';
     ctx.fillRect(pad, pad, inner, inner);
 
-    ctx.strokeStyle = '#1f283b';
+    ctx.strokeStyle = '#e2dfd5';
     ctx.lineWidth = 1;
     for (const tick of [-50, 0, 50]) {
       const gx = toPx(tick);
@@ -59,7 +59,7 @@ export function CompassProjection({
     }
 
     // Primary axes
-    ctx.strokeStyle = '#394867';
+    ctx.strokeStyle = '#b5afa2';
     ctx.lineWidth = 1.5;
     ctx.beginPath();
     ctx.moveTo(toPx(0), pad);
@@ -84,12 +84,12 @@ export function CompassProjection({
       const ax = toPx(ap.x);
       const ay = toPy(ap.y);
 
-      ctx.fillStyle = 'rgba(167, 139, 250, 0.75)';
+      ctx.fillStyle = 'rgba(139, 18, 36, 0.8)';
       ctx.beginPath();
       ctx.arc(ax, ay, 4, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.fillStyle = '#9aa7c0';
+      ctx.fillStyle = '#525a65';
       ctx.font = '10px ui-monospace, monospace';
       ctx.fillText(match.anchor.label.slice(0, 18), ax + 6, ay + 3);
     }
@@ -99,8 +99,8 @@ export function CompassProjection({
     const uy = toPy(point.y);
     const radius = Math.max(8, (meanDoubt / 100) * 58);
 
-    ctx.fillStyle = 'rgba(56, 189, 248, 0.14)';
-    ctx.strokeStyle = 'rgba(56, 189, 248, 0.5)';
+    ctx.fillStyle = 'rgba(13, 49, 40, 0.14)';
+    ctx.strokeStyle = 'rgba(13, 49, 40, 0.55)';
     ctx.lineWidth = 1.25;
     ctx.beginPath();
     ctx.arc(ux, uy, radius, 0, Math.PI * 2);
@@ -108,13 +108,13 @@ export function CompassProjection({
     ctx.stroke();
 
     // Respondent coordinate marker
-    ctx.fillStyle = '#38bdf8';
+    ctx.fillStyle = '#0d3128';
     ctx.beginPath();
     ctx.arc(ux, uy, 6, 0, Math.PI * 2);
     ctx.fill();
 
     // Axis labels
-    ctx.fillStyle = '#9aa7c0';
+    ctx.fillStyle = '#525a65';
     ctx.font = '11px ui-monospace, monospace';
     ctx.textAlign = 'center';
     ctx.fillText('Polycentric / Pluralist (+Y)', size / 2, 20);

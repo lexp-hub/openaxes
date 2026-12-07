@@ -1,4 +1,5 @@
 <div align="center">
+  <img src="public/logo.svg" alt="OpenAxes Logo" width="110" />
   <h1>OpenAxes</h1>
   <p align="center">
     <strong>Self-Contained, Dynamically Branching Epistemic &amp; Political Diagnostic Engine</strong>

@@ -65,7 +65,7 @@ export function SpiderTopology({ positions, doubt }: SpiderTopologyProps) {
               cy={cy}
               r={valToRadius(rv)}
               fill="none"
-              stroke={rv === 0 ? '#394867' : '#1f283b'}
+              stroke={rv === 0 ? '#b5afa2' : '#e2dfd5'}
               strokeDasharray={rv === 0 ? '4 3' : undefined}
               strokeWidth={rv === 0 ? 1.25 : 1}
             />
@@ -86,11 +86,11 @@ export function SpiderTopology({ positions, doubt }: SpiderTopologyProps) {
 
             return (
               <g key={axis}>
-                <line x1={cx} y1={cy} x2={x2} y2={y2} stroke="#252e42" strokeWidth="1" />
+                <line x1={cx} y1={cy} x2={x2} y2={y2} stroke="#e2dfd5" strokeWidth="1" />
                 <text
                   x={lx}
                   y={ly}
-                  fill="#9aa7c0"
+                  fill="#525a65"
                   fontSize="9.5"
                   fontFamily="ui-monospace, monospace"
                   textAnchor="middle"
@@ -105,8 +105,8 @@ export function SpiderTopology({ positions, doubt }: SpiderTopologyProps) {
           {/* Uncertainty outer band */}
           <polygon
             points={buildPolygon(upperRadii)}
-            fill="rgba(167, 139, 250, 0.12)"
-            stroke="rgba(167, 139, 250, 0.35)"
+            fill="rgba(91, 63, 166, 0.1)"
+            stroke="rgba(91, 63, 166, 0.35)"
             strokeWidth="1"
             strokeDasharray="3 3"
           />
@@ -114,9 +114,9 @@ export function SpiderTopology({ positions, doubt }: SpiderTopologyProps) {
           {/* Uncertainty inner band */}
           <polygon
             points={buildPolygon(lowerRadii)}
-            fill="#090b10"
-            fillOpacity="0.35"
-            stroke="rgba(167, 139, 250, 0.25)"
+            fill="#ffffff"
+            fillOpacity="0.45"
+            stroke="rgba(91, 63, 166, 0.25)"
             strokeWidth="1"
             strokeDasharray="3 3"
           />
@@ -124,8 +124,8 @@ export function SpiderTopology({ positions, doubt }: SpiderTopologyProps) {
           {/* Primary Position Vector */}
           <polygon
             points={buildPolygon(posRadii)}
-            fill="rgba(56, 189, 248, 0.22)"
-            stroke="#38bdf8"
+            fill="rgba(13, 49, 40, 0.18)"
+            stroke="#0d3128"
             strokeWidth="2"
           />
 
@@ -137,7 +137,7 @@ export function SpiderTopology({ positions, doubt }: SpiderTopologyProps) {
                 cx={cx + r * Math.cos(a)}
                 cy={cy + r * Math.sin(a)}
                 r={3.5}
-                fill="#38bdf8"
+                fill="#8b1224"
               />
             );
           })}
