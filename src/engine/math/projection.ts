@@ -8,7 +8,7 @@ import { computeAggregateMeanDoubt } from './doubt';
 import { AXIS_COUNT, AXIS_INDEX_MAP, clamp } from './vector';
 
 /**
- * Normalizes a 10-element weight vector such that sum(|w_i|) = 1.
+ * Normalizes a 6-element weight vector such that sum(|w_i|) = 1.
  */
 export function normalizeProjectionWeights(weights: Float64Array): Float64Array {
   const normalized = new Float64Array(AXIS_COUNT);
@@ -27,47 +27,35 @@ export function normalizeProjectionWeights(weights: Float64Array): Float64Array 
 }
 
 /**
- * Default X-axis projection: Economic & Material Allocation plane
- * (-100 Collectivist / Commons <-> +100 Market / Industrial / Enclosed IP)
+ * Canopy X-axis projection: Material & Ecological Allocation
+ * (-100 Commons / Limits <-> +100 Markets / Extraction)
  */
 export const DEFAULT_COMPASS_X_WEIGHTS = normalizeProjectionWeights(
   new Float64Array([
     0.0,   // Sovereignty
-    0.65,  // Resource Allocation (-100 Collective, +100 Market)
-    0.0,   // Social Ordering
-    0.0,   // International Order
-    0.05,  // Epistemic Progress
-    -0.05, // Ecology & Biome
-    0.0,   // Justice & Penal Theory
-    0.0,   // Epistemic Institutionalism
-    -0.1,  // Labor & Production (-100 Productivist, +100 Degrowth)
-    -0.15, // Information Architecture (-100 Enclosed IP, +100 Open Commons)
+    0.75,  // Economy (-100 Commons, +100 Markets)
+    0.0,   // Culture
+    0.1,   // Progress
+    -0.15, // Ecology (-100 Human Utility, +100 Ecological Limits)
+    0.0,   // Justice
   ])
 );
 
 /**
- * Default Y-axis projection: Sovereignty & Social Autonomy plane
- * (-100 Centralist / Traditional / Retributive <-> +100 Polycentric / Pluralist / Restorative)
+ * Canopy Y-axis projection: Sovereignty & Social Autonomy
+ * (-100 Centralized / Traditional / Retributive <-> +100 Distributed / Pluralist / Restorative)
  */
 export const DEFAULT_COMPASS_Y_WEIGHTS = normalizeProjectionWeights(
   new Float64Array([
-    0.55, // Sovereignty (-100 State Centralism, +100 Polycentric Anarchism)
-    0.0,  // Resource Allocation
-    0.2,  // Social Ordering
-    0.1,  // International Order
-    0.0,  // Epistemic Progress
-    0.0,  // Ecology & Biome
-    0.15, // Justice & Penal Theory
-    0.0,  // Epistemic Institutionalism
-    0.0,  // Labor & Production
-    0.0,  // Information Architecture
+    0.6,  // Sovereignty
+    0.0,  // Economy
+    0.2,  // Culture
+    0.0,  // Progress
+    0.0,  // Ecology
+    0.2,  // Justice
   ])
 );
 
-/**
- * Projects a 10D vector V onto a 2D orthogonal plane:
- * X_proj = sum(w_x,i * V_i), Y_proj = sum(w_y,i * V_i)
- */
 export function projectToCompass(
   positions: Float64Array,
   xWeights: Float64Array = DEFAULT_COMPASS_X_WEIGHTS,
@@ -90,12 +78,6 @@ export function projectToCompass(
   };
 }
 
-/**
- * Computes weighted Euclidean distance penalized by aggregate epistemic doubt:
- * Distance(V, Anchor_k) = sqrt(sum(w_axis,i * (V_i - Anchor_k,i)^2)) * (1 + (D_bar / 100))
- * Weights are normalized over the axes specified in Anchor_k.target_vector so
- * anchors with partial axis specifications remain comparable.
- */
 export function computeAnchorDistance(
   positions: Float64Array,
   doubt: Float64Array,

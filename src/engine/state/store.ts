@@ -8,7 +8,7 @@ import {
   MODE_CONFIGS,
   buildDagIndex,
   evaluateRecalibrations,
-  findMatchingRoute,
+  findMatchingChoice,
   selectNextNodeId,
 } from '@/engine/dag/traversal';
 import {
@@ -52,7 +52,7 @@ export interface OpenAxesState {
   lastTransitionMs: number;
 
   startSession: (mode: TestMode) => void;
-  submitResponse: (magnitude: number) => void;
+  submitChoice: (choiceId: string) => void;
   resetSession: () => void;
 }
 
@@ -101,7 +101,7 @@ export const useOpenAxesStore = create<OpenAxesState>((set, get) => ({
     });
   },
 
-  submitResponse: (magnitude) => {
+  submitChoice: (choiceId) => {
     const t0 = typeof performance !== 'undefined' ? performance.now() : Date.now();
     const state = get();
     if (state.status !== 'in_progress' || !state.currentNodeId) return;
@@ -109,33 +109,33 @@ export const useOpenAxesStore = create<OpenAxesState>((set, get) => ({
     const currentNode = state.dag.nodeMap.get(state.currentNodeId);
     if (!currentNode) return;
 
+    const choice = findMatchingChoice(currentNode, choiceId);
+    if (!choice) return;
+
     const config = MODE_CONFIGS[state.mode];
 
     // 1. Update dual-state vectors (position & epistemic doubt)
     let nextPositions = updatePositionVector(
       state.positions,
-      currentNode.vector_impacts,
-      magnitude,
+      choice.vector_impacts,
       currentNode.tier
     );
     let nextDoubt = updateDoubtVector(
       state.doubt,
       state.positions,
-      currentNode.vector_impacts,
-      magnitude,
-      currentNode.doubt_modifier
+      choice.vector_impacts,
+      choice.doubt_modifier ?? 1.0
     );
 
-    // 2. Evaluate conditional DAG route
-    const matchedRoute = findMatchingRoute(currentNode, magnitude);
+    // 2. Branch to the premise's target node if present
     const nextVisited = new Set(state.visitedNodeIds);
     nextVisited.add(currentNode.node_id);
 
     const nextBranchQueue = [...state.branchQueue];
-    if (matchedRoute && !nextVisited.has(matchedRoute)) {
-      const targetNode = state.dag.nodeMap.get(matchedRoute);
+    if (choice.next_node_id && !nextVisited.has(choice.next_node_id)) {
+      const targetNode = state.dag.nodeMap.get(choice.next_node_id);
       if (targetNode && targetNode.tier <= config.maxDepth) {
-        nextBranchQueue.unshift(matchedRoute);
+        nextBranchQueue.unshift(choice.next_node_id);
       }
     }
 
@@ -144,9 +144,11 @@ export const useOpenAxesStore = create<OpenAxesState>((set, get) => ({
       {
         node_id: currentNode.node_id,
         tier: currentNode.tier,
-        magnitude,
+        category: currentNode.category,
+        choice_id: choice.choice_id,
+        choice_label: choice.label,
         timestamp: Date.now(),
-        triggered_route: matchedRoute,
+        triggered_route: choice.next_node_id,
       },
     ];
 
@@ -160,12 +162,13 @@ export const useOpenAxesStore = create<OpenAxesState>((set, get) => ({
     );
     const isCompleted = nextNodeId === undefined;
 
-    // 4. Retroactive recalibration pass
+    // 4. Retroactive recalibration pass (active in all 3 modes)
     const appliedSet = new Set(state.appliedRuleIds);
-    let nextRecalEvents = [...state.recalibrationEvents];
+    const nextRecalEvents = [...state.recalibrationEvents];
 
     const shouldRunRecalibration =
       config.recalibrationMode === 'continuous' ||
+      config.recalibrationMode === 'axiomatic' ||
       (config.recalibrationMode === 'single-tier' && isCompleted);
 
     if (shouldRunRecalibration) {

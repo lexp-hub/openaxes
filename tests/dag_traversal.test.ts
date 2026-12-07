@@ -5,57 +5,59 @@ import yggdrasilNodes from '@/data/nodes/yggdrasil.json';
 import {
   MODE_CONFIGS,
   buildDagIndex,
-  findMatchingRoute,
+  findMatchingChoice,
   selectNextNodeId,
 } from '@/engine/dag/traversal';
 import type { QuestionNode } from '@/engine/dag/types';
 
-describe('DAG Traversal & Dataset Integrity', () => {
-  it('validates dataset node counts and unique IDs across all three modes', () => {
+describe('DAG Traversal & Premise Dataset Integrity', () => {
+  it('validates 18 / 30 / 48 node counts, unique IDs, and 3-4 premise choices per node', () => {
     const bodhi = bodhiNodes as QuestionNode[];
     const irminsul = irminsulNodes as QuestionNode[];
     const yggdrasil = yggdrasilNodes as QuestionNode[];
 
-    expect(bodhi.length).toBe(24);
-    expect(irminsul.length).toBe(60);
-    expect(yggdrasil.length).toBe(120);
+    expect(bodhi.length).toBe(18);
+    expect(irminsul.length).toBe(30);
+    expect(yggdrasil.length).toBe(48);
 
     const ids = new Set(yggdrasil.map((n) => n.node_id));
-    expect(ids.size).toBe(120);
+    expect(ids.size).toBe(48);
 
-    // Every conditional route in yggdrasil must resolve to an existing node
     for (const node of yggdrasil) {
-      for (const route of node.conditional_routes) {
-        expect(ids.has(route.next_node_id)).toBe(true);
-        expect(route.next_node_id).not.toBe(node.node_id);
+      expect(node.choices.length).toBeGreaterThanOrEqual(3);
+      expect(node.choices.length).toBeLessThanOrEqual(4);
+      for (const choice of node.choices) {
+        if (choice.next_node_id) {
+          expect(ids.has(choice.next_node_id)).toBe(true);
+          expect(choice.next_node_id).not.toBe(node.node_id);
+        }
       }
     }
   });
 
-  it('triggers conditional routes only within inclusive [min, max] range', () => {
-    const yggdrasil = yggdrasilNodes as QuestionNode[];
-    const ecoMod = yggdrasil.find((n) => n.node_id === 'ECO_MOD_014')!;
-    expect(ecoMod).toBeDefined();
+  it('branches to the target node of the chosen philosophical premise', () => {
+    const bodhi = bodhiNodes as QuestionNode[];
+    const ecoRoot = bodhi.find((n) => n.node_id === 'ECO_ROOT_002')!;
+    expect(ecoRoot).toBeDefined();
 
-    expect(findMatchingRoute(ecoMod, 0.75)).toBe('MKT_EXT_032');
-    expect(findMatchingRoute(ecoMod, -0.5)).toBe('COM_PLAN_008');
-    expect(findMatchingRoute(ecoMod, 0.1)).toBeUndefined();
+    const choiceA = findMatchingChoice(ecoRoot, 'A');
+    const choiceD = findMatchingChoice(ecoRoot, 'D');
+    expect(choiceA?.next_node_id).toBe('ECO_PLAN_015');
+    expect(choiceD?.next_node_id).toBe('ECO_PROP_014');
   });
 
-  it('respects mode maxDepth and prevents cycles or duplicate visits', () => {
-    const yggdrasil = yggdrasilNodes as QuestionNode[];
-    const bodhiDag = buildDagIndex(yggdrasil, MODE_CONFIGS.bodhi.maxDepth);
-    expect(bodhiDag.baseQueue.length).toBe(24);
+  it('prevents cycles or duplicate visits during branch priority selection', () => {
+    const bodhi = bodhiNodes as QuestionNode[];
+    const bodhiDag = buildDagIndex(bodhi, MODE_CONFIGS.bodhi.maxDepth);
 
-    const visited = new Set<string>(['SOV_BASE_001']);
+    const visited = new Set<string>(['SOV_ROOT_001']);
     const { nextNodeId } = selectNextNodeId(
       bodhiDag,
       visited,
-      ['MKT_EXT_032', 'SOV_BASE_001', 'SOV_BASE_002'],
+      ['SOV_ROOT_001', 'ECO_PROP_014'],
       MODE_CONFIGS.bodhi.maxDepth,
       MODE_CONFIGS.bodhi.targetNodes
     );
-    // MKT_EXT_032 is Tier 2 (> maxDepth 1) and SOV_BASE_001 is visited, so it picks SOV_BASE_002
-    expect(nextNodeId).toBe('SOV_BASE_002');
+    expect(nextNodeId).toBe('ECO_PROP_014');
   });
 });

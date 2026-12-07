@@ -1,2473 +1,2623 @@
 [
   {
-    "node_id": "SOV_BASE_001",
+    "node_id": "SOV_ROOT_001",
     "tier": 1,
     "category": "Sovereignty",
-    "prompt": "A centralized territorial state holding a monopoly on legitimate coercion is indispensable for preventing systemic social conflict.",
-    "epistemic_context": "Contrasts Hobbesian unitary state sovereignty against polycentric legal orders and stateless confederations.",
-    "vector_impacts": [
+    "prompt": "When a major public dispute divides neighborhoods or regions, who should hold final authority?",
+    "epistemic_context": "Tests whether legitimacy rests in a unified state, federated assemblies, or voluntary polycentric agreements.",
+    "choices": [
       {
-        "axis": "Sovereignty",
-        "delta": -28
+        "choice_id": "A",
+        "label": "Unified national law",
+        "reasoning": "Only a single sovereign state with clear enforcement prevents fragmentation and local tyranny.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": -28
+          },
+          {
+            "axis": "Justice",
+            "delta": -8
+          }
+        ],
+        "doubt_modifier": 1,
+        "next_node_id": "SOV_EXEC_013"
       },
       {
-        "axis": "Justice & Penal Theory",
-        "delta": -8
-      }
-    ],
-    "doubt_modifier": 1,
-    "conditional_routes": [
-      {
-        "trigger_range": [
-          -100,
-          -45
+        "choice_id": "B",
+        "label": "Constitutional federalism",
+        "reasoning": "Power should be shared between local municipalities and a limited federal court.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": 8
+          },
+          {
+            "axis": "Culture",
+            "delta": 6
+          }
         ],
-        "next_node_id": "SOV_POLY_025"
+        "doubt_modifier": 1
       },
       {
-        "trigger_range": [
-          45,
-          100
+        "choice_id": "C",
+        "label": "Confederated local assemblies",
+        "reasoning": "Neighborhood and workplace councils should decide locally, with recallable delegates for shared infrastructure.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": 24
+          },
+          {
+            "axis": "Economy",
+            "delta": -8
+          }
         ],
-        "next_node_id": "SOV_STAT_026"
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "D",
+        "label": "Voluntary polycentric arbitration",
+        "reasoning": "Overlapping, non-territorial associations and private arbiters should replace monopoly state law.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": 30
+          },
+          {
+            "axis": "Economy",
+            "delta": 12
+          }
+        ],
+        "doubt_modifier": 1,
+        "next_node_id": "ECO_PROP_014"
       }
     ]
   },
   {
-    "node_id": "SOV_BASE_002",
+    "node_id": "ECO_ROOT_002",
+    "tier": 1,
+    "category": "Economy",
+    "prompt": "Essential infrastructure like energy grids, housing land, and transit are scarce. How should they be coordinated?",
+    "epistemic_context": "Contrasts public planning, cooperative commons, and open market price discovery.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Public planning boards",
+        "reasoning": "Democratic public agencies should plan capacity and guarantee universal access outside profit motives.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": -28
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": -10
+          }
+        ],
+        "doubt_modifier": 1,
+        "next_node_id": "ECO_PLAN_015"
+      },
+      {
+        "choice_id": "B",
+        "label": "Mixed market with social floor",
+        "reasoning": "Private firms should operate within strong public regulation and universal basic services.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": -8
+          },
+          {
+            "axis": "Justice",
+            "delta": 8
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "C",
+        "label": "Worker & community cooperatives",
+        "reasoning": "Decentralized cooperatives and commons trusts should steward resources without state ministries.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": -20
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": 14
+          }
+        ],
+        "doubt_modifier": 1,
+        "next_node_id": "ECO_PLAN_015"
+      },
+      {
+        "choice_id": "D",
+        "label": "Competitive private markets",
+        "reasoning": "Open price signals and private ownership coordinate distributed knowledge far better than any board.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": 28
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": 10
+          }
+        ],
+        "doubt_modifier": 1,
+        "next_node_id": "ECO_PROP_014"
+      }
+    ]
+  },
+  {
+    "node_id": "CUL_ROOT_003",
+    "tier": 1,
+    "category": "Culture",
+    "prompt": "How should public institutions relate to inherited traditions, family norms, and emerging identities?",
+    "epistemic_context": "Weighs organic cultural continuity against self-authored pluralism.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Preserve foundational traditions",
+        "reasoning": "Enduring moral norms and family structures carry tacit wisdom that rapid social experiments erode.",
+        "vector_impacts": [
+          {
+            "axis": "Culture",
+            "delta": -28
+          },
+          {
+            "axis": "Progress",
+            "delta": -8
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "B",
+        "label": "Civic neutrality",
+        "reasoning": "The law should stay neutral among moral frameworks while protecting free association for all.",
+        "vector_impacts": [
+          {
+            "axis": "Culture",
+            "delta": 10
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": 6
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "C",
+        "label": "Active structural pluralism",
+        "reasoning": "Institutions should dismantle inherited hierarchies and recognize fluid, self-authored identities.",
+        "vector_impacts": [
+          {
+            "axis": "Culture",
+            "delta": 28
+          },
+          {
+            "axis": "Justice",
+            "delta": 8
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "D",
+        "label": "Voluntary cultural communities",
+        "reasoning": "Each community should set its own cultural standards without imposing them on outsiders.",
+        "vector_impacts": [
+          {
+            "axis": "Culture",
+            "delta": -6
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": 18
+          }
+        ],
+        "doubt_modifier": 1
+      }
+    ]
+  },
+  {
+    "node_id": "PRG_ROOT_004",
+    "tier": 1,
+    "category": "Progress",
+    "prompt": "Frontier AI and synthetic biology advance faster than laws can keep up. What is the right stance?",
+    "epistemic_context": "Contrasts precautionary governance against rapid scientific and technological acceleration.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Precautionary moratoria",
+        "reasoning": "Pause high-risk deployment until long-term ecological and social safety is proven.",
+        "vector_impacts": [
+          {
+            "axis": "Progress",
+            "delta": -28
+          },
+          {
+            "axis": "Ecology",
+            "delta": 10
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "B",
+        "label": "Open public-interest oversight",
+        "reasoning": "Allow research to proceed under transparent, open-source auditing and democratic standards.",
+        "vector_impacts": [
+          {
+            "axis": "Progress",
+            "delta": 6
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": 8
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "C",
+        "label": "Targeted industrial acceleration",
+        "reasoning": "Accelerate breakthroughs in energy and automation to overcome material scarcity.",
+        "vector_impacts": [
+          {
+            "axis": "Progress",
+            "delta": 26
+          },
+          {
+            "axis": "Economy",
+            "delta": -6
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "D",
+        "label": "Permissionless innovation",
+        "reasoning": "Remove regulatory bottlenecks entirely; trial-and-error adaptation outperforms central gatekeeping.",
+        "vector_impacts": [
+          {
+            "axis": "Progress",
+            "delta": 30
+          },
+          {
+            "axis": "Economy",
+            "delta": 14
+          }
+        ],
+        "doubt_modifier": 1
+      }
+    ]
+  },
+  {
+    "node_id": "ECL_ROOT_005",
+    "tier": 1,
+    "category": "Ecology",
+    "prompt": "When industrial growth collides with fragile ecosystems, which principle should guide policy?",
+    "epistemic_context": "Measures anthropocentric utility against biocentric limits.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Human prosperity first",
+        "reasoning": "Nature is a resource to steward for human living standards; growth funds cleaner technology later.",
+        "vector_impacts": [
+          {
+            "axis": "Ecology",
+            "delta": -28
+          },
+          {
+            "axis": "Progress",
+            "delta": 12
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "B",
+        "label": "Market-priced externalities",
+        "reasoning": "Price carbon and pollution accurately, then let firms and consumers innovate around the cost.",
+        "vector_impacts": [
+          {
+            "axis": "Ecology",
+            "delta": -6
+          },
+          {
+            "axis": "Economy",
+            "delta": 18
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "C",
+        "label": "Hard planetary boundaries",
+        "reasoning": "Cap material throughput and shrink destructive sectors even if GDP slows down.",
+        "vector_impacts": [
+          {
+            "axis": "Ecology",
+            "delta": 28
+          },
+          {
+            "axis": "Progress",
+            "delta": -12
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "D",
+        "label": "Bioregional commons",
+        "reasoning": "Grant ecosystems legal standing and organize local economies around watershed limits.",
+        "vector_impacts": [
+          {
+            "axis": "Ecology",
+            "delta": 26
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": 16
+          }
+        ],
+        "doubt_modifier": 1
+      }
+    ]
+  },
+  {
+    "node_id": "JUS_ROOT_006",
+    "tier": 1,
+    "category": "Justice",
+    "prompt": "After a serious crime or social harm, what should the justice system prioritize?",
+    "epistemic_context": "Contrasts retributive deterrence against restorative repair and structural prevention.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Proportional punishment",
+        "reasoning": "Clear, predictable penalties deter future offenses and uphold moral accountability.",
+        "vector_impacts": [
+          {
+            "axis": "Justice",
+            "delta": -28
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": -8
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "B",
+        "label": "Incapacitation & public order",
+        "reasoning": "Focus on removing repeat offenders from public life to guarantee neighborhood safety.",
+        "vector_impacts": [
+          {
+            "axis": "Justice",
+            "delta": -24
+          },
+          {
+            "axis": "Culture",
+            "delta": -8
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "C",
+        "label": "Rehabilitation & reintegration",
+        "reasoning": "Combine accountability with education, therapy, and pathways back into civic life.",
+        "vector_impacts": [
+          {
+            "axis": "Justice",
+            "delta": 16
+          },
+          {
+            "axis": "Economy",
+            "delta": -6
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "D",
+        "label": "Restorative community repair",
+        "reasoning": "Replace prisons with victim-centered mediation, restitution, and addressing material root causes.",
+        "vector_impacts": [
+          {
+            "axis": "Justice",
+            "delta": 30
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": 12
+          }
+        ],
+        "doubt_modifier": 1
+      }
+    ]
+  },
+  {
+    "node_id": "SOV_AX_007",
     "tier": 1,
     "category": "Sovereignty",
-    "prompt": "Overlapping, voluntary polycentric jurisdictions can resolve disputes and enforce contracts more legitimately than a single sovereign parliament.",
-    "epistemic_context": "Evaluates Ostromian polycentricity and voluntaryist legal pluralism.",
-    "vector_impacts": [
+    "prompt": "In times of geopolitical crisis or domestic unrest, should executive power be able to bypass normal assemblies?",
+    "epistemic_context": "Probes emergency centralism versus constitutional or local checks.",
+    "choices": [
       {
-        "axis": "Sovereignty",
-        "delta": 26
-      },
-      {
-        "axis": "Epistemic Institutionalism",
-        "delta": -8
-      }
-    ],
-    "doubt_modifier": 0.95,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "RES_BASE_003",
-    "tier": 1,
-    "category": "Resource Allocation",
-    "prompt": "Critical infrastructure, energy grids, and foundational industries should be held in democratic public ownership rather than private equity.",
-    "epistemic_context": "Tests foundational preference between public commons stewardship and private capital markets.",
-    "vector_impacts": [
-      {
-        "axis": "Resource Allocation",
-        "delta": -28
-      },
-      {
-        "axis": "Sovereignty",
-        "delta": -6
-      }
-    ],
-    "doubt_modifier": 1,
-    "conditional_routes": [
-      {
-        "trigger_range": [
-          50,
-          100
+        "choice_id": "A",
+        "label": "Decisive executive decrees",
+        "reasoning": "Rapid stabilization requires temporary emergency powers without legislative gridlock.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": -26
+          },
+          {
+            "axis": "Justice",
+            "delta": -10
+          }
         ],
-        "next_node_id": "COM_PLAN_008"
+        "doubt_modifier": 1
       },
       {
-        "trigger_range": [
-          -100,
-          -50
+        "choice_id": "B",
+        "label": "Strict judicial & parliamentary review",
+        "reasoning": "Emergency measures must expire quickly and remain subject to independent courts.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": 6
+          },
+          {
+            "axis": "Justice",
+            "delta": 8
+          }
         ],
-        "next_node_id": "ECO_MOD_014"
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "C",
+        "label": "No emergency suspension",
+        "reasoning": "Crisis moments are precisely when centralized power is most dangerous; keep decisions local.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": 24
+          },
+          {
+            "axis": "Culture",
+            "delta": 6
+          }
+        ],
+        "doubt_modifier": 1
       }
     ]
   },
   {
-    "node_id": "RES_BASE_004",
+    "node_id": "ECO_AX_008",
     "tier": 1,
-    "category": "Resource Allocation",
-    "prompt": "Unregulated price discovery in competitive markets is the most reliable mechanism for coordinating distributed human needs.",
-    "epistemic_context": "Evaluates Hayekian dispersed-knowledge price signaling versus planned allocation.",
-    "vector_impacts": [
+    "category": "Economy",
+    "prompt": "What justifies extreme differences in wealth between individuals?",
+    "epistemic_context": "Tests Lockean/Nozickian entitlement against egalitarian and commons principles.",
+    "choices": [
       {
-        "axis": "Resource Allocation",
-        "delta": 28
+        "choice_id": "A",
+        "label": "Voluntary exchange is just",
+        "reasoning": "If wealth comes from voluntary trade without fraud, no redistribution is justified.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": 26
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": 10
+          }
+        ],
+        "doubt_modifier": 1
       },
       {
-        "axis": "Labor & Production",
-        "delta": -6
-      }
-    ],
-    "doubt_modifier": 0.95,
-    "conditional_routes": [
-      {
-        "trigger_range": [
-          55,
-          100
+        "choice_id": "B",
+        "label": "Reward innovation, tax rents",
+        "reasoning": "Earned income is fair, but land monopolies and inherited fortunes should fund public dividends.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": 6
+          },
+          {
+            "axis": "Ecology",
+            "delta": 8
+          }
         ],
-        "next_node_id": "MKT_EXT_032"
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "C",
+        "label": "Inequality erodes freedom",
+        "reasoning": "Extreme wealth turns into political power; progressive taxation and public ownership keep society free.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": -24
+          },
+          {
+            "axis": "Culture",
+            "delta": 8
+          }
+        ],
+        "doubt_modifier": 1
       }
     ]
   },
   {
-    "node_id": "SOC_BASE_005",
+    "node_id": "CUL_AX_009",
     "tier": 1,
-    "category": "Social Ordering",
-    "prompt": "Enduring cultural institutions, family structures, and inherited moral norms carry tacit wisdom that radical social experimentation destroys.",
-    "epistemic_context": "Measures Burkean traditionalist essentialism against emancipatory pluralism.",
-    "vector_impacts": [
+    "category": "Culture",
+    "prompt": "How should schools and public media treat national history and shared civic values?",
+    "epistemic_context": "Evaluates civic cohesion versus pluralist critique.",
+    "choices": [
       {
-        "axis": "Social Ordering",
-        "delta": -28
+        "choice_id": "A",
+        "label": "Cultivate shared heritage",
+        "reasoning": "Schools should pass down a cohesive national story and common civic rituals.",
+        "vector_impacts": [
+          {
+            "axis": "Culture",
+            "delta": -24
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": -8
+          }
+        ],
+        "doubt_modifier": 1
       },
       {
-        "axis": "Epistemic Progress",
-        "delta": -8
-      }
-    ],
-    "doubt_modifier": 1,
-    "conditional_routes": [
-      {
-        "trigger_range": [
-          50,
-          100
+        "choice_id": "B",
+        "label": "Critical pluralist inquiry",
+        "reasoning": "Teach multiple perspectives, including historical injustices, so citizens author their own values.",
+        "vector_impacts": [
+          {
+            "axis": "Culture",
+            "delta": 24
+          },
+          {
+            "axis": "Justice",
+            "delta": 8
+          }
         ],
-        "next_node_id": "SOC_TRAD_029"
+        "doubt_modifier": 1
       },
       {
-        "trigger_range": [
-          -100,
-          -50
+        "choice_id": "C",
+        "label": "End state schooling monopolies",
+        "reasoning": "Families and local communities should choose diverse educational models without a national curriculum.",
+        "vector_impacts": [
+          {
+            "axis": "Culture",
+            "delta": -6
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": 22
+          }
         ],
-        "next_node_id": "SOC_PLUR_030"
+        "doubt_modifier": 1
       }
     ]
   },
   {
-    "node_id": "SOC_BASE_006",
+    "node_id": "PRG_AX_010",
     "tier": 1,
-    "category": "Social Ordering",
-    "prompt": "Social categories of gender, kinship, and cultural identity should be treated as fluid, self-authored constructions free from institutional prescription.",
-    "epistemic_context": "Evaluates post-structuralist emancipatory pluralism.",
-    "vector_impacts": [
+    "category": "Progress",
+    "prompt": "If automation can eliminate half of routine wage labor within a decade, how should society respond?",
+    "epistemic_context": "Bridges technological acceleration with economic distribution.",
+    "choices": [
       {
-        "axis": "Social Ordering",
-        "delta": 28
-      },
-      {
-        "axis": "Sovereignty",
-        "delta": 6
-      }
-    ],
-    "doubt_modifier": 0.95,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "INT_BASE_007",
-    "tier": 1,
-    "category": "International Order",
-    "prompt": "In an anarchic international system, states must prioritize national strategic autonomy and border integrity over supranational treaties.",
-    "epistemic_context": "Tests classical geopolitical realism against cosmopolitan universalism.",
-    "vector_impacts": [
-      {
-        "axis": "International Order",
-        "delta": -28
-      },
-      {
-        "axis": "Sovereignty",
-        "delta": -8
-      }
-    ],
-    "doubt_modifier": 1,
-    "conditional_routes": [
-      {
-        "trigger_range": [
-          50,
-          100
+        "choice_id": "A",
+        "label": "Slow deployment to protect jobs",
+        "reasoning": "Tax automation and protect existing trades so communities are not hollowed out.",
+        "vector_impacts": [
+          {
+            "axis": "Progress",
+            "delta": -22
+          },
+          {
+            "axis": "Culture",
+            "delta": -10
+          }
         ],
-        "next_node_id": "INT_BORD_045"
+        "doubt_modifier": 1
       },
       {
-        "trigger_range": [
-          -100,
-          -50
+        "choice_id": "B",
+        "label": "Let labor markets adapt",
+        "reasoning": "New industries will absorb displaced workers if markets stay flexible.",
+        "vector_impacts": [
+          {
+            "axis": "Progress",
+            "delta": 18
+          },
+          {
+            "axis": "Economy",
+            "delta": 20
+          }
         ],
-        "next_node_id": "INT_COSM_033"
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "C",
+        "label": "Accelerate and socialize dividends",
+        "reasoning": "Automate as fast as possible and share the output via shorter workweeks and universal dividends.",
+        "vector_impacts": [
+          {
+            "axis": "Progress",
+            "delta": 24
+          },
+          {
+            "axis": "Economy",
+            "delta": -20
+          }
+        ],
+        "doubt_modifier": 1
       }
     ]
   },
   {
-    "node_id": "INT_BASE_008",
+    "node_id": "ECL_AX_011",
     "tier": 1,
-    "category": "International Order",
-    "prompt": "Global human rights and cross-border mobility should be guaranteed by binding supranational institutions that override national vetoes.",
-    "epistemic_context": "Evaluates Kantian cosmopolitanism and global governance.",
-    "vector_impacts": [
+    "category": "Ecology",
+    "prompt": "Which energy strategy is most credible for decarbonizing an industrial society?",
+    "epistemic_context": "Contrasts nuclear/techno-solutionism with energy-descent degrowth.",
+    "choices": [
       {
-        "axis": "International Order",
-        "delta": 28
-      },
-      {
-        "axis": "Social Ordering",
-        "delta": 8
-      }
-    ],
-    "doubt_modifier": 0.95,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "EPI_BASE_009",
-    "tier": 1,
-    "category": "Epistemic Progress",
-    "prompt": "Emerging technologies such as frontier AI and synthetic biology require strict precautionary moratoria until long-term systemic risks are proven negligible.",
-    "epistemic_context": "Contrasts Jonas's precautionary principle against technoscientific accelerationism.",
-    "vector_impacts": [
-      {
-        "axis": "Epistemic Progress",
-        "delta": -28
-      },
-      {
-        "axis": "Ecology & Biome",
-        "delta": 8
-      }
-    ],
-    "doubt_modifier": 1,
-    "conditional_routes": [
-      {
-        "trigger_range": [
-          -100,
-          -50
+        "choice_id": "A",
+        "label": "Nuclear & geothermal abundance",
+        "reasoning": "Build high-density clean baseload so living standards can keep rising.",
+        "vector_impacts": [
+          {
+            "axis": "Ecology",
+            "delta": -8
+          },
+          {
+            "axis": "Progress",
+            "delta": 22
+          }
         ],
-        "next_node_id": "ACC_GEO_064"
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "B",
+        "label": "Renewables + reduced consumption",
+        "reasoning": "Pair solar and wind with lower energy demand, transit, and localized production.",
+        "vector_impacts": [
+          {
+            "axis": "Ecology",
+            "delta": 24
+          },
+          {
+            "axis": "Progress",
+            "delta": -10
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "C",
+        "label": "Unconstrained energy mix",
+        "reasoning": "Keep affordable fossil and nuclear power online wherever developing regions need growth.",
+        "vector_impacts": [
+          {
+            "axis": "Ecology",
+            "delta": -24
+          },
+          {
+            "axis": "Economy",
+            "delta": 12
+          }
+        ],
+        "doubt_modifier": 1
       }
     ]
   },
   {
-    "node_id": "EPI_BASE_010",
+    "node_id": "JUS_AX_012",
     "tier": 1,
-    "category": "Epistemic Progress",
-    "prompt": "Accelerating scientific and technological capability—even amid disruption—is the primary engine for overcoming material scarcity and biological limits.",
-    "epistemic_context": "Measures technoscientific accelerationism and morphological freedom.",
-    "vector_impacts": [
+    "category": "Justice",
+    "prompt": "Should predictive surveillance and algorithmic risk tools be used in policing and sentencing?",
+    "epistemic_context": "Tests security-first deterrence against civil liberties and restorative caution.",
+    "choices": [
       {
-        "axis": "Epistemic Progress",
-        "delta": 28
-      },
-      {
-        "axis": "Labor & Production",
-        "delta": -6
-      }
-    ],
-    "doubt_modifier": 0.95,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "ECO_BASE_011",
-    "tier": 1,
-    "category": "Ecology & Biome",
-    "prompt": "Non-human ecosystems possess intrinsic moral standing and legal personhood that must constrain human industrial and agricultural expansion.",
-    "epistemic_context": "Evaluates deep ecocentrism versus anthropocentric resource extraction.",
-    "vector_impacts": [
-      {
-        "axis": "Ecology & Biome",
-        "delta": 28
-      },
-      {
-        "axis": "Labor & Production",
-        "delta": 10
-      }
-    ],
-    "doubt_modifier": 1,
-    "conditional_routes": [
-      {
-        "trigger_range": [
-          55,
-          100
+        "choice_id": "A",
+        "label": "Yes, if it prevents violent crime",
+        "reasoning": "Data-driven policing and cameras are justified if they measurably reduce harm.",
+        "vector_impacts": [
+          {
+            "axis": "Justice",
+            "delta": -22
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": -14
+          }
         ],
-        "next_node_id": "ECO_DEEP_037"
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "B",
+        "label": "Only with strict warrants & bans on scoring",
+        "reasoning": "Allow targeted investigation with judicial warrants, never automated risk scoring.",
+        "vector_impacts": [
+          {
+            "axis": "Justice",
+            "delta": 10
+          },
+          {
+            "axis": "Progress",
+            "delta": -8
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "C",
+        "label": "Ban biometric & predictive policing",
+        "reasoning": "Mass surveillance entrenches structural bias and expands coercive state control.",
+        "vector_impacts": [
+          {
+            "axis": "Justice",
+            "delta": 24
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": 16
+          }
+        ],
+        "doubt_modifier": 1
       }
     ]
   },
   {
-    "node_id": "ECO_BASE_012",
-    "tier": 1,
-    "category": "Ecology & Biome",
-    "prompt": "Nature's primary value lies in its capacity to sustain human prosperity; ecological preservation should be weighed strictly against human economic welfare.",
-    "epistemic_context": "Tests anthropocentric utilitarianism in resource stewardship.",
-    "vector_impacts": [
-      {
-        "axis": "Ecology & Biome",
-        "delta": -28
-      },
-      {
-        "axis": "Resource Allocation",
-        "delta": 8
-      }
-    ],
-    "doubt_modifier": 0.95,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "JUS_BASE_013",
-    "tier": 1,
-    "category": "Justice & Penal Theory",
-    "prompt": "Criminal justice should center on proportional retribution and deterrence rather than therapeutic rehabilitation of offenders.",
-    "epistemic_context": "Contrasts Kantian retributivism against restorative justice.",
-    "vector_impacts": [
-      {
-        "axis": "Justice & Penal Theory",
-        "delta": -28
-      },
-      {
-        "axis": "Sovereignty",
-        "delta": -8
-      }
-    ],
-    "doubt_modifier": 1,
-    "conditional_routes": [
-      {
-        "trigger_range": [
-          -100,
-          -50
-        ],
-        "next_node_id": "JUS_REST_041"
-      }
-    ]
-  },
-  {
-    "node_id": "JUS_BASE_014",
-    "tier": 1,
-    "category": "Justice & Penal Theory",
-    "prompt": "Punitive incarceration fails to heal social harm; communities should replace prisons with restorative mediation and structural prevention.",
-    "epistemic_context": "Evaluates transformative justice and carceral abolitionism.",
-    "vector_impacts": [
-      {
-        "axis": "Justice & Penal Theory",
-        "delta": 28
-      },
-      {
-        "axis": "Social Ordering",
-        "delta": 8
-      }
-    ],
-    "doubt_modifier": 0.95,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "INS_BASE_015",
-    "tier": 1,
-    "category": "Epistemic Institutionalism",
-    "prompt": "Complex policy domains such as monetary policy, public health, and climate governance should be insulated from populist majorities via expert commissions.",
-    "epistemic_context": "Tests Brennan-style epistocratic meritocracy against deliberative democracy.",
-    "vector_impacts": [
-      {
-        "axis": "Epistemic Institutionalism",
-        "delta": 28
-      },
-      {
-        "axis": "Sovereignty",
-        "delta": -6
-      }
-    ],
-    "doubt_modifier": 1,
-    "conditional_routes": [
-      {
-        "trigger_range": [
-          55,
-          100
-        ],
-        "next_node_id": "INST_VETO_071"
-      }
-    ]
-  },
-  {
-    "node_id": "INS_BASE_016",
-    "tier": 1,
-    "category": "Epistemic Institutionalism",
-    "prompt": "Political legitimacy derives exclusively from equal universal suffrage and participatory citizen assemblies, regardless of technocratic efficiency.",
-    "epistemic_context": "Evaluates Rousseauian and Habermasian democratic consensualism.",
-    "vector_impacts": [
-      {
-        "axis": "Epistemic Institutionalism",
-        "delta": -28
-      },
-      {
-        "axis": "Sovereignty",
-        "delta": 8
-      }
-    ],
-    "doubt_modifier": 0.95,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "LAB_BASE_017",
-    "tier": 1,
-    "category": "Labor & Production",
-    "prompt": "Expanding industrial productivity and material output remains essential for human dignity, geopolitical resilience, and rising living standards.",
-    "epistemic_context": "Contrasts productivist industrialism against post-work degrowth.",
-    "vector_impacts": [
-      {
-        "axis": "Labor & Production",
-        "delta": -28
-      },
-      {
-        "axis": "Ecology & Biome",
-        "delta": -8
-      }
-    ],
-    "doubt_modifier": 1,
-    "conditional_routes": [
-      {
-        "trigger_range": [
-          -100,
-          -50
-        ],
-        "next_node_id": "LAB_DEGR_047"
-      }
-    ]
-  },
-  {
-    "node_id": "LAB_BASE_018",
-    "tier": 1,
-    "category": "Labor & Production",
-    "prompt": "Advanced societies should deliberately downscale aggregate material throughput and prioritize autonomous leisure over full-time wage labor.",
-    "epistemic_context": "Evaluates Gorzian post-work autonomy and degrowth sufficiency.",
-    "vector_impacts": [
-      {
-        "axis": "Labor & Production",
-        "delta": 28
-      },
-      {
-        "axis": "Ecology & Biome",
-        "delta": 10
-      }
-    ],
-    "doubt_modifier": 0.95,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "INF_BASE_019",
-    "tier": 1,
-    "category": "Information Architecture",
-    "prompt": "Strong patent monopolies and copyright protections are necessary to incentivize capital-intensive research and creative production.",
-    "epistemic_context": "Tests Lockean-incentive IP enclosure against open-source commons.",
-    "vector_impacts": [
-      {
-        "axis": "Information Architecture",
-        "delta": -28
-      },
-      {
-        "axis": "Resource Allocation",
-        "delta": 10
-      }
-    ],
-    "doubt_modifier": 1,
-    "conditional_routes": [
-      {
-        "trigger_range": [
-          -100,
-          -50
-        ],
-        "next_node_id": "INF_COMM_051"
-      }
-    ]
-  },
-  {
-    "node_id": "INF_BASE_020",
-    "tier": 1,
-    "category": "Information Architecture",
-    "prompt": "Software, scientific research, and cultural works should default to open-source commons rather than proprietary intellectual enclosure.",
-    "epistemic_context": "Evaluates Stallman/Lessig free culture and open protocol governance.",
-    "vector_impacts": [
-      {
-        "axis": "Information Architecture",
-        "delta": 28
-      },
-      {
-        "axis": "Resource Allocation",
-        "delta": -8
-      }
-    ],
-    "doubt_modifier": 0.95,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "SYN_BASE_021",
-    "tier": 1,
-    "category": "Sovereignty",
-    "prompt": "Municipal federations and workplace councils should replace national ministries in administering everyday public services.",
-    "epistemic_context": "Cross-evaluates libertarian municipalism across Sovereignty and Institutionalism.",
-    "vector_impacts": [
-      {
-        "axis": "Sovereignty",
-        "delta": 18
-      },
-      {
-        "axis": "Epistemic Institutionalism",
-        "delta": -14
-      }
-    ],
-    "doubt_modifier": 0.9,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "SYN_BASE_022",
-    "tier": 1,
-    "category": "Resource Allocation",
-    "prompt": "Competitive market mechanisms can coexist with universal basic dividends funded by land-value or resource-extraction taxation.",
-    "epistemic_context": "Evaluates Georgist and market-egalitarian synthesis.",
-    "vector_impacts": [
-      {
-        "axis": "Resource Allocation",
-        "delta": 8
-      },
-      {
-        "axis": "Labor & Production",
-        "delta": 12
-      }
-    ],
-    "doubt_modifier": 0.9,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "SYN_BASE_023",
-    "tier": 1,
-    "category": "Epistemic Progress",
-    "prompt": "Open-weight scientific models and decentralized peer review outperform closed corporate or state laboratories in safety and innovation.",
-    "epistemic_context": "Bridges Epistemic Progress and Information Architecture.",
-    "vector_impacts": [
-      {
-        "axis": "Epistemic Progress",
-        "delta": 14
-      },
-      {
-        "axis": "Information Architecture",
-        "delta": 18
-      }
-    ],
-    "doubt_modifier": 0.9,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "SYN_BASE_024",
-    "tier": 1,
-    "category": "International Order",
-    "prompt": "Transnational ecological crises justify binding international arbitration even when it restricts domestic industrial sovereignty.",
-    "epistemic_context": "Bridges International Order, Ecology & Biome, and Sovereignty.",
-    "vector_impacts": [
-      {
-        "axis": "International Order",
-        "delta": 16
-      },
-      {
-        "axis": "Ecology & Biome",
-        "delta": 14
-      },
-      {
-        "axis": "Sovereignty",
-        "delta": -10
-      }
-    ],
-    "doubt_modifier": 0.9,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "SOV_POLY_025",
+    "node_id": "SOV_EXEC_013",
     "tier": 2,
     "category": "Sovereignty",
-    "prompt": "Even in a decentralized federation, a supreme constitutional court must hold final coercive authority to nullify local secession or rights violations.",
-    "epistemic_context": "Probes whether anti-centralist respondents accept federal constitutional supremacy.",
-    "vector_impacts": [
+    "prompt": "When a national court and a local democratic assembly deadlock over resource use, who prevails?",
+    "epistemic_context": "Tests whether centralist or federalist respondents accept local override.",
+    "choices": [
       {
-        "axis": "Sovereignty",
-        "delta": -18
+        "choice_id": "A",
+        "label": "The national court",
+        "reasoning": "Uniform national law must override local resistance to prevent patchwork rules.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": -20
+          }
+        ],
+        "doubt_modifier": 0.85
       },
       {
-        "axis": "Justice & Penal Theory",
-        "delta": -6
-      }
-    ],
-    "doubt_modifier": 0.85,
-    "conditional_routes": [
-      {
-        "trigger_range": [
-          60,
-          100
+        "choice_id": "B",
+        "label": "The local assembly",
+        "reasoning": "People who live with the daily consequences should hold the final veto.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": 20
+          }
         ],
-        "next_node_id": "SOV_CONF_061"
+        "doubt_modifier": 0.85
+      },
+      {
+        "choice_id": "C",
+        "label": "Independent citizen jury",
+        "reasoning": "A randomly selected regional jury should mediate between both.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": 8
+          },
+          {
+            "axis": "Justice",
+            "delta": 10
+          }
+        ],
+        "doubt_modifier": 0.85
       }
     ]
   },
   {
-    "node_id": "SOV_STAT_026",
+    "node_id": "ECO_PROP_014",
     "tier": 2,
-    "category": "Sovereignty",
-    "prompt": "Emergency executive decrees should bypass legislative gridlock whenever macroeconomic stability or territorial security is threatened.",
-    "epistemic_context": "Evaluates Schmittian state-of-exception tolerance among centralist respondents.",
-    "vector_impacts": [
+    "category": "Economy",
+    "prompt": "When private property claims are challenged by strikes or housing occupations, how should title be enforced?",
+    "epistemic_context": "Axiomatic check: reveals whether market-oriented respondents rely on centralized state coercion (triggers GRAFT_PROP_SOV_01).",
+    "choices": [
       {
-        "axis": "Sovereignty",
-        "delta": -24
+        "choice_id": "A",
+        "label": "State police & emergency injunctions",
+        "reasoning": "Deploy state law enforcement immediately to clear occupations and protect title.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": 14
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": -22
+          }
+        ],
+        "doubt_modifier": 0.8
       },
       {
-        "axis": "Epistemic Institutionalism",
-        "delta": 12
-      }
-    ],
-    "doubt_modifier": 0.85,
-    "conditional_routes": [
-      {
-        "trigger_range": [
-          60,
-          100
+        "choice_id": "B",
+        "label": "Voluntary arbitration & private mediation",
+        "reasoning": "Resolve disputes through neutral arbiters without militarized state intervention.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": 16
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": 14
+          }
         ],
-        "next_node_id": "SOV_EXCE_062"
+        "doubt_modifier": 0.85
+      },
+      {
+        "choice_id": "C",
+        "label": "Negotiate social use & tenant rights",
+        "reasoning": "Property rights carry social obligations; prioritize housing access and mediation.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": -18
+          },
+          {
+            "axis": "Justice",
+            "delta": 12
+          }
+        ],
+        "doubt_modifier": 0.85
       }
     ]
   },
   {
-    "node_id": "ECO_MOD_014",
+    "node_id": "ECO_PLAN_015",
     "tier": 2,
-    "category": "Resource Allocation",
-    "prompt": "Price signals in competitive open markets distribute scarce capital resources more democratically and efficiently than algorithmic or administrative public boards.",
-    "epistemic_context": "Evaluates foundational Hayekian local knowledge dynamics versus Lange-Lerner planned socialist price allocation models.",
-    "vector_impacts": [
+    "category": "Economy",
+    "prompt": "If decentralized worker cooperatives fail to meet national housing or energy targets, what comes next?",
+    "epistemic_context": "Axiomatic check: tests whether egalitarians pivot to centralized quotas (triggers GRAFT_PLAN_SOV_02).",
+    "choices": [
       {
-        "axis": "Resource Allocation",
-        "delta": 24.5
+        "choice_id": "A",
+        "label": "Enforce binding state quotas",
+        "reasoning": "A central planning authority must step in with mandatory production targets.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": -18
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": -22
+          }
+        ],
+        "doubt_modifier": 0.8
       },
       {
-        "axis": "Sovereignty",
-        "delta": 10
-      }
-    ],
-    "doubt_modifier": 0.85,
-    "conditional_routes": [
-      {
-        "trigger_range": [
-          60,
-          100
+        "choice_id": "B",
+        "label": "Adjust cooperative credit & incentives",
+        "reasoning": "Keep ownership decentralized and fix bottlenecks through federated mutual credit.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": -14
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": 16
+          }
         ],
-        "next_node_id": "MKT_EXT_032"
+        "doubt_modifier": 0.85
       },
       {
-        "trigger_range": [
-          -100,
-          -20
+        "choice_id": "C",
+        "label": "Open the sector to private entrants",
+        "reasoning": "Allow private competition to fill the supply gap where public models lag.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": 20
+          }
         ],
-        "next_node_id": "COM_PLAN_008"
+        "doubt_modifier": 0.85
       }
     ]
   },
   {
-    "node_id": "MKT_EXT_032",
+    "node_id": "CUL_SYN_016",
     "tier": 2,
-    "category": "Resource Allocation",
-    "prompt": "Private property rights remain legitimate even when extreme wealth concentration enables individuals to monopolize essential land and water.",
-    "epistemic_context": "Probes Lockean proviso limits versus absolute Nozickian entitlement.",
-    "vector_impacts": [
+    "category": "Culture",
+    "prompt": "Should religious or philosophical associations be allowed to enforce traditional membership rules in public-facing schools?",
+    "epistemic_context": "Tests boundary between pluralism, tradition, and freedom of association.",
+    "choices": [
       {
-        "axis": "Resource Allocation",
-        "delta": 24
+        "choice_id": "A",
+        "label": "Yes, protect associative autonomy",
+        "reasoning": "Communities must be free to maintain their distinct moral character.",
+        "vector_impacts": [
+          {
+            "axis": "Culture",
+            "delta": -18
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": 12
+          }
+        ],
+        "doubt_modifier": 0.85
       },
       {
-        "axis": "Ecology & Biome",
-        "delta": -10
-      }
-    ],
-    "doubt_modifier": 0.8,
-    "conditional_routes": [
-      {
-        "trigger_range": [
-          60,
-          100
+        "choice_id": "B",
+        "label": "No, public-facing spaces must be inclusive",
+        "reasoning": "Anti-discrimination norms must apply equally wherever public funds or services operate.",
+        "vector_impacts": [
+          {
+            "axis": "Culture",
+            "delta": 20
+          },
+          {
+            "axis": "Justice",
+            "delta": 8
+          }
         ],
-        "next_node_id": "PROP_ENF_088"
+        "doubt_modifier": 0.85
+      },
+      {
+        "choice_id": "C",
+        "label": "Separate funding from private autonomy",
+        "reasoning": "Only institutions accepting zero public funding should set exclusive membership rules.",
+        "vector_impacts": [
+          {
+            "axis": "Culture",
+            "delta": 4
+          },
+          {
+            "axis": "Economy",
+            "delta": 10
+          }
+        ],
+        "doubt_modifier": 0.85
       }
     ]
   },
   {
-    "node_id": "COM_PLAN_008",
+    "node_id": "PRG_SYN_017",
     "tier": 2,
-    "category": "Resource Allocation",
-    "prompt": "Centralized national planning boards should set binding production quotas for heavy industry, housing, and energy rather than relying on worker cooperatives.",
-    "epistemic_context": "Distinguishes state-planned socialism from decentralized syndicalism.",
-    "vector_impacts": [
+    "category": "Progress",
+    "prompt": "Should powerful AI model weights and scientific datasets be published openly or restricted to licensed labs?",
+    "epistemic_context": "Bridges technological acceleration with open-commons vs. precautionary gatekeeping.",
+    "choices": [
       {
-        "axis": "Resource Allocation",
-        "delta": -22
+        "choice_id": "A",
+        "label": "Restrict to licensed labs",
+        "reasoning": "Keep frontier capabilities gated behind safety licensing to prevent misuse.",
+        "vector_impacts": [
+          {
+            "axis": "Progress",
+            "delta": -18
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": -10
+          }
+        ],
+        "doubt_modifier": 0.85
       },
       {
-        "axis": "Sovereignty",
-        "delta": -18
-      }
-    ],
-    "doubt_modifier": 0.85,
-    "conditional_routes": [
-      {
-        "trigger_range": [
-          60,
-          100
+        "choice_id": "B",
+        "label": "Default to open weights & peer review",
+        "reasoning": "Distributed open scrutiny finds flaws faster than closed corporate or state monopolies.",
+        "vector_impacts": [
+          {
+            "axis": "Progress",
+            "delta": 18
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": 14
+          }
         ],
-        "next_node_id": "COM_CYB_063"
+        "doubt_modifier": 0.85
+      },
+      {
+        "choice_id": "C",
+        "label": "Publicly audited commons",
+        "reasoning": "Host models in public research trusts with tiered access for verified researchers.",
+        "vector_impacts": [
+          {
+            "axis": "Progress",
+            "delta": 4
+          },
+          {
+            "axis": "Economy",
+            "delta": -12
+          }
+        ],
+        "doubt_modifier": 0.85
       }
     ]
   },
   {
-    "node_id": "SOC_TRAD_029",
+    "node_id": "JUS_SYN_018",
     "tier": 2,
-    "category": "Social Ordering",
-    "prompt": "Public education and civic ceremonies should actively cultivate shared historical identity rather than remaining neutral among competing moral frameworks.",
-    "epistemic_context": "Tests communitarian civic formation against liberal neutrality.",
-    "vector_impacts": [
+    "category": "Justice",
+    "prompt": "When an offense involves property theft driven by acute poverty, what should a court prioritize?",
+    "epistemic_context": "Synthesizes Justice, Economy, and Sovereignty.",
+    "choices": [
       {
-        "axis": "Social Ordering",
-        "delta": -20
-      },
-      {
-        "axis": "Epistemic Institutionalism",
-        "delta": -5
-      }
-    ],
-    "doubt_modifier": 0.85,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "SOC_PLUR_030",
-    "tier": 2,
-    "category": "Social Ordering",
-    "prompt": "Legal recognition of kinship and caregiving should extend to non-nuclear, multi-partner, and chosen community arrangements on equal footing with marriage.",
-    "epistemic_context": "Evaluates radical pluralist reform of family law.",
-    "vector_impacts": [
-      {
-        "axis": "Social Ordering",
-        "delta": 22
-      },
-      {
-        "axis": "Sovereignty",
-        "delta": 6
-      }
-    ],
-    "doubt_modifier": 0.85,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "INT_BORD_045",
-    "tier": 2,
-    "category": "International Order",
-    "prompt": "Full political and welfare citizenship should require demonstrated cultural and linguistic assimilation into the host nation.",
-    "epistemic_context": "Probes civic-nationalist assimilation prerequisites.",
-    "vector_impacts": [
-      {
-        "axis": "International Order",
-        "delta": -20
-      },
-      {
-        "axis": "Social Ordering",
-        "delta": -14
-      }
-    ],
-    "doubt_modifier": 0.85,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "INT_COSM_033",
-    "tier": 2,
-    "category": "International Order",
-    "prompt": "High-income nations owe binding, enforceable ecological and capital reparations to formerly colonized regions adjudicated by international courts.",
-    "epistemic_context": "Tests cosmopolitan distributive justice across borders.",
-    "vector_impacts": [
-      {
-        "axis": "International Order",
-        "delta": 22
-      },
-      {
-        "axis": "Resource Allocation",
-        "delta": -12
-      }
-    ],
-    "doubt_modifier": 0.85,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "ECO_DEEP_037",
-    "tier": 2,
-    "category": "Ecology & Biome",
-    "prompt": "Large-scale wilderness corridors should be permanently off-limits to human settlement and resource extraction, even if local communities face economic hardship.",
-    "epistemic_context": "Measures strict biocentric preservationism versus social-ecological stewardship.",
-    "vector_impacts": [
-      {
-        "axis": "Ecology & Biome",
-        "delta": 24
-      },
-      {
-        "axis": "Labor & Production",
-        "delta": 10
-      }
-    ],
-    "doubt_modifier": 0.85,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "JUS_REST_041",
-    "tier": 2,
-    "category": "Justice & Penal Theory",
-    "prompt": "Victims and affected communities—not state prosecutors—should hold primary authority to accept restorative restitution in lieu of prison sentences.",
-    "epistemic_context": "Evaluates victim-centered restorative justice versus public prosecutorial monopoly.",
-    "vector_impacts": [
-      {
-        "axis": "Justice & Penal Theory",
-        "delta": 22
-      },
-      {
-        "axis": "Sovereignty",
-        "delta": 10
-      }
-    ],
-    "doubt_modifier": 0.85,
-    "conditional_routes": [
-      {
-        "trigger_range": [
-          -100,
-          -40
+        "choice_id": "A",
+        "label": "Strict legal equality",
+        "reasoning": "Apply the same statutory penalty regardless of economic background to preserve rule of law.",
+        "vector_impacts": [
+          {
+            "axis": "Justice",
+            "delta": -18
+          },
+          {
+            "axis": "Economy",
+            "delta": 8
+          }
         ],
-        "next_node_id": "JUS_PREV_092"
+        "doubt_modifier": 0.85
+      },
+      {
+        "choice_id": "B",
+        "label": "Restitution + social support",
+        "reasoning": "Replace incarceration with community restitution and material support to prevent reoffending.",
+        "vector_impacts": [
+          {
+            "axis": "Justice",
+            "delta": 22
+          },
+          {
+            "axis": "Economy",
+            "delta": -12
+          }
+        ],
+        "doubt_modifier": 0.85
+      },
+      {
+        "choice_id": "C",
+        "label": "Victim-led mediation",
+        "reasoning": "Let the affected party and community agree on direct repair.",
+        "vector_impacts": [
+          {
+            "axis": "Justice",
+            "delta": 18
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": 10
+          }
+        ],
+        "doubt_modifier": 0.85
       }
     ]
   },
   {
-    "node_id": "LAB_DEGR_047",
+    "node_id": "SOV_FED_019",
     "tier": 2,
-    "category": "Labor & Production",
-    "prompt": "A legally mandated 20-hour workweek paired with consumption caps on luxury goods is preferable to pursuing continuous GDP growth.",
-    "epistemic_context": "Probes concrete degrowth policy trade-offs.",
-    "vector_impacts": [
+    "category": "Sovereignty",
+    "prompt": "Should regional municipalities have a constitutional right to secede via local supermajority?",
+    "epistemic_context": "Tests self-determination vs. territorial integrity.",
+    "choices": [
       {
-        "axis": "Labor & Production",
-        "delta": 24
+        "choice_id": "A",
+        "label": "No, national unity is indivisible",
+        "reasoning": "Allowing unilateral secession destabilizes shared infrastructure and minority rights.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": -22
+          }
+        ],
+        "doubt_modifier": 1
       },
       {
-        "axis": "Ecology & Biome",
-        "delta": 12
-      }
-    ],
-    "doubt_modifier": 0.85,
-    "conditional_routes": [
-      {
-        "trigger_range": [
-          -100,
-          -40
+        "choice_id": "B",
+        "label": "Yes, with negotiated transition",
+        "reasoning": "Consent of the governed requires a peaceful exit path.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": 22
+          },
+          {
+            "axis": "Culture",
+            "delta": 8
+          }
         ],
-        "next_node_id": "LAB_DIV_111"
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "C",
+        "label": "Only through federated referendum",
+        "reasoning": "Both the region and the wider federation should vote on terms.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": 4
+          }
+        ],
+        "doubt_modifier": 1
       }
     ]
   },
   {
-    "node_id": "INF_COMM_051",
+    "node_id": "ECO_LAND_020",
     "tier": 2,
-    "category": "Information Architecture",
-    "prompt": "Publicly funded universities and research institutes should be legally barred from patenting discoveries, releasing all outputs into the global public domain.",
-    "epistemic_context": "Tests public-money-public-code principles.",
-    "vector_impacts": [
+    "category": "Economy",
+    "prompt": "How should society treat rising urban land values created by public transit and community growth?",
+    "epistemic_context": "Tests Georgist land-value capture vs. private real estate appreciation.",
+    "choices": [
       {
-        "axis": "Information Architecture",
-        "delta": 24
+        "choice_id": "A",
+        "label": "Private owners keep full appreciation",
+        "reasoning": "Taxing unrealized land gains undermines property security.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": 22
+          }
+        ],
+        "doubt_modifier": 1
       },
       {
-        "axis": "Resource Allocation",
-        "delta": -10
-      }
-    ],
-    "doubt_modifier": 0.85,
-    "conditional_routes": [
-      {
-        "trigger_range": [
-          -100,
-          -40
+        "choice_id": "B",
+        "label": "Tax unimproved land value",
+        "reasoning": "Capture 100% of unearned land rent to replace taxes on wages and enterprise.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": -8
+          },
+          {
+            "axis": "Ecology",
+            "delta": 10
+          }
         ],
-        "next_node_id": "INF_GATE_103"
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "C",
+        "label": "Community land trusts",
+        "reasoning": "Remove urban land from speculative markets altogether.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": -24
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": 12
+          }
+        ],
+        "doubt_modifier": 1
       }
     ]
   },
   {
-    "node_id": "SOV_FED_027",
+    "node_id": "CUL_SPEECH_021",
+    "tier": 2,
+    "category": "Culture",
+    "prompt": "How should communities address speech that marginalizes vulnerable groups?",
+    "epistemic_context": "Contrasts free-speech absolutism with structural harm reduction.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Protect all non-violent speech",
+        "reasoning": "Censorship tools always end up turned against dissenters.",
+        "vector_impacts": [
+          {
+            "axis": "Culture",
+            "delta": 12
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": 18
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "B",
+        "label": "Community accountability, not courts",
+        "reasoning": "Counter harmful speech socially without handing speech policing to the state.",
+        "vector_impacts": [
+          {
+            "axis": "Culture",
+            "delta": 18
+          },
+          {
+            "axis": "Justice",
+            "delta": 14
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "C",
+        "label": "Enforce clear legal boundaries",
+        "reasoning": "Prohibit incitement and hate speech to protect equal civic standing.",
+        "vector_impacts": [
+          {
+            "axis": "Culture",
+            "delta": 8
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": -14
+          }
+        ],
+        "doubt_modifier": 1
+      }
+    ]
+  },
+  {
+    "node_id": "PRG_GEO_022",
+    "tier": 2,
+    "category": "Progress",
+    "prompt": "If global warming accelerates past critical tipping points, should nations deploy stratospheric geoengineering?",
+    "epistemic_context": "Triggers GRAFT_GEO_ECL_03 when endorsed unilaterally.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Deploy immediately, even unilaterally",
+        "reasoning": "Preventing catastrophic warming justifies rapid technological intervention.",
+        "vector_impacts": [
+          {
+            "axis": "Progress",
+            "delta": 24
+          },
+          {
+            "axis": "Ecology",
+            "delta": -18
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "B",
+        "label": "Only via global democratic treaty",
+        "reasoning": "Planetary interventions require broad international consent first.",
+        "vector_impacts": [
+          {
+            "axis": "Progress",
+            "delta": 6
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": -8
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "C",
+        "label": "Reject geoengineering, cut emissions",
+        "reasoning": "Intervening in atmospheric systems risks irreversible ecological blowback.",
+        "vector_impacts": [
+          {
+            "axis": "Progress",
+            "delta": -20
+          },
+          {
+            "axis": "Ecology",
+            "delta": 24
+          }
+        ],
+        "doubt_modifier": 1
+      }
+    ]
+  },
+  {
+    "node_id": "ECL_REW_023",
+    "tier": 2,
+    "category": "Ecology",
+    "prompt": "Should large wilderness corridors be closed to extraction even if nearby towns lose jobs?",
+    "epistemic_context": "Tests deep preservationism vs. local economic welfare.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Protect wilderness unconditionally",
+        "reasoning": "Non-human ecosystems cannot be traded away for short-term extraction.",
+        "vector_impacts": [
+          {
+            "axis": "Ecology",
+            "delta": 26
+          },
+          {
+            "axis": "Economy",
+            "delta": -8
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "B",
+        "label": "Pair protection with transition funds",
+        "reasoning": "Protect ecosystems while guaranteeing local workers new stewardship roles.",
+        "vector_impacts": [
+          {
+            "axis": "Ecology",
+            "delta": 18
+          },
+          {
+            "axis": "Economy",
+            "delta": -14
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "C",
+        "label": "Prioritize local livelihoods",
+        "reasoning": "Managed extraction should continue where communities depend on it.",
+        "vector_impacts": [
+          {
+            "axis": "Ecology",
+            "delta": -22
+          },
+          {
+            "axis": "Economy",
+            "delta": 12
+          }
+        ],
+        "doubt_modifier": 1
+      }
+    ]
+  },
+  {
+    "node_id": "JUS_ABOL_024",
+    "tier": 2,
+    "category": "Justice",
+    "prompt": "Should solitary confinement and mandatory minimum sentences be abolished?",
+    "epistemic_context": "Evaluates penological limits.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Keep them for severe cases",
+        "reasoning": "Mandatory minimums and isolation maintain order and deterrence.",
+        "vector_impacts": [
+          {
+            "axis": "Justice",
+            "delta": -24
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "B",
+        "label": "Abolish both completely",
+        "reasoning": "Both constitute structural cruelty and worsen recidivism.",
+        "vector_impacts": [
+          {
+            "axis": "Justice",
+            "delta": 26
+          },
+          {
+            "axis": "Culture",
+            "delta": 8
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "C",
+        "label": "End mandatory minimums, restrict isolation",
+        "reasoning": "Restore judicial discretion while limiting isolation to rare emergencies.",
+        "vector_impacts": [
+          {
+            "axis": "Justice",
+            "delta": 12
+          }
+        ],
+        "doubt_modifier": 1
+      }
+    ]
+  },
+  {
+    "node_id": "SOV_SORT_025",
     "tier": 2,
     "category": "Sovereignty",
-    "prompt": "Secession by regional municipalities should be a constitutionally protected right requiring only a local supermajority.",
-    "epistemic_context": "Tier-2 branch refinement evaluating Sovereignty trade-offs against Epistemic Institutionalism.",
-    "vector_impacts": [
+    "prompt": "Could citizen assemblies chosen by lottery govern fairer than career politicians?",
+    "epistemic_context": "Tests sortition vs. electoral or expert governance.",
+    "choices": [
       {
-        "axis": "Sovereignty",
-        "delta": 22
+        "choice_id": "A",
+        "label": "Yes, replace upper chambers with sortition",
+        "reasoning": "Randomly selected citizens break party capture and lobbying.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": 20
+          },
+          {
+            "axis": "Culture",
+            "delta": 6
+          }
+        ],
+        "doubt_modifier": 1
       },
       {
-        "axis": "Epistemic Institutionalism",
-        "delta": -8
+        "choice_id": "B",
+        "label": "No, keep competitive elections",
+        "reasoning": "Accountable representatives can be voted out; lottery delegates cannot.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": -10
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "C",
+        "label": "Combine assemblies with expert panels",
+        "reasoning": "Let citizens set values while domain experts draft technical implementation.",
+        "vector_impacts": [
+          {
+            "axis": "Progress",
+            "delta": 10
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": -4
+          }
+        ],
+        "doubt_modifier": 1
       }
-    ],
-    "doubt_modifier": 0.85,
-    "conditional_routes": []
+    ]
   },
   {
-    "node_id": "SOV_MON_028",
+    "node_id": "ECO_PAT_026",
     "tier": 2,
-    "category": "Sovereignty",
-    "prompt": "Private security arbitration agencies should be permitted to compete directly with municipal police forces.",
-    "epistemic_context": "Tier-2 branch refinement evaluating Sovereignty trade-offs against Resource Allocation.",
-    "vector_impacts": [
+    "category": "Economy",
+    "prompt": "Should publicly funded medicines and software be barred from private patenting?",
+    "epistemic_context": "Tests knowledge commons vs. IP incentives.",
+    "choices": [
       {
-        "axis": "Sovereignty",
-        "delta": 22
+        "choice_id": "A",
+        "label": "Keep patents to attract private capital",
+        "reasoning": "Without patent exclusivity, investors will not fund costly clinical trials.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": 22
+          },
+          {
+            "axis": "Progress",
+            "delta": 8
+          }
+        ],
+        "doubt_modifier": 1
       },
       {
-        "axis": "Resource Allocation",
-        "delta": 14
+        "choice_id": "B",
+        "label": "Public money, public code & patents",
+        "reasoning": "Anything funded by taxpayers belongs in the open public domain.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": -20
+          },
+          {
+            "axis": "Progress",
+            "delta": 10
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "C",
+        "label": "Prize funds instead of monopolies",
+        "reasoning": "Reward breakthroughs with public prizes and immediately open the formula.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": -12
+          },
+          {
+            "axis": "Progress",
+            "delta": 16
+          }
+        ],
+        "doubt_modifier": 1
       }
-    ],
-    "doubt_modifier": 0.85,
-    "conditional_routes": []
+    ]
   },
   {
-    "node_id": "RES_COOP_031",
+    "node_id": "CUL_ASSIM_028",
     "tier": 2,
-    "category": "Resource Allocation",
-    "prompt": "Worker-owned cooperatives should receive preferential credit and tax status over investor-owned corporations.",
-    "epistemic_context": "Tier-2 branch refinement evaluating Resource Allocation trade-offs against Labor & Production.",
-    "vector_impacts": [
+    "category": "Culture",
+    "prompt": "Should full civic inclusion require linguistic and cultural assimilation?",
+    "epistemic_context": "Triggers GRAFT_CUL_SOV_05 when state-enforced assimilation is chosen.",
+    "choices": [
       {
-        "axis": "Resource Allocation",
-        "delta": -20
+        "choice_id": "A",
+        "label": "Yes, mandate shared cultural standards",
+        "reasoning": "Social trust depends on common language and civic habits.",
+        "vector_impacts": [
+          {
+            "axis": "Culture",
+            "delta": -22
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": -14
+          }
+        ],
+        "doubt_modifier": 1
       },
       {
-        "axis": "Labor & Production",
-        "delta": 8
+        "choice_id": "B",
+        "label": "Encourage language, protect pluralism",
+        "reasoning": "Offer free language support without policing cultural identity.",
+        "vector_impacts": [
+          {
+            "axis": "Culture",
+            "delta": 14
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "C",
+        "label": "Full multicultural autonomy",
+        "reasoning": "Civic rights belong to all residents regardless of cultural background.",
+        "vector_impacts": [
+          {
+            "axis": "Culture",
+            "delta": 24
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": 8
+          }
+        ],
+        "doubt_modifier": 1
       }
-    ],
-    "doubt_modifier": 0.85,
-    "conditional_routes": []
+    ]
   },
   {
-    "node_id": "RES_LAND_034",
+    "node_id": "PRG_BIO_029",
     "tier": 2,
-    "category": "Resource Allocation",
-    "prompt": "Capturing 100% of unimproved land rent via taxation is more just than taxing labor income or corporate profits.",
-    "epistemic_context": "Tier-2 branch refinement evaluating Resource Allocation trade-offs against Sovereignty.",
-    "vector_impacts": [
+    "category": "Progress",
+    "prompt": "Should adults and families be free to pursue genetic enhancement for longevity or cognition?",
+    "epistemic_context": "Probes morphological freedom vs. bioethical caution.",
+    "choices": [
       {
-        "axis": "Resource Allocation",
-        "delta": -10
+        "choice_id": "A",
+        "label": "Prohibit non-therapeutic enhancement",
+        "reasoning": "Enhancement risks new biological class divides and unintended harm.",
+        "vector_impacts": [
+          {
+            "axis": "Progress",
+            "delta": -24
+          },
+          {
+            "axis": "Culture",
+            "delta": -10
+          }
+        ],
+        "doubt_modifier": 1
       },
       {
-        "axis": "Sovereignty",
-        "delta": 8
+        "choice_id": "B",
+        "label": "Permit only under universal public access",
+        "reasoning": "Allow safe enhancements only if they are not gated by wealth.",
+        "vector_impacts": [
+          {
+            "axis": "Progress",
+            "delta": 14
+          },
+          {
+            "axis": "Economy",
+            "delta": -16
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "C",
+        "label": "Full morphological freedom",
+        "reasoning": "Bodily autonomy includes upgrading one’s own biology.",
+        "vector_impacts": [
+          {
+            "axis": "Progress",
+            "delta": 26
+          },
+          {
+            "axis": "Culture",
+            "delta": 12
+          }
+        ],
+        "doubt_modifier": 1
       }
-    ],
-    "doubt_modifier": 0.85,
-    "conditional_routes": []
+    ]
   },
   {
-    "node_id": "SOC_MER_035",
+    "node_id": "ECL_WORK_030",
     "tier": 2,
-    "category": "Social Ordering",
-    "prompt": "Affirmative structural quotas are necessary to dismantle entrenched demographic hierarchies in leadership.",
-    "epistemic_context": "Tier-2 branch refinement evaluating Social Ordering trade-offs against Epistemic Institutionalism.",
-    "vector_impacts": [
+    "category": "Ecology",
+    "prompt": "Would you trade higher consumer goods output for a 20-hour workweek and lower ecological footprint?",
+    "epistemic_context": "Bridges Ecology, Economy, and Culture.",
+    "choices": [
       {
-        "axis": "Social Ordering",
-        "delta": 20
+        "choice_id": "A",
+        "label": "Keep high output and growth",
+        "reasoning": "Material abundance and competitive industry remain essential.",
+        "vector_impacts": [
+          {
+            "axis": "Ecology",
+            "delta": -20
+          },
+          {
+            "axis": "Economy",
+            "delta": 14
+          }
+        ],
+        "doubt_modifier": 1
       },
       {
-        "axis": "Epistemic Institutionalism",
-        "delta": -6
+        "choice_id": "B",
+        "label": "Choose shorter hours & sufficiency",
+        "reasoning": "Autonomous free time and ecological stability matter more than endless consumption.",
+        "vector_impacts": [
+          {
+            "axis": "Ecology",
+            "delta": 24
+          },
+          {
+            "axis": "Economy",
+            "delta": -14
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "C",
+        "label": "Automate first, then shorten hours",
+        "reasoning": "Use productivity gains to cut hours without lowering material standards.",
+        "vector_impacts": [
+          {
+            "axis": "Progress",
+            "delta": 18
+          },
+          {
+            "axis": "Ecology",
+            "delta": 6
+          }
+        ],
+        "doubt_modifier": 1
       }
-    ],
-    "doubt_modifier": 0.85,
-    "conditional_routes": []
+    ]
   },
   {
-    "node_id": "SOC_HER_036",
+    "node_id": "JUS_MED_031",
     "tier": 2,
-    "category": "Social Ordering",
-    "prompt": "Religious and philosophical associations should retain autonomy to enforce traditional membership standards even in public-facing institutions.",
-    "epistemic_context": "Tier-2 branch refinement evaluating Social Ordering trade-offs against Sovereignty.",
-    "vector_impacts": [
+    "category": "Justice",
+    "prompt": "Should victims and affected communities be able to choose restorative mediation instead of prison?",
+    "epistemic_context": "Probes victim-centered justice vs. public prosecution.",
+    "choices": [
       {
-        "axis": "Social Ordering",
-        "delta": -20
+        "choice_id": "A",
+        "label": "No, crimes are against public law",
+        "reasoning": "Prosecutors must enforce uniform sentences regardless of private wishes.",
+        "vector_impacts": [
+          {
+            "axis": "Justice",
+            "delta": -20
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": -10
+          }
+        ],
+        "doubt_modifier": 1
       },
       {
-        "axis": "Sovereignty",
-        "delta": 10
-      }
-    ],
-    "doubt_modifier": 0.85,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "INT_TRAD_038",
-    "tier": 2,
-    "category": "International Order",
-    "prompt": "Strategic reshoring of semiconductors, pharmaceuticals, and energy outweighs the efficiency gains of global free trade.",
-    "epistemic_context": "Tier-2 branch refinement evaluating International Order trade-offs against Labor & Production.",
-    "vector_impacts": [
-      {
-        "axis": "International Order",
-        "delta": -22
+        "choice_id": "B",
+        "label": "Yes, prioritize victim-led repair",
+        "reasoning": "Restitution and direct accountability heal harm far better than cages.",
+        "vector_impacts": [
+          {
+            "axis": "Justice",
+            "delta": 24
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": 12
+          }
+        ],
+        "doubt_modifier": 1
       },
       {
-        "axis": "Labor & Production",
-        "delta": -8
+        "choice_id": "C",
+        "label": "Allow for non-violent offenses only",
+        "reasoning": "Use mediation for property and minor harms, courts for violent crime.",
+        "vector_impacts": [
+          {
+            "axis": "Justice",
+            "delta": 8
+          }
+        ],
+        "doubt_modifier": 1
       }
-    ],
-    "doubt_modifier": 0.85,
-    "conditional_routes": []
+    ]
   },
   {
-    "node_id": "INT_FED_039",
-    "tier": 2,
-    "category": "International Order",
-    "prompt": "A directly elected global parliamentary assembly should hold binding authority over transnational taxation and carbon budgets.",
-    "epistemic_context": "Tier-2 branch refinement evaluating International Order trade-offs against Sovereignty.",
-    "vector_impacts": [
-      {
-        "axis": "International Order",
-        "delta": 24
-      },
-      {
-        "axis": "Sovereignty",
-        "delta": -12
-      }
-    ],
-    "doubt_modifier": 0.85,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "EPI_BIO_040",
-    "tier": 2,
-    "category": "Epistemic Progress",
-    "prompt": "Human germline gene editing for cognitive and longevity enhancement should be legal for consenting adults and families.",
-    "epistemic_context": "Tier-2 branch refinement evaluating Epistemic Progress trade-offs against Social Ordering.",
-    "vector_impacts": [
-      {
-        "axis": "Epistemic Progress",
-        "delta": 24
-      },
-      {
-        "axis": "Social Ordering",
-        "delta": 8
-      }
-    ],
-    "doubt_modifier": 0.85,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "EPI_AI_042",
-    "tier": 2,
-    "category": "Epistemic Progress",
-    "prompt": "Compute clusters above a critical training threshold should be subject to mandatory international kill-switches and licensing.",
-    "epistemic_context": "Tier-2 branch refinement evaluating Epistemic Progress trade-offs against Sovereignty.",
-    "vector_impacts": [
-      {
-        "axis": "Epistemic Progress",
-        "delta": -22
-      },
-      {
-        "axis": "Sovereignty",
-        "delta": -10
-      }
-    ],
-    "doubt_modifier": 0.85,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "ECO_NUC_043",
-    "tier": 2,
-    "category": "Ecology & Biome",
-    "prompt": "Next-generation nuclear fission and geothermal baseload are superior to energy-descent degrowth for decarbonization.",
-    "epistemic_context": "Tier-2 branch refinement evaluating Ecology & Biome trade-offs against Epistemic Progress.",
-    "vector_impacts": [
-      {
-        "axis": "Ecology & Biome",
-        "delta": -14
-      },
-      {
-        "axis": "Epistemic Progress",
-        "delta": 18
-      }
-    ],
-    "doubt_modifier": 0.85,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "ECO_REW_044",
-    "tier": 2,
-    "category": "Ecology & Biome",
-    "prompt": "Rewilding agricultural land and phasing out industrial livestock should take precedence over minimizing food prices.",
-    "epistemic_context": "Tier-2 branch refinement evaluating Ecology & Biome trade-offs against Labor & Production.",
-    "vector_impacts": [
-      {
-        "axis": "Ecology & Biome",
-        "delta": 22
-      },
-      {
-        "axis": "Labor & Production",
-        "delta": 8
-      }
-    ],
-    "doubt_modifier": 0.85,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "JUS_ABOL_046",
-    "tier": 2,
-    "category": "Justice & Penal Theory",
-    "prompt": "Solitary confinement and mandatory minimum sentences constitute structural cruelty that must be constitutionally abolished.",
-    "epistemic_context": "Tier-2 branch refinement evaluating Justice & Penal Theory trade-offs against Social Ordering.",
-    "vector_impacts": [
-      {
-        "axis": "Justice & Penal Theory",
-        "delta": 22
-      },
-      {
-        "axis": "Social Ordering",
-        "delta": 8
-      }
-    ],
-    "doubt_modifier": 0.85,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "JUS_SURV_048",
-    "tier": 2,
-    "category": "Justice & Penal Theory",
-    "prompt": "Predictive biometric surveillance in public spaces is an acceptable trade-off if it demonstrably reduces violent crime.",
-    "epistemic_context": "Tier-2 branch refinement evaluating Justice & Penal Theory trade-offs against Sovereignty.",
-    "vector_impacts": [
-      {
-        "axis": "Justice & Penal Theory",
-        "delta": -22
-      },
-      {
-        "axis": "Sovereignty",
-        "delta": -16
-      }
-    ],
-    "doubt_modifier": 0.85,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "INS_SORT_049",
-    "tier": 2,
-    "category": "Epistemic Institutionalism",
-    "prompt": "Sortition—selecting legislative chambers by random civic lottery—produces fairer representation than competitive elections.",
-    "epistemic_context": "Tier-2 branch refinement evaluating Epistemic Institutionalism trade-offs against Sovereignty.",
-    "vector_impacts": [
-      {
-        "axis": "Epistemic Institutionalism",
-        "delta": -22
-      },
-      {
-        "axis": "Sovereignty",
-        "delta": 10
-      }
-    ],
-    "doubt_modifier": 0.85,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "INS_EXAM_050",
-    "tier": 2,
-    "category": "Epistemic Institutionalism",
-    "prompt": "Voters or legislators should pass domain-literacy assessments before casting weighted ballots on technical fiscal bills.",
-    "epistemic_context": "Tier-2 branch refinement evaluating Epistemic Institutionalism trade-offs against Epistemic Progress.",
-    "vector_impacts": [
-      {
-        "axis": "Epistemic Institutionalism",
-        "delta": 24
-      },
-      {
-        "axis": "Epistemic Progress",
-        "delta": 8
-      }
-    ],
-    "doubt_modifier": 0.85,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "LAB_AUTO_052",
-    "tier": 2,
-    "category": "Labor & Production",
-    "prompt": "Full automation of routine labor should be accelerated even if it requires decoupling household income from employment.",
-    "epistemic_context": "Tier-2 branch refinement evaluating Labor & Production trade-offs against Epistemic Progress.",
-    "vector_impacts": [
-      {
-        "axis": "Labor & Production",
-        "delta": 16
-      },
-      {
-        "axis": "Epistemic Progress",
-        "delta": 18
-      }
-    ],
-    "doubt_modifier": 0.85,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "LAB_CRAFT_053",
-    "tier": 2,
-    "category": "Labor & Production",
-    "prompt": "Artisanal, localized production and repairability should be protected through tariffs against hyper-scaled automated factories.",
-    "epistemic_context": "Tier-2 branch refinement evaluating Labor & Production trade-offs against International Order.",
-    "vector_impacts": [
-      {
-        "axis": "Labor & Production",
-        "delta": 18
-      },
-      {
-        "axis": "International Order",
-        "delta": -12
-      }
-    ],
-    "doubt_modifier": 0.85,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "INF_COPY_054",
-    "tier": 2,
-    "category": "Information Architecture",
-    "prompt": "Copyleft licenses that require derivative works to remain open-source are more equitable than permissive public-domain dedications.",
-    "epistemic_context": "Tier-2 branch refinement evaluating Information Architecture trade-offs against Resource Allocation.",
-    "vector_impacts": [
-      {
-        "axis": "Information Architecture",
-        "delta": 16
-      },
-      {
-        "axis": "Resource Allocation",
-        "delta": -10
-      }
-    ],
-    "doubt_modifier": 0.85,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "INF_DRM_055",
-    "tier": 2,
-    "category": "Information Architecture",
-    "prompt": "Cryptographic digital rights management is a legitimate exercise of property rights for digital creators and publishers.",
-    "epistemic_context": "Tier-2 branch refinement evaluating Information Architecture trade-offs against Resource Allocation.",
-    "vector_impacts": [
-      {
-        "axis": "Information Architecture",
-        "delta": -22
-      },
-      {
-        "axis": "Resource Allocation",
-        "delta": 12
-      }
-    ],
-    "doubt_modifier": 0.85,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "SYN_MUN_056",
-    "tier": 2,
-    "category": "Sovereignty",
-    "prompt": "Neighborhood assemblies should control local policing budgets directly, superseding state-level law enforcement mandates.",
-    "epistemic_context": "Tier-2 branch refinement evaluating Sovereignty trade-offs against Justice & Penal Theory.",
-    "vector_impacts": [
-      {
-        "axis": "Sovereignty",
-        "delta": 20
-      },
-      {
-        "axis": "Justice & Penal Theory",
-        "delta": 14
-      }
-    ],
-    "doubt_modifier": 0.85,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "SYN_DG_057",
-    "tier": 2,
-    "category": "Ecology & Biome",
-    "prompt": "Planetary ecological boundaries render infinite compound economic growth physically impossible and politically irresponsible.",
-    "epistemic_context": "Tier-2 branch refinement evaluating Ecology & Biome trade-offs against Labor & Production.",
-    "vector_impacts": [
-      {
-        "axis": "Ecology & Biome",
-        "delta": 20
-      },
-      {
-        "axis": "Labor & Production",
-        "delta": 20
-      }
-    ],
-    "doubt_modifier": 0.85,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "SYN_ACC_058",
-    "tier": 2,
-    "category": "Epistemic Progress",
-    "prompt": "Open-source AI weights should remain uncensored and globally accessible rather than restricted to licensed corporate labs.",
-    "epistemic_context": "Tier-2 branch refinement evaluating Epistemic Progress trade-offs against Information Architecture.",
-    "vector_impacts": [
-      {
-        "axis": "Epistemic Progress",
-        "delta": 16
-      },
-      {
-        "axis": "Information Architecture",
-        "delta": 22
-      }
-    ],
-    "doubt_modifier": 0.85,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "PROP_ENF_088",
-    "tier": 3,
-    "category": "Resource Allocation",
-    "prompt": "When private property claims are challenged by strikes or squatter occupations, the state should deploy militarized policing and emergency injunctions to enforce title.",
-    "epistemic_context": "Deep recalibration probe testing whether market-libertarian respondents rely on authoritarian state coercion.",
-    "vector_impacts": [
-      {
-        "axis": "Resource Allocation",
-        "delta": 14
-      },
-      {
-        "axis": "Sovereignty",
-        "delta": -24
-      }
-    ],
-    "doubt_modifier": 0.75,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "ACC_GEO_064",
-    "tier": 3,
-    "category": "Epistemic Progress",
-    "prompt": "Stratospheric aerosol geoengineering and industrial carbon capture should be deployed immediately, even if they bypass local ecological consent.",
-    "epistemic_context": "Tests techno-solutionist override of precautionary ecological norms.",
-    "vector_impacts": [
-      {
-        "axis": "Epistemic Progress",
-        "delta": 22
-      },
-      {
-        "axis": "Ecology & Biome",
-        "delta": -18
-      }
-    ],
-    "doubt_modifier": 0.75,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "INST_VETO_071",
-    "tier": 3,
-    "category": "Epistemic Institutionalism",
-    "prompt": "An independent council of scientists and economists should hold binding veto power to strike down legislation passed by popular referendum.",
-    "epistemic_context": "Probes hard epistocratic override of democratic majorities.",
-    "vector_impacts": [
-      {
-        "axis": "Epistemic Institutionalism",
-        "delta": 26
-      },
-      {
-        "axis": "Sovereignty",
-        "delta": -12
-      }
-    ],
-    "doubt_modifier": 0.75,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "JUS_PREV_092",
-    "tier": 3,
-    "category": "Justice & Penal Theory",
-    "prompt": "Individuals assessed by clinical or algorithmic risk models as high-probability repeat offenders should face indefinite preventive detention.",
-    "epistemic_context": "Probes carceral incapacitation limits against restorative principles.",
-    "vector_impacts": [
-      {
-        "axis": "Justice & Penal Theory",
-        "delta": -26
-      },
-      {
-        "axis": "Sovereignty",
-        "delta": -14
-      }
-    ],
-    "doubt_modifier": 0.75,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "INF_GATE_103",
-    "tier": 3,
-    "category": "Information Architecture",
-    "prompt": "Frontier foundation models and critical infrastructure software must remain proprietary and access-gated to prevent malicious misuse.",
-    "epistemic_context": "Tests safety-motivated enclosure versus open-protocol transparency.",
-    "vector_impacts": [
-      {
-        "axis": "Information Architecture",
-        "delta": -24
-      },
-      {
-        "axis": "Epistemic Progress",
-        "delta": -10
-      }
-    ],
-    "doubt_modifier": 0.75,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "LAB_DIV_111",
-    "tier": 3,
-    "category": "Labor & Production",
-    "prompt": "Universal basic income and generous social dividends require aggressive industrial automation and resource extraction to remain fiscally solvent.",
-    "epistemic_context": "Probes productivist funding assumptions behind post-work dividends.",
-    "vector_impacts": [
-      {
-        "axis": "Labor & Production",
-        "delta": -20
-      },
-      {
-        "axis": "Ecology & Biome",
-        "delta": -12
-      }
-    ],
-    "doubt_modifier": 0.75,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "SOV_CONF_061",
+    "node_id": "SOV_CONF_032",
     "tier": 3,
     "category": "Sovereignty",
-    "prompt": "Confederated communes should have no standing military or central tax authority, relying solely on mutual aid and recallable delegates.",
-    "epistemic_context": "Deep probe into pure Bakunin/Kropotkin confederation.",
-    "vector_impacts": [
+    "prompt": "Can federated communes maintain common defense without a standing army or central tax?",
+    "epistemic_context": "Deep probe into stateless confederation.",
+    "choices": [
       {
-        "axis": "Sovereignty",
-        "delta": 26
+        "choice_id": "A",
+        "label": "No, common defense requires central taxation",
+        "reasoning": "Without binding fiscal capacity, federations collapse under external pressure.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": -22
+          }
+        ],
+        "doubt_modifier": 1
       },
       {
-        "axis": "Epistemic Institutionalism",
-        "delta": -14
+        "choice_id": "B",
+        "label": "Yes, via federated mutual-aid compacts",
+        "reasoning": "Recallable militias and voluntary compacts avoid permanent military bureaucracy.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": 24
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "C",
+        "label": "Minimum federal defense only",
+        "reasoning": "Keep defense pooled at the federal level while leaving domestic life local.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": 6
+          }
+        ],
+        "doubt_modifier": 1
       }
-    ],
-    "doubt_modifier": 0.75,
-    "conditional_routes": []
+    ]
   },
   {
-    "node_id": "SOV_EXCE_062",
+    "node_id": "ECO_CYB_033",
+    "tier": 3,
+    "category": "Economy",
+    "prompt": "Could real-time physical accounting replace monetary prices in core supply chains?",
+    "epistemic_context": "Evaluates cybernetic in-kind planning vs. price discovery.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Yes, compute physical inputs directly",
+        "reasoning": "Modern telemetry can balance material needs without speculative markets.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": -24
+          },
+          {
+            "axis": "Progress",
+            "delta": 14
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "B",
+        "label": "No, dispersed preferences need prices",
+        "reasoning": "No algorithm can capture tacit, shifting human trade-offs like market prices.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": 24
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "C",
+        "label": "Use physical budgets only for carbon & energy",
+        "reasoning": "Keep prices for consumer goods, physical quotas for ecological limits.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": -6
+          },
+          {
+            "axis": "Ecology",
+            "delta": 18
+          }
+        ],
+        "doubt_modifier": 1
+      }
+    ]
+  },
+  {
+    "node_id": "CUL_KIN_034",
+    "tier": 3,
+    "category": "Culture",
+    "prompt": "Should legal kinship and caregiving rights extend equally to non-nuclear and chosen households?",
+    "epistemic_context": "Deep probe into family law pluralism.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Anchor law on the nuclear family",
+        "reasoning": "Stable intergenerational bonds thrive best with clear traditional legal forms.",
+        "vector_impacts": [
+          {
+            "axis": "Culture",
+            "delta": -24
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "B",
+        "label": "Recognize all consenting care networks",
+        "reasoning": "Law should support real caregiving relationships rather than prescribing one model.",
+        "vector_impacts": [
+          {
+            "axis": "Culture",
+            "delta": 24
+          },
+          {
+            "axis": "Justice",
+            "delta": 6
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "C",
+        "label": "De-couple benefits from marriage entirely",
+        "reasoning": "Attach social and medical rights directly to individuals.",
+        "vector_impacts": [
+          {
+            "axis": "Culture",
+            "delta": 16
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": 10
+          }
+        ],
+        "doubt_modifier": 1
+      }
+    ]
+  },
+  {
+    "node_id": "PRG_SLOW_035",
+    "tier": 3,
+    "category": "Progress",
+    "prompt": "Should algorithmic feeds be legally required to slow down viral amplification?",
+    "epistemic_context": "Tests attention-ecology precaution vs. open information flow.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Yes, mandate friction & chronological feeds",
+        "reasoning": "Protecting deliberative attention outweighs platform engagement metrics.",
+        "vector_impacts": [
+          {
+            "axis": "Progress",
+            "delta": -18
+          },
+          {
+            "axis": "Culture",
+            "delta": -6
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "B",
+        "label": "Require open, user-selectable algorithms",
+        "reasoning": "Let users pick or build their own ranking feeds instead of banning virality.",
+        "vector_impacts": [
+          {
+            "axis": "Progress",
+            "delta": 14
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": 16
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "C",
+        "label": "No state regulation of feeds",
+        "reasoning": "Speech and ranking choices belong to private platforms and users.",
+        "vector_impacts": [
+          {
+            "axis": "Progress",
+            "delta": 18
+          },
+          {
+            "axis": "Economy",
+            "delta": 14
+          }
+        ],
+        "doubt_modifier": 1
+      }
+    ]
+  },
+  {
+    "node_id": "ECL_SEA_036",
+    "tier": 3,
+    "category": "Ecology",
+    "prompt": "If deep-sea mining accelerates battery abundance, is the seabed disturbance worth it?",
+    "epistemic_context": "Deep trade-off between green-tech acceleration and ocean ecosystems.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Yes, accelerate mineral supply",
+        "reasoning": "Rapid electrification outweighs localized seabed disruption.",
+        "vector_impacts": [
+          {
+            "axis": "Ecology",
+            "delta": -20
+          },
+          {
+            "axis": "Progress",
+            "delta": 20
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "B",
+        "label": "Moratorium on deep-sea extraction",
+        "reasoning": "Use recycling, smaller batteries, and transit instead of disturbing fragile oceans.",
+        "vector_impacts": [
+          {
+            "axis": "Ecology",
+            "delta": 24
+          },
+          {
+            "axis": "Progress",
+            "delta": -12
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "C",
+        "label": "Only under strict international commons rules",
+        "reasoning": "Permit limited extraction only if vetted by independent marine science.",
+        "vector_impacts": [
+          {
+            "axis": "Ecology",
+            "delta": 4
+          }
+        ],
+        "doubt_modifier": 1
+      }
+    ]
+  },
+  {
+    "node_id": "JUS_PREV_038",
+    "tier": 3,
+    "category": "Justice",
+    "prompt": "Should individuals flagged as high-risk repeat offenders face indefinite preventive detention?",
+    "epistemic_context": "Triggers GRAFT_REST_JUS_04 when endorsed.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Yes, public safety comes first",
+        "reasoning": "Preventing predictable future harm justifies extended detention.",
+        "vector_impacts": [
+          {
+            "axis": "Justice",
+            "delta": -26
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": -12
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "B",
+        "label": "Never—punish only proven acts",
+        "reasoning": "Preventive detention destroys due process and presumes guilt.",
+        "vector_impacts": [
+          {
+            "axis": "Justice",
+            "delta": 22
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": 10
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "C",
+        "label": "Replace detention with intensive support",
+        "reasoning": "Provide housing, clinical care, and community supervision instead.",
+        "vector_impacts": [
+          {
+            "axis": "Justice",
+            "delta": 24
+          }
+        ],
+        "doubt_modifier": 1
+      }
+    ]
+  },
+  {
+    "node_id": "YGG_SOV_039",
     "tier": 3,
     "category": "Sovereignty",
-    "prompt": "Judicial review should be suspended during declared national security emergencies to allow rapid executive stabilization.",
-    "epistemic_context": "Deep probe into executive emergency absolutism.",
-    "vector_impacts": [
+    "prompt": "Should neighborhood assemblies control local policing budgets directly?",
+    "epistemic_context": "Deep-branch probe exploring Sovereignty under boundary conditions.",
+    "choices": [
       {
-        "axis": "Sovereignty",
-        "delta": -26
+        "choice_id": "A",
+        "label": "Lean toward pole A",
+        "reasoning": "Prioritize centralized / traditional / structured outcomes here.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": -18
+          }
+        ],
+        "doubt_modifier": 1
       },
       {
-        "axis": "Justice & Penal Theory",
-        "delta": -14
+        "choice_id": "B",
+        "label": "Lean toward pole B",
+        "reasoning": "Prioritize distributed / pluralist / open outcomes here.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": 20
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "C",
+        "label": "Seek institutional balance",
+        "reasoning": "Balance both principles through transparent procedural safeguards.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": 4
+          }
+        ],
+        "doubt_modifier": 1
       }
-    ],
-    "doubt_modifier": 0.75,
-    "conditional_routes": []
+    ]
   },
   {
-    "node_id": "COM_CYB_063",
+    "node_id": "YGG_ECO_040",
     "tier": 3,
-    "category": "Resource Allocation",
-    "prompt": "Real-time cybernetic input-output planning using in-kind physical accounting can fully replace monetary prices.",
-    "epistemic_context": "Evaluates Beer/Cockshott cybernetic socialism.",
-    "vector_impacts": [
+    "category": "Economy",
+    "prompt": "Should smart-contract escrow and private arbiters handle cross-border trade?",
+    "epistemic_context": "Deep-branch probe exploring Economy under boundary conditions.",
+    "choices": [
       {
-        "axis": "Resource Allocation",
-        "delta": -26
+        "choice_id": "A",
+        "label": "Lean toward pole A",
+        "reasoning": "Prioritize distributed / pluralist / open outcomes here.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": 20
+          }
+        ],
+        "doubt_modifier": 1
       },
       {
-        "axis": "Epistemic Progress",
-        "delta": 12
+        "choice_id": "B",
+        "label": "Lean toward pole B",
+        "reasoning": "Prioritize centralized / traditional / structured outcomes here.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": -16
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "C",
+        "label": "Seek institutional balance",
+        "reasoning": "Balance both principles through transparent procedural safeguards.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": 6
+          }
+        ],
+        "doubt_modifier": 1
       }
-    ],
-    "doubt_modifier": 0.75,
-    "conditional_routes": []
+    ]
   },
   {
-    "node_id": "DEEP_SOV_065",
+    "node_id": "YGG_CUL_041",
     "tier": 3,
-    "category": "Sovereignty",
-    "prompt": "Nationalization of strategic banking is necessary to ensure credit serves sovereign industrial policy rather than speculative arbitrage.",
-    "epistemic_context": "Tier-3 deep-branch probe examining Sovereignty and Resource Allocation under boundary conditions.",
-    "vector_impacts": [
+    "category": "Culture",
+    "prompt": "Should public funds support art that deconstructs national myths?",
+    "epistemic_context": "Deep-branch probe exploring Culture under boundary conditions.",
+    "choices": [
       {
-        "axis": "Sovereignty",
-        "delta": -20
+        "choice_id": "A",
+        "label": "Lean toward pole A",
+        "reasoning": "Prioritize distributed / pluralist / open outcomes here.",
+        "vector_impacts": [
+          {
+            "axis": "Culture",
+            "delta": 20
+          }
+        ],
+        "doubt_modifier": 1
       },
       {
-        "axis": "Resource Allocation",
-        "delta": -10
+        "choice_id": "B",
+        "label": "Lean toward pole B",
+        "reasoning": "Prioritize centralized / traditional / structured outcomes here.",
+        "vector_impacts": [
+          {
+            "axis": "Culture",
+            "delta": -18
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "C",
+        "label": "Seek institutional balance",
+        "reasoning": "Balance both principles through transparent procedural safeguards.",
+        "vector_impacts": [
+          {
+            "axis": "Culture",
+            "delta": 4
+          }
+        ],
+        "doubt_modifier": 1
       }
-    ],
-    "doubt_modifier": 0.78,
-    "conditional_routes": []
+    ]
   },
   {
-    "node_id": "DEEP_SOV_066",
+    "node_id": "YGG_PRO_042",
     "tier": 3,
-    "category": "Sovereignty",
-    "prompt": "Cryptographic self-custody and decentralized mesh networks should be shielded from state surveillance and capital controls.",
-    "epistemic_context": "Tier-3 deep-branch probe examining Sovereignty and Information Architecture under boundary conditions.",
-    "vector_impacts": [
+    "category": "Progress",
+    "prompt": "Should compute clusters above critical thresholds require international licensing?",
+    "epistemic_context": "Deep-branch probe exploring Progress under boundary conditions.",
+    "choices": [
       {
-        "axis": "Sovereignty",
-        "delta": 20
+        "choice_id": "A",
+        "label": "Lean toward pole A",
+        "reasoning": "Prioritize centralized / traditional / structured outcomes here.",
+        "vector_impacts": [
+          {
+            "axis": "Progress",
+            "delta": -20
+          }
+        ],
+        "doubt_modifier": 1
       },
       {
-        "axis": "Information Architecture",
-        "delta": 14
+        "choice_id": "B",
+        "label": "Lean toward pole B",
+        "reasoning": "Prioritize distributed / pluralist / open outcomes here.",
+        "vector_impacts": [
+          {
+            "axis": "Progress",
+            "delta": 22
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "C",
+        "label": "Seek institutional balance",
+        "reasoning": "Balance both principles through transparent procedural safeguards.",
+        "vector_impacts": [
+          {
+            "axis": "Progress",
+            "delta": 6
+          }
+        ],
+        "doubt_modifier": 1
       }
-    ],
-    "doubt_modifier": 0.78,
-    "conditional_routes": []
+    ]
   },
   {
-    "node_id": "DEEP_RES_067",
+    "node_id": "YGG_ECO_043",
     "tier": 3,
-    "category": "Resource Allocation",
-    "prompt": "Private arbitration and smart-contract escrow can replace state commercial courts for cross-border trade.",
-    "epistemic_context": "Tier-3 deep-branch probe examining Resource Allocation and Sovereignty under boundary conditions.",
-    "vector_impacts": [
+    "category": "Ecology",
+    "prompt": "Should watersheds rather than historic counties define local governance borders?",
+    "epistemic_context": "Deep-branch probe exploring Ecology under boundary conditions.",
+    "choices": [
       {
-        "axis": "Resource Allocation",
-        "delta": 20
+        "choice_id": "A",
+        "label": "Lean toward pole A",
+        "reasoning": "Prioritize distributed / pluralist / open outcomes here.",
+        "vector_impacts": [
+          {
+            "axis": "Ecology",
+            "delta": 22
+          }
+        ],
+        "doubt_modifier": 1
       },
       {
-        "axis": "Sovereignty",
-        "delta": 12
+        "choice_id": "B",
+        "label": "Lean toward pole B",
+        "reasoning": "Prioritize centralized / traditional / structured outcomes here.",
+        "vector_impacts": [
+          {
+            "axis": "Ecology",
+            "delta": -16
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "C",
+        "label": "Seek institutional balance",
+        "reasoning": "Balance both principles through transparent procedural safeguards.",
+        "vector_impacts": [
+          {
+            "axis": "Ecology",
+            "delta": 4
+          }
+        ],
+        "doubt_modifier": 1
       }
-    ],
-    "doubt_modifier": 0.78,
-    "conditional_routes": []
+    ]
   },
   {
-    "node_id": "DEEP_RES_068",
+    "node_id": "YGG_JUS_044",
     "tier": 3,
-    "category": "Resource Allocation",
-    "prompt": "Carbon and biodiversity budgets must be allocated via non-tradable public quotas rather than cap-and-trade derivatives.",
-    "epistemic_context": "Tier-3 deep-branch probe examining Resource Allocation and Ecology & Biome under boundary conditions.",
-    "vector_impacts": [
+    "category": "Justice",
+    "prompt": "Should unpaid community care count equally with formal employment for civic pensions?",
+    "epistemic_context": "Deep-branch probe exploring Justice under boundary conditions.",
+    "choices": [
       {
-        "axis": "Resource Allocation",
-        "delta": -20
+        "choice_id": "A",
+        "label": "Lean toward pole A",
+        "reasoning": "Prioritize distributed / pluralist / open outcomes here.",
+        "vector_impacts": [
+          {
+            "axis": "Justice",
+            "delta": 16
+          }
+        ],
+        "doubt_modifier": 1
       },
       {
-        "axis": "Ecology & Biome",
-        "delta": 14
-      }
-    ],
-    "doubt_modifier": 0.78,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "DEEP_SOC_069",
-    "tier": 3,
-    "category": "Social Ordering",
-    "prompt": "Public funding should be withheld from cultural institutions that actively deconstruct foundational national or religious traditions.",
-    "epistemic_context": "Tier-3 deep-branch probe examining Social Ordering and Sovereignty under boundary conditions.",
-    "vector_impacts": [
-      {
-        "axis": "Social Ordering",
-        "delta": -20
+        "choice_id": "B",
+        "label": "Lean toward pole B",
+        "reasoning": "Prioritize centralized / traditional / structured outcomes here.",
+        "vector_impacts": [
+          {
+            "axis": "Justice",
+            "delta": -16
+          }
+        ],
+        "doubt_modifier": 1
       },
       {
-        "axis": "Sovereignty",
-        "delta": -10
+        "choice_id": "C",
+        "label": "Seek institutional balance",
+        "reasoning": "Balance both principles through transparent procedural safeguards.",
+        "vector_impacts": [
+          {
+            "axis": "Justice",
+            "delta": 4
+          }
+        ],
+        "doubt_modifier": 1
       }
-    ],
-    "doubt_modifier": 0.78,
-    "conditional_routes": []
+    ]
   },
   {
-    "node_id": "DEEP_SOC_070",
-    "tier": 3,
-    "category": "Social Ordering",
-    "prompt": "Hate-speech and structural discrimination harms are better addressed through community accountability processes than criminal prosecution.",
-    "epistemic_context": "Tier-3 deep-branch probe examining Social Ordering and Justice & Penal Theory under boundary conditions.",
-    "vector_impacts": [
-      {
-        "axis": "Social Ordering",
-        "delta": 20
-      },
-      {
-        "axis": "Justice & Penal Theory",
-        "delta": 12
-      }
-    ],
-    "doubt_modifier": 0.78,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "DEEP_INT_071",
-    "tier": 3,
-    "category": "International Order",
-    "prompt": "Export controls on advanced lithography and AI accelerators are legitimate tools of geopolitical deterrence.",
-    "epistemic_context": "Tier-3 deep-branch probe examining International Order and Epistemic Progress under boundary conditions.",
-    "vector_impacts": [
-      {
-        "axis": "International Order",
-        "delta": -20
-      },
-      {
-        "axis": "Epistemic Progress",
-        "delta": 10
-      }
-    ],
-    "doubt_modifier": 0.78,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "DEEP_INT_072",
-    "tier": 3,
-    "category": "International Order",
-    "prompt": "A global minimum corporate tax and harmonized labor standards should be enforced by international trade tribunals.",
-    "epistemic_context": "Tier-3 deep-branch probe examining International Order and Labor & Production under boundary conditions.",
-    "vector_impacts": [
-      {
-        "axis": "International Order",
-        "delta": 20
-      },
-      {
-        "axis": "Labor & Production",
-        "delta": 12
-      }
-    ],
-    "doubt_modifier": 0.78,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "DEEP_EPI_073",
-    "tier": 3,
-    "category": "Epistemic Progress",
-    "prompt": "Algorithmic recommendation engines should be legally required to slow viral amplification and preserve deliberative attention spans.",
-    "epistemic_context": "Tier-3 deep-branch probe examining Epistemic Progress and Social Ordering under boundary conditions.",
-    "vector_impacts": [
-      {
-        "axis": "Epistemic Progress",
-        "delta": -20
-      },
-      {
-        "axis": "Social Ordering",
-        "delta": -10
-      }
-    ],
-    "doubt_modifier": 0.78,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "DEEP_EPI_074",
-    "tier": 3,
-    "category": "Epistemic Progress",
-    "prompt": "Deep-sea mining and orbital manufacturing are acceptable if they accelerate planetary energy abundance.",
-    "epistemic_context": "Tier-3 deep-branch probe examining Epistemic Progress and Ecology & Biome under boundary conditions.",
-    "vector_impacts": [
-      {
-        "axis": "Epistemic Progress",
-        "delta": 20
-      },
-      {
-        "axis": "Ecology & Biome",
-        "delta": -12
-      }
-    ],
-    "doubt_modifier": 0.78,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "DEEP_ECO_075",
-    "tier": 3,
-    "category": "Ecology & Biome",
-    "prompt": "Bioregional watersheds—not arbitrary political borders—should define the territorial boundaries of local governance.",
-    "epistemic_context": "Tier-3 deep-branch probe examining Ecology & Biome and Sovereignty under boundary conditions.",
-    "vector_impacts": [
-      {
-        "axis": "Ecology & Biome",
-        "delta": 20
-      },
-      {
-        "axis": "Sovereignty",
-        "delta": 10
-      }
-    ],
-    "doubt_modifier": 0.78,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "DEEP_ECO_076",
-    "tier": 3,
-    "category": "Ecology & Biome",
-    "prompt": "Expanding affordable fossil and nuclear baseload in developing economies takes moral priority over global emissions caps.",
-    "epistemic_context": "Tier-3 deep-branch probe examining Ecology & Biome and Labor & Production under boundary conditions.",
-    "vector_impacts": [
-      {
-        "axis": "Ecology & Biome",
-        "delta": -20
-      },
-      {
-        "axis": "Labor & Production",
-        "delta": -14
-      }
-    ],
-    "doubt_modifier": 0.78,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "DEEP_JUS_077",
-    "tier": 3,
-    "category": "Justice & Penal Theory",
-    "prompt": "Visible public order enforcement against petty offenses prevents systemic civic decay.",
-    "epistemic_context": "Tier-3 deep-branch probe examining Justice & Penal Theory and Social Ordering under boundary conditions.",
-    "vector_impacts": [
-      {
-        "axis": "Justice & Penal Theory",
-        "delta": -20
-      },
-      {
-        "axis": "Social Ordering",
-        "delta": -10
-      }
-    ],
-    "doubt_modifier": 0.78,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "DEEP_JUS_078",
-    "tier": 3,
-    "category": "Justice & Penal Theory",
-    "prompt": "Economic deprivation is a primary driver of property crime; restitution should be funded through community solidarity funds rather than prison labor.",
-    "epistemic_context": "Tier-3 deep-branch probe examining Justice & Penal Theory and Resource Allocation under boundary conditions.",
-    "vector_impacts": [
-      {
-        "axis": "Justice & Penal Theory",
-        "delta": 20
-      },
-      {
-        "axis": "Resource Allocation",
-        "delta": -12
-      }
-    ],
-    "doubt_modifier": 0.78,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "DEEP_EPI_079",
-    "tier": 3,
-    "category": "Epistemic Institutionalism",
-    "prompt": "Transnational technical standards bodies should operate independently of national electoral cycles.",
-    "epistemic_context": "Tier-3 deep-branch probe examining Epistemic Institutionalism and International Order under boundary conditions.",
-    "vector_impacts": [
-      {
-        "axis": "Epistemic Institutionalism",
-        "delta": 20
-      },
-      {
-        "axis": "International Order",
-        "delta": 10
-      }
-    ],
-    "doubt_modifier": 0.78,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "DEEP_EPI_080",
-    "tier": 3,
-    "category": "Epistemic Institutionalism",
-    "prompt": "All legislative drafts, lobbying communications, and algorithmic scoring models used by public agencies must be open-source and citizen-auditable.",
-    "epistemic_context": "Tier-3 deep-branch probe examining Epistemic Institutionalism and Information Architecture under boundary conditions.",
-    "vector_impacts": [
-      {
-        "axis": "Epistemic Institutionalism",
-        "delta": -20
-      },
-      {
-        "axis": "Information Architecture",
-        "delta": 12
-      }
-    ],
-    "doubt_modifier": 0.78,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "DEEP_LAB_081",
-    "tier": 3,
-    "category": "Labor & Production",
-    "prompt": "Unpaid care work, ecological restoration, and civic mentoring should be recognized as socially necessary labor equal to market employment.",
-    "epistemic_context": "Tier-3 deep-branch probe examining Labor & Production and Social Ordering under boundary conditions.",
-    "vector_impacts": [
-      {
-        "axis": "Labor & Production",
-        "delta": 20
-      },
-      {
-        "axis": "Social Ordering",
-        "delta": 10
-      }
-    ],
-    "doubt_modifier": 0.78,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "DEEP_LAB_082",
-    "tier": 3,
-    "category": "Labor & Production",
-    "prompt": "National industrial champions should receive state subsidies to win global races in robotics and autonomous manufacturing.",
-    "epistemic_context": "Tier-3 deep-branch probe examining Labor & Production and Epistemic Progress under boundary conditions.",
-    "vector_impacts": [
-      {
-        "axis": "Labor & Production",
-        "delta": -20
-      },
-      {
-        "axis": "Epistemic Progress",
-        "delta": 14
-      }
-    ],
-    "doubt_modifier": 0.78,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "DEEP_INF_083",
-    "tier": 3,
-    "category": "Information Architecture",
-    "prompt": "Mandatory open-access publication for all clinical trials and pharmacological data would accelerate medicine more than patent exclusivity.",
-    "epistemic_context": "Tier-3 deep-branch probe examining Information Architecture and Epistemic Progress under boundary conditions.",
-    "vector_impacts": [
-      {
-        "axis": "Information Architecture",
-        "delta": 20
-      },
-      {
-        "axis": "Epistemic Progress",
-        "delta": 12
-      }
-    ],
-    "doubt_modifier": 0.78,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "DEEP_INF_084",
-    "tier": 3,
-    "category": "Information Architecture",
-    "prompt": "Stronger anti-circumvention laws are required to protect media creators and software vendors from unauthorized redistribution.",
-    "epistemic_context": "Tier-3 deep-branch probe examining Information Architecture and Resource Allocation under boundary conditions.",
-    "vector_impacts": [
-      {
-        "axis": "Information Architecture",
-        "delta": -20
-      },
-      {
-        "axis": "Resource Allocation",
-        "delta": 14
-      }
-    ],
-    "doubt_modifier": 0.78,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "DEEP_SOV_085",
+    "node_id": "YGG_SOV_045",
     "tier": 3,
     "category": "Sovereignty",
-    "prompt": "At the constitutional level, nationalization of strategic banking is necessary to ensure credit serves sovereign industrial policy rather than speculative arbitrage.",
-    "epistemic_context": "Tier-3 deep-branch probe examining Sovereignty and Resource Allocation under boundary conditions.",
-    "vector_impacts": [
+    "prompt": "Should cryptographic self-custody be shielded from capital controls?",
+    "epistemic_context": "Deep-branch probe exploring Sovereignty under boundary conditions.",
+    "choices": [
       {
-        "axis": "Sovereignty",
-        "delta": -20
+        "choice_id": "A",
+        "label": "Lean toward pole A",
+        "reasoning": "Prioritize distributed / pluralist / open outcomes here.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": 22
+          }
+        ],
+        "doubt_modifier": 1
       },
       {
-        "axis": "Resource Allocation",
-        "delta": -10
+        "choice_id": "B",
+        "label": "Lean toward pole B",
+        "reasoning": "Prioritize centralized / traditional / structured outcomes here.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": -20
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "C",
+        "label": "Seek institutional balance",
+        "reasoning": "Balance both principles through transparent procedural safeguards.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": 6
+          }
+        ],
+        "doubt_modifier": 1
       }
-    ],
-    "doubt_modifier": 0.78,
-    "conditional_routes": []
+    ]
   },
   {
-    "node_id": "DEEP_SOV_086",
+    "node_id": "YGG_ECO_046",
     "tier": 3,
-    "category": "Sovereignty",
-    "prompt": "At the constitutional level, cryptographic self-custody and decentralized mesh networks should be shielded from state surveillance and capital controls.",
-    "epistemic_context": "Tier-3 deep-branch probe examining Sovereignty and Information Architecture under boundary conditions.",
-    "vector_impacts": [
+    "category": "Economy",
+    "prompt": "Should worker cooperatives receive preferential credit over investor corporations?",
+    "epistemic_context": "Deep-branch probe exploring Economy under boundary conditions.",
+    "choices": [
       {
-        "axis": "Sovereignty",
-        "delta": 20
+        "choice_id": "A",
+        "label": "Lean toward pole A",
+        "reasoning": "Prioritize centralized / traditional / structured outcomes here.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": -20
+          }
+        ],
+        "doubt_modifier": 1
       },
       {
-        "axis": "Information Architecture",
-        "delta": 14
+        "choice_id": "B",
+        "label": "Lean toward pole B",
+        "reasoning": "Prioritize distributed / pluralist / open outcomes here.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": 20
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "C",
+        "label": "Seek institutional balance",
+        "reasoning": "Balance both principles through transparent procedural safeguards.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": 4
+          }
+        ],
+        "doubt_modifier": 1
       }
-    ],
-    "doubt_modifier": 0.78,
-    "conditional_routes": []
+    ]
   },
   {
-    "node_id": "DEEP_RES_087",
+    "node_id": "YGG_CUL_047",
     "tier": 3,
-    "category": "Resource Allocation",
-    "prompt": "At the constitutional level, private arbitration and smart-contract escrow can replace state commercial courts for cross-border trade.",
-    "epistemic_context": "Tier-3 deep-branch probe examining Resource Allocation and Sovereignty under boundary conditions.",
-    "vector_impacts": [
+    "category": "Culture",
+    "prompt": "Should civic ceremonies remain purely secular and optional?",
+    "epistemic_context": "Deep-branch probe exploring Culture under boundary conditions.",
+    "choices": [
       {
-        "axis": "Resource Allocation",
-        "delta": 20
+        "choice_id": "A",
+        "label": "Lean toward pole A",
+        "reasoning": "Prioritize distributed / pluralist / open outcomes here.",
+        "vector_impacts": [
+          {
+            "axis": "Culture",
+            "delta": 18
+          }
+        ],
+        "doubt_modifier": 1
       },
       {
-        "axis": "Sovereignty",
-        "delta": 12
+        "choice_id": "B",
+        "label": "Lean toward pole B",
+        "reasoning": "Prioritize centralized / traditional / structured outcomes here.",
+        "vector_impacts": [
+          {
+            "axis": "Culture",
+            "delta": -18
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "C",
+        "label": "Seek institutional balance",
+        "reasoning": "Balance both principles through transparent procedural safeguards.",
+        "vector_impacts": [
+          {
+            "axis": "Culture",
+            "delta": 4
+          }
+        ],
+        "doubt_modifier": 1
       }
-    ],
-    "doubt_modifier": 0.78,
-    "conditional_routes": []
+    ]
   },
   {
-    "node_id": "DEEP_RES_088",
+    "node_id": "YGG_PRO_048",
     "tier": 3,
-    "category": "Resource Allocation",
-    "prompt": "At the constitutional level, carbon and biodiversity budgets must be allocated via non-tradable public quotas rather than cap-and-trade derivatives.",
-    "epistemic_context": "Tier-3 deep-branch probe examining Resource Allocation and Ecology & Biome under boundary conditions.",
-    "vector_impacts": [
+    "category": "Progress",
+    "prompt": "Should clinical trial data be mandatorily open-access from day one?",
+    "epistemic_context": "Deep-branch probe exploring Progress under boundary conditions.",
+    "choices": [
       {
-        "axis": "Resource Allocation",
-        "delta": -20
+        "choice_id": "A",
+        "label": "Lean toward pole A",
+        "reasoning": "Prioritize distributed / pluralist / open outcomes here.",
+        "vector_impacts": [
+          {
+            "axis": "Progress",
+            "delta": 16
+          }
+        ],
+        "doubt_modifier": 1
       },
       {
-        "axis": "Ecology & Biome",
-        "delta": 14
+        "choice_id": "B",
+        "label": "Lean toward pole B",
+        "reasoning": "Prioritize centralized / traditional / structured outcomes here.",
+        "vector_impacts": [
+          {
+            "axis": "Progress",
+            "delta": -14
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "C",
+        "label": "Seek institutional balance",
+        "reasoning": "Balance both principles through transparent procedural safeguards.",
+        "vector_impacts": [
+          {
+            "axis": "Progress",
+            "delta": 6
+          }
+        ],
+        "doubt_modifier": 1
       }
-    ],
-    "doubt_modifier": 0.78,
-    "conditional_routes": []
+    ]
   },
   {
-    "node_id": "DEEP_SOC_089",
+    "node_id": "YGG_ECO_049",
     "tier": 3,
-    "category": "Social Ordering",
-    "prompt": "At the constitutional level, public funding should be withheld from cultural institutions that actively deconstruct foundational national or religious traditions.",
-    "epistemic_context": "Tier-3 deep-branch probe examining Social Ordering and Sovereignty under boundary conditions.",
-    "vector_impacts": [
+    "category": "Ecology",
+    "prompt": "Should industrial livestock be phased out via ecological pricing?",
+    "epistemic_context": "Deep-branch probe exploring Ecology under boundary conditions.",
+    "choices": [
       {
-        "axis": "Social Ordering",
-        "delta": -20
+        "choice_id": "A",
+        "label": "Lean toward pole A",
+        "reasoning": "Prioritize distributed / pluralist / open outcomes here.",
+        "vector_impacts": [
+          {
+            "axis": "Ecology",
+            "delta": 22
+          }
+        ],
+        "doubt_modifier": 1
       },
       {
-        "axis": "Sovereignty",
-        "delta": -10
+        "choice_id": "B",
+        "label": "Lean toward pole B",
+        "reasoning": "Prioritize centralized / traditional / structured outcomes here.",
+        "vector_impacts": [
+          {
+            "axis": "Ecology",
+            "delta": -20
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "C",
+        "label": "Seek institutional balance",
+        "reasoning": "Balance both principles through transparent procedural safeguards.",
+        "vector_impacts": [
+          {
+            "axis": "Ecology",
+            "delta": 4
+          }
+        ],
+        "doubt_modifier": 1
       }
-    ],
-    "doubt_modifier": 0.78,
-    "conditional_routes": []
+    ]
   },
   {
-    "node_id": "DEEP_SOC_090",
+    "node_id": "YGG_JUS_050",
     "tier": 3,
-    "category": "Social Ordering",
-    "prompt": "At the constitutional level, hate-speech and structural discrimination harms are better addressed through community accountability processes than criminal prosecution.",
-    "epistemic_context": "Tier-3 deep-branch probe examining Social Ordering and Justice & Penal Theory under boundary conditions.",
-    "vector_impacts": [
+    "category": "Justice",
+    "prompt": "Should visible enforcement against petty disorder remain a civic priority?",
+    "epistemic_context": "Deep-branch probe exploring Justice under boundary conditions.",
+    "choices": [
       {
-        "axis": "Social Ordering",
-        "delta": 20
+        "choice_id": "A",
+        "label": "Lean toward pole A",
+        "reasoning": "Prioritize centralized / traditional / structured outcomes here.",
+        "vector_impacts": [
+          {
+            "axis": "Justice",
+            "delta": -20
+          }
+        ],
+        "doubt_modifier": 1
       },
       {
-        "axis": "Justice & Penal Theory",
-        "delta": 12
-      }
-    ],
-    "doubt_modifier": 0.78,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "DEEP_INT_091",
-    "tier": 3,
-    "category": "International Order",
-    "prompt": "At the constitutional level, export controls on advanced lithography and AI accelerators are legitimate tools of geopolitical deterrence.",
-    "epistemic_context": "Tier-3 deep-branch probe examining International Order and Epistemic Progress under boundary conditions.",
-    "vector_impacts": [
-      {
-        "axis": "International Order",
-        "delta": -20
+        "choice_id": "B",
+        "label": "Lean toward pole B",
+        "reasoning": "Prioritize distributed / pluralist / open outcomes here.",
+        "vector_impacts": [
+          {
+            "axis": "Justice",
+            "delta": 20
+          }
+        ],
+        "doubt_modifier": 1
       },
       {
-        "axis": "Epistemic Progress",
-        "delta": 10
+        "choice_id": "C",
+        "label": "Seek institutional balance",
+        "reasoning": "Balance both principles through transparent procedural safeguards.",
+        "vector_impacts": [
+          {
+            "axis": "Justice",
+            "delta": 4
+          }
+        ],
+        "doubt_modifier": 1
       }
-    ],
-    "doubt_modifier": 0.78,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "DEEP_INT_092",
-    "tier": 3,
-    "category": "International Order",
-    "prompt": "At the constitutional level, a global minimum corporate tax and harmonized labor standards should be enforced by international trade tribunals.",
-    "epistemic_context": "Tier-3 deep-branch probe examining International Order and Labor & Production under boundary conditions.",
-    "vector_impacts": [
-      {
-        "axis": "International Order",
-        "delta": 20
-      },
-      {
-        "axis": "Labor & Production",
-        "delta": 12
-      }
-    ],
-    "doubt_modifier": 0.78,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "DEEP_EPI_093",
-    "tier": 3,
-    "category": "Epistemic Progress",
-    "prompt": "At the constitutional level, algorithmic recommendation engines should be legally required to slow viral amplification and preserve deliberative attention spans.",
-    "epistemic_context": "Tier-3 deep-branch probe examining Epistemic Progress and Social Ordering under boundary conditions.",
-    "vector_impacts": [
-      {
-        "axis": "Epistemic Progress",
-        "delta": -20
-      },
-      {
-        "axis": "Social Ordering",
-        "delta": -10
-      }
-    ],
-    "doubt_modifier": 0.78,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "DEEP_EPI_094",
-    "tier": 3,
-    "category": "Epistemic Progress",
-    "prompt": "At the constitutional level, deep-sea mining and orbital manufacturing are acceptable if they accelerate planetary energy abundance.",
-    "epistemic_context": "Tier-3 deep-branch probe examining Epistemic Progress and Ecology & Biome under boundary conditions.",
-    "vector_impacts": [
-      {
-        "axis": "Epistemic Progress",
-        "delta": 20
-      },
-      {
-        "axis": "Ecology & Biome",
-        "delta": -12
-      }
-    ],
-    "doubt_modifier": 0.78,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "DEEP_ECO_095",
-    "tier": 3,
-    "category": "Ecology & Biome",
-    "prompt": "At the constitutional level, bioregional watersheds—not arbitrary political borders—should define the territorial boundaries of local governance.",
-    "epistemic_context": "Tier-3 deep-branch probe examining Ecology & Biome and Sovereignty under boundary conditions.",
-    "vector_impacts": [
-      {
-        "axis": "Ecology & Biome",
-        "delta": 20
-      },
-      {
-        "axis": "Sovereignty",
-        "delta": 10
-      }
-    ],
-    "doubt_modifier": 0.78,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "DEEP_ECO_096",
-    "tier": 3,
-    "category": "Ecology & Biome",
-    "prompt": "At the constitutional level, expanding affordable fossil and nuclear baseload in developing economies takes moral priority over global emissions caps.",
-    "epistemic_context": "Tier-3 deep-branch probe examining Ecology & Biome and Labor & Production under boundary conditions.",
-    "vector_impacts": [
-      {
-        "axis": "Ecology & Biome",
-        "delta": -20
-      },
-      {
-        "axis": "Labor & Production",
-        "delta": -14
-      }
-    ],
-    "doubt_modifier": 0.78,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "DEEP_JUS_097",
-    "tier": 3,
-    "category": "Justice & Penal Theory",
-    "prompt": "At the constitutional level, visible public order enforcement against petty offenses prevents systemic civic decay.",
-    "epistemic_context": "Tier-3 deep-branch probe examining Justice & Penal Theory and Social Ordering under boundary conditions.",
-    "vector_impacts": [
-      {
-        "axis": "Justice & Penal Theory",
-        "delta": -20
-      },
-      {
-        "axis": "Social Ordering",
-        "delta": -10
-      }
-    ],
-    "doubt_modifier": 0.78,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "DEEP_JUS_098",
-    "tier": 3,
-    "category": "Justice & Penal Theory",
-    "prompt": "At the constitutional level, economic deprivation is a primary driver of property crime; restitution should be funded through community solidarity funds rather than prison labor.",
-    "epistemic_context": "Tier-3 deep-branch probe examining Justice & Penal Theory and Resource Allocation under boundary conditions.",
-    "vector_impacts": [
-      {
-        "axis": "Justice & Penal Theory",
-        "delta": 20
-      },
-      {
-        "axis": "Resource Allocation",
-        "delta": -12
-      }
-    ],
-    "doubt_modifier": 0.78,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "DEEP_EPI_099",
-    "tier": 3,
-    "category": "Epistemic Institutionalism",
-    "prompt": "At the constitutional level, transnational technical standards bodies should operate independently of national electoral cycles.",
-    "epistemic_context": "Tier-3 deep-branch probe examining Epistemic Institutionalism and International Order under boundary conditions.",
-    "vector_impacts": [
-      {
-        "axis": "Epistemic Institutionalism",
-        "delta": 20
-      },
-      {
-        "axis": "International Order",
-        "delta": 10
-      }
-    ],
-    "doubt_modifier": 0.78,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "DEEP_EPI_100",
-    "tier": 3,
-    "category": "Epistemic Institutionalism",
-    "prompt": "At the constitutional level, all legislative drafts, lobbying communications, and algorithmic scoring models used by public agencies must be open-source and citizen-auditable.",
-    "epistemic_context": "Tier-3 deep-branch probe examining Epistemic Institutionalism and Information Architecture under boundary conditions.",
-    "vector_impacts": [
-      {
-        "axis": "Epistemic Institutionalism",
-        "delta": -20
-      },
-      {
-        "axis": "Information Architecture",
-        "delta": 12
-      }
-    ],
-    "doubt_modifier": 0.78,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "DEEP_LAB_101",
-    "tier": 3,
-    "category": "Labor & Production",
-    "prompt": "At the constitutional level, unpaid care work, ecological restoration, and civic mentoring should be recognized as socially necessary labor equal to market employment.",
-    "epistemic_context": "Tier-3 deep-branch probe examining Labor & Production and Social Ordering under boundary conditions.",
-    "vector_impacts": [
-      {
-        "axis": "Labor & Production",
-        "delta": 20
-      },
-      {
-        "axis": "Social Ordering",
-        "delta": 10
-      }
-    ],
-    "doubt_modifier": 0.78,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "DEEP_LAB_102",
-    "tier": 3,
-    "category": "Labor & Production",
-    "prompt": "At the constitutional level, national industrial champions should receive state subsidies to win global races in robotics and autonomous manufacturing.",
-    "epistemic_context": "Tier-3 deep-branch probe examining Labor & Production and Epistemic Progress under boundary conditions.",
-    "vector_impacts": [
-      {
-        "axis": "Labor & Production",
-        "delta": -20
-      },
-      {
-        "axis": "Epistemic Progress",
-        "delta": 14
-      }
-    ],
-    "doubt_modifier": 0.78,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "DEEP_INF_103",
-    "tier": 3,
-    "category": "Information Architecture",
-    "prompt": "At the constitutional level, mandatory open-access publication for all clinical trials and pharmacological data would accelerate medicine more than patent exclusivity.",
-    "epistemic_context": "Tier-3 deep-branch probe examining Information Architecture and Epistemic Progress under boundary conditions.",
-    "vector_impacts": [
-      {
-        "axis": "Information Architecture",
-        "delta": 20
-      },
-      {
-        "axis": "Epistemic Progress",
-        "delta": 12
-      }
-    ],
-    "doubt_modifier": 0.78,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "DEEP_INF_104",
-    "tier": 3,
-    "category": "Information Architecture",
-    "prompt": "At the constitutional level, stronger anti-circumvention laws are required to protect media creators and software vendors from unauthorized redistribution.",
-    "epistemic_context": "Tier-3 deep-branch probe examining Information Architecture and Resource Allocation under boundary conditions.",
-    "vector_impacts": [
-      {
-        "axis": "Information Architecture",
-        "delta": -20
-      },
-      {
-        "axis": "Resource Allocation",
-        "delta": 14
-      }
-    ],
-    "doubt_modifier": 0.78,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "DEEP_SOV_105",
-    "tier": 3,
-    "category": "Sovereignty",
-    "prompt": "Even under severe fiscal or crisis constraints, nationalization of strategic banking is necessary to ensure credit serves sovereign industrial policy rather than speculative arbitrage.",
-    "epistemic_context": "Tier-3 deep-branch probe examining Sovereignty and Resource Allocation under boundary conditions.",
-    "vector_impacts": [
-      {
-        "axis": "Sovereignty",
-        "delta": -18
-      },
-      {
-        "axis": "Resource Allocation",
-        "delta": -10
-      }
-    ],
-    "doubt_modifier": 0.78,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "DEEP_SOV_106",
-    "tier": 3,
-    "category": "Sovereignty",
-    "prompt": "Even under severe fiscal or crisis constraints, cryptographic self-custody and decentralized mesh networks should be shielded from state surveillance and capital controls.",
-    "epistemic_context": "Tier-3 deep-branch probe examining Sovereignty and Information Architecture under boundary conditions.",
-    "vector_impacts": [
-      {
-        "axis": "Sovereignty",
-        "delta": 18
-      },
-      {
-        "axis": "Information Architecture",
-        "delta": 14
-      }
-    ],
-    "doubt_modifier": 0.78,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "DEEP_RES_107",
-    "tier": 3,
-    "category": "Resource Allocation",
-    "prompt": "Even under severe fiscal or crisis constraints, private arbitration and smart-contract escrow can replace state commercial courts for cross-border trade.",
-    "epistemic_context": "Tier-3 deep-branch probe examining Resource Allocation and Sovereignty under boundary conditions.",
-    "vector_impacts": [
-      {
-        "axis": "Resource Allocation",
-        "delta": 18
-      },
-      {
-        "axis": "Sovereignty",
-        "delta": 12
-      }
-    ],
-    "doubt_modifier": 0.78,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "DEEP_RES_108",
-    "tier": 3,
-    "category": "Resource Allocation",
-    "prompt": "Even under severe fiscal or crisis constraints, carbon and biodiversity budgets must be allocated via non-tradable public quotas rather than cap-and-trade derivatives.",
-    "epistemic_context": "Tier-3 deep-branch probe examining Resource Allocation and Ecology & Biome under boundary conditions.",
-    "vector_impacts": [
-      {
-        "axis": "Resource Allocation",
-        "delta": -18
-      },
-      {
-        "axis": "Ecology & Biome",
-        "delta": 14
-      }
-    ],
-    "doubt_modifier": 0.78,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "DEEP_SOC_109",
-    "tier": 3,
-    "category": "Social Ordering",
-    "prompt": "Even under severe fiscal or crisis constraints, public funding should be withheld from cultural institutions that actively deconstruct foundational national or religious traditions.",
-    "epistemic_context": "Tier-3 deep-branch probe examining Social Ordering and Sovereignty under boundary conditions.",
-    "vector_impacts": [
-      {
-        "axis": "Social Ordering",
-        "delta": -18
-      },
-      {
-        "axis": "Sovereignty",
-        "delta": -10
-      }
-    ],
-    "doubt_modifier": 0.78,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "DEEP_SOC_110",
-    "tier": 3,
-    "category": "Social Ordering",
-    "prompt": "Even under severe fiscal or crisis constraints, hate-speech and structural discrimination harms are better addressed through community accountability processes than criminal prosecution.",
-    "epistemic_context": "Tier-3 deep-branch probe examining Social Ordering and Justice & Penal Theory under boundary conditions.",
-    "vector_impacts": [
-      {
-        "axis": "Social Ordering",
-        "delta": 18
-      },
-      {
-        "axis": "Justice & Penal Theory",
-        "delta": 12
-      }
-    ],
-    "doubt_modifier": 0.78,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "DEEP_INT_111",
-    "tier": 3,
-    "category": "International Order",
-    "prompt": "Even under severe fiscal or crisis constraints, export controls on advanced lithography and AI accelerators are legitimate tools of geopolitical deterrence.",
-    "epistemic_context": "Tier-3 deep-branch probe examining International Order and Epistemic Progress under boundary conditions.",
-    "vector_impacts": [
-      {
-        "axis": "International Order",
-        "delta": -18
-      },
-      {
-        "axis": "Epistemic Progress",
-        "delta": 10
-      }
-    ],
-    "doubt_modifier": 0.78,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "DEEP_INT_112",
-    "tier": 3,
-    "category": "International Order",
-    "prompt": "Even under severe fiscal or crisis constraints, a global minimum corporate tax and harmonized labor standards should be enforced by international trade tribunals.",
-    "epistemic_context": "Tier-3 deep-branch probe examining International Order and Labor & Production under boundary conditions.",
-    "vector_impacts": [
-      {
-        "axis": "International Order",
-        "delta": 18
-      },
-      {
-        "axis": "Labor & Production",
-        "delta": 12
-      }
-    ],
-    "doubt_modifier": 0.78,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "DEEP_EPI_113",
-    "tier": 3,
-    "category": "Epistemic Progress",
-    "prompt": "Even under severe fiscal or crisis constraints, algorithmic recommendation engines should be legally required to slow viral amplification and preserve deliberative attention spans.",
-    "epistemic_context": "Tier-3 deep-branch probe examining Epistemic Progress and Social Ordering under boundary conditions.",
-    "vector_impacts": [
-      {
-        "axis": "Epistemic Progress",
-        "delta": -18
-      },
-      {
-        "axis": "Social Ordering",
-        "delta": -10
-      }
-    ],
-    "doubt_modifier": 0.78,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "DEEP_EPI_114",
-    "tier": 3,
-    "category": "Epistemic Progress",
-    "prompt": "Even under severe fiscal or crisis constraints, deep-sea mining and orbital manufacturing are acceptable if they accelerate planetary energy abundance.",
-    "epistemic_context": "Tier-3 deep-branch probe examining Epistemic Progress and Ecology & Biome under boundary conditions.",
-    "vector_impacts": [
-      {
-        "axis": "Epistemic Progress",
-        "delta": 18
-      },
-      {
-        "axis": "Ecology & Biome",
-        "delta": -12
-      }
-    ],
-    "doubt_modifier": 0.78,
-    "conditional_routes": []
-  },
-  {
-    "node_id": "DEEP_ECO_115",
-    "tier": 3,
-    "category": "Ecology & Biome",
-    "prompt": "Even under severe fiscal or crisis constraints, bioregional watersheds—not arbitrary political borders—should define the territorial boundaries of local governance.",
-    "epistemic_context": "Tier-3 deep-branch probe examining Ecology & Biome and Sovereignty under boundary conditions.",
-    "vector_impacts": [
-      {
-        "axis": "Ecology & Biome",
-        "delta": 18
-      },
-      {
-        "axis": "Sovereignty",
-        "delta": 10
-      }
-    ],
-    "doubt_modifier": 0.78,
-    "conditional_routes": []
+    ]
   }
 ]

@@ -40,24 +40,22 @@ export function getDepthWeight(tier: 1 | 2 | 3): number {
 }
 
 /**
- * Updates the 10-dimensional position vector using:
- * P_i = clamp(P_i + (r * Δv_i * w_depth), -100, 100)
+ * Updates the 6-dimensional position vector from a selected premise choice:
+ * P_i = clamp(P_i + (Δv_i * w_depth), -100, 100)
  */
 export function updatePositionVector(
   positions: Float64Array,
   impacts: readonly VectorImpact[],
-  responseMagnitude: number,
   tier: 1 | 2 | 3
 ): Float64Array {
   const next = cloneVector(positions);
-  const r = clamp(responseMagnitude, -1, 1);
   const wDepth = getDepthWeight(tier);
 
   for (const impact of impacts) {
     const idx = AXIS_INDEX_MAP[impact.axis];
     if (idx === undefined) continue;
     const current = next[idx] ?? 0;
-    next[idx] = clamp(current + r * impact.delta * wDepth, -100, 100);
+    next[idx] = clamp(current + impact.delta * wDepth, -100, 100);
   }
 
   return next;
@@ -65,8 +63,6 @@ export function updatePositionVector(
 
 /**
  * Applies retroactive recalibration updates to the position vector.
- * Each recalibration_factor shifts the axis by (recalibration_factor * 100),
- * clamped within [-100, 100].
  */
 export function applyRecalibrationToVector(
   positions: Float64Array,

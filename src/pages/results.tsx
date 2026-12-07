@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { CompassProjection } from '@/components/canvas/CompassProjection';
 import { SpiderTopology } from '@/components/canvas/SpiderTopology';
+import { TreeTopology } from '@/components/canvas/TreeTopology';
 import { UncertaintyBoundary } from '@/components/canvas/UncertaintyBoundary';
 import { Shell } from '@/components/layout/Shell';
 import theoreticalAnchors from '@/data/anchors/theoretical_anchors.json';
@@ -25,22 +26,23 @@ export default function ResultsPage() {
 
   const rankedAnchors = rankTheoreticalAnchors(positions, doubt, ANCHORS);
   const meanDoubt = computeAggregateMeanDoubt(doubt);
+  const coherence = Math.max(0, 100 - meanDoubt);
   const compass = projectToCompass(positions);
   const modeCfg = MODE_CONFIGS[mode];
 
   const handleExportJson = () => {
     const payload = {
       framework: 'OpenAxes',
-      version: '0.1.0',
       mode: modeCfg.label,
       nodesEvaluated: responses.length,
-      aggregateMeanDoubt: Number(meanDoubt.toFixed(2)),
-      compassProjection: compass,
+      trunkCoherencePct: Number(coherence.toFixed(1)),
+      meanDoubtPct: Number(meanDoubt.toFixed(1)),
+      canopyCompass: compass,
       positionVector: vectorToRecord(positions),
       doubtVector: vectorToRecord(doubt),
-      recalibrationEvents,
+      responses,
+      revisionGrafts: recalibrationEvents,
       topAnchors: rankedAnchors.slice(0, 5).map((m) => ({
-        anchor_id: m.anchor.anchor_id,
         label: m.anchor.label,
         distance: Number(m.distance.toFixed(2)),
         confidenceScore: Number(m.confidenceScore.toFixed(1)),
@@ -53,7 +55,7 @@ export default function ResultsPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `openaxes-${mode}-profile.json`;
+    a.download = `openaxes-${mode}-tree.json`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -71,52 +73,72 @@ export default function ResultsPage() {
         }}
       >
         <div>
-          <h1 style={{ margin: '0 0 0.25rem', fontSize: '1.8rem' }}>
-            Epistemic Topology &amp; Anchor Classification
+          <h1 style={{ margin: '0 0 0.25rem', fontSize: '1.85rem' }}>
+            Your Epistemic Tree &amp; Canopy Synthesis
           </h1>
           <div className="oa-mono" style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
-            Mode: {modeCfg.label} · Nodes Evaluated: {responses.length} · Aggregate Doubt D̄:{' '}
-            {meanDoubt.toFixed(1)}%
+            {modeCfg.label} · {responses.length} Nodes · Trunk Coherence: {coherence.toFixed(0)}% ·{' '}
+            Revision Grafts: {recalibrationEvents.length}
           </div>
         </div>
 
         <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
           <button type="button" className="oa-btn oa-btn-secondary" onClick={handleExportJson}>
-            Export Client JSON
+            Export Tree JSON
           </button>
-          <Link
-            href="/"
-            className="oa-btn oa-btn-primary"
-            onClick={() => resetSession()}
-          >
+          <Link href="/" className="oa-btn oa-btn-primary" onClick={() => resetSession()}>
             New Evaluation
           </Link>
         </div>
       </div>
 
+      {/* Primary Focus: Navigable Tree + Canopy Compass Synthesis */}
       <div className="oa-grid-2" style={{ marginBottom: '1.5rem' }}>
+        <div className="oa-card">
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              marginBottom: '0.75rem',
+            }}
+          >
+            <h3 style={{ margin: 0, fontSize: '1.05rem' }}>Navigable Epistemic Tree</h3>
+            <span className="oa-mono" style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>
+              Click any node to inspect
+            </span>
+          </div>
+          <TreeTopology
+            responses={responses}
+            recalibrationEvents={recalibrationEvents}
+            positions={positions}
+            doubt={doubt}
+          />
+        </div>
+
         <CompassProjection positions={positions} doubt={doubt} topAnchors={rankedAnchors} />
+      </div>
+
+      {/* Canopy Breakdown & Academic Anchors */}
+      <div className="oa-grid-2" style={{ marginBottom: '1.5rem' }}>
+        <UncertaintyBoundary positions={positions} doubt={doubt} />
         <SpiderTopology positions={positions} doubt={doubt} />
       </div>
 
-      <div className="oa-grid-2" style={{ marginBottom: '1.5rem' }}>
-        <UncertaintyBoundary positions={positions} doubt={doubt} />
-
-        <div className="oa-card" style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-          <h3 style={{ margin: 0, fontSize: '1rem' }}>
-            Closest Theoretical &amp; Academic Anchors
-          </h3>
+      <div className="oa-grid-2">
+        <div className="oa-card" style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
+          <h3 style={{ margin: 0, fontSize: '1rem' }}>Closest Theoretical Anchors</h3>
 
           {rankedAnchors.slice(0, 5).map((match, idx) => (
             <div
               key={match.anchor.anchor_id}
               style={{
                 padding: '0.9rem',
-                borderRadius: '8px',
+                borderRadius: '10px',
                 background: 'var(--bg-elevated)',
                 border:
                   idx === 0
-                    ? '1px solid var(--accent-primary)'
+                    ? '1.5px solid var(--accent-primary)'
                     : '1px solid var(--border-subtle)',
               }}
             >
@@ -139,11 +161,11 @@ export default function ResultsPage() {
                     color: match.withinThreshold ? 'var(--accent-emerald)' : 'var(--accent-amber)',
                   }}
                 >
-                  d={match.distance.toFixed(1)} · {match.confidenceScore.toFixed(0)}% fit
+                  {match.confidenceScore.toFixed(0)}% fit
                 </span>
               </div>
 
-              <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', marginBottom: '0.4rem' }}>
+              <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', marginBottom: '0.35rem' }}>
                 {match.anchor.school_of_thought}
               </div>
 
@@ -153,45 +175,44 @@ export default function ResultsPage() {
             </div>
           ))}
         </div>
-      </div>
 
-      <div className="oa-card">
-        <h3 style={{ margin: '0 0 0.75rem', fontSize: '1rem' }}>
-          Retroactive Recalibration Audit Log
-        </h3>
-        {recalibrationEvents.length === 0 ? (
-          <p className="oa-muted" style={{ margin: 0, fontSize: '0.88rem' }}>
-            No retroactive recalibration rules were triggered during this session (recalibration is
-            disabled in Bodhi mode and activates on deep-branch tensions in Irminsul and Yggdrasil).
-          </p>
-        ) : (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-            {recalibrationEvents.map((ev) => (
-              <div
-                key={ev.rule_id}
-                style={{
-                  padding: '0.85rem 1rem',
-                  borderRadius: '8px',
-                  background: 'var(--bg-elevated)',
-                  borderLeft: '3px solid var(--accent-amber)',
-                }}
-              >
-                <div className="oa-mono" style={{ fontSize: '0.78rem', color: 'var(--accent-amber)' }}>
-                  {ev.rule_id} (triggered by {ev.triggered_by_node})
+        <div className="oa-card">
+          <h3 style={{ margin: '0 0 0.75rem', fontSize: '1rem' }}>
+            Revision Grafts (Retroactive Recalibration)
+          </h3>
+          {recalibrationEvents.length === 0 ? (
+            <p className="oa-muted" style={{ margin: 0, fontSize: '0.88rem' }}>
+              No axiomatic contradictions triggered a revision graft in this session.
+            </p>
+          ) : (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+              {recalibrationEvents.map((ev) => (
+                <div
+                  key={ev.rule_id}
+                  style={{
+                    padding: '0.85rem 1rem',
+                    borderRadius: '10px',
+                    background: 'var(--bg-elevated)',
+                    borderLeft: '3px solid var(--accent-crimson)',
+                  }}
+                >
+                  <div style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--accent-crimson)' }}>
+                    Triggered by: “{ev.triggered_by_choice}”
+                  </div>
+                  <p style={{ margin: '0.25rem 0', fontSize: '0.88rem' }}>{ev.description}</p>
+                  <div className="oa-mono" style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
+                    {ev.applied_updates
+                      .map(
+                        (u) =>
+                          `${u.axis}: ${(u.recalibration_factor * 100).toFixed(0)}, +${u.uncertainty_penalty.toFixed(0)}% doubt`
+                      )
+                      .join(' | ')}
+                  </div>
                 </div>
-                <p style={{ margin: '0.25rem 0', fontSize: '0.88rem' }}>{ev.description}</p>
-                <div className="oa-mono" style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
-                  {ev.applied_updates
-                    .map(
-                      (u) =>
-                        `${u.axis}: shift ${(u.recalibration_factor * 100).toFixed(0)}, +${u.uncertainty_penalty.toFixed(0)}% doubt`
-                    )
-                    .join(' | ')}
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
+              ))}
+            </div>
+          )}
+        </div>
       </div>
     </Shell>
   );

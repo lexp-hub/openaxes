@@ -11,7 +11,7 @@ export function Shell({ children }: ShellProps) {
       <Header />
       <main className="oa-main">{children}</main>
       <footer className="oa-footer">
-        OpenAxes v0.1.0 · Pure Client-Side Float64Array DAG Engine · No Remote Telemetry · Strict CSP Ready
+        OpenAxes · Runs locally in your browser · No tracking, no accounts, no remote storage
       </footer>
     </div>
   );

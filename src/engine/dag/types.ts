@@ -1,14 +1,10 @@
 export const CORE_AXES_ORDER = [
   'Sovereignty',
-  'Resource Allocation',
-  'Social Ordering',
-  'International Order',
-  'Epistemic Progress',
-  'Ecology & Biome',
-  'Justice & Penal Theory',
-  'Epistemic Institutionalism',
-  'Labor & Production',
-  'Information Architecture',
+  'Economy',
+  'Culture',
+  'Progress',
+  'Ecology',
+  'Justice',
 ] as const;
 
 export type AxisName = (typeof CORE_AXES_ORDER)[number];
@@ -29,10 +25,13 @@ export interface VectorImpact {
   delta: number;
 }
 
-export interface ConditionalRoute {
-  /** Inclusive [min, max] range on the [-100, 100] scaled response (r * 100) */
-  trigger_range: [number, number];
-  next_node_id: string;
+export interface PremiseChoice {
+  choice_id: string;
+  label: string;
+  reasoning: string;
+  vector_impacts: VectorImpact[];
+  doubt_modifier?: number;
+  next_node_id?: string;
 }
 
 export interface QuestionNode {
@@ -41,14 +40,12 @@ export interface QuestionNode {
   category: AxisName;
   prompt: string;
   epistemic_context: string;
-  vector_impacts: VectorImpact[];
-  doubt_modifier: number;
-  conditional_routes: ConditionalRoute[];
+  choices: PremiseChoice[];
 }
 
 export interface RecalibrationAntecedent {
   node_id: string;
-  selected_range: [number, number];
+  choice_ids: string[];
 }
 
 export interface RecalibrationTargetUpdate {
@@ -76,11 +73,10 @@ export interface TheoreticalAnchor {
 export interface ResponseRecord {
   node_id: string;
   tier: 1 | 2 | 3;
-  /** Normalized response magnitude in [-1, 1] */
-  magnitude: number;
-  /** Timestamp (epoch ms) recorded locally in memory */
+  category: AxisName;
+  choice_id: string;
+  choice_label: string;
   timestamp: number;
-  /** Branch route triggered by this response, if any */
   triggered_route?: string;
 }
 
@@ -88,6 +84,7 @@ export interface RecalibrationEvent {
   rule_id: string;
   description: string;
   triggered_by_node: string;
+  triggered_by_choice: string;
   applied_updates: RecalibrationTargetUpdate[];
 }
 
@@ -96,7 +93,8 @@ export interface ModeConfig {
   label: string;
   targetNodes: number;
   maxDepth: 1 | 2 | 3;
-  recalibrationMode: 'disabled' | 'single-tier' | 'continuous';
+  recalibrationMode: 'axiomatic' | 'single-tier' | 'continuous';
+  recalibrationLabel: string;
   epistemicTarget: string;
   description: string;
 }

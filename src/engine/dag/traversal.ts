@@ -1,5 +1,6 @@
 import {
   ModeConfig,
+  PremiseChoice,
   QuestionNode,
   RecalibrationEvent,
   RecalibrationRule,
@@ -11,32 +12,35 @@ export const MODE_CONFIGS: Record<TestMode, ModeConfig> = {
   bodhi: {
     mode: 'bodhi',
     label: 'Bodhi',
-    targetNodes: 24,
-    maxDepth: 1,
-    recalibrationMode: 'disabled',
-    epistemicTarget: 'Foundational Axes Alignment',
+    targetNodes: 18,
+    maxDepth: 2,
+    recalibrationMode: 'axiomatic',
+    recalibrationLabel: 'Active (Axiomatic Check)',
+    epistemicTarget: 'Foundational Roots & Early Grafts',
     description:
-      'Rapid baseline ideological triage and heuristic calibration across all ten core axes.',
+      'Focused 18-node tree that maps your core axioms and immediately tests key tensions.',
   },
   irminsul: {
     mode: 'irminsul',
     label: 'Irminsul',
-    targetNodes: 60,
+    targetNodes: 30,
     maxDepth: 2,
     recalibrationMode: 'single-tier',
-    epistemicTarget: 'Quadrant Refinement & Tensions',
+    recalibrationLabel: 'Active (Branch Pass)',
+    epistemicTarget: 'Thematic Branches & Coherence',
     description:
-      'In-depth multidimensional mapping with conditional branch traversal and single-tier retroactive recalibration.',
+      'Balanced 30-node exploration following your chosen premises into deeper thematic branches.',
   },
   yggdrasil: {
     mode: 'yggdrasil',
     label: 'Yggdrasil',
-    targetNodes: 120,
+    targetNodes: 48,
     maxDepth: 3,
     recalibrationMode: 'continuous',
-    epistemicTarget: 'Exhaustive Theoretical Topology',
+    recalibrationLabel: 'Active (Continuous Grafts)',
+    epistemicTarget: 'Full Canopy & Deep Revision Grafts',
     description:
-      'Research-grade cognitive and philosophical classification with deep DAG sub-branches and continuous recalibration.',
+      'Complete 48-node diagnostic with third-tier edge cases and continuous retroactive grafts.',
   },
 };
 
@@ -62,22 +66,11 @@ export function buildDagIndex(
   return { nodeMap, baseQueue };
 }
 
-/**
- * Evaluates conditional_routes for a node given a response magnitude in [-1, 1].
- * Scaled value r * 100 is checked against inclusive [min, max] trigger_range.
- */
-export function findMatchingRoute(
+export function findMatchingChoice(
   node: QuestionNode,
-  responseMagnitude: number
-): string | undefined {
-  const scaled = responseMagnitude * 100;
-  for (const route of node.conditional_routes) {
-    const [min, max] = route.trigger_range;
-    if (scaled >= min && scaled <= max) {
-      return route.next_node_id;
-    }
-  }
-  return undefined;
+  choiceId: string
+): PremiseChoice | undefined {
+  return node.choices.find((c) => c.choice_id === choiceId);
 }
 
 /**
@@ -118,19 +111,15 @@ export function selectNextNodeId(
 }
 
 /**
- * Evaluates retroactive recalibration rules against recorded responses.
+ * Evaluates retroactive recalibration rules against recorded premise choices.
+ * Active across all three modes (Bodhi, Irminsul, Yggdrasil).
  */
 export function evaluateRecalibrations(
-  mode: TestMode,
+  _mode: TestMode,
   rules: readonly RecalibrationRule[],
   responses: readonly ResponseRecord[],
   alreadyAppliedRuleIds: ReadonlySet<string>
 ): RecalibrationEvent[] {
-  const config = MODE_CONFIGS[mode];
-  if (config.recalibrationMode === 'disabled') {
-    return [];
-  }
-
   const responseByNode = new Map<string, ResponseRecord>();
   for (const r of responses) {
     responseByNode.set(r.node_id, r);
@@ -141,16 +130,16 @@ export function evaluateRecalibrations(
   for (const rule of rules) {
     if (alreadyAppliedRuleIds.has(rule.rule_id)) continue;
 
-    const { node_id, selected_range } = rule.antecedent_conditions;
+    const { node_id, choice_ids } = rule.antecedent_conditions;
     const match = responseByNode.get(node_id);
     if (!match) continue;
 
-    const scaled = match.magnitude * 100;
-    if (scaled >= selected_range[0] && scaled <= selected_range[1]) {
+    if (choice_ids.includes(match.choice_id)) {
       triggered.push({
         rule_id: rule.rule_id,
         description: rule.description,
         triggered_by_node: node_id,
+        triggered_by_choice: match.choice_label,
         applied_updates: rule.target_updates,
       });
     }

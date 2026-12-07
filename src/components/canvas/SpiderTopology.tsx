@@ -45,9 +45,9 @@ export function SpiderTopology({ positions, doubt }: SpiderTopologyProps) {
           marginBottom: '0.75rem',
         }}
       >
-        <h3 style={{ margin: 0, fontSize: '1rem' }}>10-Dimensional Vector Topology</h3>
+        <h3 style={{ margin: 0, fontSize: '1rem' }}>6-Axis Polar Profile</h3>
         <span className="oa-mono" style={{ fontSize: '0.8rem', color: 'var(--accent-secondary)' }}>
-          ℝ¹⁰ Polar Manifold
+          Coherence &amp; Uncertainty
         </span>
       </div>
 

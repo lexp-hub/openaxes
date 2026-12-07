@@ -1,6 +1,6 @@
 [
   {
-    "anchor_id": "LIB_SOC_CHOMSKY",
+    "anchor_id": "LIB_SOC",
     "label": "Libertarian Socialism",
     "school_of_thought": "Anarcho-Syndicalism / Left-Libertarianism",
     "primary_texts": [
@@ -9,16 +9,15 @@
     ],
     "target_vector": {
       "Sovereignty": 85.0,
-      "Resource Allocation": -80.0,
-      "Social Ordering": 80.0,
-      "Information Architecture": 95.0,
-      "Justice & Penal Theory": 75.0
+      "Economy": -80.0,
+      "Culture": 80.0,
+      "Justice": 75.0
     },
-    "euclidean_threshold": 32.0
+    "euclidean_threshold": 34.0
   },
   {
-    "anchor_id": "HAYEK_CLASS_LIB",
-    "label": "Classical Liberalism / Austrian Marketism",
+    "anchor_id": "CLASS_LIB",
+    "label": "Classical Liberalism",
     "school_of_thought": "Epistemic Market Liberalism",
     "primary_texts": [
       "Hayek, F. A. (1944). The Road to Serfdom.",
@@ -26,68 +25,63 @@
     ],
     "target_vector": {
       "Sovereignty": 40.0,
-      "Resource Allocation": 82.0,
-      "Social Ordering": 35.0,
-      "International Order": 45.0,
-      "Epistemic Institutionalism": 25.0
+      "Economy": 82.0,
+      "Culture": 35.0,
+      "Progress": 45.0
     },
-    "euclidean_threshold": 30.0
+    "euclidean_threshold": 32.0
   },
   {
-    "anchor_id": "ANARCHO_CAP_ROTHBARD",
+    "anchor_id": "ANARCHO_CAP",
     "label": "Polycentric Anarcho-Capitalism",
-    "school_of_thought": "Austro-Libertarian Stateless Marketism",
+    "school_of_thought": "Stateless Marketism",
     "primary_texts": [
       "Rothbard, M. (1973). For a New Liberty.",
       "Friedman, D. (1973). The Machinery of Freedom."
     ],
     "target_vector": {
       "Sovereignty": 95.0,
-      "Resource Allocation": 98.0,
-      "Epistemic Progress": 65.0,
-      "Information Architecture": 40.0,
-      "Justice & Penal Theory": -20.0
+      "Economy": 95.0,
+      "Progress": 65.0,
+      "Justice": -20.0
     },
-    "euclidean_threshold": 32.0
+    "euclidean_threshold": 34.0
   },
   {
-    "anchor_id": "SOC_DEM_RAWLS",
+    "anchor_id": "RAWLS_SOC_LIB",
     "label": "Rawlsian Social Liberalism",
-    "school_of_thought": "Justice as Fairness / Welfare Constitutionalism",
+    "school_of_thought": "Justice as Fairness",
     "primary_texts": [
       "Rawls, J. (1971). A Theory of Justice.",
       "Rawls, J. (1993). Political Liberalism."
     ],
     "target_vector": {
       "Sovereignty": -25.0,
-      "Resource Allocation": -35.0,
-      "Social Ordering": 60.0,
-      "International Order": 50.0,
-      "Justice & Penal Theory": 55.0,
-      "Epistemic Institutionalism": -35.0
+      "Economy": -35.0,
+      "Culture": 60.0,
+      "Justice": 55.0
     },
-    "euclidean_threshold": 30.0
+    "euclidean_threshold": 32.0
   },
   {
-    "anchor_id": "MARX_LEN_VANGUARD",
+    "anchor_id": "STATE_SOC",
     "label": "State Socialist Centralism",
-    "school_of_thought": "Planned Collectivist Vanguardism",
+    "school_of_thought": "Planned Collectivism",
     "primary_texts": [
       "Lenin, V. I. (1917). The State and Revolution.",
       "Lange, O. (1936). On the Economic Theory of Socialism."
     ],
     "target_vector": {
       "Sovereignty": -85.0,
-      "Resource Allocation": -92.0,
-      "Labor & Production": -65.0,
-      "Epistemic Institutionalism": 35.0,
-      "Justice & Penal Theory": -45.0
+      "Economy": -90.0,
+      "Progress": 35.0,
+      "Justice": -45.0
     },
-    "euclidean_threshold": 34.0
+    "euclidean_threshold": 35.0
   },
   {
-    "anchor_id": "BURKE_TRAD_CON",
-    "label": "Communitarian Traditional Conservatism",
+    "anchor_id": "TRAD_CON",
+    "label": "Communitarian Conservatism",
     "school_of_thought": "Organic Institutional Conservatism",
     "primary_texts": [
       "Burke, E. (1790). Reflections on the Revolution in France.",
@@ -95,100 +89,47 @@
     ],
     "target_vector": {
       "Sovereignty": -35.0,
-      "Resource Allocation": 25.0,
-      "Social Ordering": -75.0,
-      "International Order": -50.0,
-      "Epistemic Progress": -60.0,
-      "Justice & Penal Theory": -65.0
-    },
-    "euclidean_threshold": 30.0
-  },
-  {
-    "anchor_id": "REALIST_NAT_STATISM",
-    "label": "Westphalian National Realism",
-    "school_of_thought": "Sovereign State Realism",
-    "primary_texts": [
-      "Morgenthau, H. (1948). Politics Among Nations.",
-      "Mearsheimer, J. (2001). The Tragedy of Great Power Politics."
-    ],
-    "target_vector": {
-      "Sovereignty": -75.0,
-      "Social Ordering": -45.0,
-      "International Order": -90.0,
-      "Justice & Penal Theory": -60.0,
-      "Labor & Production": -45.0
+      "Economy": 25.0,
+      "Culture": -75.0,
+      "Progress": -60.0,
+      "Justice": -65.0
     },
     "euclidean_threshold": 32.0
   },
   {
-    "anchor_id": "DEEP_ECO_BOOKCHIN",
+    "anchor_id": "SOC_ECO",
     "label": "Social Ecology & Municipalism",
-    "school_of_thought": "Libertarian Municipalism / Bioregionalism",
+    "school_of_thought": "Libertarian Municipalism",
     "primary_texts": [
       "Bookchin, M. (1982). The Ecology of Freedom.",
       "Naess, A. (1973). The Shallow and the Deep, Long-Range Ecology Movement."
     ],
     "target_vector": {
       "Sovereignty": 75.0,
-      "Resource Allocation": -65.0,
-      "Ecology & Biome": 92.0,
-      "Labor & Production": 75.0,
-      "Epistemic Institutionalism": -70.0
+      "Economy": -65.0,
+      "Ecology": 92.0,
+      "Culture": 70.0
     },
-    "euclidean_threshold": 32.0
+    "euclidean_threshold": 34.0
   },
   {
-    "anchor_id": "TECH_ACCEL_SRNICEK",
-    "label": "Left-Accelerationism / Post-Work",
+    "anchor_id": "LEFT_ACCEL",
+    "label": "Post-Work Accelerationism",
     "school_of_thought": "Techno-Materialist Emancipation",
     "primary_texts": [
       "Srnicek, N. & Williams, A. (2015). Inventing the Future.",
       "Bastani, A. (2019). Fully Automated Luxury Communism."
     ],
     "target_vector": {
-      "Resource Allocation": -65.0,
-      "Epistemic Progress": 88.0,
-      "Labor & Production": 65.0,
-      "Information Architecture": 85.0,
-      "Social Ordering": 75.0
+      "Economy": -65.0,
+      "Progress": 88.0,
+      "Culture": 75.0,
+      "Ecology": 20.0
     },
-    "euclidean_threshold": 32.0
+    "euclidean_threshold": 34.0
   },
   {
-    "anchor_id": "EPISTOCRACY_BRENNAN",
-    "label": "Market-Oriented Epistocracy",
-    "school_of_thought": "Competence-Weighted Constitutionalism",
-    "primary_texts": [
-      "Brennan, J. (2016). Against Democracy.",
-      "Caplan, B. (2007). The Myth of the Rational Voter."
-    ],
-    "target_vector": {
-      "Resource Allocation": 65.0,
-      "Epistemic Institutionalism": 88.0,
-      "Epistemic Progress": 55.0,
-      "International Order": 40.0
-    },
-    "euclidean_threshold": 32.0
-  },
-  {
-    "anchor_id": "COSMO_HABERMAS",
-    "label": "Deliberative Cosmopolitanism",
-    "school_of_thought": "Discourse Ethics & Supranational Democracy",
-    "primary_texts": [
-      "Habermas, J. (1992). Between Facts and Norms.",
-      "Held, D. (1995). Democracy and the Global Order."
-    ],
-    "target_vector": {
-      "Sovereignty": -15.0,
-      "Social Ordering": 65.0,
-      "International Order": 85.0,
-      "Epistemic Institutionalism": -75.0,
-      "Justice & Penal Theory": 65.0
-    },
-    "euclidean_threshold": 30.0
-  },
-  {
-    "anchor_id": "DEGROWTH_HICKEL",
+    "anchor_id": "DEGROWTH",
     "label": "Ecosocialist Degrowth",
     "school_of_thought": "Post-Growth Ecological Economics",
     "primary_texts": [
@@ -196,50 +137,31 @@
       "Kallis, G. (2018). Degrowth."
     ],
     "target_vector": {
-      "Resource Allocation": -70.0,
-      "Ecology & Biome": 90.0,
-      "Labor & Production": 92.0,
-      "Epistemic Progress": -55.0,
-      "Information Architecture": 70.0
+      "Economy": -70.0,
+      "Ecology": 90.0,
+      "Progress": -55.0,
+      "Sovereignty": 45.0
     },
-    "euclidean_threshold": 32.0
+    "euclidean_threshold": 34.0
   },
   {
-    "anchor_id": "CYBER_COMMONS_OSTROM",
-    "label": "Polycentric Commons Governance",
-    "school_of_thought": "Institutional Commons & Open Protocols",
-    "primary_texts": [
-      "Ostrom, E. (1990). Governing the Commons.",
-      "Benkler, Y. (2006). The Wealth of Networks."
-    ],
-    "target_vector": {
-      "Sovereignty": 60.0,
-      "Resource Allocation": -35.0,
-      "Information Architecture": 90.0,
-      "Epistemic Institutionalism": -50.0,
-      "Ecology & Biome": 55.0
-    },
-    "euclidean_threshold": 30.0
-  },
-  {
-    "anchor_id": "TECHNO_LIB_THIEL",
+    "anchor_id": "TECHNO_CAP",
     "label": "Techno-Capitalist Accelerationism",
-    "school_of_thought": "Proprietary Innovation & Sovereign Tech",
+    "school_of_thought": "Market Innovationism",
     "primary_texts": [
       "Thiel, P. (2014). Zero to One.",
       "Land, N. (2011). Fanged Noumena."
     ],
     "target_vector": {
-      "Resource Allocation": 85.0,
-      "Epistemic Progress": 92.0,
-      "Information Architecture": -75.0,
-      "Epistemic Institutionalism": 75.0,
-      "Labor & Production": -70.0
+      "Economy": 85.0,
+      "Progress": 92.0,
+      "Ecology": -60.0,
+      "Sovereignty": 35.0
     },
-    "euclidean_threshold": 33.0
+    "euclidean_threshold": 34.0
   },
   {
-    "anchor_id": "ORDOLIB_EUCKEN",
+    "anchor_id": "ORDOLIB",
     "label": "Ordoliberalism",
     "school_of_thought": "Constitutional Market Framework",
     "primary_texts": [
@@ -248,28 +170,27 @@
     ],
     "target_vector": {
       "Sovereignty": -35.0,
-      "Resource Allocation": 55.0,
-      "Social Ordering": -20.0,
-      "Epistemic Progress": -15.0,
-      "Justice & Penal Theory": -35.0
+      "Economy": 55.0,
+      "Culture": -20.0,
+      "Progress": -15.0,
+      "Justice": -35.0
     },
-    "euclidean_threshold": 28.0
+    "euclidean_threshold": 30.0
   },
   {
-    "anchor_id": "ABOLITION_DAVIS",
-    "label": "Carceral Abolitionism & Restorative Justice",
-    "school_of_thought": "Transformative Justice Theory",
+    "anchor_id": "REST_ABOL",
+    "label": "Transformative & Restorative Justice",
+    "school_of_thought": "Restorative Abolitionism",
     "primary_texts": [
       "Davis, A. (2003). Are Prisons Obsolete?",
       "Braithwaite, J. (1989). Crime, Shame and Reintegration."
     ],
     "target_vector": {
       "Sovereignty": 50.0,
-      "Social Ordering": 85.0,
-      "Justice & Penal Theory": 95.0,
-      "Resource Allocation": -60.0,
-      "Epistemic Institutionalism": -55.0
+      "Culture": 85.0,
+      "Justice": 95.0,
+      "Economy": -60.0
     },
-    "euclidean_threshold": 32.0
+    "euclidean_threshold": 34.0
   }
 ]

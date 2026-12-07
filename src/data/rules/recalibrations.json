@@ -1,10 +1,10 @@
 [
   {
-    "rule_id": "RECAL_PROP_SOV_01",
-    "description": "Recalibrates market and sovereignty scores if respondent defends property rights using authoritarian state enforcement mechanisms.",
+    "rule_id": "GRAFT_PROP_SOV_01",
+    "description": "Grafts Sovereignty toward Centralized Authority when market property claims rely on state police and emergency injunctions.",
     "antecedent_conditions": {
-      "node_id": "PROP_ENF_088",
-      "selected_range": [70, 100]
+      "node_id": "ECO_PROP_014",
+      "choice_ids": ["A"]
     },
     "target_updates": [
       {
@@ -13,133 +13,73 @@
         "uncertainty_penalty": 15.0
       },
       {
-        "axis": "Resource Allocation",
+        "axis": "Economy",
         "recalibration_factor": -0.15,
         "uncertainty_penalty": 5.0
       }
     ]
   },
   {
-    "rule_id": "RECAL_PLAN_SOV_02",
-    "description": "Adjusts Sovereignty toward State Centralism when decentralized commons rhetoric relies on coercive central planning quotas.",
+    "rule_id": "GRAFT_PLAN_SOV_02",
+    "description": "Grafts Sovereignty toward Centralized Authority when egalitarian distribution relies on binding national quotas.",
     "antecedent_conditions": {
-      "node_id": "COM_PLAN_008",
-      "selected_range": [65, 100]
+      "node_id": "ECO_PLAN_015",
+      "choice_ids": ["A"]
     },
     "target_updates": [
       {
         "axis": "Sovereignty",
         "recalibration_factor": -0.25,
         "uncertainty_penalty": 12.0
-      },
-      {
-        "axis": "Epistemic Institutionalism",
-        "recalibration_factor": 0.15,
-        "uncertainty_penalty": 8.0
       }
     ]
   },
   {
-    "rule_id": "RECAL_ECO_TECH_03",
-    "description": "Recalibrates Ecology & Biome if respondent endorses geoengineering and extractive megaprojects as the primary climate solution.",
+    "rule_id": "GRAFT_GEO_ECL_03",
+    "description": "Revises Ecology toward Human Utility when climate solutions rely on unilateral geoengineering megaprojects.",
     "antecedent_conditions": {
-      "node_id": "ACC_GEO_064",
-      "selected_range": [60, 100]
+      "node_id": "PRG_GEO_022",
+      "choice_ids": ["A"]
     },
     "target_updates": [
       {
-        "axis": "Ecology & Biome",
+        "axis": "Ecology",
         "recalibration_factor": -0.2,
         "uncertainty_penalty": 10.0
       },
       {
-        "axis": "Epistemic Progress",
+        "axis": "Progress",
         "recalibration_factor": 0.15,
         "uncertainty_penalty": 5.0
       }
     ]
   },
   {
-    "rule_id": "RECAL_PLUR_NAT_04",
-    "description": "Recalibrates Cosmopolitan Universalism if respondent supports strict cultural assimilation prerequisites for civic inclusion.",
+    "rule_id": "GRAFT_REST_JUS_04",
+    "description": "Revises Justice toward Retributive Deterrence when restorative rhetoric still endorses indefinite preventive detention.",
     "antecedent_conditions": {
-      "node_id": "INT_BORD_045",
-      "selected_range": [60, 100]
+      "node_id": "JUS_PREV_038",
+      "choice_ids": ["A"]
     },
     "target_updates": [
       {
-        "axis": "International Order",
-        "recalibration_factor": -0.25,
-        "uncertainty_penalty": 10.0
-      },
-      {
-        "axis": "Social Ordering",
-        "recalibration_factor": -0.2,
-        "uncertainty_penalty": 10.0
-      }
-    ]
-  },
-  {
-    "rule_id": "RECAL_EPI_DEM_05",
-    "description": "Recalibrates Democratic Consensualism if respondent endorses technocratic veto power over democratically enacted legislation.",
-    "antecedent_conditions": {
-      "node_id": "INST_VETO_071",
-      "selected_range": [65, 100]
-    },
-    "target_updates": [
-      {
-        "axis": "Epistemic Institutionalism",
-        "recalibration_factor": 0.3,
-        "uncertainty_penalty": 12.0
-      },
-      {
-        "axis": "Sovereignty",
-        "recalibration_factor": -0.1,
-        "uncertainty_penalty": 6.0
-      }
-    ]
-  },
-  {
-    "rule_id": "RECAL_REST_CARC_06",
-    "description": "Recalibrates Restorative Rehabilitation if respondent supports mandatory preventive detention for high-risk ideological or repeat offenders.",
-    "antecedent_conditions": {
-      "node_id": "JUS_PREV_092",
-      "selected_range": [60, 100]
-    },
-    "target_updates": [
-      {
-        "axis": "Justice & Penal Theory",
+        "axis": "Justice",
         "recalibration_factor": -0.3,
         "uncertainty_penalty": 14.0
       }
     ]
   },
   {
-    "rule_id": "RECAL_OPEN_PLAT_07",
-    "description": "Recalibrates Open-Source Commons if respondent defends proprietary algorithmic gatekeeping for safety or commercial viability.",
+    "rule_id": "GRAFT_CUL_SOV_05",
+    "description": "Adjusts Sovereignty toward Centralized Authority when cultural preservation requires state-enforced assimilation.",
     "antecedent_conditions": {
-      "node_id": "INF_GATE_103",
-      "selected_range": [65, 100]
+      "node_id": "CUL_ASSIM_028",
+      "choice_ids": ["A"]
     },
     "target_updates": [
       {
-        "axis": "Information Architecture",
-        "recalibration_factor": -0.25,
-        "uncertainty_penalty": 10.0
-      }
-    ]
-  },
-  {
-    "rule_id": "RECAL_DEGR_IND_08",
-    "description": "Recalibrates Degrowth / Autonomous Leisure if respondent insists on industrial capacity expansion to fund universal social dividends.",
-    "antecedent_conditions": {
-      "node_id": "LAB_DIV_111",
-      "selected_range": [65, 100]
-    },
-    "target_updates": [
-      {
-        "axis": "Labor & Production",
-        "recalibration_factor": -0.25,
+        "axis": "Sovereignty",
+        "recalibration_factor": -0.2,
         "uncertainty_penalty": 10.0
       }
     ]

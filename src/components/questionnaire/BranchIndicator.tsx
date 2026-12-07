@@ -7,7 +7,6 @@ interface BranchIndicatorProps {
   visitedCount: number;
   branchQueueLength: number;
   recalibrationCount: number;
-  lastTransitionMs: number;
 }
 
 export function BranchIndicator({
@@ -16,10 +15,11 @@ export function BranchIndicator({
   visitedCount,
   branchQueueLength,
   recalibrationCount,
-  lastTransitionMs,
 }: BranchIndicatorProps) {
   const config = MODE_CONFIGS[mode];
   const progressPct = Math.min(100, Math.round((visitedCount / config.targetNodes) * 100));
+  const stageLabel =
+    tier === 1 ? 'Roots (Axioms)' : tier === 2 ? 'Branches (Refinement)' : 'Canopy (Edge Cases)';
 
   return (
     <div className="oa-card" style={{ padding: '1rem 1.25rem' }}>
@@ -34,25 +34,24 @@ export function BranchIndicator({
         }}
       >
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
-          <span className="oa-pill" style={{ color: 'var(--accent-primary)' }}>
-            MODE: {config.label.toUpperCase()}
+          <span className="oa-pill" style={{ color: 'var(--accent-primary)', fontWeight: 600 }}>
+            {config.label}
           </span>
-          <span className="oa-pill">DEPTH TIER {tier}</span>
+          <span className="oa-pill">{stageLabel}</span>
           {branchQueueLength > 0 && (
             <span className="oa-pill" style={{ color: 'var(--accent-secondary)' }}>
-              ACTIVE BRANCH QUEUE: {branchQueueLength}
+              {branchQueueLength} follow-up {branchQueueLength === 1 ? 'branch' : 'branches'} queued
             </span>
           )}
           {recalibrationCount > 0 && (
-            <span className="oa-pill" style={{ color: 'var(--accent-amber)' }}>
-              RECALIBRATIONS: {recalibrationCount}
+            <span className="oa-pill" style={{ color: 'var(--accent-crimson)' }}>
+              {recalibrationCount} revision {recalibrationCount === 1 ? 'graft' : 'grafts'}
             </span>
           )}
         </div>
 
         <div className="oa-mono" style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
-          {visitedCount} / {config.targetNodes} nodes ({progressPct}%) ·{' '}
-          {lastTransitionMs.toFixed(2)}ms
+          {visitedCount} / {config.targetNodes} ({progressPct}%)
         </div>
       </div>
 
@@ -69,7 +68,7 @@ export function BranchIndicator({
           style={{
             width: `${progressPct}%`,
             height: '100%',
-            background: 'linear-gradient(90deg, var(--accent-primary), var(--accent-secondary))',
+            background: 'linear-gradient(90deg, var(--accent-primary), var(--accent-crimson))',
             transition: 'width 0.2s ease',
           }}
         />

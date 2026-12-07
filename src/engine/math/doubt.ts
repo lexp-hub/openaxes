@@ -1,7 +1,7 @@
 import { RecalibrationTargetUpdate, VectorImpact } from '../dag/types';
 import { AXIS_COUNT, AXIS_INDEX_MAP, clamp, cloneVector } from './vector';
 
-export const DEFAULT_DECAY_RATE = 0.22;
+export const DEFAULT_DECAY_RATE = 0.24;
 export const DEFAULT_CONTRADICTION_PENALTY = 12.0;
 
 export function createDoubtVector(): Float64Array {
@@ -11,24 +11,20 @@ export function createDoubtVector(): Float64Array {
 }
 
 /**
- * Updates the 10-dimensional epistemic doubt vector using:
- * D_i = clamp(D_i * (1 - λ_eff * |r|) + (ψ_contradiction * |sign(r * Δv_i) - sign(P_bar_i)|), 0, 100)
- * Contradiction surge is evaluated only when an axis already has a non-zero historical mean
- * and the current response is non-zero.
+ * Updates the 6-dimensional epistemic doubt vector from a premise choice's impacts.
+ * Doubt decays proportionally to impact strength and surges when a premise
+ * contradicts the respondent's non-zero historical position on that axis.
  */
 export function updateDoubtVector(
   doubt: Float64Array,
   historicalPositions: Float64Array,
   impacts: readonly VectorImpact[],
-  responseMagnitude: number,
   doubtModifier = 1.0,
   decayRate = DEFAULT_DECAY_RATE,
   contradictionPenalty = DEFAULT_CONTRADICTION_PENALTY
 ): Float64Array {
   const next = cloneVector(doubt);
-  const r = clamp(responseMagnitude, -1, 1);
-  const absR = Math.abs(r);
-  const effectiveDecay = clamp(decayRate * clamp(doubtModifier, 0.1, 2.0), 0, 0.95);
+  const effectiveDecay = clamp(decayRate * clamp(doubtModifier, 0.2, 2.0), 0, 0.95);
 
   for (const impact of impacts) {
     const idx = AXIS_INDEX_MAP[impact.axis];
@@ -36,24 +32,22 @@ export function updateDoubtVector(
 
     const currentDoubt = next[idx] ?? 100;
     const pBar = historicalPositions[idx] ?? 0;
-    const effectiveDirection = Math.sign(r * impact.delta);
+    const effectiveDirection = Math.sign(impact.delta);
     const historicalSign = Math.sign(pBar);
+    const strength = clamp(Math.abs(impact.delta) / 25, 0.25, 1.0);
 
     const contradictionDelta =
       historicalSign !== 0 && effectiveDirection !== 0
         ? contradictionPenalty * Math.abs(effectiveDirection - historicalSign)
         : 0;
 
-    const decayed = currentDoubt * (1 - effectiveDecay * absR);
+    const decayed = currentDoubt * (1 - effectiveDecay * strength);
     next[idx] = clamp(decayed + contradictionDelta, 0, 100);
   }
 
   return next;
 }
 
-/**
- * Applies uncertainty penalties from retroactive recalibration rules.
- */
 export function applyRecalibrationToDoubt(
   doubt: Float64Array,
   updates: readonly RecalibrationTargetUpdate[]

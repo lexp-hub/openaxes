@@ -40,17 +40,16 @@ export function Header() {
             <circle cx="99" cy="89" r="5" fill="#8B1224" />
           </svg>
           <span>OpenAxes</span>
-          <span className="oa-badge">ZERO-TELEMETRY</span>
         </Link>
 
         <nav className="oa-nav" aria-label="Primary Navigation">
           <Link href="/#how-it-works">How it works</Link>
-          <Link href="/#ten-axes">10 Axes</Link>
+          <Link href="/#six-axes">6 Axes</Link>
           <Link href="/evaluate" data-active={router.pathname === '/evaluate'}>
             Evaluate
           </Link>
           <Link href="/results" data-active={router.pathname === '/results'}>
-            Results
+            Tree &amp; Results
           </Link>
         </nav>
 
