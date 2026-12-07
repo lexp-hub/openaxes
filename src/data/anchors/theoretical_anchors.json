@@ -3,6 +3,8 @@
     "anchor_id": "LIB_SOC",
     "label": "Libertarian Socialism",
     "school_of_thought": "Anarcho-Syndicalism / Left-Libertarianism",
+    "thinker_name": "Noam Chomsky",
+    "thinker_role": "Linguist & Political Theorist",
     "primary_texts": [
       "Chomsky, N. (1970). For Reasons of State.",
       "Rocker, R. (1938). Anarcho-Syndicalism: Theory and Practice."
@@ -19,6 +21,8 @@
     "anchor_id": "CLASS_LIB",
     "label": "Classical Liberalism",
     "school_of_thought": "Epistemic Market Liberalism",
+    "thinker_name": "Friedrich Hayek",
+    "thinker_role": "Economist & Legal Philosopher",
     "primary_texts": [
       "Hayek, F. A. (1944). The Road to Serfdom.",
       "Hayek, F. A. (1960). The Constitution of Liberty."
@@ -35,6 +39,8 @@
     "anchor_id": "ANARCHO_CAP",
     "label": "Polycentric Anarcho-Capitalism",
     "school_of_thought": "Stateless Marketism",
+    "thinker_name": "Murray Rothbard",
+    "thinker_role": "Austrian Economist & Theorist",
     "primary_texts": [
       "Rothbard, M. (1973). For a New Liberty.",
       "Friedman, D. (1973). The Machinery of Freedom."
@@ -51,6 +57,8 @@
     "anchor_id": "RAWLS_SOC_LIB",
     "label": "Rawlsian Social Liberalism",
     "school_of_thought": "Justice as Fairness",
+    "thinker_name": "John Rawls",
+    "thinker_role": "Moral & Political Philosopher",
     "primary_texts": [
       "Rawls, J. (1971). A Theory of Justice.",
       "Rawls, J. (1993). Political Liberalism."
@@ -67,6 +75,8 @@
     "anchor_id": "STATE_SOC",
     "label": "State Socialist Centralism",
     "school_of_thought": "Planned Collectivism",
+    "thinker_name": "Vladimir Lenin",
+    "thinker_role": "Revolutionary Theorist",
     "primary_texts": [
       "Lenin, V. I. (1917). The State and Revolution.",
       "Lange, O. (1936). On the Economic Theory of Socialism."
@@ -83,6 +93,8 @@
     "anchor_id": "TRAD_CON",
     "label": "Communitarian Conservatism",
     "school_of_thought": "Organic Institutional Conservatism",
+    "thinker_name": "Edmund Burke",
+    "thinker_role": "Statesman & Political Philosopher",
     "primary_texts": [
       "Burke, E. (1790). Reflections on the Revolution in France.",
       "Scruton, R. (1980). The Meaning of Conservatism."
@@ -100,6 +112,8 @@
     "anchor_id": "SOC_ECO",
     "label": "Social Ecology & Municipalism",
     "school_of_thought": "Libertarian Municipalism",
+    "thinker_name": "Murray Bookchin",
+    "thinker_role": "Social Theorist & Ecologist",
     "primary_texts": [
       "Bookchin, M. (1982). The Ecology of Freedom.",
       "Naess, A. (1973). The Shallow and the Deep, Long-Range Ecology Movement."
@@ -116,6 +130,8 @@
     "anchor_id": "LEFT_ACCEL",
     "label": "Post-Work Accelerationism",
     "school_of_thought": "Techno-Materialist Emancipation",
+    "thinker_name": "Nick Srnicek",
+    "thinker_role": "Political Economist",
     "primary_texts": [
       "Srnicek, N. & Williams, A. (2015). Inventing the Future.",
       "Bastani, A. (2019). Fully Automated Luxury Communism."
@@ -132,6 +148,8 @@
     "anchor_id": "DEGROWTH",
     "label": "Ecosocialist Degrowth",
     "school_of_thought": "Post-Growth Ecological Economics",
+    "thinker_name": "Jason Hickel",
+    "thinker_role": "Economic Anthropologist",
     "primary_texts": [
       "Hickel, J. (2020). Less is More.",
       "Kallis, G. (2018). Degrowth."
@@ -148,6 +166,8 @@
     "anchor_id": "TECHNO_CAP",
     "label": "Techno-Capitalist Accelerationism",
     "school_of_thought": "Market Innovationism",
+    "thinker_name": "Peter Thiel",
+    "thinker_role": "Technologist & Essayist",
     "primary_texts": [
       "Thiel, P. (2014). Zero to One.",
       "Land, N. (2011). Fanged Noumena."
@@ -164,6 +184,8 @@
     "anchor_id": "ORDOLIB",
     "label": "Ordoliberalism",
     "school_of_thought": "Constitutional Market Framework",
+    "thinker_name": "Walter Eucken",
+    "thinker_role": "Economist · Freiburg School",
     "primary_texts": [
       "Eucken, W. (1952). Principles of Economic Policy.",
       "Röpke, W. (1942). The Social Crisis of Our Time."
@@ -181,6 +203,8 @@
     "anchor_id": "REST_ABOL",
     "label": "Transformative & Restorative Justice",
     "school_of_thought": "Restorative Abolitionism",
+    "thinker_name": "Angela Davis",
+    "thinker_role": "Philosopher & Abolitionist",
     "primary_texts": [
       "Davis, A. (2003). Are Prisons Obsolete?",
       "Braithwaite, J. (1989). Crime, Shame and Reintegration."

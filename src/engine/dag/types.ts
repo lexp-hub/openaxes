@@ -65,6 +65,8 @@ export interface TheoreticalAnchor {
   anchor_id: string;
   label: string;
   school_of_thought: string;
+  thinker_name: string;
+  thinker_role: string;
   primary_texts: string[];
   target_vector: Partial<Record<AxisName, number>>;
   euclidean_threshold: number;

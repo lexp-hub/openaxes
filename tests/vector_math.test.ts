@@ -106,6 +106,8 @@ describe('Vector Math & Dual-State Scoring (6 Axes)', () => {
         anchor_id: 'LIB_SOC',
         label: 'Libertarian Socialism',
         school_of_thought: 'Anarcho-Syndicalism',
+        thinker_name: 'Noam Chomsky',
+        thinker_role: 'Linguist & Political Theorist',
         primary_texts: ['Chomsky, N. (1970). For Reasons of State.'],
         target_vector: {
           Sovereignty: 85,
@@ -119,6 +121,8 @@ describe('Vector Math & Dual-State Scoring (6 Axes)', () => {
         anchor_id: 'STATIST_MKT',
         label: 'Authoritarian Marketism',
         school_of_thought: 'State Capitalism',
+        thinker_name: 'Test Thinker',
+        thinker_role: 'Theorist',
         primary_texts: [],
         target_vector: {
           Sovereignty: -85,
