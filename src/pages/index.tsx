@@ -21,36 +21,34 @@ export default function HomePage() {
 
   return (
     <Shell>
-      {/* Minimal Hero */}
+      {/* Hero */}
       <section className="oa-hero-grid">
         <div>
           <h1
+            className="oa-serif"
             style={{
-              margin: '0 0 1rem',
-              fontSize: 'clamp(2.35rem, 4.6vw, 3.5rem)',
-              letterSpacing: '-0.035em',
-              lineHeight: 1.07,
-              fontWeight: 800,
+              margin: '0 0 22px',
+              fontSize: 'clamp(42px, 5vw, 66px)',
+              lineHeight: 1.04,
             }}
           >
-            Test your political and{' '}
-            <span style={{ color: 'var(--accent-crimson)' }}>philosophical premises.</span>
+            A calmer way to map your <em>ideas</em>.
           </h1>
 
           <p
             className="oa-muted"
             style={{
-              fontSize: '1.05rem',
-              margin: '0 0 1.75rem',
-              maxWidth: '480px',
-              lineHeight: 1.6,
+              fontSize: '18px',
+              margin: '0 0 32px',
+              maxWidth: '440px',
+              lineHeight: 1.55,
             }}
           >
             Choose between competing lines of reasoning across six axes. Your answers shape a
             branching tree of follow-up questions.
           </p>
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.85rem' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
             <button
               type="button"
               className="oa-btn oa-btn-primary"
@@ -64,40 +62,50 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="oa-example-stack">
+        <div style={{ display: 'flex', justifyContent: 'center' }}>
           <img
             src={`${BASE_PATH}/example-result.svg`}
-            alt="Example OpenAxes result card"
+            alt="Example OpenAxes result"
             width={420}
-            height={520}
+            height={510}
             style={{
               width: '100%',
-              maxWidth: '390px',
+              maxWidth: '370px',
               height: 'auto',
-              borderRadius: '22px',
-              boxShadow: '0 22px 48px rgba(20, 23, 26, 0.18)',
+              borderRadius: '28px',
+              boxShadow: '0 24px 60px rgba(47, 50, 47, 0.16)',
             }}
           />
         </div>
       </section>
 
       {/* Depth Modes */}
-      <section style={{ marginBottom: '3.5rem' }}>
-        <h2 style={{ fontSize: '1.6rem', letterSpacing: '-0.02em', margin: '0 0 1.25rem' }}>
-          Select depth
+      <section
+        style={{
+          padding: '64px 0',
+          borderTop: '1px solid var(--hair)',
+        }}
+      >
+        <h2
+          className="oa-serif"
+          style={{ fontSize: 'clamp(30px, 3.5vw, 42px)', margin: '0 0 36px' }}
+        >
+          Select <em>depth</em>.
         </h2>
+
         <div className="oa-grid-3">
           {MODES.map((modeKey) => {
             const cfg = MODE_CONFIGS[modeKey];
             return (
               <div
                 key={cfg.mode}
-                className="oa-card"
                 style={{
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between',
-                  gap: '1rem',
+                  gap: '20px',
+                  paddingTop: '16px',
+                  borderTop: '1px solid var(--hair)',
                 }}
               >
                 <div>
@@ -105,25 +113,31 @@ export default function HomePage() {
                     style={{
                       display: 'flex',
                       justifyContent: 'space-between',
-                      alignItems: 'center',
-                      marginBottom: '0.45rem',
+                      alignItems: 'baseline',
+                      marginBottom: '8px',
                     }}
                   >
-                    <h3 style={{ margin: 0, fontSize: '1.2rem' }}>{cfg.label}</h3>
-                    <span className="oa-pill">{cfg.targetNodes} nodes</span>
+                    <h3 className="oa-serif" style={{ margin: 0, fontSize: '26px' }}>
+                      {cfg.label}
+                    </h3>
+                    <span className="oa-mono" style={{ fontSize: '12px', color: 'var(--quiet)' }}>
+                      {cfg.targetNodes} nodes
+                    </span>
                   </div>
-                  <p className="oa-muted" style={{ fontSize: '0.9rem', margin: 0 }}>
+                  <p className="oa-muted" style={{ fontSize: '15.5px', margin: 0 }}>
                     {cfg.description}
                   </p>
                 </div>
 
-                <button
-                  type="button"
-                  className="oa-btn oa-btn-primary"
-                  onClick={() => handleLaunch(cfg.mode)}
-                >
-                  Begin {cfg.label} →
-                </button>
+                <div>
+                  <button
+                    type="button"
+                    className="oa-btn oa-btn-secondary"
+                    onClick={() => handleLaunch(cfg.mode)}
+                  >
+                    Begin {cfg.label} →
+                  </button>
+                </div>
               </div>
             );
           })}
@@ -131,35 +145,55 @@ export default function HomePage() {
       </section>
 
       {/* 6 Core Axes */}
-      <section id="axes">
-        <h2 style={{ fontSize: '1.6rem', letterSpacing: '-0.02em', margin: '0 0 1.25rem' }}>
-          The 6 axes
+      <section
+        id="axes"
+        style={{
+          padding: '64px 0 16px',
+          borderTop: '1px solid var(--hair)',
+        }}
+      >
+        <h2
+          className="oa-serif"
+          style={{ fontSize: 'clamp(30px, 3.5vw, 42px)', margin: '0 0 36px' }}
+        >
+          The six <em>axes</em>.
         </h2>
+
         <div className="oa-grid-2">
           {AXES.map((axis, idx) => (
-            <div key={axis.id} className="oa-card" style={{ padding: '1.25rem 1.35rem' }}>
-              <div style={{ marginBottom: '0.35rem' }}>
-                <strong style={{ fontSize: '1.02rem' }}>
-                  <span
-                    className="oa-mono"
-                    style={{ color: 'var(--accent-crimson)', marginRight: '0.5rem' }}
-                  >
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
+            <div
+              key={axis.id}
+              style={{
+                padding: '20px 0',
+                borderTop: '1px solid var(--hair)',
+              }}
+            >
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'baseline',
+                  gap: '10px',
+                  marginBottom: '4px',
+                }}
+              >
+                <span className="oa-mono" style={{ fontSize: '12px', color: 'var(--quiet)' }}>
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+                <h3 className="oa-serif" style={{ margin: 0, fontSize: '24px' }}>
                   {axis.name}
-                </strong>
+                </h3>
               </div>
               <div
                 style={{
-                  fontSize: '0.82rem',
-                  color: 'var(--accent-primary)',
-                  fontWeight: 600,
-                  marginBottom: '0.4rem',
+                  fontSize: '13.5px',
+                  color: 'var(--ink)',
+                  fontWeight: 500,
+                  marginBottom: '6px',
                 }}
               >
                 {axis.negative_pole} ↔ {axis.positive_pole}
               </div>
-              <p className="oa-muted" style={{ margin: 0, fontSize: '0.9rem' }}>
+              <p className="oa-muted" style={{ margin: 0, fontSize: '15.5px' }}>
                 {axis.description}
               </p>
             </div>

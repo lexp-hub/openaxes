@@ -1,64 +1,46 @@
-<svg width="420" height="520" viewBox="0 0 420 520" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="cardBg" x1="0" y1="0" x2="420" y2="520" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#2B1C48"/>
-      <stop offset="58%" stop-color="#1A1530"/>
-      <stop offset="100%" stop-color="#0D3128"/>
-    </linearGradient>
-  </defs>
+<svg width="420" height="510" viewBox="0 0 420 510" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="420" height="510" rx="28" fill="#2A2D2A"/>
+  <rect x="0.75" y="0.75" width="418.5" height="508.5" rx="27.25" stroke="rgba(211,216,209,0.16)" stroke-width="1.5"/>
 
-  <rect width="420" height="520" rx="22" fill="url(#cardBg)"/>
-  <rect x="0.75" y="0.75" width="418.5" height="518.5" rx="21.25" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+  <text x="32" y="42" fill="#9FA59D" font-family="Georgia, serif" font-size="15">OpenAxes</text>
+  <text x="388" y="42" text-anchor="end" fill="#6E726D" font-family="ui-monospace, monospace" font-size="11">INK · SAMPLE</text>
 
-  <!-- Header -->
-  <text x="28" y="38" fill="rgba(255,255,255,0.78)" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">OpenAxes</text>
-  <text x="392" y="38" text-anchor="end" fill="rgba(255,255,255,0.55)" font-family="ui-monospace, monospace" font-size="11">SAMPLE RESULT</text>
+  <text x="32" y="88" fill="#9FA59D" font-family="ui-monospace, monospace" font-size="11" letter-spacing="1">CLOSEST ANCHOR</text>
+  <text x="32" y="120" fill="#E6EAE4" font-family="Georgia, serif" font-size="26">Libertarian Socialism</text>
 
-  <!-- Title -->
-  <text x="28" y="76" fill="rgba(255,255,255,0.65)" font-family="ui-monospace, monospace" font-size="11" letter-spacing="1.2">CLOSEST ANCHOR</text>
-  <text x="28" y="108" fill="#FFFFFF" font-family="ui-sans-serif, system-ui, sans-serif" font-size="25" font-weight="800">Libertarian Socialism</text>
+  <g font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5">
+    <text x="32" y="166" fill="#D3D8D1">Sovereignty · Distributed</text>
+    <text x="388" y="166" text-anchor="end" fill="#E6EAE4" font-family="ui-monospace, monospace">85%</text>
+    <rect x="32" y="175" width="356" height="4" rx="2" fill="rgba(211,216,209,0.14)"/>
+    <rect x="32" y="175" width="302" height="4" rx="2" fill="#D3D8D1"/>
 
-  <!-- 6 Axes Bars -->
-  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">
-    <text x="28" y="152" fill="#E5E7EB">Sovereignty · Distributed</text>
-    <text x="392" y="152" text-anchor="end" fill="#FFFFFF" font-family="ui-monospace, monospace">85%</text>
-    <rect x="28" y="160" width="364" height="6" rx="3" fill="rgba(255,255,255,0.12)"/>
-    <rect x="28" y="160" width="309" height="6" rx="3" fill="#34D399"/>
+    <text x="32" y="206" fill="#D3D8D1">Economy · Commons</text>
+    <text x="388" y="206" text-anchor="end" fill="#E6EAE4" font-family="ui-monospace, monospace">80%</text>
+    <rect x="32" y="215" width="356" height="4" rx="2" fill="rgba(211,216,209,0.14)"/>
+    <rect x="32" y="215" width="285" height="4" rx="2" fill="#B5BCB2"/>
 
-    <text x="28" y="192" fill="#E5E7EB">Economy · Commons</text>
-    <text x="392" y="192" text-anchor="end" fill="#FFFFFF" font-family="ui-monospace, monospace">80%</text>
-    <rect x="28" y="200" width="364" height="6" rx="3" fill="rgba(255,255,255,0.12)"/>
-    <rect x="28" y="200" width="291" height="6" rx="3" fill="#FB7185"/>
+    <text x="32" y="246" fill="#D3D8D1">Culture · Pluralism</text>
+    <text x="388" y="246" text-anchor="end" fill="#E6EAE4" font-family="ui-monospace, monospace">78%</text>
+    <rect x="32" y="255" width="356" height="4" rx="2" fill="rgba(211,216,209,0.14)"/>
+    <rect x="32" y="255" width="278" height="4" rx="2" fill="#D3D8D1"/>
 
-    <text x="28" y="232" fill="#E5E7EB">Culture · Pluralism</text>
-    <text x="392" y="232" text-anchor="end" fill="#FFFFFF" font-family="ui-monospace, monospace">78%</text>
-    <rect x="28" y="240" width="364" height="6" rx="3" fill="rgba(255,255,255,0.12)"/>
-    <rect x="28" y="240" width="284" height="6" rx="3" fill="#38BDF8"/>
+    <text x="32" y="286" fill="#D3D8D1">Progress · Open</text>
+    <text x="388" y="286" text-anchor="end" fill="#E6EAE4" font-family="ui-monospace, monospace">62%</text>
+    <rect x="32" y="295" width="356" height="4" rx="2" fill="rgba(211,216,209,0.14)"/>
+    <rect x="32" y="295" width="220" height="4" rx="2" fill="#9FA59D"/>
 
-    <text x="28" y="272" fill="#E5E7EB">Progress · Open</text>
-    <text x="392" y="272" text-anchor="end" fill="#FFFFFF" font-family="ui-monospace, monospace">62%</text>
-    <rect x="28" y="280" width="364" height="6" rx="3" fill="rgba(255,255,255,0.12)"/>
-    <rect x="28" y="280" width="225" height="6" rx="3" fill="#A78BFA"/>
+    <text x="32" y="326" fill="#D3D8D1">Ecology · Limits</text>
+    <text x="388" y="326" text-anchor="end" fill="#E6EAE4" font-family="ui-monospace, monospace">74%</text>
+    <rect x="32" y="335" width="356" height="4" rx="2" fill="rgba(211,216,209,0.14)"/>
+    <rect x="32" y="335" width="263" height="4" rx="2" fill="#D3D8D1"/>
 
-    <text x="28" y="312" fill="#E5E7EB">Ecology · Limits</text>
-    <text x="392" y="312" text-anchor="end" fill="#FFFFFF" font-family="ui-monospace, monospace">74%</text>
-    <rect x="28" y="320" width="364" height="6" rx="3" fill="rgba(255,255,255,0.12)"/>
-    <rect x="28" y="320" width="269" height="6" rx="3" fill="#34D399"/>
-
-    <text x="28" y="352" fill="#E5E7EB">Justice · Restorative</text>
-    <text x="392" y="352" text-anchor="end" fill="#FFFFFF" font-family="ui-monospace, monospace">82%</text>
-    <rect x="28" y="360" width="364" height="6" rx="3" fill="rgba(255,255,255,0.12)"/>
-    <rect x="28" y="360" width="298" height="6" rx="3" fill="#FBBF24"/>
+    <text x="32" y="366" fill="#D3D8D1">Justice · Restorative</text>
+    <text x="388" y="366" text-anchor="end" fill="#E6EAE4" font-family="ui-monospace, monospace">82%</text>
+    <rect x="32" y="375" width="356" height="4" rx="2" fill="rgba(211,216,209,0.14)"/>
+    <rect x="32" y="375" width="292" height="4" rx="2" fill="#B5BCB2"/>
   </g>
 
-  <!-- Mini Compass + Coherence Box -->
-  <rect x="28" y="392" width="364" height="96" rx="12" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.1)"/>
-  <line x1="76" y1="406" x2="76" y2="474" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
-  <line x1="42" y1="440" x2="110" y2="440" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
-  <circle cx="58" cy="422" r="10" fill="rgba(52,211,153,0.22)" stroke="#34D399" stroke-width="1"/>
-  <circle cx="58" cy="422" r="4" fill="#34D399"/>
-
-  <text x="132" y="424" fill="#FFFFFF" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700">92% Trunk Coherence</text>
-  <text x="132" y="445" fill="rgba(255,255,255,0.72)" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">1 revision graft recorded</text>
-  <text x="132" y="466" fill="rgba(255,255,255,0.55)" font-family="ui-monospace, monospace" font-size="11">Chomsky (1970) · Rocker (1938)</text>
+  <line x1="32" y1="412" x2="388" y2="412" stroke="rgba(211,216,209,0.14)" stroke-width="1"/>
+  <text x="32" y="444" fill="#E6EAE4" font-family="Georgia, serif" font-size="16">92% coherence</text>
+  <text x="32" y="468" fill="#9FA59D" font-family="-apple-system, sans-serif" font-size="12.5">1 revision graft · Chomsky (1970)</text>
 </svg>
