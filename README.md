@@ -34,25 +34,6 @@ OpenAxes runs right in your browser. It has zero remote telemetry, no tracking t
 | **Irminsul** | 60 Nodes | Tier 2 (Intermediate) | Single-Tier Pass | Quadrant refinement and conditional branching |
 | **Yggdrasil** | 120 Nodes | Tier 3 (Deep DAG) | Continuous | Exhaustive theoretical topology and deep tensions |
 
-### Quick Start
-
-```bash
-# Install dependencies
-npm install
-
-# Run engine unit tests (Vitest) & strict typecheck
-npm run typecheck && npm test
-
-# Start local development server
-npm run dev
-
-# Build static zero-telemetry bundle into ./out
-npm run build
-```
-
-For full architecture, module-by-module explanations, mathematical formulas, and JSON schemas, see [DOCUMENTATION.md](DOCUMENTATION.md).
-
----
 
 ## Academic & Methodology Attribution
 
