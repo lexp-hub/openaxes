@@ -1,14 +1,21 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
+import { ShareResultCard } from '@/components/canvas/ShareResultCard';
 import { Shell } from '@/components/layout/Shell';
+import theoreticalAnchors from '@/data/anchors/theoretical_anchors.json';
 import coreAxes from '@/data/axes/core_axes.json';
 import { MODE_CONFIGS } from '@/engine/dag/traversal';
-import type { AxisDefinition, TestMode } from '@/engine/dag/types';
+import type { AxisDefinition, TestMode, TheoreticalAnchor } from '@/engine/dag/types';
+import { rankTheoreticalAnchors } from '@/engine/math/projection';
 import { useOpenAxesStore } from '@/engine/state/store';
 
 const AXES = coreAxes as AxisDefinition[];
+const ANCHORS = theoreticalAnchors as TheoreticalAnchor[];
 const MODES: TestMode[] = ['bodhi', 'irminsul', 'yggdrasil'];
-const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
+
+const SAMPLE_POSITIONS = new Float64Array([78, -74, 72, 28, 66, 74]);
+const SAMPLE_DOUBT = new Float64Array([14, 18, 16, 26, 20, 14]);
+const SAMPLE_ANCHORS = rankTheoreticalAnchors(SAMPLE_POSITIONS, SAMPLE_DOUBT, ANCHORS);
 
 export default function HomePage() {
   const router = useRouter();
@@ -63,18 +70,13 @@ export default function HomePage() {
         </div>
 
         <div style={{ display: 'flex', justifyContent: 'center' }}>
-          <img
-            src={`${BASE_PATH}/example-result.svg`}
-            alt="Example OpenAxes result"
-            width={420}
-            height={510}
-            style={{
-              width: '100%',
-              maxWidth: '370px',
-              height: 'auto',
-              borderRadius: '28px',
-              boxShadow: '0 24px 60px rgba(47, 50, 47, 0.16)',
-            }}
+          <ShareResultCard
+            modeLabel="Yggdrasil"
+            positions={SAMPLE_POSITIONS}
+            doubt={SAMPLE_DOUBT}
+            rankedAnchors={SAMPLE_ANCHORS}
+            graftCount={1}
+            previewOnly
           />
         </div>
       </section>

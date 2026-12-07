@@ -10,6 +10,7 @@ interface ShareResultCardProps {
   doubt: Float64Array;
   rankedAnchors: AnchorMatch[];
   graftCount: number;
+  previewOnly?: boolean;
 }
 
 const AXES_DEF = new Map<string, AxisDefinition>(
@@ -45,6 +46,7 @@ export function ShareResultCard({
   doubt,
   rankedAnchors,
   graftCount,
+  previewOnly = false,
 }: ShareResultCardProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [ready, setReady] = useState(false);
@@ -356,6 +358,22 @@ export function ShareResultCard({
     a.download = `openaxes-${top?.anchor.anchor_id.toLowerCase() ?? 'result'}.png`;
     a.click();
   };
+
+  if (previewOnly) {
+    return (
+      <canvas
+        ref={canvasRef}
+        style={{
+          width: '100%',
+          maxWidth: '410px',
+          height: 'auto',
+          borderRadius: '22px',
+          boxShadow: '0 24px 60px rgba(47, 50, 47, 0.18)',
+          display: 'block',
+        }}
+      />
+    );
+  }
 
   return (
     <div className="oa-card" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
