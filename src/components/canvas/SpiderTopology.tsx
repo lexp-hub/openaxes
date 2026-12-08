@@ -145,7 +145,7 @@ export function SpiderTopology({ positions, doubt }: SpiderTopologyProps) {
       </div>
 
       <p className="oa-muted" style={{ fontSize: '0.8rem', margin: '0.75rem 0 0' }}>
-        Dashed center ring marks neutral (0). Solid cyan polygon plots Pᵢ; dashed violet
+        Dashed center ring marks neutral (0). Solid pine polygon plots Pᵢ; dashed slate
         envelopes visualize ±0.35·Dᵢ epistemic uncertainty bounds.
       </p>
     </div>

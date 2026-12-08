@@ -19,7 +19,6 @@ const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
 export default function ResultsPage() {
   const {
     mode,
-    dag,
     positions,
     doubt,
     responses,
@@ -77,7 +76,10 @@ export default function ResultsPage() {
         }}
       >
         <div>
-          <h1 className="oa-serif" style={{ margin: '0 0 0.25rem', fontSize: 'clamp(30px, 4vw, 42px)' }}>
+          <h1
+            className="oa-serif"
+            style={{ margin: '0 0 0.25rem', fontSize: 'clamp(30px, 4vw, 42px)' }}
+          >
             Your Epistemic <em>Result</em>.
           </h1>
           <div className="oa-mono" style={{ fontSize: '0.82rem', color: 'var(--quiet)' }}>
@@ -96,97 +98,16 @@ export default function ResultsPage() {
         </div>
       </div>
 
-      {/* 1. Full-width Hero: Navigable Epistemic Tree (65%) + Connected Projected Compass (35%) */}
-      <section className="oa-card" style={{ marginBottom: '1.5rem' }}>
-        <div
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            justifyContent: 'space-between',
-            alignItems: 'baseline',
-            gap: '0.5rem',
-            marginBottom: '1rem',
-          }}
-        >
-          <div>
-            <h2 className="oa-serif" style={{ margin: 0, fontSize: '28px' }}>
-              Navigable Epistemic Tree
-            </h2>
-            <span className="oa-muted" style={{ fontSize: '0.86rem' }}>
-              Roots, coherence trunk, thematic branches, revision grafts, and canopy projection.
-            </span>
-          </div>
-          <span className="oa-mono" style={{ fontSize: '0.76rem', color: 'var(--quiet)' }}>
-            Coherence {coherence.toFixed(0)}% · Click any node
-          </span>
-        </div>
+      {/* 1. Primary Result: Shareable Result Card + Closest Thinkers */}
+      <div className="oa-grid-2" style={{ marginBottom: '2rem', alignItems: 'start' }}>
+        <ShareResultCard
+          modeLabel={modeCfg.label}
+          positions={positions}
+          doubt={doubt}
+          rankedAnchors={rankedAnchors}
+          graftCount={recalibrationEvents.length}
+        />
 
-        <div className="oa-tree-compass-grid">
-          <div>
-            <TreeTopology
-              responses={responses}
-              recalibrationEvents={recalibrationEvents}
-              doubt={doubt}
-              nodeMap={dag.nodeMap}
-            />
-          </div>
-
-          <div className="oa-tree-compass-link">
-            <CompassProjection
-              positions={positions}
-              doubt={doubt}
-              topAnchors={rankedAnchors}
-              embedded
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* 2. Dual-State Axis Coordinates & Revision Grafts */}
-      <div className="oa-grid-2" style={{ marginBottom: '1.5rem', alignItems: 'start' }}>
-        <UncertaintyBoundary positions={positions} doubt={doubt} />
-
-        <div className="oa-card">
-          <h3 className="oa-serif" style={{ margin: '0 0 0.75rem', fontSize: '22px' }}>
-            Revision Grafts
-          </h3>
-          {recalibrationEvents.length === 0 ? (
-            <p className="oa-muted" style={{ margin: 0, fontSize: '0.9rem' }}>
-              No axiomatic contradictions triggered a revision graft in this session.
-            </p>
-          ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-              {recalibrationEvents.map((ev) => (
-                <div
-                  key={ev.rule_id}
-                  style={{
-                    padding: '0.85rem 1rem',
-                    borderRadius: '12px',
-                    background: 'var(--bg-elevated)',
-                    borderLeft: '3px solid #b85d3b',
-                  }}
-                >
-                  <div style={{ fontSize: '0.84rem', fontWeight: 700, color: '#b85d3b' }}>
-                    Triggered by: “{ev.triggered_by_choice}”
-                  </div>
-                  <p style={{ margin: '0.25rem 0', fontSize: '0.88rem' }}>{ev.description}</p>
-                  <div className="oa-mono" style={{ fontSize: '0.75rem', color: 'var(--quiet)' }}>
-                    {ev.applied_updates
-                      .map(
-                        (u) =>
-                          `${u.axis}: ${(u.recalibration_factor * 100).toFixed(0)}, +${u.uncertainty_penalty.toFixed(0)}% doubt`
-                      )
-                      .join(' | ')}
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
-
-      {/* 3. Closest Thinkers & Anchors + 6-Axis Spider Profile */}
-      <div className="oa-grid-2" style={{ marginBottom: '1.5rem', alignItems: 'start' }}>
         <div className="oa-card" style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
           <h3 className="oa-serif" style={{ margin: 0, fontSize: '24px' }}>
             Closest Thinkers &amp; Anchors
@@ -199,10 +120,7 @@ export default function ResultsPage() {
                 padding: '0.85rem',
                 borderRadius: '14px',
                 background: 'var(--bg-elevated)',
-                border:
-                  idx === 0
-                    ? '1.5px solid var(--ink)'
-                    : '1px solid var(--hair)',
+                border: idx === 0 ? '1.5px solid var(--ink)' : '1px solid var(--hair)',
                 display: 'flex',
                 gap: '0.9rem',
                 alignItems: 'center',
@@ -244,27 +162,116 @@ export default function ResultsPage() {
                   {match.anchor.thinker_role} · {match.anchor.school_of_thought}
                 </div>
 
-                <div className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--quiet)', marginTop: '0.2rem' }}>
+                <div
+                  className="oa-mono"
+                  style={{ fontSize: '0.72rem', color: 'var(--quiet)', marginTop: '0.2rem' }}
+                >
                   {match.anchor.primary_texts[0]}
                 </div>
               </div>
             </div>
           ))}
         </div>
-
-        <SpiderTopology positions={positions} doubt={doubt} />
       </div>
 
-      {/* 4. Shareable Result Card (PNG) */}
-      <ShareResultCard
-        modeLabel={modeCfg.label}
-        positions={positions}
-        doubt={doubt}
-        rankedAnchors={rankedAnchors}
-        graftCount={recalibrationEvents.length}
-        responses={responses}
-        recalibrationEvents={recalibrationEvents}
-      />
+      {/* 2. Dedicated Full-Width Process Section: Navigable Epistemic Tree */}
+      <section style={{ marginBottom: '2rem' }}>
+        <article className="oa-card">
+          <header
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              justifyContent: 'space-between',
+              alignItems: 'flex-end',
+              gap: '12px',
+              marginBottom: '1rem',
+            }}
+          >
+            <div>
+              <span
+                className="oa-mono"
+                style={{ fontSize: '0.72rem', letterSpacing: '0.08em', color: 'var(--quiet)' }}
+              >
+                REASONING PROCESS
+              </span>
+              <h2 className="oa-serif" style={{ margin: '2px 0 0', fontSize: '28px' }}>
+                Your Reasoning <em>Tree</em>
+              </h2>
+            </div>
+
+            <div
+              className="oa-mono"
+              style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', fontSize: '0.74rem', color: 'var(--quiet)' }}
+            >
+              <span><span style={{ color: '#26342e' }}>●</span> Confirmed</span>
+              <span><span style={{ color: '#b85d3b' }}>●</span> Revised Graft</span>
+              <span><span style={{ color: '#d69e36' }}>●</span> Open Tension</span>
+              <span>- - - Discarded path</span>
+            </div>
+          </header>
+
+          <TreeTopology
+            responses={responses}
+            recalibrationEvents={recalibrationEvents}
+            positions={positions}
+            doubt={doubt}
+          />
+        </article>
+      </section>
+
+      {/* 3. Compass, Axis Breakdown & Polar Profile */}
+      <div className="oa-grid-2" style={{ marginBottom: '1.5rem' }}>
+        <CompassProjection positions={positions} doubt={doubt} topAnchors={rankedAnchors} />
+        <UncertaintyBoundary positions={positions} doubt={doubt} />
+      </div>
+
+      <div className="oa-grid-2">
+        <SpiderTopology positions={positions} doubt={doubt} />
+
+        <div className="oa-card">
+          <h3 className="oa-serif" style={{ margin: '0 0 0.75rem', fontSize: '22px' }}>
+            Revision Grafts
+          </h3>
+          {recalibrationEvents.length === 0 ? (
+            <p className="oa-muted" style={{ margin: 0, fontSize: '0.9rem' }}>
+              No axiomatic contradictions triggered a revision graft in this session.
+            </p>
+          ) : (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+              {recalibrationEvents.map((ev) => (
+                <div
+                  key={ev.rule_id}
+                  style={{
+                    padding: '0.85rem 1rem',
+                    borderRadius: '12px',
+                    background: 'var(--bg-elevated)',
+                    borderLeft: '3px solid var(--accent-crimson)',
+                  }}
+                >
+                  <div
+                    style={{
+                      fontSize: '0.84rem',
+                      fontWeight: 700,
+                      color: 'var(--accent-crimson)',
+                    }}
+                  >
+                    Triggered by: “{ev.triggered_by_choice}”
+                  </div>
+                  <p style={{ margin: '0.25rem 0', fontSize: '0.88rem' }}>{ev.description}</p>
+                  <div className="oa-mono" style={{ fontSize: '0.75rem', color: 'var(--quiet)' }}>
+                    {ev.applied_updates
+                      .map(
+                        (u) =>
+                          `${u.axis}: ${(u.recalibration_factor * 100).toFixed(0)}, +${u.uncertainty_penalty.toFixed(0)}% doubt`
+                      )
+                      .join(' | ')}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
     </Shell>
   );
 }

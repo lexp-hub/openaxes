@@ -128,7 +128,7 @@ export function rankTheoreticalAnchors(
       const distance = computeAnchorDistance(positions, doubt, anchor, axisWeights);
       const withinThreshold = distance <= anchor.euclidean_threshold;
       const confidenceScore = clamp(
-        100 * Math.exp(-distance / Math.max(anchor.euclidean_threshold * 1.5, 1)),
+        100 * Math.exp(-distance / 65),
         0,
         100
       );

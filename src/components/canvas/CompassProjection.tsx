@@ -115,16 +115,16 @@ export function CompassProjection({
     ctx.arc(ux, uy, 6, 0, Math.PI * 2);
     ctx.fill();
 
-    // Axis labels
+    // Axis labels (well-spaced outside grid)
     ctx.fillStyle = '#525a65';
-    ctx.font = '11px ui-monospace, monospace';
+    ctx.font = '10.5px ui-monospace, monospace';
     ctx.textAlign = 'center';
-    ctx.fillText('Polycentric / Pluralist (+Y)', size / 2, 20);
-    ctx.fillText('Centralist / Traditional (-Y)', size / 2, size - 12);
+    ctx.fillText('Distributed (+Y)', size / 2, 16);
+    ctx.fillText('Centralized (-Y)', size / 2, size - 10);
     ctx.textAlign = 'left';
-    ctx.fillText('Collective (-X)', pad, pad - 8);
+    ctx.fillText('Commons (-X)', pad, pad - 7);
     ctx.textAlign = 'right';
-    ctx.fillText('Market (+X)', pad + inner, pad - 8);
+    ctx.fillText('Markets (+X)', pad + inner, pad - 7);
   }, [point.x, point.y, meanDoubt, topAnchors]);
 
   return (
