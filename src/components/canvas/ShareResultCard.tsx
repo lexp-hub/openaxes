@@ -83,12 +83,17 @@ export function ShareResultCard({
     const renderCard = (portrait: HTMLImageElement | null) => {
       if (cancelled) return;
 
-      // Card background (Ink + subtle vertical depth)
-      const grad = ctx.createLinearGradient(0, 0, W, H);
-      grad.addColorStop(0, '#2B253A');
-      grad.addColorStop(0.55, '#222422');
-      grad.addColorStop(1, '#1A2621');
-      ctx.fillStyle = grad;
+      // Solid background color per compass quadrant (flat, no gradient)
+      const cardBg =
+        compass.x < 0 && compass.y >= 0
+          ? '#1E3A2F' // Distributed + Commons (Deep Sage/Forest)
+          : compass.x >= 0 && compass.y >= 0
+          ? '#1E2D40' // Distributed + Markets (Slate Blue)
+          : compass.x < 0 && compass.y < 0
+          ? '#34234A' // Centralized + Commons (Plum)
+          : '#3D2E1A'; // Centralized + Markets (Bronze/Ochre)
+
+      ctx.fillStyle = cardBg;
       drawRoundedRect(ctx, 0, 0, W, H, 28);
       ctx.fill();
 
