@@ -1,300 +1,191 @@
-import { useState } from 'react';
-import type { RecalibrationEvent, ResponseRecord } from '@/engine/dag/types';
-import { computeAggregateMeanDoubt } from '@/engine/math/doubt';
-import { projectToCompass } from '@/engine/math/projection';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import type {
+  QuestionNode,
+  RecalibrationEvent,
+  ResponseRecord,
+} from '@/engine/dag/types';
+import {
+  buildEpistemicTreeData,
+  type EpistemicTreeNode,
+  renderEpistemicTree,
+} from './TreeRenderer';
 
 interface TreeTopologyProps {
   responses: readonly ResponseRecord[];
   recalibrationEvents: readonly RecalibrationEvent[];
-  positions: Float64Array;
   doubt: Float64Array;
-  compact?: boolean;
+  nodeMap?: ReadonlyMap<string, QuestionNode>;
 }
 
-interface TreeNodeView {
-  id: string;
-  tier: 1 | 2 | 3;
-  category: string;
-  choiceLabel: string;
-  x: number;
-  y: number;
-  isGraft: boolean;
-  graftNote?: string;
-}
+const STATUS_META: Record<
+  EpistemicTreeNode['status'],
+  { label: string; color: string; bg: string }
+> = {
+  confirmed: {
+    label: 'Confirmed',
+    color: '#26342e',
+    bg: 'rgba(38, 52, 46, 0.12)',
+  },
+  revised: {
+    label: 'Revision Graft',
+    color: '#b85d3b',
+    bg: 'rgba(184, 93, 59, 0.14)',
+  },
+  'open-doubt': {
+    label: 'Open Doubt',
+    color: '#a17018',
+    bg: 'rgba(214, 158, 54, 0.18)',
+  },
+};
 
 export function TreeTopology({
   responses,
   recalibrationEvents,
-  positions,
   doubt,
-  compact = false,
+  nodeMap,
 }: TreeTopologyProps) {
-  const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
+  const svgRef = useRef<SVGSVGElement | null>(null);
+  const [selectedNode, setSelectedNode] = useState<EpistemicTreeNode | null>(null);
 
-  const meanDoubt = computeAggregateMeanDoubt(doubt);
-  const coherence = Math.max(0, Math.min(100, 100 - meanDoubt));
-  const compass = projectToCompass(positions);
+  const treeData = useMemo(
+    () => buildEpistemicTreeData(responses, recalibrationEvents, doubt, nodeMap),
+    [responses, recalibrationEvents, doubt, nodeMap]
+  );
 
-  const graftByNode = new Map<string, RecalibrationEvent>();
-  for (const ev of recalibrationEvents) {
-    graftByNode.set(ev.triggered_by_node, ev);
-  }
+  useEffect(() => {
+    const svgEl = svgRef.current;
+    if (!svgEl) return;
 
-  const roots = responses.filter((r) => r.tier === 1);
-  const branches = responses.filter((r) => r.tier === 2);
-  const canopy = responses.filter((r) => r.tier === 3);
+    renderEpistemicTree(
+      svgEl,
+      treeData,
+      (node) => {
+        setSelectedNode((prev) => (prev?.id === node.id ? null : node));
+      },
+      selectedNode?.id ?? null
+    );
+  }, [treeData, selectedNode?.id]);
 
-  const width = 420;
-  const height = compact ? 300 : 340;
-  const cx = width / 2;
-
-  const mapRow = (
-    items: readonly ResponseRecord[],
-    y: number,
-    spread: number
-  ): TreeNodeView[] => {
-    if (items.length === 0) return [];
-    const visible = items.slice(0, 10);
-    return visible.map((r, i) => {
-      const ratio = visible.length === 1 ? 0.5 : i / (visible.length - 1);
-      const x = cx - spread / 2 + ratio * spread;
-      const graft = graftByNode.get(r.node_id);
-      return {
-        id: r.node_id,
-        tier: r.tier,
-        category: r.category,
-        choiceLabel: r.choice_label,
-        x,
-        y,
-        isGraft: Boolean(graft),
-        graftNote: graft?.description,
-      };
-    });
-  };
-
-  const rootNodes = mapRow(roots, height - 42, 260);
-  const branchNodes = mapRow(branches, height - 150, 290);
-  const canopyNodes = mapRow(canopy, height - 235, 250);
-  const allNodes = [...rootNodes, ...branchNodes, ...canopyNodes];
-
-  const selected = allNodes.find((n) => n.id === selectedNodeId) ?? null;
+  const statusMeta = selectedNode ? STATUS_META[selectedNode.status] : null;
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
-      <svg
-        viewBox={`0 0 ${width} ${height}`}
-        style={{ width: '100%', height: 'auto', display: 'block' }}
-        role="img"
-        aria-label="Navigable epistemic tree showing roots, coherence trunk, thematic branches, and revision grafts"
-      >
-        {/* Subtle canopy backdrop */}
-        <ellipse
-          cx={cx}
-          cy={height - 190}
-          rx={165}
-          ry={88}
-          fill={compact ? 'rgba(52, 211, 153, 0.08)' : 'rgba(13, 49, 40, 0.05)'}
-          stroke={compact ? 'rgba(52, 211, 153, 0.2)' : 'rgba(13, 49, 40, 0.14)'}
-          strokeDasharray="4 4"
-        />
-
-        {/* Trunk representing coherence */}
-        <line
-          x1={cx}
-          y1={height - 46}
-          x2={cx}
-          y2={height - 155}
-          stroke={compact ? '#34d399' : '#0d3128'}
-          strokeWidth={Math.max(4, Math.round(coherence / 12))}
-          strokeLinecap="round"
-        />
-
-        {/* Connections: Roots -> Trunk base */}
-        {rootNodes.map((n) => (
-          <path
-            key={`r-${n.id}`}
-            d={`M ${n.x} ${n.y} Q ${n.x} ${height - 75}, ${cx} ${height - 65}`}
-            fill="none"
-            stroke={compact ? 'rgba(255,255,255,0.22)' : 'rgba(13, 49, 40, 0.25)'}
-            strokeWidth="1.5"
-          />
-        ))}
-
-        {/* Connections: Trunk top -> Branches */}
-        {branchNodes.map((n) => (
-          <path
-            key={`b-${n.id}`}
-            d={`M ${cx} ${height - 150} Q ${(cx + n.x) / 2} ${height - 155}, ${n.x} ${n.y}`}
-            fill="none"
-            stroke={n.isGraft ? '#e11d48' : compact ? 'rgba(255,255,255,0.28)' : 'rgba(13, 49, 40, 0.3)'}
-            strokeWidth={n.isGraft ? '2.2' : '1.5'}
-          />
-        ))}
-
-        {/* Connections: Branches -> Canopy */}
-        {canopyNodes.map((n, idx) => {
-          const parent = branchNodes[idx % Math.max(1, branchNodes.length)];
-          const px = parent ? parent.x : cx;
-          const py = parent ? parent.y : height - 150;
-          return (
-            <path
-              key={`c-${n.id}`}
-              d={`M ${px} ${py} Q ${(px + n.x) / 2} ${n.y + 35}, ${n.x} ${n.y}`}
-              fill="none"
-              stroke={n.isGraft ? '#e11d48' : compact ? 'rgba(167, 139, 250, 0.45)' : 'rgba(91, 63, 166, 0.35)'}
-              strokeWidth={n.isGraft ? '2.2' : '1.4'}
-            />
-          );
-        })}
-
-        {/* Layer Labels */}
-        <text
-          x={14}
-          y={height - 38}
-          fill={compact ? 'rgba(255,255,255,0.6)' : '#767f8b'}
-          fontSize="10"
-          fontFamily="ui-monospace, monospace"
-        >
-          ROOTS
-        </text>
-        <text
-          x={14}
-          y={height - 102}
-          fill={compact ? 'rgba(255,255,255,0.6)' : '#767f8b'}
-          fontSize="10"
-          fontFamily="ui-monospace, monospace"
-        >
-          TRUNK ({coherence.toFixed(0)}%)
-        </text>
-        <text
-          x={14}
-          y={height - 148}
-          fill={compact ? 'rgba(255,255,255,0.6)' : '#767f8b'}
-          fontSize="10"
-          fontFamily="ui-monospace, monospace"
-        >
-          BRANCHES
-        </text>
-        <text
-          x={14}
-          y={height - 232}
-          fill={compact ? 'rgba(255,255,255,0.6)' : '#767f8b'}
-          fontSize="10"
-          fontFamily="ui-monospace, monospace"
-        >
-          CANOPY
-        </text>
-
-        {/* Interactive Nodes */}
-        {allNodes.map((node) => {
-          const isSelected = node.id === selectedNodeId;
-          const fill = node.isGraft
-            ? '#e11d48'
-            : node.tier === 1
-            ? '#34d399'
-            : node.tier === 2
-            ? '#38bdf8'
-            : '#a78bfa';
-
-          return (
-            <g
-              key={node.id}
-              style={{ cursor: 'pointer' }}
-              onClick={() => setSelectedNodeId(isSelected ? null : node.id)}
-            >
-              <circle
-                cx={node.x}
-                cy={node.y}
-                r={isSelected ? 8 : node.isGraft ? 6.5 : 5.5}
-                fill={fill}
-                stroke={isSelected ? '#ffffff' : compact ? '#1d1436' : '#ffffff'}
-                strokeWidth={isSelected ? 2.5 : 1.5}
-              />
-            </g>
-          );
-        })}
-      </svg>
-
-      {/* Selected node inspection or legend */}
-      {selected ? (
-        <div
-          style={{
-            padding: '0.75rem 0.9rem',
-            borderRadius: '10px',
-            background: compact ? 'rgba(255,255,255,0.08)' : 'var(--bg-elevated)',
-            fontSize: '0.82rem',
-          }}
-        >
-          <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.2rem' }}>
-            <strong>
-              {selected.category} ·{' '}
-              {selected.tier === 1
-                ? 'Root Axiom'
-                : selected.isGraft
-                ? 'Revision Graft'
-                : 'Thematic Branch'}
-            </strong>
-            <button
-              type="button"
-              onClick={() => setSelectedNodeId(null)}
-              style={{
-                background: 'none',
-                border: 'none',
-                color: 'inherit',
-                fontSize: '0.75rem',
-                opacity: 0.75,
-              }}
-            >
-              Close
-            </button>
-          </div>
-          <div>Chosen premise: {selected.choiceLabel}</div>
-          {selected.graftNote && (
-            <div style={{ marginTop: '0.3rem', color: '#fb7185' }}>
-              Revision graft: {selected.graftNote}
-            </div>
-          )}
-        </div>
-      ) : (
-        <div
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: '0.85rem',
-            fontSize: '0.74rem',
-            opacity: compact ? 0.85 : 1,
-            color: compact ? '#e5e7eb' : 'var(--text-secondary)',
-          }}
-        >
-          <span>● Green: Root axioms ({roots.length})</span>
-          <span>● Blue/Violet: Branches ({branches.length + canopy.length})</span>
-          <span>● Crimson: Revision grafts ({recalibrationEvents.length})</span>
-        </div>
-      )}
-
-      {/* Integrated Canopy Compass Synthesis */}
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
       <div
         style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: '0.75rem',
-          padding: '0.65rem 0.85rem',
-          borderRadius: '10px',
-          background: compact ? 'rgba(255,255,255,0.08)' : 'var(--bg-elevated)',
-          fontSize: '0.78rem',
+          borderRadius: '16px',
+          background: 'rgba(255, 255, 255, 0.42)',
+          border: '1px solid var(--hair)',
+          padding: '0.5rem',
         }}
       >
-        <div>
-          <strong>Canopy Compass Synthesis</strong>
-          <div style={{ opacity: 0.8, fontSize: '0.73rem' }}>
-            {compass.x >= 0 ? 'Market-leaning' : 'Commons-leaning'} ·{' '}
-            {compass.y >= 0 ? 'Distributed Autonomy' : 'Centralized Authority'}
+        <svg
+          ref={svgRef}
+          viewBox="0 0 720 460"
+          style={{ width: '100%', height: 'auto', display: 'block' }}
+          role="img"
+          aria-label="Navigable epistemic tree showing roots, coherence trunk, branches, revision grafts, and ghost paths"
+        />
+      </div>
+
+      {/* Node Inspector Bar */}
+      <div
+        id="node-inspector-bar"
+        style={{
+          padding: '0.85rem 1rem',
+          borderRadius: '14px',
+          background: 'var(--bg-elevated)',
+          border: '1px solid var(--hair)',
+          fontSize: '0.85rem',
+        }}
+      >
+        {selectedNode && statusMeta ? (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
+            <div
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                gap: '0.5rem',
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+                <strong>
+                  {selectedNode.category} ·{' '}
+                  {selectedNode.tier === 1
+                    ? 'Root Axiom'
+                    : selectedNode.tier === 2
+                    ? 'Thematic Branch'
+                    : 'Canopy Edge Case'}
+                </strong>
+                <span
+                  className="oa-mono"
+                  style={{
+                    fontSize: '0.72rem',
+                    padding: '2px 8px',
+                    borderRadius: '999px',
+                    color: statusMeta.color,
+                    background: statusMeta.bg,
+                    fontWeight: 600,
+                  }}
+                >
+                  {statusMeta.label}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedNode(null)}
+                style={{
+                  background: 'none',
+                  border: 'none',
+                  color: 'var(--quiet)',
+                  fontSize: '0.76rem',
+                }}
+              >
+                Clear
+              </button>
+            </div>
+            <div style={{ color: 'var(--quiet)', fontSize: '0.82rem' }}>
+              <strong>Dilemma:</strong> {selectedNode.dilemma}
+            </div>
+            <div>
+              <strong>Chosen premise:</strong> {selectedNode.choiceLabel}
+            </div>
+            {selectedNode.graftNote && (
+              <div style={{ color: '#b85d3b', fontSize: '0.82rem' }}>
+                <strong>Retroactive graft:</strong> {selectedNode.graftNote}
+              </div>
+            )}
           </div>
-        </div>
-        <span className="oa-mono" style={{ fontWeight: 700 }}>
-          ({compass.x.toFixed(0)}, {compass.y.toFixed(0)})
-        </span>
+        ) : (
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              gap: '0.75rem',
+            }}
+          >
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.9rem', fontSize: '0.76rem', color: 'var(--quiet)' }}>
+              <span>
+                <span style={{ color: '#26342e' }}>●</span> Confirmed
+              </span>
+              <span>
+                <span style={{ color: '#b85d3b' }}>●</span> Revised Graft
+              </span>
+              <span>
+                <span style={{ color: '#d69e36' }}>●</span> Open Doubt (halo)
+              </span>
+              <span className="oa-mono">- - - Ghost path (discarded)</span>
+            </div>
+            <span className="oa-mono" style={{ fontSize: '0.74rem', color: 'var(--quiet)' }}>
+              {treeData.isSample
+                ? 'Sample tree preview · Click any node'
+                : 'Click any node to inspect dilemma & premise'}
+            </span>
+          </div>
+        )}
       </div>
     </div>
   );

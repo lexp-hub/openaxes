@@ -1,8 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import coreAxes from '@/data/axes/core_axes.json';
-import { AnchorMatch, AxisDefinition, CORE_AXES_ORDER } from '@/engine/dag/types';
+import {
+  AnchorMatch,
+  AxisDefinition,
+  CORE_AXES_ORDER,
+  RecalibrationEvent,
+  ResponseRecord,
+} from '@/engine/dag/types';
 import { computeAggregateMeanDoubt } from '@/engine/math/doubt';
 import { projectToCompass } from '@/engine/math/projection';
+import { buildEpistemicTreeData } from './TreeRenderer';
 
 interface ShareResultCardProps {
   modeLabel: string;
@@ -10,6 +17,8 @@ interface ShareResultCardProps {
   doubt: Float64Array;
   rankedAnchors: AnchorMatch[];
   graftCount: number;
+  responses?: readonly ResponseRecord[];
+  recalibrationEvents?: readonly RecalibrationEvent[];
   previewOnly?: boolean;
 }
 
@@ -46,6 +55,8 @@ export function ShareResultCard({
   doubt,
   rankedAnchors,
   graftCount,
+  responses = [],
+  recalibrationEvents = [],
   previewOnly = false,
 }: ShareResultCardProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -256,7 +267,7 @@ export function ShareResultCard({
         ctx.fill();
       });
 
-      // Right column bottom: Political Compass
+      // Right column bottom: Branched Epistemic Tree + Mini Political Compass
       const compY = ly + 380;
       const compH = 334;
       ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
@@ -265,25 +276,148 @@ export function ShareResultCard({
 
       ctx.fillStyle = '#9FA59D';
       ctx.font = '12px ui-monospace, monospace';
-      ctx.fillText('POLITICAL COMPASS', rx + 22, compY + 30);
+      ctx.textAlign = 'left';
+      ctx.fillText('EPISTEMIC TREE & COMPASS', rx + 22, compY + 30);
 
-      const gx = rx + 68;
-      const gy = compY + 56;
-      const gs = 250;
+      // 1) Mini Branched Epistemic Tree (left side of bottom-right panel)
+      const treeData = buildEpistemicTreeData(responses, recalibrationEvents, doubt);
+      const tx = rx + 12;
+      const ty = compY + 48;
+      const tw = 236;
+      const th = 225;
+      const sx = (v: number) => tx + (v / 720) * tw;
+      const sy = (v: number) => ty + (v / 460) * th;
+
+      // Canopy backdrop
+      ctx.save();
+      ctx.fillStyle = 'rgba(211, 216, 209, 0.06)';
+      ctx.strokeStyle = 'rgba(211, 216, 209, 0.2)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.ellipse(sx(380), sy(175), (255 / 720) * tw, (135 / 460) * th, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Roots
+      const base = { x: 380, y: 345 };
+      treeData.roots.forEach((r, i) => {
+        const spread = (i - (treeData.roots.length - 1) / 2) * 75;
+        const endX = base.x + spread;
+        const endY = 415 + (i % 2) * 14;
+        ctx.strokeStyle = 'rgba(163, 184, 173, 0.65)';
+        ctx.lineWidth = Math.max(1.2, ((100 - r.doubt) / 28));
+        ctx.beginPath();
+        ctx.moveTo(sx(base.x), sy(base.y));
+        ctx.bezierCurveTo(
+          sx(base.x + spread * 0.3),
+          sy(375),
+          sx(endX),
+          sy(385),
+          sx(endX),
+          sy(endY)
+        );
+        ctx.stroke();
+      });
+
+      // Trunk
+      ctx.strokeStyle = '#9BB8A9';
+      ctx.lineWidth = Math.max(3, (treeData.coherence / 11) * (tw / 720) * 1.4);
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(sx(380), sy(345));
+      ctx.lineTo(sx(380), sy(270));
+      ctx.stroke();
+
+      // Ghost branches, active branches & nodes
+      treeData.nodes.forEach((n) => {
+        if (n.ghostFrom && typeof n.ghostX === 'number') {
+          ctx.save();
+          ctx.setLineDash([4, 4]);
+          ctx.strokeStyle = 'rgba(154, 163, 158, 0.55)';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(sx(n.ghostFrom.x), sy(n.ghostFrom.y));
+          ctx.quadraticCurveTo(
+            sx((n.ghostFrom.x + n.ghostX) / 2),
+            sy(n.y + 20),
+            sx(n.ghostX),
+            sy(n.y)
+          );
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        if (n.parent) {
+          const isGraft = n.status === 'revised';
+          ctx.strokeStyle = isGraft ? '#D97757' : 'rgba(163, 196, 181, 0.78)';
+          ctx.lineWidth = isGraft ? 1.8 : 1.4;
+          ctx.beginPath();
+          ctx.moveTo(sx(n.parent.x), sy(n.parent.y));
+          ctx.bezierCurveTo(
+            sx(n.parent.x),
+            sy((n.parent.y + n.y) / 2),
+            sx(n.x),
+            sy((n.parent.y + n.y) / 2),
+            sx(n.x),
+            sy(n.y)
+          );
+          ctx.stroke();
+        }
+
+        const nodeColor =
+          n.status === 'revised'
+            ? '#D97757'
+            : n.doubt > 45
+            ? '#E5B34B'
+            : '#A3C4B5';
+
+        if (n.doubt > 35) {
+          ctx.fillStyle =
+            n.status === 'revised'
+              ? 'rgba(217, 119, 87, 0.25)'
+              : 'rgba(229, 179, 75, 0.25)';
+          ctx.beginPath();
+          ctx.arc(sx(n.x), sy(n.y), 6.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.fillStyle = nodeColor;
+        ctx.strokeStyle = '#1E2421';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(sx(n.x), sy(n.y), 3.6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      });
+
+      // Micro legend under tree
+      ctx.font = '10px ui-monospace, monospace';
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#A3C4B5';
+      ctx.fillText('● Confirmed', tx + 8, compY + compH - 22);
+      ctx.fillStyle = '#D97757';
+      ctx.fillText('● Graft', tx + 92, compY + compH - 22);
+      ctx.fillStyle = '#E5B34B';
+      ctx.fillText('● Doubt', tx + 158, compY + compH - 22);
+      ctx.restore();
+
+      // 2) Compact Political Compass (right side of bottom-right panel)
+      const gx = rx + 258;
+      const gy = compY + 78;
+      const gs = 116;
       const half = gs / 2;
 
-      // 4 subtle tinted quadrants
-      ctx.fillStyle = 'rgba(251, 113, 133, 0.16)'; // Top-Left (Distributed + Commons)
+      ctx.fillStyle = 'rgba(251, 113, 133, 0.16)';
       ctx.fillRect(gx, gy, half, half);
-      ctx.fillStyle = 'rgba(56, 189, 248, 0.16)'; // Top-Right (Distributed + Market)
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.16)';
       ctx.fillRect(gx + half, gy, half, half);
-      ctx.fillStyle = 'rgba(167, 139, 250, 0.16)'; // Bottom-Left (Centralized + Commons)
+      ctx.fillStyle = 'rgba(167, 139, 250, 0.16)';
       ctx.fillRect(gx, gy + half, half, half);
-      ctx.fillStyle = 'rgba(251, 191, 36, 0.16)'; // Bottom-Right (Centralized + Market)
+      ctx.fillStyle = 'rgba(251, 191, 36, 0.16)';
       ctx.fillRect(gx + half, gy + half, half, half);
 
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
-      ctx.lineWidth = 1.5;
+      ctx.lineWidth = 1.2;
       ctx.strokeRect(gx, gy, gs, gs);
       ctx.beginPath();
       ctx.moveTo(gx + half, gy);
@@ -292,26 +426,20 @@ export function ShareResultCard({
       ctx.lineTo(gx + gs, gy + half);
       ctx.stroke();
 
-      // Compass labels
       ctx.fillStyle = '#B5BCB2';
-      ctx.font = '10px ui-monospace, monospace';
+      ctx.font = '9px ui-monospace, monospace';
       ctx.textAlign = 'center';
       ctx.fillText('DISTRIBUTED', gx + half, gy - 8);
-      ctx.fillText('CENTRALIZED', gx + half, gy + gs + 16);
-
-      ctx.textAlign = 'right';
-      ctx.fillText('COMMONS', gx - 8, gy + half + 3);
-      ctx.textAlign = 'left';
-      ctx.fillText('MARKETS', gx + gs + 8, gy + half + 3);
+      ctx.fillText('CENTRALIZED', gx + half, gy + gs + 14);
 
       // User dot + doubt halo
       const ux = gx + ((compass.x + 100) / 200) * gs;
       const uy = gy + ((100 - compass.y) / 200) * gs;
-      const haloR = Math.max(10, (meanDoubt / 100) * 36);
+      const haloR = Math.max(6, (meanDoubt / 100) * 20);
 
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.16)';
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.18)';
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';
-      ctx.lineWidth = 1.2;
+      ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.arc(ux, uy, haloR, 0, Math.PI * 2);
       ctx.fill();
@@ -319,8 +447,13 @@ export function ShareResultCard({
 
       ctx.fillStyle = '#FFFFFF';
       ctx.beginPath();
-      ctx.arc(ux, uy, 7, 0, Math.PI * 2);
+      ctx.arc(ux, uy, 4.5, 0, Math.PI * 2);
       ctx.fill();
+
+      ctx.fillStyle = '#D3D8D1';
+      ctx.font = '600 11px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(`(${compass.x.toFixed(0)}, ${compass.y.toFixed(0)})`, gx + half, gy + gs + 34);
 
       // Footer
       ctx.strokeStyle = 'rgba(211, 216, 209, 0.14)';
@@ -347,7 +480,7 @@ export function ShareResultCard({
     return () => {
       cancelled = true;
     };
-  }, [top, modeLabel, positions, doubt, rankedAnchors, graftCount, coherence, compass.x, compass.y, meanDoubt]);
+  }, [top, modeLabel, positions, doubt, rankedAnchors, graftCount, responses, recalibrationEvents, coherence, compass.x, compass.y, meanDoubt]);
 
   const handleDownloadPng = () => {
     const canvas = canvasRef.current;

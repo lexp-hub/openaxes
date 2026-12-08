@@ -8,12 +8,14 @@ interface CompassProjectionProps {
   positions: Float64Array;
   doubt: Float64Array;
   topAnchors: AnchorMatch[];
+  embedded?: boolean;
 }
 
 export function CompassProjection({
   positions,
   doubt,
   topAnchors,
+  embedded = false,
 }: CompassProjectionProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const point = projectToCompass(positions);
@@ -126,29 +128,54 @@ export function CompassProjection({
   }, [point.x, point.y, meanDoubt, topAnchors]);
 
   return (
-    <div className="oa-card">
+    <div
+      className={embedded ? undefined : 'oa-card'}
+      style={
+        embedded
+          ? {
+              display: 'flex',
+              flexDirection: 'column',
+              height: '100%',
+              padding: '1rem 1.1rem',
+              borderRadius: '16px',
+              background: 'rgba(255, 255, 255, 0.42)',
+              border: '1px solid var(--hair)',
+            }
+          : undefined
+      }
+    >
       <div
         style={{
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          marginBottom: '0.75rem',
+          gap: '0.5rem',
+          marginBottom: '0.5rem',
         }}
       >
-        <h3 style={{ margin: 0, fontSize: '1rem' }}>2D Orthogonal Compass Projection</h3>
-        <span className="oa-mono" style={{ fontSize: '0.8rem', color: 'var(--accent-primary)' }}>
+        <div>
+          <h3 className={embedded ? 'oa-serif' : undefined} style={{ margin: 0, fontSize: embedded ? '20px' : '1rem' }}>
+            {embedded ? 'Projected Compass' : '2D Orthogonal Compass Projection'}
+          </h3>
+          {embedded && (
+            <div className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--quiet)' }}>
+              Generated from canopy barycenter
+            </div>
+          )}
+        </div>
+        <span className="oa-mono" style={{ fontSize: '0.8rem', color: 'var(--accent-primary)', fontWeight: 700 }}>
           ({point.x.toFixed(1)}, {point.y.toFixed(1)})
         </span>
       </div>
-      <div style={{ display: 'flex', justifyContent: 'center' }}>
+      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', flex: 1 }}>
         <canvas
           ref={canvasRef}
-          style={{ width: '100%', maxWidth: '400px', height: 'auto', aspectRatio: '1 / 1' }}
+          style={{ width: '100%', maxWidth: embedded ? '340px' : '400px', height: 'auto', aspectRatio: '1 / 1' }}
         />
       </div>
-      <p className="oa-muted" style={{ fontSize: '0.8rem', margin: '0.75rem 0 0' }}>
-        Halo radius scales with aggregate epistemic doubt ({meanDoubt.toFixed(1)}%). Purple
-        nodes represent closest theoretical anchors projected onto the same plane.
+      <p className="oa-muted" style={{ fontSize: '0.78rem', margin: '0.65rem 0 0' }}>
+        Halo radius scales with aggregate epistemic doubt ({meanDoubt.toFixed(1)}%). Markers show
+        closest theoretical anchors projected onto the same plane.
       </p>
     </div>
   );
