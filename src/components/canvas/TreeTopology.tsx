@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { AXIS_INDEX_MAP } from '@/engine/math/vector';
 import { CORE_AXES_ORDER, RecalibrationEvent, ResponseRecord } from '@/engine/dag/types';
 import { computeAggregateMeanDoubt } from '@/engine/math/doubt';
@@ -9,37 +9,6 @@ interface TreeTopologyProps {
   positions: Float64Array;
   doubt: Float64Array;
 }
-
-interface PositionedTreeNode {
-  id: string;
-  tier: 1 | 2 | 3;
-  category: string;
-  shortLabel: string;
-  choiceLabel: string;
-  x: number;
-  y: number;
-  parentX: number;
-  parentY: number;
-  wStart: number;
-  wEnd: number;
-  angleDeg: number;
-  doubt: number;
-  status: 'confirmed' | 'revised' | 'doubt';
-  graftNote?: string;
-  ghostX?: number;
-  ghostFromX?: number;
-  ghostFromY?: number;
-}
-
-const COLORS = {
-  bark: '#2c3a33',
-  barkLight: '#495951',
-  graft: '#b85d3b',
-  doubt: '#d69e36',
-  ghost: '#8f9691',
-  leaf: '#3b5748',
-  label: '#2f322f',
-};
 
 const PREVIEW_RESPONSES: ResponseRecord[] = [
   { node_id: 'SOV_ROOT_001', tier: 1, category: 'Sovereignty', choice_id: 'C', choice_label: 'Confederated local assemblies', timestamp: 0 },
@@ -65,36 +34,13 @@ const PREVIEW_GRAFTS: RecalibrationEvent[] = [
   },
 ];
 
-function buildTaperedBranchPath(
-  x1: number,
-  y1: number,
-  x2: number,
-  y2: number,
-  w1: number,
-  w2: number
-): string {
-  const dx = x2 - x1;
-  const dy = y2 - y1;
-  const len = Math.hypot(dx, dy) || 1;
-  const nx = -dy / len;
-  const ny = dx / len;
+function sanitizeLabel(text: string, maxLen = 28): string {
+  const clean = text.replace(/["`<>[\](){}|;]/g, '').trim();
+  return clean.length > maxLen ? `${clean.slice(0, maxLen - 1)}…` : clean;
+}
 
-  const cx1 = x1 + dx * 0.12;
-  const cy1 = y1 + dy * 0.55;
-  const cx2 = x2 - dx * 0.12;
-  const cy2 = y1 + dy * 0.55;
-
-  const r1 = w1 / 2;
-  const r2 = w2 / 2;
-  const rm = (r1 + r2) / 2;
-
-  return [
-    `M ${(x1 + nx * r1).toFixed(1)} ${(y1 + ny * r1).toFixed(1)}`,
-    `C ${(cx1 + nx * rm).toFixed(1)} ${(cy1 + ny * rm).toFixed(1)}, ${(cx2 + nx * r2).toFixed(1)} ${(cy2 + ny * r2).toFixed(1)}, ${(x2 + nx * r2).toFixed(1)} ${(y2 + ny * r2).toFixed(1)}`,
-    `L ${(x2 - nx * r2).toFixed(1)} ${(y2 - ny * r2).toFixed(1)}`,
-    `C ${(cx2 - nx * r2).toFixed(1)} ${(cy2 - ny * r2).toFixed(1)}, ${(cx1 - nx * rm).toFixed(1)} ${(cy1 - ny * rm).toFixed(1)}, ${(x1 - nx * r1).toFixed(1)} ${(y1 - ny * r1).toFixed(1)}`,
-    'Z',
-  ].join(' ');
+function safeId(id: string): string {
+  return id.replace(/[^a-zA-Z0-9_]/g, '_');
 }
 
 export function TreeTopology({
@@ -102,7 +48,11 @@ export function TreeTopology({
   recalibrationEvents,
   doubt,
 }: TreeTopologyProps) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const rawUid = useId();
+  const chartId = `oa_tree_${rawUid.replace(/[^a-zA-Z0-9]/g, '')}`;
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [renderError, setRenderError] = useState<string | null>(null);
 
   const isPreview = responses.length === 0;
   const activeResponses = isPreview ? PREVIEW_RESPONSES : responses;
@@ -111,344 +61,210 @@ export function TreeTopology({
   const meanDoubt = computeAggregateMeanDoubt(doubt);
   const coherence = isPreview ? 82 : Math.max(0, Math.min(100, 100 - meanDoubt));
 
-  const graftByNode = new Map<string, RecalibrationEvent>();
-  for (const ev of activeGrafts) {
-    graftByNode.set(ev.triggered_by_node, ev);
-  }
-
-  // Deduplicate Tier 1 to exactly the 6 core axes (no duplicate Sovereignty!)
-  const tier1ByAxis = new Map<string, ResponseRecord>();
-  for (const r of activeResponses) {
-    if (r.tier === 1 && !tier1ByAxis.has(r.category)) {
-      tier1ByAxis.set(r.category, r);
+  const graftByNode = useMemo(() => {
+    const map = new Map<string, RecalibrationEvent>();
+    for (const ev of activeGrafts) {
+      map.set(ev.triggered_by_node, ev);
     }
-  }
-  const tier1 = CORE_AXES_ORDER.map((axis) => tier1ByAxis.get(axis)).filter(
-    (r): r is ResponseRecord => Boolean(r)
-  );
-  const tier2 = activeResponses.filter((r) => r.tier === 2);
-  const tier3 = activeResponses.filter((r) => r.tier === 3);
+    return map;
+  }, [activeGrafts]);
 
-  const hasTier2 = tier2.length > 0;
-  const hasTier3 = tier3.length > 0;
-
-  // Dynamic vertical scaling when Tier 3 (or Tier 2) is absent so there is never an empty top half
-  const vbHeight = hasTier3 ? 460 : hasTier2 ? 380 : 310;
-  const yShift = hasTier3 ? 0 : hasTier2 ? -80 : -150;
-
-  const trunkBase = { x: 360, y: 356 + yShift };
-  const crownBase = { x: 360, y: 274 + yShift };
-  const trunkBottomW = Math.max(14, Math.min(26, 12 + coherence * 0.14));
-  const trunkTopW = Math.max(9, trunkBottomW * 0.62);
-
-  // 6 organic roots matching the 6 axes
-  const rootSource = tier1.length > 0 ? tier1 : CORE_AXES_ORDER.map((axis, i) => ({
-    node_id: `ROOT_${i}`,
-    tier: 1 as const,
-    category: axis,
-    choice_id: 'A',
-    choice_label: axis,
-    timestamp: 0,
-  }));
-
-  const roots = rootSource.map((r, idx) => {
-    const idxAxis = AXIS_INDEX_MAP[r.category];
-    const axisDoubt = idxAxis !== undefined ? doubt[idxAxis] ?? 40 : 40;
-    const ratio = rootSource.length === 1 ? 0.5 : idx / (rootSource.length - 1);
-    const endX = 180 + ratio * 360;
-    const spread = endX - trunkBase.x;
-    const endY = 422 + yShift + (idx % 2) * 14;
-    const startW = Math.max(4, (100 - axisDoubt) / 14);
+  // Deduplicate Tier 1 to the 6 core axes
+  const { tier1, tier2, tier3, allDisplayNodes } = useMemo(() => {
+    const t1ByAxis = new Map<string, ResponseRecord>();
+    for (const r of activeResponses) {
+      if (r.tier === 1 && !t1ByAxis.has(r.category)) {
+        t1ByAxis.set(r.category, r);
+      }
+    }
+    const t1 = CORE_AXES_ORDER.map((axis) => t1ByAxis.get(axis)).filter(
+      (r): r is ResponseRecord => Boolean(r)
+    );
+    const t2 = activeResponses.filter((r) => r.tier === 2);
+    const t3 = activeResponses.filter((r) => r.tier === 3);
     return {
-      id: r.node_id,
-      path: buildTaperedBranchPath(
-        trunkBase.x + spread * 0.08,
-        trunkBase.y - 4,
-        endX,
-        endY,
-        startW,
-        1.5
-      ),
+      tier1: t1,
+      tier2: t2,
+      tier3: t3,
+      allDisplayNodes: [...t1, ...t2, ...t3],
     };
-  });
+  }, [activeResponses]);
 
-  // Tier 1: clean 6-axis distribution with organic arch curve
-  const minX = 140;
-  const maxX = 580;
-  const t1Nodes: PositionedTreeNode[] = tier1.map((r, idx) => {
-    const ratio = tier1.length === 1 ? 0.5 : idx / (tier1.length - 1);
-    const x = minX + ratio * (maxX - minX);
-    const archOffset = Math.sin(ratio * Math.PI) * 18;
-    const y = 224 + yShift - archOffset;
-    const graft = graftByNode.get(r.node_id);
-    const idxAxis = AXIS_INDEX_MAP[r.category];
-    const axisDoubt = isPreview ? 22 : idxAxis !== undefined ? doubt[idxAxis] ?? 30 : 30;
-    const status: 'confirmed' | 'revised' | 'doubt' = graft
-      ? 'revised'
-      : axisDoubt > 45
-      ? 'doubt'
-      : 'confirmed';
+  const mermaidDefinition = useMemo(() => {
+    const lines: string[] = [
+      'flowchart TD',
+      `  ROOT(["Epistemic Root · ${Math.round(coherence)}% Coherence"])`,
+      '  classDef rootNode fill:#26342e,stroke:#26342e,color:#eef1ec,stroke-width:2px;',
+      '  classDef confirmed fill:#e8ece6,stroke:#26342e,color:#2f322f,stroke-width:1.5px;',
+      '  classDef revised fill:#f5e4dc,stroke:#b85d3b,color:#2f322f,stroke-width:2px;',
+      '  classDef doubtNode fill:#f5edd6,stroke:#b8860b,color:#2f322f,stroke-width:1.5px;',
+      '  class ROOT rootNode;',
+    ];
 
-    return {
-      id: r.node_id,
-      tier: 1,
-      category: r.category,
-      shortLabel: r.category,
-      choiceLabel: r.choice_label,
-      x,
-      y,
-      parentX: crownBase.x,
-      parentY: crownBase.y,
-      wStart: 7.5,
-      wEnd: 4.2,
-      angleDeg: (Math.atan2(y - crownBase.y, x - crownBase.x) * 180) / Math.PI + 90,
-      doubt: axisDoubt,
-      status,
-      graftNote: graft?.description,
-    };
-  });
+    const t1IdByAxis = new Map<string, string>();
+    for (const r of tier1) {
+      const nid = safeId(r.node_id);
+      t1IdByAxis.set(r.category, nid);
+      const label = `${r.category}\\n${sanitizeLabel(r.choice_label, 24)}`;
+      lines.push(`  ${nid}["${label}"]`);
+      lines.push(`  ROOT --> ${nid}`);
 
-  const t1ByAxis = new Map(t1Nodes.map((n) => [n.category, n]));
+      const isGraft = graftByNode.has(r.node_id);
+      const idxAxis = AXIS_INDEX_MAP[r.category];
+      const axisDoubt = isPreview ? 22 : idxAxis !== undefined ? doubt[idxAxis] ?? 30 : 30;
+      const cls = isGraft ? 'revised' : axisDoubt > 45 ? 'doubtNode' : 'confirmed';
+      lines.push(`  class ${nid} ${cls};`);
+    }
 
-  const layoutUpperRow = (
-    items: readonly ResponseRecord[],
-    baseY: number,
-    spreadWidth: number,
-    wStart: number,
-    wEnd: number,
-    getParent: (r: ResponseRecord, i: number) => { x: number; y: number }
-  ): PositionedTreeNode[] => {
-    if (items.length === 0) return [];
-    const visible = items.slice(0, 10);
-    return visible.map((r, i) => {
-      const ratio = visible.length === 1 ? 0.5 : i / (visible.length - 1);
-      const x =
-        visible.length === 1
-          ? 360
-          : 360 - spreadWidth / 2 + ratio * spreadWidth;
-      const arch = visible.length > 2 ? Math.sin(ratio * Math.PI) * 12 : 0;
-      const y = baseY + yShift - arch;
-      const parent = getParent(r, i);
-      const graft = graftByNode.get(r.node_id);
+    const t2IdByAxis = new Map<string, string>();
+    for (const r of tier2) {
+      const nid = safeId(r.node_id);
+      if (!t2IdByAxis.has(r.category)) {
+        t2IdByAxis.set(r.category, nid);
+      }
+      const parentId = t1IdByAxis.get(r.category) ?? 'ROOT';
+      const isGraft = graftByNode.has(r.node_id);
+      const label = `${r.category} · T2\\n${sanitizeLabel(r.choice_label, 24)}`;
+      lines.push(`  ${nid}["${label}"]`);
+      if (isGraft) {
+        lines.push(`  ${parentId} -.->|Revised Graft| ${nid}`);
+      } else {
+        lines.push(`  ${parentId} --> ${nid}`);
+      }
+
       const idxAxis = AXIS_INDEX_MAP[r.category];
       const axisDoubt = isPreview ? 24 : idxAxis !== undefined ? doubt[idxAxis] ?? 30 : 30;
-      const status: 'confirmed' | 'revised' | 'doubt' = graft
-        ? 'revised'
-        : axisDoubt > 45
-        ? 'doubt'
-        : 'confirmed';
+      const cls = isGraft ? 'revised' : axisDoubt > 45 ? 'doubtNode' : 'confirmed';
+      lines.push(`  class ${nid} ${cls};`);
+    }
 
-      return {
-        id: r.node_id,
-        tier: r.tier,
-        category: r.category,
-        shortLabel: r.category,
-        choiceLabel: r.choice_label,
-        x,
-        y,
-        parentX: parent.x,
-        parentY: parent.y,
-        wStart,
-        wEnd,
-        angleDeg: (Math.atan2(y - parent.y, x - parent.x) * 180) / Math.PI + 90,
-        doubt: axisDoubt,
-        status,
-        graftNote: graft?.description,
-        ghostX: graft ? x + (x >= 360 ? -42 : 42) : undefined,
-        ghostFromX: graft ? parent.x : undefined,
-        ghostFromY: graft ? parent.y : undefined,
-      };
-    });
-  };
+    for (const r of tier3) {
+      const nid = safeId(r.node_id);
+      const parentId =
+        t2IdByAxis.get(r.category) ?? t1IdByAxis.get(r.category) ?? 'ROOT';
+      const isGraft = graftByNode.has(r.node_id);
+      const label = `${r.category} · T3\\n${sanitizeLabel(r.choice_label, 24)}`;
+      lines.push(`  ${nid}["${label}"]`);
+      if (isGraft) {
+        lines.push(`  ${parentId} -.->|Revised Graft| ${nid}`);
+      } else {
+        lines.push(`  ${parentId} --> ${nid}`);
+      }
 
-  const t2Nodes = layoutUpperRow(tier2, 146, 360, 4.2, 2.4, (r, i) => {
-    const byAxis = t1ByAxis.get(r.category);
-    const fallback = t1Nodes[i % Math.max(1, t1Nodes.length)];
-    return byAxis ?? fallback ?? crownBase;
-  });
+      const idxAxis = AXIS_INDEX_MAP[r.category];
+      const axisDoubt = isPreview ? 24 : idxAxis !== undefined ? doubt[idxAxis] ?? 30 : 30;
+      const cls = isGraft ? 'revised' : axisDoubt > 45 ? 'doubtNode' : 'confirmed';
+      lines.push(`  class ${nid} ${cls};`);
+    }
 
-  const t3Nodes = layoutUpperRow(tier3, 76, 280, 2.4, 1.4, (r, i) => {
-    const byAxis = t2Nodes.find((n) => n.category === r.category) ?? t1ByAxis.get(r.category);
-    const fallback = t2Nodes[i % Math.max(1, t2Nodes.length)] ?? t1Nodes[0];
-    return byAxis ?? fallback ?? crownBase;
-  });
+    return lines.join('\n');
+  }, [coherence, tier1, tier2, tier3, graftByNode, isPreview, doubt]);
 
-  const positioned = [...t1Nodes, ...t2Nodes, ...t3Nodes];
-  const selected = positioned.find((n) => n.id === selectedId) ?? null;
+  useEffect(() => {
+    let cancelled = false;
 
-  const tiers = [
-    { y: 388 + yShift, label: 'ROOTS · AXIOMS' },
-    { y: 234 + yShift, label: 'TIER 1 · PREMISES' },
-    ...(hasTier2 ? [{ y: 154 + yShift, label: 'TIER 2 · BRANCHES' }] : []),
-    ...(hasTier3 ? [{ y: 84 + yShift, label: 'TIER 3 · SYNTHESIS' }] : []),
-  ];
+    const renderMermaid = async () => {
+      try {
+        const mermaid = (await import('mermaid')).default;
+        mermaid.initialize({
+          startOnLoad: false,
+          theme: 'base',
+          flowchart: {
+            curve: 'basis',
+            nodeSpacing: 28,
+            rankSpacing: 46,
+            htmlLabels: false,
+          },
+          themeVariables: {
+            background: 'transparent',
+            primaryColor: '#e8ece6',
+            primaryTextColor: '#2f322f',
+            primaryBorderColor: '#26342e',
+            lineColor: '#495951',
+            fontFamily:
+              '-apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif',
+            fontSize: '12px',
+          },
+        });
+
+        const { svg } = await mermaid.render(chartId, mermaidDefinition);
+        if (cancelled || !containerRef.current) return;
+        containerRef.current.innerHTML = svg;
+
+        const svgEl = containerRef.current.querySelector('svg');
+        if (svgEl) {
+          svgEl.style.width = '100%';
+          svgEl.style.height = 'auto';
+          svgEl.style.maxWidth = '100%';
+          svgEl.style.display = 'block';
+        }
+        setRenderError(null);
+      } catch (err) {
+        if (!cancelled) {
+          setRenderError(err instanceof Error ? err.message : 'Unable to render Mermaid tree');
+        }
+      }
+    };
+
+    void renderMermaid();
+    return () => {
+      cancelled = true;
+    };
+  }, [chartId, mermaidDefinition]);
+
+  const selected = allDisplayNodes.find((n) => n.node_id === selectedId) ?? null;
+  const selectedGraft = selected ? graftByNode.get(selected.node_id) : undefined;
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
       {isPreview && (
         <div className="oa-mono" style={{ fontSize: '12px', color: 'var(--quiet)' }}>
-          Sample reasoning tree — complete an evaluation to map your own path.
+          Sample reasoning genealogy — complete an evaluation to map your own path.
         </div>
       )}
 
-      <svg
-        id="epistemic-tree-svg"
-        viewBox={`0 0 720 ${vbHeight}`}
-        style={{ width: '100%', height: 'auto', display: 'block' }}
-        role="img"
-        aria-label="Organic modular epistemic tree built from joined tapered branches and roots"
-      >
-        {/* Depth tier guide lines */}
-        {tiers.map((t) => (
-          <g key={t.label}>
-            <line
-              x1={24}
-              y1={t.y}
-              x2={696}
-              y2={t.y}
-              stroke="rgba(47, 50, 47, 0.07)"
-              strokeDasharray="3 4"
-            />
-            <text
-              x={28}
-              y={t.y - 6}
-              fill="#6e726d"
-              fontSize="9"
-              fontFamily="ui-monospace, monospace"
-              letterSpacing="0.08em"
-            >
-              {t.label}
-            </text>
-          </g>
-        ))}
-
-        {/* Tapered organic roots */}
-        {roots.map((r) => (
-          <path key={`root-${r.id}`} d={r.path} fill={COLORS.barkLight} opacity="0.82" />
-        ))}
-
-        {/* Tapered central trunk */}
-        <path
-          d={buildTaperedBranchPath(
-            trunkBase.x,
-            trunkBase.y,
-            crownBase.x,
-            crownBase.y,
-            trunkBottomW,
-            trunkTopW
-          )}
-          fill={COLORS.bark}
+      {renderError ? (
+        <div className="oa-mono" style={{ fontSize: '12px', color: '#b85d3b' }}>
+          {renderError}
+        </div>
+      ) : (
+        <div
+          ref={containerRef}
+          style={{
+            width: '100%',
+            overflowX: 'auto',
+            padding: '8px 0',
+          }}
         />
+      )}
 
-        {/* Joined tapered branch segments + leaf/graft/node motifs */}
-        {positioned.map((node) => {
-          const isGraft = node.status === 'revised';
-          const branchFill = isGraft ? COLORS.graft : COLORS.bark;
-          const nodeFill =
-            node.status === 'revised'
-              ? COLORS.graft
-              : node.doubt > 45
-              ? COLORS.doubt
-              : COLORS.bark;
-          const isSelected = node.id === selectedId;
-
-          // Stagger labels horizontally on Tier 2 & 3 so they never collide with branches
-          const isUpper = node.tier >= 2;
-          const textAnchor = !isUpper
-            ? 'middle'
-            : node.x < 350
-            ? 'end'
-            : node.x > 370
-            ? 'start'
-            : 'middle';
-          const labelDx = !isUpper ? 0 : node.x < 350 ? -11 : node.x > 370 ? 11 : 0;
-          const labelDy = !isUpper ? -12 : 3;
-
+      {/* Quick node selector pills for inspection */}
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+        {allDisplayNodes.map((n) => {
+          const isGraft = graftByNode.has(n.node_id);
+          const active = n.node_id === selectedId;
           return (
-            <g key={node.id}>
-              {node.ghostFromX !== undefined &&
-                node.ghostFromY !== undefined &&
-                node.ghostX !== undefined && (
-                  <>
-                    <path
-                      d={`M ${node.ghostFromX} ${node.ghostFromY} Q ${(node.ghostFromX + node.ghostX) / 2} ${node.y + 18}, ${node.ghostX} ${node.y}`}
-                      fill="none"
-                      stroke={COLORS.ghost}
-                      strokeWidth="1.5"
-                      strokeDasharray="4 4"
-                    />
-                    <circle
-                      cx={node.ghostX}
-                      cy={node.y}
-                      r="3"
-                      fill="none"
-                      stroke={COLORS.ghost}
-                      strokeWidth="1.4"
-                    />
-                  </>
-                )}
-
-              <path
-                d={buildTaperedBranchPath(
-                  node.parentX,
-                  node.parentY,
-                  node.x,
-                  node.y,
-                  node.wStart,
-                  node.wEnd
-                )}
-                fill={branchFill}
-                opacity="0.92"
-              />
-
-              <g
-                style={{ cursor: 'pointer' }}
-                onClick={() => setSelectedId(isSelected ? null : node.id)}
-              >
-                {node.status === 'confirmed' && (
-                  <path
-                    d="M 0,-4 C 5,-10 9,-16 0,-22 C -9,-16 -5,-10 0,-4 Z"
-                    fill={COLORS.leaf}
-                    opacity="0.35"
-                    transform={`translate(${node.x}, ${node.y}) rotate(${node.angleDeg})`}
-                  />
-                )}
-
-                {node.doubt > 35 && (
-                  <circle
-                    cx={node.x}
-                    cy={node.y}
-                    r={8 + node.doubt / 13}
-                    fill={nodeFill}
-                    opacity="0.16"
-                  />
-                )}
-
-                <circle
-                  cx={node.x}
-                  cy={node.y}
-                  r={isSelected ? 7.5 : 5}
-                  fill={nodeFill}
-                  stroke="#f3f3ef"
-                  strokeWidth={isSelected ? 2.5 : 1.5}
-                />
-
-                <text
-                  x={node.x + labelDx}
-                  y={node.y + labelDy}
-                  textAnchor={textAnchor}
-                  fill={COLORS.label}
-                  fontSize="9.5"
-                  fontWeight="600"
-                  fontFamily="ui-monospace, monospace"
-                >
-                  {node.shortLabel}
-                </text>
-              </g>
-            </g>
+            <button
+              key={n.node_id}
+              type="button"
+              onClick={() => setSelectedId(active ? null : n.node_id)}
+              className="oa-pill"
+              style={{
+                cursor: 'pointer',
+                borderColor: active
+                  ? 'var(--ink)'
+                  : isGraft
+                  ? '#b85d3b'
+                  : 'var(--hair)',
+                color: isGraft ? '#b85d3b' : 'var(--ink)',
+                background: active ? 'rgba(47, 50, 47, 0.1)' : 'var(--surface)',
+              }}
+            >
+              {n.category} (T{n.tier})
+            </button>
           );
         })}
-      </svg>
+      </div>
 
       {/* Node Inspector Bar */}
       <div
@@ -465,13 +281,8 @@ export function TreeTopology({
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
               <strong>
-                {selected.category} · Tier {selected.tier} (
-                {selected.status === 'revised'
-                  ? 'Revised Graft'
-                  : selected.status === 'doubt'
-                  ? 'Open Tension'
-                  : 'Confirmed Premise'}
-                )
+                {selected.category} · Tier {selected.tier}{' '}
+                {selectedGraft ? '(Revised Graft)' : ''}
               </strong>
               <button
                 type="button"
@@ -486,16 +297,16 @@ export function TreeTopology({
                 Clear
               </button>
             </div>
-            <div>Chosen premise: {selected.choiceLabel}</div>
-            {selected.graftNote && (
+            <div>Chosen premise: {selected.choice_label}</div>
+            {selectedGraft && (
               <div style={{ marginTop: '4px', color: '#b85d3b' }}>
-                Retroactive adjustment: {selected.graftNote}
+                Retroactive adjustment: {selectedGraft.description}
               </div>
             )}
           </div>
         ) : (
           <span>
-            <strong>Select any node on the tree</strong> to inspect the reasoning step, chosen
+            <strong>Select any node badge above</strong> to inspect the reasoning step, chosen
             premise, and any retroactive graft.
           </span>
         )}
