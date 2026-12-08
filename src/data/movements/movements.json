@@ -1,0 +1,101 @@
+[
+  {
+    "id": "it_verdi_sinistra",
+    "region": "italia_eu",
+    "name_en": "European Green-Left Municipalism",
+    "name_it": "Ecosocialismo & Municipalismo Verde (UE / Italia)",
+    "summary_en": "Combines decarbonization, public commons, and civil pluralism.",
+    "summary_it": "Unisce decarbonizzazione, beni comuni pubblici e pluralismo civile.",
+    "vector": { "Sovereignty": 25, "Economy": -60, "Culture": 75, "Progress": -15, "Ecology": 85, "Justice": 72 }
+  },
+  {
+    "id": "it_radicali",
+    "region": "italia_eu",
+    "name_en": "European Civil-Libertarian Liberalism",
+    "name_it": "Liberalismo Civile & Antiproibizionista (UE / Italia)",
+    "summary_en": "Pro-market competition paired with radical civil liberties and justice reform.",
+    "summary_it": "Concorrenza di mercato unita a riforma della giustizia e diritti civili.",
+    "vector": { "Sovereignty": 30, "Economy": 55, "Culture": 78, "Progress": 55, "Ecology": 20, "Justice": 68 }
+  },
+  {
+    "id": "eu_ordolib",
+    "region": "italia_eu",
+    "name_en": "Continental Christian-Ordoliberalism",
+    "name_it": "Ordoliberalismo & Popolarismo Europeo",
+    "summary_en": "Rule-bound social market economy with traditional civic institutions.",
+    "summary_it": "Economia sociale di mercato regolata con istituzioni civiche tradizionali.",
+    "vector": { "Sovereignty": -25, "Economy": 42, "Culture": -35, "Progress": 10, "Ecology": 25, "Justice": -20 }
+  },
+  {
+    "id": "eu_pirate",
+    "region": "italia_eu",
+    "name_en": "European Pirate & Open-Commons Movement",
+    "name_it": "Movimento Pirata & Beni Comuni Digitali (UE)",
+    "summary_en": "Open-source governance, sortition, privacy, and anti-monopoly IP reform.",
+    "summary_it": "Governance open-source, sorteggio civico, privacy e riforma dei brevetti.",
+    "vector": { "Sovereignty": 55, "Economy": -25, "Culture": 70, "Progress": 65, "Ecology": 45, "Justice": 65 }
+  },
+  {
+    "id": "gl_degrowth",
+    "region": "global",
+    "name_en": "Global Degrowth & Post-Growth Network",
+    "name_it": "Rete Globale per la Decrescita",
+    "summary_en": "Shorter workweeks, commons trusts, and strict ecological ceilings.",
+    "summary_it": "Settimane lavorative corte, beni comuni e tetti ecologici vincolanti.",
+    "vector": { "Sovereignty": 48, "Economy": -72, "Culture": 62, "Progress": -50, "Ecology": 92, "Justice": 70 }
+  },
+  {
+    "id": "gl_eacc",
+    "region": "global",
+    "name_en": "Techno-Optimist / Permissionless Acceleration",
+    "name_it": "Tecno-Ottimismo & Innovazione Aperta",
+    "summary_en": "Unconstrained scientific speed, abundance via markets and compute.",
+    "summary_it": "Velocità scientifica senza freni, abbondanza tramite mercati e calcolo.",
+    "vector": { "Sovereignty": 40, "Economy": 82, "Culture": 25, "Progress": 95, "Ecology": -55, "Justice": -15 }
+  },
+  {
+    "id": "gl_ancap",
+    "region": "global",
+    "name_en": "Polycentric Voluntaryism / Anarcho-Capitalism",
+    "name_it": "Volontarismo Policentrico / Anarco-Capitalismo",
+    "summary_en": "Private arbitration, cryptographic self-custody, and zero state monopoly.",
+    "summary_it": "Arbitrato privato, autocustodia crittografica e fine del monopolio statale.",
+    "vector": { "Sovereignty": 95, "Economy": 95, "Culture": 20, "Progress": 65, "Ecology": -25, "Justice": -15 }
+  },
+  {
+    "id": "gl_natcon",
+    "region": "global",
+    "name_en": "National Conservatism",
+    "name_it": "Conservatorismo Nazionale",
+    "summary_en": "Strong borders, inherited cultural norms, and strategic industrial policy.",
+    "summary_it": "Confini forti, tradizioni ereditate e politica industriale strategica.",
+    "vector": { "Sovereignty": -60, "Economy": 10, "Culture": -78, "Progress": -25, "Ecology": -35, "Justice": -65 }
+  },
+  {
+    "id": "hist_syndicalism",
+    "region": "historical",
+    "name_en": "Iberian Anarcho-Syndicalism (CNT-FAI)",
+    "name_it": "Anarco-Sindacalismo Iberico (1936)",
+    "summary_en": "Federated worker syndicates replacing both state ministries and private capital.",
+    "summary_it": "Sindacati federati al posto di ministeri statali e capitale privato.",
+    "vector": { "Sovereignty": 90, "Economy": -88, "Culture": 75, "Progress": 20, "Ecology": 25, "Justice": 70 }
+  },
+  {
+    "id": "hist_diggers",
+    "region": "historical",
+    "name_en": "The Diggers / Agrarian Commons (1649)",
+    "name_it": "I Diggers / Beni Comuni Agrari (1649)",
+    "summary_en": "Non-violent reclamation of enclosed common land for shared subsistence.",
+    "summary_it": "Riappropriazione pacifica delle terre comuni recintate.",
+    "vector": { "Sovereignty": 68, "Economy": -85, "Culture": -10, "Progress": -45, "Ecology": 80, "Justice": 65 }
+  },
+  {
+    "id": "hist_georgism",
+    "region": "historical",
+    "name_en": "Georgist Single-Tax Movement",
+    "name_it": "Movimento Georgista (Imposta Unica sulla Terra)",
+    "summary_en": "Free markets for labor and enterprise paired with 100% land-value capture.",
+    "summary_it": "Mercato libero per lavoro e impresa unito alla cattura della rendita fondiaria.",
+    "vector": { "Sovereignty": 25, "Economy": 15, "Culture": 30, "Progress": 35, "Ecology": 45, "Justice": 35 }
+  }
+]

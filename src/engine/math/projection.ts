@@ -141,3 +141,129 @@ export function rankTheoreticalAnchors(
     })
     .sort((a, b) => a.distance - b.distance);
 }
+
+export function computeVectorMatchPct(
+  positions: Float64Array,
+  doubt: Float64Array,
+  targetVector: Partial<Record<(typeof CORE_AXES_ORDER)[number], number>>
+): { distance: number; fitPct: number } {
+  const entries = Object.entries(targetVector) as [
+    (typeof CORE_AXES_ORDER)[number],
+    number,
+  ][];
+  if (entries.length === 0) return { distance: 999, fitPct: 0 };
+
+  let squaredSum = 0;
+  for (const [axis, targetVal] of entries) {
+    const idx = AXIS_INDEX_MAP[axis];
+    if (idx === undefined) continue;
+    const diff = (positions[idx] ?? 0) - targetVal;
+    squaredSum += (diff * diff) / entries.length;
+  }
+
+  const dBar = computeAggregateMeanDoubt(doubt);
+  const distance = Math.sqrt(squaredSum) * (1 + dBar / 100);
+  const fitPct = clamp(100 * Math.exp(-distance / 65), 0, 100);
+  return { distance, fitPct };
+}
+
+export interface StructuralTrait {
+  id: 'axiomatic' | 'dialectical' | 'skeptic' | 'deep_explorer';
+  label_en: string;
+  label_it: string;
+  desc_en: string;
+  desc_it: string;
+}
+
+export function computeStructuralTraits(
+  doubt: Float64Array,
+  responseCount: number,
+  deepCount: number,
+  graftCount: number
+): StructuralTrait[] {
+  const dBar = computeAggregateMeanDoubt(doubt);
+  const traits: StructuralTrait[] = [];
+
+  if (graftCount === 0 && dBar < 45 && responseCount > 0) {
+    traits.push({
+      id: 'axiomatic',
+      label_en: 'Axiomatic Coherence',
+      label_it: 'Coerenza Assiomatica',
+      desc_en: 'Zero revision grafts: your deeper branches stayed consistent with your roots.',
+      desc_it: 'Zero innesti di revisione: i rami profondi sono rimasti coerenti con le radici.',
+    });
+  }
+
+  if (graftCount > 0) {
+    traits.push({
+      id: 'dialectical',
+      label_en: 'Dialectical Thinking',
+      label_it: 'Pensiero Dialettico',
+      desc_en: `${graftCount} revision ${graftCount === 1 ? 'graft' : 'grafts'} resolved tensions between axioms and edge cases.`,
+      desc_it: `${graftCount} ${graftCount === 1 ? 'innesto' : 'innesti'} di revisione hanno risolto tensioni tra assiomi e casi limite.`,
+    });
+  }
+
+  if (dBar >= 50) {
+    traits.push({
+      id: 'skeptic',
+      label_en: 'Methodical Skepticism',
+      label_it: 'Scetticismo Metodico',
+      desc_en: 'High remaining epistemic doubt keeps multiple interpretations open.',
+      desc_it: 'Dubbio epistemico elevato: mantieni aperte più interpretazioni senza dogmi.',
+    });
+  }
+
+  if (deepCount >= 6) {
+    traits.push({
+      id: 'deep_explorer',
+      label_en: 'Deep Branch Explorer',
+      label_it: 'Esploratore Profondo',
+      desc_en: 'Strong convictions unlocked multiple Tier-2 and Tier-3 edge branches.',
+      desc_it: 'Scelte nette hanno sbloccato molti rami di secondo e terzo livello.',
+    });
+  }
+
+  return traits.slice(0, 3);
+}
+
+export interface ComparePayload {
+  p: number[];
+  d: number[];
+  m: string;
+}
+
+export function encodeCompareHash(
+  positions: Float64Array,
+  doubt: Float64Array,
+  mode: string
+): string {
+  const payload: ComparePayload = {
+    p: Array.from(positions).map((v) => Math.round(v)),
+    d: Array.from(doubt).map((v) => Math.round(v)),
+    m: mode,
+  };
+  const json = JSON.stringify(payload);
+  const b64 =
+    typeof window !== 'undefined'
+      ? window.btoa(json).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+      : Buffer.from(json).toString('base64url');
+  return `#compare=${b64}`;
+}
+
+export function decodeCompareHash(hash: string): ComparePayload | null {
+  try {
+    const match = hash.match(/compare=([A-Za-z0-9_-]+)/);
+    if (!match?.[1]) return null;
+    const b64 = match[1].replace(/-/g, '+').replace(/_/g, '/');
+    const json =
+      typeof window !== 'undefined'
+        ? window.atob(b64)
+        : Buffer.from(b64, 'base64').toString('utf8');
+    const parsed = JSON.parse(json) as ComparePayload;
+    if (!Array.isArray(parsed.p) || parsed.p.length !== AXIS_COUNT) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}

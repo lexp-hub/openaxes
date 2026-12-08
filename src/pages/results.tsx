@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { CompassProjection } from '@/components/canvas/CompassProjection';
+import { ExploreAffinities } from '@/components/canvas/ExploreAffinities';
 import { ShareResultCard } from '@/components/canvas/ShareResultCard';
 import { SpiderTopology } from '@/components/canvas/SpiderTopology';
 import { TreeTopology } from '@/components/canvas/TreeTopology';
@@ -9,14 +10,17 @@ import theoreticalAnchors from '@/data/anchors/theoretical_anchors.json';
 import { MODE_CONFIGS } from '@/engine/dag/traversal';
 import type { TheoreticalAnchor } from '@/engine/dag/types';
 import { computeAggregateMeanDoubt } from '@/engine/math/doubt';
-import { projectToCompass, rankTheoreticalAnchors } from '@/engine/math/projection';
+import {
+  computeStructuralTraits,
+  projectToCompass,
+  rankTheoreticalAnchors,
+} from '@/engine/math/projection';
 import { vectorToRecord } from '@/engine/math/vector';
 import { useOpenAxesStore } from '@/engine/state/store';
 import { RECAL_IT, UI_COPY } from '@/i18n/translations';
 import { useLocaleStore } from '@/i18n/useLocale';
 
 const ANCHORS = theoreticalAnchors as TheoreticalAnchor[];
-const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
 export default function ResultsPage() {
   const locale = useLocaleStore((s) => s.locale);
@@ -36,6 +40,13 @@ export default function ResultsPage() {
   const coherence = Math.max(0, 100 - meanDoubt);
   const compass = projectToCompass(positions);
   const modeCfg = MODE_CONFIGS[mode];
+  const deepCount = responses.filter((r) => r.tier >= 2).length;
+  const traits = computeStructuralTraits(
+    doubt,
+    responses.length,
+    deepCount,
+    recalibrationEvents.length
+  );
 
   const handleExportJson = () => {
     const payload = {
@@ -77,7 +88,7 @@ export default function ResultsPage() {
           justifyContent: 'space-between',
           alignItems: 'center',
           gap: '1rem',
-          marginBottom: '1.75rem',
+          marginBottom: '1.25rem',
         }}
       >
         <div>
@@ -104,84 +115,31 @@ export default function ResultsPage() {
         </div>
       </div>
 
-      {/* 1. Primary Result: Shareable Result Card + Closest Thinkers */}
-      <div className="oa-grid-2" style={{ marginBottom: '2rem', alignItems: 'start' }}>
-        <ShareResultCard
-          modeLabel={modeCfg.label}
-          positions={positions}
-          doubt={doubt}
-          rankedAnchors={rankedAnchors}
-          graftCount={recalibrationEvents.length}
-        />
-
-        <div className="oa-card" style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
-          <h3 className="oa-serif" style={{ margin: 0, fontSize: '24px' }}>
-            {t.closestTitle}
-          </h3>
-
-          {rankedAnchors.slice(0, 5).map((match, idx) => (
-            <div
-              key={match.anchor.anchor_id}
-              style={{
-                padding: '0.85rem',
-                borderRadius: '14px',
-                background: 'var(--bg-elevated)',
-                border: idx === 0 ? '1.5px solid var(--ink)' : '1px solid var(--hair)',
-                display: 'flex',
-                gap: '0.9rem',
-                alignItems: 'center',
-              }}
+      {/* Structural Reasoning Traits */}
+      {traits.length > 0 && (
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            gap: '8px',
+            marginBottom: '1.5rem',
+          }}
+        >
+          {traits.map((tr) => (
+            <span
+              key={tr.id}
+              className="oa-pill"
+              title={locale === 'it' ? tr.desc_it : tr.desc_en}
+              style={{ color: 'var(--ink)', fontWeight: 600 }}
             >
-              <img
-                src={`${BASE_PATH}/portraits/${match.anchor.anchor_id}.jpg`}
-                alt={match.anchor.thinker_name}
-                width={56}
-                height={56}
-                style={{
-                  width: '56px',
-                  height: '56px',
-                  borderRadius: '12px',
-                  objectFit: 'cover',
-                  objectPosition: 'top center',
-                  flexShrink: 0,
-                }}
-              />
-
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <div
-                  style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                    gap: '0.5rem',
-                  }}
-                >
-                  <strong>
-                    {match.anchor.thinker_name} · {match.anchor.label}
-                  </strong>
-                  <span className="oa-mono" style={{ fontSize: '0.8rem', fontWeight: 700 }}>
-                    {Math.round(match.confidenceScore)}%
-                  </span>
-                </div>
-
-                <div style={{ fontSize: '0.82rem', color: 'var(--quiet)' }}>
-                  {match.anchor.thinker_role} · {match.anchor.school_of_thought}
-                </div>
-
-                <div
-                  className="oa-mono"
-                  style={{ fontSize: '0.72rem', color: 'var(--quiet)', marginTop: '0.2rem' }}
-                >
-                  {match.anchor.primary_texts[0]}
-                </div>
-              </div>
-            </div>
+              ◆ {locale === 'it' ? tr.label_it : tr.label_en}
+            </span>
           ))}
         </div>
-      </div>
+      )}
 
-      {/* 2. Dedicated Full-Width Process Section: Navigable Epistemic Tree */}
-      <section style={{ marginBottom: '2rem' }}>
+      {/* 1. Protagonist: Navigable Epistemic Tree (full width) */}
+      <section style={{ marginBottom: '1.5rem' }}>
         <article className="oa-card">
           <header
             style={{
@@ -208,7 +166,13 @@ export default function ResultsPage() {
 
             <div
               className="oa-mono"
-              style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', fontSize: '0.74rem', color: 'var(--quiet)' }}
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                gap: '12px',
+                fontSize: '0.74rem',
+                color: 'var(--quiet)',
+              }}
             >
               <span><span style={{ color: '#26342e' }}>●</span> {t.confirmed}</span>
               <span><span style={{ color: '#b85d3b' }}>●</span> {t.revisedGraft}</span>
@@ -225,59 +189,80 @@ export default function ResultsPage() {
         </article>
       </section>
 
-      {/* 3. Compass, Axis Breakdown & Polar Profile */}
+      {/* 2. Compass + Dual-State Coordinates */}
       <div className="oa-grid-2" style={{ marginBottom: '1.5rem' }}>
         <CompassProjection positions={positions} doubt={doubt} topAnchors={rankedAnchors} />
         <UncertaintyBoundary positions={positions} doubt={doubt} />
       </div>
 
-      <div className="oa-grid-2">
-        <SpiderTopology positions={positions} doubt={doubt} />
+      {/* 3. Tabbed Affinities & Comparisons (Thinkers, Countries, Movements, Compare) */}
+      <div style={{ marginBottom: '1.5rem' }}>
+        <ExploreAffinities
+          mode={modeCfg.label}
+          positions={positions}
+          doubt={doubt}
+          rankedAnchors={rankedAnchors}
+        />
+      </div>
 
-        <div className="oa-card">
-          <h3 className="oa-serif" style={{ margin: '0 0 0.75rem', fontSize: '22px' }}>
-            {t.grafts}
-          </h3>
-          {recalibrationEvents.length === 0 ? (
-            <p className="oa-muted" style={{ margin: 0, fontSize: '0.9rem' }}>
-              {t.noGrafts}
-            </p>
-          ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-              {recalibrationEvents.map((ev) => (
-                <div
-                  key={ev.rule_id}
-                  style={{
-                    padding: '0.85rem 1rem',
-                    borderRadius: '12px',
-                    background: 'var(--bg-elevated)',
-                    borderLeft: '3px solid var(--accent-crimson)',
-                  }}
-                >
+      {/* 4. Shareable Card + Polar Profile + Revision Grafts */}
+      <div className="oa-grid-2" style={{ alignItems: 'start' }}>
+        <ShareResultCard
+          modeLabel={modeCfg.label}
+          positions={positions}
+          doubt={doubt}
+          rankedAnchors={rankedAnchors}
+          graftCount={recalibrationEvents.length}
+        />
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+          <SpiderTopology positions={positions} doubt={doubt} />
+
+          <div className="oa-card">
+            <h3 className="oa-serif" style={{ margin: '0 0 0.75rem', fontSize: '22px' }}>
+              {t.grafts}
+            </h3>
+            {recalibrationEvents.length === 0 ? (
+              <p className="oa-muted" style={{ margin: 0, fontSize: '0.9rem' }}>
+                {t.noGrafts}
+              </p>
+            ) : (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                {recalibrationEvents.map((ev) => (
                   <div
+                    key={ev.rule_id}
                     style={{
-                      fontSize: '0.84rem',
-                      fontWeight: 700,
-                      color: 'var(--accent-crimson)',
+                      padding: '0.85rem 1rem',
+                      borderRadius: '12px',
+                      background: 'var(--bg-elevated)',
+                      borderLeft: '3px solid var(--accent-crimson)',
                     }}
                   >
-                    {t.triggeredBy} “{ev.triggered_by_choice}”
+                    <div
+                      style={{
+                        fontSize: '0.84rem',
+                        fontWeight: 700,
+                        color: 'var(--accent-crimson)',
+                      }}
+                    >
+                      {t.triggeredBy} “{ev.triggered_by_choice}”
+                    </div>
+                    <p style={{ margin: '0.25rem 0', fontSize: '0.88rem' }}>
+                      {locale === 'it' ? RECAL_IT[ev.rule_id] ?? ev.description : ev.description}
+                    </p>
+                    <div className="oa-mono" style={{ fontSize: '0.75rem', color: 'var(--quiet)' }}>
+                      {ev.applied_updates
+                        .map(
+                          (u) =>
+                            `${u.axis}: ${(u.recalibration_factor * 100).toFixed(0)}, +${u.uncertainty_penalty.toFixed(0)}% ${locale === 'it' ? 'dubbio' : 'doubt'}`
+                        )
+                        .join(' | ')}
+                    </div>
                   </div>
-                  <p style={{ margin: '0.25rem 0', fontSize: '0.88rem' }}>
-                    {locale === 'it' ? RECAL_IT[ev.rule_id] ?? ev.description : ev.description}
-                  </p>
-                  <div className="oa-mono" style={{ fontSize: '0.75rem', color: 'var(--quiet)' }}>
-                    {ev.applied_updates
-                      .map(
-                        (u) =>
-                          `${u.axis}: ${(u.recalibration_factor * 100).toFixed(0)}, +${u.uncertainty_penalty.toFixed(0)}% doubt`
-                      )
-                      .join(' | ')}
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </Shell>

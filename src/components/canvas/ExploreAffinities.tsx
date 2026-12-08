@@ -1,0 +1,371 @@
+import { useEffect, useState } from 'react';
+import systemsData from '@/data/countries/systems.json';
+import movementsData from '@/data/movements/movements.json';
+import { AnchorMatch, AxisName, CORE_AXES_ORDER } from '@/engine/dag/types';
+import {
+  ComparePayload,
+  computeVectorMatchPct,
+  decodeCompareHash,
+  encodeCompareHash,
+  projectToCompass,
+} from '@/engine/math/projection';
+import { AXIS_IT } from '@/i18n/translations';
+import { useLocaleStore } from '@/i18n/useLocale';
+
+interface CountrySystem {
+  id: string;
+  name_en: string;
+  name_it: string;
+  system_en: string;
+  system_it: string;
+  vector: Partial<Record<AxisName, number>>;
+  alignment_en: string;
+  alignment_it: string;
+  friction_en: string;
+  friction_it: string;
+}
+
+interface MovementEntry {
+  id: string;
+  region: 'italia_eu' | 'global' | 'historical';
+  name_en: string;
+  name_it: string;
+  summary_en: string;
+  summary_it: string;
+  vector: Partial<Record<AxisName, number>>;
+}
+
+interface ExploreAffinitiesProps {
+  mode: string;
+  positions: Float64Array;
+  doubt: Float64Array;
+  rankedAnchors: AnchorMatch[];
+}
+
+const SYSTEMS = systemsData as CountrySystem[];
+const MOVEMENTS = movementsData as MovementEntry[];
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
+
+type TabKey = 'thinkers' | 'countries' | 'movements' | 'compare';
+type RegionFilter = 'all' | 'italia_eu' | 'global' | 'historical';
+
+export function ExploreAffinities({
+  mode,
+  positions,
+  doubt,
+  rankedAnchors,
+}: ExploreAffinitiesProps) {
+  const locale = useLocaleStore((s) => s.locale);
+  const isIt = locale === 'it';
+
+  const [tab, setTab] = useState<TabKey>('thinkers');
+  const [region, setRegion] = useState<RegionFilter>('all');
+  const [copied, setCopied] = useState(false);
+  const [peer, setPeer] = useState<ComparePayload | null>(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const parsed = decodeCompareHash(window.location.hash);
+    if (parsed) {
+      setPeer(parsed);
+      setTab('compare');
+    }
+  }, []);
+
+  const rankedSystems = SYSTEMS.map((s) => ({
+    ...s,
+    ...computeVectorMatchPct(positions, doubt, s.vector),
+  })).sort((a, b) => a.distance - b.distance);
+
+  const rankedMovements = MOVEMENTS.filter(
+    (m) => region === 'all' || m.region === region
+  )
+    .map((m) => ({
+      ...m,
+      ...computeVectorMatchPct(positions, doubt, m.vector),
+    }))
+    .sort((a, b) => a.distance - b.distance);
+
+  const handleCopyCompareLink = async () => {
+    if (typeof window === 'undefined') return;
+    const hash = encodeCompareHash(positions, doubt, mode);
+    const url = `${window.location.origin}${window.location.pathname}${hash}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      window.location.hash = hash;
+    }
+  };
+
+  const myCompass = projectToCompass(positions);
+  const peerCompass = peer ? projectToCompass(new Float64Array(peer.p)) : null;
+
+  const tabs: { key: TabKey; label: string }[] = [
+    { key: 'thinkers', label: isIt ? 'Pensatori' : 'Thinkers' },
+    { key: 'countries', label: isIt ? 'Paesi & Sistemi' : 'Countries & Systems' },
+    { key: 'movements', label: isIt ? 'Movimenti & Partiti' : 'Movements & Parties' },
+    { key: 'compare', label: isIt ? 'Confronta' : 'Compare' },
+  ];
+
+  return (
+    <section className="oa-card" style={{ display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
+      <div
+        style={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          gap: '0.75rem',
+        }}
+      >
+        <div>
+          <span
+            className="oa-mono"
+            style={{ fontSize: '0.72rem', letterSpacing: '0.08em', color: 'var(--quiet)' }}
+          >
+            {isIt ? 'AFFINITÀ & CONFRONTI' : 'AFFINITIES & COMPARISONS'}
+          </span>
+          <h3 className="oa-serif" style={{ margin: '2px 0 0', fontSize: '26px' }}>
+            {isIt ? 'Esplora Affinità' : 'Explore Affinities'}
+          </h3>
+        </div>
+
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+          {tabs.map((item) => {
+            const active = tab === item.key;
+            return (
+              <button
+                key={item.key}
+                type="button"
+                onClick={() => setTab(item.key)}
+                className="oa-btn"
+                style={{
+                  padding: '6px 14px',
+                  fontSize: '13px',
+                  background: active ? 'var(--ink)' : 'transparent',
+                  color: active ? 'var(--site)' : 'var(--ink)',
+                  borderColor: active ? 'var(--ink)' : 'var(--hair-strong)',
+                }}
+              >
+                {item.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Tab 1: Thinkers */}
+      {tab === 'thinkers' && (
+        <div className="oa-grid-2">
+          {rankedAnchors.slice(0, 6).map((match, idx) => (
+            <div
+              key={match.anchor.anchor_id}
+              style={{
+                padding: '0.85rem',
+                borderRadius: '14px',
+                background: 'var(--bg-elevated)',
+                border: idx === 0 ? '1.5px solid var(--ink)' : '1px solid var(--hair)',
+                display: 'flex',
+                gap: '0.9rem',
+                alignItems: 'center',
+              }}
+            >
+              <img
+                src={`${BASE_PATH}/portraits/${match.anchor.anchor_id}.jpg`}
+                alt={match.anchor.thinker_name}
+                width={54}
+                height={54}
+                style={{
+                  width: '54px',
+                  height: '54px',
+                  borderRadius: '12px',
+                  objectFit: 'cover',
+                  objectPosition: 'top center',
+                  flexShrink: 0,
+                }}
+              />
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem' }}>
+                  <strong>
+                    {match.anchor.thinker_name} · {match.anchor.label}
+                  </strong>
+                  <span className="oa-mono" style={{ fontWeight: 700 }}>
+                    {Math.round(match.confidenceScore)}%
+                  </span>
+                </div>
+                <div style={{ fontSize: '0.82rem', color: 'var(--quiet)' }}>
+                  {match.anchor.thinker_role} · {match.anchor.school_of_thought}
+                </div>
+                <div className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--quiet)', marginTop: '0.2rem' }}>
+                  {match.anchor.primary_texts[0]}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* Tab 2: Countries & Systems */}
+      {tab === 'countries' && (
+        <div className="oa-grid-2">
+          {rankedSystems.slice(0, 6).map((sys, idx) => (
+            <div
+              key={sys.id}
+              style={{
+                padding: '0.95rem 1.05rem',
+                borderRadius: '14px',
+                background: 'var(--bg-elevated)',
+                border: idx === 0 ? '1.5px solid var(--ink)' : '1px solid var(--hair)',
+              }}
+            >
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '8px' }}>
+                <strong>{isIt ? sys.name_it : sys.name_en}</strong>
+                <span className="oa-mono" style={{ fontWeight: 700 }}>
+                  {Math.round(sys.fitPct)}%
+                </span>
+              </div>
+              <div style={{ fontSize: '0.82rem', color: 'var(--quiet)', marginBottom: '6px' }}>
+                {isIt ? sys.system_it : sys.system_en}
+              </div>
+              <div style={{ fontSize: '0.82rem' }}>
+                <strong>{isIt ? 'Allineamento:' : 'Alignment:'}</strong>{' '}
+                {isIt ? sys.alignment_it : sys.alignment_en}
+              </div>
+              <div style={{ fontSize: '0.82rem', color: 'var(--quiet)', marginTop: '2px' }}>
+                <strong>{isIt ? 'Attrito:' : 'Friction:'}</strong>{' '}
+                {isIt ? sys.friction_it : sys.friction_en}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* Tab 3: Movements & Parties with Regional Filter */}
+      {tab === 'movements' && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center' }}>
+            <span className="oa-mono" style={{ fontSize: '12px', color: 'var(--quiet)' }}>
+              {isIt ? 'Filtro regionale:' : 'Region:'}
+            </span>
+            {(
+              [
+                ['all', isIt ? 'Tutti' : 'All'],
+                ['italia_eu', isIt ? 'Italia & Europa' : 'Italy & Europe'],
+                ['global', isIt ? 'Globale' : 'Global'],
+                ['historical', isIt ? 'Storici' : 'Historical'],
+              ] as [RegionFilter, string][]
+            ).map(([key, label]) => (
+              <button
+                key={key}
+                type="button"
+                className="oa-pill"
+                onClick={() => setRegion(key)}
+                style={{
+                  cursor: 'pointer',
+                  borderColor: region === key ? 'var(--ink)' : 'var(--hair)',
+                  color: region === key ? 'var(--ink)' : 'var(--quiet)',
+                  fontWeight: region === key ? 700 : 400,
+                }}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          <div className="oa-grid-2">
+            {rankedMovements.slice(0, 6).map((mov, idx) => (
+              <div
+                key={mov.id}
+                style={{
+                  padding: '0.95rem 1.05rem',
+                  borderRadius: '14px',
+                  background: 'var(--bg-elevated)',
+                  border: idx === 0 ? '1.5px solid var(--ink)' : '1px solid var(--hair)',
+                }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '8px' }}>
+                  <strong>{isIt ? mov.name_it : mov.name_en}</strong>
+                  <span className="oa-mono" style={{ fontWeight: 700 }}>
+                    {Math.round(mov.fitPct)}%
+                  </span>
+                </div>
+                <p className="oa-muted" style={{ margin: '4px 0 0', fontSize: '0.84rem' }}>
+                  {isIt ? mov.summary_it : mov.summary_en}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Tab 4: Compare two users via URL hash */}
+      {tab === 'compare' && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center' }}>
+            <button type="button" className="oa-btn oa-btn-primary" onClick={handleCopyCompareLink}>
+              {copied
+                ? isIt
+                  ? 'Link copiato ✓'
+                  : 'Link copied ✓'
+                : isIt
+                ? 'Copia link confronto'
+                : 'Copy compare link'}
+            </button>
+            <span className="oa-muted" style={{ fontSize: '0.85rem' }}>
+              {isIt
+                ? 'Condividi l’URL per sovrapporre due profili senza alcun server.'
+                : 'Share this URL to overlay two profiles locally with zero server storage.'}
+            </span>
+          </div>
+
+          {peer && peerCompass ? (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              <div className="oa-mono" style={{ fontSize: '0.8rem', color: 'var(--quiet)' }}>
+                {isIt ? 'Confronto attivo:' : 'Comparing with shared profile:'} ({peer.m}) ·{' '}
+                {isIt ? 'Tu' : 'You'}: ({myCompass.x.toFixed(0)}, {myCompass.y.toFixed(0)}) vs{' '}
+                {isIt ? 'Altro' : 'Peer'}: ({peerCompass.x.toFixed(0)}, {peerCompass.y.toFixed(0)})
+              </div>
+
+              <div className="oa-grid-2">
+                {CORE_AXES_ORDER.map((axis, idx) => {
+                  const mine = positions[idx] ?? 0;
+                  const theirs = peer.p[idx] ?? 0;
+                  const delta = Math.abs(mine - theirs);
+                  const label = isIt ? AXIS_IT[axis].name : axis;
+                  return (
+                    <div
+                      key={axis}
+                      style={{
+                        padding: '0.75rem 0.9rem',
+                        borderRadius: '12px',
+                        background: 'var(--bg-elevated)',
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        fontSize: '0.84rem',
+                      }}
+                    >
+                      <strong>{label}</strong>
+                      <span className="oa-mono">
+                        {mine >= 0 ? `+${mine.toFixed(0)}` : mine.toFixed(0)} vs{' '}
+                        {theirs >= 0 ? `+${theirs.toFixed(0)}` : theirs.toFixed(0)}{' '}
+                        <span style={{ color: 'var(--quiet)' }}>(Δ {delta.toFixed(0)})</span>
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          ) : (
+            <p className="oa-muted" style={{ margin: 0, fontSize: '0.86rem' }}>
+              {isIt
+                ? 'Apri un link di confronto (#compare=...) ricevuto da un’altra persona per confrontare i 6 assi e il compasso.'
+                : 'Open a shared #compare=... link from someone else to compare all 6 axes side by side.'}
+            </p>
+          )}
+        </div>
+      )}
+    </section>
+  );
+}
