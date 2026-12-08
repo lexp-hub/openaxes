@@ -1,0 +1,296 @@
+import coreAxes from '@/data/axes/core_axes.json';
+import systemsData from '@/data/countries/systems.json';
+import movementsData from '@/data/movements/movements.json';
+import {
+  AnchorMatch,
+  AxisDefinition,
+  CORE_AXES_ORDER,
+  CompassPoint,
+  RecalibrationEvent,
+  ResponseRecord,
+  TestMode,
+} from '@/engine/dag/types';
+import {
+  StructuralTrait,
+  computeVectorMatchPct,
+} from '@/engine/math/projection';
+import nodesIt from '@/i18n/nodes_it.json';
+import type { Locale } from '@/i18n/useLocale';
+import { AXIS_IT, RECAL_IT } from '@/i18n/translations';
+
+const NODES_IT = nodesIt as Record<
+  string,
+  { choices?: Record<string, { label?: string }> }
+>;
+
+const AXES = coreAxes as AxisDefinition[];
+
+interface CountrySystem {
+  id: string;
+  name_en: string;
+  name_it: string;
+  system_en: string;
+  system_it: string;
+  vector: Record<string, number>;
+  alignment_en: string;
+  alignment_it: string;
+  friction_en: string;
+  friction_it: string;
+}
+
+interface MovementEntry {
+  id: string;
+  name_en: string;
+  name_it: string;
+  region: string;
+  vector: Record<string, number>;
+  summary_en: string;
+  summary_it: string;
+}
+
+export interface FullReportInput {
+  locale: Locale;
+  mode: TestMode;
+  positions: Float64Array;
+  doubt: Float64Array;
+  coherence: number;
+  compass: CompassPoint;
+  rankedAnchors: AnchorMatch[];
+  traits: StructuralTrait[];
+  responses: ResponseRecord[];
+  recalibrationEvents: RecalibrationEvent[];
+}
+
+/**
+ * Generates a complete, self-contained Markdown report of an OpenAxes session.
+ * Includes Mermaid diagram markup for the reasoning tree, compass coordinates,
+ * 6-axis breakdown, revision grafts, closest thinkers/systems/movements, and
+ * the step-by-step premise log.
+ */
+export function buildFullMarkdownReport(input: FullReportInput): string {
+  const {
+    locale,
+    mode,
+    positions,
+    doubt,
+    coherence,
+    compass,
+    rankedAnchors,
+    traits,
+    responses,
+    recalibrationEvents,
+  } = input;
+
+  const isIt = locale === 'it';
+  const dateStr = new Date().toISOString().slice(0, 10);
+  const topAnchor = rankedAnchors[0];
+
+  const systems = (systemsData as CountrySystem[])
+    .map((sys) => ({
+      sys,
+      ...computeVectorMatchPct(positions, doubt, sys.vector),
+    }))
+    .sort((a, b) => b.fitPct - a.fitPct);
+  const topSystem = systems[0];
+
+  const movements = (movementsData as MovementEntry[])
+    .map((mov) => ({
+      mov,
+      ...computeVectorMatchPct(positions, doubt, mov.vector),
+    }))
+    .sort((a, b) => b.fitPct - a.fitPct);
+  const topMovement = movements[0];
+
+  const lines: string[] = [];
+
+  lines.push(
+    isIt
+      ? `# OpenAxes — Resoconto Epistemico Completo (${dateStr})`
+      : `# OpenAxes — Complete Epistemic Report (${dateStr})`
+  );
+  lines.push('');
+  lines.push(
+    isIt
+      ? `- **Modalità:** \`${mode}\` (${responses.length} nodi completati)`
+      : `- **Evaluation Mode:** \`${mode}\` (${responses.length} nodes completed)`
+  );
+  lines.push(
+    isIt
+      ? `- **Coerenza Complessiva:** ${coherence.toFixed(1)}%`
+      : `- **Aggregate Coherence:** ${coherence.toFixed(1)}%`
+  );
+  lines.push(
+    isIt
+      ? `- **Innesti di Revisione:** ${recalibrationEvents.length}`
+      : `- **Revision Grafts:** ${recalibrationEvents.length}`
+  );
+  lines.push(
+    isIt
+      ? `- **Coordinate Compasso 2D:** X = ${compass.x.toFixed(1)} (${compass.x < 0 ? 'Collettivo' : 'Mercato'}), Y = ${compass.y.toFixed(1)} (${compass.y < 0 ? 'Centralizzato' : 'Distribuito'})`
+      : `- **2D Compass Coordinates:** X = ${compass.x.toFixed(1)} (${compass.x < 0 ? 'Collective' : 'Market'}), Y = ${compass.y.toFixed(1)} (${compass.y < 0 ? 'Centralized' : 'Distributed'})`
+  );
+  lines.push('');
+
+  // Closest Thinkers & System & Movement
+  lines.push(isIt ? '## 1. Affinità Principali' : '## 1. Primary Affinities');
+  lines.push('');
+  if (topAnchor) {
+    lines.push(
+      isIt
+        ? `### Ideologia e Pensatore Più Compatibile: ${topAnchor.anchor.label} (${topAnchor.confidenceScore.toFixed(0)}%)`
+        : `### Closest Ideology & Thinker: ${topAnchor.anchor.label} (${topAnchor.confidenceScore.toFixed(0)}%)`
+    );
+    lines.push(`- **${topAnchor.anchor.thinker_name}** — ${topAnchor.anchor.thinker_role}`);
+    lines.push(`- **${isIt ? 'Scuola' : 'School'}:** ${topAnchor.anchor.school_of_thought}`);
+    lines.push(
+      `- **${isIt ? 'Testi principali' : 'Primary texts'}:** ${topAnchor.anchor.primary_texts.join('; ')}`
+    );
+    lines.push('');
+  }
+
+  if (rankedAnchors.length > 1) {
+    lines.push(isIt ? '**Altre ancore affini:**' : '**Runner-up anchors:**');
+    for (const m of rankedAnchors.slice(1, 4)) {
+      lines.push(
+        `- ${m.anchor.thinker_name} (${m.anchor.label}): **${m.confidenceScore.toFixed(0)}%**`
+      );
+    }
+    lines.push('');
+  }
+
+  if (topSystem) {
+    lines.push(
+      isIt
+        ? `### Sistema Politico / Paese Più Vicino: ${topSystem.sys.name_it} (${topSystem.fitPct.toFixed(0)}%)`
+        : `### Closest Political System / Country: ${topSystem.sys.name_en} (${topSystem.fitPct.toFixed(0)}%)`
+    );
+    lines.push(
+      `- **${isIt ? 'Modello' : 'Model'}:** ${isIt ? topSystem.sys.system_it : topSystem.sys.system_en}`
+    );
+    lines.push(
+      `- **${isIt ? 'Allineamento' : 'Alignment'}:** ${isIt ? topSystem.sys.alignment_it : topSystem.sys.alignment_en}`
+    );
+    lines.push(
+      `- **${isIt ? 'Frizione principale' : 'Key friction'}:** ${isIt ? topSystem.sys.friction_it : topSystem.sys.friction_en}`
+    );
+    lines.push('');
+  }
+
+  if (topMovement) {
+    lines.push(
+      isIt
+        ? `### Movimento Politico Più Vicino: ${topMovement.mov.name_it} (${topMovement.fitPct.toFixed(0)}%)`
+        : `### Closest Political Movement: ${topMovement.mov.name_en} (${topMovement.fitPct.toFixed(0)}%)`
+    );
+    lines.push(
+      `- **${isIt ? 'Ambito' : 'Scope'}:** ${topMovement.mov.region}`
+    );
+    lines.push(
+      `- ${isIt ? topMovement.mov.summary_it : topMovement.mov.summary_en}`
+    );
+    lines.push('');
+  }
+
+  // 6-Axis Table
+  lines.push(
+    isIt
+      ? '## 2. Profilo Dual-State sui 6 Assi (Posizione Pᵢ & Dubbio Epistemico Dᵢ)'
+      : '## 2. Dual-State 6-Axis Profile (Position Pᵢ & Epistemic Doubt Dᵢ)'
+  );
+  lines.push('');
+  lines.push(
+    isIt
+      ? '| Asse | Polo Negativo (-100) | Polo Positivo (+100) | Posizione Pᵢ | Dubbio Dᵢ |'
+      : '| Axis | Negative Pole (-100) | Positive Pole (+100) | Position Pᵢ | Doubt Dᵢ |'
+  );
+  lines.push('| --- | --- | --- | ---: | ---: |');
+  CORE_AXES_ORDER.forEach((axis, idx) => {
+    const def = AXES.find((a) => a.name === axis);
+    const axisName = isIt ? AXIS_IT[axis].name : axis;
+    const negPole = isIt ? AXIS_IT[axis].negative_pole : (def?.negative_pole ?? '-100');
+    const posPole = isIt ? AXIS_IT[axis].positive_pole : (def?.positive_pole ?? '+100');
+    const p = positions[idx] ?? 0;
+    const d = doubt[idx] ?? 100;
+    lines.push(
+      `| ${axisName} | ${negPole} | ${posPole} | ${p >= 0 ? '+' : ''}${p.toFixed(1)} | ${d.toFixed(1)}% |`
+    );
+  });
+  lines.push('');
+
+  // Structural Traits
+  if (traits.length > 0) {
+    lines.push(isIt ? '## 3. Tratti Strutturali' : '## 3. Structural Traits');
+    lines.push('');
+    for (const tr of traits) {
+      const label = isIt ? tr.label_it : tr.label_en;
+      const desc = isIt ? tr.desc_it : tr.desc_en;
+      lines.push(`- **${label}**: ${desc}`);
+    }
+    lines.push('');
+  }
+
+  // Mermaid Reasoning Tree
+  lines.push(
+    isIt
+      ? '## 4. Schema Albero del Ragionamento (Mermaid)'
+      : '## 4. Reasoning Tree Schema (Mermaid)'
+  );
+  lines.push('');
+  lines.push('```mermaid');
+  lines.push('flowchart TD');
+  lines.push('  ROOT(["OpenAxes"])');
+  const graftedSet = new Set(recalibrationEvents.map((e) => e.triggered_by_node));
+  responses.forEach((resp, idx) => {
+    const axisLabel = isIt ? AXIS_IT[resp.category].name : resp.category;
+    const nodeId = `N${idx}`;
+    const safeLabel = `${axisLabel} T${resp.tier}`;
+    lines.push(`  ${nodeId}["${safeLabel}"]`);
+    if (idx === 0 || resp.tier === 1) {
+      lines.push(`  ROOT --> ${nodeId}`);
+    } else {
+      lines.push(`  N${idx - 1} --> ${nodeId}`);
+    }
+    if (graftedSet.has(resp.node_id)) {
+      lines.push(`  style ${nodeId} fill:#F5E6E1,stroke:#9E4B2F,color:#1D2420`);
+    }
+  });
+  lines.push('```');
+  lines.push('');
+
+  // Revision Grafts
+  lines.push(isIt ? '## 5. Innesti di Revisione' : '## 5. Revision Grafts');
+  lines.push('');
+  if (recalibrationEvents.length === 0) {
+    lines.push(
+      isIt
+        ? 'Nessuna contraddizione assiomatica ha attivato un innesto di revisione.'
+        : 'No axiomatic contradictions triggered a revision graft in this session.'
+    );
+  } else {
+    for (const ev of recalibrationEvents) {
+      const desc = isIt ? (RECAL_IT[ev.rule_id] ?? ev.description) : ev.description;
+      lines.push(`- **${ev.rule_id}** (${ev.triggered_by_node}): ${desc}`);
+    }
+  }
+  lines.push('');
+
+  // Step-by-step Log
+  lines.push(
+    isIt
+      ? '## 6. Registro Cronologico delle Premesse'
+      : '## 6. Step-by-Step Reasoning Log'
+  );
+  lines.push('');
+  responses.forEach((resp, idx) => {
+    const axisName = isIt ? AXIS_IT[resp.category].name : resp.category;
+    const choiceText = isIt
+      ? (NODES_IT[resp.node_id]?.choices?.[resp.choice_id]?.label ?? resp.choice_label)
+      : resp.choice_label;
+    lines.push(
+      `${idx + 1}. **[${axisName} · Tier ${resp.tier}]** \`${resp.node_id}\` → *${choiceText}*`
+    );
+  });
+  lines.push('');
+
+  return lines.join('\n');
+}

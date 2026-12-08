@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import Link from 'next/link';
 import { CompassProjection } from '@/components/canvas/CompassProjection';
 import { ExploreAffinities } from '@/components/canvas/ExploreAffinities';
@@ -16,6 +17,7 @@ import {
   rankTheoreticalAnchors,
 } from '@/engine/math/projection';
 import { vectorToRecord } from '@/engine/math/vector';
+import { buildFullMarkdownReport } from '@/engine/exportReport';
 import { useOpenAxesStore } from '@/engine/state/store';
 import { RECAL_IT, UI_COPY } from '@/i18n/translations';
 import { useLocaleStore } from '@/i18n/useLocale';
@@ -33,7 +35,12 @@ export default function ResultsPage() {
     responses,
     recalibrationEvents,
     resetSession,
+    hydrateCheckpoint,
   } = useOpenAxesStore();
+
+  useEffect(() => {
+    hydrateCheckpoint();
+  }, [hydrateCheckpoint]);
 
   const rankedAnchors = rankTheoreticalAnchors(positions, doubt, ANCHORS);
   const meanDoubt = computeAggregateMeanDoubt(doubt);
@@ -79,6 +86,28 @@ export default function ResultsPage() {
     URL.revokeObjectURL(url);
   };
 
+  const handleExportReport = () => {
+    const markdown = buildFullMarkdownReport({
+      locale,
+      mode,
+      positions,
+      doubt,
+      coherence,
+      compass,
+      rankedAnchors,
+      traits,
+      responses,
+      recalibrationEvents,
+    });
+    const blob = new Blob([markdown], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `openaxes-${mode}-report.md`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
   return (
     <Shell>
       <div
@@ -106,6 +135,9 @@ export default function ResultsPage() {
         </div>
 
         <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+          <button type="button" className="oa-btn oa-btn-secondary" onClick={handleExportReport}>
+            {t.exportReport}
+          </button>
           <button type="button" className="oa-btn oa-btn-secondary" onClick={handleExportJson}>
             {t.exportJson}
           </button>

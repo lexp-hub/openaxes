@@ -216,5 +216,79 @@
       "Economy": -60.0
     },
     "euclidean_threshold": 34.0
+  },
+  {
+    "anchor_id": "MUTUALISM",
+    "label": "Proudhonian Mutualism",
+    "school_of_thought": "Stateless Cooperative Markets",
+    "thinker_name": "Pierre-Joseph Proudhon",
+    "thinker_role": "Philosopher & Mutualist Theorist",
+    "primary_texts": [
+      "Proudhon, P.-J. (1840). What Is Property?",
+      "Carson, K. (2007). Studies in Mutualist Political Economy."
+    ],
+    "target_vector": {
+      "Sovereignty": 85.0,
+      "Economy": -25.0,
+      "Culture": 45.0,
+      "Justice": 65.0
+    },
+    "euclidean_threshold": 32.0
+  },
+  {
+    "anchor_id": "GEOLIB",
+    "label": "Georgism / Geolibertarianism",
+    "school_of_thought": "Land Value & Free Exchange",
+    "thinker_name": "Henry George",
+    "thinker_role": "Political Economist",
+    "primary_texts": [
+      "George, H. (1879). Progress and Poverty.",
+      "Tideman, N. (2006). Collective Decisions and Voting."
+    ],
+    "target_vector": {
+      "Sovereignty": 35.0,
+      "Economy": 22.0,
+      "Ecology": 45.0,
+      "Progress": 35.0
+    },
+    "euclidean_threshold": 32.0
+  },
+  {
+    "anchor_id": "SOC_DEM",
+    "label": "Nordic Social Democracy",
+    "school_of_thought": "Universal Welfare & Collective Bargaining",
+    "thinker_name": "Olof Palme",
+    "thinker_role": "Statesman & Social Democrat",
+    "primary_texts": [
+      "Esping-Andersen, G. (1990). The Three Worlds of Welfare Capitalism.",
+      "Palme, O. (1982). Democratic Socialism."
+    ],
+    "target_vector": {
+      "Sovereignty": -35.0,
+      "Economy": -42.0,
+      "Culture": 60.0,
+      "Ecology": 45.0,
+      "Justice": 40.0
+    },
+    "euclidean_threshold": 30.0
+  },
+  {
+    "anchor_id": "PRAG_DEM",
+    "label": "Pragmatic Democratic Experimentalism",
+    "school_of_thought": "Civic Inquiry & Institutional Learning",
+    "thinker_name": "John Dewey",
+    "thinker_role": "Philosopher & Educator",
+    "primary_texts": [
+      "Dewey, J. (1927). The Public and Its Problems.",
+      "Unger, R. M. (1998). Democracy Realized."
+    ],
+    "target_vector": {
+      "Sovereignty": 30.0,
+      "Economy": -20.0,
+      "Culture": 55.0,
+      "Progress": 45.0,
+      "Justice": 45.0
+    },
+    "euclidean_threshold": 30.0
   }
 ]

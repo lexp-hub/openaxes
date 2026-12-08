@@ -12,6 +12,8 @@ export const UI_COPY: Record<
       subtitle: string;
       startBtn: string;
       axesBtn: string;
+      resumeBtn: string;
+      resumeBanner: string;
     };
     portrait: {
       titleStart: string;
@@ -72,6 +74,7 @@ export const UI_COPY: Record<
       coherence: string;
       grafts: string;
       exportJson: string;
+      exportReport: string;
       newEval: string;
       exportPng: string;
       shareTitle: string;
@@ -109,6 +112,8 @@ export const UI_COPY: Record<
         'Choose between competing lines of reasoning across six axes. Your answers grow a branching tree of follow-up questions and project your political profile.',
       startBtn: 'Start →',
       axesBtn: 'See the 6 axes',
+      resumeBtn: 'Continue interrupted test',
+      resumeBanner: 'Saved checkpoint found',
     },
     portrait: {
       titleStart: 'A complete portrait of your ',
@@ -197,6 +202,7 @@ export const UI_COPY: Record<
       coherence: 'Coherence',
       grafts: 'Revision Grafts',
       exportJson: 'Export JSON',
+      exportReport: 'Export Full Report (.md)',
       newEval: 'New Evaluation',
       exportPng: 'Export PNG Image ↓',
       shareTitle: 'Shareable Result Card',
@@ -233,6 +239,8 @@ export const UI_COPY: Record<
         'Scegli tra linee di ragionamento diverse su sei assi. Le tue risposte fanno crescere un albero di domande successive e proiettano il tuo profilo politico.',
       startBtn: 'Inizia →',
       axesBtn: 'Vedi i 6 assi',
+      resumeBtn: 'Continua test in sospeso',
+      resumeBanner: 'Checkpoint salvato trovato',
     },
     portrait: {
       titleStart: 'Un ritratto completo delle tue ',
@@ -321,6 +329,7 @@ export const UI_COPY: Record<
       coherence: 'Coerenza',
       grafts: 'Innesti di revisione',
       exportJson: 'Esporta JSON',
+      exportReport: 'Esporta Resoconto (.md)',
       newEval: 'Nuova valutazione',
       exportPng: 'Esporta Immagine PNG ↓',
       shareTitle: 'Card Risultato Condivisibile',

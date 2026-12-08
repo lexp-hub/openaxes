@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { ShareResultCard } from '@/components/canvas/ShareResultCard';
@@ -23,11 +24,22 @@ const SAMPLE_ANCHORS = rankTheoreticalAnchors(SAMPLE_POSITIONS, SAMPLE_DOUBT, AN
 export default function HomePage() {
   const router = useRouter();
   const startSession = useOpenAxesStore((s) => s.startSession);
+  const hydrateCheckpoint = useOpenAxesStore((s) => s.hydrateCheckpoint);
+  const status = useOpenAxesStore((s) => s.status);
+  const mode = useOpenAxesStore((s) => s.mode);
+  const visitedNodeIds = useOpenAxesStore((s) => s.visitedNodeIds);
   const locale = useLocaleStore((s) => s.locale);
   const t = UI_COPY[locale];
 
-  const handleLaunch = (mode: TestMode) => {
-    startSession(mode);
+  useEffect(() => {
+    hydrateCheckpoint();
+  }, [hydrateCheckpoint]);
+
+  const hasInterruptedTest = status === 'in_progress' && visitedNodeIds.length > 0;
+  const totalTarget = MODE_CONFIGS[mode].targetNodes;
+
+  const handleLaunch = (targetMode: TestMode) => {
+    startSession(targetMode);
     void router.push('/evaluate');
   };
 
@@ -63,9 +75,22 @@ export default function HomePage() {
           </p>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
+            {hasInterruptedTest && (
+              <Link
+                href="/evaluate"
+                className="oa-btn oa-btn-primary"
+                style={{
+                  background: '#9E4B2F',
+                  borderColor: '#9E4B2F',
+                  color: '#FFFFFF',
+                }}
+              >
+                {t.hero.resumeBtn} ({visitedNodeIds.length}/{totalTarget}) →
+              </Link>
+            )}
             <button
               type="button"
-              className="oa-btn oa-btn-primary"
+              className={hasInterruptedTest ? 'oa-btn oa-btn-secondary' : 'oa-btn oa-btn-primary'}
               onClick={() => handleLaunch('bodhi')}
             >
               {t.hero.startBtn}

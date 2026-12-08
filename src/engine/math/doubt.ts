@@ -1,3 +1,14 @@
+/**
+ * @fileoverview Epistemic Doubt Vector (D_i) Math
+ *
+ * Every axis starts at 100% epistemic doubt (completely unmeasured).
+ * As the user selects premises, doubt decays proportionally to the strength of
+ * each impact (`effectiveDecay * strength`). However, if a new choice pushes
+ * an axis in the opposite direction of the user's established position, a
+ * contradiction penalty raises doubt back up, reflecting unresolved tension.
+ *
+ * Coherence (%) shown in the UI is simply `100 - mean(D_i)`.
+ */
 import { RecalibrationTargetUpdate, VectorImpact } from '../dag/types';
 import { AXIS_COUNT, AXIS_INDEX_MAP, clamp, cloneVector } from './vector';
 

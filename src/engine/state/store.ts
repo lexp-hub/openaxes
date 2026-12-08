@@ -37,6 +37,74 @@ const NODE_DATASETS: Record<TestMode, QuestionNode[]> = {
 
 const RULES = recalibrationRules as RecalibrationRule[];
 
+/** LocalStorage key used to persist in-progress and completed test checkpoints client-side. */
+export const CHECKPOINT_STORAGE_KEY = 'openaxes_checkpoint_v1';
+
+interface SerializedCheckpoint {
+  version: 1;
+  mode: TestMode;
+  status: 'idle' | 'in_progress' | 'completed';
+  positions: number[];
+  doubt: number[];
+  currentNodeId?: string;
+  visitedNodeIds: string[];
+  branchQueue: string[];
+  responses: ResponseRecord[];
+  recalibrationEvents: RecalibrationEvent[];
+  appliedRuleIds: string[];
+  updatedAt: number;
+}
+
+function saveCheckpoint(payload: SerializedCheckpoint): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(CHECKPOINT_STORAGE_KEY, JSON.stringify(payload));
+  } catch {
+    // Ignore storage quota or private-browsing write errors
+  }
+}
+
+function loadCheckpoint(): SerializedCheckpoint | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = window.localStorage.getItem(CHECKPOINT_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as SerializedCheckpoint;
+    if (
+      parsed &&
+      parsed.version === 1 &&
+      Array.isArray(parsed.positions) &&
+      Array.isArray(parsed.doubt) &&
+      (parsed.mode === 'bodhi' || parsed.mode === 'irminsul' || parsed.mode === 'yggdrasil')
+    ) {
+      return parsed;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+function clearCheckpoint(): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.removeItem(CHECKPOINT_STORAGE_KEY);
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+/**
+ * Central state container for an OpenAxes evaluation session.
+ *
+ * OpenAxes models political reasoning as a Directed Acyclic Graph (DAG) rather than
+ * a flat Likert survey:
+ * 1. `positions` (Float64Array[6]): Signed ideological coordinates P_i in [-100, +100].
+ * 2. `doubt` (Float64Array[6]): Epistemic uncertainty D_i in [0, 1] per axis.
+ * 3. `branchQueue`: Priority stack of follow-up Tier 2/3 nodes unlocked by the user's premises.
+ * 4. `recalibrationEvents`: Retroactive "revision grafts" triggered when a deep answer
+ *    contradicts or refines an earlier premise.
+ */
 export interface OpenAxesState {
   mode: TestMode;
   status: 'idle' | 'in_progress' | 'completed';
@@ -50,10 +118,16 @@ export interface OpenAxesState {
   recalibrationEvents: RecalibrationEvent[];
   appliedRuleIds: string[];
   lastTransitionMs: number;
+  hasHydratedCheckpoint: boolean;
 
+  /** Starts a fresh session for `mode`, overwriting any previous checkpoint. */
   startSession: (mode: TestMode) => void;
+  /** Records a choice, updates dual-state vectors, advances the DAG, and saves a checkpoint. */
   submitChoice: (choiceId: string) => void;
+  /** Resets the active session and clears local checkpoint storage. */
   resetSession: () => void;
+  /** Restores a previously saved checkpoint from localStorage (client-side only). */
+  hydrateCheckpoint: () => boolean;
 }
 
 function getInitialDag(mode: TestMode): DagIndex {
@@ -73,6 +147,7 @@ export const useOpenAxesStore = create<OpenAxesState>((set, get) => ({
   recalibrationEvents: [],
   appliedRuleIds: [],
   lastTransitionMs: 0,
+  hasHydratedCheckpoint: false,
 
   startSession: (mode) => {
     const config = MODE_CONFIGS[mode];
@@ -85,11 +160,32 @@ export const useOpenAxesStore = create<OpenAxesState>((set, get) => ({
       config.targetNodes
     );
 
+    const nextPositions = createPositionVector();
+    const nextDoubt = createDoubtVector();
+    const nextStatus = nextNodeId ? 'in_progress' : 'completed';
+
+    // Starting a new test immediately supersedes any previous test or checkpoint.
+    clearCheckpoint();
+    saveCheckpoint({
+      version: 1,
+      mode,
+      status: nextStatus,
+      positions: Array.from(nextPositions),
+      doubt: Array.from(nextDoubt),
+      currentNodeId: nextNodeId,
+      visitedNodeIds: [],
+      branchQueue: [],
+      responses: [],
+      recalibrationEvents: [],
+      appliedRuleIds: [],
+      updatedAt: Date.now(),
+    });
+
     set({
       mode,
-      status: nextNodeId ? 'in_progress' : 'completed',
-      positions: createPositionVector(),
-      doubt: createDoubtVector(),
+      status: nextStatus,
+      positions: nextPositions,
+      doubt: nextDoubt,
       dag,
       currentNodeId: nextNodeId,
       visitedNodeIds: [],
@@ -98,6 +194,7 @@ export const useOpenAxesStore = create<OpenAxesState>((set, get) => ({
       recalibrationEvents: [],
       appliedRuleIds: [],
       lastTransitionMs: 0,
+      hasHydratedCheckpoint: true,
     });
   },
 
@@ -187,23 +284,42 @@ export const useOpenAxesStore = create<OpenAxesState>((set, get) => ({
     }
 
     const t1 = typeof performance !== 'undefined' ? performance.now() : Date.now();
+    const nextVisitedArr = Array.from(nextVisited);
+    const nextAppliedArr = Array.from(appliedSet);
+    const nextStatus = isCompleted ? 'completed' : 'in_progress';
+
+    saveCheckpoint({
+      version: 1,
+      mode: state.mode,
+      status: nextStatus,
+      positions: Array.from(nextPositions),
+      doubt: Array.from(nextDoubt),
+      currentNodeId: nextNodeId,
+      visitedNodeIds: nextVisitedArr,
+      branchQueue: remainingBranchQueue,
+      responses: nextResponses,
+      recalibrationEvents: nextRecalEvents,
+      appliedRuleIds: nextAppliedArr,
+      updatedAt: Date.now(),
+    });
 
     set({
       positions: nextPositions,
       doubt: nextDoubt,
       currentNodeId: nextNodeId,
-      visitedNodeIds: Array.from(nextVisited),
+      visitedNodeIds: nextVisitedArr,
       branchQueue: remainingBranchQueue,
       responses: nextResponses,
       recalibrationEvents: nextRecalEvents,
-      appliedRuleIds: Array.from(appliedSet),
-      status: isCompleted ? 'completed' : 'in_progress',
+      appliedRuleIds: nextAppliedArr,
+      status: nextStatus,
       lastTransitionMs: Math.max(0, t1 - t0),
     });
   },
 
   resetSession: () => {
     const mode = get().mode;
+    clearCheckpoint();
     set({
       status: 'idle',
       positions: createPositionVector(),
@@ -216,6 +332,40 @@ export const useOpenAxesStore = create<OpenAxesState>((set, get) => ({
       recalibrationEvents: [],
       appliedRuleIds: [],
       lastTransitionMs: 0,
+      hasHydratedCheckpoint: true,
     });
+  },
+
+  hydrateCheckpoint: () => {
+    const state = get();
+    // If a live session is already active in memory, don't overwrite it.
+    if (state.status !== 'idle' && state.responses.length > 0) {
+      if (!state.hasHydratedCheckpoint) set({ hasHydratedCheckpoint: true });
+      return true;
+    }
+
+    const saved = loadCheckpoint();
+    if (!saved) {
+      set({ hasHydratedCheckpoint: true });
+      return false;
+    }
+
+    const dag = getInitialDag(saved.mode);
+    set({
+      mode: saved.mode,
+      status: saved.status,
+      positions: new Float64Array(saved.positions),
+      doubt: new Float64Array(saved.doubt),
+      dag,
+      currentNodeId: saved.currentNodeId,
+      visitedNodeIds: saved.visitedNodeIds,
+      branchQueue: saved.branchQueue,
+      responses: saved.responses,
+      recalibrationEvents: saved.recalibrationEvents,
+      appliedRuleIds: saved.appliedRuleIds,
+      lastTransitionMs: 0,
+      hasHydratedCheckpoint: true,
+    });
+    return true;
   },
 }));

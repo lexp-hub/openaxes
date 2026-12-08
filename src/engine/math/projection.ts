@@ -1,3 +1,18 @@
+/**
+ * @fileoverview Downstream Projections: 2D Compass, Thinker Anchors, & Traits
+ *
+ * All downstream comparisons (2D orthogonal compass, historical thinkers,
+ * country systems, and political movements) are pure functions of the final
+ * dual-state vectors (positions P_i, doubt D_i).
+ *
+ * Key design principle:
+ *   - Axes with lower epistemic doubt (higher confidence) carry greater weight
+ *     when computing Euclidean similarity against theoretical anchors, countries,
+ *     and movements (`1 / (1 + doubt/100)`).
+ *   - The 2D Compass follows standard political-compass orientation:
+ *       X < 0: Collective / Commons    |  X > 0: Market / Individual
+ *       Y < 0: Centralized / Authority |  Y > 0: Distributed / Autonomy
+ */
 import {
   AnchorMatch,
   CORE_AXES_ORDER,

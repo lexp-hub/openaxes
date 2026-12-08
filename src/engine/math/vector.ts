@@ -1,3 +1,19 @@
+/**
+ * @fileoverview 6-Axis Ideological Position Vector Math
+ *
+ * OpenAxes represents a respondent's political philosophy as a signed 6-dimensional
+ * coordinate vector P ∈ [-100, +100]^6 over:
+ *   [Sovereignty, Economy, Culture, Progress, Ecology, Justice]
+ *
+ * Unlike flat Likert surveys that sum every item equally, OpenAxes weights each
+ * premise impact by its DAG depth (`getDepthWeight`):
+ *   - Tier 1 (Root Axioms): 1.0x
+ *   - Tier 2 (Thematic Branches): 1.15x
+ *   - Tier 3 (Deep Edge Cases): 1.30x
+ *
+ * This ensures that concrete trade-offs and edge cases carry slightly higher
+ * epistemic weight than abstract opening statements.
+ */
 import {
   AxisName,
   CORE_AXES_ORDER,

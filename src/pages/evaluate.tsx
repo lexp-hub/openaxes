@@ -27,7 +27,12 @@ export default function EvaluatePage() {
     recalibrationEvents,
     startSession,
     submitChoice,
+    hydrateCheckpoint,
   } = useOpenAxesStore();
+
+  useEffect(() => {
+    hydrateCheckpoint();
+  }, [hydrateCheckpoint]);
 
   useEffect(() => {
     if (status === 'completed') {

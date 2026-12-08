@@ -97,5 +97,41 @@
     "summary_en": "Free markets for labor and enterprise paired with 100% land-value capture.",
     "summary_it": "Mercato libero per lavoro e impresa unito alla cattura della rendita fondiaria.",
     "vector": { "Sovereignty": 25, "Economy": 15, "Culture": 30, "Progress": 35, "Ecology": 45, "Justice": 35 }
+  },
+  {
+    "id": "eu_christian_dem",
+    "region": "europe",
+    "name_en": "European Christian Democracy (Social Market)",
+    "name_it": "Democrazia Cristiana Europea (Economia Sociale di Mercato)",
+    "summary_en": "Subsidiarity, family/community institutions, and a regulated social market economy.",
+    "summary_it": "Sussidiarietà, corpi intermedi ed economia sociale di mercato.",
+    "vector": { "Sovereignty": -15, "Economy": 25, "Culture": -45, "Progress": -15, "Ecology": 20, "Justice": -15 }
+  },
+  {
+    "id": "global_pirate",
+    "region": "global",
+    "name_en": "Pirate Party / Digital Commons Movement",
+    "name_it": "Movimento Pirata / Beni Comuni Digitali",
+    "summary_en": "Open-source governance, copyright reform, liquid democracy, and privacy rights.",
+    "summary_it": "Governance open-source, riforma del copyright, democrazia liquida e privacy.",
+    "vector": { "Sovereignty": 60, "Economy": -20, "Culture": 65, "Progress": 75, "Ecology": 40, "Justice": 55 }
+  },
+  {
+    "id": "it_municipalismo",
+    "region": "europe",
+    "name_en": "Italian Neo-Municipalism & Civic Commons",
+    "name_it": "Neo-Municipalismo Italiano & Beni Comuni",
+    "summary_en": "Public water, urban civic spaces, and participatory municipal budgets.",
+    "summary_it": "Acqua pubblica, spazi civici urbani e bilanci partecipativi comunali.",
+    "vector": { "Sovereignty": 65, "Economy": -55, "Culture": 55, "Progress": 15, "Ecology": 65, "Justice": 60 }
+  },
+  {
+    "id": "hist_mutualism",
+    "region": "historical",
+    "name_en": "Proudhonian Mutualism (1840s)",
+    "name_it": "Mutualismo Proudhoniano (1840)",
+    "summary_en": "Freed markets without capitalist rent or state monopoly, built on worker credit unions.",
+    "summary_it": "Mercati liberi da rendita e monopolio statale, basati su banche del popolo.",
+    "vector": { "Sovereignty": 82, "Economy": -25, "Culture": 45, "Progress": 15, "Ecology": 25, "Justice": 65 }
   }
 ]

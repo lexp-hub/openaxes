@@ -142,5 +142,77 @@
     "alignment_it": "Mandato imperativo, fine della polizia permanente e cooperative operaie.",
     "friction_en": "Short-lived wartime municipalism.",
     "friction_it": "Esperienza municipale breve in contesto d’assedio."
+  },
+  {
+    "id": "mondragon",
+    "name_en": "Mondragon Federation (Basque)",
+    "name_it": "Federazione Mondragón (Paesi Baschi)",
+    "system_en": "Federated worker-owned cooperative industrial network",
+    "system_it": "Rete industriale federata di cooperative di lavoratori",
+    "vector": { "Sovereignty": 60, "Economy": -48, "Culture": 15, "Progress": 28, "Ecology": 35, "Justice": 55 },
+    "alignment_en": "Democratic workplace governance, capped pay ratios, and federated mutual credit.",
+    "alignment_it": "Governance democratica nei luoghi di lavoro, forbice salariale limitata e credito mutualistico.",
+    "friction_en": "Competitive pressure within global capitalist supply chains.",
+    "friction_it": "Pressione competitiva nelle catene globali di mercato."
+  },
+  {
+    "id": "china_state_cap",
+    "name_en": "Chinese State-Capitalist Model",
+    "name_it": "Modello Statale-Capitalista Cinese",
+    "system_en": "Centralized party-state industrial planning with market zones",
+    "system_it": "Pianificazione industriale centralizzata con zone di mercato",
+    "vector": { "Sovereignty": -92, "Economy": -25, "Culture": -45, "Progress": 78, "Ecology": -40, "Justice": -80 },
+    "alignment_en": "Long-horizon infrastructure mobilization, industrial policy, and sovereign technological scale.",
+    "alignment_it": "Mobilitazione infrastrutturale di lungo periodo, politica industriale e scala tecnologica.",
+    "friction_en": "Strict political centralization, surveillance apparatus, and suppressed civil dissent.",
+    "friction_it": "Forte centralizzazione politica, apparato di controllo e dissenso limitato."
+  },
+  {
+    "id": "venetian_republic",
+    "name_en": "Venetian Maritime Republic",
+    "name_it": "Serenissima Repubblica di Venezia",
+    "system_en": "Mixed aristocratic-mercantile maritime republic",
+    "system_it": "Repubblica marittima mista mercantile e istituzionale",
+    "vector": { "Sovereignty": -35, "Economy": 62, "Culture": -55, "Progress": 10, "Ecology": -15, "Justice": -50 },
+    "alignment_en": "Institutional checks against personal tyranny, maritime trade law, and civic continuity.",
+    "alignment_it": "Contrappesi istituzionali contro la tirannia personale, diritto commerciale e stabilità civica.",
+    "friction_en": "Oligarchic franchise restriction and rigid class stratification.",
+    "friction_it": "Accesso oligarchico alle cariche e rigida stratificazione sociale."
+  },
+  {
+    "id": "french_etatism",
+    "name_en": "French Republican Dirigisme",
+    "name_it": "Dirigismo Repubblicano Francese",
+    "system_en": "Unitary secular republic with strategic state industry",
+    "system_it": "Repubblica unitaria laica con industria strategica pubblica",
+    "vector": { "Sovereignty": -68, "Economy": -30, "Culture": 20, "Progress": 45, "Ecology": 20, "Justice": -15 },
+    "alignment_en": "Civic universalism (laïcité), public nuclear/rail infrastructure, and strong labor protections.",
+    "alignment_it": "Universalismo civico (laïcité), infrastrutture pubbliche strategiche e tutele del lavoro.",
+    "friction_en": "Centralized Parisian bureaucracy and tension with regional autonomy.",
+    "friction_it": "Burocrazia centralizzata e tensione con le autonomie regionali."
+  },
+  {
+    "id": "san_marino",
+    "name_en": "Republic of San Marino",
+    "name_it": "Repubblica di San Marino",
+    "system_en": "Microstate dual-captaincy constitutional republic",
+    "system_it": "Repubblica costituzionale microstatale a doppia reggenza",
+    "vector": { "Sovereignty": 55, "Economy": 35, "Culture": -35, "Progress": 5, "Ecology": 25, "Justice": 10 },
+    "alignment_en": "Six-month rotating executive dual-regency, direct local accountability, and civic neutrality.",
+    "alignment_it": "Reggenza bicefala semestrale, responsabilità diretta verso la comunità e neutralità civica.",
+    "friction_en": "Small-scale economy dependent on surrounding EU customs frameworks.",
+    "friction_it": "Scala economica ridotta e dipendenza dal contesto doganale europeo."
+  },
+  {
+    "id": "japan_developmental",
+    "name_en": "Japanese Developmental Conservatism",
+    "name_it": "Conservatorismo Sviluppista Giapponese",
+    "system_en": "Coordinated parliamentary state with high social cohesion",
+    "system_it": "Stato parlamentare coordinato ad alta coesione sociale",
+    "vector": { "Sovereignty": -40, "Economy": 28, "Culture": -62, "Progress": 65, "Ecology": 10, "Justice": -45 },
+    "alignment_en": "High-trust civic order, long-term industrial coordination, and advanced public transit.",
+    "alignment_it": "Ordine civico ad alta fiducia, coordinamento industriale e trasporti pubblici avanzati.",
+    "friction_en": "Cultural conformity pressure, low immigration openness, and punitive criminal conviction rates.",
+    "friction_it": "Forte pressione al conformismo, bassa apertura migratoria e sistema penale severo."
   }
 ]

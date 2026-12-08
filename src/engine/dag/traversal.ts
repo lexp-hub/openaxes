@@ -1,3 +1,16 @@
+/**
+ * @fileoverview DAG Traversal & Retroactive Recalibration Engine
+ *
+ * OpenAxes evaluates reasoning as a Directed Acyclic Graph (DAG):
+ *   1. `selectNextNodeId`: Prioritizes follow-up nodes pushed onto `branchQueue`
+ *      by the user's previous choice (`choice.next_node_id`) before falling back
+ *      to unvisited nodes in `baseQueue`.
+ *   2. `evaluateRecalibrations`: Inspects the cumulative response history against
+ *      `recalibrations.json`. When a deeper answer exposes a practical tension
+ *      with an earlier premise (e.g. defending market property via centralized
+ *      policing), it emits a `RecalibrationEvent` ("revision graft") that
+ *      adjusts the affected axis position and increases epistemic doubt.
+ */
 import {
   ModeConfig,
   PremiseChoice,

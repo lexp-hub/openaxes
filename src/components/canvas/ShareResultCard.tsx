@@ -1,16 +1,33 @@
 import { useEffect, useRef, useState } from 'react';
 import coreAxes from '@/data/axes/core_axes.json';
+import systemsData from '@/data/countries/systems.json';
+import movementsData from '@/data/movements/movements.json';
 import {
   AnchorMatch,
   AxisDefinition,
+  AxisName,
   CORE_AXES_ORDER,
   RecalibrationEvent,
   ResponseRecord,
 } from '@/engine/dag/types';
 import { computeAggregateMeanDoubt } from '@/engine/math/doubt';
-import { projectToCompass } from '@/engine/math/projection';
+import { computeVectorMatchPct, projectToCompass } from '@/engine/math/projection';
 import { AXIS_IT, UI_COPY } from '@/i18n/translations';
 import { useLocaleStore } from '@/i18n/useLocale';
+
+interface CountrySystem {
+  id: string;
+  name_en: string;
+  name_it: string;
+  vector: Partial<Record<AxisName, number>>;
+}
+
+interface MovementEntry {
+  id: string;
+  name_en: string;
+  name_it: string;
+  vector: Partial<Record<AxisName, number>>;
+}
 
 interface ShareResultCardProps {
   modeLabel: string;
@@ -26,7 +43,8 @@ interface ShareResultCardProps {
 const AXES_DEF = new Map<string, AxisDefinition>(
   (coreAxes as AxisDefinition[]).map((a) => [a.name, a])
 );
-
+const SYSTEMS = systemsData as CountrySystem[];
+const MOVEMENTS = movementsData as MovementEntry[];
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
 function drawRoundedRect(
@@ -50,6 +68,88 @@ function drawRoundedRect(
   ctx.closePath();
 }
 
+/**
+ * Draws a crisp 14x14 vector glyph next to each of the 6 axes on the exportable PNG card.
+ */
+function drawAxisVectorIcon(
+  ctx: CanvasRenderingContext2D,
+  axis: AxisName,
+  cx: number,
+  cy: number,
+  color: string
+) {
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color;
+  ctx.lineWidth = 1.5;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  switch (axis) {
+    case 'Sovereignty':
+      // Crown / node triangle
+      ctx.beginPath();
+      ctx.moveTo(cx - 5, cy + 4);
+      ctx.lineTo(cx - 5, cy - 2);
+      ctx.lineTo(cx, cy + 1);
+      ctx.lineTo(cx + 5, cy - 2);
+      ctx.lineTo(cx + 5, cy + 4);
+      ctx.closePath();
+      ctx.stroke();
+      break;
+    case 'Economy':
+      // Balance / coin circle
+      ctx.beginPath();
+      ctx.arc(cx, cy, 5.5, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - 3);
+      ctx.lineTo(cx, cy + 3);
+      ctx.stroke();
+      break;
+    case 'Culture':
+      // Intersecting rings
+      ctx.beginPath();
+      ctx.arc(cx - 2.2, cy, 4, 0, Math.PI * 2);
+      ctx.arc(cx + 2.2, cy, 4, 0, Math.PI * 2);
+      ctx.stroke();
+      break;
+    case 'Progress':
+      // Upward spark / arrow
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - 6);
+      ctx.lineTo(cx + 4, cy);
+      ctx.lineTo(cx + 1, cy);
+      ctx.lineTo(cx + 1, cy + 6);
+      ctx.lineTo(cx - 1, cy + 6);
+      ctx.lineTo(cx - 1, cy);
+      ctx.lineTo(cx - 4, cy);
+      ctx.closePath();
+      ctx.stroke();
+      break;
+    case 'Ecology':
+      // Leaf silhouette
+      ctx.beginPath();
+      ctx.moveTo(cx - 4, cy + 4);
+      ctx.quadraticCurveTo(cx - 4, cy - 5, cx + 5, cy - 5);
+      ctx.quadraticCurveTo(cx + 5, cy + 4, cx - 4, cy + 4);
+      ctx.stroke();
+      break;
+    case 'Justice':
+      // Scales beam
+      ctx.beginPath();
+      ctx.moveTo(cx - 5.5, cy - 2);
+      ctx.lineTo(cx + 5.5, cy - 2);
+      ctx.moveTo(cx, cy - 5);
+      ctx.lineTo(cx, cy + 5);
+      ctx.moveTo(cx - 3, cy + 5);
+      ctx.lineTo(cx + 3, cy + 5);
+      ctx.stroke();
+      break;
+  }
+  ctx.restore();
+}
+
 export function ShareResultCard({
   modeLabel,
   positions,
@@ -70,6 +170,16 @@ export function ShareResultCard({
   const coherence = Math.max(0, 100 - meanDoubt);
   const compass = projectToCompass(positions);
 
+  const topSystem = SYSTEMS.map((s) => ({
+    ...s,
+    ...computeVectorMatchPct(positions, doubt, s.vector),
+  })).sort((a, b) => a.distance - b.distance)[0];
+
+  const topMovement = MOVEMENTS.map((m) => ({
+    ...m,
+    ...computeVectorMatchPct(positions, doubt, m.vector),
+  })).sort((a, b) => a.distance - b.distance)[0];
+
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas || !top) return;
@@ -77,7 +187,7 @@ export function ShareResultCard({
     if (!ctx) return;
 
     const W = 840;
-    const H = 1120;
+    const H = 1140;
     canvas.width = W;
     canvas.height = H;
 
@@ -85,6 +195,9 @@ export function ShareResultCard({
 
     const renderCard = (portrait: HTMLImageElement | null) => {
       if (cancelled) return;
+      const isIt = locale === 'it';
+      const SOFT_SANS =
+        '"Montserrat", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
 
       // Solid background color per compass quadrant (flat, no gradient)
       const cardBg =
@@ -105,8 +218,6 @@ export function ShareResultCard({
       drawRoundedRect(ctx, 1, 1, W - 2, H - 2, 27);
       ctx.stroke();
 
-      const SOFT_SANS = '"Montserrat", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-
       // Header
       ctx.fillStyle = '#D3D8D1';
       ctx.font = `700 20px ${SOFT_SANS}`;
@@ -116,7 +227,11 @@ export function ShareResultCard({
       ctx.fillStyle = '#9FA59D';
       ctx.font = '13px ui-monospace, monospace';
       ctx.textAlign = 'right';
-      ctx.fillText(`MY RESULT · ${modeLabel.toUpperCase()}`, W - 48, 54);
+      ctx.fillText(
+        `${isIt ? 'RISULTATO' : 'MY RESULT'} · ${modeLabel.toUpperCase()}`,
+        W - 48,
+        54
+      );
 
       // Ideology Title
       ctx.textAlign = 'left';
@@ -128,11 +243,11 @@ export function ShareResultCard({
       ctx.font = `700 38px ${SOFT_SANS}`;
       ctx.fillText(top.anchor.label, 48, 148);
 
-      // Left column: Portrait + Thinker + Top 3
+      // Left column: Portrait + Thinker + Top 3 + Closest Country/Movement
       const lx = 48;
       const ly = 180;
       const pw = 310;
-      const ph = 350;
+      const ph = 330;
 
       ctx.save();
       drawRoundedRect(ctx, lx, ly, pw, ph, 18);
@@ -157,7 +272,6 @@ export function ShareResultCard({
         ctx.drawImage(portrait, sx, sy, sw, sh, lx, ly, pw, ph);
       }
 
-      // Bottom gradient overlay on portrait for legible text
       const pGrad = ctx.createLinearGradient(lx, ly + ph - 165, lx, ly + ph);
       pGrad.addColorStop(0, 'rgba(20, 22, 20, 0)');
       pGrad.addColorStop(1, 'rgba(20, 22, 20, 0.94)');
@@ -166,79 +280,128 @@ export function ShareResultCard({
       ctx.restore();
 
       ctx.fillStyle = '#FFFFFF';
-      ctx.font = '700 34px -apple-system, BlinkMacSystemFont, sans-serif';
-      ctx.fillText(`${Math.round(top.confidenceScore)}%`, lx + 20, ly + ph - 78);
+      ctx.font = `700 32px ${SOFT_SANS}`;
+      ctx.fillText(`${Math.round(top.confidenceScore)}%`, lx + 20, ly + ph - 76);
 
       ctx.fillStyle = '#9FA59D';
       ctx.font = '11px ui-monospace, monospace';
-      ctx.fillText('MOST COMPATIBLE THINKER', lx + 20, ly + ph - 58);
+      ctx.fillText(
+        isIt ? 'PENSATORE PIÙ COMPATIBILE' : 'MOST COMPATIBLE THINKER',
+        lx + 20,
+        ly + ph - 56
+      );
 
       ctx.fillStyle = '#F3F5F1';
       ctx.font = `700 22px ${SOFT_SANS}`;
-      ctx.fillText(top.anchor.thinker_name, lx + 20, ly + ph - 32);
+      ctx.fillText(top.anchor.thinker_name, lx + 20, ly + ph - 30);
 
       ctx.fillStyle = '#B5BCB2';
-      ctx.font = '13px -apple-system, BlinkMacSystemFont, sans-serif';
-      ctx.fillText(top.anchor.thinker_role, lx + 20, ly + ph - 12);
+      ctx.font = `13px ${SOFT_SANS}`;
+      ctx.fillText(top.anchor.thinker_role, lx + 20, ly + ph - 11);
 
       // Top 3 Thinkers box
-      const t3y = ly + ph + 24;
+      const t3y = ly + ph + 18;
       ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
-      drawRoundedRect(ctx, lx, t3y, pw, 200, 16);
+      drawRoundedRect(ctx, lx, t3y, pw, 186, 16);
       ctx.fill();
 
       ctx.fillStyle = '#9FA59D';
-      ctx.font = '12px ui-monospace, monospace';
-      ctx.fillText('CLOSEST THINKERS', lx + 18, t3y + 30);
+      ctx.font = '11px ui-monospace, monospace';
+      ctx.fillText(isIt ? 'PENSATORI PIÙ VICINI' : 'CLOSEST THINKERS', lx + 18, t3y + 26);
 
       rankedAnchors.slice(0, 3).forEach((m, idx) => {
-        const rowY = t3y + 68 + idx * 44;
+        const rowY = t3y + 58 + idx * 44;
         ctx.fillStyle = '#E6EAE4';
-        ctx.font = '600 15px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.font = `600 14.5px ${SOFT_SANS}`;
         ctx.textAlign = 'left';
         ctx.fillText(`${idx + 1}. ${m.anchor.thinker_name}`, lx + 18, rowY);
 
         ctx.fillStyle = '#9FA59D';
-        ctx.font = '12px -apple-system, BlinkMacSystemFont, sans-serif';
-        ctx.fillText(m.anchor.label, lx + 18, rowY + 17);
+        ctx.font = `11.5px ${SOFT_SANS}`;
+        ctx.fillText(m.anchor.label, lx + 18, rowY + 16);
 
         ctx.fillStyle = '#D3D8D1';
-        ctx.font = '700 15px ui-monospace, monospace';
+        ctx.font = '700 14px ui-monospace, monospace';
         ctx.textAlign = 'right';
         ctx.fillText(`${Math.round(m.confidenceScore)}%`, lx + pw - 18, rowY + 4);
         ctx.textAlign = 'left';
       });
 
-      // Coherence & Grafts box
-      const cby = t3y + 220;
+      // Closest Country / System & Movement + Tree Coherence box
+      const cby = t3y + 202;
       ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
-      drawRoundedRect(ctx, lx, cby, pw, 120, 16);
+      drawRoundedRect(ctx, lx, cby, pw, 194, 16);
       ctx.fill();
 
       ctx.fillStyle = '#9FA59D';
-      ctx.font = '12px ui-monospace, monospace';
-      ctx.fillText('EPISTEMIC TREE', lx + 18, cby + 30);
-
-      ctx.fillStyle = '#F3F5F1';
-      ctx.font = `700 25px ${SOFT_SANS}`;
-      ctx.fillText(`${Math.round(coherence)}% Coherence`, lx + 18, cby + 68);
-
-      ctx.fillStyle = '#B5BCB2';
-      ctx.font = '14px -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.font = '11px ui-monospace, monospace';
       ctx.fillText(
-        `${graftCount} revision ${graftCount === 1 ? 'graft' : 'grafts'} recorded`,
+        isIt ? 'SISTEMA & MOVIMENTO AFFINI' : 'CLOSEST SYSTEM & MOVEMENT',
         lx + 18,
-        cby + 96
+        cby + 28
       );
 
-      // Right column: Your 6 Axes
+      if (topSystem) {
+        ctx.fillStyle = '#E6EAE4';
+        ctx.font = `600 14px ${SOFT_SANS}`;
+        const sysName = isIt ? topSystem.name_it : topSystem.name_en;
+        ctx.fillText(
+          sysName.length > 26 ? `${sysName.slice(0, 25)}…` : sysName,
+          lx + 18,
+          cby + 58
+        );
+        ctx.textAlign = 'right';
+        ctx.font = '700 13.5px ui-monospace, monospace';
+        ctx.fillText(`${Math.round(topSystem.fitPct)}%`, lx + pw - 18, cby + 58);
+        ctx.textAlign = 'left';
+      }
+
+      if (topMovement) {
+        ctx.fillStyle = '#B5BCB2';
+        ctx.font = `13px ${SOFT_SANS}`;
+        const movName = isIt ? topMovement.name_it : topMovement.name_en;
+        ctx.fillText(
+          movName.length > 28 ? `${movName.slice(0, 27)}…` : movName,
+          lx + 18,
+          cby + 84
+        );
+        ctx.textAlign = 'right';
+        ctx.font = '700 13px ui-monospace, monospace';
+        ctx.fillText(`${Math.round(topMovement.fitPct)}%`, lx + pw - 18, cby + 84);
+        ctx.textAlign = 'left';
+      }
+
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+      ctx.beginPath();
+      ctx.moveTo(lx + 18, cby + 106);
+      ctx.lineTo(lx + pw - 18, cby + 106);
+      ctx.stroke();
+
+      ctx.fillStyle = '#F3F5F1';
+      ctx.font = `700 22px ${SOFT_SANS}`;
+      ctx.fillText(
+        `${Math.round(coherence)}% ${isIt ? 'Coerenza' : 'Coherence'}`,
+        lx + 18,
+        cby + 142
+      );
+
+      ctx.fillStyle = '#B5BCB2';
+      ctx.font = `13px ${SOFT_SANS}`;
+      ctx.fillText(
+        isIt
+          ? `${graftCount} ${graftCount === 1 ? 'innesto' : 'innesti'} di revisione`
+          : `${graftCount} revision ${graftCount === 1 ? 'graft' : 'grafts'} recorded`,
+        lx + 18,
+        cby + 168
+      );
+
+      // Right column: Your 6 Axes with vector icons
       const rx = 396;
       const rw = 396;
       ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
-      drawRoundedRect(ctx, rx, ly, rw, 360, 18);
+      drawRoundedRect(ctx, rx, ly, rw, 376, 18);
       ctx.fill();
 
-      const isIt = locale === 'it';
       ctx.fillStyle = '#9FA59D';
       ctx.font = '12px ui-monospace, monospace';
       ctx.fillText(isIt ? 'I TUOI 6 ASSI' : 'YOUR 6 AXES', rx + 22, ly + 32);
@@ -254,15 +417,19 @@ export function ShareResultCard({
             ? itDef?.positive_pole ?? def?.positive_pole
             : itDef?.negative_pole ?? def?.negative_pole;
         const pct = Math.round(((Math.abs(val) + 100) / 200) * 100);
-        const rowY = ly + 70 + idx * 47;
+        const rowY = ly + 72 + idx * 49;
+        const color = barColors[idx % barColors.length]!;
+
+        // Small vector icon next to axis label
+        drawAxisVectorIcon(ctx, axisName, rx + 30, rowY - 5, color);
 
         ctx.fillStyle = '#E6EAE4';
-        ctx.font = '600 13.5px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.font = `600 13px ${SOFT_SANS}`;
         ctx.textAlign = 'left';
-        ctx.fillText(`${displayAxis} · ${pole ?? ''}`, rx + 22, rowY);
+        ctx.fillText(`${displayAxis} · ${pole ?? ''}`, rx + 46, rowY);
 
         ctx.fillStyle = '#FFFFFF';
-        ctx.font = '700 14px ui-monospace, monospace';
+        ctx.font = '700 13.5px ui-monospace, monospace';
         ctx.textAlign = 'right';
         ctx.fillText(`${pct}%`, rx + rw - 22, rowY);
         ctx.textAlign = 'left';
@@ -271,7 +438,7 @@ export function ShareResultCard({
         drawRoundedRect(ctx, rx + 22, rowY + 9, rw - 44, 7, 3.5);
         ctx.fill();
 
-        ctx.fillStyle = barColors[idx % barColors.length]!;
+        ctx.fillStyle = color;
         drawRoundedRect(
           ctx,
           rx + 22,
@@ -283,9 +450,9 @@ export function ShareResultCard({
         ctx.fill();
       });
 
-      // Right column bottom: Clean Political Compass only (tree belongs to the process view)
-      const compY = ly + 380;
-      const compH = 334;
+      // Right column bottom: Political Compass (Centralized TOP, Distributed BOTTOM)
+      const compY = ly + 394;
+      const compH = 336;
       ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
       drawRoundedRect(ctx, rx, compY, rw, compH, 18);
       ctx.fill();
@@ -295,18 +462,20 @@ export function ShareResultCard({
       ctx.textAlign = 'left';
       ctx.fillText(isIt ? 'COMPASSO POLITICO' : 'POLITICAL COMPASS', rx + 22, compY + 30);
 
-      const gs = 224;
+      const gs = 220;
       const gx = rx + (rw - gs) / 2;
-      const gy = compY + 60;
+      const gy = compY + 62;
       const half = gs / 2;
 
-      ctx.fillStyle = 'rgba(251, 113, 133, 0.16)';
+      // Top-Left (Centralized + Commons), Top-Right (Centralized + Markets)
+      ctx.fillStyle = 'rgba(167, 139, 250, 0.18)';
       ctx.fillRect(gx, gy, half, half);
-      ctx.fillStyle = 'rgba(56, 189, 248, 0.16)';
+      ctx.fillStyle = 'rgba(251, 191, 36, 0.18)';
       ctx.fillRect(gx + half, gy, half, half);
-      ctx.fillStyle = 'rgba(167, 139, 250, 0.16)';
+      // Bottom-Left (Distributed + Commons), Bottom-Right (Distributed + Markets)
+      ctx.fillStyle = 'rgba(52, 211, 153, 0.18)';
       ctx.fillRect(gx, gy + half, half, half);
-      ctx.fillStyle = 'rgba(251, 191, 36, 0.16)';
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.18)';
       ctx.fillRect(gx + half, gy + half, half, half);
 
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
@@ -322,21 +491,21 @@ export function ShareResultCard({
       ctx.fillStyle = '#B5BCB2';
       ctx.font = '10px ui-monospace, monospace';
       ctx.textAlign = 'center';
-      ctx.fillText('DISTRIBUTED', gx + half, gy - 10);
-      ctx.fillText('CENTRALIZED', gx + half, gy + gs + 18);
+      ctx.fillText(isIt ? 'CENTRALIZZATO' : 'CENTRALIZED', gx + half, gy - 10);
+      ctx.fillText(isIt ? 'DISTRIBUITO' : 'DISTRIBUTED', gx + half, gy + gs + 18);
       ctx.textAlign = 'right';
-      ctx.fillText('COMMONS', gx - 10, gy + half + 3);
+      ctx.fillText(isIt ? 'COMUNI' : 'COMMONS', gx - 10, gy + half + 3);
       ctx.textAlign = 'left';
-      ctx.fillText('MARKETS', gx + gs + 10, gy + half + 3);
+      ctx.fillText(isIt ? 'MERCATI' : 'MARKETS', gx + gs + 10, gy + half + 3);
 
-      // User dot + doubt halo
+      // Standard compass orientation: y = -100 at TOP, y = +100 at BOTTOM
       const ux = gx + ((compass.x + 100) / 200) * gs;
-      const uy = gy + ((100 - compass.y) / 200) * gs;
+      const uy = gy + ((compass.y + 100) / 200) * gs;
       const haloR = Math.max(10, (meanDoubt / 100) * 34);
 
       ctx.fillStyle = 'rgba(255, 255, 255, 0.18)';
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';
-      ctx.lineWidth = 1;
+      ctx.lineWidth = 1.2;
       ctx.beginPath();
       ctx.arc(ux, uy, haloR, 0, Math.PI * 2);
       ctx.fill();
@@ -344,13 +513,8 @@ export function ShareResultCard({
 
       ctx.fillStyle = '#FFFFFF';
       ctx.beginPath();
-      ctx.arc(ux, uy, 4.5, 0, Math.PI * 2);
+      ctx.arc(ux, uy, 6.5, 0, Math.PI * 2);
       ctx.fill();
-
-      ctx.fillStyle = '#D3D8D1';
-      ctx.font = '600 11px ui-monospace, monospace';
-      ctx.textAlign = 'center';
-      ctx.fillText(`(${compass.x.toFixed(0)}, ${compass.y.toFixed(0)})`, gx + half, gy + gs + 34);
 
       // Footer
       ctx.strokeStyle = 'rgba(211, 216, 209, 0.14)';
@@ -362,7 +526,7 @@ export function ShareResultCard({
       ctx.fillStyle = '#9FA59D';
       ctx.font = '12px ui-monospace, monospace';
       ctx.textAlign = 'left';
-      ctx.fillText('OPENAXES · BRANCHING EPISTEMIC DIAGNOSTIC', 48, H - 38);
+      ctx.fillText('OPENAXES · OPEN SOURCE DIAGNOSTIC', 48, H - 38);
       ctx.textAlign = 'right';
       ctx.fillText('LEXP-HUB.GITHUB.IO/OPENAXES', W - 48, H - 38);
 
@@ -377,7 +541,23 @@ export function ShareResultCard({
     return () => {
       cancelled = true;
     };
-  }, [top, modeLabel, positions, doubt, rankedAnchors, graftCount, responses, recalibrationEvents, coherence, compass.x, compass.y, meanDoubt, locale]);
+  }, [
+    top,
+    topSystem,
+    topMovement,
+    modeLabel,
+    positions,
+    doubt,
+    rankedAnchors,
+    graftCount,
+    responses,
+    recalibrationEvents,
+    coherence,
+    compass.x,
+    compass.y,
+    meanDoubt,
+    locale,
+  ]);
 
   const handleDownloadPng = () => {
     const canvas = canvasRef.current;

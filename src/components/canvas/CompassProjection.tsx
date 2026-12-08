@@ -40,7 +40,8 @@ export function CompassProjection({
     const pad = 36;
     const inner = size - pad * 2;
     const toPx = (val: number) => pad + ((val + 100) / 200) * inner;
-    const toPy = (val: number) => pad + ((100 - val) / 200) * inner;
+    // Standard compass orientation: Centralized (-Y) at TOP, Distributed (+Y) at BOTTOM
+    const toPy = (val: number) => pad + ((val + 100) / 200) * inner;
 
     ctx.clearRect(0, 0, size, size);
 
@@ -119,16 +120,16 @@ export function CompassProjection({
     ctx.arc(ux, uy, 6, 0, Math.PI * 2);
     ctx.fill();
 
-    // Axis labels (well-spaced outside grid)
+    // Axis labels (well-spaced outside grid): Centralized on TOP, Distributed on BOTTOM
     ctx.fillStyle = '#525a65';
     ctx.font = '10.5px ui-monospace, monospace';
     ctx.textAlign = 'center';
-    ctx.fillText('Distributed (+Y)', size / 2, 16);
-    ctx.fillText('Centralized (-Y)', size / 2, size - 10);
+    ctx.fillText(locale === 'it' ? 'Centralizzato (-Y)' : 'Centralized (-Y)', size / 2, 16);
+    ctx.fillText(locale === 'it' ? 'Distribuito (+Y)' : 'Distributed (+Y)', size / 2, size - 10);
     ctx.textAlign = 'left';
-    ctx.fillText('Commons (-X)', pad, pad - 7);
+    ctx.fillText(locale === 'it' ? 'Beni Comuni (-X)' : 'Commons (-X)', pad, pad - 7);
     ctx.textAlign = 'right';
-    ctx.fillText('Markets (+X)', pad + inner, pad - 7);
+    ctx.fillText(locale === 'it' ? 'Mercati (+X)' : 'Markets (+X)', pad + inner, pad - 7);
   }, [point.x, point.y, meanDoubt, topAnchors]);
 
   return (
