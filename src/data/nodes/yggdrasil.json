@@ -2089,39 +2089,36 @@
     "choices": [
       {
         "choice_id": "A",
-        "label": "Lean toward pole A",
-        "reasoning": "Prioritize centralized / traditional / structured outcomes here.",
+        "label": "Keep municipal police under national standards",
+        "reasoning": "Central oversight prevents local abuse and guarantees uniform civil-rights enforcement.",
         "vector_impacts": [
           {
             "axis": "Sovereignty",
             "delta": -18
           }
-        ],
-        "doubt_modifier": 1
+        ]
       },
       {
         "choice_id": "B",
-        "label": "Lean toward pole B",
-        "reasoning": "Prioritize distributed / pluralist / open outcomes here.",
+        "label": "Transfer policing budgets to neighborhood assemblies",
+        "reasoning": "Residents directly affected by policing should control its mandate, priorities, and funding.",
         "vector_impacts": [
           {
             "axis": "Sovereignty",
             "delta": 20
           }
-        ],
-        "doubt_modifier": 1
+        ]
       },
       {
         "choice_id": "C",
-        "label": "Seek institutional balance",
-        "reasoning": "Balance both principles through transparent procedural safeguards.",
+        "label": "Shared oversight with civilian review boards",
+        "reasoning": "Keep professional policing within national law while giving local boards real budget vetoes.",
         "vector_impacts": [
           {
             "axis": "Sovereignty",
             "delta": 4
           }
-        ],
-        "doubt_modifier": 1
+        ]
       }
     ]
   },
@@ -2134,39 +2131,36 @@
     "choices": [
       {
         "choice_id": "A",
-        "label": "Lean toward pole A",
-        "reasoning": "Prioritize distributed / pluralist / open outcomes here.",
+        "label": "Smart contracts and private arbitration",
+        "reasoning": "Cross-border trade moves faster when parties choose neutral cryptographic escrow and private arbiters.",
         "vector_impacts": [
           {
             "axis": "Economy",
             "delta": 20
           }
-        ],
-        "doubt_modifier": 1
+        ]
       },
       {
         "choice_id": "B",
-        "label": "Lean toward pole B",
-        "reasoning": "Prioritize centralized / traditional / structured outcomes here.",
+        "label": "Public international trade courts",
+        "reasoning": "Binding public courts prevent powerful firms from rigging private arbitration clauses.",
         "vector_impacts": [
           {
             "axis": "Economy",
             "delta": -16
           }
-        ],
-        "doubt_modifier": 1
+        ]
       },
       {
         "choice_id": "C",
-        "label": "Seek institutional balance",
-        "reasoning": "Balance both principles through transparent procedural safeguards.",
+        "label": "Open protocol standards with public appeal",
+        "reasoning": "Use automated escrow for routine settlement, with public courts as final safeguard.",
         "vector_impacts": [
           {
             "axis": "Economy",
             "delta": 6
           }
-        ],
-        "doubt_modifier": 1
+        ]
       }
     ]
   },
@@ -2179,39 +2173,36 @@
     "choices": [
       {
         "choice_id": "A",
-        "label": "Lean toward pole A",
-        "reasoning": "Prioritize distributed / pluralist / open outcomes here.",
+        "label": "Fund critical and iconoclastic art",
+        "reasoning": "Public culture thrives when artists are free to question national myths and inherited narratives.",
         "vector_impacts": [
           {
             "axis": "Culture",
             "delta": 20
           }
-        ],
-        "doubt_modifier": 1
+        ]
       },
       {
         "choice_id": "B",
-        "label": "Lean toward pole B",
-        "reasoning": "Prioritize centralized / traditional / structured outcomes here.",
+        "label": "Reserve public grants for shared heritage",
+        "reasoning": "Taxpayer funds should strengthen civic cohesion rather than subsidize deconstruction.",
         "vector_impacts": [
           {
             "axis": "Culture",
             "delta": -18
           }
-        ],
-        "doubt_modifier": 1
+        ]
       },
       {
         "choice_id": "C",
-        "label": "Seek institutional balance",
-        "reasoning": "Balance both principles through transparent procedural safeguards.",
+        "label": "Arm’s-length peer juries",
+        "reasoning": "Remove political criteria completely and let independent artistic juries allocate grants.",
         "vector_impacts": [
           {
             "axis": "Culture",
             "delta": 4
           }
-        ],
-        "doubt_modifier": 1
+        ]
       }
     ]
   },
@@ -2224,39 +2215,36 @@
     "choices": [
       {
         "choice_id": "A",
-        "label": "Lean toward pole A",
-        "reasoning": "Prioritize centralized / traditional / structured outcomes here.",
+        "label": "Require international compute licensing",
+        "reasoning": "Frontier training runs pose global risks that justify verifiable hardware thresholds and licensing.",
         "vector_impacts": [
           {
             "axis": "Progress",
             "delta": -20
           }
-        ],
-        "doubt_modifier": 1
+        ]
       },
       {
         "choice_id": "B",
-        "label": "Lean toward pole B",
-        "reasoning": "Prioritize distributed / pluralist / open outcomes here.",
+        "label": "Keep compute permissionless and open",
+        "reasoning": "Hardware licensing entrenches incumbent labs and slows open scientific progress.",
         "vector_impacts": [
           {
             "axis": "Progress",
             "delta": 22
           }
-        ],
-        "doubt_modifier": 1
+        ]
       },
       {
         "choice_id": "C",
-        "label": "Seek institutional balance",
-        "reasoning": "Balance both principles through transparent procedural safeguards.",
+        "label": "Audit outputs, not raw hardware",
+        "reasoning": "Regulate high-risk deployments in medicine or infrastructure without licensing general compute.",
         "vector_impacts": [
           {
             "axis": "Progress",
             "delta": 6
           }
-        ],
-        "doubt_modifier": 1
+        ]
       }
     ]
   },
@@ -2269,39 +2257,36 @@
     "choices": [
       {
         "choice_id": "A",
-        "label": "Lean toward pole A",
-        "reasoning": "Prioritize distributed / pluralist / open outcomes here.",
+        "label": "Organize governance around watersheds",
+        "reasoning": "Ecological realities ignore historic county lines; bioregions align authority with water and land.",
         "vector_impacts": [
           {
             "axis": "Ecology",
             "delta": 22
           }
-        ],
-        "doubt_modifier": 1
+        ]
       },
       {
         "choice_id": "B",
-        "label": "Lean toward pole B",
-        "reasoning": "Prioritize centralized / traditional / structured outcomes here.",
+        "label": "Preserve historic municipal boundaries",
+        "reasoning": "Established civic communities and legal jurisdictions provide stability and democratic continuity.",
         "vector_impacts": [
           {
             "axis": "Ecology",
             "delta": -16
           }
-        ],
-        "doubt_modifier": 1
+        ]
       },
       {
         "choice_id": "C",
-        "label": "Seek institutional balance",
-        "reasoning": "Balance both principles through transparent procedural safeguards.",
+        "label": "Add cross-border watershed councils",
+        "reasoning": "Keep existing towns intact while giving bioregional councils binding authority over water and land.",
         "vector_impacts": [
           {
             "axis": "Ecology",
             "delta": 4
           }
-        ],
-        "doubt_modifier": 1
+        ]
       }
     ]
   },
@@ -2314,39 +2299,36 @@
     "choices": [
       {
         "choice_id": "A",
-        "label": "Lean toward pole A",
-        "reasoning": "Prioritize distributed / pluralist / open outcomes here.",
+        "label": "Credit unpaid care equally in pensions",
+        "reasoning": "Childcare, eldercare, and community mentoring sustain society just as much as waged labor.",
         "vector_impacts": [
           {
             "axis": "Justice",
             "delta": 16
           }
-        ],
-        "doubt_modifier": 1
+        ]
       },
       {
         "choice_id": "B",
-        "label": "Lean toward pole B",
-        "reasoning": "Prioritize centralized / traditional / structured outcomes here.",
+        "label": "Tie pensions strictly to formal contributions",
+        "reasoning": "Contributory systems remain solvent and fair when benefits match paid employment.",
         "vector_impacts": [
           {
             "axis": "Justice",
             "delta": -16
           }
-        ],
-        "doubt_modifier": 1
+        ]
       },
       {
         "choice_id": "C",
-        "label": "Seek institutional balance",
-        "reasoning": "Balance both principles through transparent procedural safeguards.",
+        "label": "Universal basic pension floor + top-ups",
+        "reasoning": "Guarantee a dignified flat pension for all residents regardless of care or wage history.",
         "vector_impacts": [
           {
             "axis": "Justice",
             "delta": 4
           }
-        ],
-        "doubt_modifier": 1
+        ]
       }
     ]
   },
@@ -2359,39 +2341,36 @@
     "choices": [
       {
         "choice_id": "A",
-        "label": "Lean toward pole A",
-        "reasoning": "Prioritize distributed / pluralist / open outcomes here.",
+        "label": "Protect cryptographic self-custody",
+        "reasoning": "Individuals need censorship-resistant self-custody as a check against capital controls and seizure.",
         "vector_impacts": [
           {
             "axis": "Sovereignty",
             "delta": 22
           }
-        ],
-        "doubt_modifier": 1
+        ]
       },
       {
         "choice_id": "B",
-        "label": "Lean toward pole B",
-        "reasoning": "Prioritize centralized / traditional / structured outcomes here.",
+        "label": "Subject digital custody to capital rules",
+        "reasoning": "Unregulated self-custody enables tax evasion and undermines democratic monetary sovereignty.",
         "vector_impacts": [
           {
             "axis": "Sovereignty",
             "delta": -20
           }
-        ],
-        "doubt_modifier": 1
+        ]
       },
       {
         "choice_id": "C",
-        "label": "Seek institutional balance",
-        "reasoning": "Balance both principles through transparent procedural safeguards.",
+        "label": "Allow self-custody with transparent thresholds",
+        "reasoning": "Protect personal wallets while applying standard anti-laundering rules to large institutional flows.",
         "vector_impacts": [
           {
             "axis": "Sovereignty",
             "delta": 6
           }
-        ],
-        "doubt_modifier": 1
+        ]
       }
     ]
   },
@@ -2404,39 +2383,36 @@
     "choices": [
       {
         "choice_id": "A",
-        "label": "Lean toward pole A",
-        "reasoning": "Prioritize centralized / traditional / structured outcomes here.",
-        "vector_impacts": [
-          {
-            "axis": "Economy",
-            "delta": -20
-          }
-        ],
-        "doubt_modifier": 1
-      },
-      {
-        "choice_id": "B",
-        "label": "Lean toward pole B",
-        "reasoning": "Prioritize distributed / pluralist / open outcomes here.",
+        "label": "Keep credit neutral across firm types",
+        "reasoning": "Capital should flow to whichever enterprise serves customers best, cooperative or investor-owned.",
         "vector_impacts": [
           {
             "axis": "Economy",
             "delta": 20
           }
-        ],
-        "doubt_modifier": 1
+        ]
       },
       {
-        "choice_id": "C",
-        "label": "Seek institutional balance",
-        "reasoning": "Balance both principles through transparent procedural safeguards.",
+        "choice_id": "B",
+        "label": "Give cooperatives preferential credit",
+        "reasoning": "Democratic workplaces distribute wealth more fairly and anchor jobs in local communities.",
         "vector_impacts": [
           {
             "axis": "Economy",
-            "delta": 4
+            "delta": -20
           }
-        ],
-        "doubt_modifier": 1
+        ]
+      },
+      {
+        "choice_id": "C",
+        "label": "Support employee buyout funds only",
+        "reasoning": "Offer transition credit when workers buy retiring firms, without distorting everyday lending.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": -6
+          }
+        ]
       }
     ]
   },
@@ -2449,39 +2425,36 @@
     "choices": [
       {
         "choice_id": "A",
-        "label": "Lean toward pole A",
-        "reasoning": "Prioritize distributed / pluralist / open outcomes here.",
+        "label": "Keep civic ceremonies strictly secular",
+        "reasoning": "A pluralist society ensures everyone belongs when public rituals stay neutral and optional.",
         "vector_impacts": [
           {
             "axis": "Culture",
             "delta": 18
           }
-        ],
-        "doubt_modifier": 1
+        ]
       },
       {
         "choice_id": "B",
-        "label": "Lean toward pole B",
-        "reasoning": "Prioritize centralized / traditional / structured outcomes here.",
+        "label": "Maintain historic religious-civic traditions",
+        "reasoning": "Shared symbolic ceremonies anchor social cohesion and continuity across generations.",
         "vector_impacts": [
           {
             "axis": "Culture",
             "delta": -18
           }
-        ],
-        "doubt_modifier": 1
+        ]
       },
       {
         "choice_id": "C",
-        "label": "Seek institutional balance",
-        "reasoning": "Balance both principles through transparent procedural safeguards.",
+        "label": "Include diverse traditions rotationally",
+        "reasoning": "Reflect the community’s plural makeup by welcoming multiple voluntary traditions.",
         "vector_impacts": [
           {
             "axis": "Culture",
             "delta": 4
           }
-        ],
-        "doubt_modifier": 1
+        ]
       }
     ]
   },
@@ -2494,39 +2467,36 @@
     "choices": [
       {
         "choice_id": "A",
-        "label": "Lean toward pole A",
-        "reasoning": "Prioritize distributed / pluralist / open outcomes here.",
+        "label": "Mandate open-access clinical trial data",
+        "reasoning": "Open data from day one prevents hidden negative results and speeds up independent medical cures.",
         "vector_impacts": [
           {
             "axis": "Progress",
             "delta": 16
           }
-        ],
-        "doubt_modifier": 1
+        ]
       },
       {
         "choice_id": "B",
-        "label": "Lean toward pole B",
-        "reasoning": "Prioritize centralized / traditional / structured outcomes here.",
+        "label": "Protect proprietary trial data during trials",
+        "reasoning": "Commercial confidentiality lets biotech firms recoup high R&D risks before competitors copy them.",
         "vector_impacts": [
           {
             "axis": "Progress",
             "delta": -14
           }
-        ],
-        "doubt_modifier": 1
+        ]
       },
       {
         "choice_id": "C",
-        "label": "Seek institutional balance",
-        "reasoning": "Balance both principles through transparent procedural safeguards.",
+        "label": "Require open data for publicly funded trials",
+        "reasoning": "Mandate full openness whenever public grants or universities are involved.",
         "vector_impacts": [
           {
             "axis": "Progress",
             "delta": 6
           }
-        ],
-        "doubt_modifier": 1
+        ]
       }
     ]
   },
@@ -2539,39 +2509,36 @@
     "choices": [
       {
         "choice_id": "A",
-        "label": "Lean toward pole A",
-        "reasoning": "Prioritize distributed / pluralist / open outcomes here.",
+        "label": "Price out industrial livestock",
+        "reasoning": "Full ecological pricing reflects methane, water, and land costs and accelerates dietary transition.",
         "vector_impacts": [
           {
             "axis": "Ecology",
             "delta": 22
           }
-        ],
-        "doubt_modifier": 1
+        ]
       },
       {
         "choice_id": "B",
-        "label": "Lean toward pole B",
-        "reasoning": "Prioritize centralized / traditional / structured outcomes here.",
+        "label": "Protect affordable meat and farm output",
+        "reasoning": "Food affordability and agricultural livelihoods should not be squeezed by punitive carbon taxes.",
         "vector_impacts": [
           {
             "axis": "Ecology",
             "delta": -20
           }
-        ],
-        "doubt_modifier": 1
+        ]
       },
       {
         "choice_id": "C",
-        "label": "Seek institutional balance",
-        "reasoning": "Balance both principles through transparent procedural safeguards.",
+        "label": "Subsidize plant & cultivated alternatives",
+        "reasoning": "Make sustainable proteins cheaper through R&D rather than taxing everyday groceries.",
         "vector_impacts": [
           {
             "axis": "Ecology",
-            "delta": 4
+            "delta": 6
           }
-        ],
-        "doubt_modifier": 1
+        ]
       }
     ]
   },
@@ -2584,39 +2551,36 @@
     "choices": [
       {
         "choice_id": "A",
-        "label": "Lean toward pole A",
-        "reasoning": "Prioritize centralized / traditional / structured outcomes here.",
+        "label": "Prioritize visible order enforcement",
+        "reasoning": "Addressing petty disorder early preserves shared public spaces and prevents larger decay.",
         "vector_impacts": [
           {
             "axis": "Justice",
             "delta": -20
           }
-        ],
-        "doubt_modifier": 1
+        ]
       },
       {
         "choice_id": "B",
-        "label": "Lean toward pole B",
-        "reasoning": "Prioritize distributed / pluralist / open outcomes here.",
+        "label": "Replace petty policing with social outreach",
+        "reasoning": "Criminalizing minor disorder targets poverty; housing and outreach resolve root causes.",
         "vector_impacts": [
           {
             "axis": "Justice",
             "delta": 20
           }
-        ],
-        "doubt_modifier": 1
+        ]
       },
       {
         "choice_id": "C",
-        "label": "Seek institutional balance",
-        "reasoning": "Balance both principles through transparent procedural safeguards.",
+        "label": "Use unarmed community wardens",
+        "reasoning": "Maintain clean, safe streets through non-punitive municipal mediators rather than police citations.",
         "vector_impacts": [
           {
             "axis": "Justice",
-            "delta": 4
+            "delta": 6
           }
-        ],
-        "doubt_modifier": 1
+        ]
       }
     ]
   }

@@ -3,6 +3,8 @@ import type { AnchorMatch } from '@/engine/dag/types';
 import { computeAggregateMeanDoubt } from '@/engine/math/doubt';
 import { projectToCompass } from '@/engine/math/projection';
 import { AXIS_INDEX_MAP, createPositionVector } from '@/engine/math/vector';
+import { UI_COPY } from '@/i18n/translations';
+import { useLocaleStore } from '@/i18n/useLocale';
 
 interface CompassProjectionProps {
   positions: Float64Array;
@@ -18,6 +20,8 @@ export function CompassProjection({
   embedded = false,
 }: CompassProjectionProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const locale = useLocaleStore((s) => s.locale);
+  const t = UI_COPY[locale].results;
   const point = projectToCompass(positions);
   const meanDoubt = computeAggregateMeanDoubt(doubt);
 
@@ -155,7 +159,7 @@ export function CompassProjection({
       >
         <div>
           <h3 className={embedded ? 'oa-serif' : undefined} style={{ margin: 0, fontSize: embedded ? '20px' : '1rem' }}>
-            {embedded ? 'Projected Compass' : '2D Orthogonal Compass Projection'}
+            {t.compassTitle}
           </h3>
           {embedded && (
             <div className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--quiet)' }}>

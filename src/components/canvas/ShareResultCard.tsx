@@ -9,7 +9,7 @@ import {
 } from '@/engine/dag/types';
 import { computeAggregateMeanDoubt } from '@/engine/math/doubt';
 import { projectToCompass } from '@/engine/math/projection';
-import { UI_COPY } from '@/i18n/translations';
+import { AXIS_IT, UI_COPY } from '@/i18n/translations';
 import { useLocaleStore } from '@/i18n/useLocale';
 
 interface ShareResultCardProps {
@@ -238,22 +238,28 @@ export function ShareResultCard({
       drawRoundedRect(ctx, rx, ly, rw, 360, 18);
       ctx.fill();
 
+      const isIt = locale === 'it';
       ctx.fillStyle = '#9FA59D';
       ctx.font = '12px ui-monospace, monospace';
-      ctx.fillText('YOUR 6 AXES', rx + 22, ly + 32);
+      ctx.fillText(isIt ? 'I TUOI 6 ASSI' : 'YOUR 6 AXES', rx + 22, ly + 32);
 
       const barColors = ['#34D399', '#FB7185', '#38BDF8', '#A78BFA', '#4ADE80', '#FBBF24'];
       CORE_AXES_ORDER.forEach((axisName, idx) => {
         const val = positions[idx] ?? 0;
         const def = AXES_DEF.get(axisName);
-        const pole = val >= 0 ? def?.positive_pole : def?.negative_pole;
+        const itDef = isIt ? AXIS_IT[axisName] : null;
+        const displayAxis = itDef ? itDef.name : axisName;
+        const pole =
+          val >= 0
+            ? itDef?.positive_pole ?? def?.positive_pole
+            : itDef?.negative_pole ?? def?.negative_pole;
         const pct = Math.round(((Math.abs(val) + 100) / 200) * 100);
         const rowY = ly + 70 + idx * 47;
 
         ctx.fillStyle = '#E6EAE4';
-        ctx.font = '600 14px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.font = '600 13.5px -apple-system, BlinkMacSystemFont, sans-serif';
         ctx.textAlign = 'left';
-        ctx.fillText(`${axisName} · ${pole ?? ''}`, rx + 22, rowY);
+        ctx.fillText(`${displayAxis} · ${pole ?? ''}`, rx + 22, rowY);
 
         ctx.fillStyle = '#FFFFFF';
         ctx.font = '700 14px ui-monospace, monospace';
@@ -287,7 +293,7 @@ export function ShareResultCard({
       ctx.fillStyle = '#9FA59D';
       ctx.font = '12px ui-monospace, monospace';
       ctx.textAlign = 'left';
-      ctx.fillText('POLITICAL COMPASS', rx + 22, compY + 30);
+      ctx.fillText(isIt ? 'COMPASSO POLITICO' : 'POLITICAL COMPASS', rx + 22, compY + 30);
 
       const gs = 224;
       const gx = rx + (rw - gs) / 2;
@@ -371,7 +377,7 @@ export function ShareResultCard({
     return () => {
       cancelled = true;
     };
-  }, [top, modeLabel, positions, doubt, rankedAnchors, graftCount, responses, recalibrationEvents, coherence, compass.x, compass.y, meanDoubt]);
+  }, [top, modeLabel, positions, doubt, rankedAnchors, graftCount, responses, recalibrationEvents, coherence, compass.x, compass.y, meanDoubt, locale]);
 
   const handleDownloadPng = () => {
     const canvas = canvasRef.current;

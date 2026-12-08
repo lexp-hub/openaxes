@@ -1,4 +1,6 @@
 import { CORE_AXES_ORDER } from '@/engine/dag/types';
+import { AXIS_IT, UI_COPY } from '@/i18n/translations';
+import { useLocaleStore } from '@/i18n/useLocale';
 
 interface SpiderTopologyProps {
   positions: Float64Array;
@@ -6,6 +8,8 @@ interface SpiderTopologyProps {
 }
 
 export function SpiderTopology({ positions, doubt }: SpiderTopologyProps) {
+  const locale = useLocaleStore((s) => s.locale);
+  const t = UI_COPY[locale].results;
   const size = 420;
   const cx = size / 2;
   const cy = size / 2;
@@ -45,9 +49,9 @@ export function SpiderTopology({ positions, doubt }: SpiderTopologyProps) {
           marginBottom: '0.75rem',
         }}
       >
-        <h3 style={{ margin: 0, fontSize: '1rem' }}>6-Axis Polar Profile</h3>
+        <h3 style={{ margin: 0, fontSize: '1rem' }}>{t.polarTitle}</h3>
         <span className="oa-mono" style={{ fontSize: '0.8rem', color: 'var(--accent-secondary)' }}>
-          Coherence &amp; Uncertainty
+          {t.polarSub}
         </span>
       </div>
 
@@ -77,7 +81,7 @@ export function SpiderTopology({ positions, doubt }: SpiderTopologyProps) {
             const y2 = cy + maxR * Math.sin(a);
             const lx = cx + (maxR + 24) * Math.cos(a);
             const ly = cy + (maxR + 24) * Math.sin(a);
-            const shortLabel = axis
+            const shortLabel = (locale === 'it' ? AXIS_IT[axis].name : axis)
               .replace('Epistemic ', 'Ep. ')
               .replace('Information ', 'Info ')
               .replace('Resource ', 'Res. ')
@@ -145,8 +149,7 @@ export function SpiderTopology({ positions, doubt }: SpiderTopologyProps) {
       </div>
 
       <p className="oa-muted" style={{ fontSize: '0.8rem', margin: '0.75rem 0 0' }}>
-        Dashed center ring marks neutral (0). Solid pine polygon plots Pᵢ; dashed slate
-        envelopes visualize ±0.35·Dᵢ epistemic uncertainty bounds.
+        {t.polarDesc}
       </p>
     </div>
   );

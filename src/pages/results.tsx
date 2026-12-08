@@ -12,7 +12,7 @@ import { computeAggregateMeanDoubt } from '@/engine/math/doubt';
 import { projectToCompass, rankTheoreticalAnchors } from '@/engine/math/projection';
 import { vectorToRecord } from '@/engine/math/vector';
 import { useOpenAxesStore } from '@/engine/state/store';
-import { UI_COPY } from '@/i18n/translations';
+import { RECAL_IT, UI_COPY } from '@/i18n/translations';
 import { useLocaleStore } from '@/i18n/useLocale';
 
 const ANCHORS = theoreticalAnchors as TheoreticalAnchor[];
@@ -263,7 +263,9 @@ export default function ResultsPage() {
                   >
                     {t.triggeredBy} “{ev.triggered_by_choice}”
                   </div>
-                  <p style={{ margin: '0.25rem 0', fontSize: '0.88rem' }}>{ev.description}</p>
+                  <p style={{ margin: '0.25rem 0', fontSize: '0.88rem' }}>
+                    {locale === 'it' ? RECAL_IT[ev.rule_id] ?? ev.description : ev.description}
+                  </p>
                   <div className="oa-mono" style={{ fontSize: '0.75rem', color: 'var(--quiet)' }}>
                     {ev.applied_updates
                       .map(

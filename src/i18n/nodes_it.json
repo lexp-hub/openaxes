@@ -3,168 +3,888 @@
     "prompt": "Quando una controversia pubblica divide quartieri o regioni, chi dovrebbe avere l’autorità finale?",
     "epistemic_context": "Verifica se la legittimità risiede in uno Stato unitario, in assemblee federate o in accordi policentrici volontari.",
     "choices": {
-      "A": { "label": "Legge nazionale unitaria", "reasoning": "Solo uno Stato sovrano unitario con applicazione chiara evita frammentazione e tirannie locali." },
-      "B": { "label": "Federalismo costituzionale", "reasoning": "Il potere va condiviso tra comuni locali e una corte federale con limiti chiari." },
-      "C": { "label": "Assemblee locali confederate", "reasoning": "I consigli di quartiere e di lavoro dovrebbero decidere localmente, con delegati revocabili per le reti condivise." },
-      "D": { "label": "Arbitrato policentrico volontario", "reasoning": "Associazioni non territoriali e arbitri privati dovrebbero sostituire il monopolio legale dello Stato." }
+      "A": {
+        "label": "Legge nazionale unitaria",
+        "reasoning": "Solo uno Stato sovrano unitario con applicazione chiara evita frammentazione e tirannie locali."
+      },
+      "B": {
+        "label": "Federalismo costituzionale",
+        "reasoning": "Il potere va condiviso tra comuni locali e una corte federale con limiti chiari."
+      },
+      "C": {
+        "label": "Assemblee locali confederate",
+        "reasoning": "I consigli di quartiere e di lavoro dovrebbero decidere localmente, con delegati revocabili per le reti condivise."
+      },
+      "D": {
+        "label": "Arbitrato policentrico volontario",
+        "reasoning": "Associazioni non territoriali e arbitri privati dovrebbero sostituire il monopolio legale dello Stato."
+      }
     }
   },
   "ECO_ROOT_002": {
     "prompt": "Infrastrutture essenziali come reti elettriche, suolo abitativo e trasporti sono risorse scarse. Come vanno coordinate?",
     "epistemic_context": "Mette a confronto pianificazione pubblica, beni comuni cooperativi e scoperta dei prezzi di mercato.",
     "choices": {
-      "A": { "label": "Pianificazione pubblica", "reasoning": "Agenzie pubbliche democratiche devono pianificare la capacità e garantire accesso universale fuori dal profitto." },
-      "B": { "label": "Mercato misto con base sociale", "reasoning": "Le imprese private possono operare dentro regole pubbliche forti e servizi essenziali garantiti." },
-      "C": { "label": "Cooperative di lavoratori e comunità", "reasoning": "Cooperative decentralizzate e trust comuni dovrebbero gestire le risorse senza ministeri statali." },
-      "D": { "label": "Mercati privati competitivi", "reasoning": "Prezzi liberi e proprietà privata coordinano la conoscenza distribuita molto meglio di qualunque ente." }
+      "A": {
+        "label": "Pianificazione pubblica",
+        "reasoning": "Agenzie pubbliche democratiche devono pianificare la capacità e garantire accesso universale fuori dal profitto."
+      },
+      "B": {
+        "label": "Mercato misto con base sociale",
+        "reasoning": "Le imprese private possono operare dentro regole pubbliche forti e servizi essenziali garantiti."
+      },
+      "C": {
+        "label": "Cooperative di lavoratori e comunità",
+        "reasoning": "Cooperative decentralizzate e trust comuni dovrebbero gestire le risorse senza ministeri statali."
+      },
+      "D": {
+        "label": "Mercati privati competitivi",
+        "reasoning": "Prezzi liberi e proprietà privata coordinano la conoscenza distribuita molto meglio di qualunque ente."
+      }
     }
   },
   "CUL_ROOT_003": {
     "prompt": "Come dovrebbero rapportarsi le istituzioni pubbliche alle tradizioni ereditate, alla famiglia e alle nuove identità?",
     "epistemic_context": "Confronta la continuità culturale organica con il pluralismo auto-determinato.",
     "choices": {
-      "A": { "label": "Preservare le tradizioni fondanti", "reasoning": "Norme morali durature e legami familiari custodiscono una saggezza tacita che gli esperimenti rapidi erodono." },
-      "B": { "label": "Neutralità civica", "reasoning": "La legge deve restare neutrale tra visioni morali, proteggendo la libera associazione di tutti." },
-      "C": { "label": "Pluralismo strutturale attivo", "reasoning": "Le istituzioni devono smantellare le gerarchie ereditate e riconoscere identità fluide e auto-definite." },
-      "D": { "label": "Comunità culturali volontarie", "reasoning": "Ogni comunità dovrebbe fissare i propri standard culturali senza imporli agli altri." }
+      "A": {
+        "label": "Preservare le tradizioni fondanti",
+        "reasoning": "Norme morali durature e legami familiari custodiscono una saggezza tacita che gli esperimenti rapidi erodono."
+      },
+      "B": {
+        "label": "Neutralità civica",
+        "reasoning": "La legge deve restare neutrale tra visioni morali, proteggendo la libera associazione di tutti."
+      },
+      "C": {
+        "label": "Pluralismo strutturale attivo",
+        "reasoning": "Le istituzioni devono smantellare le gerarchie ereditate e riconoscere identità fluide e auto-definite."
+      },
+      "D": {
+        "label": "Comunità culturali volontarie",
+        "reasoning": "Ogni comunità dovrebbe fissare i propri standard culturali senza imporli agli altri."
+      }
     }
   },
   "PRG_ROOT_004": {
     "prompt": "IA di frontiera e biologia sintetica avanzano più in fretta delle leggi. Qual è l’approccio giusto?",
     "epistemic_context": "Contrappone il principio di precauzione all’accelerazione scientifica e tecnologica.",
     "choices": {
-      "A": { "label": "Moratorie precauzionali", "reasoning": "Fermare il rilascio ad alto rischio finché la sicurezza ecologica e sociale non sia dimostrata." },
-      "B": { "label": "Supervisione pubblica aperta", "reasoning": "Consentire la ricerca sotto audit open-source trasparenti e standard democratici." },
-      "C": { "label": "Accelerazione industriale mirata", "reasoning": "Accelerare le scoperte in energia e automazione per superare la scarsità materiale." },
-      "D": { "label": "Innovazione senza permessi", "reasoning": "Rimuovere i colli di bottiglia normativi: l’adattamento per tentativi batte ogni filtro centrale." }
+      "A": {
+        "label": "Moratorie precauzionali",
+        "reasoning": "Fermare il rilascio ad alto rischio finché la sicurezza ecologica e sociale non sia dimostrata."
+      },
+      "B": {
+        "label": "Supervisione pubblica aperta",
+        "reasoning": "Consentire la ricerca sotto audit open-source trasparenti e standard democratici."
+      },
+      "C": {
+        "label": "Accelerazione industriale mirata",
+        "reasoning": "Accelerare le scoperte in energia e automazione per superare la scarsità materiale."
+      },
+      "D": {
+        "label": "Innovazione senza permessi",
+        "reasoning": "Rimuovere i colli di bottiglia normativi: l’adattamento per tentativi batte ogni filtro centrale."
+      }
     }
   },
   "ECL_ROOT_005": {
     "prompt": "Quando la crescita industriale entra in conflitto con ecosistemi fragili, quale principio deve guidare le scelte?",
     "epistemic_context": "Misura l’utilità antropocentrica rispetto ai limiti biocentrici.",
     "choices": {
-      "A": { "label": "Prima il benessere umano", "reasoning": "La natura è una risorsa da gestire per elevare gli standard umani; la crescita finanzia tecnologie più pulite." },
-      "B": { "label": "Prezzare le esternalità sul mercato", "reasoning": "Dare un prezzo preciso a carbonio e inquinamento, lasciando poi che imprese e cittadini innovino." },
-      "C": { "label": "Limiti planetari rigidi", "reasoning": "Porre un tetto ai flussi materiali e ridurre i settori distruttivi anche se il PIL rallenta." },
-      "D": { "label": "Beni comuni bioregionali", "reasoning": "Riconoscere diritti legali agli ecosistemi e organizzare le economie locali sui bacini idrografici." }
+      "A": {
+        "label": "Prima il benessere umano",
+        "reasoning": "La natura è una risorsa da gestire per elevare gli standard umani; la crescita finanzia tecnologie più pulite."
+      },
+      "B": {
+        "label": "Prezzare le esternalità sul mercato",
+        "reasoning": "Dare un prezzo preciso a carbonio e inquinamento, lasciando poi che imprese e cittadini innovino."
+      },
+      "C": {
+        "label": "Limiti planetari rigidi",
+        "reasoning": "Porre un tetto ai flussi materiali e ridurre i settori distruttivi anche se il PIL rallenta."
+      },
+      "D": {
+        "label": "Beni comuni bioregionali",
+        "reasoning": "Riconoscere diritti legali agli ecosistemi e organizzare le economie locali sui bacini idrografici."
+      }
     }
   },
   "JUS_ROOT_006": {
     "prompt": "Dopo un reato grave o un danno sociale, cosa dovrebbe mettere al centro il sistema giudiziario?",
     "epistemic_context": "Contrappone deterrenza retributiva, riparazione comunitaria e prevenzione strutturale.",
     "choices": {
-      "A": { "label": "Pena proporzionale", "reasoning": "Sanzioni chiare e prevedibili scoraggiano i reati futuri e affermano la responsabilità morale." },
-      "B": { "label": "Neutralizzazione e ordine pubblico", "reasoning": "Allontanare i recidivi dalla vita pubblica per garantire la sicurezza dei quartieri." },
-      "C": { "label": "Riabilitazione e reinserimento", "reasoning": "Unire responsabilità, istruzione e percorsi terapeutici per rientrare nella vita civile." },
-      "D": { "label": "Riparazione comunitaria", "reasoning": "Sostituire il carcere con mediazione centrata sulle vittime, restituzione e rimozione delle cause materiali." }
+      "A": {
+        "label": "Pena proporzionale",
+        "reasoning": "Sanzioni chiare e prevedibili scoraggiano i reati futuri e affermano la responsabilità morale."
+      },
+      "B": {
+        "label": "Neutralizzazione e ordine pubblico",
+        "reasoning": "Allontanare i recidivi dalla vita pubblica per garantire la sicurezza dei quartieri."
+      },
+      "C": {
+        "label": "Riabilitazione e reinserimento",
+        "reasoning": "Unire responsabilità, istruzione e percorsi terapeutici per rientrare nella vita civile."
+      },
+      "D": {
+        "label": "Riparazione comunitaria",
+        "reasoning": "Sostituire il carcere con mediazione centrata sulle vittime, restituzione e rimozione delle cause materiali."
+      }
     }
   },
   "SOV_AX_007": {
     "prompt": "Durante una crisi geopolitica o disordini interni, il potere esecutivo dovrebbe poter scavalcare le assemblee ordinarie?",
     "epistemic_context": "Sonda il centralismo d’emergenza rispetto ai controlli costituzionali o locali.",
     "choices": {
-      "A": { "label": "Decreti esecutivi rapidi", "reasoning": "Una stabilizzazione rapida richiede poteri d’emergenza temporanei senza blocchi parlamentari." },
-      "B": { "label": "Controllo giudiziario e parlamentare rigido", "reasoning": "Le misure d’emergenza devono scadere presto e restare soggette a corti indipendenti." },
-      "C": { "label": "Nessuna sospensione delle garanzie", "reasoning": "È proprio nelle crisi che il potere centralizzato diventa più pericoloso: le decisioni restino locali." }
+      "A": {
+        "label": "Decreti esecutivi rapidi",
+        "reasoning": "Una stabilizzazione rapida richiede poteri d’emergenza temporanei senza blocchi parlamentari."
+      },
+      "B": {
+        "label": "Controllo giudiziario e parlamentare rigido",
+        "reasoning": "Le misure d’emergenza devono scadere presto e restare soggette a corti indipendenti."
+      },
+      "C": {
+        "label": "Nessuna sospensione delle garanzie",
+        "reasoning": "È proprio nelle crisi che il potere centralizzato diventa più pericoloso: le decisioni restino locali."
+      }
     }
   },
   "ECO_AX_008": {
     "prompt": "Cosa giustifica forti disuguaglianze di ricchezza tra individui?",
     "epistemic_context": "Confronta il titolo proprietario liberale con i principi egualitari e dei beni comuni.",
     "choices": {
-      "A": { "label": "Lo scambio volontario è giusto", "reasoning": "Se la ricchezza nasce da scambi volontari senza frode, nessuna redistribuzione è giustificata." },
-      "B": { "label": "Premiare l’innovazione, tassare le rendite", "reasoning": "Il reddito guadagnato è legittimo, ma rendite fondiarie e grandi eredità vanno tassate per dividendi pubblici." },
-      "C": { "label": "La disuguaglianza erode la libertà", "reasoning": "La ricchezza estrema si trasforma in potere politico: tasse progressive e proprietà pubblica proteggono la libertà." }
+      "A": {
+        "label": "Lo scambio volontario è giusto",
+        "reasoning": "Se la ricchezza nasce da scambi volontari senza frode, nessuna redistribuzione è giustificata."
+      },
+      "B": {
+        "label": "Premiare l’innovazione, tassare le rendite",
+        "reasoning": "Il reddito guadagnato è legittimo, ma rendite fondiarie e grandi eredità vanno tassate per dividendi pubblici."
+      },
+      "C": {
+        "label": "La disuguaglianza erode la libertà",
+        "reasoning": "La ricchezza estrema si trasforma in potere politico: tasse progressive e proprietà pubblica proteggono la libertà."
+      }
     }
   },
   "CUL_AX_009": {
     "prompt": "Come dovrebbero trattare scuole e media pubblici la storia nazionale e i valori civici comuni?",
     "epistemic_context": "Valuta coesione civica contro critica pluralista.",
     "choices": {
-      "A": { "label": "Coltivare un patrimonio condiviso", "reasoning": "La scuola deve trasmettere una narrazione civica coesa e rituali comuni." },
-      "B": { "label": "Indagine critica e pluralista", "reasoning": "Insegnare più prospettive, incluse le ingiustizie storiche, perché ciascuno formi i propri valori." },
-      "C": { "label": "Fine del monopolio scolastico statale", "reasoning": "Famiglie e comunità locali dovrebbero scegliere modelli educativi diversi senza programmi unici." }
+      "A": {
+        "label": "Coltivare un patrimonio condiviso",
+        "reasoning": "La scuola deve trasmettere una narrazione civica coesa e rituali comuni."
+      },
+      "B": {
+        "label": "Indagine critica e pluralista",
+        "reasoning": "Insegnare più prospettive, incluse le ingiustizie storiche, perché ciascuno formi i propri valori."
+      },
+      "C": {
+        "label": "Fine del monopolio scolastico statale",
+        "reasoning": "Famiglie e comunità locali dovrebbero scegliere modelli educativi diversi senza programmi unici."
+      }
     }
   },
   "PRG_AX_010": {
     "prompt": "Se l’automazione potesse eliminare metà del lavoro salariato di routine in dieci anni, come dovrebbe rispondere la società?",
     "epistemic_context": "Collega accelerazione tecnologica e distribuzione economica.",
     "choices": {
-      "A": { "label": "Rallentare per proteggere il lavoro", "reasoning": "Tassare l’automazione e difendere i mestieri esistenti per non svuotare le comunità." },
-      "B": { "label": "Lasciare che il mercato si adatti", "reasoning": "Nuovi settori assorbiranno i lavoratori se il mercato del lavoro resta flessibile." },
-      "C": { "label": "Accelerare e socializzare i dividendi", "reasoning": "Automatizzare il più possibile e condividere i frutti con orari più corti e dividendi universali." }
+      "A": {
+        "label": "Rallentare per proteggere il lavoro",
+        "reasoning": "Tassare l’automazione e difendere i mestieri esistenti per non svuotare le comunità."
+      },
+      "B": {
+        "label": "Lasciare che il mercato si adatti",
+        "reasoning": "Nuovi settori assorbiranno i lavoratori se il mercato del lavoro resta flessibile."
+      },
+      "C": {
+        "label": "Accelerare e socializzare i dividendi",
+        "reasoning": "Automatizzare il più possibile e condividere i frutti con orari più corti e dividendi universali."
+      }
     }
   },
   "ECL_AX_011": {
     "prompt": "Quale strategia energetica è più credibile per decarbonizzare una società industriale?",
     "epistemic_context": "Contrappone abbondanza nucleare/tecnologica e decrescita energetica.",
     "choices": {
-      "A": { "label": "Abbondanza nucleare e geotermica", "reasoning": "Costruire carico di base pulito ad alta densità per continuare a migliorare gli standard di vita." },
-      "B": { "label": "Rinnovabili + riduzione dei consumi", "reasoning": "Abbinare solare ed eolico a minor domanda energetica, trasporto pubblico e filiere locali." },
-      "C": { "label": "Mix energetico senza vincoli", "reasoning": "Mantenere energia fossile e nucleare accessibile ovunque le economie in sviluppo debbano crescere." }
+      "A": {
+        "label": "Abbondanza nucleare e geotermica",
+        "reasoning": "Costruire carico di base pulito ad alta densità per continuare a migliorare gli standard di vita."
+      },
+      "B": {
+        "label": "Rinnovabili + riduzione dei consumi",
+        "reasoning": "Abbinare solare ed eolico a minor domanda energetica, trasporto pubblico e filiere locali."
+      },
+      "C": {
+        "label": "Mix energetico senza vincoli",
+        "reasoning": "Mantenere energia fossile e nucleare accessibile ovunque le economie in sviluppo debbano crescere."
+      }
     }
   },
   "JUS_AX_012": {
     "prompt": "La sorveglianza predittiva e i modelli algoritmici di rischio andrebbero usati in polizia e nelle sentenze?",
     "epistemic_context": "Mette alla prova sicurezza preventiva contro libertà civili.",
     "choices": {
-      "A": { "label": "Sì, se riducono i crimini violenti", "reasoning": "Polizia basata sui dati e telecamere sono giustificate se riducono concretamente i danni." },
-      "B": { "label": "Solo con mandati mirati e zero scoring", "reasoning": "Consentire indagini mirate su mandato del giudice, mai punteggi algoritmici automatici." },
-      "C": { "label": "Vietare sorveglianza biometrica e predittiva", "reasoning": "La sorveglianza di massa amplifica i pregiudizi strutturali e il controllo statale." }
+      "A": {
+        "label": "Sì, se riducono i crimini violenti",
+        "reasoning": "Polizia basata sui dati e telecamere sono giustificate se riducono concretamente i danni."
+      },
+      "B": {
+        "label": "Solo con mandati mirati e zero scoring",
+        "reasoning": "Consentire indagini mirate su mandato del giudice, mai punteggi algoritmici automatici."
+      },
+      "C": {
+        "label": "Vietare sorveglianza biometrica e predittiva",
+        "reasoning": "La sorveglianza di massa amplifica i pregiudizi strutturali e il controllo statale."
+      }
     }
   },
   "SOV_EXEC_013": {
     "prompt": "Quando una corte nazionale e un’assemblea democratica locale si bloccano sull’uso di una risorsa, chi prevale?",
     "epistemic_context": "Verifica se i centralisti o federalisti accettano il veto locale.",
     "choices": {
-      "A": { "label": "La corte nazionale", "reasoning": "La legge nazionale uniforme deve prevalere per evitare regole a macchia di leopardo." },
-      "B": { "label": "L’assemblea locale", "reasoning": "Chi vive le conseguenze quotidiane sul territorio deve avere l’ultima parola." },
-      "C": { "label": "Giuria civica indipendente", "reasoning": "Una giuria regionale estratta a sorte dovrebbe mediare tra le due parti." }
+      "A": {
+        "label": "La corte nazionale",
+        "reasoning": "La legge nazionale uniforme deve prevalere per evitare regole a macchia di leopardo."
+      },
+      "B": {
+        "label": "L’assemblea locale",
+        "reasoning": "Chi vive le conseguenze quotidiane sul territorio deve avere l’ultima parola."
+      },
+      "C": {
+        "label": "Giuria civica indipendente",
+        "reasoning": "Una giuria regionale estratta a sorte dovrebbe mediare tra le due parti."
+      }
     }
   },
   "ECO_PROP_014": {
     "prompt": "Quando i titoli di proprietà privata sono contestati da scioperi o occupazioni abitative, come va fatto rispettare il titolo?",
     "epistemic_context": "Verifica assiomatica: rivela se i sostenitori del mercato si appoggiano alla coercizione statale.",
     "choices": {
-      "A": { "label": "Polizia statale e sgomberi d’urgenza", "reasoning": "Impiegare subito le forze dell’ordine statali per sgomberare e tutelare il titolo di proprietà." },
-      "B": { "label": "Arbitrato volontario e mediazione privata", "reasoning": "Risolvere la disputa tramite arbitri neutrali senza intervento militare dello Stato." },
-      "C": { "label": "Negoziare uso sociale e diritti degli inquilini", "reasoning": "La proprietà comporta obblighi sociali: dare priorità all’accesso abitativo e alla mediazione." }
+      "A": {
+        "label": "Polizia statale e sgomberi d’urgenza",
+        "reasoning": "Impiegare subito le forze dell’ordine statali per sgomberare e tutelare il titolo di proprietà."
+      },
+      "B": {
+        "label": "Arbitrato volontario e mediazione privata",
+        "reasoning": "Risolvere la disputa tramite arbitri neutrali senza intervento militare dello Stato."
+      },
+      "C": {
+        "label": "Negoziare uso sociale e diritti degli inquilini",
+        "reasoning": "La proprietà comporta obblighi sociali: dare priorità all’accesso abitativo e alla mediazione."
+      }
     }
   },
   "ECO_PLAN_015": {
     "prompt": "Se le cooperative decentralizzate non riescono a raggiungere gli obiettivi nazionali di casa o energia, cosa fare?",
     "epistemic_context": "Verifica assiomatica: testa se gli egualitari ripiegano su quote centralizzate.",
     "choices": {
-      "A": { "label": "Imporre quote statali vincolanti", "reasoning": "Un’autorità centrale di pianificazione deve intervenire con obiettivi produttivi obbligatori." },
-      "B": { "label": "Correggere credito e incentivi cooperativi", "reasoning": "Mantenere la proprietà decentralizzata e risolvere i colli di bottiglia tramite credito mutualistico." },
-      "C": { "label": "Aprire il settore a operatori privati", "reasoning": "Consentire la concorrenza privata per colmare il divario di offerta." }
+      "A": {
+        "label": "Imporre quote statali vincolanti",
+        "reasoning": "Un’autorità centrale di pianificazione deve intervenire con obiettivi produttivi obbligatori."
+      },
+      "B": {
+        "label": "Correggere credito e incentivi cooperativi",
+        "reasoning": "Mantenere la proprietà decentralizzata e risolvere i colli di bottiglia tramite credito mutualistico."
+      },
+      "C": {
+        "label": "Aprire il settore a operatori privati",
+        "reasoning": "Consentire la concorrenza privata per colmare il divario di offerta."
+      }
     }
   },
   "CUL_SYN_016": {
     "prompt": "Associazioni religiose o filosofiche dovrebbero poter imporre criteri tradizionali di adesione in scuole aperte al pubblico?",
     "epistemic_context": "Esplora il confine tra pluralismo, tradizione e libertà di associazione.",
     "choices": {
-      "A": { "label": "Sì, tutelare l’autonomia associativa", "reasoning": "Le comunità devono restare libere di mantenere la propria identità morale." },
-      "B": { "label": "No, gli spazi pubblici devono essere inclusivi", "reasoning": "Le norme antidiscriminazione valgono ovunque operino fondi o servizi pubblici." },
-      "C": { "label": "Separare i fondi dall’autonomia privata", "reasoning": "Solo le istituzioni senza alcun finanziamento pubblico dovrebbero fissare criteri esclusivi." }
+      "A": {
+        "label": "Sì, tutelare l’autonomia associativa",
+        "reasoning": "Le comunità devono restare libere di mantenere la propria identità morale."
+      },
+      "B": {
+        "label": "No, gli spazi pubblici devono essere inclusivi",
+        "reasoning": "Le norme antidiscriminazione valgono ovunque operino fondi o servizi pubblici."
+      },
+      "C": {
+        "label": "Separare i fondi dall’autonomia privata",
+        "reasoning": "Solo le istituzioni senza alcun finanziamento pubblico dovrebbero fissare criteri esclusivi."
+      }
     }
   },
   "PRG_SYN_017": {
     "prompt": "I pesi dei modelli IA più potenti e i dataset scientifici vanno pubblicati apertamente o riservati a laboratori autorizzati?",
     "epistemic_context": "Collega accelerazione tecnologica e beni comuni aperti contro filtri di sicurezza.",
     "choices": {
-      "A": { "label": "Riservare a laboratori autorizzati", "reasoning": "Tenere le capacità di frontiera dietro licenze di sicurezza per prevenire abusi." },
-      "B": { "label": "Pubblicazione aperta e peer review", "reasoning": "La verifica aperta e distribuita individua i difetti più in fretta dei monopoli chiusi." },
-      "C": { "label": "Bene comune con audit pubblico", "reasoning": "Ospitare i modelli in trust pubblici di ricerca con accesso graduato ai ricercatori verificati." }
+      "A": {
+        "label": "Riservare a laboratori autorizzati",
+        "reasoning": "Tenere le capacità di frontiera dietro licenze di sicurezza per prevenire abusi."
+      },
+      "B": {
+        "label": "Pubblicazione aperta e peer review",
+        "reasoning": "La verifica aperta e distribuita individua i difetti più in fretta dei monopoli chiusi."
+      },
+      "C": {
+        "label": "Bene comune con audit pubblico",
+        "reasoning": "Ospitare i modelli in trust pubblici di ricerca con accesso graduato ai ricercatori verificati."
+      }
     }
   },
   "JUS_SYN_018": {
     "prompt": "Quando un furto contro la proprietà è spinto da povertà acuta, cosa dovrebbe privilegiare un tribunale?",
     "epistemic_context": "Sintetizza Giustizia, Economia e Sovranità.",
     "choices": {
-      "A": { "label": "Stretta uguaglianza formale", "reasoning": "Applicare la stessa pena prevista dalla legge a prescindere dalla condizione economica." },
-      "B": { "label": "Restituzione + sostegno sociale", "reasoning": "Sostituire il carcere con restituzione comunitaria e supporto materiale per evitare recidive." },
-      "C": { "label": "Mediazione guidata dalla vittima", "reasoning": "Lasciare che la parte lesa e la comunità concordino una riparazione diretta." }
+      "A": {
+        "label": "Stretta uguaglianza formale",
+        "reasoning": "Applicare la stessa pena prevista dalla legge a prescindere dalla condizione economica."
+      },
+      "B": {
+        "label": "Restituzione + sostegno sociale",
+        "reasoning": "Sostituire il carcere con restituzione comunitaria e supporto materiale per evitare recidive."
+      },
+      "C": {
+        "label": "Mediazione guidata dalla vittima",
+        "reasoning": "Lasciare che la parte lesa e la comunità concordino una riparazione diretta."
+      }
+    }
+  },
+  "SOV_FED_019": {
+    "prompt": "I comuni o le regioni dovrebbero avere il diritto costituzionale di secessione tramite maggioranza qualificata locale?",
+    "epistemic_context": "Mette a confronto l’autodeterminazione locale con l’integrità territoriale.",
+    "choices": {
+      "A": {
+        "label": "No, l’unità nazionale è indivisibile",
+        "reasoning": "La secessione unilaterale destabilizza le infrastrutture comuni e la tutela delle minoranze."
+      },
+      "B": {
+        "label": "Sì, con transizione negoziata",
+        "reasoning": "Il consenso dei governati richiede una via d’uscita pacifica e legittima."
+      },
+      "C": {
+        "label": "Solo tramite referendum federato",
+        "reasoning": "Sia la regione che la federazione nel suo complesso dovrebbero votare sui termini."
+      }
+    }
+  },
+  "ECO_LAND_020": {
+    "prompt": "Come dovrebbe trattare la società l’aumento di valore dei terreni urbani dovuto a trasporti pubblici e crescita della comunità?",
+    "epistemic_context": "Confronta la cattura della rendita fondiaria georgista con la rivalutazione immobiliare privata.",
+    "choices": {
+      "A": {
+        "label": "I proprietari trattengono l’intero aumento",
+        "reasoning": "Tassare plusvalenze non realizzate mina la sicurezza della proprietà privata."
+      },
+      "B": {
+        "label": "Tassare il valore nudo del suolo",
+        "reasoning": "Prelevare la rendita fondiaria non guadagnata per sostituire le tasse su lavoro e impresa."
+      },
+      "C": {
+        "label": "Trust fondiari comunitari",
+        "reasoning": "Sottrarre del tutto il suolo urbano ai mercati speculativi."
+      }
+    }
+  },
+  "CUL_SPEECH_021": {
+    "prompt": "Come dovrebbero affrontare le comunità i discorsi che marginalizzano gruppi vulnerabili?",
+    "epistemic_context": "Contrappone assolutismo della libertà di parola e riduzione del danno strutturale.",
+    "choices": {
+      "A": {
+        "label": "Tutelare ogni parola non violenta",
+        "reasoning": "Gli strumenti di censura finiscono sempre per essere usati contro il dissenso."
+      },
+      "B": {
+        "label": "Responsabilità comunitaria, non tribunali",
+        "reasoning": "Contrastare i discorsi dannosi sul piano sociale senza consegnare allo Stato la polizia del linguaggio."
+      },
+      "C": {
+        "label": "Limiti legali chiari contro l’odio",
+        "reasoning": "Vietare istigazione e discorsi d’odio per tutelare la pari dignità civica."
+      }
+    }
+  },
+  "PRG_GEO_022": {
+    "prompt": "Se il riscaldamento globale superasse soglie critiche, le nazioni dovrebbero ricorrere alla geoingegneria stratosferica?",
+    "epistemic_context": "Verifica se i rispondenti accettano interventi tecnologici unilaterali sul clima.",
+    "choices": {
+      "A": {
+        "label": "Agire subito, anche unilateralmente",
+        "reasoning": "Evitare un riscaldamento catastrofico giustifica un intervento tecnologico rapido."
+      },
+      "B": {
+        "label": "Solo tramite trattato globale democratico",
+        "reasoning": "Interventi planetari richiedono prima un ampio consenso internazionale."
+      },
+      "C": {
+        "label": "Rifiutare la geoingegneria, tagliare le emissioni",
+        "reasoning": "Intervenire sui sistemi atmosferici rischia contraccolpi ecologici irreversibili."
+      }
+    }
+  },
+  "ECL_REW_023": {
+    "prompt": "Grandi corridoi naturali dovrebbero restare chiusi all’estrazione anche se i paesi vicini perdono posti di lavoro?",
+    "epistemic_context": "Valuta la preservazione biocentrica contro il sostegno economico locale.",
+    "choices": {
+      "A": {
+        "label": "Proteggere la natura senza condizioni",
+        "reasoning": "Gli ecosistemi non umani non possono essere scambiati per profitti a breve termine."
+      },
+      "B": {
+        "label": "Tutela abbinata a fondi di transizione",
+        "reasoning": "Proteggere gli ecosistemi garantendo ai lavoratori locali nuovi ruoli di cura ambientale."
+      },
+      "C": {
+        "label": "Priorità ai mezzi di sussistenza locali",
+        "reasoning": "L’estrazione controllata deve continuare dove le comunità ne dipendono."
+      }
+    }
+  },
+  "JUS_ABOL_024": {
+    "prompt": "L’isolamento carcerario e le pene minime obbligatorie dovrebbero essere aboliti?",
+    "epistemic_context": "Esplora i limiti penologici tra deterrenza e dignità umana.",
+    "choices": {
+      "A": {
+        "label": "Mantenerli per i casi gravi",
+        "reasoning": "Pene minime e isolamento garantiscono ordine e deterrenza."
+      },
+      "B": {
+        "label": "Abolire entrambi completamente",
+        "reasoning": "Entrambi costituiscono crudeltà strutturale e peggiorano la recidiva."
+      },
+      "C": {
+        "label": "Stop alle pene minime, limitare l’isolamento",
+        "reasoning": "Restituire discrezionalità ai giudici limitando l’isolamento a rare emergenze."
+      }
+    }
+  },
+  "SOV_SORT_025": {
+    "prompt": "Assemblee di cittadini estratte a sorte potrebbero governare in modo più equo dei politici di professione?",
+    "epistemic_context": "Confronta sorteggio civico, democrazia elettorale ed epistocrazia.",
+    "choices": {
+      "A": {
+        "label": "Sì, sostituire le camere alte col sorteggio",
+        "reasoning": "Cittadini estratti a sorte spezzano il monopolio dei partiti e delle lobby."
+      },
+      "B": {
+        "label": "No, restano essenziali le elezioni",
+        "reasoning": "I rappresentanti eletti possono essere sfiduciati col voto; chi è sorteggiato no."
+      },
+      "C": {
+        "label": "Unire assemblee civiche e panel di esperti",
+        "reasoning": "I cittadini fissano i valori, gli esperti redigono l’attuazione tecnica."
+      }
+    }
+  },
+  "ECO_PAT_026": {
+    "prompt": "Farmaci e software finanziati con denaro pubblico dovrebbero essere esclusi dai brevetti privati?",
+    "epistemic_context": "Confronta i beni comuni della conoscenza con gli incentivi brevettuali.",
+    "choices": {
+      "A": {
+        "label": "Mantenere i brevetti per attrarre capitali",
+        "reasoning": "Senza esclusiva brevettuale, i privati non finanziano trial clinici costosi."
+      },
+      "B": {
+        "label": "Denaro pubblico, codice e brevetti pubblici",
+        "reasoning": "Ciò che è pagato dai contribuenti appartiene al pubblico dominio aperto."
+      },
+      "C": {
+        "label": "Premi pubblici al posto dei monopoli",
+        "reasoning": "Ricompensare le scoperte con premi pubblici e aprire subito la formula."
+      }
+    }
+  },
+  "CUL_ASSIM_028": {
+    "prompt": "La piena inclusione civica dovrebbe richiedere l’assimilazione linguistica e culturale?",
+    "epistemic_context": "Sonda l’assimilazionismo civico contro il pluralismo multiculturale.",
+    "choices": {
+      "A": {
+        "label": "Sì, richiedere standard culturali condivisi",
+        "reasoning": "La fiducia sociale si regge su lingua comune e abitudini civiche condivise."
+      },
+      "B": {
+        "label": "Incoraggiare la lingua, tutelare il pluralismo",
+        "reasoning": "Offrire corsi gratuiti di lingua senza imporre conformità culturale."
+      },
+      "C": {
+        "label": "Piena autonomia multiculturale",
+        "reasoning": "I diritti civici spettano a ogni residente a prescindere dall’identità culturale."
+      }
+    }
+  },
+  "PRG_BIO_029": {
+    "prompt": "Adulti e famiglie dovrebbero poter accedere a potenziamenti genetici per longevità o cognizione?",
+    "epistemic_context": "Esplora la libertà morfologica rispetto alla prudenza bioetica.",
+    "choices": {
+      "A": {
+        "label": "Vietare potenziamenti non terapeutici",
+        "reasoning": "L’enhancement rischia nuove caste biologiche e danni imprevisti."
+      },
+      "B": {
+        "label": "Consentirli solo con accesso pubblico universale",
+        "reasoning": "Permettere potenziamenti sicuri solo se non sono riservati a chi è ricco."
+      },
+      "C": {
+        "label": "Piena libertà morfologica",
+        "reasoning": "L’autonomia sul proprio corpo include il diritto di migliorare la propria biologia."
+      }
+    }
+  },
+  "ECL_WORK_030": {
+    "prompt": "Scambieresti una maggiore produzione di beni con una settimana lavorativa di 20 ore e un’impronta ecologica più bassa?",
+    "epistemic_context": "Collega Ecologia, Economia e Cultura del lavoro.",
+    "choices": {
+      "A": {
+        "label": "Mantenere alta produzione e crescita",
+        "reasoning": "Abbondanza materiale e industria competitiva restano essenziali."
+      },
+      "B": {
+        "label": "Scegliere orari ridotti e sufficienza",
+        "reasoning": "Tempo libero autonomo e stabilità ecologica contano più del consumo infinito."
+      },
+      "C": {
+        "label": "Prima automatizzare, poi ridurre l’orario",
+        "reasoning": "Usare la produttività per tagliare le ore senza abbassare gli standard materiali."
+      }
+    }
+  },
+  "JUS_MED_031": {
+    "prompt": "Vittime e comunità colpite dovrebbero poter scegliere la mediazione riparativa al posto del carcere?",
+    "epistemic_context": "Confronta giustizia centrata sulla vittima e monopolio dell’azione penale.",
+    "choices": {
+      "A": {
+        "label": "No, i reati offendono la legge pubblica",
+        "reasoning": "I pubblici ministeri devono garantire pene uniformi a prescindere dalle parti."
+      },
+      "B": {
+        "label": "Sì, dare priorità alla riparazione",
+        "reasoning": "Restituzione e responsabilità diretta riparano il danno meglio della prigione."
+      },
+      "C": {
+        "label": "Solo per reati non violenti",
+        "reasoning": "Usare la mediazione per danni materiali o minori, e i tribunali per i crimini violenti."
+      }
+    }
+  },
+  "SOV_CONF_032": {
+    "prompt": "Comuni confederati possono garantire la difesa comune senza esercito permanente né fisco centrale?",
+    "epistemic_context": "Verifica profonda sulla confederazione senza Stato.",
+    "choices": {
+      "A": {
+        "label": "No, la difesa richiede fisco centrale",
+        "reasoning": "Senza capacità fiscale vincolante le federazioni crollano sotto pressione esterna."
+      },
+      "B": {
+        "label": "Sì, tramite patti confederati di mutuo aiuto",
+        "reasoning": "Milizie revocabili e patti volontari evitano una burocrazia militare permanente."
+      },
+      "C": {
+        "label": "Solo difesa federale minima",
+        "reasoning": "Mettere in comune la sola difesa esterna lasciando locale tutta la vita civile."
+      }
+    }
+  },
+  "ECO_CYB_033": {
+    "prompt": "Una contabilità fisica in tempo reale potrebbe sostituire i prezzi monetari nelle filiere essenziali?",
+    "epistemic_context": "Valuta la pianificazione cibernetica in natura contro i prezzi di mercato.",
+    "choices": {
+      "A": {
+        "label": "Sì, calcolare direttamente i flussi fisici",
+        "reasoning": "La telemetria moderna può bilanciare i bisogni materiali senza mercati speculativi."
+      },
+      "B": {
+        "label": "No, le preferenze disperse richiedono prezzi",
+        "reasoning": "Nessun algoritmo può cogliere scelte tacite e mutevoli come fa il sistema dei prezzi."
+      },
+      "C": {
+        "label": "Quote fisiche solo per carbonio ed energia",
+        "reasoning": "Tenere i prezzi per i beni di consumo e quote fisiche per i limiti ecologici."
+      }
+    }
+  },
+  "CUL_KIN_034": {
+    "prompt": "I diritti legali di parentela e cura dovrebbero valere allo stesso modo per nuclei non nucleari e famiglie scelte?",
+    "epistemic_context": "Approfondisce il pluralismo nel diritto di famiglia.",
+    "choices": {
+      "A": {
+        "label": "Ancorare la legge alla famiglia nucleare",
+        "reasoning": "I legami intergenerazionali prosperano meglio con forme giuridiche tradizionali chiare."
+      },
+      "B": {
+        "label": "Riconoscere tutte le reti di cura consenzienti",
+        "reasoning": "La legge deve sostenere le relazioni di cura reali invece di imporne un solo modello."
+      },
+      "C": {
+        "label": "Scollegare del tutto i diritti dal matrimonio",
+        "reasoning": "Legare tutele sociali e sanitarie direttamente alle singole persone."
+      }
+    }
+  },
+  "PRG_SLOW_035": {
+    "prompt": "I feed algoritmici dovrebbero essere obbligati per legge a rallentare l’amplificazione virale?",
+    "epistemic_context": "Confronta ecologia dell’attenzione e libero flusso dell’informazione.",
+    "choices": {
+      "A": {
+        "label": "Sì, imporre attrito e feed cronologici",
+        "reasoning": "Proteggere l’attenzione deliberativa conta più dell’engagement delle piattaforme."
+      },
+      "B": {
+        "label": "Imporre algoritmi aperti scelti dall’utente",
+        "reasoning": "Lasciare che ogni utente scelga il proprio filtro invece di vietare la viralità."
+      },
+      "C": {
+        "label": "Nessuna regolazione statale dei feed",
+        "reasoning": "Le scelte editoriali e di ranking spettano alle piattaforme e agli utenti."
+      }
+    }
+  },
+  "ECL_SEA_036": {
+    "prompt": "Se l’estrazione mineraria sui fondali marini accelera l’abbondanza di batterie, il danno ai fondali vale il costo?",
+    "epistemic_context": "Confronta accelerazione green-tech ed ecosistemi oceanici.",
+    "choices": {
+      "A": {
+        "label": "Sì, accelerare l’offerta di minerali",
+        "reasoning": "La rapida elettrificazione pesa più del disturbo localizzato ai fondali."
+      },
+      "B": {
+        "label": "Moratoria sull’estrazione abissale",
+        "reasoning": "Puntare su riciclo, batterie più piccole e trasporto pubblico invece di toccare gli oceani."
+      },
+      "C": {
+        "label": "Solo sotto regole scientifiche internazionali",
+        "reasoning": "Consentire estrazioni limitate solo se validate da scienza marina indipendente."
+      }
+    }
+  },
+  "JUS_PREV_038": {
+    "prompt": "Chi viene valutato ad alto rischio di recidiva dovrebbe poter subire una detenzione preventiva a tempo indeterminato?",
+    "epistemic_context": "Verifica i limiti dell’incapacitazione preventiva rispetto al giusto processo.",
+    "choices": {
+      "A": {
+        "label": "Sì, la sicurezza pubblica viene prima",
+        "reasoning": "Prevenire danni futuri prevedibili giustifica il prolungamento della detenzione."
+      },
+      "B": {
+        "label": "Mai: punire solo atti provati",
+        "reasoning": "La detenzione preventiva distrugge il giusto processo e presume la colpevolezza."
+      },
+      "C": {
+        "label": "Sostituire il carcere con supporto intensivo",
+        "reasoning": "Offrire alloggio, cura clinica e accompagnamento comunitario."
+      }
+    }
+  },
+  "YGG_SOV_039": {
+    "prompt": "Le assemblee di quartiere dovrebbero controllare direttamente i budget della polizia locale?",
+    "epistemic_context": "Esplora il controllo comunitario sulla sicurezza pubblica.",
+    "choices": {
+      "A": {
+        "label": "Tenere la polizia sotto standard nazionali",
+        "reasoning": "La supervisione centrale evita abusi locali e garantisce diritti uniformi."
+      },
+      "B": {
+        "label": "Affidare i budget alle assemblee di quartiere",
+        "reasoning": "Chi subisce direttamente le conseguenze della sicurezza deve deciderne mandato e fondi."
+      },
+      "C": {
+        "label": "Co-gestione con comitati civili",
+        "reasoning": "Mantenere corpi professionali nella legge nazionale ma con potere di veto locale sui fondi."
+      }
+    }
+  },
+  "YGG_ECO_040": {
+    "prompt": "Smart contract e arbitri privati dovrebbero gestire gli scambi commerciali transfrontalieri?",
+    "epistemic_context": "Confronta arbitrato privato decentralizzato e corti pubbliche.",
+    "choices": {
+      "A": {
+        "label": "Smart contract e arbitrato privato",
+        "reasoning": "Il commercio internazionale scorre più rapido con escrow crittografici neutrali."
+      },
+      "B": {
+        "label": "Corti commerciali pubbliche internazionali",
+        "reasoning": "Corti pubbliche vincolanti impediscono ai grandi gruppi di manipolare le clausole."
+      },
+      "C": {
+        "label": "Protocolli aperti con appello pubblico",
+        "reasoning": "Usare escrow automatici per i pagamenti ordinari, con ricorso pubblico finale."
+      }
+    }
+  },
+  "YGG_CUL_041": {
+    "prompt": "I fondi pubblici dovrebbero sostenere opere artistiche che decostruiscono i miti nazionali?",
+    "epistemic_context": "Valuta il ruolo critico dell’arte rispetto alla coesione simbolica.",
+    "choices": {
+      "A": {
+        "label": "Finanziare l’arte critica e iconoclasta",
+        "reasoning": "La cultura pubblica cresce quando gli artisti possono mettere in discussione ogni mito."
+      },
+      "B": {
+        "label": "Riservare i fondi al patrimonio condiviso",
+        "reasoning": "I soldi dei contribuenti devono rafforzare la coesione civica."
+      },
+      "C": {
+        "label": "Giurie indipendenti tra pari",
+        "reasoning": "Togliere ogni criterio politico e lasciare le assegnazioni a giurie artistiche autonome."
+      }
+    }
+  },
+  "YGG_PRO_042": {
+    "prompt": "I grandi cluster di calcolo oltre una soglia critica dovrebbero richiedere una licenza internazionale?",
+    "epistemic_context": "Confronta governance globale del compute e calcolo senza permessi.",
+    "choices": {
+      "A": {
+        "label": "Richiedere licenze internazionali sul calcolo",
+        "reasoning": "I grandi addestramenti comportano rischi globali che giustificano soglie verificabili."
+      },
+      "B": {
+        "label": "Mantenere il calcolo libero e aperto",
+        "reasoning": "Le licenze sull’hardware blindano i laboratori dominanti e frenano la ricerca aperta."
+      },
+      "C": {
+        "label": "Regolare gli usi finali, non l’hardware",
+        "reasoning": "Controllare gli impieghi ad alto rischio in medicina o reti senza licenziare il compute."
+      }
+    }
+  },
+  "YGG_ECO_043": {
+    "prompt": "I bacini idrografici naturali, anziché le province storiche, dovrebbero definire i confini amministrativi locali?",
+    "epistemic_context": "Esplora il bioregionalismo contro la continuità amministrativa.",
+    "choices": {
+      "A": {
+        "label": "Organizzare il governo sui bacini idrografici",
+        "reasoning": "Gli ecosistemi ignorano i confini storici: le bioregioni allineano potere e territorio."
+      },
+      "B": {
+        "label": "Preservare i confini comunali storici",
+        "reasoning": "Le comunità civiche consolidate offrono stabilità e continuità democratica."
+      },
+      "C": {
+        "label": "Aggiungere consigli di bacino vincolanti",
+        "reasoning": "Mantenere i comuni esistenti dando ai consigli bioregionali potere su acqua e suolo."
+      }
+    }
+  },
+  "YGG_JUS_044": {
+    "prompt": "Il lavoro di cura non retribuito dovrebbe valere quanto il lavoro formale ai fini della pensione civica?",
+    "epistemic_context": "Valuta il riconoscimento sociale della cura rispetto ai contributi salariati.",
+    "choices": {
+      "A": {
+        "label": "Riconoscere la cura alla pari nella pensione",
+        "reasoning": "Cura di figli, anziani e comunità sostiene la società quanto il lavoro salariato."
+      },
+      "B": {
+        "label": "Legare la pensione solo ai contributi versati",
+        "reasoning": "I sistemi previdenziali restano sostenibili ed equi se commisurati al lavoro pagato."
+      },
+      "C": {
+        "label": "Pensione di base universale + integrazioni",
+        "reasoning": "Garantire a tutti una base pensionistica dignitosa a prescindere dalla storia lavorativa."
+      }
+    }
+  },
+  "YGG_SOV_045": {
+    "prompt": "L’autocustodia crittografica dei risparmi dovrebbe essere protetta dai controlli sui capitali?",
+    "epistemic_context": "Confronta sovranità finanziaria individuale e sovranità monetaria statale.",
+    "choices": {
+      "A": {
+        "label": "Tutelare l’autocustodia crittografica",
+        "reasoning": "Serve uno strumento resistente alla censura come argine contro sequestri e controlli."
+      },
+      "B": {
+        "label": "Assoggettare la custodia alle regole sui capitali",
+        "reasoning": "L’autocustodia deregolamentata facilita l’evasione e indebolisce la sovranità monetaria."
+      },
+      "C": {
+        "label": "Tutelare i wallet personali sotto soglia",
+        "reasoning": "Proteggere i piccoli portafogli applicando regole antiriciclaggio ai grandi flussi."
+      }
+    }
+  },
+  "YGG_ECO_046": {
+    "prompt": "Le cooperative di lavoratori dovrebbero ricevere credito agevolato rispetto alle società per azioni?",
+    "epistemic_context": "Confronta neutralità del credito e sostegno alla democrazia economica.",
+    "choices": {
+      "A": {
+        "label": "Mantenere il credito neutrale tra imprese",
+        "reasoning": "Il capitale deve andare a chi serve meglio i clienti, cooperativa o società di capitali."
+      },
+      "B": {
+        "label": "Dare credito agevolato alle cooperative",
+        "reasoning": "Le imprese democratiche distribuiscono meglio la ricchezza e radicano il lavoro."
+      },
+      "C": {
+        "label": "Sostenere solo i rilevamenti dei lavoratori",
+        "reasoning": "Offrire credito di transizione quando i dipendenti rilevano aziende in chiusura."
+      }
+    }
+  },
+  "YGG_CUL_047": {
+    "prompt": "Le cerimonie civiche pubbliche dovrebbero restare strettamente laiche e facoltative?",
+    "epistemic_context": "Confronta laicità pluralista e simboli civico-religiosi tradizionali.",
+    "choices": {
+      "A": {
+        "label": "Mantenere le cerimonie laiche e facoltative",
+        "reasoning": "Una società pluralista include tutti quando i riti pubblici restano neutrali."
+      },
+      "B": {
+        "label": "Custodire le tradizioni civico-religiose",
+        "reasoning": "I simboli condivisi rafforzano la coesione e la continuità tra generazioni."
+      },
+      "C": {
+        "label": "Alternare tradizioni diverse a rotazione",
+        "reasoning": "Rispecchiare il pluralismo locale accogliendo più tradizioni volontarie."
+      }
+    }
+  },
+  "YGG_PRO_048": {
+    "prompt": "I dati dei trial clinici medici dovrebbero essere obbligatoriamente open-access fin dal primo giorno?",
+    "epistemic_context": "Confronta trasparenza scientifica immediata e riservatezza commerciale R&S.",
+    "choices": {
+      "A": {
+        "label": "Obbligare l’open-access immediato sui dati",
+        "reasoning": "Dati aperti dal giorno uno impediscono di nascondere esiti negativi e accelerano le cure."
+      },
+      "B": {
+        "label": "Proteggere i dati durante la sperimentazione",
+        "reasoning": "La riservatezza commerciale consente alle biotech di recuperare alti rischi di ricerca."
+      },
+      "C": {
+        "label": "Obbligo di apertura solo per trial pubblici",
+        "reasoning": "Imporre piena trasparenza ogni volta che partecipano fondi pubblici o università."
+      }
+    }
+  },
+  "YGG_ECO_049": {
+    "prompt": "Gli allevamenti industriali dovrebbero essere progressivamente dismessi tramite prezzi ecologici?",
+    "epistemic_context": "Esplora tassazione ecologica alimentare contro accessibilità dei prezzi agricoli.",
+    "choices": {
+      "A": {
+        "label": "Incorporare nei prezzi i costi ecologici",
+        "reasoning": "Un prezzo pieno riflette metano, acqua e suolo, accelerando la transizione alimentare."
+      },
+      "B": {
+        "label": "Tutelare carne accessibile e filiere agricole",
+        "reasoning": "Il costo del cibo e il reddito agricolo non vanno compressi con tasse punitive."
+      },
+      "C": {
+        "label": "Finanziare alternative vegetali e coltivate",
+        "reasoning": "Rendere più economiche le proteine sostenibili tramite ricerca invece di tassare la spesa."
+      }
+    }
+  },
+  "YGG_JUS_050": {
+    "prompt": "Il contrasto visibile contro i piccoli disordini urbani dovrebbe restare una priorità civica?",
+    "epistemic_context": "Confronta prevenzione situazionale del decoro e intervento sociale.",
+    "choices": {
+      "A": {
+        "label": "Dare priorità all’ordine pubblico visibile",
+        "reasoning": "Fermare subito i piccoli disordini protegge gli spazi comuni ed evita il degrado."
+      },
+      "B": {
+        "label": "Sostituire le multe con intervento sociale",
+        "reasoning": "Criminalizzare il piccolo disordine colpisce la povertà; servono casa e ascolto."
+      },
+      "C": {
+        "label": "Affidarsi a mediatori civici disarmati",
+        "reasoning": "Curare strade sicure tramite mediatori comunali non punitivi invece di verbali."
+      }
     }
   }
 }

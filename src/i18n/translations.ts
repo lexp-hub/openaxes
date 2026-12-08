@@ -397,6 +397,19 @@ export const AXIS_IT: Record<
   },
 };
 
+export const RECAL_IT: Record<string, string> = {
+  GRAFT_PROP_SOV_01:
+    'Ricalibra Sovranità verso Autorità Centralizzata quando la tutela della proprietà di mercato si appoggia a polizia statale e sgomberi d’urgenza.',
+  GRAFT_PLAN_SOV_02:
+    'Ricalibra Sovranità verso Autorità Centralizzata quando la distribuzione egualitaria richiede quote nazionali vincolanti.',
+  GRAFT_GEO_ECL_03:
+    'Corregge Ecologia verso Utilità Umana quando le soluzioni climatiche si affidano a megaprogetti unilaterali di geoingegneria.',
+  GRAFT_REST_JUS_04:
+    'Corregge Giustizia verso Deterrenza Retributiva quando la retorica riparativa accetta comunque la detenzione preventiva a tempo indeterminato.',
+  GRAFT_CUL_SOV_05:
+    'Sposta Sovranità verso Autorità Centralizzata quando la tutela culturale richiede assimilazione imposta dallo Stato.',
+};
+
 export const MODE_IT: Record<TestMode, { description: string; epistemicTarget: string }> = {
   bodhi: {
     description:

@@ -2,8 +2,17 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { AXIS_INDEX_MAP } from '@/engine/math/vector';
 import { CORE_AXES_ORDER, RecalibrationEvent, ResponseRecord } from '@/engine/dag/types';
 import { computeAggregateMeanDoubt } from '@/engine/math/doubt';
-import { AXIS_IT, UI_COPY } from '@/i18n/translations';
+import nodesItRaw from '@/i18n/nodes_it.json';
+import { AXIS_IT, RECAL_IT, UI_COPY } from '@/i18n/translations';
 import { useLocaleStore } from '@/i18n/useLocale';
+
+type NodeTranslation = {
+  prompt: string;
+  epistemic_context: string;
+  choices: Record<string, { label: string; reasoning: string }>;
+};
+
+const NODES_IT = nodesItRaw as Record<string, NodeTranslation>;
 
 interface TreeTopologyProps {
   responses: readonly ResponseRecord[];
@@ -95,9 +104,21 @@ export function TreeTopology({
   }, [activeResponses]);
 
   const mermaidDefinition = useMemo(() => {
+    const getAxisLabel = (cat: ResponseRecord['category']) =>
+      locale === 'it' ? AXIS_IT[cat].name : cat;
+    const getChoiceText = (r: ResponseRecord) =>
+      locale === 'it'
+        ? NODES_IT[r.node_id]?.choices?.[r.choice_id]?.label ?? r.choice_label
+        : r.choice_label;
+
+    const rootText =
+      locale === 'it'
+        ? `Radice Epistemica · ${Math.round(coherence)}% Coerenza`
+        : `Epistemic Root · ${Math.round(coherence)}% Coherence`;
+
     const lines: string[] = [
       'flowchart TD',
-      `  ROOT(["Epistemic Root · ${Math.round(coherence)}% Coherence"])`,
+      `  ROOT(["${rootText}"])`,
       '  classDef rootNode fill:#26342e,stroke:#26342e,color:#eef1ec,stroke-width:2px;',
       '  classDef confirmed fill:#e8ece6,stroke:#26342e,color:#2f322f,stroke-width:1.5px;',
       '  classDef revised fill:#f5e4dc,stroke:#b85d3b,color:#2f322f,stroke-width:2px;',
@@ -109,7 +130,7 @@ export function TreeTopology({
     for (const r of tier1) {
       const nid = safeId(r.node_id);
       t1IdByAxis.set(r.category, nid);
-      const label = `${r.category}\\n${sanitizeLabel(r.choice_label, 24)}`;
+      const label = `${getAxisLabel(r.category)}\\n${sanitizeLabel(getChoiceText(r), 24)}`;
       lines.push(`  ${nid}["${label}"]`);
       lines.push(`  ROOT --> ${nid}`);
 
@@ -120,6 +141,7 @@ export function TreeTopology({
       lines.push(`  class ${nid} ${cls};`);
     }
 
+    const graftEdgeLabel = locale === 'it' ? 'Innesto' : 'Revised Graft';
     const t2IdByAxis = new Map<string, string>();
     for (const r of tier2) {
       const nid = safeId(r.node_id);
@@ -128,10 +150,10 @@ export function TreeTopology({
       }
       const parentId = t1IdByAxis.get(r.category) ?? 'ROOT';
       const isGraft = graftByNode.has(r.node_id);
-      const label = `${r.category} · T2\\n${sanitizeLabel(r.choice_label, 24)}`;
+      const label = `${getAxisLabel(r.category)} · T2\\n${sanitizeLabel(getChoiceText(r), 24)}`;
       lines.push(`  ${nid}["${label}"]`);
       if (isGraft) {
-        lines.push(`  ${parentId} -.->|Revised Graft| ${nid}`);
+        lines.push(`  ${parentId} -.->|${graftEdgeLabel}| ${nid}`);
       } else {
         lines.push(`  ${parentId} --> ${nid}`);
       }
@@ -147,10 +169,10 @@ export function TreeTopology({
       const parentId =
         t2IdByAxis.get(r.category) ?? t1IdByAxis.get(r.category) ?? 'ROOT';
       const isGraft = graftByNode.has(r.node_id);
-      const label = `${r.category} · T3\\n${sanitizeLabel(r.choice_label, 24)}`;
+      const label = `${getAxisLabel(r.category)} · T3\\n${sanitizeLabel(getChoiceText(r), 24)}`;
       lines.push(`  ${nid}["${label}"]`);
       if (isGraft) {
-        lines.push(`  ${parentId} -.->|Revised Graft| ${nid}`);
+        lines.push(`  ${parentId} -.->|${graftEdgeLabel}| ${nid}`);
       } else {
         lines.push(`  ${parentId} --> ${nid}`);
       }
@@ -162,7 +184,7 @@ export function TreeTopology({
     }
 
     return lines.join('\n');
-  }, [coherence, tier1, tier2, tier3, graftByNode, isPreview, doubt]);
+  }, [coherence, tier1, tier2, tier3, graftByNode, isPreview, doubt, locale]);
 
   useEffect(() => {
     let cancelled = false;
@@ -197,9 +219,8 @@ export function TreeTopology({
 
         const svgEl = containerRef.current.querySelector('svg');
         if (svgEl) {
-          svgEl.style.width = '100%';
+          svgEl.style.width = allDisplayNodes.length > 20 ? '1100px' : '100%';
           svgEl.style.height = 'auto';
-          svgEl.style.maxWidth = '100%';
           svgEl.style.display = 'block';
         }
         setRenderError(null);
@@ -302,11 +323,18 @@ export function TreeTopology({
               </button>
             </div>
             <div>
-              {t.chosenPremise} {selected.choice_label}
+              {t.chosenPremise}{' '}
+              {locale === 'it'
+                ? NODES_IT[selected.node_id]?.choices?.[selected.choice_id]?.label ??
+                  selected.choice_label
+                : selected.choice_label}
             </div>
             {selectedGraft && (
               <div style={{ marginTop: '4px', color: '#b85d3b' }}>
-                {t.retroactive} {selectedGraft.description}
+                {t.retroactive}{' '}
+                {locale === 'it'
+                  ? RECAL_IT[selectedGraft.rule_id] ?? selectedGraft.description
+                  : selectedGraft.description}
               </div>
             )}
           </div>
