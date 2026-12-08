@@ -55,7 +55,7 @@ export function QuestionCard({ node, onSubmit }: QuestionCardProps) {
         </button>
       </div>
 
-      <h2 style={{ margin: 0, fontSize: '1.3rem', fontWeight: 700, lineHeight: 1.4 }}>
+      <h2 style={{ margin: 0, fontSize: 'clamp(1.12rem, 2.5vw, 1.32rem)', fontWeight: 700, lineHeight: 1.4, overflowWrap: 'break-word' }}>
         {node.prompt}
       </h2>
 
@@ -103,9 +103,10 @@ export function QuestionCard({ node, onSubmit }: QuestionCardProps) {
               <div
                 style={{
                   display: 'flex',
+                  flexWrap: 'wrap',
                   justifyContent: 'space-between',
                   alignItems: 'center',
-                  gap: '0.5rem',
+                  gap: '0.35rem 0.75rem',
                 }}
               >
                 <strong style={{ fontSize: '0.96rem', color: 'var(--text-primary)' }}>
@@ -114,7 +115,7 @@ export function QuestionCard({ node, onSubmit }: QuestionCardProps) {
                 {choice.next_node_id && (
                   <span
                     className="oa-mono"
-                    style={{ fontSize: '0.72rem', color: 'var(--accent-crimson)' }}
+                    style={{ fontSize: '0.72rem', color: 'var(--accent-crimson)', whiteSpace: 'nowrap' }}
                   >
                     Branches deeper →
                   </span>

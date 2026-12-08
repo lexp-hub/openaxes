@@ -64,14 +64,7 @@ export default function EvaluatePage() {
             recalibrationCount={recalibrationEvents.length}
           />
 
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'minmax(0, 2fr) minmax(250px, 1fr)',
-              gap: '1.25rem',
-              alignItems: 'start',
-            }}
-          >
+          <div className="oa-eval-grid">
             <QuestionCard node={currentNode} onSubmit={submitChoice} />
 
             <aside className="oa-card" style={{ padding: '1.2rem' }}>

@@ -101,9 +101,11 @@ export function ShareResultCard({
       drawRoundedRect(ctx, 1, 1, W - 2, H - 2, 27);
       ctx.stroke();
 
+      const SOFT_SANS = '"Montserrat", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+
       // Header
       ctx.fillStyle = '#D3D8D1';
-      ctx.font = '600 20px Georgia, serif';
+      ctx.font = `700 20px ${SOFT_SANS}`;
       ctx.textAlign = 'left';
       ctx.fillText('OpenAxes', 48, 56);
 
@@ -119,7 +121,7 @@ export function ShareResultCard({
       ctx.fillText(top.anchor.school_of_thought.toUpperCase(), 48, 102);
 
       ctx.fillStyle = '#F3F5F1';
-      ctx.font = '400 42px Georgia, serif';
+      ctx.font = `700 38px ${SOFT_SANS}`;
       ctx.fillText(top.anchor.label, 48, 148);
 
       // Left column: Portrait + Thinker + Top 3
@@ -168,7 +170,7 @@ export function ShareResultCard({
       ctx.fillText('MOST COMPATIBLE THINKER', lx + 20, ly + ph - 58);
 
       ctx.fillStyle = '#F3F5F1';
-      ctx.font = '700 22px Georgia, serif';
+      ctx.font = `700 22px ${SOFT_SANS}`;
       ctx.fillText(top.anchor.thinker_name, lx + 20, ly + ph - 32);
 
       ctx.fillStyle = '#B5BCB2';
@@ -214,7 +216,7 @@ export function ShareResultCard({
       ctx.fillText('EPISTEMIC TREE', lx + 18, cby + 30);
 
       ctx.fillStyle = '#F3F5F1';
-      ctx.font = '700 26px Georgia, serif';
+      ctx.font = `700 25px ${SOFT_SANS}`;
       ctx.fillText(`${Math.round(coherence)}% Coherence`, lx + 18, cby + 68);
 
       ctx.fillStyle = '#B5BCB2';
