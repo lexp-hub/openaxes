@@ -8,6 +8,8 @@ import { MODE_CONFIGS } from '@/engine/dag/traversal';
 import type { AxisDefinition, TestMode, TheoreticalAnchor } from '@/engine/dag/types';
 import { rankTheoreticalAnchors } from '@/engine/math/projection';
 import { useOpenAxesStore } from '@/engine/state/store';
+import { AXIS_IT, MODE_IT, UI_COPY } from '@/i18n/translations';
+import { useLocaleStore } from '@/i18n/useLocale';
 
 const AXES = coreAxes as AxisDefinition[];
 const ANCHORS = theoreticalAnchors as TheoreticalAnchor[];
@@ -18,37 +20,11 @@ const SAMPLE_POSITIONS = new Float64Array([78, -74, 72, 28, 66, 74]);
 const SAMPLE_DOUBT = new Float64Array([14, 18, 16, 26, 20, 14]);
 const SAMPLE_ANCHORS = rankTheoreticalAnchors(SAMPLE_POSITIONS, SAMPLE_DOUBT, ANCHORS);
 
-const PORTRAIT_FEATURES = [
-  { title: 'Closest Ideology', desc: 'Your primary theoretical family based on how your premises align.' },
-  { title: 'Matched Thinker', desc: 'The philosopher or political economist closest to your coordinates.' },
-  { title: 'Primary Literature', desc: 'Foundational books and essays linked to your top matches.' },
-  { title: 'Six Polar Axes', desc: 'Balanced scores across Sovereignty, Economy, Culture, Progress, Ecology, and Justice.' },
-  { title: 'Reasoning Tree', desc: 'An interactive map of the axioms, branches, and turns you took.' },
-  { title: 'Revision Grafts', desc: 'Transparent adjustments when deep answers challenge earlier premises.' },
-];
-
-const FAQS = [
-  {
-    q: 'Why premise choices instead of agree/disagree sliders?',
-    a: 'Two people can agree with the same statement for opposite reasons. Choosing between explicit lines of reasoning reveals the principle behind your answer and opens relevant follow-up branches.',
-  },
-  {
-    q: 'How long does each mode take?',
-    a: 'Bodhi (18 nodes) takes about 3–4 minutes, Irminsul (30 nodes) around 6–8 minutes, and Yggdrasil (48 nodes) around 12 minutes.',
-  },
-  {
-    q: 'What is a revision graft?',
-    a: 'If a later branch answer introduces a tension with an earlier axiom—for example, defending market property through centralized state policing—the engine records a graft and updates both position and doubt.',
-  },
-  {
-    q: 'Is my data sent to any server?',
-    a: 'No. Everything runs locally in your browser memory. Nothing is saved to a remote server, and you can export your tree as JSON or PNG whenever you like.',
-  },
-];
-
 export default function HomePage() {
   const router = useRouter();
   const startSession = useOpenAxesStore((s) => s.startSession);
+  const locale = useLocaleStore((s) => s.locale);
+  const t = UI_COPY[locale];
 
   const handleLaunch = (mode: TestMode) => {
     startSession(mode);
@@ -70,7 +46,8 @@ export default function HomePage() {
               lineHeight: 1.06,
             }}
           >
-            A calmer way to map your <em>ideas</em>.
+            {t.hero.titleStart}
+            <em>{t.hero.titleEm}</em>.
           </h1>
 
           <p
@@ -82,8 +59,7 @@ export default function HomePage() {
               lineHeight: 1.58,
             }}
           >
-            Choose between competing lines of reasoning across six axes. Your answers grow a
-            branching tree of follow-up questions and project your political profile.
+            {t.hero.subtitle}
           </p>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
@@ -92,10 +68,10 @@ export default function HomePage() {
               className="oa-btn oa-btn-primary"
               onClick={() => handleLaunch('bodhi')}
             >
-              Start →
+              {t.hero.startBtn}
             </button>
             <Link href="#axes" className="oa-btn oa-btn-secondary">
-              See the 6 axes
+              {t.hero.axesBtn}
             </Link>
           </div>
         </div>
@@ -125,16 +101,16 @@ export default function HomePage() {
           }}
         >
           <h2 className="oa-serif" style={{ fontSize: 'clamp(28px, 3.5vw, 40px)', margin: 0 }}>
-            A complete portrait of your <em>convictions</em>.
+            {t.portrait.titleStart}
+            <em>{t.portrait.titleEm}</em>.
           </h2>
           <p className="oa-muted" style={{ margin: 0, maxWidth: '380px', fontSize: '15px' }}>
-            More than a left-right label: see how your reasoning branches, where tensions appear,
-            and which thinkers share your premises.
+            {t.portrait.subtitle}
           </p>
         </div>
 
         <div className="oa-grid-3">
-          {PORTRAIT_FEATURES.map((item) => (
+          {t.portrait.features.map((item) => (
             <div key={item.title} className="oa-card oa-card-hover" style={{ padding: '20px' }}>
               <strong style={{ display: 'block', marginBottom: '6px', fontSize: '16px' }}>
                 {item.title}
@@ -150,7 +126,9 @@ export default function HomePage() {
       {/* 3. Light Result Preview */}
       <section style={{ padding: '56px 0', borderTop: '1px solid var(--hair)' }}>
         <h2 className="oa-serif" style={{ fontSize: 'clamp(28px, 3.5vw, 40px)', margin: '0 0 28px' }}>
-          Here is what your <em>result</em> looks like.
+          {t.preview.titleStart}
+          <em>{t.preview.titleEm}</em>
+          {locale === 'en' ? ' looks like.' : '.'}
         </h2>
 
         <div className="oa-grid-2" style={{ alignItems: 'stretch' }}>
@@ -158,28 +136,23 @@ export default function HomePage() {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <div>
                 <div className="oa-mono" style={{ fontSize: '11px', color: 'var(--quiet)' }}>
-                  EXAMPLE PROFILE
+                  {t.preview.exampleTag}
                 </div>
                 <h3 className="oa-serif" style={{ margin: '4px 0 0', fontSize: '28px' }}>
                   {sampleTop.anchor.label}
                 </h3>
               </div>
               <span className="oa-pill" style={{ fontWeight: 700, color: 'var(--ink)' }}>
-                {Math.round(sampleTop.confidenceScore)}% fit
+                {Math.round(sampleTop.confidenceScore)}% {t.preview.fit}
               </span>
             </div>
 
             <p className="oa-muted" style={{ margin: 0, fontSize: '14.5px' }}>
-              Strong alignment toward distributed local assemblies, commons-based resource
-              stewardship, and restorative justice, with low epistemic doubt across core axes.
+              {t.preview.desc}
             </p>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginTop: '4px' }}>
-              {[
-                { label: 'Sovereignty · Distributed Autonomy', pct: 89 },
-                { label: 'Economy · Collective Commons', pct: 87 },
-                { label: 'Justice · Restorative Repair', pct: 87 },
-              ].map((b) => (
+              {t.preview.bars.map((b) => (
                 <div key={b.label}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13.5px', marginBottom: '4px' }}>
                     <span>{b.label}</span>
@@ -210,7 +183,7 @@ export default function HomePage() {
             />
             <div style={{ flex: '1 1 200px', minWidth: 0 }}>
               <div className="oa-mono" style={{ fontSize: '11px', color: 'var(--quiet)' }}>
-                MOST COMPATIBLE THINKER
+                {t.preview.thinkerTag}
               </div>
               <h3 className="oa-serif" style={{ margin: '4px 0', fontSize: '26px' }}>
                 {sampleTop.anchor.thinker_name}
@@ -230,31 +203,15 @@ export default function HomePage() {
       <section style={{ padding: '24px 0 56px' }}>
         <div className="oa-band-dark">
           <h2 className="oa-serif" style={{ fontSize: 'clamp(28px, 3.5vw, 40px)', margin: '0 0 12px' }}>
-            How the diagnostic <em>works</em>.
+            {t.how.titleStart}
+            <em>{t.how.titleEm}</em>.
           </h2>
           <p className="oa-muted" style={{ margin: '0 0 32px', maxWidth: '560px', fontSize: '15.5px' }}>
-            Three steps from foundational axioms to an inspectable reasoning tree and shareable
-            compass.
+            {t.how.subtitle}
           </p>
 
           <div className="oa-grid-3">
-            {[
-              {
-                n: '01',
-                t: 'Choose a premise',
-                d: 'Pick the reasoning that best reflects why you hold a view, not just how strongly you agree.',
-              },
-              {
-                n: '02',
-                t: 'Grow your branches',
-                d: 'Your answers route you into targeted follow-up dilemmas across six independent axes.',
-              },
-              {
-                n: '03',
-                t: 'Inspect tree & result',
-                d: 'Review your navigable reasoning tree, revision grafts, closest thinkers, and exportable PNG card.',
-              },
-            ].map((s) => (
+            {t.how.steps.map((s) => (
               <div
                 key={s.n}
                 style={{
@@ -276,35 +233,40 @@ export default function HomePage() {
       {/* 5. The 6 Axes */}
       <section id="axes" style={{ padding: '56px 0', borderTop: '1px solid var(--hair)' }}>
         <h2 className="oa-serif" style={{ fontSize: 'clamp(28px, 3.5vw, 40px)', margin: '0 0 32px' }}>
-          The six <em>axes</em>.
+          {t.axesSection.titleStart}
+          <em>{t.axesSection.titleEm}</em>.
         </h2>
 
         <div className="oa-grid-2">
-          {AXES.map((axis, idx) => (
-            <div key={axis.id} className="oa-card oa-card-hover" style={{ padding: '20px' }}>
-              <div style={{ display: 'flex', alignItems: 'baseline', gap: '10px', marginBottom: '4px' }}>
-                <span className="oa-mono" style={{ fontSize: '12px', color: 'var(--quiet)' }}>
-                  {String(idx + 1).padStart(2, '0')}
-                </span>
-                <h3 className="oa-serif" style={{ margin: 0, fontSize: '23px' }}>
-                  {axis.name}
-                </h3>
+          {AXES.map((axis, idx) => {
+            const it = locale === 'it' ? AXIS_IT[axis.name] : null;
+            return (
+              <div key={axis.id} className="oa-card oa-card-hover" style={{ padding: '20px' }}>
+                <div style={{ display: 'flex', alignItems: 'baseline', gap: '10px', marginBottom: '4px' }}>
+                  <span className="oa-mono" style={{ fontSize: '12px', color: 'var(--quiet)' }}>
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <h3 className="oa-serif" style={{ margin: 0, fontSize: '23px' }}>
+                    {it ? it.name : axis.name}
+                  </h3>
+                </div>
+                <div style={{ fontSize: '13.5px', fontWeight: 600, marginBottom: '6px' }}>
+                  {it ? it.negative_pole : axis.negative_pole} ↔ {it ? it.positive_pole : axis.positive_pole}
+                </div>
+                <p className="oa-muted" style={{ margin: 0, fontSize: '14.5px' }}>
+                  {it ? it.description : axis.description}
+                </p>
               </div>
-              <div style={{ fontSize: '13.5px', fontWeight: 600, marginBottom: '6px' }}>
-                {axis.negative_pole} ↔ {axis.positive_pole}
-              </div>
-              <p className="oa-muted" style={{ margin: 0, fontSize: '14.5px' }}>
-                {axis.description}
-              </p>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 
       {/* 6. Explore Theoretical Anchors */}
       <section style={{ padding: '56px 0', borderTop: '1px solid var(--hair)' }}>
         <h2 className="oa-serif" style={{ fontSize: 'clamp(28px, 3.5vw, 40px)', margin: '0 0 28px' }}>
-          Theoretical <em>anchors</em>.
+          {t.anchorsSection.titleStart}
+          <em>{t.anchorsSection.titleEm}</em>.
         </h2>
 
         <div className="oa-grid-3">
@@ -342,16 +304,16 @@ export default function HomePage() {
         <div className="oa-grid-2" style={{ alignItems: 'start' }}>
           <div>
             <h2 className="oa-serif" style={{ fontSize: 'clamp(28px, 3.5vw, 40px)', margin: '0 0 12px' }}>
-              Frequently asked <em>questions</em>.
+              {t.faqSection.titleStart}
+              <em>{t.faqSection.titleEm}</em>.
             </h2>
             <p className="oa-muted" style={{ margin: 0, fontSize: '15px', maxWidth: '360px' }}>
-              How the branching evaluation works, how doubt is measured, and what stays on your
-              device.
+              {t.faqSection.subtitle}
             </p>
           </div>
 
           <div>
-            {FAQS.map((item) => (
+            {t.faqSection.items.map((item) => (
               <details key={item.q} className="oa-faq-item">
                 <summary>
                   <span>{item.q}</span>
@@ -370,12 +332,14 @@ export default function HomePage() {
       <section style={{ paddingTop: '16px' }}>
         <div className="oa-band-dark">
           <h2 className="oa-serif" style={{ fontSize: 'clamp(28px, 3.5vw, 40px)', margin: '0 0 28px' }}>
-            Select <em>depth</em>.
+            {t.depthSection.titleStart}
+            <em>{t.depthSection.titleEm}</em>.
           </h2>
 
           <div className="oa-grid-3">
             {MODES.map((modeKey) => {
               const cfg = MODE_CONFIGS[modeKey];
+              const itDesc = locale === 'it' ? MODE_IT[modeKey].description : cfg.description;
               return (
                 <div
                   key={cfg.mode}
@@ -403,11 +367,11 @@ export default function HomePage() {
                         {cfg.label}
                       </h3>
                       <span className="oa-mono" style={{ fontSize: '12px', color: 'var(--dark-quiet)' }}>
-                        {cfg.targetNodes} nodes
+                        {cfg.targetNodes} {t.depthSection.nodes}
                       </span>
                     </div>
                     <p className="oa-muted" style={{ fontSize: '14.5px', margin: 0 }}>
-                      {cfg.description}
+                      {itDesc}
                     </p>
                   </div>
 
@@ -418,7 +382,7 @@ export default function HomePage() {
                       style={{ background: '#d3d8d1', color: '#232d28', width: '100%' }}
                       onClick={() => handleLaunch(cfg.mode)}
                     >
-                      Begin {cfg.label} →
+                      {t.depthSection.begin} {cfg.label} →
                     </button>
                   </div>
                 </div>

@@ -1,21 +1,33 @@
 import { useState } from 'react';
 import type { QuestionNode } from '@/engine/dag/types';
+import nodesItRaw from '@/i18n/nodes_it.json';
+import { AXIS_IT, UI_COPY } from '@/i18n/translations';
+import { useLocaleStore } from '@/i18n/useLocale';
 
 interface QuestionCardProps {
   node: QuestionNode;
   onSubmit: (choiceId: string) => void;
 }
 
+type NodeTranslation = {
+  prompt: string;
+  epistemic_context: string;
+  choices: Record<string, { label: string; reasoning: string }>;
+};
+
+const NODES_IT = nodesItRaw as Record<string, NodeTranslation>;
+
 export function QuestionCard({ node, onSubmit }: QuestionCardProps) {
   const [selectedChoiceId, setSelectedChoiceId] = useState<string | null>(null);
   const [showContext, setShowContext] = useState(false);
+  const locale = useLocaleStore((s) => s.locale);
+  const t = UI_COPY[locale].evaluate;
 
-  const tierLabel =
-    node.tier === 1
-      ? 'Root Axiom'
-      : node.tier === 2
-      ? 'Thematic Branch'
-      : 'Deep Edge Case';
+  const itNode = locale === 'it' ? NODES_IT[node.node_id] : undefined;
+  const categoryName = locale === 'it' ? AXIS_IT[node.category].name : node.category;
+  const tierLabel = t.tierLabels[node.tier];
+  const promptText = itNode?.prompt ?? node.prompt;
+  const contextText = itNode?.epistemic_context ?? node.epistemic_context;
 
   const handleConfirm = () => {
     if (!selectedChoiceId) return;
@@ -38,9 +50,9 @@ export function QuestionCard({ node, onSubmit }: QuestionCardProps) {
           gap: '0.5rem',
         }}
       >
-        <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+        <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
           <span className="oa-pill" style={{ color: 'var(--accent-primary)', fontWeight: 600 }}>
-            {node.category}
+            {categoryName}
           </span>
           <span className="oa-pill">{tierLabel}</span>
         </div>
@@ -51,12 +63,20 @@ export function QuestionCard({ node, onSubmit }: QuestionCardProps) {
           style={{ padding: '0.32rem 0.85rem', fontSize: '0.78rem' }}
           onClick={() => setShowContext((prev) => !prev)}
         >
-          {showContext ? 'Hide context' : 'Why this question matters'}
+          {showContext ? t.hideContext : t.whyMatters}
         </button>
       </div>
 
-      <h2 style={{ margin: 0, fontSize: 'clamp(1.12rem, 2.5vw, 1.32rem)', fontWeight: 700, lineHeight: 1.4, overflowWrap: 'break-word' }}>
-        {node.prompt}
+      <h2
+        style={{
+          margin: 0,
+          fontSize: 'clamp(1.12rem, 2.5vw, 1.32rem)',
+          fontWeight: 700,
+          lineHeight: 1.4,
+          overflowWrap: 'break-word',
+        }}
+      >
+        {promptText}
       </h2>
 
       {showContext && (
@@ -70,17 +90,21 @@ export function QuestionCard({ node, onSubmit }: QuestionCardProps) {
             color: 'var(--text-secondary)',
           }}
         >
-          {node.epistemic_context}
+          {contextText}
         </div>
       )}
 
       <div style={{ fontSize: '0.84rem', fontWeight: 600, color: 'var(--text-secondary)' }}>
-        Choose the reasoning closest to yours:
+        {t.choosePrompt}
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
         {node.choices.map((choice) => {
           const isSelected = selectedChoiceId === choice.choice_id;
+          const itChoice = itNode?.choices?.[choice.choice_id];
+          const labelText = itChoice?.label ?? choice.label;
+          const reasoningText = itChoice?.reasoning ?? choice.reasoning;
+
           return (
             <button
               key={choice.choice_id}
@@ -110,19 +134,23 @@ export function QuestionCard({ node, onSubmit }: QuestionCardProps) {
                 }}
               >
                 <strong style={{ fontSize: '0.96rem', color: 'var(--text-primary)' }}>
-                  {choice.label}
+                  {labelText}
                 </strong>
                 {choice.next_node_id && (
                   <span
                     className="oa-mono"
-                    style={{ fontSize: '0.72rem', color: 'var(--accent-crimson)', whiteSpace: 'nowrap' }}
+                    style={{
+                      fontSize: '0.72rem',
+                      color: 'var(--accent-crimson)',
+                      whiteSpace: 'nowrap',
+                    }}
                   >
-                    Branches deeper →
+                    {t.branchesDeeper}
                   </span>
                 )}
               </div>
               <span style={{ fontSize: '0.86rem', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
-                {choice.reasoning}
+                {reasoningText}
               </span>
             </button>
           );
@@ -144,7 +172,7 @@ export function QuestionCard({ node, onSubmit }: QuestionCardProps) {
           style={{ opacity: selectedChoiceId ? 1 : 0.45 }}
           onClick={handleConfirm}
         >
-          Confirm Premise &amp; Continue →
+          {t.confirmBtn}
         </button>
       </div>
     </article>

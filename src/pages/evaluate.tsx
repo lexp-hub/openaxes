@@ -7,9 +7,14 @@ import { QuestionCard } from '@/components/questionnaire/QuestionCard';
 import { CORE_AXES_ORDER } from '@/engine/dag/types';
 import { computeAggregateMeanDoubt } from '@/engine/math/doubt';
 import { useOpenAxesStore } from '@/engine/state/store';
+import { AXIS_IT, UI_COPY } from '@/i18n/translations';
+import { useLocaleStore } from '@/i18n/useLocale';
 
 export default function EvaluatePage() {
   const router = useRouter();
+  const locale = useLocaleStore((s) => s.locale);
+  const t = UI_COPY[locale].evaluate;
+
   const {
     mode,
     status,
@@ -37,20 +42,17 @@ export default function EvaluatePage() {
     <Shell>
       {status === 'idle' || !currentNode ? (
         <div className="oa-card" style={{ maxWidth: '640px', margin: '2rem auto', textAlign: 'center' }}>
-          <h1 style={{ marginTop: 0 }}>Start a Diagnostic Tree</h1>
-          <p className="oa-muted">
-            Choose a depth below. Every answer selects a philosophical premise and shapes the
-            branches ahead.
-          </p>
+          <h1 style={{ marginTop: 0 }}>{t.startTitle}</h1>
+          <p className="oa-muted">{t.startSubtitle}</p>
           <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap', marginTop: '1.25rem' }}>
             <button type="button" className="oa-btn oa-btn-primary" onClick={() => startSession('bodhi')}>
-              Bodhi (18 Nodes)
+              Bodhi (18)
             </button>
             <button type="button" className="oa-btn oa-btn-secondary" onClick={() => startSession('irminsul')}>
-              Irminsul (30 Nodes)
+              Irminsul (30)
             </button>
             <button type="button" className="oa-btn oa-btn-secondary" onClick={() => startSession('yggdrasil')}>
-              Yggdrasil (48 Nodes)
+              Yggdrasil (48)
             </button>
           </div>
         </div>
@@ -76,9 +78,9 @@ export default function EvaluatePage() {
                   marginBottom: '0.8rem',
                 }}
               >
-                <strong style={{ fontSize: '0.92rem' }}>Live Canopy &amp; Trunk</strong>
+                <strong style={{ fontSize: '0.92rem' }}>{t.liveTitle}</strong>
                 <span className="oa-mono" style={{ fontSize: '0.76rem', color: 'var(--accent-primary)' }}>
-                  Coherence {coherence.toFixed(0)}%
+                  {t.coherence} {coherence.toFixed(0)}%
                 </span>
               </div>
 
@@ -86,6 +88,7 @@ export default function EvaluatePage() {
                 {CORE_AXES_ORDER.map((axis, idx) => {
                   const p = positions[idx] ?? 0;
                   const d = doubt[idx] ?? 100;
+                  const axisLabel = locale === 'it' ? AXIS_IT[axis].name : axis;
                   return (
                     <div
                       key={axis}
@@ -97,10 +100,10 @@ export default function EvaluatePage() {
                         paddingBottom: '0.35rem',
                       }}
                     >
-                      <span className="oa-muted">{axis}</span>
+                      <span className="oa-muted">{axisLabel}</span>
                       <span className="oa-mono">
                         {p >= 0 ? `+${p.toFixed(0)}` : p.toFixed(0)}{' '}
-                        <span style={{ color: 'var(--text-muted)' }}>({d.toFixed(0)}% doubt)</span>
+                        <span style={{ color: 'var(--text-muted)' }}>({d.toFixed(0)}% {t.doubt})</span>
                       </span>
                     </div>
                   );
@@ -109,7 +112,7 @@ export default function EvaluatePage() {
 
               <div style={{ marginTop: '1rem' }}>
                 <Link href="/results" className="oa-btn oa-btn-secondary" style={{ width: '100%', fontSize: '0.82rem' }}>
-                  View Tree So Far
+                  {t.viewTree}
                 </Link>
               </div>
             </aside>

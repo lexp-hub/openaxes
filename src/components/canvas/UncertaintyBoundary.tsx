@@ -1,5 +1,7 @@
 import coreAxes from '@/data/axes/core_axes.json';
 import { AxisDefinition, CORE_AXES_ORDER } from '@/engine/dag/types';
+import { AXIS_IT, UI_COPY } from '@/i18n/translations';
+import { useLocaleStore } from '@/i18n/useLocale';
 
 interface UncertaintyBoundaryProps {
   positions: Float64Array;
@@ -11,15 +13,19 @@ const AXES_BY_NAME = new Map<string, AxisDefinition>(
 );
 
 export function UncertaintyBoundary({ positions, doubt }: UncertaintyBoundaryProps) {
+  const locale = useLocaleStore((s) => s.locale);
+  const t = UI_COPY[locale].results;
+
   return (
     <div className="oa-card">
       <h3 style={{ margin: '0 0 1rem', fontSize: '1rem' }}>
-        Dual-State Axis Coordinates (Position Pᵢ &amp; Epistemic Doubt Dᵢ)
+        {t.dualStateTitle}
       </h3>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
         {CORE_AXES_ORDER.map((axisName, idx) => {
           const def = AXES_BY_NAME.get(axisName);
+          const it = locale === 'it' ? AXIS_IT[axisName] : null;
           const pos = positions[idx] ?? 0;
           const d = doubt[idx] ?? 100;
           const posPct = ((pos + 100) / 200) * 100;
@@ -38,7 +44,7 @@ export function UncertaintyBoundary({ positions, doubt }: UncertaintyBoundaryPro
                   marginBottom: '0.3rem',
                 }}
               >
-                <span style={{ fontWeight: 600 }}>{axisName}</span>
+                <span style={{ fontWeight: 600 }}>{it ? it.name : axisName}</span>
                 <span className="oa-mono" style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
                   P={pos >= 0 ? `+${pos.toFixed(1)}` : pos.toFixed(1)} · D={d.toFixed(1)}%
                 </span>
@@ -100,8 +106,8 @@ export function UncertaintyBoundary({ positions, doubt }: UncertaintyBoundaryPro
                     marginTop: '0.2rem',
                   }}
                 >
-                  <span>{def.negative_pole} (-100)</span>
-                  <span>{def.positive_pole} (+100)</span>
+                  <span>{it ? it.negative_pole : def.negative_pole} (-100)</span>
+                  <span>{it ? it.positive_pole : def.positive_pole} (+100)</span>
                 </div>
               )}
             </div>

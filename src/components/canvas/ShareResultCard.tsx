@@ -9,6 +9,8 @@ import {
 } from '@/engine/dag/types';
 import { computeAggregateMeanDoubt } from '@/engine/math/doubt';
 import { projectToCompass } from '@/engine/math/projection';
+import { UI_COPY } from '@/i18n/translations';
+import { useLocaleStore } from '@/i18n/useLocale';
 
 interface ShareResultCardProps {
   modeLabel: string;
@@ -60,6 +62,8 @@ export function ShareResultCard({
 }: ShareResultCardProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [ready, setReady] = useState(false);
+  const locale = useLocaleStore((s) => s.locale);
+  const t = UI_COPY[locale].results;
 
   const top = rankedAnchors[0];
   const meanDoubt = computeAggregateMeanDoubt(doubt);
@@ -408,10 +412,10 @@ export function ShareResultCard({
       >
         <div>
           <h3 className="oa-serif" style={{ margin: 0, fontSize: '24px' }}>
-            Shareable Result Card
+            {t.shareTitle}
           </h3>
           <span className="oa-muted" style={{ fontSize: '14px' }}>
-            Includes your closest thinker, 6-axis breakdown, and political compass.
+            {t.shareDesc}
           </span>
         </div>
 
@@ -421,7 +425,7 @@ export function ShareResultCard({
           disabled={!ready}
           onClick={handleDownloadPng}
         >
-          Export PNG Image ↓
+          {t.exportPng}
         </button>
       </div>
 

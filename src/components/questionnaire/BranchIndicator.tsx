@@ -1,5 +1,7 @@
 import { MODE_CONFIGS } from '@/engine/dag/traversal';
 import type { TestMode } from '@/engine/dag/types';
+import { UI_COPY } from '@/i18n/translations';
+import { useLocaleStore } from '@/i18n/useLocale';
 
 interface BranchIndicatorProps {
   mode: TestMode;
@@ -16,10 +18,12 @@ export function BranchIndicator({
   branchQueueLength,
   recalibrationCount,
 }: BranchIndicatorProps) {
+  const locale = useLocaleStore((s) => s.locale);
+  const t = UI_COPY[locale].evaluate;
   const config = MODE_CONFIGS[mode];
   const progressPct = Math.min(100, Math.round((visitedCount / config.targetNodes) * 100));
   const stageLabel =
-    tier === 1 ? 'Roots (Axioms)' : tier === 2 ? 'Branches (Refinement)' : 'Canopy (Edge Cases)';
+    tier === 1 ? t.stages.root : tier === 2 ? t.stages.branch : t.stages.canopy;
 
   return (
     <div className="oa-card" style={{ padding: '1rem 1.25rem' }}>
@@ -40,12 +44,12 @@ export function BranchIndicator({
           <span className="oa-pill">{stageLabel}</span>
           {branchQueueLength > 0 && (
             <span className="oa-pill" style={{ color: 'var(--accent-secondary)' }}>
-              {branchQueueLength} follow-up {branchQueueLength === 1 ? 'branch' : 'branches'} queued
+              {branchQueueLength} {t.queued}
             </span>
           )}
           {recalibrationCount > 0 && (
             <span className="oa-pill" style={{ color: 'var(--accent-crimson)' }}>
-              {recalibrationCount} revision {recalibrationCount === 1 ? 'graft' : 'grafts'}
+              {recalibrationCount} {t.grafts}
             </span>
           )}
         </div>

@@ -12,11 +12,16 @@ import { computeAggregateMeanDoubt } from '@/engine/math/doubt';
 import { projectToCompass, rankTheoreticalAnchors } from '@/engine/math/projection';
 import { vectorToRecord } from '@/engine/math/vector';
 import { useOpenAxesStore } from '@/engine/state/store';
+import { UI_COPY } from '@/i18n/translations';
+import { useLocaleStore } from '@/i18n/useLocale';
 
 const ANCHORS = theoreticalAnchors as TheoreticalAnchor[];
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
 export default function ResultsPage() {
+  const locale = useLocaleStore((s) => s.locale);
+  const t = UI_COPY[locale].results;
+
   const {
     mode,
     positions,
@@ -80,20 +85,21 @@ export default function ResultsPage() {
             className="oa-serif"
             style={{ margin: '0 0 0.25rem', fontSize: 'clamp(30px, 4vw, 42px)' }}
           >
-            Your Epistemic <em>Result</em>.
+            {t.titleStart}
+            <em>{t.titleEm}</em>.
           </h1>
           <div className="oa-mono" style={{ fontSize: '0.82rem', color: 'var(--quiet)' }}>
-            {modeCfg.label} · {responses.length} Nodes · Coherence: {coherence.toFixed(0)}% ·{' '}
-            Revision Grafts: {recalibrationEvents.length}
+            {modeCfg.label} · {responses.length} {t.nodes} · {t.coherence}: {coherence.toFixed(0)}% ·{' '}
+            {t.grafts}: {recalibrationEvents.length}
           </div>
         </div>
 
         <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
           <button type="button" className="oa-btn oa-btn-secondary" onClick={handleExportJson}>
-            Export JSON
+            {t.exportJson}
           </button>
           <Link href="/" className="oa-btn oa-btn-primary" onClick={() => resetSession()}>
-            New Evaluation
+            {t.newEval}
           </Link>
         </div>
       </div>
@@ -110,7 +116,7 @@ export default function ResultsPage() {
 
         <div className="oa-card" style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
           <h3 className="oa-serif" style={{ margin: 0, fontSize: '24px' }}>
-            Closest Thinkers &amp; Anchors
+            {t.closestTitle}
           </h3>
 
           {rankedAnchors.slice(0, 5).map((match, idx) => (
@@ -192,10 +198,11 @@ export default function ResultsPage() {
                 className="oa-mono"
                 style={{ fontSize: '0.72rem', letterSpacing: '0.08em', color: 'var(--quiet)' }}
               >
-                REASONING PROCESS
+                {t.processTag}
               </span>
               <h2 className="oa-serif" style={{ margin: '2px 0 0', fontSize: '28px' }}>
-                Your Reasoning <em>Tree</em>
+                {t.treeTitleStart}
+                <em>{t.treeTitleEm}</em>
               </h2>
             </div>
 
@@ -203,10 +210,9 @@ export default function ResultsPage() {
               className="oa-mono"
               style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', fontSize: '0.74rem', color: 'var(--quiet)' }}
             >
-              <span><span style={{ color: '#26342e' }}>●</span> Confirmed</span>
-              <span><span style={{ color: '#b85d3b' }}>●</span> Revised Graft</span>
-              <span><span style={{ color: '#d69e36' }}>●</span> Open Tension</span>
-              <span>- - - Discarded path</span>
+              <span><span style={{ color: '#26342e' }}>●</span> {t.confirmed}</span>
+              <span><span style={{ color: '#b85d3b' }}>●</span> {t.revisedGraft}</span>
+              <span><span style={{ color: '#d69e36' }}>●</span> {t.openTension}</span>
             </div>
           </header>
 
@@ -230,11 +236,11 @@ export default function ResultsPage() {
 
         <div className="oa-card">
           <h3 className="oa-serif" style={{ margin: '0 0 0.75rem', fontSize: '22px' }}>
-            Revision Grafts
+            {t.grafts}
           </h3>
           {recalibrationEvents.length === 0 ? (
             <p className="oa-muted" style={{ margin: 0, fontSize: '0.9rem' }}>
-              No axiomatic contradictions triggered a revision graft in this session.
+              {t.noGrafts}
             </p>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
@@ -255,7 +261,7 @@ export default function ResultsPage() {
                       color: 'var(--accent-crimson)',
                     }}
                   >
-                    Triggered by: “{ev.triggered_by_choice}”
+                    {t.triggeredBy} “{ev.triggered_by_choice}”
                   </div>
                   <p style={{ margin: '0.25rem 0', fontSize: '0.88rem' }}>{ev.description}</p>
                   <div className="oa-mono" style={{ fontSize: '0.75rem', color: 'var(--quiet)' }}>

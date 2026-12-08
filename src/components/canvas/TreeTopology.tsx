@@ -2,6 +2,8 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { AXIS_INDEX_MAP } from '@/engine/math/vector';
 import { CORE_AXES_ORDER, RecalibrationEvent, ResponseRecord } from '@/engine/dag/types';
 import { computeAggregateMeanDoubt } from '@/engine/math/doubt';
+import { AXIS_IT, UI_COPY } from '@/i18n/translations';
+import { useLocaleStore } from '@/i18n/useLocale';
 
 interface TreeTopologyProps {
   responses: readonly ResponseRecord[];
@@ -53,6 +55,8 @@ export function TreeTopology({
   const chartId = `oa_tree_${rawUid.replace(/[^a-zA-Z0-9]/g, '')}`;
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [renderError, setRenderError] = useState<string | null>(null);
+  const locale = useLocaleStore((s) => s.locale);
+  const t = UI_COPY[locale].results;
 
   const isPreview = responses.length === 0;
   const activeResponses = isPreview ? PREVIEW_RESPONSES : responses;
@@ -219,7 +223,7 @@ export function TreeTopology({
     <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
       {isPreview && (
         <div className="oa-mono" style={{ fontSize: '12px', color: 'var(--quiet)' }}>
-          Sample reasoning genealogy — complete an evaluation to map your own path.
+          {t.sampleNotice}
         </div>
       )}
 
@@ -260,7 +264,7 @@ export function TreeTopology({
                 background: active ? 'rgba(47, 50, 47, 0.1)' : 'var(--surface)',
               }}
             >
-              {n.category} (T{n.tier})
+              {locale === 'it' ? AXIS_IT[n.category].name : n.category} (T{n.tier})
             </button>
           );
         })}
@@ -281,8 +285,8 @@ export function TreeTopology({
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
               <strong>
-                {selected.category} · Tier {selected.tier}{' '}
-                {selectedGraft ? '(Revised Graft)' : ''}
+                {locale === 'it' ? AXIS_IT[selected.category].name : selected.category} · Tier{' '}
+                {selected.tier} {selectedGraft ? `(${t.revisedGraft})` : ''}
               </strong>
               <button
                 type="button"
@@ -294,21 +298,20 @@ export function TreeTopology({
                   color: 'var(--quiet)',
                 }}
               >
-                Clear
+                {t.clear}
               </button>
             </div>
-            <div>Chosen premise: {selected.choice_label}</div>
+            <div>
+              {t.chosenPremise} {selected.choice_label}
+            </div>
             {selectedGraft && (
               <div style={{ marginTop: '4px', color: '#b85d3b' }}>
-                Retroactive adjustment: {selectedGraft.description}
+                {t.retroactive} {selectedGraft.description}
               </div>
             )}
           </div>
         ) : (
-          <span>
-            <strong>Select any node badge above</strong> to inspect the reasoning step, chosen
-            premise, and any retroactive graft.
-          </span>
+          <span>{t.selectBadge}</span>
         )}
       </div>
     </div>
