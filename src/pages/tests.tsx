@@ -71,8 +71,8 @@ const FLAGSHIP_ENTRIES: ArchiveEntry[] = [
     desc_en: 'Six axes, revision grafts, reasoning tree, 64 thinkers, 31 values, 39 states, and 30 forms of government.',
     desc_it: 'Sei assi, innesti di revisione, albero navigabile, 64 pensatori, 31 valori, 39 stati e 30 forme di governo.',
     tags: ['openaxes', 'politics', 'core', 'dag', 'bodhi', 'irminsul', 'yggdrasil'],
-    chipLabels_en: ['6 Axes', '31 Values', '64 Thinkers', '30 Govs'],
-    chipLabels_it: ['6 Assi', '31 Valori', '64 Pensatori', '30 Governi'],
+    chipLabels_en: ['6 Axes', '30 Values', '64 Thinkers', '30 Govs'],
+    chipLabels_it: ['6 Assi', '30 Valori', '64 Pensatori', '30 Governi'],
     kind: 'openaxes',
   },
   {

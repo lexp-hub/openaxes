@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
+import { FileDown } from 'lucide-react';
 import { CompassProjection } from '@/components/canvas/CompassProjection';
 import { ExploreAffinities } from '@/components/canvas/ExploreAffinities';
 import { FullDossierPanel } from '@/components/canvas/FullDossierPanel';
@@ -19,7 +20,12 @@ import {
   rankTheoreticalAnchors,
 } from '@/engine/math/projection';
 import { vectorToRecord } from '@/engine/math/vector';
+import {
+  ArchivedTestResult,
+  loadArchiveTestResults,
+} from '@/engine/catalog/history';
 import { buildFullMarkdownReport } from '@/engine/exportReport';
+import { openAndPrintPdfReport } from '@/engine/exportPdfReport';
 import { useOpenAxesStore } from '@/engine/state/store';
 import { RECAL_IT, UI_COPY } from '@/i18n/translations';
 import { useLocaleStore } from '@/i18n/useLocale';
@@ -57,6 +63,8 @@ export default function ResultsPage() {
   const locale = useLocaleStore((s) => s.locale);
   const t = UI_COPY[locale].results;
   const [manualDemo, setManualDemo] = useState(false);
+  const [archiveResults, setArchiveResults] = useState<ArchivedTestResult[]>([]);
+  const [pdfBusy, setPdfBusy] = useState(false);
 
   const {
     mode: storeMode,
@@ -73,6 +81,7 @@ export default function ResultsPage() {
 
   useEffect(() => {
     hydrateCheckpoint();
+    setArchiveResults(loadArchiveTestResults());
   }, [hydrateCheckpoint]);
 
   const queryDemo = router.isReady && router.query.demo === '1';
@@ -126,6 +135,31 @@ export default function ResultsPage() {
     a.download = `openaxes-${mode}-tree.json`;
     a.click();
     URL.revokeObjectURL(url);
+  };
+
+  const handleExportPdf = async () => {
+    setPdfBusy(true);
+    try {
+      await openAndPrintPdfReport(
+        {
+          locale,
+          mode,
+          positions,
+          doubt,
+          coherence,
+          compass,
+          rankedAnchors,
+          traits,
+          responses,
+          recalibrationEvents,
+          conflictOverrides,
+          archiveResults,
+        },
+        process.env.NEXT_PUBLIC_BASE_PATH || ''
+      );
+    } finally {
+      setPdfBusy(false);
+    }
   };
 
   const handleExportReport = () => {
@@ -221,14 +255,26 @@ export default function ResultsPage() {
           </div>
         </div>
 
-        <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
+          <button
+            type="button"
+            className="oa-btn oa-btn-primary"
+            style={{ background: '#1D4B3B', borderColor: '#1D4B3B', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+            onClick={() => void handleExportPdf()}
+            disabled={pdfBusy}
+          >
+            <FileDown size={15} aria-hidden="true" />
+            {pdfBusy
+              ? locale === 'it' ? 'Preparazione PDF…' : 'Preparing PDF…'
+              : t.exportReport}
+          </button>
           <button type="button" className="oa-btn oa-btn-secondary" onClick={handleExportReport}>
-            {t.exportReport}
+            {t.exportMarkdown}
           </button>
           <button type="button" className="oa-btn oa-btn-secondary" onClick={handleExportJson}>
             {t.exportJson}
           </button>
-          <Link href="/" className="oa-btn oa-btn-primary" onClick={() => resetSession()}>
+          <Link href="/" className="oa-btn oa-btn-secondary" onClick={() => resetSession()}>
             {t.newEval}
           </Link>
         </div>

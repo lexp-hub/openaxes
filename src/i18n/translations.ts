@@ -75,6 +75,7 @@ export const UI_COPY: Record<
       grafts: string;
       exportJson: string;
       exportReport: string;
+      exportMarkdown: string;
       newEval: string;
       exportPng: string;
       shareTitle: string;
@@ -202,7 +203,8 @@ export const UI_COPY: Record<
       coherence: 'Coherence',
       grafts: 'Revision Grafts',
       exportJson: 'Export JSON',
-      exportReport: 'Export Full Report (.md)',
+      exportReport: 'Export PDF Report',
+      exportMarkdown: 'Markdown (.md)',
       newEval: 'New Evaluation',
       exportPng: 'Export PNG Image ↓',
       shareTitle: 'Shareable Result Card',
@@ -329,7 +331,8 @@ export const UI_COPY: Record<
       coherence: 'Coerenza',
       grafts: 'Innesti di revisione',
       exportJson: 'Esporta JSON',
-      exportReport: 'Esporta Resoconto (.md)',
+      exportReport: 'Esporta Report PDF',
+      exportMarkdown: 'Markdown (.md)',
       newEval: 'Nuova valutazione',
       exportPng: 'Esporta Immagine PNG ↓',
       shareTitle: 'Card Risultato Condivisibile',

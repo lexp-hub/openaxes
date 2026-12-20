@@ -12,6 +12,7 @@ import decisionTreeData from '../src/data/values/decision_tree.json';
 import policyIssuesData from '../src/data/values/policy_issues.json';
 import subAxesData from '../src/data/values/sub_axes.json';
 import type { TheoreticalAnchor } from '../src/engine/dag/types';
+import { buildPrintablePdfReportHtml } from '../src/engine/exportPdfReport';
 import { getQuestionsForLengthMode, scoreCatalogTest } from '../src/engine/catalog/runner';
 import type { CatalogLengthMode, CatalogTestDef } from '../src/engine/catalog/types';
 import {
@@ -254,5 +255,85 @@ describe('OpenAxes Archive catalog & universal length modes', () => {
         expect(result.rankedArchetypes[0]!.fitPct).toBeGreaterThan(0);
       }
     }
+  });
+});
+
+describe('Vector SVG PDF report builder', () => {
+  it('renders full expanded tree, all core SVGs, values, and Archive tests with zero external refs', () => {
+    const pos = new Float64Array([74, -68, 70, 18, 86, 72]);
+    const doubt = new Float64Array([16, 18, 18, 24, 14, 16]);
+    const html = buildPrintablePdfReportHtml({
+      locale: 'it',
+      mode: 'yggdrasil',
+      positions: pos,
+      doubt,
+      coherence: 82,
+      compass: { x: -68, y: 74 },
+      rankedAnchors: ANCHORS.slice(0, 5).map((anchor, i) => ({
+        anchor,
+        distance: 12 + i * 5,
+        withinThreshold: true,
+        confidenceScore: 90 - i * 8,
+      })),
+      traits: [],
+      responses: [
+        { node_id: 'SOV_ROOT_001', tier: 1, category: 'Sovereignty', choice_id: 'C', choice_label: 'Confederated local assemblies', timestamp: 1 },
+        { node_id: 'ECO_ROOT_002', tier: 1, category: 'Economy', choice_id: 'C', choice_label: 'Worker cooperatives', timestamp: 2 },
+        { node_id: 'ECO_PLAN_015', tier: 2, category: 'Economy', choice_id: 'A', choice_label: 'Binding state quotas', timestamp: 3 },
+        { node_id: 'ECL_SEA_036', tier: 3, category: 'Ecology', choice_id: 'B', choice_label: 'Deep-sea moratorium', timestamp: 4 },
+      ],
+      recalibrationEvents: [
+        {
+          rule_id: 'GRAFT_PLAN_SOV_02',
+          description: 'Test graft rule',
+          triggered_by_node: 'ECO_PLAN_015',
+          triggered_by_choice: 'Binding state quotas',
+          applied_updates: [{ axis: 'Sovereignty', recalibration_factor: -0.2, uncertainty_penalty: 10 }],
+        },
+      ],
+      archiveResults: [
+        {
+          testId: 'econ_architecture',
+          title_en: 'Economic Architecture',
+          title_it: 'Architettura Economica',
+          mode: 'irminsul',
+          accent: '#B91C1C',
+          completedAt: '2026-12-21T00:00:00Z',
+          questionCount: 6,
+          topArchetype: {
+            title_en: 'Georgist Social Market',
+            title_it: 'Economia Sociale Georgista',
+            summary_en: 'Summary EN',
+            summary_it: 'Riepilogo IT',
+            fitPct: 84,
+          },
+          axes: [
+            {
+              id: 'ownership',
+              name_en: 'Ownership',
+              name_it: 'Proprietà',
+              neg_en: 'Commons',
+              neg_it: 'Comuni',
+              pos_en: 'Private',
+              pos_it: 'Privato',
+              color: '#DC2626',
+              score: -40,
+              pct: 30,
+            },
+          ],
+        },
+      ],
+    });
+
+    expect(html).toContain('aria-label="Political Compass"');
+    expect(html).toContain('aria-label="6-Axis Polar Radar"');
+    expect(html).toContain('aria-label="Full Expanded Reasoning Tree"');
+    expect(html).toContain('Piano vs. Mercato');
+    expect(html).toContain('Comuni Marini');
+    expect(html).toContain('GRAFT_PLAN_SOV_02');
+    expect(html).toContain('Architettura Economica');
+    expect(html).toContain('Economia Sociale Georgista');
+    expect(html).toContain('30 Valori Fondamentali');
+    expect(html).not.toMatch(/neoaxes|neovalues|12axes|12 axes/i);
   });
 });

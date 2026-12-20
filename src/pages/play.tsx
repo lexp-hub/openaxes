@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { Shell } from '@/components/layout/Shell';
 import catalogData from '@/data/catalog/tests.json';
+import { saveArchiveTestResult } from '@/engine/catalog/history';
 import { getQuestionsForLengthMode, scoreCatalogTest } from '@/engine/catalog/runner';
 import type { CatalogLengthMode, CatalogTestDef } from '@/engine/catalog/types';
 import { useLocaleStore } from '@/i18n/useLocale';
@@ -97,6 +98,38 @@ export default function PlayCatalogTestPage() {
     const nextAnswers = { ...answers, [currentQuestion.id]: choiceId };
     setAnswers(nextAnswers);
     if (step + 1 >= activeQuestions.length) {
+      const scored = scoreCatalogTest(test, nextAnswers, activeQuestions);
+      const top = scored.rankedArchetypes[0];
+      if (top) {
+        saveArchiveTestResult({
+          testId: test.id,
+          title_en: test.title_en,
+          title_it: test.title_it,
+          mode: lengthMode,
+          accent: test.accent,
+          completedAt: new Date().toISOString(),
+          questionCount: activeQuestions.length,
+          topArchetype: {
+            title_en: top.archetype.title_en,
+            title_it: top.archetype.title_it,
+            summary_en: top.archetype.summary_en,
+            summary_it: top.archetype.summary_it,
+            fitPct: Math.round(top.fitPct),
+          },
+          axes: scored.axisScores.map((s) => ({
+            id: s.axis.id,
+            name_en: s.axis.name_en,
+            name_it: s.axis.name_it,
+            neg_en: s.axis.neg_en,
+            neg_it: s.axis.neg_it,
+            pos_en: s.axis.pos_en,
+            pos_it: s.axis.pos_it,
+            color: s.axis.color,
+            score: Number(s.score.toFixed(1)),
+            pct: s.pct,
+          })),
+        });
+      }
       setCompleted(true);
     } else {
       setStep(step + 1);
