@@ -103,15 +103,15 @@ export const UI_COPY: Record<
   }
 > = {
   en: {
-    nav: { axes: 'Axes', tests: 'Tests', evaluate: 'Evaluate', values: 'Values', atlas: 'Atlas', results: 'Results', start: 'START' },
-    footerRight: '6 axes · branching premises',
+    nav: { axes: 'Axes', tests: 'Archive', evaluate: 'Evaluate', values: 'Values', atlas: 'Atlas', results: 'Results', start: 'START' },
+    footerRight: '6 axes · open source',
     hero: {
-      titleStart: 'A calmer way to map your ',
+      titleStart: 'A better way to map your ',
       titleEm: 'ideas',
       subtitle:
-        'Choose between competing lines of reasoning across six axes. Your answers grow a branching tree of follow-up questions and project your political profile.',
-      startBtn: 'Start →',
-      axesBtn: 'See the 6 axes',
+        'Pick the reasoning behind your views across six axes. Explore OpenAxes or browse every test in the Archive.',
+      startBtn: 'Start OpenAxes →',
+      axesBtn: 'Open Archive',
       resumeBtn: 'Continue interrupted test',
       resumeBanner: 'Saved checkpoint found',
     },
@@ -230,15 +230,15 @@ export const UI_COPY: Record<
     },
   },
   it: {
-    nav: { axes: 'Assi', tests: 'Test', evaluate: 'Valuta', values: 'Valori', atlas: 'Atlante', results: 'Risultati', start: 'INIZIA' },
-    footerRight: '6 assi · premesse ramificate',
+    nav: { axes: 'Assi', tests: 'Archivio', evaluate: 'Valuta', values: 'Valori', atlas: 'Atlante', results: 'Risultati', start: 'INIZIA' },
+    footerRight: '6 assi · open source',
     hero: {
-      titleStart: 'Un modo più calmo per mappare le tue ',
+      titleStart: 'Un modo migliore per mappare le tue ',
       titleEm: 'idee',
       subtitle:
-        'Scegli tra linee di ragionamento diverse su sei assi. Le tue risposte fanno crescere un albero di domande successive e proiettano il tuo profilo politico.',
-      startBtn: 'Inizia →',
-      axesBtn: 'Vedi i 6 assi',
+        'Scegli il ragionamento dietro ogni tua posizione su sei assi. Inizia OpenAxes oppure scorri tutti i test nell’Archivio.',
+      startBtn: 'Avvia OpenAxes →',
+      axesBtn: 'Apri Archivio',
       resumeBtn: 'Continua test in sospeso',
       resumeBanner: 'Checkpoint salvato trovato',
     },

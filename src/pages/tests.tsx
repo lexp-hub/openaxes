@@ -4,12 +4,12 @@ import {
   BookOpen,
   Coins,
   Compass,
+  Cpu,
   Crown,
   Flag,
   Flame,
   Globe,
   Landmark,
-  Cpu,
   Scale,
   Shield,
   Sprout,
@@ -18,117 +18,86 @@ import {
 } from 'lucide-react';
 import { Shell } from '@/components/layout/Shell';
 import catalogData from '@/data/catalog/tests.json';
-import type { CatalogCategory, CatalogDepth, CatalogTestDef } from '@/engine/catalog/types';
+import { getQuestionsForLengthMode } from '@/engine/catalog/runner';
+import type {
+  ArchiveSubcategory,
+  CatalogLengthMode,
+  CatalogTestDef,
+} from '@/engine/catalog/types';
 import { useOpenAxesStore } from '@/engine/state/store';
 import { useLocaleStore } from '@/i18n/useLocale';
 
 const STANDALONE_TESTS = catalogData as CatalogTestDef[];
 
-interface MarketEntry {
+function resolveSubcategory(t: CatalogTestDef): ArchiveSubcategory {
+  if (t.subcategory) return t.subcategory;
+  if (t.id === 'democracy_design') return 'democracy';
+  if (t.id === 'unorthodox_econ_minigame' || t.category === 'economics') return 'economics';
+  if (t.id === 'ecology_planet' || t.category === 'technology') return 'tech_ecology';
+  if (t.category === 'geopolitics') return 'geopolitics';
+  if (t.category === 'ethics') return 'ethics';
+  if (t.category === 'minigame') return 'scenarios';
+  return 'ideologies';
+}
+
+interface ArchiveEntry {
   id: string;
-  category: CatalogCategory;
-  depth: CatalogDepth;
+  subcategory: ArchiveSubcategory;
   accent: string;
-  icon: CatalogTestDef['icon'];
+  icon: string;
   title_en: string;
   title_it: string;
   subtitle_en: string;
   subtitle_it: string;
   desc_en: string;
   desc_it: string;
-  questionCount: number;
-  minutes: number;
   tags: string[];
   chipLabels_en: string[];
   chipLabels_it: string[];
-  kind: 'bodhi' | 'irminsul' | 'yggdrasil' | 'values' | 'catalog';
+  kind: 'openaxes' | 'values' | 'catalog';
+  catalogRef?: CatalogTestDef;
 }
 
-const FLAGSHIP_ENTRIES: MarketEntry[] = [
+const FLAGSHIP_ENTRIES: ArchiveEntry[] = [
   {
-    id: 'oa_bodhi',
-    category: 'politics',
-    depth: 'quick',
+    id: 'openaxes_core',
+    subcategory: 'ideologies',
     accent: '#1D4B3B',
     icon: 'compass',
-    title_en: 'OpenAxes Bodhi',
-    title_it: 'OpenAxes Bodhi',
-    subtitle_en: 'Focused 18-node branching tree',
-    subtitle_it: 'Albero ramificato rapido (18 nodi)',
-    desc_en: 'Fast adaptive political evaluation mapping your core axioms, 6 axes, 31 values, 64 thinkers, and 30 forms of government.',
-    desc_it: 'Diagnosi politica rapida su 6 assi, 31 valori, 64 pensatori e 30 forme di governo con innesti di revisione.',
-    questionCount: 18,
-    minutes: 5,
-    tags: ['politics', 'core', 'dag', 'bodhi', 'quick'],
-    chipLabels_en: ['Sovereignty', 'Economy', 'Culture', 'Ecology'],
-    chipLabels_it: ['Sovranità', 'Economia', 'Cultura', 'Ecologia'],
-    kind: 'bodhi',
-  },
-  {
-    id: 'oa_irminsul',
-    category: 'politics',
-    depth: 'standard',
-    accent: '#1E3A5F',
-    icon: 'scale',
-    title_en: 'OpenAxes Irminsul',
-    title_it: 'OpenAxes Irminsul',
-    subtitle_en: 'Balanced 30-node thematic DAG',
-    subtitle_it: 'Esplorazione bilanciata (30 nodi)',
-    desc_en: 'Follows your chosen premises into deeper thematic branches across all six ideological axes with full dossier posters.',
-    desc_it: 'Segue le premesse scelte lungo rami tematici più profondi con dossier completo e poster esportabile.',
-    questionCount: 30,
-    minutes: 8,
-    tags: ['politics', 'core', 'dag', 'irminsul', 'standard'],
-    chipLabels_en: ['6 Core Axes', '12 Sub-Axes', '31 Values', '18 Conflicts'],
-    chipLabels_it: ['6 Assi', '12 Sottocategorie', '31 Valori', '18 Conflitti'],
-    kind: 'irminsul',
-  },
-  {
-    id: 'oa_yggdrasil',
-    category: 'politics',
-    depth: 'deep',
-    accent: '#7B1E24',
-    icon: 'book',
-    title_en: 'OpenAxes Yggdrasil',
-    title_it: 'OpenAxes Yggdrasil',
-    subtitle_en: 'Full 48-node edge-case diagnostic',
-    subtitle_it: 'Diagnosi completa (48 nodi)',
-    desc_en: 'Our flagship deep evaluation with Tier-3 edge cases, continuous retroactive revision grafts, and full reasoning tree.',
-    desc_it: 'La valutazione più approfondita con casi limite di terzo livello, innesti continui e albero completo.',
-    questionCount: 48,
-    minutes: 13,
-    tags: ['politics', 'deep', 'dag', 'yggdrasil', 'full', 'comprehensive'],
-    chipLabels_en: ['Full DAG', 'Revision Grafts', '64 Thinkers', '39 States'],
-    chipLabels_it: ['DAG Completo', 'Innesti', '64 Pensatori', '39 Stati'],
-    kind: 'yggdrasil',
+    title_en: 'OpenAxes',
+    title_it: 'OpenAxes',
+    subtitle_en: 'Main branching evaluation',
+    subtitle_it: 'Valutazione ramificata principale',
+    desc_en: 'Six axes, revision grafts, reasoning tree, 64 thinkers, 31 values, 39 states, and 30 forms of government.',
+    desc_it: 'Sei assi, innesti di revisione, albero navigabile, 64 pensatori, 31 valori, 39 stati e 30 forme di governo.',
+    tags: ['openaxes', 'politics', 'core', 'dag', 'bodhi', 'irminsul', 'yggdrasil'],
+    chipLabels_en: ['6 Axes', '31 Values', '64 Thinkers', '30 Govs'],
+    chipLabels_it: ['6 Assi', '31 Valori', '64 Pensatori', '30 Governi'],
+    kind: 'openaxes',
   },
   {
     id: 'oa_openvalues',
-    category: 'politics',
-    depth: 'quick',
+    subcategory: 'democracy',
     accent: '#0F766E',
-    icon: 'shield' as unknown as CatalogTestDef['icon'],
-    title_en: 'OpenValues Decision Tree',
-    title_it: 'Albero Decisionale OpenValues',
-    subtitle_en: 'Fast 22-outcome branching flowchart',
-    subtitle_it: 'Flusso decisionale rapido (22 esiti)',
-    desc_en: 'Direct question-to-question flowchart identifying your ideology, 8 identity emblems, and matching form of government.',
-    desc_it: 'Percorso rapido a bivio che individua ideologia, 8 emblemi identitari e forma di governo affine.',
-    questionCount: 4,
-    minutes: 2,
-    tags: ['politics', 'flowchart', 'quick', 'values', 'emblems'],
-    chipLabels_en: ['22 Outcomes', '8 Emblems', 'Instant Dossier'],
-    chipLabels_it: ['22 Esiti', '8 Emblemi', 'Dossier Rapido'],
+    icon: 'shield',
+    title_en: 'OpenValues',
+    title_it: 'OpenValues',
+    subtitle_en: 'Quick branching flowchart',
+    subtitle_it: 'Percorso rapido a bivio',
+    desc_en: 'Short decision tree mapping 22 ideological outcomes, 8 emblems, and your closest institutional form.',
+    desc_it: 'Albero decisionale rapido con 22 esiti, 8 emblemi e forma di governo più affine.',
+    tags: ['politics', 'flowchart', 'quick', 'values', 'emblems', 'democracy'],
+    chipLabels_en: ['22 Outcomes', '8 Emblems'],
+    chipLabels_it: ['22 Esiti', '8 Emblemi'],
     kind: 'values',
   },
 ];
 
-const ALL_ENTRIES: MarketEntry[] = [
+const ALL_ENTRIES: ArchiveEntry[] = [
   ...FLAGSHIP_ENTRIES,
   ...STANDALONE_TESTS.map((t) => ({
     id: t.id,
-    category: t.category,
-    depth: t.depth,
+    subcategory: resolveSubcategory(t),
     accent: t.accent,
     icon: t.icon,
     title_en: t.title_en,
@@ -137,14 +106,21 @@ const ALL_ENTRIES: MarketEntry[] = [
     subtitle_it: t.subtitle_it,
     desc_en: t.desc_en,
     desc_it: t.desc_it,
-    questionCount: t.questions.length,
-    minutes: t.minutes,
     tags: t.tags,
     chipLabels_en: t.axes.map((a) => a.name_en),
     chipLabels_it: t.axes.map((a) => a.name_it),
     kind: 'catalog' as const,
+    catalogRef: t,
   })),
 ];
+
+const LENGTH_INFO: Record<CatalogLengthMode, { label: string; en: string; it: string; oaCount: number }> = {
+  bodhi: { label: 'Bodhi', en: 'Short', it: 'Breve', oaCount: 18 },
+  irminsul: { label: 'Irminsul', en: 'Standard', it: 'Standard', oaCount: 30 },
+  yggdrasil: { label: 'Yggdrasil', en: 'Deep', it: 'Lungo', oaCount: 48 },
+};
+
+const LENGTH_MODES: CatalogLengthMode[] = ['bodhi', 'irminsul', 'yggdrasil'];
 
 function TestBadgeIcon({ icon }: { icon: string }) {
   const props = { size: 22, color: '#FFFFFF', strokeWidth: 2, 'aria-hidden': true as const };
@@ -181,38 +157,34 @@ function TestBadgeIcon({ icon }: { icon: string }) {
   }
 }
 
-export default function TestsHubPage() {
+export default function TestsArchivePage() {
   const router = useRouter();
   const locale = useLocaleStore((s) => s.locale);
   const isIt = locale === 'it';
   const startSession = useOpenAxesStore((s) => s.startSession);
 
   const [query, setQuery] = useState('');
-  const [category, setCategory] = useState<'all' | CatalogCategory>('all');
-  const [depth, setDepth] = useState<'all' | CatalogDepth>('all');
+  const [subcategory, setSubcategory] = useState<'all' | ArchiveSubcategory>('all');
+  const [lengthMode, setLengthMode] = useState<CatalogLengthMode>('irminsul');
 
-  const categories: { key: 'all' | CatalogCategory; label: string }[] = [
+  const subcategories: { key: 'all' | ArchiveSubcategory; label: string }[] = [
     { key: 'all', label: isIt ? 'Tutti' : 'All' },
-    { key: 'politics', label: isIt ? 'Politica & Stato' : 'Politics & State' },
+    { key: 'ideologies', label: isIt ? 'Ideologie' : 'Ideologies' },
+    { key: 'democracy', label: isIt ? 'Democrazia e Stato' : 'Democracy & State' },
     { key: 'economics', label: isIt ? 'Economia' : 'Economics' },
-    { key: 'ethics', label: isIt ? 'Etica & Filosofia' : 'Ethics & Philosophy' },
-    { key: 'geopolitics', label: isIt ? 'Geopolitica' : 'Geopolitics' },
-    { key: 'technology', label: isIt ? 'Tech & Pianeta' : 'Tech & Planet' },
-    { key: 'minigame', label: isIt ? 'Mini-Giochi' : 'Mini-Games' },
+    { key: 'ethics', label: isIt ? 'Etica e Cultura' : 'Ethics & Culture' },
+    { key: 'geopolitics', label: isIt ? 'Geopolitica ed Europa' : 'Geopolitics & Europe' },
+    { key: 'tech_ecology', label: isIt ? 'Tech ed Ecologia' : 'Tech & Ecology' },
+    { key: 'scenarios', label: isIt ? 'Scenari e Test' : 'Scenarios' },
   ];
 
-  const depths: { key: 'all' | CatalogDepth; label: string }[] = [
-    { key: 'all', label: isIt ? 'Tutte le durate' : 'All lengths' },
-    { key: 'quick', label: isIt ? 'Rapido / Mini' : 'Quick / Mini' },
-    { key: 'standard', label: isIt ? 'Standard' : 'Standard' },
-    { key: 'deep', label: isIt ? 'Approfondito' : 'Deep' },
-  ];
+  const subcatLabel = (key: ArchiveSubcategory) =>
+    subcategories.find((s) => s.key === key)?.label ?? key;
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return ALL_ENTRIES.filter((entry) => {
-      if (category !== 'all' && entry.category !== category) return false;
-      if (depth !== 'all' && entry.depth !== depth) return false;
+      if (subcategory !== 'all' && entry.subcategory !== subcategory) return false;
       if (!q) return true;
       return (
         entry.title_en.toLowerCase().includes(q) ||
@@ -224,53 +196,49 @@ export default function TestsHubPage() {
         entry.tags.some((t) => t.toLowerCase().includes(q))
       );
     });
-  }, [query, category, depth]);
+  }, [query, subcategory]);
 
-  const handleLaunch = (entry: MarketEntry) => {
-    if (entry.kind === 'bodhi' || entry.kind === 'irminsul' || entry.kind === 'yggdrasil') {
-      startSession(entry.kind);
+  const handleLaunch = (entry: ArchiveEntry, mode: CatalogLengthMode = lengthMode) => {
+    if (entry.kind === 'openaxes') {
+      startSession(mode);
       void router.push('/evaluate');
     } else if (entry.kind === 'values') {
       void router.push('/values');
     } else {
-      void router.push(`/play?id=${entry.id}`);
+      void router.push(`/play?id=${entry.id}&mode=${mode}`);
     }
   };
 
-  const depthBadge = (d: CatalogDepth, cat: CatalogCategory) => {
-    if (cat === 'minigame') return isIt ? 'MINI-GIOCO' : 'MINI-GAME';
-    if (d === 'quick') return isIt ? 'RAPIDO' : 'QUICK';
-    if (d === 'deep') return isIt ? 'PROFONDO' : 'DEEP';
-    return 'STANDARD';
+  const getQuestionCount = (entry: ArchiveEntry, mode: CatalogLengthMode) => {
+    if (entry.kind === 'openaxes') return LENGTH_INFO[mode].oaCount;
+    if (entry.kind === 'values') return 4;
+    return entry.catalogRef ? getQuestionsForLengthMode(entry.catalogRef, mode).length : 0;
   };
 
   return (
     <Shell>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-        {/* Solid Flat Hub Banner */}
+        {/* Clean Solid Archive Header */}
         <section
           style={{
             background: '#1D4B3B',
             color: '#FFFFFF',
-            borderRadius: '20px',
-            padding: 'clamp(24px, 4vw, 40px)',
+            borderRadius: '18px',
+            padding: 'clamp(22px, 4vw, 36px)',
             display: 'flex',
             flexDirection: 'column',
-            gap: '16px',
+            gap: '14px',
           }}
         >
           <div>
-            <span className="oa-mono" style={{ fontSize: '0.72rem', letterSpacing: '0.08em', color: '#D1FAE5' }}>
-              {isIt ? 'MARKETPLACE DIAGNOSTICO OPEN SOURCE' : 'OPEN-SOURCE DIAGNOSTIC MARKETPLACE'}
-            </span>
-            <h1 className="oa-serif" style={{ margin: '6px 0 8px', fontSize: 'clamp(30px, 4.5vw, 46px)', color: '#FFFFFF' }}>
-              {isIt ? 'Catalogo ' : 'Test '}
-              <em>{isIt ? 'Test & Mini-Giochi' : 'Hub'}</em>
+            <h1 className="oa-serif" style={{ margin: '0 0 6px', fontSize: 'clamp(30px, 4.5vw, 44px)', color: '#FFFFFF' }}>
+              {isIt ? 'Archivio ' : 'Test '}
+              <em>{isIt ? 'Test' : 'Archive'}</em>
             </h1>
-            <p style={{ margin: 0, maxWidth: '640px', color: '#E2ECE6', fontSize: '0.98rem' }}>
+            <p style={{ margin: 0, maxWidth: '620px', color: '#E2ECE6', fontSize: '0.96rem' }}>
               {isIt
-                ? `${ALL_ENTRIES.length} percorsi giocabili divisi per categoria: politica, economia, etica, geopolitica, tecnologia e mini-giochi rapidi. Tutto gira localmente e con scelte di premessa ragionate.`
-                : `${ALL_ENTRIES.length} playable evaluations organized by category: politics, economics, ethics, geopolitics, technology, and rapid mini-games. 100% local premise-choice scoring.`}
+                ? `${ALL_ENTRIES.length} test divisi per categoria. Ogni test si può avviare in modalità Bodhi (breve), Irminsul (standard) o Yggdrasil (lunga).`
+                : `${ALL_ENTRIES.length} tests organized by topic. Every test supports Bodhi (short), Irminsul (standard), and Yggdrasil (deep).`}
             </p>
           </div>
 
@@ -280,40 +248,40 @@ export default function TestsHubPage() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder={
               isIt
-                ? 'Cerca un test (es. economia, etica, IA, carrello, geopolitica, repubblica)…'
-                : 'Search tests (e.g. economics, ethics, AI, trolley, geopolitics, republic)…'
+                ? 'Cerca nell’archivio (es. economia, europa, etica, democrazia)…'
+                : 'Search archive (e.g. economics, europe, ethics, democracy)…'
             }
             style={{
               width: '100%',
-              maxWidth: '580px',
-              padding: '12px 18px',
+              maxWidth: '520px',
+              padding: '11px 16px',
               borderRadius: '999px',
               border: '2px solid #FFFFFF',
               background: '#FFFFFF',
               color: '#111827',
-              fontSize: '14.5px',
+              fontSize: '14px',
               outline: 'none',
             }}
           />
         </section>
 
-        {/* Category Filter Pills */}
+        {/* Subcategory & Length Controls */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-            {categories.map((c) => {
-              const active = category === c.key;
+            {subcategories.map((c) => {
+              const active = subcategory === c.key;
               const count =
                 c.key === 'all'
                   ? ALL_ENTRIES.length
-                  : ALL_ENTRIES.filter((e) => e.category === c.key).length;
+                  : ALL_ENTRIES.filter((e) => e.subcategory === c.key).length;
               return (
                 <button
                   key={c.key}
                   type="button"
-                  onClick={() => setCategory(c.key)}
+                  onClick={() => setSubcategory(c.key)}
                   className="oa-btn"
                   style={{
-                    padding: '7px 14px',
+                    padding: '7px 13px',
                     fontSize: '13px',
                     background: active ? '#1D4B3B' : '#FFFFFF',
                     color: active ? '#FFFFFF' : '#1F2937',
@@ -331,16 +299,16 @@ export default function TestsHubPage() {
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center' }}>
             <span className="oa-mono" style={{ fontSize: '11.5px', color: 'var(--quiet)' }}>
-              {isIt ? 'Durata:' : 'Length:'}
+              {isIt ? 'Lunghezza predefinita:' : 'Default length:'}
             </span>
-            {depths.map((d) => {
-              const active = depth === d.key;
+            {LENGTH_MODES.map((m) => {
+              const active = lengthMode === m;
               return (
                 <button
-                  key={d.key}
+                  key={m}
                   type="button"
                   className="oa-pill"
-                  onClick={() => setDepth(d.key)}
+                  onClick={() => setLengthMode(m)}
                   style={{
                     cursor: 'pointer',
                     background: active ? '#2F322F' : '#FFFFFF',
@@ -349,29 +317,28 @@ export default function TestsHubPage() {
                     fontWeight: active ? 700 : 500,
                   }}
                 >
-                  {d.label}
+                  {LENGTH_INFO[m].label} · {isIt ? LENGTH_INFO[m].it : LENGTH_INFO[m].en}
                 </button>
               );
             })}
           </div>
         </div>
 
-        {/* Test Cards Grid */}
+        {/* Archive Cards Grid */}
         {filtered.length === 0 ? (
           <div className="oa-card" style={{ background: '#FFFFFF', textAlign: 'center', padding: '2.5rem' }}>
             <strong style={{ display: 'block', marginBottom: '6px' }}>
-              {isIt ? 'Nessun test corrisponde alla ricerca' : 'No tests match your search'}
+              {isIt ? 'Nessun test trovato' : 'No tests match your search'}
             </strong>
             <button
               type="button"
               className="oa-btn oa-btn-secondary"
               onClick={() => {
                 setQuery('');
-                setCategory('all');
-                setDepth('all');
+                setSubcategory('all');
               }}
             >
-              {isIt ? 'Mostra tutti i test' : 'Show all tests'}
+              {isIt ? 'Mostra tutto l’archivio' : 'Show full archive'}
             </button>
           </div>
         ) : (
@@ -382,7 +349,7 @@ export default function TestsHubPage() {
                 className="oa-card oa-card-hover"
                 style={{
                   background: '#FFFFFF',
-                  border: '1px solid #D4DAD1',
+                  border: entry.kind === 'openaxes' ? '2px solid #1D4B3B' : '1px solid #D4DAD1',
                   display: 'flex',
                   flexDirection: 'column',
                   gap: '12px',
@@ -392,9 +359,9 @@ export default function TestsHubPage() {
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '10px' }}>
                   <div
                     style={{
-                      width: '44px',
-                      height: '44px',
-                      borderRadius: '12px',
+                      width: '42px',
+                      height: '42px',
+                      borderRadius: '11px',
                       background: entry.accent,
                       display: 'flex',
                       alignItems: 'center',
@@ -404,72 +371,78 @@ export default function TestsHubPage() {
                   >
                     <TestBadgeIcon icon={entry.icon} />
                   </div>
-                  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '4px' }}>
-                    <span
-                      className="oa-mono"
-                      style={{
-                        fontSize: '10px',
-                        fontWeight: 700,
-                        padding: '3px 8px',
-                        borderRadius: '999px',
-                        background: entry.accent,
-                        color: '#FFFFFF',
-                        letterSpacing: '0.04em',
-                      }}
-                    >
-                      {depthBadge(entry.depth, entry.category)}
-                    </span>
-                    <span className="oa-mono" style={{ fontSize: '11px', color: '#6B7280' }}>
-                      {entry.questionCount} Q · ~{entry.minutes} min
-                    </span>
-                  </div>
+                  <span
+                    className="oa-mono"
+                    style={{
+                      fontSize: '10px',
+                      fontWeight: 700,
+                      padding: '3px 8px',
+                      borderRadius: '999px',
+                      background: '#EFF2EC',
+                      color: '#374151',
+                    }}
+                  >
+                    {subcatLabel(entry.subcategory)}
+                  </span>
                 </div>
 
                 <div>
-                  <h2 style={{ margin: '0 0 3px', fontSize: '1.12rem', color: '#111827' }}>
+                  <h2 style={{ margin: '0 0 2px', fontSize: '1.14rem', color: '#111827' }}>
                     {isIt ? entry.title_it : entry.title_en}
                   </h2>
-                  <div style={{ fontSize: '0.82rem', color: '#6B7280', fontWeight: 600 }}>
+                  <div style={{ fontSize: '0.82rem', color: '#6B7280', fontWeight: 500 }}>
                     {isIt ? entry.subtitle_it : entry.subtitle_en}
                   </div>
                 </div>
 
-                <p style={{ margin: 0, fontSize: '0.88rem', color: '#374151', lineHeight: 1.5, flex: 1 }}>
+                <p style={{ margin: 0, fontSize: '0.87rem', color: '#374151', lineHeight: 1.5, flex: 1 }}>
                   {isIt ? entry.desc_it : entry.desc_en}
                 </p>
 
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '5px' }}>
-                  {(isIt ? entry.chipLabels_it : entry.chipLabels_en).slice(0, 4).map((lbl) => (
-                    <span
-                      key={lbl}
-                      className="oa-mono"
-                      style={{
-                        fontSize: '10px',
-                        padding: '3px 7px',
-                        borderRadius: '6px',
-                        background: '#EFF2EC',
-                        color: '#374151',
-                      }}
-                    >
-                      {lbl}
-                    </span>
-                  ))}
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => handleLaunch(entry)}
-                  className="oa-btn"
-                  style={{
-                    width: '100%',
-                    background: entry.accent,
-                    color: '#FFFFFF',
-                    fontWeight: 700,
-                    marginTop: '4px',
-                  }}
-                >
-                  {isIt ? 'Avvia Test →' : 'Start Test →'}
-                </button>
+                {entry.kind === 'values' ? (
+                  <button
+                    type="button"
+                    onClick={() => handleLaunch(entry)}
+                    className="oa-btn"
+                    style={{ width: '100%', background: entry.accent, color: '#FFFFFF', fontWeight: 700 }}
+                  >
+                    {isIt ? 'Avvia →' : 'Start →'}
+                  </button>
+                ) : (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '6px' }}>
+                      {LENGTH_MODES.map((m) => {
+                        const isSel = lengthMode === m;
+                        return (
+                          <button
+                            key={m}
+                            type="button"
+                            onClick={() => handleLaunch(entry, m)}
+                            style={{
+                              padding: '7px 4px',
+                              borderRadius: '10px',
+                              border: isSel ? `1.5px solid ${entry.accent}` : '1px solid #D4DAD1',
+                              background: isSel ? entry.accent : '#F6F7F5',
+                              color: isSel ? '#FFFFFF' : '#1F2937',
+                              fontSize: '11.5px',
+                              fontWeight: 700,
+                              cursor: 'pointer',
+                              display: 'flex',
+                              flexDirection: 'column',
+                              alignItems: 'center',
+                              lineHeight: 1.2,
+                            }}
+                          >
+                            <span>{LENGTH_INFO[m].label}</span>
+                            <span style={{ fontSize: '10px', opacity: 0.78, fontWeight: 500 }}>
+                              {getQuestionCount(entry, m)} Q
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
               </article>
             ))}
           </div>

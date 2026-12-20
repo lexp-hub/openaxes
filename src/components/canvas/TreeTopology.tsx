@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { Maximize2, Minimize2, ZoomIn, ZoomOut } from 'lucide-react';
 import { AXIS_COLORS, AxisIcon, AxisSvgGlyph } from '@/components/icons/AxisIcon';
 import { AXIS_INDEX_MAP } from '@/engine/math/vector';
 import {
@@ -27,11 +28,6 @@ interface TreeTopologyProps {
   doubt: Float64Array;
 }
 
-/**
- * Rich thematic sub-domain labels for individual DAG nodes so the Reasoning
- * Tree communicates concrete political/economic branches (e.g. Property Model,
- * Reform vs. Rupture, AI Governance, Land & Rent) rather than flat axis labels.
- */
 const NODE_SUBDOMAIN: Record<string, { en: string; it: string }> = {
   SOV_ROOT_001: { en: 'Source of Rule', it: 'Fonte del Potere' },
   ECO_ROOT_002: { en: 'Economic Order', it: 'Ordine Economico' },
@@ -130,69 +126,54 @@ function trunc(text: string, maxLen = 19): string {
   return clean.length > maxLen ? `${clean.slice(0, maxLen - 1)}…` : clean;
 }
 
-/** Deterministic subtle wobble helper so each rounded-square node feels organic and hand-crafted. */
-function wobble(seed: number, step: number, amp: number): number {
-  return Math.sin(seed * 2.13 + step * 1.77) * amp;
+function branchCurve(x1: number, y1: number, x2: number, y2: number): string {
+  const midY = y1 + (y2 - y1) * 0.5;
+  return `M ${x1} ${y1} C ${x1} ${midY}, ${x2} ${midY}, ${x2} ${y2}`;
 }
 
 /**
- * Slightly wavy, subtly asymmetrical rounded-square SVG path centered at (0,0).
- * Replaces rigid rectangles and sharp leaves while staying crisp, solid, and flat.
+ * Guarantees zero horizontal overlap between cards on the same tier row while
+ * respecting the reserved left gutter for tier labels.
  */
-function organicWavySquarePath(w: number, h: number, seed: number, r = 14, amp = 2.8): string {
-  const hw = w / 2;
-  const hh = h / 2;
-  const cr = Math.min(r, hw * 0.45, hh * 0.45);
-  const w1 = wobble(seed, 1, amp);
-  const w2 = wobble(seed, 2, amp);
-  const w3 = wobble(seed, 3, amp);
-  const w4 = wobble(seed, 4, amp);
-  const sx = wobble(seed, 5, amp * 0.55);
-  const sy = wobble(seed, 6, amp * 0.55);
-
-  return [
-    `M ${(-hw + cr + sx).toFixed(1)} ${(-hh + sy).toFixed(1)}`,
-    `Q ${sx.toFixed(1)} ${(-hh - w1).toFixed(1)}, ${(hw - cr - sx * 0.5).toFixed(1)} ${(-hh - sy * 0.5).toFixed(1)}`,
-    `Q ${(hw + w2 * 0.35).toFixed(1)} ${(-hh - sy * 0.5).toFixed(1)}, ${(hw + w2 * 0.4).toFixed(1)} ${(-hh + cr).toFixed(1)}`,
-    `Q ${(hw + w2).toFixed(1)} ${(sy * 0.7).toFixed(1)}, ${(hw - sx * 0.3).toFixed(1)} ${(hh - cr).toFixed(1)}`,
-    `Q ${(hw - sx * 0.3).toFixed(1)} ${(hh + w3 * 0.4).toFixed(1)}, ${(hw - cr).toFixed(1)} ${(hh + sy * 0.5).toFixed(1)}`,
-    `Q ${(-sx * 0.5).toFixed(1)} ${(hh + w3).toFixed(1)}, ${(-hw + cr).toFixed(1)} ${(hh - sy * 0.35).toFixed(1)}`,
-    `Q ${(-hw - w4 * 0.4).toFixed(1)} ${(hh - sy * 0.35).toFixed(1)}, ${(-hw - w4 * 0.35).toFixed(1)} ${(hh - cr).toFixed(1)}`,
-    `Q ${(-hw - w4).toFixed(1)} ${(-sy * 0.6).toFixed(1)}, ${(-hw + cr + sx).toFixed(1)} ${(-hh + cr * 0.05 + sy).toFixed(1)}`,
-    'Z',
-  ].join(' ');
-}
-
-function hashSeed(id: string): number {
-  let acc = 0;
-  for (let i = 0; i < id.length; i += 1) {
-    acc = (acc * 31 + id.charCodeAt(i)) % 997;
+function resolveRowOverlaps<T extends { x: number }>(
+  items: T[],
+  minCenterGap: number,
+  minX: number
+): T[] {
+  const sorted = [...items].sort((a, b) => a.x - b.x);
+  for (let i = 0; i < sorted.length; i += 1) {
+    const cur = sorted[i]!;
+    if (i === 0) {
+      if (cur.x < minX) cur.x = minX;
+    } else {
+      const prev = sorted[i - 1]!;
+      if (cur.x - prev.x < minCenterGap) {
+        cur.x = prev.x + minCenterGap;
+      }
+    }
   }
-  return acc;
+  return sorted;
 }
 
-/** Smooth organic cubic Bézier branch curve between parent and child. */
-function branchCurve(x1: number, y1: number, x2: number, y2: number): string {
-  const dy = y2 - y1;
-  return `M ${x1} ${y1} C ${x1} ${y1 + dy * 0.52}, ${x2} ${y2 - dy * 0.45}, ${x2} ${y2}`;
-}
+const LEFT_GUTTER = 122;
+const T1_W = 156;
+const T1_H = 66;
+const T1_GAP = 172;
+const T2_W = 148;
+const T2_H = 60;
+const T2_GAP = 166;
+const T3_W = 140;
+const T3_H = 54;
+const T3_GAP = 158;
 
 export function TreeTopology({
   responses,
   recalibrationEvents,
   doubt,
 }: TreeTopologyProps) {
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-  const locale = useLocaleStore((s) => s.locale);
-  const isIt = locale === 'it';
-  const t = UI_COPY[locale].results;
-
   const isPreview = responses.length === 0;
   const activeResponses = isPreview ? PREVIEW_RESPONSES : responses;
   const activeGrafts = isPreview ? PREVIEW_GRAFTS : recalibrationEvents;
-
-  const meanDoubt = computeAggregateMeanDoubt(doubt);
-  const coherence = isPreview ? 82 : Math.max(0, Math.min(100, 100 - meanDoubt));
 
   const graftByNode = useMemo(() => {
     const map = new Map<string, RecalibrationEvent>();
@@ -202,7 +183,7 @@ export function TreeTopology({
     return map;
   }, [activeGrafts]);
 
-  const { tier1, tier2, tier3, allDisplayNodes } = useMemo(() => {
+  const { tier1, tier2, tier3, childrenCountByAxis, expandableAxes, allDisplayNodes } = useMemo(() => {
     const t1ByAxis = new Map<string, ResponseRecord>();
     for (const r of activeResponses) {
       if (r.tier === 1 && !t1ByAxis.has(r.category)) {
@@ -214,79 +195,128 @@ export function TreeTopology({
     );
     const t2 = activeResponses.filter((r) => r.tier === 2);
     const t3 = activeResponses.filter((r) => r.tier === 3);
+
+    const counts = new Map<AxisName, number>();
+    for (const r of [...t2, ...t3]) {
+      counts.set(r.category, (counts.get(r.category) ?? 0) + 1);
+    }
+    const exp = CORE_AXES_ORDER.filter((ax) => (counts.get(ax) ?? 0) > 0);
     return {
       tier1: t1,
       tier2: t2,
       tier3: t3,
+      childrenCountByAxis: counts,
+      expandableAxes: exp,
       allDisplayNodes: [...t1, ...t2, ...t3],
     };
   }, [activeResponses]);
 
-  const W = 1120;
-  const rootX = W / 2;
-  const rootY = 64;
+  // Initially expand axes that have a revision graft (or first expandable axis) for clarity
+  const initialExpanded = useMemo(() => {
+    const set = new Set<AxisName>();
+    for (const r of [...tier2, ...tier3]) {
+      if (graftByNode.has(r.node_id)) set.add(r.category);
+    }
+    if (set.size === 0 && expandableAxes[0]) set.add(expandableAxes[0]);
+    return set;
+  }, [tier2, tier3, graftByNode, expandableAxes]);
 
-  const hasT2 = tier2.length > 0;
-  const hasT3 = tier3.length > 0;
-  const H = hasT3 ? 548 : hasT2 ? 404 : 290;
+  const [expandedAxes, setExpandedAxes] = useState<Set<AxisName>>(initialExpanded);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [zoom, setZoom] = useState<number>(1);
+  const locale = useLocaleStore((s) => s.locale);
+  const isIt = locale === 'it';
+  const t = UI_COPY[locale].results;
+
+  const meanDoubt = computeAggregateMeanDoubt(doubt);
+  const coherence = isPreview ? 82 : Math.max(0, Math.min(100, 100 - meanDoubt));
+
+  const allExpanded =
+    expandableAxes.length > 0 && expandableAxes.every((ax) => expandedAxes.has(ax));
+
+  const toggleAxis = (axis: AxisName) => {
+    setExpandedAxes((prev) => {
+      const next = new Set(prev);
+      if (next.has(axis)) next.delete(axis);
+      else next.add(axis);
+      return next;
+    });
+  };
+
+  const handleToggleExpandAll = () => {
+    if (allExpanded) {
+      setExpandedAxes(new Set());
+    } else {
+      setExpandedAxes(new Set(expandableAxes));
+    }
+  };
 
   const laidOut = useMemo(() => {
-    const minX = 118;
-    const maxX = W - 118;
-    const t1Nodes = tier1.map((r, i) => {
-      const ratio = tier1.length > 1 ? i / (tier1.length - 1) : 0.5;
-      const x = minX + ratio * (maxX - minX);
-      const arch = Math.sin(ratio * Math.PI) * 20;
-      return { r, x, y: 196 - arch, tier: 1 as const };
-    });
-
+    const t1StartX = LEFT_GUTTER + 16 + T1_W / 2;
+    const t1Nodes = tier1.map((r, i) => ({
+      r,
+      x: t1StartX + i * T1_GAP,
+      y: 190,
+      tier: 1 as const,
+    }));
     const t1ByAxis = new Map(t1Nodes.map((n) => [n.r.category, n]));
 
-    const t2Grouped = new Map<string, ResponseRecord[]>();
-    for (const r of tier2) {
-      const arr = t2Grouped.get(r.category) ?? [];
+    const visibleT2Raw = tier2.filter((r) => expandedAxes.has(r.category));
+    const visibleT2Grouped = new Map<AxisName, ResponseRecord[]>();
+    for (const r of visibleT2Raw) {
+      const arr = visibleT2Grouped.get(r.category) ?? [];
       arr.push(r);
-      t2Grouped.set(r.category, arr);
+      visibleT2Grouped.set(r.category, arr);
     }
 
-    const t2Nodes: { r: ResponseRecord; x: number; y: number; px: number; py: number; tier: 2 }[] = [];
-    t2Grouped.forEach((arr, axis) => {
-      const parent = t1ByAxis.get(axis as AxisName);
-      const px = parent?.x ?? rootX;
-      const py = parent?.y ?? rootY;
-      const capped = arr.slice(0, 3);
-      capped.forEach((r, idx) => {
-        const offset = (idx - (capped.length - 1) / 2) * 86;
-        const x = Math.max(92, Math.min(W - 92, px + offset));
-        const y = 330 + (idx % 2) * 28;
-        t2Nodes.push({ r, x, y, px, py, tier: 2 });
+    const t2Draft: { r: ResponseRecord; x: number; y: number; tier: 2 }[] = [];
+    visibleT2Grouped.forEach((arr, axis) => {
+      const px = t1ByAxis.get(axis)?.x ?? t1StartX;
+      arr.forEach((r, idx) => {
+        const offset = (idx - (arr.length - 1) / 2) * T2_GAP;
+        t2Draft.push({ r, x: px + offset, y: 314, tier: 2 });
       });
     });
 
-    const t2ByAxis = new Map<string, { x: number; y: number }>();
+    const t2Nodes = resolveRowOverlaps(t2Draft, T2_GAP, LEFT_GUTTER + 16 + T2_W / 2);
+    const t2ByAxis = new Map<AxisName, { x: number; y: number }>();
     for (const n of t2Nodes) {
-      if (!t2ByAxis.has(n.r.category)) t2ByAxis.set(n.r.category, { x: n.x, y: n.y });
+      if (!t2ByAxis.has(n.r.category)) {
+        t2ByAxis.set(n.r.category, { x: n.x, y: n.y });
+      }
     }
 
-    const t3Slice = tier3.slice(0, 10);
-    const t3Nodes = t3Slice.map((r, i) => {
-      const parent =
-        t2ByAxis.get(r.category) ??
-        t1ByAxis.get(r.category) ?? { x: rootX, y: 200 };
-      const ratio = t3Slice.length > 1 ? i / (t3Slice.length - 1) : 0.5;
-      const x = 104 + ratio * (W - 208);
-      const y = 468 - Math.sin(ratio * Math.PI) * 18 + (i % 2) * 18;
-      return { r, x, y, px: parent.x, py: parent.y, tier: 3 as const };
+    const visibleT3Raw = tier3.filter((r) => expandedAxes.has(r.category));
+    const t3Draft: { r: ResponseRecord; x: number; y: number; tier: 3 }[] = [];
+    visibleT3Raw.forEach((r, idx) => {
+      const parent = t2ByAxis.get(r.category) ?? t1ByAxis.get(r.category);
+      const px = parent?.x ?? t1StartX + idx * T3_GAP;
+      t3Draft.push({ r, x: px, y: t2Nodes.length > 0 ? 430 : 314, tier: 3 });
     });
 
-    return { t1Nodes, t2Nodes, t3Nodes };
-  }, [tier1, tier2, tier3, rootX, rootY]);
+    const t3Nodes = resolveRowOverlaps(t3Draft, T3_GAP, LEFT_GUTTER + 16 + T3_W / 2);
+
+    const maxT1 = t1Nodes.length > 0 ? t1Nodes[t1Nodes.length - 1]!.x + T1_W / 2 : 900;
+    const maxT2 = t2Nodes.length > 0 ? t2Nodes[t2Nodes.length - 1]!.x + T2_W / 2 : 0;
+    const maxT3 = t3Nodes.length > 0 ? t3Nodes[t3Nodes.length - 1]!.x + T3_W / 2 : 0;
+    const W = Math.max(LEFT_GUTTER + 6 * T1_GAP + 36, Math.max(maxT1, maxT2, maxT3) + 36);
+
+    const t1Mid =
+      t1Nodes.length > 0
+        ? (t1Nodes[0]!.x + t1Nodes[t1Nodes.length - 1]!.x) / 2
+        : W / 2;
+
+    const hasT2 = t2Nodes.length > 0;
+    const hasT3 = t3Nodes.length > 0;
+    const H = hasT3 ? (hasT2 ? 492 : 378) : hasT2 ? 378 : 264;
+
+    return { t1Nodes, t2Nodes, t3Nodes, t1ByAxis, t2ByAxis, W, H, rootX: t1Mid, hasT2, hasT3 };
+  }, [tier1, tier2, tier3, expandedAxes]);
 
   const selectedRecord = allDisplayNodes.find((r) => r.node_id === selectedId);
   const selectedGraft = selectedRecord ? graftByNode.get(selectedRecord.node_id) : undefined;
 
-  const getAxisLabel = (cat: AxisName) =>
-    isIt ? AXIS_IT[cat].name : cat;
+  const getAxisLabel = (cat: AxisName) => (isIt ? AXIS_IT[cat].name : cat);
 
   const getSubdomainLabel = (r: ResponseRecord) => {
     const exact = NODE_SUBDOMAIN[r.node_id];
@@ -302,8 +332,25 @@ export function TreeTopology({
       ? NODES_IT[r.node_id]?.choices?.[r.choice_id]?.label ?? r.choice_label
       : r.choice_label;
 
+  const btnStyle = {
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: '4px',
+    height: '32px',
+    minWidth: '32px',
+    padding: '0 8px',
+    borderRadius: '8px',
+    border: '1px solid #CFD5CC',
+    background: '#FFFFFF',
+    color: '#1F2937',
+    fontSize: '0.74rem',
+    fontWeight: 600,
+    cursor: 'pointer',
+  } as const;
+
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
       {isPreview && (
         <div
           className="oa-mono"
@@ -311,7 +358,7 @@ export function TreeTopology({
             fontSize: '0.74rem',
             color: '#4B5563',
             textAlign: 'center',
-            padding: '0.45rem 0.85rem',
+            padding: '0.4rem 0.8rem',
             borderRadius: '999px',
             background: '#EFF2EC',
             alignSelf: 'center',
@@ -321,226 +368,380 @@ export function TreeTopology({
         </div>
       )}
 
-      {/* Solid flat organic reasoning tree — wavy rounded-square nodes, crisp SVG axis icons */}
+      {/* Viewport shell with floating top-right zoom & expand/collapse controls */}
       <div
         style={{
-          width: '100%',
-          overflowX: 'auto',
-          borderRadius: '16px',
+          position: 'relative',
+          borderRadius: '14px',
           background: '#ECEFE9',
-          padding: '14px 8px',
+          border: '1px solid #D4DAD1',
+          overflow: 'hidden',
         }}
       >
-        <svg
-          viewBox={`0 0 ${W} ${H}`}
-          style={{ width: '100%', minWidth: '640px', height: 'auto', display: 'block' }}
-          role="img"
-          aria-label={isIt ? 'Albero organico del ragionamento' : 'Organic reasoning tree'}
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            gap: '8px',
+            padding: '10px 12px',
+            borderBottom: '1px solid #D4DAD1',
+            background: '#F4F6F3',
+          }}
         >
-          {/* Tier labels along left edge */}
-          <text x="18" y="180" fill="#6F7C73" fontSize="9.5" fontFamily="ui-monospace, monospace" fontWeight="700">
-            {isIt ? 'RADICI · T1' : 'ROOTS · T1'}
-          </text>
-          {hasT2 && (
-            <text x="18" y="324" fill="#6F7C73" fontSize="9.5" fontFamily="ui-monospace, monospace" fontWeight="700">
-              {isIt ? 'RAMI · T2' : 'BRANCHES · T2'}
-            </text>
-          )}
-          {hasT3 && (
-            <text x="18" y="458" fill="#6F7C73" fontSize="9.5" fontFamily="ui-monospace, monospace" fontWeight="700">
-              {isIt ? 'CHIOMA · T3' : 'CANOPY · T3'}
-            </text>
-          )}
+          <span className="oa-mono" style={{ fontSize: '0.72rem', color: '#4B5563' }}>
+            {isIt
+              ? 'Clicca su un nodo radice per espandere o nascondere i suoi rami.'
+              : 'Click any root node to expand or hide its branches.'}
+          </span>
 
-          {/* Tapered solid stems: Root -> Tier 1 */}
-          {laidOut.t1Nodes.map((n) => {
-            const isGraft = graftByNode.has(n.r.node_id);
-            return (
-              <path
-                key={`b1-${n.r.node_id}`}
-                d={branchCurve(rootX, rootY + 26, n.x, n.y - 30)}
-                fill="none"
-                stroke={isGraft ? '#B85D3B' : '#4C6B5C'}
-                strokeWidth="3.6"
-                strokeLinecap="round"
-                strokeDasharray={isGraft ? '6 4' : undefined}
-              />
-            );
-          })}
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              style={btnStyle}
+              onClick={() => setZoom((z) => Math.max(0.6, Number((z - 0.15).toFixed(2))))}
+              aria-label={isIt ? 'Riduci zoom' : 'Zoom out'}
+              title={isIt ? 'Riduci zoom' : 'Zoom out'}
+            >
+              <ZoomOut size={15} />
+            </button>
+            <button
+              type="button"
+              style={{ ...btnStyle, fontFamily: 'ui-monospace, monospace', minWidth: '50px' }}
+              onClick={() => setZoom(1)}
+              aria-label={isIt ? 'Ripristina zoom 100%' : 'Reset zoom to 100%'}
+              title={isIt ? 'Ripristina 100%' : 'Reset 100%'}
+            >
+              {Math.round(zoom * 100)}%
+            </button>
+            <button
+              type="button"
+              style={btnStyle}
+              onClick={() => setZoom((z) => Math.min(2, Number((z + 0.15).toFixed(2))))}
+              aria-label={isIt ? 'Aumenta zoom' : 'Zoom in'}
+              title={isIt ? 'Aumenta zoom' : 'Zoom in'}
+            >
+              <ZoomIn size={15} />
+            </button>
+            {expandableAxes.length > 0 && (
+              <button
+                type="button"
+                style={{
+                  ...btnStyle,
+                  background: allExpanded ? '#1D4B3B' : '#FFFFFF',
+                  color: allExpanded ? '#FFFFFF' : '#1D4B3B',
+                  borderColor: '#1D4B3B',
+                  padding: '0 10px',
+                }}
+                onClick={handleToggleExpandAll}
+                title={
+                  allExpanded
+                    ? isIt ? 'Comprimi tutti i rami' : 'Collapse all branches'
+                    : isIt ? 'Espandi tutti i rami' : 'Expand all branches'
+                }
+              >
+                {allExpanded ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
+                <span>
+                  {allExpanded
+                    ? isIt ? 'Comprimi' : 'Collapse'
+                    : isIt ? 'Espandi tutto' : 'Expand all'}
+                </span>
+              </button>
+            )}
+          </div>
+        </div>
 
-          {/* Solid stems: Tier 1 -> Tier 2 */}
-          {laidOut.t2Nodes.map((n) => {
-            const isGraft = graftByNode.has(n.r.node_id);
-            return (
-              <path
-                key={`b2-${n.r.node_id}`}
-                d={branchCurve(n.px, n.py + 30, n.x, n.y - 26)}
-                fill="none"
-                stroke={isGraft ? '#B85D3B' : '#648574'}
-                strokeWidth={isGraft ? 3 : 2.5}
-                strokeLinecap="round"
-                strokeDasharray={isGraft ? '5 4' : undefined}
-              />
-            );
-          })}
-
-          {/* Solid stems: Tier 2 -> Tier 3 */}
-          {laidOut.t3Nodes.map((n) => {
-            const isGraft = graftByNode.has(n.r.node_id);
-            return (
-              <path
-                key={`b3-${n.r.node_id}`}
-                d={branchCurve(n.px, n.py + 26, n.x, n.y - 24)}
-                fill="none"
-                stroke={isGraft ? '#B85D3B' : '#7E9C8B'}
-                strokeWidth="2.1"
-                strokeLinecap="round"
-                strokeDasharray={isGraft ? '4 4' : undefined}
-              />
-            );
-          })}
-
-          {/* Root Medallion (solid flat organic wavy badge) */}
-          <g transform={`translate(${rootX}, ${rootY})`}>
-            <path
-              d={organicWavySquarePath(286, 56, 42, 22, 2.6)}
-              fill="#1D4B3B"
-              stroke="#14372B"
-              strokeWidth="2"
+        {/* Scrollable zoomed SVG canvas */}
+        <div style={{ width: '100%', overflow: 'auto', padding: '12px' }}>
+          <svg
+            viewBox={`0 0 ${laidOut.W} ${laidOut.H}`}
+            style={{
+              width: `${Math.round(zoom * 100)}%`,
+              minWidth: `${Math.round(Math.max(760, laidOut.W * 0.72) * zoom)}px`,
+              height: 'auto',
+              display: 'block',
+            }}
+            role="img"
+            aria-label={isIt ? 'Albero del ragionamento' : 'Reasoning tree'}
+          >
+            {/* Dedicated left label gutter — guaranteed never covered by any card */}
+            <rect x="0" y="0" width={LEFT_GUTTER - 6} height={laidOut.H} fill="#E4E8E0" />
+            <line
+              x1={LEFT_GUTTER - 6}
+              y1="0"
+              x2={LEFT_GUTTER - 6}
+              y2={laidOut.H}
+              stroke="#CFD5CC"
+              strokeWidth="1.5"
             />
-            <text y="-4" textAnchor="middle" fill="#FFFFFF" fontSize="13.5" fontWeight="700" fontFamily='-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'>
-              {isIt ? 'Radice Epistemica' : 'Epistemic Root'}
+            <text x="16" y="64" fill="#4B5563" fontSize="10.5" fontFamily="ui-monospace, monospace" fontWeight="700">
+              {isIt ? 'ORIGINE' : 'ORIGIN'}
             </text>
-            <text y="13" textAnchor="middle" fill="#D1FAE5" fontSize="10.5" fontFamily="ui-monospace, monospace">
-              {Math.round(coherence)}% {isIt ? 'Coerenza' : 'Coherence'} · {activeResponses.length} {isIt ? 'nodi' : 'nodes'}
+            <text x="16" y="194" fill="#1D4B3B" fontSize="10.5" fontFamily="ui-monospace, monospace" fontWeight="700">
+              {isIt ? 'RADICI · T1' : 'ROOTS · T1'}
             </text>
-          </g>
-
-          {/* Tier 1 Nodes: Organic wavy rounded squares with crisp Axis SVG icon */}
-          {laidOut.t1Nodes.map((n) => {
-            const active = selectedId === n.r.node_id;
-            const isGraft = graftByNode.has(n.r.node_id);
-            const idxAxis = AXIS_INDEX_MAP[n.r.category];
-            const axisDoubt = isPreview ? 20 : idxAxis !== undefined ? doubt[idxAxis] ?? 30 : 30;
-            const accent = AXIS_COLORS[n.r.category] ?? '#1D4B3B';
-            const fill = isGraft ? '#FCEAE3' : axisDoubt > 45 ? '#FEF3C7' : '#FFFFFF';
-            const stroke = isGraft ? '#B85D3B' : active ? '#111827' : accent;
-            const seed = hashSeed(n.r.node_id);
-
-            return (
-              <g
-                key={n.r.node_id}
-                transform={`translate(${n.x}, ${n.y})`}
-                onClick={() => setSelectedId(active ? null : n.r.node_id)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') setSelectedId(active ? null : n.r.node_id);
-                }}
-                style={{ cursor: 'pointer' }}
+            {laidOut.hasT2 && (
+              <text x="16" y="318" fill="#4B5563" fontSize="10.5" fontFamily="ui-monospace, monospace" fontWeight="700">
+                {isIt ? 'RAMI · T2' : 'BRANCHES · T2'}
+              </text>
+            )}
+            {laidOut.hasT3 && (
+              <text
+                x="16"
+                y={laidOut.hasT2 ? 434 : 318}
+                fill="#4B5563"
+                fontSize="10.5"
+                fontFamily="ui-monospace, monospace"
+                fontWeight="700"
               >
+                {isIt ? 'CHIOMA · T3' : 'CANOPY · T3'}
+              </text>
+            )}
+
+            {/* Connectors: Root -> Tier 1 */}
+            {laidOut.t1Nodes.map((n) => {
+              const isGraft = graftByNode.has(n.r.node_id);
+              return (
                 <path
-                  d={organicWavySquarePath(152, 62, seed, 16, 2.8)}
-                  fill={fill}
-                  stroke={stroke}
-                  strokeWidth={active ? 2.8 : 2}
+                  key={`b1-${n.r.node_id}`}
+                  d={branchCurve(laidOut.rootX, 88, n.x, n.y - T1_H / 2)}
+                  fill="none"
+                  stroke={isGraft ? '#B85D3B' : '#4C6B5C'}
+                  strokeWidth="2.8"
+                  strokeDasharray={isGraft ? '6 4' : undefined}
                 />
-                <rect x="-64" y="-20" width="24" height="24" rx="7" fill={isGraft ? '#B85D3B' : accent} />
-                <AxisSvgGlyph axis={n.r.category} x={-52} y={-8} size={14} color="#FFFFFF" />
-                <text x="-34" y="-10" textAnchor="start" fill="#111827" fontSize="11.5" fontWeight="700" fontFamily='-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'>
-                  {getAxisLabel(n.r.category)}
-                </text>
-                <text x="-34" y="2" textAnchor="start" fill="#6B7280" fontSize="8.5" fontFamily="ui-monospace, monospace">
-                  {trunc(getSubdomainLabel(n.r), 17)}
-                </text>
-                <text x="0" y="19" textAnchor="middle" fill="#374151" fontSize="9.2" fontFamily='-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'>
-                  {trunc(getChoiceText(n.r), 21)}
-                </text>
-              </g>
-            );
-          })}
+              );
+            })}
 
-          {/* Tier 2 Nodes: Smaller organic wavy rounded squares with sub-domain titles */}
-          {laidOut.t2Nodes.map((n) => {
-            const active = selectedId === n.r.node_id;
-            const isGraft = graftByNode.has(n.r.node_id);
-            const accent = isGraft ? '#B85D3B' : AXIS_COLORS[n.r.category] ?? '#1D4B3B';
-            const fill = isGraft ? '#FCEAE3' : '#FFFFFF';
-            const stroke = active ? '#111827' : accent;
-            const seed = hashSeed(n.r.node_id);
-            const tilt = n.x < rootX ? -1.8 : n.x > rootX ? 1.8 : 0;
-
-            return (
-              <g
-                key={n.r.node_id}
-                transform={`translate(${n.x}, ${n.y}) rotate(${tilt})`}
-                onClick={() => setSelectedId(active ? null : n.r.node_id)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') setSelectedId(active ? null : n.r.node_id);
-                }}
-                style={{ cursor: 'pointer' }}
-              >
+            {/* Connectors: Tier 1 -> visible Tier 2 */}
+            {laidOut.t2Nodes.map((n) => {
+              const parent = laidOut.t1ByAxis.get(n.r.category);
+              const px = parent?.x ?? laidOut.rootX;
+              const py = parent ? parent.y + T1_H / 2 : 88;
+              const isGraft = graftByNode.has(n.r.node_id);
+              return (
                 <path
-                  d={organicWavySquarePath(136, 54, seed, 14, 2.5)}
-                  fill={fill}
-                  stroke={stroke}
-                  strokeWidth={active ? 2.6 : 1.9}
+                  key={`b2-${n.r.node_id}`}
+                  d={branchCurve(px, py, n.x, n.y - T2_H / 2)}
+                  fill="none"
+                  stroke={isGraft ? '#B85D3B' : '#5F7F6E'}
+                  strokeWidth={isGraft ? 2.6 : 2.2}
+                  strokeDasharray={isGraft ? '5 4' : undefined}
                 />
-                <rect x="-57" y="-17" width="20" height="20" rx="6" fill={accent} />
-                <AxisSvgGlyph axis={n.r.category} x={-47} y={-7} size={12} color="#FFFFFF" />
-                <text x="-31" y="-8" textAnchor="start" fill={isGraft ? '#9A3412' : '#111827'} fontSize="9.4" fontWeight="700" fontFamily='-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'>
-                  {trunc(getSubdomainLabel(n.r), 15)}
-                </text>
-                <text x="-31" y="3" textAnchor="start" fill="#6B7280" fontSize="7.8" fontFamily="ui-monospace, monospace">
-                  {getAxisLabel(n.r.category)} · T2
-                </text>
-                <text x="0" y="17" textAnchor="middle" fill="#4B5563" fontSize="8.4" fontFamily='-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'>
-                  {trunc(getChoiceText(n.r), 19)}
-                </text>
-              </g>
-            );
-          })}
+              );
+            })}
 
-          {/* Tier 3 Nodes: Compact wavy square icon tiles */}
-          {laidOut.t3Nodes.map((n) => {
-            const active = selectedId === n.r.node_id;
-            const isGraft = graftByNode.has(n.r.node_id);
-            const accent = isGraft ? '#B85D3B' : AXIS_COLORS[n.r.category] ?? '#16A34A';
-            const fill = isGraft ? '#FCEAE3' : '#FFFFFF';
-            const stroke = active ? '#111827' : accent;
-            const seed = hashSeed(n.r.node_id);
-
-            return (
-              <g
-                key={n.r.node_id}
-                transform={`translate(${n.x}, ${n.y})`}
-                onClick={() => setSelectedId(active ? null : n.r.node_id)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') setSelectedId(active ? null : n.r.node_id);
-                }}
-                style={{ cursor: 'pointer' }}
-              >
+            {/* Connectors: Tier 2 (or Tier 1) -> visible Tier 3 */}
+            {laidOut.t3Nodes.map((n) => {
+              const parentT2 = laidOut.t2ByAxis.get(n.r.category);
+              const parentT1 = laidOut.t1ByAxis.get(n.r.category);
+              const px = parentT2?.x ?? parentT1?.x ?? laidOut.rootX;
+              const py = parentT2
+                ? parentT2.y + T2_H / 2
+                : parentT1
+                ? parentT1.y + T1_H / 2
+                : 88;
+              const isGraft = graftByNode.has(n.r.node_id);
+              return (
                 <path
-                  d={organicWavySquarePath(96, 48, seed, 13, 2.2)}
-                  fill={fill}
-                  stroke={stroke}
-                  strokeWidth={active ? 2.5 : 1.9}
+                  key={`b3-${n.r.node_id}`}
+                  d={branchCurve(px, py, n.x, n.y - T3_H / 2)}
+                  fill="none"
+                  stroke={isGraft ? '#B85D3B' : '#7E9C8B'}
+                  strokeWidth="2"
+                  strokeDasharray={isGraft ? '4 4' : undefined}
                 />
-                <AxisSvgGlyph axis={n.r.category} x={0} y={-8} size={14} color={accent} />
-                <text y="12" textAnchor="middle" fill="#111827" fontSize="8" fontWeight="700" fontFamily='-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'>
-                  {trunc(getSubdomainLabel(n.r), 14)}
-                </text>
-              </g>
-            );
-          })}
-        </svg>
+              );
+            })}
+
+            {/* Root Rounded Rectangle */}
+            <g transform={`translate(${laidOut.rootX}, 60)`}>
+              <rect
+                x="-142"
+                y="-28"
+                width="284"
+                height="56"
+                rx="14"
+                fill="#1D4B3B"
+                stroke="#14372B"
+                strokeWidth="2"
+              />
+              <text y="-4" textAnchor="middle" fill="#FFFFFF" fontSize="13.5" fontWeight="700" fontFamily='-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'>
+                {isIt ? 'Radice Epistemica' : 'Epistemic Root'}
+              </text>
+              <text y="14" textAnchor="middle" fill="#D1FAE5" fontSize="10.5" fontFamily="ui-monospace, monospace">
+                {Math.round(coherence)}% {isIt ? 'Coerenza' : 'Coherence'} · {activeResponses.length} {isIt ? 'nodi' : 'nodes'}
+              </text>
+            </g>
+
+            {/* Tier 1: Clean Rounded Rectangles with expand/collapse badge */}
+            {laidOut.t1Nodes.map((n) => {
+              const active = selectedId === n.r.node_id;
+              const isGraft = graftByNode.has(n.r.node_id);
+              const idxAxis = AXIS_INDEX_MAP[n.r.category];
+              const axisDoubt = isPreview ? 20 : idxAxis !== undefined ? doubt[idxAxis] ?? 30 : 30;
+              const accent = AXIS_COLORS[n.r.category] ?? '#1D4B3B';
+              const fill = isGraft ? '#FCEAE3' : axisDoubt > 45 ? '#FEF3C7' : '#FFFFFF';
+              const stroke = isGraft ? '#B85D3B' : active ? '#111827' : accent;
+              const childCount = childrenCountByAxis.get(n.r.category) ?? 0;
+              const isExpanded = expandedAxes.has(n.r.category);
+
+              return (
+                <g
+                  key={n.r.node_id}
+                  transform={`translate(${n.x}, ${n.y})`}
+                  onClick={() => {
+                    setSelectedId(active ? null : n.r.node_id);
+                    if (childCount > 0) toggleAxis(n.r.category);
+                  }}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      setSelectedId(active ? null : n.r.node_id);
+                      if (childCount > 0) toggleAxis(n.r.category);
+                    }
+                  }}
+                  style={{ cursor: 'pointer' }}
+                >
+                  <rect
+                    x={-T1_W / 2}
+                    y={-T1_H / 2}
+                    width={T1_W}
+                    height={T1_H}
+                    rx="12"
+                    fill={fill}
+                    stroke={stroke}
+                    strokeWidth={active ? 2.6 : 1.9}
+                  />
+                  <rect x={-T1_W / 2 + 10} y={-22} width="24" height="24" rx="7" fill={isGraft ? '#B85D3B' : accent} />
+                  <AxisSvgGlyph axis={n.r.category} x={-T1_W / 2 + 22} y={-10} size={14} color="#FFFFFF" />
+                  <text x={-T1_W / 2 + 40} y={-11} textAnchor="start" fill="#111827" fontSize="11.5" fontWeight="700" fontFamily='-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'>
+                    {getAxisLabel(n.r.category)}
+                  </text>
+                  <text x={-T1_W / 2 + 40} y={1} textAnchor="start" fill="#6B7280" fontSize="8.5" fontFamily="ui-monospace, monospace">
+                    {trunc(getSubdomainLabel(n.r), 16)}
+                  </text>
+                  <text x={-T1_W / 2 + 10} y={20} textAnchor="start" fill="#374151" fontSize="9" fontFamily='-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'>
+                    {trunc(getChoiceText(n.r), 19)}
+                  </text>
+                  {childCount > 0 && (
+                    <g transform={`translate(${T1_W / 2 - 20}, ${T1_H / 2 - 11})`}>
+                      <rect
+                        x="-14"
+                        y="-9"
+                        width="28"
+                        height="18"
+                        rx="9"
+                        fill={isExpanded ? '#1D4B3B' : '#E5E7EB'}
+                      />
+                      <text
+                        y="3.5"
+                        textAnchor="middle"
+                        fill={isExpanded ? '#FFFFFF' : '#111827'}
+                        fontSize="9.5"
+                        fontWeight="700"
+                        fontFamily="ui-monospace, monospace"
+                      >
+                        {isExpanded ? '−' : `+${childCount}`}
+                      </text>
+                    </g>
+                  )}
+                </g>
+              );
+            })}
+
+            {/* Tier 2: Non-overlapping Rounded Rectangles */}
+            {laidOut.t2Nodes.map((n) => {
+              const active = selectedId === n.r.node_id;
+              const isGraft = graftByNode.has(n.r.node_id);
+              const accent = isGraft ? '#B85D3B' : AXIS_COLORS[n.r.category] ?? '#1D4B3B';
+              const fill = isGraft ? '#FCEAE3' : '#FFFFFF';
+              const stroke = active ? '#111827' : accent;
+
+              return (
+                <g
+                  key={n.r.node_id}
+                  transform={`translate(${n.x}, ${n.y})`}
+                  onClick={() => setSelectedId(active ? null : n.r.node_id)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') setSelectedId(active ? null : n.r.node_id);
+                  }}
+                  style={{ cursor: 'pointer' }}
+                >
+                  <rect
+                    x={-T2_W / 2}
+                    y={-T2_H / 2}
+                    width={T2_W}
+                    height={T2_H}
+                    rx="11"
+                    fill={fill}
+                    stroke={stroke}
+                    strokeWidth={active ? 2.5 : 1.8}
+                  />
+                  <rect x={-T2_W / 2 + 10} y={-20} width="20" height="20" rx="6" fill={accent} />
+                  <AxisSvgGlyph axis={n.r.category} x={-T2_W / 2 + 20} y={-10} size={12} color="#FFFFFF" />
+                  <text x={-T2_W / 2 + 36} y={-11} textAnchor="start" fill={isGraft ? '#9A3412' : '#111827'} fontSize="9.8" fontWeight="700" fontFamily='-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'>
+                    {trunc(getSubdomainLabel(n.r), 16)}
+                  </text>
+                  <text x={-T2_W / 2 + 36} y={0} textAnchor="start" fill="#6B7280" fontSize="8" fontFamily="ui-monospace, monospace">
+                    {getAxisLabel(n.r.category)} · T2
+                  </text>
+                  <text x={-T2_W / 2 + 10} y={18} textAnchor="start" fill="#374151" fontSize="8.8" fontFamily='-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'>
+                    {trunc(getChoiceText(n.r), 20)}
+                  </text>
+                </g>
+              );
+            })}
+
+            {/* Tier 3: Non-overlapping Rounded Rectangles */}
+            {laidOut.t3Nodes.map((n) => {
+              const active = selectedId === n.r.node_id;
+              const isGraft = graftByNode.has(n.r.node_id);
+              const accent = isGraft ? '#B85D3B' : AXIS_COLORS[n.r.category] ?? '#16A34A';
+              const fill = isGraft ? '#FCEAE3' : '#FFFFFF';
+              const stroke = active ? '#111827' : accent;
+
+              return (
+                <g
+                  key={n.r.node_id}
+                  transform={`translate(${n.x}, ${n.y})`}
+                  onClick={() => setSelectedId(active ? null : n.r.node_id)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') setSelectedId(active ? null : n.r.node_id);
+                  }}
+                  style={{ cursor: 'pointer' }}
+                >
+                  <rect
+                    x={-T3_W / 2}
+                    y={-T3_H / 2}
+                    width={T3_W}
+                    height={T3_H}
+                    rx="10"
+                    fill={fill}
+                    stroke={stroke}
+                    strokeWidth={active ? 2.4 : 1.75}
+                  />
+                  <AxisSvgGlyph axis={n.r.category} x={-T3_W / 2 + 18} y={-8} size={13} color={accent} />
+                  <text x={-T3_W / 2 + 30} y={-4} textAnchor="start" fill="#111827" fontSize="9.2" fontWeight="700" fontFamily='-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'>
+                    {trunc(getSubdomainLabel(n.r), 14)}
+                  </text>
+                  <text x={-T3_W / 2 + 10} y={14} textAnchor="start" fill="#4B5563" fontSize="8.2" fontFamily='-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'>
+                    {trunc(getChoiceText(n.r), 19)}
+                  </text>
+                </g>
+              );
+            })}
+          </svg>
+        </div>
       </div>
 
-      {/* Clickable node chips with crisp Lucide axis SVG icons */}
+      {/* Clickable node chips to quickly inspect or expand any axis */}
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
         {allDisplayNodes.map((r) => {
           const isGraft = graftByNode.has(r.node_id);
@@ -549,7 +750,12 @@ export function TreeTopology({
             <button
               key={r.node_id}
               type="button"
-              onClick={() => setSelectedId(isSelected ? null : r.node_id)}
+              onClick={() => {
+                setSelectedId(isSelected ? null : r.node_id);
+                if (r.tier > 1) {
+                  setExpandedAxes((prev) => new Set(prev).add(r.category));
+                }
+              }}
               className="oa-pill"
               style={{
                 cursor: 'pointer',
@@ -579,7 +785,7 @@ export function TreeTopology({
         <div
           style={{
             padding: '1rem 1.15rem',
-            borderRadius: '14px',
+            borderRadius: '12px',
             background: '#FFFFFF',
             border: selectedGraft ? '1.5px solid #B85D3B' : '1px solid #CFD5CC',
             display: 'flex',

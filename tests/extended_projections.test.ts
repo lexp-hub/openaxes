@@ -12,8 +12,8 @@ import decisionTreeData from '../src/data/values/decision_tree.json';
 import policyIssuesData from '../src/data/values/policy_issues.json';
 import subAxesData from '../src/data/values/sub_axes.json';
 import type { TheoreticalAnchor } from '../src/engine/dag/types';
-import { scoreCatalogTest } from '../src/engine/catalog/runner';
-import type { CatalogTestDef } from '../src/engine/catalog/types';
+import { getQuestionsForLengthMode, scoreCatalogTest } from '../src/engine/catalog/runner';
+import type { CatalogLengthMode, CatalogTestDef } from '../src/engine/catalog/types';
 import {
   ConflictDef,
   CoreValueDef,
@@ -213,36 +213,46 @@ describe('OpenValues decision tree integrity', () => {
   });
 });
 
-describe('OpenAxes Test Hub catalog & scoring engine', () => {
-  it('validates all 16 standalone tests & mini-games and scores cleanly', () => {
+describe('OpenAxes Archive catalog & universal length modes', () => {
+  it('validates all 16 standalone tests across Bodhi, Irminsul, and Yggdrasil modes', () => {
     expect(CATALOG_TESTS.length).toBeGreaterThanOrEqual(16);
+    const modes: CatalogLengthMode[] = ['bodhi', 'irminsul', 'yggdrasil'];
 
     for (const test of CATALOG_TESTS) {
       expect(test.questions.length, `${test.id} needs >=5 questions`).toBeGreaterThanOrEqual(5);
       expect(test.archetypes.length, `${test.id} needs >=4 archetypes`).toBeGreaterThanOrEqual(4);
       const axisIds = new Set(test.axes.map((a) => a.id));
 
-      const sampleAnswers: Record<string, string> = {};
-      for (const q of test.questions) {
-        expect(q.choices.length).toBeGreaterThanOrEqual(2);
-        sampleAnswers[q.id] = q.choices[0]!.id;
-        for (const ch of q.choices) {
-          for (const key of Object.keys(ch.impacts)) {
-            expect(axisIds.has(key), `Invalid axis ${key} in ${test.id}/${q.id}`).toBe(true);
+      const bodhiQs = getQuestionsForLengthMode(test, 'bodhi');
+      const irminsulQs = getQuestionsForLengthMode(test, 'irminsul');
+      const yggQs = getQuestionsForLengthMode(test, 'yggdrasil');
+      expect(bodhiQs.length).toBeLessThan(irminsulQs.length);
+      expect(irminsulQs.length).toBeLessThan(yggQs.length);
+
+      for (const m of modes) {
+        const qs = getQuestionsForLengthMode(test, m);
+        const sampleAnswers: Record<string, string> = {};
+        for (const q of qs) {
+          expect(q.choices.length).toBeGreaterThanOrEqual(2);
+          sampleAnswers[q.id] = q.choices[0]!.id;
+          for (const ch of q.choices) {
+            for (const key of Object.keys(ch.impacts)) {
+              expect(axisIds.has(key), `Invalid axis ${key} in ${test.id}/${q.id}`).toBe(true);
+            }
           }
         }
-      }
 
-      const result = scoreCatalogTest(test, sampleAnswers);
-      expect(result.axisScores).toHaveLength(test.axes.length);
-      for (const s of result.axisScores) {
-        expect(s.score).toBeGreaterThanOrEqual(-100);
-        expect(s.score).toBeLessThanOrEqual(100);
-        expect(s.pct).toBeGreaterThanOrEqual(0);
-        expect(s.pct).toBeLessThanOrEqual(100);
+        const result = scoreCatalogTest(test, sampleAnswers, qs);
+        expect(result.axisScores).toHaveLength(test.axes.length);
+        for (const s of result.axisScores) {
+          expect(s.score).toBeGreaterThanOrEqual(-100);
+          expect(s.score).toBeLessThanOrEqual(100);
+          expect(s.pct).toBeGreaterThanOrEqual(0);
+          expect(s.pct).toBeLessThanOrEqual(100);
+        }
+        expect(result.rankedArchetypes[0]).toBeDefined();
+        expect(result.rankedArchetypes[0]!.fitPct).toBeGreaterThan(0);
       }
-      expect(result.rankedArchetypes[0]).toBeDefined();
-      expect(result.rankedArchetypes[0]!.fitPct).toBeGreaterThan(0);
     }
   });
 });

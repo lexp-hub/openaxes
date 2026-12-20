@@ -16,6 +16,18 @@ export type CatalogCategory =
 
 export type CatalogDepth = 'quick' | 'standard' | 'deep';
 
+/** Unified length modes shared across OpenAxes and every Archive test. */
+export type CatalogLengthMode = 'bodhi' | 'irminsul' | 'yggdrasil';
+
+export type ArchiveSubcategory =
+  | 'ideologies'
+  | 'democracy'
+  | 'economics'
+  | 'ethics'
+  | 'geopolitics'
+  | 'tech_ecology'
+  | 'scenarios';
+
 export interface CatalogAxisDef {
   id: string;
   name_en: string;
@@ -57,6 +69,7 @@ export interface CatalogArchetypeDef {
 export interface CatalogTestDef {
   id: string;
   category: CatalogCategory;
+  subcategory?: ArchiveSubcategory;
   depth: CatalogDepth;
   accent: string;
   icon:

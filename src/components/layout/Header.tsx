@@ -31,29 +31,12 @@ export function Header() {
         </Link>
 
         <nav className="oa-nav-pill" aria-label="Primary Navigation">
-          <Link href="/#axes" className="oa-nav-link">
-            {t.axes}
-          </Link>
           <Link
             href="/tests"
             className="oa-nav-link"
-            data-active={router.pathname === '/tests' || router.pathname === '/play'}
+            data-active={router.pathname === '/tests' || router.pathname === '/play' || router.pathname === '/values'}
           >
             {t.tests}
-          </Link>
-          <Link
-            href="/evaluate"
-            className="oa-nav-link"
-            data-active={router.pathname === '/evaluate'}
-          >
-            {t.evaluate}
-          </Link>
-          <Link
-            href="/values"
-            className="oa-nav-link"
-            data-active={router.pathname === '/values'}
-          >
-            {t.values}
           </Link>
           <Link
             href="/atlas"

@@ -1,13 +1,21 @@
-import { useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { Shell } from '@/components/layout/Shell';
 import catalogData from '@/data/catalog/tests.json';
-import { scoreCatalogTest } from '@/engine/catalog/runner';
-import type { CatalogTestDef } from '@/engine/catalog/types';
+import { getQuestionsForLengthMode, scoreCatalogTest } from '@/engine/catalog/runner';
+import type { CatalogLengthMode, CatalogTestDef } from '@/engine/catalog/types';
 import { useLocaleStore } from '@/i18n/useLocale';
 
 const STANDALONE_TESTS = catalogData as CatalogTestDef[];
+
+const LENGTH_META: Record<CatalogLengthMode, { label: string; en: string; it: string }> = {
+  bodhi: { label: 'Bodhi', en: 'Short', it: 'Breve' },
+  irminsul: { label: 'Irminsul', en: 'Standard', it: 'Standard' },
+  yggdrasil: { label: 'Yggdrasil', en: 'Deep', it: 'Lungo' },
+};
+
+const LENGTH_MODES: CatalogLengthMode[] = ['bodhi', 'irminsul', 'yggdrasil'];
 
 export default function PlayCatalogTestPage() {
   const router = useRouter();
@@ -16,11 +24,30 @@ export default function PlayCatalogTestPage() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   const testId = typeof router.query.id === 'string' ? router.query.id : '';
+  const queryMode =
+    typeof router.query.mode === 'string' &&
+    LENGTH_MODES.includes(router.query.mode as CatalogLengthMode)
+      ? (router.query.mode as CatalogLengthMode)
+      : 'irminsul';
+
   const test = STANDALONE_TESTS.find((t) => t.id === testId);
 
+  const [lengthMode, setLengthMode] = useState<CatalogLengthMode>(queryMode);
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [completed, setCompleted] = useState(false);
+
+  useEffect(() => {
+    setLengthMode(queryMode);
+    setStep(0);
+    setAnswers({});
+    setCompleted(false);
+  }, [testId, queryMode]);
+
+  const activeQuestions = useMemo(
+    () => (test ? getQuestionsForLengthMode(test, lengthMode) : []),
+    [test, lengthMode]
+  );
 
   if (!router.isReady) {
     return (
@@ -41,27 +68,35 @@ export default function PlayCatalogTestPage() {
           </h1>
           <p className="oa-muted">
             {isIt
-              ? 'Scegli un test o un mini-gioco dal Catalogo.'
-              : 'Pick a test or mini-game from the Test Hub.'}
+              ? 'Scegli un test dall’Archivio.'
+              : 'Pick a test from the Archive.'}
           </p>
           <Link href="/tests" className="oa-btn oa-btn-primary">
-            {isIt ? 'Vai al Catalogo →' : 'Browse Test Hub →'}
+            {isIt ? 'Vai all’Archivio →' : 'Open Archive →'}
           </Link>
         </div>
       </Shell>
     );
   }
 
-  const currentQuestion = test.questions[step];
+  const handleSwitchMode = (nextMode: CatalogLengthMode) => {
+    if (nextMode === lengthMode) return;
+    setLengthMode(nextMode);
+    setStep(0);
+    setAnswers({});
+    setCompleted(false);
+  };
+
+  const currentQuestion = activeQuestions[step];
   const progressPct = completed
     ? 100
-    : Math.round(((step + 1) / test.questions.length) * 100);
+    : Math.round(((step + 1) / Math.max(1, activeQuestions.length)) * 100);
 
   const handleSelect = (choiceId: string) => {
     if (!currentQuestion) return;
     const nextAnswers = { ...answers, [currentQuestion.id]: choiceId };
     setAnswers(nextAnswers);
-    if (step + 1 >= test.questions.length) {
+    if (step + 1 >= activeQuestions.length) {
       setCompleted(true);
     } else {
       setStep(step + 1);
@@ -71,7 +106,7 @@ export default function PlayCatalogTestPage() {
   const handleBack = () => {
     if (completed) {
       setCompleted(false);
-      setStep(test.questions.length - 1);
+      setStep(Math.max(0, activeQuestions.length - 1));
     } else if (step > 0) {
       setStep(step - 1);
     }
@@ -83,15 +118,17 @@ export default function PlayCatalogTestPage() {
     setCompleted(false);
   };
 
-  const result = completed ? scoreCatalogTest(test, answers) : null;
+  const result = completed ? scoreCatalogTest(test, answers, activeQuestions) : null;
   const topArchetype = result?.rankedArchetypes[0];
 
   const handleExportJson = () => {
     if (!result) return;
     const payload = {
-      framework: 'OpenAxes Test Hub',
+      framework: 'OpenAxes Archive',
       testId: test.id,
+      mode: lengthMode,
       title: test.title_en,
+      questionCount: activeQuestions.length,
       topArchetype: topArchetype
         ? { title: topArchetype.archetype.title_en, fitPct: Math.round(topArchetype.fitPct) }
         : null,
@@ -106,7 +143,7 @@ export default function PlayCatalogTestPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `openaxes-${test.id}.json`;
+    a.download = `openaxes-${test.id}-${lengthMode}.json`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -130,7 +167,11 @@ export default function PlayCatalogTestPage() {
 
     ctx.fillStyle = '#FFFFFF';
     ctx.font = `700 18px ${sans}`;
-    ctx.fillText(`OpenAxes · ${isIt ? test.title_it : test.title_en}`, 36, 42);
+    ctx.fillText(
+      `OpenAxes · ${isIt ? test.title_it : test.title_en} · ${LENGTH_META[lengthMode].label}`,
+      36,
+      42
+    );
     ctx.font = `800 38px ${sans}`;
     ctx.fillText(isIt ? topArchetype.archetype.title_it : topArchetype.archetype.title_en, 36, 108);
     ctx.textAlign = 'right';
@@ -174,19 +215,19 @@ export default function PlayCatalogTestPage() {
     const url = canvas.toDataURL('image/png');
     const a = document.createElement('a');
     a.href = url;
-    a.download = `openaxes-${test.id}-result.png`;
+    a.download = `openaxes-${test.id}-${lengthMode}-result.png`;
     a.click();
   };
 
   return (
     <Shell>
       <canvas ref={canvasRef} style={{ display: 'none' }} />
-      <div style={{ maxWidth: '800px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+      <div style={{ maxWidth: '800px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
         {/* Header Bar */}
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
           <div>
             <Link href="/tests" className="oa-mono" style={{ fontSize: '0.74rem', color: 'var(--quiet)' }}>
-              ← {isIt ? 'Torna al Catalogo' : 'Back to Test Hub'}
+              ← {isIt ? 'Torna all’Archivio' : 'Back to Archive'}
             </Link>
             <h1 className="oa-serif" style={{ margin: '4px 0 0', fontSize: 'clamp(26px, 3.8vw, 38px)' }}>
               {isIt ? test.title_it : test.title_en}
@@ -205,6 +246,34 @@ export default function PlayCatalogTestPage() {
           </div>
         </div>
 
+        {/* Universal Depth Mode Selector (Bodhi / Irminsul / Yggdrasil) */}
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px' }}>
+          <span className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--quiet)' }}>
+            {isIt ? 'Lunghezza:' : 'Length:'}
+          </span>
+          {LENGTH_MODES.map((m) => {
+            const active = lengthMode === m;
+            const qCount = getQuestionsForLengthMode(test, m).length;
+            return (
+              <button
+                key={m}
+                type="button"
+                onClick={() => handleSwitchMode(m)}
+                className="oa-pill"
+                style={{
+                  cursor: 'pointer',
+                  background: active ? test.accent : '#FFFFFF',
+                  color: active ? '#FFFFFF' : '#374151',
+                  borderColor: active ? test.accent : '#CFD5CC',
+                  fontWeight: active ? 700 : 500,
+                }}
+              >
+                {LENGTH_META[m].label} · {isIt ? LENGTH_META[m].it : LENGTH_META[m].en} ({qCount})
+              </button>
+            );
+          })}
+        </div>
+
         {/* Progress Bar */}
         <div style={{ background: '#D8DFD5', height: '8px', borderRadius: '999px', overflow: 'hidden' }}>
           <div style={{ width: `${progressPct}%`, height: '100%', background: test.accent, transition: 'width 0.2s ease' }} />
@@ -217,7 +286,10 @@ export default function PlayCatalogTestPage() {
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <span className="oa-mono" style={{ fontSize: '0.74rem', fontWeight: 700, color: test.accent }}>
-                {isIt ? `DOMANDA ${step + 1} DI ${test.questions.length}` : `QUESTION ${step + 1} OF ${test.questions.length}`}
+                {LENGTH_META[lengthMode].label.toUpperCase()} ·{' '}
+                {isIt
+                  ? `DOMANDA ${step + 1} DI ${activeQuestions.length}`
+                  : `QUESTION ${step + 1} OF ${activeQuestions.length}`}
               </span>
               <span className="oa-mono" style={{ fontSize: '0.72rem', color: '#6B7280' }}>
                 {progressPct}%
@@ -263,7 +335,6 @@ export default function PlayCatalogTestPage() {
 
         {completed && result && topArchetype && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-            {/* Top Archetype Solid Card */}
             <section
               style={{
                 background: test.accent,
@@ -276,7 +347,7 @@ export default function PlayCatalogTestPage() {
               }}
             >
               <span className="oa-mono" style={{ fontSize: '0.72rem', letterSpacing: '0.08em', opacity: 0.85 }}>
-                {isIt ? 'PROFILO PIÙ AFFINE' : 'CLOSEST ARCHETYPE MATCH'} · {Math.round(topArchetype.fitPct)}%
+                {LENGTH_META[lengthMode].label.toUpperCase()} · {isIt ? 'PROFILO PIÙ AFFINE' : 'CLOSEST ARCHETYPE MATCH'} · {Math.round(topArchetype.fitPct)}%
               </span>
               <h2 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(28px, 4vw, 40px)', color: '#FFFFFF' }}>
                 {isIt ? topArchetype.archetype.title_it : topArchetype.archetype.title_en}
@@ -286,7 +357,6 @@ export default function PlayCatalogTestPage() {
               </p>
             </section>
 
-            {/* Axes Breakdown */}
             <section className="oa-card" style={{ background: '#FFFFFF', border: '1px solid #D4DAD1', display: 'flex', flexDirection: 'column', gap: '14px' }}>
               <h3 style={{ margin: 0, fontSize: '1.1rem', color: '#111827' }}>
                 {isIt ? 'Scomposizione sugli Assi' : 'Axis Breakdown'}
@@ -327,7 +397,6 @@ export default function PlayCatalogTestPage() {
               })}
             </section>
 
-            {/* Runner-ups */}
             <section className="oa-card" style={{ background: '#FFFFFF', border: '1px solid #D4DAD1' }}>
               <h3 style={{ margin: '0 0 10px', fontSize: '1rem', color: '#111827' }}>
                 {isIt ? 'Altri profili vicini' : 'Runner-up archetypes'}
@@ -342,7 +411,6 @@ export default function PlayCatalogTestPage() {
               </div>
             </section>
 
-            {/* Actions */}
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
               <button type="button" className="oa-btn oa-btn-primary" onClick={handleDownloadPng}>
                 {isIt ? 'Scarica PNG ↓' : 'Download PNG ↓'}
@@ -354,7 +422,7 @@ export default function PlayCatalogTestPage() {
                 {isIt ? 'Ripeti test' : 'Retake'}
               </button>
               <Link href="/tests" className="oa-btn oa-btn-secondary">
-                {isIt ? 'Altri test nel Catalogo →' : 'More tests in Hub →'}
+                {isIt ? 'Altri test nell’Archivio →' : 'More tests in Archive →'}
               </Link>
             </div>
           </div>
