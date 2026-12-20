@@ -13,28 +13,29 @@ export function Header() {
       <div className="oa-header-inner">
         <Link href="/" className="oa-brand">
           <svg
-            width="28"
-            height="28"
+            width="26"
+            height="26"
             viewBox="0 0 32 32"
             xmlns="http://www.w3.org/2000/svg"
             aria-hidden="true"
             style={{ flexShrink: 0, display: 'block' }}
           >
-            <rect x="0" y="0" width="32" height="32" rx="7" fill="#1D4B3B" />
+            <defs>
+              <mask id="oa-header-leaf-cutout">
+                <rect x="0" y="0" width="32" height="32" fill="#FFFFFF" />
+                <path d="M7.5 24.5L21 11" stroke="#000000" strokeWidth="2" strokeLinecap="round" />
+                <path d="M13.8 18.2L13.5 13.5M13.8 18.2L18.5 18.5" stroke="#000000" strokeWidth="1.6" strokeLinecap="round" />
+              </mask>
+            </defs>
             <path
-              d="M8.5 23.5C8.5 14.2 14.8 8 24 7.5C23.5 16.7 17.3 23.5 8.5 23.5Z"
-              fill="#FFFFFF"
+              d="M5.5 26.5C5.5 13.2 13.8 4.8 27 4C26.2 17.2 17.8 26.5 5.5 26.5Z"
+              fill="#1D4B3B"
+              mask="url(#oa-header-leaf-cutout)"
             />
             <path
-              d="M9.5 22.5L20 12"
+              d="M4.2 27.8L7.2 24.8"
               stroke="#1D4B3B"
-              strokeWidth="2"
-              strokeLinecap="round"
-            />
-            <path
-              d="M14.2 17.8L14 13.8M14.2 17.8L18.2 18"
-              stroke="#1D4B3B"
-              strokeWidth="1.6"
+              strokeWidth="2.2"
               strokeLinecap="round"
             />
           </svg>

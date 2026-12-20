@@ -148,11 +148,11 @@ button {
 .oa-brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   font-family: var(--sans);
-  font-weight: 500;
-  font-size: 19px;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  font-size: 20px;
+  letter-spacing: -0.025em;
   color: var(--ink);
   flex-shrink: 0;
 }
@@ -215,13 +215,18 @@ button {
 
 .oa-serif {
   font-family: var(--sans);
-  font-weight: 300;
+  font-weight: 700;
   letter-spacing: -0.03em;
 }
 
 .oa-serif em {
   font-style: normal;
-  font-weight: 500;
+  font-weight: 700;
+  color: #1d4b3b;
+}
+
+.oa-band-dark .oa-serif em {
+  color: #a7f3d0;
 }
 
 .oa-mono {

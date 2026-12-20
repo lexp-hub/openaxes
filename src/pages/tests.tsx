@@ -233,7 +233,7 @@ export default function TestsArchivePage() {
           <div>
             <h1 className="oa-serif" style={{ margin: '0 0 6px', fontSize: 'clamp(30px, 4.5vw, 44px)', color: '#FFFFFF' }}>
               {isIt ? 'Archivio ' : 'Test '}
-              <em>{isIt ? 'Test' : 'Archive'}</em>
+              <em style={{ color: '#A7F3D0' }}>{isIt ? 'Test' : 'Archive'}</em>
             </h1>
             <p style={{ margin: 0, maxWidth: '620px', color: '#E2ECE6', fontSize: '0.96rem' }}>
               {isIt

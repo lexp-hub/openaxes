@@ -455,13 +455,13 @@ export function CardStackShowcase() {
             onClick={() => setActiveIndex(i)}
             aria-label={`${isIt ? 'Vai a' : 'Go to'} ${isIt ? card.title_it : card.title_en}`}
             style={{
-              width: i === activeIndex ? '24px' : '8px',
-              height: '8px',
+              width: i === activeIndex ? '26px' : '9px',
+              height: '9px',
               borderRadius: '999px',
               border: 'none',
               padding: 0,
               cursor: 'pointer',
-              background: i === activeIndex ? '#1D4B3B' : '#CBD2C7',
+              background: i === activeIndex ? '#1D4B3B' : '#858E83',
               transition: 'width 0.2s ease, background 0.2s ease',
             }}
           />
