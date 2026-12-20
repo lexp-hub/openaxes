@@ -793,7 +793,7 @@ export function ShareResultCard({
         ctx.font = `700 11.5px ${SOFT_SANS}`;
         ctx.fillText(trunc(seat.anchor.thinker_name, 22), c2 + 232, ry + 15);
         ctx.textAlign = 'right';
-        ctx.font = `700 11.5px ui-monospace, monospace`;
+        ctx.font = `700 11.5px ${SOFT_SANS}`;
         ctx.fillText(`${Math.round(seat.confidenceScore)}%`, c2 + colW - 18, ry + 15);
         ctx.textAlign = 'left';
       });
@@ -864,7 +864,7 @@ export function ShareResultCard({
           : (isIt ? is.def.neg_stance_it : is.def.neg_stance_en);
         ctx.fillText(trunc(stance, 18), ix + 18, iy + 5);
         ctx.textAlign = 'right';
-        ctx.font = `700 10px ui-monospace, monospace`;
+        ctx.font = `700 10px ${SOFT_SANS}`;
         ctx.fillText(`${is.dominantPct}%`, ix + iw, iy + 5);
         ctx.textAlign = 'left';
         ctx.fillStyle = '#E5E7EB';
@@ -880,7 +880,7 @@ export function ShareResultCard({
       ctx.textAlign = 'left';
       ctx.fillText('lexp-hub.github.io/openaxes ↗', 36, H - 18);
       ctx.textAlign = 'right';
-      ctx.font = `600 11px ui-monospace, monospace`;
+      ctx.font = `600 11px ${SOFT_SANS}`;
       ctx.fillText('OPENAXES · OPEN SOURCE UNIVERSAL DIAGNOSTIC', W - 36, H - 18);
 
       setReady(true);
@@ -1040,7 +1040,7 @@ export function ShareResultCard({
         ctx.font = `700 12px ${SOFT_SANS}`;
         ctx.fillText(trunc(seat.anchor.thinker_name, 22), m + 236, ry + 16);
         ctx.textAlign = 'right';
-        ctx.font = `700 12px ui-monospace, monospace`;
+        ctx.font = `700 12px ${SOFT_SANS}`;
         ctx.fillText(`${Math.round(seat.confidenceScore)}%`, m + lw - 18, ry + 16);
         ctx.textAlign = 'left';
       });
@@ -1134,7 +1134,7 @@ export function ShareResultCard({
       ctx.textAlign = 'left';
       ctx.fillText('lexp-hub.github.io/openaxes ↗', 36, H - 20);
       ctx.textAlign = 'right';
-      ctx.font = `600 11px ui-monospace, monospace`;
+      ctx.font = `600 11px ${SOFT_SANS}`;
       ctx.fillText('OPENAXES · OPEN SOURCE UNIVERSAL DIAGNOSTIC', W - 36, H - 20);
 
       setReady(true);

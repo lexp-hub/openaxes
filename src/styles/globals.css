@@ -25,7 +25,7 @@
   --accent-crimson: #6b2d2d;
   --serif: "Charter", "Iowan Old Style", "Palatino Linotype", ui-serif, Georgia, serif;
   --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "SF Pro Text", "Segoe UI", Roboto, system-ui, sans-serif;
-  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --mono: var(--sans);
   --gutter: clamp(16px, 4vw, 48px);
 }
 
@@ -225,7 +225,9 @@ button {
 }
 
 .oa-mono {
-  font-family: var(--mono);
+  font-family: var(--sans);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
 }
 
 .oa-muted {

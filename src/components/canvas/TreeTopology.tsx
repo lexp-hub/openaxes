@@ -408,7 +408,7 @@ export function TreeTopology({
             </button>
             <button
               type="button"
-              style={{ ...btnStyle, fontFamily: 'ui-monospace, monospace', minWidth: '50px' }}
+              style={{ ...btnStyle, fontVariantNumeric: 'tabular-nums', minWidth: '50px' }}
               onClick={() => setZoom(1)}
               aria-label={isIt ? 'Ripristina zoom 100%' : 'Reset zoom to 100%'}
               title={isIt ? 'Ripristina 100%' : 'Reset 100%'}
