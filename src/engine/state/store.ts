@@ -52,6 +52,7 @@ interface SerializedCheckpoint {
   responses: ResponseRecord[];
   recalibrationEvents: RecalibrationEvent[];
   appliedRuleIds: string[];
+  conflictOverrides?: Record<string, 'A' | 'neutral' | 'B'>;
   updatedAt: number;
 }
 
@@ -117,6 +118,7 @@ export interface OpenAxesState {
   responses: ResponseRecord[];
   recalibrationEvents: RecalibrationEvent[];
   appliedRuleIds: string[];
+  conflictOverrides: Record<string, 'A' | 'neutral' | 'B'>;
   lastTransitionMs: number;
   hasHydratedCheckpoint: boolean;
 
@@ -124,6 +126,8 @@ export interface OpenAxesState {
   startSession: (mode: TestMode) => void;
   /** Records a choice, updates dual-state vectors, advances the DAG, and saves a checkpoint. */
   submitChoice: (choiceId: string) => void;
+  /** Sets or clears a user override on a modern, historical, or personal conflict dilemma. */
+  setConflictOverride: (id: string, side: 'A' | 'neutral' | 'B' | null) => void;
   /** Resets the active session and clears local checkpoint storage. */
   resetSession: () => void;
   /** Restores a previously saved checkpoint from localStorage (client-side only). */
@@ -148,6 +152,7 @@ export const useOpenAxesStore = create<OpenAxesState>((set, get) => ({
   responses: [],
   recalibrationEvents: [],
   appliedRuleIds: [],
+  conflictOverrides: {},
   lastTransitionMs: 0,
   hasHydratedCheckpoint: false,
 
@@ -180,6 +185,7 @@ export const useOpenAxesStore = create<OpenAxesState>((set, get) => ({
       responses: [],
       recalibrationEvents: [],
       appliedRuleIds: [],
+      conflictOverrides: {},
       updatedAt: Date.now(),
     });
 
@@ -195,6 +201,7 @@ export const useOpenAxesStore = create<OpenAxesState>((set, get) => ({
       responses: [],
       recalibrationEvents: [],
       appliedRuleIds: [],
+      conflictOverrides: {},
       lastTransitionMs: 0,
       hasHydratedCheckpoint: true,
     });
@@ -302,6 +309,7 @@ export const useOpenAxesStore = create<OpenAxesState>((set, get) => ({
       responses: nextResponses,
       recalibrationEvents: nextRecalEvents,
       appliedRuleIds: nextAppliedArr,
+      conflictOverrides: state.conflictOverrides,
       updatedAt: Date.now(),
     });
 
@@ -333,9 +341,38 @@ export const useOpenAxesStore = create<OpenAxesState>((set, get) => ({
       responses: [],
       recalibrationEvents: [],
       appliedRuleIds: [],
+      conflictOverrides: {},
       lastTransitionMs: 0,
       hasHydratedCheckpoint: true,
     });
+  },
+
+  setConflictOverride: (id, side) => {
+    const state = get();
+    const nextOverrides = { ...state.conflictOverrides };
+    if (side === null) {
+      delete nextOverrides[id];
+    } else {
+      nextOverrides[id] = side;
+    }
+    set({ conflictOverrides: nextOverrides });
+    if (state.status !== 'idle') {
+      saveCheckpoint({
+        version: 1,
+        mode: state.mode,
+        status: state.status,
+        positions: Array.from(state.positions),
+        doubt: Array.from(state.doubt),
+        currentNodeId: state.currentNodeId,
+        visitedNodeIds: state.visitedNodeIds,
+        branchQueue: state.branchQueue,
+        responses: state.responses,
+        recalibrationEvents: state.recalibrationEvents,
+        appliedRuleIds: state.appliedRuleIds,
+        conflictOverrides: nextOverrides,
+        updatedAt: Date.now(),
+      });
+    }
   },
 
   hydrateCheckpoint: () => {
@@ -365,6 +402,7 @@ export const useOpenAxesStore = create<OpenAxesState>((set, get) => ({
       responses: saved.responses,
       recalibrationEvents: saved.recalibrationEvents,
       appliedRuleIds: saved.appliedRuleIds,
+      conflictOverrides: saved.conflictOverrides ?? {},
       lastTransitionMs: 0,
       hasHydratedCheckpoint: true,
     });

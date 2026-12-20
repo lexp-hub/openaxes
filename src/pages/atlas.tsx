@@ -1,16 +1,17 @@
 import { useEffect, useState } from 'react';
-import { MiniFlag } from '@/components/canvas/NeoEmblemBadge';
+import { MiniFlag } from '@/components/canvas/IdentityEmblemBadge';
 import { Shell } from '@/components/layout/Shell';
 import theoreticalAnchors from '@/data/anchors/theoretical_anchors.json';
 import systemsData from '@/data/countries/systems.json';
 import governmentsData from '@/data/governments/forms_of_government.json';
 import movementsData from '@/data/movements/movements.json';
 import coreValuesData from '@/data/values/core_values.json';
+import conflictsData from '@/data/values/conflicts.json';
 import policyIssuesData from '@/data/values/policy_issues.json';
 import subAxesData from '@/data/values/sub_axes.json';
 import type { AxisName, TheoreticalAnchor } from '@/engine/dag/types';
 import { computeVectorMatchPct, rankTheoreticalAnchors } from '@/engine/math/projection';
-import type { CoreValueDef, FormOfGovernment, PolicyIssueDef, SubAxisDef } from '@/engine/math/projectionsExtended';
+import type { ConflictDef, CoreValueDef, FormOfGovernment, PolicyIssueDef, SubAxisDef } from '@/engine/math/projectionsExtended';
 import { useOpenAxesStore } from '@/engine/state/store';
 import { useLocaleStore } from '@/i18n/useLocale';
 
@@ -47,6 +48,7 @@ const MOVEMENTS = movementsData as MovementEntry[];
 const CORE_VALUES = coreValuesData as CoreValueDef[];
 const SUB_AXES = subAxesData as SubAxisDef[];
 const POLICY_ISSUES = policyIssuesData as PolicyIssueDef[];
+const CONFLICTS = conflictsData as ConflictDef[];
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
 type AtlasTab = 'ideologies' | 'governments' | 'countries' | 'movements' | 'values';
@@ -138,7 +140,7 @@ export default function AtlasPage() {
     { key: 'governments', label: isIt ? 'Forme di Governo' : 'Forms of Government', count: GOVERNMENTS.length },
     { key: 'countries', label: isIt ? 'Paesi & Sistemi' : 'Countries & Systems', count: SYSTEMS.length },
     { key: 'movements', label: isIt ? 'Movimenti' : 'Movements', count: MOVEMENTS.length },
-    { key: 'values', label: isIt ? 'Valori, Sottocategorie & Policy' : 'Values, Sub-Axes & Policy', count: CORE_VALUES.length + SUB_AXES.length + POLICY_ISSUES.length },
+    { key: 'values', label: isIt ? 'Valori, Policy & Conflitti' : 'Values, Policy & Conflicts', count: CORE_VALUES.length + SUB_AXES.length + POLICY_ISSUES.length + CONFLICTS.length },
   ];
 
   return (
@@ -411,7 +413,7 @@ export default function AtlasPage() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
             <div>
               <h2 className="oa-serif" style={{ margin: '0 0 0.75rem', fontSize: '26px' }}>
-                {isIt ? '10 Valori Fondamentali' : '10 Core Values'}
+                {isIt ? `${CORE_VALUES.length} Valori Fondamentali` : `${CORE_VALUES.length} Core Values`}
               </h2>
               <div className="oa-grid-2">
                 {CORE_VALUES.map((cv) => (
@@ -459,6 +461,27 @@ export default function AtlasPage() {
                     <strong>{isIt ? pi.topic_it : pi.topic_en}</strong>
                     <div className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--quiet)', marginTop: '4px' }}>
                       {isIt ? `${pi.neg_stance_it} ↔ ${pi.pos_stance_it}` : `${pi.neg_stance_en} ↔ ${pi.pos_stance_en}`}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h2 className="oa-serif" style={{ margin: '0 0 0.75rem', fontSize: '26px' }}>
+                {isIt ? `${CONFLICTS.length} Conflitti e Dilemmi` : `${CONFLICTS.length} Conflicts & Dilemmas`}
+              </h2>
+              <div className="oa-grid-2">
+                {CONFLICTS.map((cf) => (
+                  <div key={cf.id} className="oa-card">
+                    <span className="oa-mono" style={{ fontSize: '0.68rem', color: 'var(--quiet)' }}>
+                      {cf.category.toUpperCase()}
+                    </span>
+                    <div style={{ fontWeight: 700, margin: '2px 0' }}>
+                      {isIt ? cf.title_it : cf.title_en}
+                    </div>
+                    <div className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--quiet)' }}>
+                      {isIt ? `${cf.side_a_it} ↔ ${cf.side_b_it}` : `${cf.side_a_en} ↔ ${cf.side_b_en}`}
                     </div>
                   </div>
                 ))}

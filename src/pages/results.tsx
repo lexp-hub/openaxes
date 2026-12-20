@@ -65,6 +65,8 @@ export default function ResultsPage() {
     doubt: storeDoubt,
     responses: storeResponses,
     recalibrationEvents: storeGrafts,
+    conflictOverrides,
+    setConflictOverride,
     resetSession,
     hydrateCheckpoint,
   } = useOpenAxesStore();
@@ -138,6 +140,7 @@ export default function ResultsPage() {
       traits,
       responses,
       recalibrationEvents,
+      conflictOverrides,
     });
     const blob = new Blob([markdown], { type: 'text/markdown;charset=utf-8' });
     const url = URL.createObjectURL(blob);
@@ -311,13 +314,15 @@ export default function ResultsPage() {
         <UncertaintyBoundary positions={positions} doubt={doubt} />
       </div>
 
-      {/* 3. Full NeoAxes-Style Dossier (Gov, 10 Values, 12 Sub-Axes, Cabinet, Opposites) */}
+      {/* 3. Full Dossier Panel (Emblems, Interactive Conflicts, States, Leaders, Values, Gov, Sub-Axes, Cabinet, Opposites) */}
       <div style={{ marginBottom: '1.5rem' }}>
         <FullDossierPanel
           positions={positions}
           doubt={doubt}
           responses={responses}
           rankedAnchors={rankedAnchors}
+          conflictOverrides={conflictOverrides}
+          onSetConflictOverride={setConflictOverride}
         />
       </div>
 
@@ -331,7 +336,7 @@ export default function ResultsPage() {
         />
       </div>
 
-      {/* 5. Exportable Full Dossier Poster / Compact Card */}
+      {/* 5. Exportable Full Dossier Posters (Horizontal & Vertical) */}
       <div style={{ marginBottom: '1.5rem' }}>
         <ShareResultCard
           modeLabel={modeCfg.label}
@@ -341,6 +346,8 @@ export default function ResultsPage() {
           graftCount={recalibrationEvents.length}
           responses={responses}
           recalibrationEvents={recalibrationEvents}
+          conflictOverrides={conflictOverrides}
+          defaultFormat="horizontal"
         />
       </div>
 

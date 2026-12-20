@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useRouter } from 'next/router';
-import { NeoEmblemBadge } from '@/components/canvas/NeoEmblemBadge';
+import { IdentityEmblemBadge } from '@/components/canvas/IdentityEmblemBadge';
 import { Shell } from '@/components/layout/Shell';
 import theoreticalAnchors from '@/data/anchors/theoretical_anchors.json';
 import governmentsData from '@/data/governments/forms_of_government.json';
@@ -11,7 +11,7 @@ import {
   CoreValueDef,
   FormOfGovernment,
   computeCoreValues,
-  computeNeoValuesEmblems,
+  computeIdentityEmblems,
 } from '@/engine/math/projectionsExtended';
 import { useOpenAxesStore } from '@/engine/state/store';
 import { useLocaleStore } from '@/i18n/useLocale';
@@ -198,7 +198,7 @@ export default function ValuesTreePage() {
           )
             .sort((a, b) => Math.abs(b.score) - Math.abs(a.score))
             .slice(0, 4);
-          const emblems = computeNeoValuesEmblems(new Float64Array(node.positions));
+          const emblems = computeIdentityEmblems(new Float64Array(node.positions));
 
           return (
             <section className="oa-card" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
@@ -238,10 +238,10 @@ export default function ValuesTreePage() {
                 {isIt ? node.summary_it : node.summary_en}
               </p>
 
-              {/* NeoValues 0.4-style 6 Circular Emblems */}
+              {/* 6 Circular Identity Emblems */}
               <div>
                 <div className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--quiet)', marginBottom: '12px' }}>
-                  {isIt ? 'I TUOI 6 EMBLEMI (STILE NEOVALUES)' : 'YOUR 6 EMBLEMS (NEOVALUES STYLE)'}
+                  {isIt ? 'I TUOI 6 EMBLEMI IDENTITARI' : 'YOUR 6 IDENTITY EMBLEMS'}
                 </div>
                 <div
                   style={{
@@ -252,7 +252,7 @@ export default function ValuesTreePage() {
                   }}
                 >
                   {emblems.map((em) => (
-                    <NeoEmblemBadge key={em.id} emblem={em} locale={locale} size={68} />
+                    <IdentityEmblemBadge key={em.id} emblem={em} locale={locale} size={68} />
                   ))}
                 </div>
               </div>
@@ -319,7 +319,7 @@ export default function ValuesTreePage() {
                   className="oa-btn oa-btn-primary"
                   onClick={() => handleOpenDossier(node)}
                 >
-                  {isIt ? 'Apri Dossier Completo →' : 'Open Full NeoAxes Dossier →'}
+                  {isIt ? 'Apri Dossier Completo →' : 'Open Full Dossier →'}
                 </button>
                 <button
                   type="button"

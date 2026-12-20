@@ -685,5 +685,122 @@
       "Justice": 30.0
     },
     "euclidean_threshold": 34.0
+  },
+  {
+    "anchor_id": "SOREL_SYND",
+    "label": "Revolutionary Syndicalism",
+    "school_of_thought": "Direct Worker Action & Guilds",
+    "thinker_name": "Georges Sorel",
+    "thinker_role": "Social Philosopher & Theorist",
+    "primary_texts": [
+      "Sorel, G. (1908). Reflections on Violence."
+    ],
+    "target_vector": {
+      "Sovereignty": 68.0,
+      "Economy": -84.0,
+      "Culture": -10.0,
+      "Progress": 25.0,
+      "Ecology": 15.0,
+      "Justice": 28.0
+    },
+    "euclidean_threshold": 34.0
+  },
+  {
+    "anchor_id": "BELLOC_DIST",
+    "label": "Distributist Commonwealth",
+    "school_of_thought": "Anti-Servile Small Property",
+    "thinker_name": "Hilaire Belloc",
+    "thinker_role": "Historian & Political Economist",
+    "primary_texts": [
+      "Belloc, H. (1912). The Servile State.",
+      "Belloc, H. (1936). The Restoration of Property."
+    ],
+    "target_vector": {
+      "Sovereignty": 54.0,
+      "Economy": -10.0,
+      "Culture": -65.0,
+      "Progress": -42.0,
+      "Ecology": 40.0,
+      "Justice": -12.0
+    },
+    "euclidean_threshold": 32.0
+  },
+  {
+    "anchor_id": "SCHUMACHER_SMALL",
+    "label": "Human-Scale Economics",
+    "school_of_thought": "Appropriate Technology & Sufficiency",
+    "thinker_name": "E. F. Schumacher",
+    "thinker_role": "Economist & Environmental Thinker",
+    "primary_texts": [
+      "Schumacher, E. F. (1973). Small Is Beautiful."
+    ],
+    "target_vector": {
+      "Sovereignty": 58.0,
+      "Economy": -36.0,
+      "Culture": 12.0,
+      "Progress": -46.0,
+      "Ecology": 86.0,
+      "Justice": 45.0
+    },
+    "euclidean_threshold": 32.0
+  },
+  {
+    "anchor_id": "OLIVETTI_COM",
+    "label": "Communitarian Industrialism",
+    "school_of_thought": "Federalist Workplace Community",
+    "thinker_name": "Adriano Olivetti",
+    "thinker_role": "Industrialist & Urban Planner",
+    "primary_texts": [
+      "Olivetti, A. (1945). The Political Order of the Communities.",
+      "Olivetti, A. (1952). Society, State, Community."
+    ],
+    "target_vector": {
+      "Sovereignty": 56.0,
+      "Economy": -22.0,
+      "Culture": 26.0,
+      "Progress": 40.0,
+      "Ecology": 52.0,
+      "Justice": 48.0
+    },
+    "euclidean_threshold": 31.0
+  },
+  {
+    "anchor_id": "POLANYI_EMB",
+    "label": "Socially Embedded Economy",
+    "school_of_thought": "Institutional Economic History",
+    "thinker_name": "Karl Polanyi",
+    "thinker_role": "Economic Historian",
+    "primary_texts": [
+      "Polanyi, K. (1944). The Great Transformation."
+    ],
+    "target_vector": {
+      "Sovereignty": -15.0,
+      "Economy": -66.0,
+      "Culture": 24.0,
+      "Progress": -12.0,
+      "Ecology": 54.0,
+      "Justice": 46.0
+    },
+    "euclidean_threshold": 32.0
+  },
+  {
+    "anchor_id": "RAND_OBJ",
+    "label": "Objectivist Market Individualism",
+    "school_of_thought": "Rational Self-Interest & Laissez-Faire",
+    "thinker_name": "Ayn Rand",
+    "thinker_role": "Novelist & Philosopher",
+    "primary_texts": [
+      "Rand, A. (1957). Atlas Shrugged.",
+      "Rand, A. (1964). The Virtue of Selfishness."
+    ],
+    "target_vector": {
+      "Sovereignty": 72.0,
+      "Economy": 96.0,
+      "Culture": 25.0,
+      "Progress": 82.0,
+      "Ecology": -78.0,
+      "Justice": -42.0
+    },
+    "euclidean_threshold": 34.0
   }
 ]

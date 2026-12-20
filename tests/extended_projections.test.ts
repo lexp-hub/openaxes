@@ -5,12 +5,14 @@ import theoreticalAnchors from '../src/data/anchors/theoretical_anchors.json';
 import systemsData from '../src/data/countries/systems.json';
 import governmentsData from '../src/data/governments/forms_of_government.json';
 import movementsData from '../src/data/movements/movements.json';
+import conflictsData from '../src/data/values/conflicts.json';
 import coreValuesData from '../src/data/values/core_values.json';
 import decisionTreeData from '../src/data/values/decision_tree.json';
 import policyIssuesData from '../src/data/values/policy_issues.json';
 import subAxesData from '../src/data/values/sub_axes.json';
 import type { TheoreticalAnchor } from '../src/engine/dag/types';
 import {
+  ConflictDef,
   CoreValueDef,
   FormOfGovernment,
   MovementVectorRef,
@@ -18,12 +20,13 @@ import {
   SubAxisDef,
   SystemVectorRef,
   buildIdealCabinet,
+  computeConflictStances,
   computeCoreValues,
   computeDimensionalLeaders,
   computeDimensionalMovements,
   computeDimensionalStates,
   computeFarthestOpposites,
-  computeNeoValuesEmblems,
+  computeIdentityEmblems,
   computePolicyIssues,
   computeSubAxes,
   rankFormsOfGovernment,
@@ -36,8 +39,9 @@ const GOVERNMENTS = governmentsData as FormOfGovernment[];
 const CORE_VALUES = coreValuesData as CoreValueDef[];
 const SUB_AXES = subAxesData as SubAxisDef[];
 const POLICY_ISSUES = policyIssuesData as PolicyIssueDef[];
+const CONFLICTS = conflictsData as ConflictDef[];
 
-describe('Extended NeoAxes-style projections', () => {
+describe('Extended downstream projections', () => {
   it('ranks distributed vs centralized forms of government accurately', () => {
     const doubt = new Float64Array([15, 15, 15, 15, 15, 15]);
     const distributed = new Float64Array([88, -72, 65, 20, 62, 74]);
@@ -53,11 +57,11 @@ describe('Extended NeoAxes-style projections', () => {
     );
   });
 
-  it('computes 10 core values strictly within bounds', () => {
+  it('computes 16 core values strictly within bounds', () => {
     const pos = new Float64Array([70, -60, 50, 40, 80, 60]);
     const doubt = new Float64Array([20, 25, 20, 30, 15, 20]);
     const vals = computeCoreValues(pos, doubt, CORE_VALUES);
-    expect(vals).toHaveLength(10);
+    expect(vals).toHaveLength(16);
     for (const v of vals) {
       expect(v.score).toBeGreaterThanOrEqual(-100);
       expect(v.score).toBeLessThanOrEqual(100);
@@ -96,12 +100,17 @@ describe('Extended NeoAxes-style projections', () => {
     expect(opp.systemTopAxes.length).toBeGreaterThan(0);
   });
 
-  it('meets expanded dataset minimums and validates all 36 thinker portraits', () => {
-    expect(ANCHORS.length).toBeGreaterThanOrEqual(36);
+  it('meets expanded dataset minimums and validates all 42 thinker portraits', () => {
+    expect(ANCHORS.length).toBeGreaterThanOrEqual(42);
     expect(SYSTEMS.length).toBeGreaterThanOrEqual(38);
     expect(GOVERNMENTS.length).toBeGreaterThanOrEqual(22);
     expect(MOVEMENTS.length).toBeGreaterThanOrEqual(32);
     expect(POLICY_ISSUES.length).toBeGreaterThanOrEqual(8);
+    expect(CORE_VALUES.length).toBeGreaterThanOrEqual(16);
+    expect(CONFLICTS.length).toBeGreaterThanOrEqual(18);
+    expect(CONFLICTS.filter((c) => c.category === 'modern')).toHaveLength(6);
+    expect(CONFLICTS.filter((c) => c.category === 'historical')).toHaveLength(6);
+    expect(CONFLICTS.filter((c) => c.category === 'personal')).toHaveLength(6);
 
     const modernCount = SYSTEMS.filter((s) => (s.era ?? 'modern') === 'modern').length;
     const histCount = SYSTEMS.filter((s) => s.era === 'historical').length;
@@ -138,8 +147,17 @@ describe('Extended NeoAxes-style projections', () => {
       expect(is.dominantPct).toBeLessThanOrEqual(100);
     }
 
-    const emblems = computeNeoValuesEmblems(pos);
+    const emblems = computeIdentityEmblems(pos);
     expect(emblems).toHaveLength(6);
+
+    const conflicts = computeConflictStances(pos, doubt, CONFLICTS, {
+      pers_corp_activism: 'neutral',
+    });
+    expect(conflicts).toHaveLength(18);
+    const overridden = conflicts.find((c) => c.def.id === 'pers_corp_activism');
+    expect(overridden?.side).toBe('neutral');
+    expect(overridden?.isUserOverride).toBe(true);
+    expect(overridden?.pct).toBe(50);
   });
 });
 
@@ -186,5 +204,7 @@ describe('OpenValues decision tree integrity', () => {
 
     dfs(tree.root_id);
     expect(visited.size).toBe(Object.keys(tree.nodes).length);
+    const leafCount = Object.values(tree.nodes).filter((n) => n.type === 'leaf').length;
+    expect(leafCount).toBeGreaterThanOrEqual(22);
   });
 });

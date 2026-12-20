@@ -1,19 +1,22 @@
 /**
- * @fileoverview Extended NeoAxes-Style & NeoValues-Style Projections
+ * @fileoverview Extended Downstream Projections for OpenAxes
  *
  * All functions in this module are pure downstream projections of OpenAxes'
  * dual-state vectors (positions P_i ∈ [-100, 100]^6, doubt D_i ∈ [0, 100]^6)
  * plus optional node response history. Zero extra questions are required:
  *   - `rankFormsOfGovernment`: Matches P_i, D_i to 22 institutional models.
- *   - `computeCoreValues`: Projects 6 axes onto 10 NeoAxes-style Core Values.
+ *   - `computeCoreValues`: Projects 6 axes onto 16 Core Values (including
+ *     corporate activism, mutualism, distributism, syndicalism, and public credit).
  *   - `computeSubAxes`: Derives 12 domain-grouped subcategories (Governance,
  *     Economy, Society, Future & Planet), applying optional response nudges.
  *   - `computePolicyIssues`: Derives 8 concrete policy stances.
+ *   - `computeConflictStances`: Derives 18 modern, historical, and personal
+ *     dilemmas (Pro A / Neutral / Pro B) with percentage and user overrides.
  *   - `buildIdealCabinet`: Selects 5 distinct thinkers for 5 ministerial portfolios.
  *   - `computeDimensionalLeaders`: 5 distinct thinkers (2 Overall + Political / Economic / Social).
  *   - `computeDimensionalStates`: Modern & Historical states by Political / Economic / Social fit.
  *   - `computeDimensionalMovements`: 3 distinct movements by Political / Economic / Social fit.
- *   - `computeNeoValuesEmblems`: 6 iconic circular NeoValues-style ideology emblems.
+ *   - `computeIdentityEmblems`: 6 iconic circular identity emblems.
  *   - `computeFarthestOpposites`: Identifies the most divergent ideology & system.
  */
 import {
@@ -297,7 +300,7 @@ export function rankFormsOfGovernment(
     .sort((a, b) => a.distance - b.distance);
 }
 
-/** Computes the 10 NeoAxes-style Core Values from the 6-axis dual-state vectors. */
+/** Computes Core Values from the 6-axis dual-state vectors. */
 export function computeCoreValues(
   positions: Float64Array,
   doubt: Float64Array,
@@ -441,8 +444,78 @@ export function buildIdealCabinet(
   return seats;
 }
 
+export type ConflictCategory = 'modern' | 'historical' | 'personal';
+export type ConflictSide = 'A' | 'neutral' | 'B';
+
+export interface ConflictDef {
+  id: string;
+  category: ConflictCategory;
+  title_en: string;
+  title_it: string;
+  side_a_en: string;
+  side_a_it: string;
+  side_a_color: string;
+  side_b_en: string;
+  side_b_it: string;
+  side_b_color: string;
+  weights: Partial<Record<AxisName, number>>;
+}
+
+export interface ConflictResult {
+  def: ConflictDef;
+  score: number;
+  side: ConflictSide;
+  pct: number;
+  isUserOverride: boolean;
+}
+
 /**
- * Computes NeoAxes-style 5 distinct leaders:
+ * Evaluates modern, historical, and personal dilemmas (Pro A / Neutral / Pro B).
+ * Explicit user overrides take precedence over the projected vector stance.
+ */
+export function computeConflictStances(
+  positions: Float64Array,
+  doubt: Float64Array,
+  defs: readonly ConflictDef[],
+  overrides?: Record<string, ConflictSide>
+): ConflictResult[] {
+  return defs.map((def) => {
+    const { score } = projectWeightedValue(positions, doubt, def.weights);
+    const override = overrides?.[def.id];
+    if (override) {
+      return {
+        def,
+        score,
+        side: override,
+        pct: override === 'neutral' ? 50 : 100,
+        isUserOverride: true,
+      };
+    }
+
+    if (score < -15) {
+      return {
+        def,
+        score,
+        side: 'A',
+        pct: Math.round(((Math.abs(score) + 100) / 200) * 100),
+        isUserOverride: false,
+      };
+    }
+    if (score > 15) {
+      return {
+        def,
+        score,
+        side: 'B',
+        pct: Math.round(((Math.abs(score) + 100) / 200) * 100),
+        isUserOverride: false,
+      };
+    }
+    return { def, score, side: 'neutral', pct: 50, isUserOverride: false };
+  });
+}
+
+/**
+ * Computes 5 distinct thinkers by role:
  *   #1 Overall, #2 Overall, Politically, Economically, Socially.
  */
 export function computeDimensionalLeaders(
@@ -552,10 +625,10 @@ export function computeDimensionalMovements(
 }
 
 /**
- * Generates 6 iconic NeoValues 0.4-style circular emblems summarizing the user's
- * ideological identity across sovereignty, economy, society, future, ecology, and synthesis.
+ * Generates 6 circular identity emblems summarizing the respondent's profile
+ * across economic order, governance, culture, future horizon, ecology, and doctrine.
  */
-export function computeNeoValuesEmblems(positions: Float64Array): IdeologyEmblem[] {
+export function computeIdentityEmblems(positions: Float64Array): IdeologyEmblem[] {
   const sov = positions[0] ?? 0;
   const econ = positions[1] ?? 0;
   const cult = positions[2] ?? 0;
@@ -563,14 +636,16 @@ export function computeNeoValuesEmblems(positions: Float64Array): IdeologyEmblem
   const eco = positions[4] ?? 0;
   const just = positions[5] ?? 0;
 
-  // 1. Economic-Civic Archetype
+  // 1. Economic-Civic Archetype (highlights Syndicalism, Mutualism, Distributism, Georgism)
   const econEmblem: IdeologyEmblem =
-    econ <= -50
-      ? sov >= 25
-        ? { id: 'em_econ', slot_en: 'Economic Order', slot_it: 'Ordine Economico', label_en: 'Libertarian Commons', label_it: 'Beni Comuni Libertari', bg: '#C62828', accent: '#FFD54F', icon: 'flame' }
+    econ <= -55
+      ? sov >= 35
+        ? { id: 'em_econ', slot_en: 'Economic Order', slot_it: 'Ordine Economico', label_en: 'Syndicalist Commons', label_it: 'Sindacalismo Comunitario', bg: '#C62828', accent: '#FFD54F', icon: 'flame' }
         : { id: 'em_econ', slot_en: 'Economic Order', slot_it: 'Ordine Economico', label_en: 'Social Planning', label_it: 'Pianificazione Sociale', bg: '#991B1B', accent: '#FFFFFF', icon: 'gear' }
-      : econ < -12
-      ? { id: 'em_econ', slot_en: 'Economic Order', slot_it: 'Ordine Economico', label_en: 'Social-Distributism', label_it: 'Social-Distributismo', bg: '#B91C1C', accent: '#FDE047', icon: 'scales' }
+      : econ < -15
+      ? sov >= 40
+        ? { id: 'em_econ', slot_en: 'Economic Order', slot_it: 'Ordine Economico', label_en: 'Mutualism', label_it: 'Mutualismo', bg: '#0F766E', accent: '#FDE047', icon: 'scales' }
+        : { id: 'em_econ', slot_en: 'Economic Order', slot_it: 'Ordine Economico', label_en: 'Social-Distributism', label_it: 'Social-Distributismo', bg: '#B91C1C', accent: '#FDE047', icon: 'scales' }
       : econ <= 28
       ? { id: 'em_econ', slot_en: 'Economic Order', slot_it: 'Ordine Economico', label_en: 'Social-Georgism', label_it: 'Social-Georgismo', bg: '#9F1239', accent: '#FFFFFF', icon: 'leaf' }
       : { id: 'em_econ', slot_en: 'Economic Order', slot_it: 'Ordine Economico', label_en: 'Free Market Order', label_it: 'Ordine di Mercato', bg: '#EAB308', accent: '#111827', icon: 'crown' };

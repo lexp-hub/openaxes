@@ -142,8 +142,8 @@ function EmblemGlyph({ icon, color }: { icon: EmblemIcon; color: string }) {
   }
 }
 
-/** NeoValues 0.4-inspired circular ideological emblem badge. */
-export function NeoEmblemBadge({
+/** Circular ideological identity emblem badge derived from the 6-axis profile. */
+export function IdentityEmblemBadge({
   emblem,
   locale,
   size = 76,

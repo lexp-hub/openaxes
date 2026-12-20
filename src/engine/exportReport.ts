@@ -3,6 +3,7 @@ import coreAxes from '@/data/axes/core_axes.json';
 import systemsData from '@/data/countries/systems.json';
 import governmentsData from '@/data/governments/forms_of_government.json';
 import movementsData from '@/data/movements/movements.json';
+import conflictsData from '@/data/values/conflicts.json';
 import coreValuesData from '@/data/values/core_values.json';
 import policyIssuesData from '@/data/values/policy_issues.json';
 import subAxesData from '@/data/values/sub_axes.json';
@@ -21,12 +22,15 @@ import {
   computeVectorMatchPct,
 } from '@/engine/math/projection';
 import {
+  ConflictDef,
+  ConflictSide,
   CoreValueDef,
   FormOfGovernment,
   PolicyIssueDef,
   SubAxisDef,
   SystemVectorRef,
   buildIdealCabinet,
+  computeConflictStances,
   computeCoreValues,
   computeDimensionalStates,
   computeFarthestOpposites,
@@ -79,6 +83,7 @@ export interface FullReportInput {
   traits: StructuralTrait[];
   responses: ResponseRecord[];
   recalibrationEvents: RecalibrationEvent[];
+  conflictOverrides?: Record<string, ConflictSide>;
 }
 
 /**
@@ -99,6 +104,7 @@ export function buildFullMarkdownReport(input: FullReportInput): string {
     traits,
     responses,
     recalibrationEvents,
+    conflictOverrides,
   } = input;
 
   const isIt = locale === 'it';
@@ -312,7 +318,7 @@ export function buildFullMarkdownReport(input: FullReportInput): string {
   });
   lines.push('');
 
-  // Extended NeoAxes-style Dossier Sections
+  // Extended Dossier Sections
   const rankedGovs = rankFormsOfGovernment(
     positions,
     doubt,
@@ -340,7 +346,7 @@ export function buildFullMarkdownReport(input: FullReportInput): string {
   }
 
   const coreValues = computeCoreValues(positions, doubt, coreValuesData as CoreValueDef[]);
-  lines.push(isIt ? '## 8. 10 Valori Fondamentali' : '## 8. 10 Core Values');
+  lines.push(isIt ? `## 8. ${coreValues.length} Valori Fondamentali` : `## 8. ${coreValues.length} Core Values`);
   lines.push('');
   lines.push(
     isIt
@@ -440,6 +446,31 @@ export function buildFullMarkdownReport(input: FullReportInput): string {
       ? isIt ? is.def.pos_stance_it : is.def.pos_stance_en
       : isIt ? is.def.neg_stance_it : is.def.neg_stance_en;
     lines.push(`- **${isIt ? is.def.topic_it : is.def.topic_en}:** ${stance} (${is.dominantPct}%)`);
+  }
+  lines.push('');
+
+  const conflicts = computeConflictStances(
+    positions,
+    doubt,
+    conflictsData as ConflictDef[],
+    conflictOverrides
+  );
+  lines.push(
+    isIt
+      ? '## 14. Conflitti e Posizioni Personali'
+      : '## 14. Conflicts & Personal Stances'
+  );
+  lines.push('');
+  for (const cr of conflicts) {
+    const stance =
+      cr.side === 'neutral'
+        ? (isIt ? 'Neutrale' : 'Neutral')
+        : cr.side === 'A'
+        ? (isIt ? cr.def.side_a_it : cr.def.side_a_en)
+        : (isIt ? cr.def.side_b_it : cr.def.side_b_en);
+    lines.push(
+      `- [${cr.def.category.toUpperCase()}] **${isIt ? cr.def.title_it : cr.def.title_en}:** ${stance} (${cr.pct}%)${cr.isUserOverride ? ' *(manual)*' : ''}`
+    );
   }
   lines.push('');
 

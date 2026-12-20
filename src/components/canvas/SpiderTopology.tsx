@@ -7,18 +7,20 @@ interface SpiderTopologyProps {
   doubt: Float64Array;
 }
 
+const VERTEX_COLORS = ['#2563EB', '#DC2626', '#059669', '#7C3AED', '#D97706', '#0D9488'];
+
+/** Modern 6-axis hexagonal radar profile with translucent doubt envelope. */
 export function SpiderTopology({ positions, doubt }: SpiderTopologyProps) {
   const locale = useLocaleStore((s) => s.locale);
+  const isIt = locale === 'it';
   const t = UI_COPY[locale].results;
-  const size = 420;
+  const size = 400;
   const cx = size / 2;
   const cy = size / 2;
-  const maxR = 145;
+  const maxR = 136;
   const count = CORE_AXES_ORDER.length;
 
-  // Map [-100, 100] -> [0.15 * maxR, maxR] so -100 is inner, 0 is mid, +100 is outer
-  const valToRadius = (v: number) => ((v + 100) / 200) * (maxR * 0.85) + maxR * 0.15;
-
+  const valToRadius = (v: number) => ((v + 100) / 200) * (maxR * 0.84) + maxR * 0.16;
   const angleFor = (i: number) => (Math.PI * 2 * i) / count - Math.PI / 2;
 
   const buildPolygon = (radii: number[]) =>
@@ -40,17 +42,39 @@ export function SpiderTopology({ positions, doubt }: SpiderTopologyProps) {
   const ringValues = [-100, -50, 0, 50, 100];
 
   return (
-    <div className="oa-card">
+    <div
+      className="oa-card"
+      style={{
+        background: '#FFFFFF',
+        border: '1px solid #DCDFD9',
+      }}
+    >
       <div
         style={{
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
+          gap: '8px',
           marginBottom: '0.75rem',
         }}
       >
-        <h3 style={{ margin: 0, fontSize: '1rem' }}>{t.polarTitle}</h3>
-        <span className="oa-mono" style={{ fontSize: '0.8rem', color: 'var(--accent-secondary)' }}>
+        <div>
+          <div className="oa-mono" style={{ fontSize: '0.68rem', color: '#6B7280', letterSpacing: '0.07em' }}>
+            {isIt ? '— PROFILO RADAR' : '— RADAR PROFILE'}
+          </div>
+          <h3 style={{ margin: '2px 0 0', fontSize: '1.08rem', color: '#111827' }}>{t.polarTitle}</h3>
+        </div>
+        <span
+          className="oa-mono"
+          style={{
+            fontSize: '0.74rem',
+            padding: '4px 10px',
+            borderRadius: '999px',
+            background: '#ECFDF5',
+            color: '#065F46',
+            fontWeight: 700,
+          }}
+        >
           {t.polarSub}
         </span>
       </div>
@@ -58,20 +82,18 @@ export function SpiderTopology({ positions, doubt }: SpiderTopologyProps) {
       <div style={{ display: 'flex', justifyContent: 'center' }}>
         <svg
           viewBox={`0 0 ${size} ${size}`}
-          style={{ width: '100%', maxWidth: '420px', height: 'auto' }}
+          style={{ width: '100%', maxWidth: '390px', height: 'auto' }}
           role="img"
-          aria-label="10-axis ideological spider topology"
+          aria-label="6-axis ideological radar profile"
         >
           {ringValues.map((rv) => (
-            <circle
+            <polygon
               key={rv}
-              cx={cx}
-              cy={cy}
-              r={valToRadius(rv)}
-              fill="none"
-              stroke={rv === 0 ? '#b5afa2' : '#e2dfd5'}
+              points={buildPolygon(CORE_AXES_ORDER.map(() => valToRadius(rv)))}
+              fill={rv === 100 ? '#F9FAFB' : 'none'}
+              stroke={rv === 0 ? '#9CA3AF' : '#E5E7EB'}
               strokeDasharray={rv === 0 ? '4 3' : undefined}
-              strokeWidth={rv === 0 ? 1.25 : 1}
+              strokeWidth={rv === 0 ? 1.3 : 1}
             />
           ))}
 
@@ -79,48 +101,42 @@ export function SpiderTopology({ positions, doubt }: SpiderTopologyProps) {
             const a = angleFor(i);
             const x2 = cx + maxR * Math.cos(a);
             const y2 = cy + maxR * Math.sin(a);
-            const lx = cx + (maxR + 24) * Math.cos(a);
+            const lx = cx + (maxR + 30) * Math.cos(a);
             const ly = cy + (maxR + 24) * Math.sin(a);
-            const shortLabel = (locale === 'it' ? AXIS_IT[axis].name : axis)
-              .replace('Epistemic ', 'Ep. ')
-              .replace('Information ', 'Info ')
-              .replace('Resource ', 'Res. ')
-              .replace('International ', 'Intl. ')
-              .replace('Justice & Penal Theory', 'Justice');
+            const label = isIt ? AXIS_IT[axis].name : axis;
 
             return (
               <g key={axis}>
-                <line x1={cx} y1={cy} x2={x2} y2={y2} stroke="#e2dfd5" strokeWidth="1" />
+                <line x1={cx} y1={cy} x2={x2} y2={y2} stroke="#E5E7EB" strokeWidth="1" />
                 <text
                   x={lx}
                   y={ly}
-                  fill="#525a65"
-                  fontSize="9.5"
-                  fontFamily="ui-monospace, monospace"
+                  fill="#1F2937"
+                  fontSize="11"
+                  fontWeight="700"
+                  fontFamily='-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
                   textAnchor="middle"
                   dominantBaseline="middle"
                 >
-                  {shortLabel}
+                  {label}
                 </text>
               </g>
             );
           })}
 
-          {/* Uncertainty outer band */}
+          {/* Uncertainty outer & inner bands */}
           <polygon
             points={buildPolygon(upperRadii)}
-            fill="rgba(91, 63, 166, 0.1)"
-            stroke="rgba(91, 63, 166, 0.35)"
+            fill="rgba(16, 185, 129, 0.1)"
+            stroke="rgba(16, 185, 129, 0.4)"
             strokeWidth="1"
             strokeDasharray="3 3"
           />
-
-          {/* Uncertainty inner band */}
           <polygon
             points={buildPolygon(lowerRadii)}
-            fill="#ffffff"
-            fillOpacity="0.45"
-            stroke="rgba(91, 63, 166, 0.25)"
+            fill="#FFFFFF"
+            fillOpacity="0.55"
+            stroke="rgba(16, 185, 129, 0.25)"
             strokeWidth="1"
             strokeDasharray="3 3"
           />
@@ -128,9 +144,9 @@ export function SpiderTopology({ positions, doubt }: SpiderTopologyProps) {
           {/* Primary Position Vector */}
           <polygon
             points={buildPolygon(posRadii)}
-            fill="rgba(13, 49, 40, 0.18)"
-            stroke="#0d3128"
-            strokeWidth="2"
+            fill="rgba(29, 75, 59, 0.22)"
+            stroke="#1D4B3B"
+            strokeWidth="2.4"
           />
 
           {posRadii.map((r, i) => {
@@ -140,17 +156,17 @@ export function SpiderTopology({ positions, doubt }: SpiderTopologyProps) {
                 key={CORE_AXES_ORDER[i]}
                 cx={cx + r * Math.cos(a)}
                 cy={cy + r * Math.sin(a)}
-                r={3.5}
-                fill="#8b1224"
+                r={5.5}
+                fill={VERTEX_COLORS[i % VERTEX_COLORS.length]}
+                stroke="#FFFFFF"
+                strokeWidth="2"
               />
             );
           })}
         </svg>
       </div>
 
-      <p className="oa-muted" style={{ fontSize: '0.8rem', margin: '0.75rem 0 0' }}>
-        {t.polarDesc}
-      </p>
+      <p style={{ margin: '0.5rem 0 0', fontSize: '0.78rem', color: '#6B7280' }}>{t.polarDesc}</p>
     </div>
   );
 }

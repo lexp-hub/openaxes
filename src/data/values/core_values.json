@@ -128,5 +128,83 @@
     "desc_it": "Riflette la disponibilità a ripensare norme politiche, culturali e tecniche rispetto alla tutela di istituzioni consolidate.",
     "color": "#60A5FA",
     "weights": { "Progress": 0.5, "Culture": 0.35, "Sovereignty": 0.15 }
+  },
+  {
+    "id": "corporate_activism",
+    "name_en": "Corporate Activism vs. Shareholder Focus",
+    "name_it": "Attivismo Aziendale vs. Profitto Puro",
+    "neg_label_en": "Stakeholder Activism",
+    "neg_label_it": "Etica Stakeholder",
+    "pos_label_en": "Shareholder Primacy",
+    "pos_label_it": "Primato Azionisti",
+    "desc_en": "Asks whether corporations should pursue social/environmental missions or focus strictly on fiduciary returns.",
+    "desc_it": "Valuta se le imprese debbano assumere missioni sociali e ambientali o concentrarsi sul solo rendimento per gli azionisti.",
+    "color": "#EC4899",
+    "weights": { "Economy": 0.45, "Culture": -0.35, "Ecology": -0.2 }
+  },
+  {
+    "id": "mutualism_monopoly",
+    "name_en": "Mutualism vs. Monopoly Scale",
+    "name_it": "Mutualismo vs. Monopolio",
+    "neg_label_en": "State / Corp Monopoly",
+    "neg_label_it": "Monopolio / Scala",
+    "pos_label_en": "Mutualist Reciprocity",
+    "pos_label_it": "Reciprocità Mutualista",
+    "desc_en": "Favors voluntary peer credit, cooperative exchange, and cost-price services over centralized monopolies.",
+    "desc_it": "Privilegia credito reciproco, scambio cooperativo e servizi al costo rispetto a monopoli statali o privati.",
+    "color": "#14B8A6",
+    "weights": { "Sovereignty": 0.65, "Economy": -0.35 }
+  },
+  {
+    "id": "distributism_scale",
+    "name_en": "Distributism vs. Concentration",
+    "name_it": "Distributismo vs. Concentrazione",
+    "neg_label_en": "Corporate / State Scale",
+    "neg_label_it": "Grande Scala / Stato",
+    "pos_label_en": "Widespread Ownership",
+    "pos_label_it": "Proprietà Diffusa",
+    "desc_en": "Seeks to spread productive property across families, artisans, and local guilds rather than concentrating it.",
+    "desc_it": "Punta a diffondere la proprietà produttiva tra famiglie, artigiani e gilde locali evitando concentrazioni.",
+    "color": "#F59E0B",
+    "weights": { "Sovereignty": 0.45, "Economy": -0.15, "Ecology": 0.25, "Progress": -0.15 }
+  },
+  {
+    "id": "syndicalism_hierarchy",
+    "name_en": "Syndicalism vs. Managerialism",
+    "name_it": "Sindacalismo vs. Gerarchia",
+    "neg_label_en": "Managerial Hierarchy",
+    "neg_label_it": "Gerarchia Manageriale",
+    "pos_label_en": "Worker Syndicalism",
+    "pos_label_it": "Sindacalismo Operaio",
+    "desc_en": "Weighs democratic self-management through federated workplace unions against top-down corporate command.",
+    "desc_it": "Contrappone autogestione democratica tramite sindacati federati al comando aziendale verticistico.",
+    "color": "#EF4444",
+    "weights": { "Economy": -0.6, "Sovereignty": 0.4 }
+  },
+  {
+    "id": "monetary_commons",
+    "name_en": "Public Credit vs. Financialization",
+    "name_it": "Credito Pubblico vs. Finanziarizzazione",
+    "neg_label_en": "Public & Mutual Credit",
+    "neg_label_it": "Credito Pubblico / Mutuo",
+    "pos_label_en": "Financialized Capital",
+    "pos_label_it": "Finanza Privata",
+    "desc_en": "Examines whether money and credit should operate as public/mutual utilities or private speculative markets.",
+    "desc_it": "Esamina se moneta e credito debbano fungere da beni comuni/mutui o come mercati finanziari privati.",
+    "color": "#8B5CF6",
+    "weights": { "Economy": 0.75, "Sovereignty": -0.25 }
+  },
+  {
+    "id": "civic_federalism",
+    "name_en": "Confederalism vs. Unitarism",
+    "name_it": "Confederalismo vs. Unitarismo",
+    "neg_label_en": "Sovereign Unitarism",
+    "neg_label_it": "Stato Unitario",
+    "pos_label_en": "Confederated Localism",
+    "pos_label_it": "Localismo Confederato",
+    "desc_en": "Locates legitimacy in bottom-up local federations with exit rights versus a single indivisible central authority.",
+    "desc_it": "Colloca la legittimità in federazioni locali dal basso rispetto a un'unica autorità centrale indivisibile.",
+    "color": "#06B6D4",
+    "weights": { "Sovereignty": 0.85, "Justice": 0.15 }
   }
 ]

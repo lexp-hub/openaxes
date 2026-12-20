@@ -108,6 +108,13 @@
           "desc_en": "Replace prisons and policing with community healing, housing, and restorative accountability.",
           "desc_it": "Sostituire carceri e polizia con cura comunitaria, diritto alla casa e responsabilità riparativa.",
           "next_id": "LEAF_REST_ABOL"
+        },
+        {
+          "label_en": "Revolutionary Syndicalism & Guilds",
+          "label_it": "Sindacalismo Rivoluzionario",
+          "desc_en": "Build direct worker autonomy through militant independent trade unions outside party politics.",
+          "desc_it": "Costruire autonomia diretta dei lavoratori tramite sindacati indipendenti fuori dai partiti.",
+          "next_id": "LEAF_SOREL_SYND"
         }
       ]
     },
@@ -211,6 +218,20 @@
           "desc_en": "Replace state monopolies and rent extraction with worker cooperatives and reciprocal credit.",
           "desc_it": "Sostituire monopoli statali e rendita con cooperative di lavoro e credito reciproco.",
           "next_id": "LEAF_MUTUALISM"
+        },
+        {
+          "label_en": "Polycentric Commons Governance",
+          "label_it": "Governance Policentrica dei Beni Comuni",
+          "desc_en": "Let local communities self-govern shared resources through flexible negotiated rules without privatizing or nationalizing everything.",
+          "desc_it": "Affidare la cura dei beni comuni a regole locali negoziate, superando il dilemma Stato vs mercato.",
+          "next_id": "LEAF_OSTROM_COMMONS"
+        },
+        {
+          "label_en": "Communitarian Industrialism (Olivetti)",
+          "label_it": "Comunitarismo Industriale (Olivetti)",
+          "desc_en": "Pair humane innovation and enterprise with territorial federalism and shared civic beauty.",
+          "desc_it": "Unire impresa innovativa a misura d'uomo, federalismo territoriale e responsabilità civica.",
+          "next_id": "LEAF_OLIVETTI_COM"
         }
       ]
     },
@@ -242,6 +263,20 @@
           "desc_en": "Conserve family, local communities, and proven constitutional habits against reckless disruption.",
           "desc_it": "Custodire famiglia, comunità locali e consuetudini costituzionali contro stravolgimenti avventati.",
           "next_id": "LEAF_TRAD_CON"
+        },
+        {
+          "label_en": "Distributism & Widespread Small Property",
+          "label_it": "Distributismo e Piccola Proprietà Diffusa",
+          "desc_en": "Spread productive ownership across families, artisans, and local guilds to resist both monopoly and central statism.",
+          "desc_it": "Diffondere la proprietà produttiva tra famiglie e artigiani contro monopoli e statalismo centrale.",
+          "next_id": "LEAF_CHESTERTON_DIST"
+        },
+        {
+          "label_en": "Civic Realpolitik & Sovereign Balance",
+          "label_it": "Realpolitik Civica ed Equilibrio Sovrano",
+          "desc_en": "Prioritize resilient institutions, strategic realism, and balanced power over utopian blueprints.",
+          "desc_it": "Privilegiare istituzioni resilienti, realismo strategico ed equilibrio di potenza.",
+          "next_id": "LEAF_MACHIAVELLI_REAL"
         }
       ]
     },
@@ -266,6 +301,13 @@
           "desc_en": "Retain impartial public courts and predictable rules that protect open competition.",
           "desc_it": "Mantenere tribunali pubblici imparziali e regole prevedibili a tutela della concorrenza.",
           "next_id": "Q_MKT_TECH"
+        },
+        {
+          "label_en": "Strict Night-Watchman Minarchism",
+          "label_it": "Stato Minimo (Minarchismo)",
+          "desc_en": "Restrict government strictly to rights protection, impartial courts, and essential defense.",
+          "desc_it": "Limitare lo Stato alla tutela dei diritti individuali, tribunali e difesa essenziale.",
+          "next_id": "LEAF_NOZICK_MIN"
         }
       ]
     },
@@ -516,6 +558,90 @@
       "government_id": "minarchist_republic",
       "positions": [36, 84, 15, 92, -58, -18],
       "doubt": [32, 26, 40, 22, 28, 38]
+    },
+    "LEAF_SOREL_SYND": {
+      "id": "LEAF_SOREL_SYND",
+      "type": "leaf",
+      "title_en": "Revolutionary Syndicalism",
+      "title_it": "Sindacalismo Rivoluzionario",
+      "tagline_en": "Direct union democracy beyond parties",
+      "tagline_it": "Democrazia diretta sindacale oltre i partiti",
+      "summary_en": "Places industrial and civic power directly inside independent federated workers' syndicates built on solidarity and direct action.",
+      "summary_it": "Colloca il potere produttivo e civico nei sindacati federati indipendenti fondati su solidarietà e azione diretta.",
+      "anchor_id": "SOREL_SYND",
+      "government_id": "council_syndicalist",
+      "positions": [68, -84, -8, 25, 16, 28],
+      "doubt": [30, 26, 36, 38, 38, 34]
+    },
+    "LEAF_OSTROM_COMMONS": {
+      "id": "LEAF_OSTROM_COMMONS",
+      "type": "leaf",
+      "title_en": "Polycentric Commons Governance",
+      "title_it": "Governance Policentrica dei Beni Comuni",
+      "tagline_en": "Self-organized stewardship beyond State & Market",
+      "tagline_it": "Autogoverno dei beni comuni oltre Stato e Mercato",
+      "summary_en": "Demonstrates that nested local institutions can sustainably govern forests, water, and digital commons without top-down monopoly.",
+      "summary_it": "Dimostra che istituzioni locali nidificate possono gestire in modo sostenibile risorse condivise senza monopoli.",
+      "anchor_id": "OSTROM_COMMONS",
+      "government_id": "federal_consensus",
+      "positions": [62, -32, 26, 20, 72, 42],
+      "doubt": [28, 30, 34, 36, 24, 32]
+    },
+    "LEAF_OLIVETTI_COM": {
+      "id": "LEAF_OLIVETTI_COM",
+      "type": "leaf",
+      "title_en": "Communitarian Industrialism",
+      "title_it": "Comunitarismo Industriale",
+      "tagline_en": "Humane enterprise anchored in local community",
+      "tagline_it": "Impresa umana radicata nella comunità locale",
+      "summary_en": "Unites technological innovation, aesthetic responsibility, and federal territorial communities around dignified work.",
+      "summary_it": "Unisce innovazione tecnologica, responsabilità culturale e comunità federali attorno al lavoro dignitoso.",
+      "anchor_id": "OLIVETTI_COM",
+      "government_id": "federal_consensus",
+      "positions": [56, -22, 26, 40, 52, 48],
+      "doubt": [30, 30, 32, 30, 28, 32]
+    },
+    "LEAF_CHESTERTON_DIST": {
+      "id": "LEAF_CHESTERTON_DIST",
+      "type": "leaf",
+      "title_en": "Distributism & Subsidiarity",
+      "title_it": "Distributismo e Sussidiarietà",
+      "tagline_en": "Widespread small property over giant trusts",
+      "tagline_it": "Piccola proprietà diffusa contro i monopoli",
+      "summary_en": "Seeks to distribute productive assets broadly among families, artisans, and local guilds rather than concentrating them in state or corporate hands.",
+      "summary_it": "Diffonde la proprietà produttiva tra famiglie, artigiani e gilde locali evitando concentrazioni statali o aziendali.",
+      "anchor_id": "CHESTERTON_DIST",
+      "government_id": "distributist_subsidiary",
+      "positions": [52, -8, -66, -46, 42, -14],
+      "doubt": [30, 32, 24, 28, 32, 34]
+    },
+    "LEAF_MACHIAVELLI_REAL": {
+      "id": "LEAF_MACHIAVELLI_REAL",
+      "type": "leaf",
+      "title_en": "Civic Realpolitik",
+      "title_it": "Realpolitik Civica",
+      "tagline_en": "Pragmatic power realism & mixed republics",
+      "tagline_it": "Realismo pragmatico e repubbliche miste",
+      "summary_en": "Evaluates institutions by durability, strategic autonomy, and balanced conflict between competing social orders.",
+      "summary_it": "Valuta le istituzioni per solidità, autonomia strategica ed equilibrio tra interessi sociali divergenti.",
+      "anchor_id": "MACHIAVELLI_REAL",
+      "government_id": "sovereign_realist",
+      "positions": [-52, 15, -28, 12, -28, -62],
+      "doubt": [30, 36, 32, 36, 36, 26]
+    },
+    "LEAF_NOZICK_MIN": {
+      "id": "LEAF_NOZICK_MIN",
+      "type": "leaf",
+      "title_en": "Constitutional Minarchism",
+      "title_it": "Minarchismo Costituzionale",
+      "tagline_en": "Minimal night-watchman rights protection",
+      "tagline_it": "Stato minimo a tutela dei diritti individuali",
+      "summary_en": "Limits coercive state authority strictly to impartial courts, contract enforcement, and basic defense so civil society thrives freely.",
+      "summary_it": "Limita l'autorità coercitiva dello Stato a tribunali imparziali, contratti e difesa essenziale.",
+      "anchor_id": "NOZICK_MIN",
+      "government_id": "minarchist_republic",
+      "positions": [76, 86, 28, 48, -34, -22],
+      "doubt": [26, 24, 34, 32, 36, 32]
     }
   }
 }

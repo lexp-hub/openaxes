@@ -115,7 +115,7 @@ export default function HomePage() {
               doubt={SAMPLE_DOUBT}
               rankedAnchors={SAMPLE_ANCHORS}
               graftCount={1}
-              defaultFormat="poster"
+              defaultFormat="horizontal"
               previewOnly
             />
           </Link>
@@ -153,8 +153,8 @@ export default function HomePage() {
             <strong style={{ fontSize: '18px' }}>OpenValues</strong>
             <span className="oa-muted" style={{ fontSize: '14px' }}>
               {locale === 'it'
-                ? 'Percorso rapido a bivio (stile NeoValues) che individua ideologia, governo ideale e valori.'
-                : 'Fast branching flowchart (NeoValues-style) mapping your ideology, government, and values.'}
+                ? 'Percorso rapido a bivio che individua ideologia, emblemi identitari, governo ideale e valori.'
+                : 'Fast branching flowchart mapping your ideology, identity emblems, ideal government, and values.'}
             </span>
           </Link>
 
@@ -167,8 +167,8 @@ export default function HomePage() {
             </strong>
             <span className="oa-muted" style={{ fontSize: '14px' }}>
               {locale === 'it'
-                ? 'Esplora 36 ideologie e pensatori, 22 forme di governo, 39 stati, 32 movimenti, 10 valori, 12 sottocategorie e 8 temi di policy.'
-                : 'Explore 36 ideologies & thinkers, 22 forms of government, 39 states, 32 movements, 10 values, 12 sub-axes, and 8 policy issues.'}
+                ? 'Esplora 42 ideologie e pensatori, 22 forme di governo, 39 stati, 32 movimenti, 16 valori, 12 sottocategorie e 18 conflitti.'
+                : 'Explore 42 ideologies & thinkers, 22 forms of government, 39 states, 32 movements, 16 values, 12 sub-axes, and 18 conflicts.'}
             </span>
           </Link>
         </div>
@@ -209,7 +209,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. Full NeoAxes-Style Poster Preview */}
+      {/* 3. Full Dossier Poster Preview */}
       <section style={{ padding: '56px 0', borderTop: '1px solid var(--hair)' }}>
         <div
           style={{
@@ -229,8 +229,8 @@ export default function HomePage() {
             </h2>
             <p className="oa-muted" style={{ margin: 0, maxWidth: '580px', fontSize: '15px' }}>
               {locale === 'it'
-                ? 'Una scheda completa in stile NeoAxes con 18 assi, 10 valori, 36 pensatori, stati moderni e storici, forma di governo ideale, 8 temi di policy e compasso.'
-                : 'A full NeoAxes-style dossier featuring 18 axes, 10 values, 36 thinkers, modern & historical states, ideal government, 8 policy issues, and compass.'}
+                ? 'Un dossier completo esportabile in versione orizzontale e verticale con 18 assi, 16 valori, 42 pensatori, stati moderni e storici, conflitti personali, governo ideale e compasso.'
+                : 'A complete dossier exportable in both horizontal and vertical posters featuring 18 axes, 16 values, 42 thinkers, modern & historical states, conflicts, ideal government, and compass.'}
             </p>
           </div>
           <Link href="/results?demo=1" className="oa-btn oa-btn-primary">
@@ -245,7 +245,7 @@ export default function HomePage() {
             doubt={SAMPLE_DOUBT}
             rankedAnchors={SAMPLE_ANCHORS}
             graftCount={1}
-            defaultFormat="poster"
+            defaultFormat="horizontal"
             previewOnly
           />
         </div>
