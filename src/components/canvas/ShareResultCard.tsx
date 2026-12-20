@@ -492,7 +492,7 @@ export function ShareResultCard({
         ctx.textAlign = 'left';
         ctx.fillText(trunc(ax.label, 20), axX + 16, axY);
         ctx.textAlign = 'right';
-        ctx.font = `700 10.5px ui-monospace, monospace`;
+        ctx.font = `700 10.5px ${SOFT_SANS}`;
         ctx.fillText(`${ax.pct}%`, axX + axColW, axY);
         ctx.textAlign = 'left';
 
@@ -1115,7 +1115,7 @@ export function ShareResultCard({
           : (isIt ? is.def.neg_stance_it : is.def.neg_stance_en);
         ctx.fillText(trunc(stance, 18), ix + 24, iy + 17);
         ctx.textAlign = 'right';
-        ctx.font = `700 10.5px ui-monospace, monospace`;
+        ctx.font = `700 10.5px ${SOFT_SANS}`;
         ctx.fillText(`${is.dominantPct}%`, ix + iw, iy + 17);
         ctx.textAlign = 'left';
         ctx.fillStyle = '#E5E7EB';

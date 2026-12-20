@@ -23,9 +23,9 @@
   --accent-emerald: #2f322f;
   --accent-amber: #6e726d;
   --accent-crimson: #6b2d2d;
-  --serif: "Charter", "Iowan Old Style", "Palatino Linotype", ui-serif, Georgia, serif;
-  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", system-ui, sans-serif;
-  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --sans: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --serif: var(--sans);
+  --mono: var(--sans);
   --gutter: clamp(16px, 4vw, 48px);
 }
 
@@ -54,8 +54,14 @@ a {
   text-decoration: none;
 }
 
-button {
+button,
+input,
+select,
+textarea {
   font-family: inherit;
+}
+
+button {
   cursor: pointer;
 }
 
@@ -143,8 +149,9 @@ button {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-family: var(--serif);
-  font-size: 21px;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 20px;
   letter-spacing: -0.02em;
   color: var(--ink);
   flex-shrink: 0;
@@ -207,13 +214,15 @@ button {
 }
 
 .oa-serif {
-  font-family: var(--serif);
-  font-weight: 300;
-  letter-spacing: -0.03em;
+  font-family: var(--sans);
+  font-weight: 700;
+  letter-spacing: -0.025em;
 }
 
 .oa-mono {
-  font-family: var(--mono);
+  font-family: var(--sans);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
 }
 
 .oa-muted {
