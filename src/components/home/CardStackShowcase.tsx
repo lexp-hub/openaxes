@@ -273,7 +273,7 @@ export function CardStackShowcase() {
             width: '100%',
             maxWidth: '360px',
             minWidth: 0,
-            height: '232px',
+            height: '256px',
             marginRight: '20px',
             touchAction: 'pan-y',
           }}
@@ -316,11 +316,12 @@ export function CardStackShowcase() {
                     borderRadius: '18px',
                     background: '#FFFFFF',
                     border: isFront ? `2px solid ${card.accent}` : '1px solid #CFD5CC',
-                    padding: '18px 20px',
+                    padding: '16px 18px',
                     display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'flex-start',
                     gap: '10px',
+                    overflow: 'hidden',
                     cursor: isFront ? 'grab' : 'pointer',
                     boxShadow: isFront
                       ? '0 14px 32px rgba(20, 30, 22, 0.12)'
@@ -358,7 +359,18 @@ export function CardStackShowcase() {
                     </span>
                   </div>
 
-                  <p style={{ margin: 0, fontSize: '13.8px', color: '#374151', lineHeight: 1.48 }}>
+                  <p
+                    style={{
+                      margin: 0,
+                      fontSize: '13.8px',
+                      color: '#374151',
+                      lineHeight: 1.45,
+                      display: '-webkit-box',
+                      WebkitLineClamp: 3,
+                      WebkitBoxOrient: 'vertical',
+                      overflow: 'hidden',
+                    }}
+                  >
                     {isIt ? card.desc_it : card.desc_en}
                   </p>
 
@@ -385,7 +397,7 @@ export function CardStackShowcase() {
                           type="button"
                           onClick={() => handleLaunch(card, m.key)}
                           style={{
-                            padding: '10px 6px',
+                            padding: '8px 6px',
                             borderRadius: '12px',
                             border: mIdx === 1 ? `1.5px solid ${card.accent}` : '1px solid #D4DAD1',
                             background: mIdx === 1 ? card.accent : '#F6F7F5',
