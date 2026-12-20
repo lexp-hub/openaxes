@@ -7,10 +7,14 @@
     "neg_label_it": "Ordine Civico",
     "pos_label_en": "Personal Autonomy",
     "pos_label_it": "Autonomia Personale",
-    "desc_en": "Balances individual freedom from coercion against unified rules and predictable social order.",
-    "desc_it": "Bilancia la libertà individuale dalla coercizione rispetto a regole unitarie e ordine sociale prevedibile.",
+    "desc_en": "Balances individual freedom from coercion. It sets this against unified rules and a predictable social order.",
+    "desc_it": "Bilancia la libertà individuale con regole unitarie e ordine sociale prevedibile, evitando la coercizione.",
     "color": "#34D399",
-    "weights": { "Sovereignty": 0.65, "Culture": 0.2, "Justice": 0.15 }
+    "weights": {
+      "Sovereignty": 0.65,
+      "Culture": 0.2,
+      "Justice": 0.15
+    }
   },
   {
     "id": "commons_property",
@@ -20,10 +24,12 @@
     "neg_label_it": "Beni Comuni",
     "pos_label_en": "Private Capital",
     "pos_label_it": "Capitale Privato",
-    "desc_en": "Determines whether productive assets should be held collectively or allocated via private ownership and prices.",
-    "desc_it": "Determina se le risorse produttive vadano gestite collettivamente o allocate tramite proprietà privata e prezzi.",
+    "desc_en": "Determines if assets are held collectively. Private ownership and prices are the alternative, for allocating productive assets.",
+    "desc_it": "Le risorse produttive vanno gestite collettivamente o allocate tramite proprietà privata e prezzi?",
     "color": "#FB7185",
-    "weights": { "Economy": 1.0 }
+    "weights": {
+      "Economy": 1
+    }
   },
   {
     "id": "pluralism_heritage",
@@ -33,10 +39,13 @@
     "neg_label_it": "Continuità Storica",
     "pos_label_en": "Cultural Pluralism",
     "pos_label_it": "Pluralismo Culturale",
-    "desc_en": "Measures whether society should preserve shared historic norms or cultivate diverse evolving identities.",
-    "desc_it": "Misura se la società debba preservare norme storiche condivise o coltivare identità plurali in evoluzione.",
+    "desc_en": "Society must decide: preserve shared historic norms or cultivate diverse evolving identities.",
+    "desc_it": "La società deve preservare norme storiche condivise o coltivare identità plurali in evoluzione.",
     "color": "#38BDF8",
-    "weights": { "Culture": 0.85, "Progress": 0.15 }
+    "weights": {
+      "Culture": 0.85,
+      "Progress": 0.15
+    }
   },
   {
     "id": "acceleration_precaution",
@@ -46,10 +55,13 @@
     "neg_label_it": "Precauzione Tecnologica",
     "pos_label_en": "Frontier Acceleration",
     "pos_label_it": "Accelerazione di Frontiera",
-    "desc_en": "Evaluates appetite for rapid deployment of AI, biotech, and energy technologies versus deliberate caution.",
-    "desc_it": "Valuta la propensione a sviluppare rapidamente IA, biotecnologie ed energia rispetto a un approccio prudente.",
+    "desc_en": "Evaluates appetite for AI, biotech, and energy tech. Rapid deployment or deliberate caution - it weighs both.",
+    "desc_it": "Valuta la propensione a sviluppare rapidamente IA, biotecnologie ed energia. Questo approccio si contrappone a uno più prudente.",
     "color": "#A78BFA",
-    "weights": { "Progress": 0.85, "Ecology": -0.15 }
+    "weights": {
+      "Progress": 0.85,
+      "Ecology": -0.15
+    }
   },
   {
     "id": "biosphere_industry",
@@ -59,10 +71,13 @@
     "neg_label_it": "Produzione Industriale",
     "pos_label_en": "Biospheric Limits",
     "pos_label_it": "Limiti della Biosfera",
-    "desc_en": "Weighs ecological boundaries and steady-state living against industrial expansion and extraction.",
-    "desc_it": "Soppesa i confini ecologici e la sostenibilità rispetto all'espansione industriale e all'estrazione.",
+    "desc_en": "Ecological boundaries matter. We weigh these against industrial expansion and extraction, and steady-state living.",
+    "desc_it": "Soppesa i confini ecologici e la sostenibilità. Rispetto all'espansione industriale e all'estrazione.",
     "color": "#4ADE80",
-    "weights": { "Ecology": 0.9, "Progress": -0.1 }
+    "weights": {
+      "Ecology": 0.9,
+      "Progress": -0.1
+    }
   },
   {
     "id": "restoration_deterrence",
@@ -72,10 +87,13 @@
     "neg_label_it": "Deterrenza Retributiva",
     "pos_label_en": "Restorative Repair",
     "pos_label_it": "Giustizia Riparativa",
-    "desc_en": "Captures whether criminal harm is best addressed through proportional punishment or mediation and repair.",
-    "desc_it": "Rileva se il danno penale vada affrontato con pena proporzionale o con mediazione e riparazione.",
+    "desc_en": "Captures whether criminal harm is best addressed through proportional punishment. Or maybe it's mediation and repair that works better.",
+    "desc_it": "Il danno penale richiede un approccio specifico: si tratta di valutare se applicare una pena proporzionale o optare per mediazione e riparazione.",
     "color": "#FBBF24",
-    "weights": { "Justice": 0.85, "Culture": 0.15 }
+    "weights": {
+      "Justice": 0.85,
+      "Culture": 0.15
+    }
   },
   {
     "id": "subsidiarity_centralism",
@@ -85,10 +103,13 @@
     "neg_label_it": "Coordinamento Nazionale",
     "pos_label_en": "Local Subsidiarity",
     "pos_label_it": "Sussidiarietà Locale",
-    "desc_en": "Locates final decision power in local communities versus unified national or supranational institutions.",
-    "desc_it": "Colloca il potere decisionale nelle comunità locali rispetto a istituzioni nazionali o sovranazionali unitarie.",
+    "desc_en": "Locates final decision power in local communities. Not in unified national or supranational institutions.",
+    "desc_it": "Colloca il potere decisionale nelle comunità locali, non nelle istituzioni nazionali o sovranazionali.",
     "color": "#2DD4BF",
-    "weights": { "Sovereignty": 0.8, "Ecology": 0.2 }
+    "weights": {
+      "Sovereignty": 0.8,
+      "Ecology": 0.2
+    }
   },
   {
     "id": "deliberation_decisiveness",
@@ -98,10 +119,14 @@
     "neg_label_it": "Efficacia Esecutiva",
     "pos_label_en": "Participatory Deliberation",
     "pos_label_it": "Deliberazione Partecipata",
-    "desc_en": "Contrasts broad consensus assemblies and citizen juries against rapid, centralized executive action.",
-    "desc_it": "Contrappone assemblee consensuali e giurie civiche all'azione esecutiva rapida e centralizzata.",
+    "desc_en": "Contrasts broad consensus assemblies with rapid executive action. Citizen juries are also part of this comparison, highlighting a centralized approach.",
+    "desc_it": "Contrappone assemblee consensuali e giurie civiche. Azione esecutiva rapida e centralizzata sono un'altra storia.",
     "color": "#F472B6",
-    "weights": { "Sovereignty": 0.5, "Justice": 0.3, "Progress": -0.2 }
+    "weights": {
+      "Sovereignty": 0.5,
+      "Justice": 0.3,
+      "Progress": -0.2
+    }
   },
   {
     "id": "equity_merit",
@@ -111,10 +136,13 @@
     "neg_label_it": "Solidarietà Distributiva",
     "pos_label_en": "Market Meritocracy",
     "pos_label_it": "Meritocrazia di Mercato",
-    "desc_en": "Examines whether social outcomes should prioritize baseline material equality or differential market rewards.",
-    "desc_it": "Esamina se gli esiti sociali debbano privilegiare l'uguaglianza di base o il premio differenziato di mercato.",
+    "desc_en": "Examines social outcomes. Does baseline material equality matter more or differential market rewards?",
+    "desc_it": "Esamina se gli esiti sociali debbano privilegiare l'uguaglianza di base. O il premio differenziato di mercato.",
     "color": "#FB923C",
-    "weights": { "Economy": 0.7, "Justice": -0.3 }
+    "weights": {
+      "Economy": 0.7,
+      "Justice": -0.3
+    }
   },
   {
     "id": "open_inquiry_stability",
@@ -124,10 +152,14 @@
     "neg_label_it": "Stabilità Istituzionale",
     "pos_label_en": "Experimental Openness",
     "pos_label_it": "Apertura Sperimentale",
-    "desc_en": "Reflects readiness to redesign political, cultural, and technical norms versus preserving proven institutions.",
-    "desc_it": "Riflette la disponibilità a ripensare norme politiche, culturali e tecniche rispetto alla tutela di istituzioni consolidate.",
+    "desc_en": "Reflects readiness to redesign norms - political, cultural, and technical. Versus preserving institutions that have proven themselves.",
+    "desc_it": "Riflette la disponibilità a ripensare norme politiche, culturali e tecniche per la tutela di istituzioni consolidate.",
     "color": "#60A5FA",
-    "weights": { "Progress": 0.5, "Culture": 0.35, "Sovereignty": 0.15 }
+    "weights": {
+      "Progress": 0.5,
+      "Culture": 0.35,
+      "Sovereignty": 0.15
+    }
   },
   {
     "id": "corporate_activism",
@@ -137,10 +169,14 @@
     "neg_label_it": "Etica Stakeholder",
     "pos_label_en": "Shareholder Primacy",
     "pos_label_it": "Primato Azionisti",
-    "desc_en": "Asks whether corporations should pursue social/environmental missions or focus strictly on fiduciary returns.",
-    "desc_it": "Valuta se le imprese debbano assumere missioni sociali e ambientali o concentrarsi sul solo rendimento per gli azionisti.",
+    "desc_en": "Does a corporation pursue social and environmental missions? Or focus strictly on fiduciary returns.",
+    "desc_it": "Valuta se le imprese debbano assumere missioni sociali e ambientali. Oppure se debbano concentrarsi sul solo rendimento per gli azionisti.",
     "color": "#EC4899",
-    "weights": { "Economy": 0.45, "Culture": -0.35, "Ecology": -0.2 }
+    "weights": {
+      "Economy": 0.45,
+      "Culture": -0.35,
+      "Ecology": -0.2
+    }
   },
   {
     "id": "mutualism_monopoly",
@@ -150,10 +186,13 @@
     "neg_label_it": "Monopolio / Scala",
     "pos_label_en": "Mutualist Reciprocity",
     "pos_label_it": "Reciprocità Mutualista",
-    "desc_en": "Favors voluntary peer credit, cooperative exchange, and cost-price services over centralized monopolies.",
-    "desc_it": "Privilegia credito reciproco, scambio cooperativo e servizi al costo rispetto a monopoli statali o privati.",
+    "desc_en": "Favors voluntary peer credit. It prefers cooperative exchange and cost-price services to centralized monopolies.",
+    "desc_it": "Privilegia credito reciproco e scambio cooperativo. Servizi al costo count more than state or private monopolies.",
     "color": "#14B8A6",
-    "weights": { "Sovereignty": 0.65, "Economy": -0.35 }
+    "weights": {
+      "Sovereignty": 0.65,
+      "Economy": -0.35
+    }
   },
   {
     "id": "distributism_scale",
@@ -163,10 +202,15 @@
     "neg_label_it": "Grande Scala / Stato",
     "pos_label_en": "Widespread Ownership",
     "pos_label_it": "Proprietà Diffusa",
-    "desc_en": "Seeks to spread productive property across families, artisans, and local guilds rather than concentrating it.",
-    "desc_it": "Punta a diffondere la proprietà produttiva tra famiglie, artigiani e gilde locali evitando concentrazioni.",
+    "desc_en": "Spreads productive property to families and artisans. It doesn't concentrate it, instead reaching local guilds too.",
+    "desc_it": "Punta a diffondere la proprietà produttiva tra famiglie e artigiani, anche tra le gilde locali, evitando concentrazioni.",
     "color": "#F59E0B",
-    "weights": { "Sovereignty": 0.45, "Economy": -0.15, "Ecology": 0.25, "Progress": -0.15 }
+    "weights": {
+      "Sovereignty": 0.45,
+      "Economy": -0.15,
+      "Ecology": 0.25,
+      "Progress": -0.15
+    }
   },
   {
     "id": "syndicalism_hierarchy",
@@ -176,10 +220,13 @@
     "neg_label_it": "Gerarchia Manageriale",
     "pos_label_en": "Worker Syndicalism",
     "pos_label_it": "Sindacalismo Operaio",
-    "desc_en": "Weighs democratic self-management through federated workplace unions against top-down corporate command.",
-    "desc_it": "Contrappone autogestione democratica tramite sindacati federati al comando aziendale verticistico.",
+    "desc_en": "Democratic self-management gets weighed against top-down corporate command. This happens through federated workplace unions.",
+    "desc_it": "Contrappone autogestione democratica tramite sindacati federati. Comando aziendale è verticistico.",
     "color": "#EF4444",
-    "weights": { "Economy": -0.6, "Sovereignty": 0.4 }
+    "weights": {
+      "Economy": -0.6,
+      "Sovereignty": 0.4
+    }
   },
   {
     "id": "monetary_commons",
@@ -189,10 +236,13 @@
     "neg_label_it": "Credito Pubblico / Mutuo",
     "pos_label_en": "Financialized Capital",
     "pos_label_it": "Finanza Privata",
-    "desc_en": "Examines whether money and credit should operate as public/mutual utilities or private speculative markets.",
-    "desc_it": "Esamina se moneta e credito debbano fungere da beni comuni/mutui o come mercati finanziari privati.",
+    "desc_en": "Examines if money and credit are public utilities. They could be mutual or private speculative markets.",
+    "desc_it": "Esamina se moneta e credito sono beni comuni o mercati finanziari privati. Deve fungere in uno di questi due modi.",
     "color": "#8B5CF6",
-    "weights": { "Economy": 0.75, "Sovereignty": -0.25 }
+    "weights": {
+      "Economy": 0.75,
+      "Sovereignty": -0.25
+    }
   },
   {
     "id": "civic_federalism",
@@ -202,10 +252,13 @@
     "neg_label_it": "Stato Unitario",
     "pos_label_en": "Confederated Localism",
     "pos_label_it": "Localismo Confederato",
-    "desc_en": "Locates legitimacy in bottom-up local federations with exit rights versus a single indivisible central authority.",
-    "desc_it": "Colloca la legittimità in federazioni locali dal basso rispetto a un'unica autorità centrale indivisibile.",
+    "desc_en": "Legitimacy comes from local federations. These have exit rights and aren't controlled by a single central authority.",
+    "desc_it": "Legittimità si colloca nelle federazioni locali, dal basso, piuttosto che in un'unica autorità centrale indivisibile.",
     "color": "#06B6D4",
-    "weights": { "Sovereignty": 0.85, "Justice": 0.15 }
+    "weights": {
+      "Sovereignty": 0.85,
+      "Justice": 0.15
+    }
   },
   {
     "id": "reform_revolution",
@@ -215,10 +268,14 @@
     "neg_label_it": "Riformismo Graduale",
     "pos_label_en": "Structural Revolution",
     "pos_label_it": "Rottura Rivoluzionaria",
-    "desc_en": "Contrasts incremental parliamentary and civic change against rapid systemic transformation of institutions.",
-    "desc_it": "Contrappone il cambiamento parlamentare e civico graduale alla trasformazione sistemica rapida delle istituzioni.",
+    "desc_en": "Parliamentary and civic change happens incrementally. Rapid transformation overhauls institutions entirely, a stark contrast.",
+    "desc_it": "Contrappone il cambiamento parlamentare e civico graduale. La trasformazione sistemica rapida delle istituzioni segue un percorso diverso.",
     "color": "#DC2626",
-    "weights": { "Progress": 0.45, "Economy": -0.35, "Sovereignty": 0.2 }
+    "weights": {
+      "Progress": 0.45,
+      "Economy": -0.35,
+      "Sovereignty": 0.2
+    }
   },
   {
     "id": "direct_indirect_democracy",
@@ -228,10 +285,13 @@
     "neg_label_it": "Democrazia Rappresentativa",
     "pos_label_en": "Direct Assemblies & Referenda",
     "pos_label_it": "Democrazia Diretta",
-    "desc_en": "Decides whether citizens should vote directly on major laws via assemblies and referenda or delegate to elected bodies.",
-    "desc_it": "Decide se i cittadini debbano votare direttamente le leggi tramite assemblee e referendum o delegare a rappresentanti.",
+    "desc_en": "Decides if citizens vote directly on major laws. They use assemblies and referenda or delegate to elected bodies.",
+    "desc_it": "I cittadini possono votare direttamente le leggi tramite assemblee e referendum. Oppure delegare a rappresentanti.",
     "color": "#2563EB",
-    "weights": { "Sovereignty": 0.75, "Justice": 0.25 }
+    "weights": {
+      "Sovereignty": 0.75,
+      "Justice": 0.25
+    }
   },
   {
     "id": "civil_libertarianism",
@@ -241,10 +301,14 @@
     "neg_label_it": "Tutela Morale",
     "pos_label_en": "Civil Libertarianism",
     "pos_label_it": "Liberismo Civile",
-    "desc_en": "Protects privacy, free speech, bodily autonomy, and consenting choices from state moral policing.",
-    "desc_it": "Tutela privacy, libertà di espressione, autodeterminazione personale e scelte private dallo Stato etico.",
+    "desc_en": "Protects privacy. Also safeguards free speech, bodily autonomy, and consenting choices from state moral policing.",
+    "desc_it": "Tutela privacy, libertà di espressione, autodeterminazione personale e scelte private. Lo Stato etico non deve interferire con queste.",
     "color": "#0EA5E9",
-    "weights": { "Culture": 0.55, "Sovereignty": 0.3, "Justice": 0.15 }
+    "weights": {
+      "Culture": 0.55,
+      "Sovereignty": 0.3,
+      "Justice": 0.15
+    }
   },
   {
     "id": "egoism_altruism",
@@ -254,10 +318,14 @@
     "neg_label_it": "Altruismo Collettivo",
     "pos_label_en": "Self-Owned Egoism",
     "pos_label_it": "Egoismo Individuale",
-    "desc_en": "Weighs radical individual self-interest and voluntary union against moral obligations toward the wider collective.",
-    "desc_it": "Bilancia l’interesse individuale sovrano e la libera unione rispetto al dovere morale verso la collettività.",
+    "desc_en": "It weighs radical individual self-interest. Voluntary union is set against moral obligations toward the wider collective.",
+    "desc_it": "Bilancia l'interesse individuale sovrano con la libera unione. E bilancia entrambi rispetto al dovere morale verso la collettività.",
     "color": "#7C2D12",
-    "weights": { "Sovereignty": 0.45, "Economy": 0.4, "Culture": 0.15 }
+    "weights": {
+      "Sovereignty": 0.45,
+      "Economy": 0.4,
+      "Culture": 0.15
+    }
   },
   {
     "id": "internationalism_sovereignism",
@@ -267,10 +335,14 @@
     "neg_label_it": "Sovranismo Nazionale",
     "pos_label_en": "Global Internationalism",
     "pos_label_it": "Internazionalismo",
-    "desc_en": "Asks whether solidarity and law should stop at national borders or unite peoples across transnational institutions.",
-    "desc_it": "Chiede se solidarietà e diritto debbano fermarsi ai confini nazionali o unire i popoli oltre lo Stato-nazione.",
+    "desc_en": "Does solidarity stop at national borders? It unites peoples across transnational institutions instead.",
+    "desc_it": "Chiede se solidarietà e diritto si fermino ai confini nazionali o se uniscano i popoli oltre lo Stato-nazione.",
     "color": "#0E7490",
-    "weights": { "Culture": 0.55, "Justice": 0.25, "Sovereignty": -0.2 }
+    "weights": {
+      "Culture": 0.55,
+      "Justice": 0.25,
+      "Sovereignty": -0.2
+    }
   },
   {
     "id": "europeanism_localism",
@@ -280,10 +352,14 @@
     "neg_label_it": "Autonomia Nazionale",
     "pos_label_en": "European Federalism",
     "pos_label_it": "Federalismo Europeo",
-    "desc_en": "Balances deeper continental political integration and shared treaties against strong sovereign nation-states.",
+    "desc_en": "Balances deeper continental integration with strong nation-states. It weighs shared treaties against sovereign powers.",
     "desc_it": "Bilancia una più stretta integrazione federale europea e trattati comuni contro l’autonomia degli Stati nazionali.",
     "color": "#1E40AF",
-    "weights": { "Culture": 0.45, "Progress": 0.3, "Sovereignty": -0.25 }
+    "weights": {
+      "Culture": 0.45,
+      "Progress": 0.3,
+      "Sovereignty": -0.25
+    }
   },
   {
     "id": "anti_organicism_hierarchy",
@@ -293,10 +369,13 @@
     "neg_label_it": "Gerarchia Organica",
     "pos_label_en": "Anti-Organic Autonomy",
     "pos_label_it": "Anti-Organicismo",
-    "desc_en": "Contrasts viewing society as a fixed natural body with assigned roles against fluid, freely constructed associations.",
-    "desc_it": "Contrappone la società intesa come organismo naturale gerarchico alle libere associazioni revocabili tra individui.",
+    "desc_en": "Contrasts view society as fixed. It's a natural body with assigned roles versus fluid associations that people construct freely.",
+    "desc_it": "La società è un organismo naturale gerarchico, opposto alle libere associazioni revocabili tra individui.",
     "color": "#475569",
-    "weights": { "Culture": 0.6, "Sovereignty": 0.4 }
+    "weights": {
+      "Culture": 0.6,
+      "Sovereignty": 0.4
+    }
   },
   {
     "id": "ecomodernism_ecocommunism",
@@ -306,10 +385,14 @@
     "neg_label_it": "Eco-Comunismo",
     "pos_label_en": "High-Tech Ecomodernism",
     "pos_label_it": "Ecomodernismo",
-    "desc_en": "Debates solving climate breakdown via nuclear/high-tech decoupling versus shared commons and lower throughput.",
-    "desc_it": "Discute se affrontare la crisi climatica tramite nucleare e alta tecnologia o beni comuni e riduzione dei consumi.",
+    "desc_en": "Climate breakdown sparks debates. Nuclear and high-tech decoupling is one approach, versus shared commons and lower throughput.",
+    "desc_it": "Affrontare la crisi climatica: nucleare e alta tecnologia oppure beni comuni e riduzione dei consumi?",
     "color": "#15803D",
-    "weights": { "Progress": 0.55, "Economy": 0.35, "Ecology": -0.1 }
+    "weights": {
+      "Progress": 0.55,
+      "Economy": 0.35,
+      "Ecology": -0.1
+    }
   },
   {
     "id": "distributist_mutualism",
@@ -319,10 +402,14 @@
     "neg_label_it": "Grande Concentrazione",
     "pos_label_en": "Distributist Mutualism",
     "pos_label_it": "Mutualismo Distributista",
-    "desc_en": "Combines widespread small property, local guilds, and interest-free mutual credit against giant capital monopolies.",
-    "desc_it": "Unisce proprietà diffusa, cooperative locali e credito reciproco contro i monopoli pubblici e privati.",
+    "desc_en": "Combines small property and local guilds. It also uses interest-free mutual credit to counter giant capital monopolies.",
+    "desc_it": "Unisce proprietà diffusa e cooperative locali. Contro i monopoli pubblici e privati, promuove credito reciproco.",
     "color": "#0F766E",
-    "weights": { "Sovereignty": 0.55, "Economy": -0.25, "Ecology": 0.2 }
+    "weights": {
+      "Sovereignty": 0.55,
+      "Economy": -0.25,
+      "Ecology": 0.2
+    }
   },
   {
     "id": "progressive_flat_tax",
@@ -332,10 +419,13 @@
     "neg_label_it": "Tassazione Progressiva",
     "pos_label_en": "Low Flat Tax",
     "pos_label_it": "Flat Tax",
-    "desc_en": "Determines whether higher incomes and wealth should face steeply higher rates or a single uniform proportional rate.",
-    "desc_it": "Stabilisce se redditi e patrimoni più alti debbano pagare aliquote crescenti o un’unica aliquota proporzionale.",
+    "desc_en": "Determines if higher incomes face steep rates. Wealth does too, or maybe a single uniform proportional rate applies.",
+    "desc_it": "Stabilisce se redditi e patrimoni più alti pagano aliquote crescenti. L'aliquota può anche essere unica e proporzionale.",
     "color": "#A16207",
-    "weights": { "Economy": 0.8, "Justice": -0.2 }
+    "weights": {
+      "Economy": 0.8,
+      "Justice": -0.2
+    }
   },
   {
     "id": "anthropological_pessimism",
@@ -345,10 +435,14 @@
     "neg_label_it": "Pessimismo Antropologico",
     "pos_label_en": "Anthropological Optimism",
     "pos_label_it": "Ottimismo Antropologico",
-    "desc_en": "Reflects whether human nature is seen as prone to conflict requiring restraint or cooperative when freed from hierarchy.",
-    "desc_it": "Riflette se si ritenga la natura umana incline al conflitto o naturalmente cooperativa se libera da gerarchie.",
+    "desc_en": "Human nature is seen as prone to conflict, requiring restraint. Or it's cooperative when freed from hierarchy.",
+    "desc_it": "Si riflette se la natura umana tenda al conflitto o se sia naturalmente cooperativa, libera da gerarchie.",
     "color": "#4B5563",
-    "weights": { "Justice": 0.45, "Sovereignty": 0.35, "Culture": 0.2 }
+    "weights": {
+      "Justice": 0.45,
+      "Sovereignty": 0.35,
+      "Culture": 0.2
+    }
   },
   {
     "id": "post_left_party",
@@ -358,10 +452,14 @@
     "neg_label_it": "Partito Organizzato",
     "pos_label_en": "Post-Left Autonomy",
     "pos_label_it": "Autonomia Post-Left",
-    "desc_en": "Rejects formal party bureaucracy and electoral capture in favor of informal affinity groups and everyday autonomy.",
-    "desc_it": "Contrappone la critica alle burocrazie di partito e ai gruppi informali di affinità all’organizzazione partitica classica.",
+    "desc_en": "Rejects formal party bureaucracy. Favors informal affinity groups and everyday autonomy instead.",
+    "desc_it": "Critica le burocrazie di partito e i gruppi informali di affinità, li mette a confronto con l'organizzazione partitica classica.",
     "color": "#18181B",
-    "weights": { "Sovereignty": 0.7, "Culture": 0.2, "Progress": -0.1 }
+    "weights": {
+      "Sovereignty": 0.7,
+      "Culture": 0.2,
+      "Progress": -0.1
+    }
   },
   {
     "id": "communalism_atomism",
@@ -371,10 +469,14 @@
     "neg_label_it": "Individualismo Atomizzato",
     "pos_label_en": "Civic Communalism",
     "pos_label_it": "Comunalismo Civico",
-    "desc_en": "Places neighborhood assemblies, shared care, and ecological commons ahead of isolated private consumption.",
-    "desc_it": "Pone assemblee di quartiere, cura condivisa e beni comuni ecologici prima del consumo individuale isolato.",
+    "desc_en": "Places neighborhood assemblies first. It prioritizes shared care and ecological commons over isolated private consumption.",
+    "desc_it": "Pone assemblee di quartiere, cura condivisa, beni comuni ecologici prima del consumo individuale isolato.",
     "color": "#16A34A",
-    "weights": { "Ecology": 0.45, "Economy": -0.35, "Sovereignty": 0.2 }
+    "weights": {
+      "Ecology": 0.45,
+      "Economy": -0.35,
+      "Sovereignty": 0.2
+    }
   },
   {
     "id": "national_syndicalism_guilds",
@@ -384,9 +486,12 @@
     "neg_label_it": "Nazional-Sindacalismo",
     "pos_label_en": "Free Federated Guilds",
     "pos_label_it": "Gilde Libere Federate",
-    "desc_en": "Distinguishes state-integrated national productive syndicates from independent, stateless federations of workers.",
-    "desc_it": "Distingue i sindacati produttivi integrati nello Stato nazionale dalle federazioni operaie libere e indipendenti.",
+    "desc_en": "It distinguishes state-integrated national productive syndicates. These are different from independent federations of workers with no state ties.",
+    "desc_it": "Distingui i sindacati produttivi integrati nello Stato nazionale dalle federazioni operaie libere e indipendenti.",
     "color": "#7F1D1D",
-    "weights": { "Sovereignty": 0.65, "Culture": 0.35 }
+    "weights": {
+      "Sovereignty": 0.65,
+      "Culture": 0.35
+    }
   }
 ]

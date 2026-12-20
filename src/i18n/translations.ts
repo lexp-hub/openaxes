@@ -161,19 +161,19 @@ export const UI_COPY: Record<
       items: [
         {
           q: 'Why premise choices instead of agree/disagree sliders?',
-          a: 'Two people can agree with the same statement for opposite reasons. Choosing between explicit lines of reasoning reveals the principle behind your answer and opens relevant follow-up branches.',
+          a: 'Two people agree on a statement for opposite reasons. The principle behind your answer shows up when you choose between lines of reasoning. This opens relevant follow-up branches.',
         },
         {
           q: 'How long does each mode take?',
-          a: 'Bodhi (18 nodes) takes about 3–4 minutes, Irminsul (30 nodes) around 6–8 minutes, and Yggdrasil (48 nodes) around 12 minutes.',
+          a: 'Bodhi takes 3, 4 minutes. It has 18 nodes. Irminsul is around 6, 8 minutes with 30 nodes. Yggdrasil, with 48 nodes, takes about 12 minutes.',
         },
         {
           q: 'What is a revision graft?',
-          a: 'If a later branch answer introduces a tension with an earlier axiom—for example, defending market property through centralized state policing—the engine records a graft and updates both position and doubt.',
+          a: 'A later branch answer can introduce tension with an earlier axiom. For example, defending market property through centralized state policing creates a problem. The engine records a graft and updates both position and doubt.',
         },
         {
           q: 'Is my data sent to any server?',
-          a: 'No. Everything runs locally in your browser memory. Nothing is saved to a remote server, and you can export your tree as JSON or PNG whenever you like.',
+          a: 'Everything runs locally in your browser memory. Nothing goes to a remote server. You can export your tree as JSON or PNG whenever you like.',
         },
       ],
     },
@@ -288,19 +288,19 @@ export const UI_COPY: Record<
       items: [
         {
           q: 'Perché scelte tra premesse invece degli slider?',
-          a: 'Due persone possono concordare con la stessa frase per motivi opposti. Scegliere tra ragionamenti espliciti rivela il principio alla base della risposta e apre i rami pertinenti.',
+          a: 'Due persone possono concordare sulla stessa frase, ma per motivi opposti. La scelta tra ragionamenti espliciti rivela il principio alla base della risposta e apre così i rami pertinenti.',
         },
         {
           q: 'Quanto tempo richiede ogni modalità?',
-          a: 'Bodhi (18 nodi) richiede circa 3–4 minuti, Irminsul (30 nodi) circa 6–8 minuti e Yggdrasil (48 nodi) circa 12 minuti.',
+          a: 'Bodhi takes 3, 4 minutes. It\'s got 18 nodes. Irminsul needs 6, 8 minutes with 30 nodes. Yggdrasil is the longest at 12 minutes and 48 nodes.',
         },
         {
           q: 'Cos’è un innesto di revisione?',
-          a: 'Se una risposta successiva entra in tensione con un assioma iniziale — ad esempio difendere la proprietà di mercato tramite polizia centralizzata — il motore registra un innesto e aggiorna posizione e dubbio.',
+          a: 'Se una risposta successiva entra in tensione con un assioma iniziale, ad esempio difendere la proprietà di mercato tramite polizia centralizzata, il motore registra un innesto. Aggiorna posizione e dubbio.',
         },
         {
           q: 'I miei dati vengono inviati a un server?',
-          a: 'No. Tutto gira localmente nella memoria del browser. Nulla viene salvato su server remoti e puoi esportare il tuo albero in JSON o PNG quando vuoi.',
+          a: 'Tutto gira localmente nella memoria del browser. Non viene salvato nulla su server remoti. Puoi esportare il tuo albero in JSON o PNG quando vuoi.',
         },
       ],
     },
@@ -367,72 +367,72 @@ export const AXIS_IT: Record<
     negative_pole: 'Autorità Centralizzata',
     positive_pole: 'Autonomia Distribuita',
     description:
-      'Dove deve risiedere il potere decisionale finale: in uno Stato nazionale unitario o in comunità locali federate e associazioni volontarie?',
+      'Il potere decisionale finale: in uno Stato nazionale unitario o nelle comunità locali federate e nelle associazioni volontarie?',
   },
   Economy: {
     name: 'Economia',
     negative_pole: 'Beni Comuni Collettivi',
     positive_pole: 'Mercati Aperti',
     description:
-      'Come coordinare terra, lavoro e capitale: tramite pianificazione pubblica e proprietà condivisa oppure proprietà privata e prezzi di mercato?',
+      'Coordinare terra, lavoro e capitale: pubblica pianificazione e proprietà condivisa o privata con prezzi di mercato?',
   },
   Culture: {
     name: 'Cultura',
     negative_pole: 'Tradizione Ereditata',
     positive_pole: 'Pluralismo Emancipatorio',
     description:
-      'Le istituzioni devono preservare norme sociali consolidate e identità condivisa, oppure dare priorità all’autodeterminazione e ai ruoli fluidi?',
+      'Le istituzioni preservano norme sociali consolidate e un\'identità condivisa. Ma devono anche dare priorità all’autodeterminazione e ai ruoli fluidi?',
   },
   Progress: {
     name: 'Progresso',
     negative_pole: 'Principio di Precauzione',
     positive_pole: 'Accelerazione Tecnologica',
     description:
-      'Di fronte a scienza di frontiera, IA e biotecnologie, conviene rallentare per verificare la sicurezza o accelerare per superare la scarsità?',
+      'Di fronte a scienza di frontiera come IA e biotecnologie, conviene rallentare per verificare la sicurezza o accelerare per superare la scarsità?',
   },
   Ecology: {
     name: 'Ecologia',
     negative_pole: 'Utilità Umana',
     positive_pole: 'Limiti Ecologici',
     description:
-      'La natura va gestita anzitutto come risorsa per il benessere umano o trattata come un confine vivente che limita la crescita industriale?',
+      'La natura va gestita come risorsa per il benessere umano o trattata come confine vivente che limita la crescita industriale?',
   },
   Justice: {
     name: 'Giustizia',
     negative_pole: 'Deterrenza Retributiva',
     positive_pole: 'Riparazione Riparativa',
     description:
-      'Qual è lo scopo della giustizia dopo un danno: pena proporzionale e deterrenza, oppure mediazione, riparazione e rimozione delle cause profonde?',
+      'Lo scopo della giustizia dopo un danno: pena proporzionale e deterrenza, o forse mediazione, riparazione e rimozione delle cause profonde?',
   },
 };
 
 export const RECAL_IT: Record<string, string> = {
   GRAFT_PROP_SOV_01:
-    'Ricalibra Sovranità verso Autorità Centralizzata quando la tutela della proprietà di mercato si appoggia a polizia statale e sgomberi d’urgenza.',
+    'La Sovranità si ricalibra verso un\'Autorità Centralizzata quando la tutela della proprietà di mercato si appoggia alla polizia statale e agli sgomberi d\'urgenza.',
   GRAFT_PLAN_SOV_02:
-    'Ricalibra Sovranità verso Autorità Centralizzata quando la distribuzione egualitaria richiede quote nazionali vincolanti.',
+    'Ricalibra la sovranità verso un\'autorità centralizzata se la distribuzione egualitaria richiede quote nazionali vincolanti.',
   GRAFT_GEO_ECL_03:
-    'Corregge Ecologia verso Utilità Umana quando le soluzioni climatiche si affidano a megaprogetti unilaterali di geoingegneria.',
+    'Ecologia diventa Utilità Umana quando le soluzioni climatiche si basano su megaprogetti unilaterali di geoingegneria.',
   GRAFT_REST_JUS_04:
-    'Corregge Giustizia verso Deterrenza Retributiva quando la retorica riparativa accetta comunque la detenzione preventiva a tempo indeterminato.',
+    'Giustizia si sposta verso Deterrenza Retributiva. La retorica riparativa ammette la detenzione preventiva a tempo indeterminato.',
   GRAFT_CUL_SOV_05:
-    'Sposta Sovranità verso Autorità Centralizzata quando la tutela culturale richiede assimilazione imposta dallo Stato.',
+    'La tutela culturale richiede a volte l\'assimilazione imposta dallo Stato. Sovranità si sposta verso Autorità Centralizzata.',
 };
 
 export const MODE_IT: Record<TestMode, { description: string; epistemicTarget: string }> = {
   bodhi: {
     description:
-      'Albero mirato da 18 nodi che mappa i tuoi assiomi di base e verifica subito le tensioni principali.',
+      'Albero mirato con 18 nodi, mappa i tuoi assiomi di base, verifica subito le tensioni principali.',
     epistemicTarget: 'Radici fondamentali e primi innesti',
   },
   irminsul: {
     description:
-      'Esplorazione bilanciata da 30 nodi che segue le premesse scelte lungo rami tematici più profondi.',
+      'Esplorazione bilanciata da 30 nodi, che segue le premesse scelte lungo rami tematici più profondi.',
     epistemicTarget: 'Rami tematici e coerenza',
   },
   yggdrasil: {
     description:
-      'Diagnosi completa da 48 nodi con casi limite di terzo livello e innesti retroattivi continui.',
+      'Completa diagnosi da 48 nodi. Casi limite di terzo livello e innesti retroattivi sono continui.',
     epistemicTarget: 'Chioma completa e innesti profondi',
   },
 };

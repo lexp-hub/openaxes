@@ -21,28 +21,28 @@ export const AXIS_COLORS: Record<AxisName, string> = {
  */
 export const AXIS_PLAIN_GUIDE: Record<AxisName, { en: string; it: string }> = {
   Sovereignty: {
-    en: 'Who makes the final rules: a central national government or local communities and regions?',
-    it: 'Chi decide le regole finali: uno Stato centrale forte oppure comunità locali e regioni?',
+    en: 'Central national government or local communities - who sets the rules? Local regions are also part of this decision.',
+    it: 'Chi decide le regole finali: uno Stato centrale forte o le comunità locali e le regioni?',
   },
   Economy: {
-    en: 'How we share land, work, and wealth: public/cooperative ownership or private markets and prices?',
-    it: 'Come si organizza il lavoro e la ricchezza: proprietà comune/cooperativa oppure mercato privato?',
+    en: 'We share land, work, and wealth in two ways: public or cooperative ownership, or private markets with prices.',
+    it: 'Il lavoro e la ricchezza: si organizzano con proprietà comune o cooperativa, oppure attraverso il mercato privato?',
   },
   Culture: {
-    en: 'How society handles identity and values: keeping shared traditions or opening to diverse new norms?',
-    it: 'Come si vive l’identità e i valori: tutelare le tradizioni comuni o favorire pluralismo e cambiamento?',
+    en: 'Society handles identity and values. It keeps shared traditions or opens to diverse new norms.',
+    it: 'Vivere l\'identità e i valori significa tutelare le tradizioni comuni o favorire pluralismo e cambiamento.',
   },
   Progress: {
-    en: 'How fast we adopt big technologies (AI, biotech, energy): slow down for safety or push ahead?',
-    it: 'Con che ritmo adottare nuove tecnologie (IA, bioetica, energia): prudenza oppure spinta rapida?',
+    en: 'We adopt big technologies like AI, biotech, and energy at different speeds. Slow down for safety or push ahead?',
+    it: 'Adottare nuove tecnologie come l\'IA, la bioetica e l\'energia: bisogna procedere con prudenza o spingere per una rapida implementazione?',
   },
   Ecology: {
-    en: 'How we treat nature: protect planetary limits first or prioritize industrial growth and output?',
-    it: 'Come trattare la natura: rispettare prima i limiti ecologici o dare priorità a crescita e produzione?',
+    en: 'We treat nature one of two ways. Protect planetary limits first. Or prioritize industrial growth and output.',
+    it: 'Trattare la natura significa scegliere: rispettare i limiti ecologici o dare la priorità a crescita e produzione.',
   },
   Justice: {
-    en: 'How society responds to crime and harm: strict deterrence/punishment or repair and reintegration?',
-    it: 'Come reagire a un reato o a un danno: punizione e deterrenza oppure mediazione e riparazione?',
+    en: 'Society responds to crime and harm in two ways. Strict deterrence and punishment is one approach. Or it tries to repair and reintegrate.',
+    it: 'Reagire a un reato o un danno. Punizione e deterrenza sono opzioni, ma anche mediazione e riparazione.',
   },
 };
 

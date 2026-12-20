@@ -4,7 +4,7 @@
     "name": "Sovereignty",
     "negative_pole": "Centralized Authority",
     "positive_pole": "Distributed Autonomy",
-    "description": "Where should final decision-making power live—in a unified national state or across federated local communities and voluntary associations?",
+    "description": "Final decision-making power: in a unified national state or spread across local communities and voluntary associations?",
     "theoretical_anchors": [
       "Hobbes, T. (1651). Leviathan.",
       "Ostrom, E. (1990). Governing the Commons.",
@@ -16,7 +16,7 @@
     "name": "Economy",
     "negative_pole": "Collective Commons",
     "positive_pole": "Open Markets",
-    "description": "How should society coordinate land, work, and capital—through public planning and shared ownership, or private property and market prices?",
+    "description": "Society needs to coordinate land, work, and capital. It can do this through public planning and shared ownership or private property and market prices.",
     "theoretical_anchors": [
       "Hayek, F. A. (1945). The Use of Knowledge in Society.",
       "Lange, O. (1936). On the Economic Theory of Socialism.",
@@ -28,7 +28,7 @@
     "name": "Culture",
     "negative_pole": "Inherited Tradition",
     "positive_pole": "Emancipatory Pluralism",
-    "description": "Should institutions preserve long-standing social norms and shared identity, or prioritize self-authored identity and fluid social roles?",
+    "description": "Institutions face a choice. Preserve long-standing social norms and shared identity or prioritize self-authored identity. They must also consider fluid social roles.",
     "theoretical_anchors": [
       "Burke, E. (1790). Reflections on the Revolution in France.",
       "Mill, J. S. (1859). On Liberty.",
@@ -40,7 +40,7 @@
     "name": "Progress",
     "negative_pole": "Precautionary Restraint",
     "positive_pole": "Technological Acceleration",
-    "description": "When frontier science, AI, or biotechnology disrupt society, should we slow down to verify safety or push ahead to solve scarcity?",
+    "description": "Frontier science, AI, or biotechnology disrupts society. We need to verify safety. But can we afford to slow down when we're trying to solve scarcity?",
     "theoretical_anchors": [
       "Jonas, H. (1979). The Imperative of Responsibility.",
       "Bostrom, N. (2014). Superintelligence.",
@@ -52,7 +52,7 @@
     "name": "Ecology",
     "negative_pole": "Human Utility",
     "positive_pole": "Ecological Limits",
-    "description": "Should nature be managed primarily as a resource for human prosperity, or treated as a living boundary that limits industrial growth?",
+    "description": "Nature is a resource for human prosperity. But it's also a living boundary that limits industrial growth.",
     "theoretical_anchors": [
       "Naess, A. (1973). The Shallow and the Deep, Long-Range Ecology Movement.",
       "Bookchin, M. (1982). The Ecology of Freedom.",
@@ -64,7 +64,7 @@
     "name": "Justice",
     "negative_pole": "Retributive Deterrence",
     "positive_pole": "Restorative Repair",
-    "description": "What is the purpose of justice after harm—proportional punishment and deterrence, or mediation, repair, and addressing root causes?",
+    "description": "What's the purpose of justice after harm? It's about proportional punishment and deterrence. Or is it mediation, repair, and addressing root causes?",
     "theoretical_anchors": [
       "Kant, I. (1797). The Metaphysics of Morals.",
       "Foucault, M. (1975). Discipline and Punish.",

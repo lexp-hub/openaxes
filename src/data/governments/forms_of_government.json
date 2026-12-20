@@ -5,15 +5,22 @@
     "name_it": "Democrazia Diretta Confederale",
     "category_en": "Participatory",
     "category_it": "Partecipativa",
-    "summary_en": "Bottom-up federated assemblies where sovereign authority stays with local communes and delegates carry imperative, revocable mandates.",
-    "summary_it": "Assemblee federate dal basso in cui la sovranità resta nei comuni locali e i delegati esercitano mandati imperativi e revocabili.",
+    "summary_en": "Sovereign authority stays with local communes. Delegates in bottom-up federated assemblies carry imperative, revocable mandates.",
+    "summary_it": "Assemblee federate dal basso, con sovranità che resta nei comuni locali. I delegati hanno mandati imperativi e revocabili.",
     "institutions_en": "Neighborhood assemblies, recallable municipal councils, and rotating confederal coordination committees.",
     "institutions_it": "Assemblee di quartiere, consigli municipali revocabili e comitati confederali di coordinamento a rotazione.",
     "checks_en": "Immediate recall, mandatory rotation of offices, and strict subsidiarity vetoes against higher-tier overreach.",
     "checks_it": "Revoca immediata, rotazione obbligatoria degli incarichi e veto di sussidiarietà contro ingerenze superiori.",
     "examples_en": "Swiss Landsgemeinde tradition, Democratic Confederalism (Rojava), historic municipal leagues.",
     "examples_it": "Tradizione delle Landsgemeinde svizzere, Confederalismo Democratico (Rojava), leghe municipali storiche.",
-    "vector": { "Sovereignty": 82, "Economy": -68, "Culture": 60, "Progress": 20, "Ecology": 58, "Justice": 72 }
+    "vector": {
+      "Sovereignty": 82,
+      "Economy": -68,
+      "Culture": 60,
+      "Progress": 20,
+      "Ecology": 58,
+      "Justice": 72
+    }
   },
   {
     "id": "parliamentary_welfare",
@@ -21,15 +28,22 @@
     "name_it": "Repubblica Parlamentare Socialdemocratica",
     "category_en": "Constitutional",
     "category_it": "Costituzionale",
-    "summary_en": "Proportional parliamentary representation paired with universal public welfare, strong labor bargaining, and regulated markets.",
-    "summary_it": "Rappresentanza parlamentare proporzionale unita a welfare universalistico, contrattazione collettiva e mercati regolati.",
+    "summary_en": "Proportional parliamentary representation pairs with universal public welfare. Strong labor bargaining and regulated markets are part of this system.",
+    "summary_it": "Proportional parliamentary representation is tied to universal welfare. There's collective bargaining and regulated markets too.",
     "institutions_en": "Proportional legislature, coalition cabinet, independent judiciary, and tripartite labor-business councils.",
     "institutions_it": "Parlamento proporzionale, governo di coalizione, magistratura indipendente e tavoli tripartiti lavoro-imprese.",
     "checks_en": "Constitutional court review, coalition consensus requirements, free press, and strong statutory labor protections.",
     "checks_it": "Corte costituzionale, necessità di consenso di coalizione, stampa libera e tutele statutarie del lavoro.",
     "examples_en": "Sweden, Denmark, Norway, post-war Western European social democracies.",
     "examples_it": "Svezia, Danimarca, Norvegia, socialdemocrazie europee del secondo dopoguerra.",
-    "vector": { "Sovereignty": -28, "Economy": -46, "Culture": 62, "Progress": 38, "Ecology": 48, "Justice": 46 }
+    "vector": {
+      "Sovereignty": -28,
+      "Economy": -46,
+      "Culture": 62,
+      "Progress": 38,
+      "Ecology": 48,
+      "Justice": 46
+    }
   },
   {
     "id": "federal_consensus",
@@ -37,15 +51,22 @@
     "name_it": "Repubblica Federale Consensuale",
     "category_en": "Federal",
     "category_it": "Federale",
-    "summary_en": "Power-sharing federation combining autonomous cantons, a collegiate executive, and frequent binding citizen referenda.",
-    "summary_it": "Federazione a condivisione del potere che unisce cantoni autonomi, esecutivo collegiale e referendum vincolanti.",
+    "summary_en": "A power-sharing federation has autonomous cantons. It combines these with a collegiate executive and frequent binding citizen referenda.",
+    "summary_it": "Federazione a condivisione del potere, unisce cantoni autonomi, esecutivo collegiale e referendum vincolanti.",
     "institutions_en": "Bicameral federal assembly (citizens and states), multi-party directorial council, and popular initiative ballots.",
     "institutions_it": "Assemblea federale bicamerale (cittadini e cantoni), consiglio direttoriale multipartitico e iniziative popolari.",
     "checks_en": "Double majority (popular and cantonal) for constitutional change, fiscal federalism, and mandatory coalition power-sharing.",
     "checks_it": "Doppia maggioranza (popolare e cantonale) per le riforme costituzionali, federalismo fiscale e governo collegiale.",
     "examples_en": "Swiss Confederation, historic federal compacts, modern consociational democracies.",
     "examples_it": "Confederazione Svizzera, patti federali storici, moderne democrazie consociative.",
-    "vector": { "Sovereignty": 52, "Economy": 32, "Culture": -5, "Progress": 15, "Ecology": 22, "Justice": 12 }
+    "vector": {
+      "Sovereignty": 52,
+      "Economy": 32,
+      "Culture": -5,
+      "Progress": 15,
+      "Ecology": 22,
+      "Justice": 12
+    }
   },
   {
     "id": "constitutional_liberal",
@@ -53,15 +74,22 @@
     "name_it": "Repubblica Costituzionale Liberale",
     "category_en": "Constitutional",
     "category_it": "Costituzionale",
-    "summary_en": "Rule-of-law republic anchored in individual rights, separation of powers, competitive pluralism, and a protected private sphere.",
-    "summary_it": "Repubblica di diritto fondata su diritti individuali, separazione dei poteri, pluralismo competitivo e sfera privata tutelata.",
+    "summary_en": "A rule-of-law republic is anchored in individual rights. It's based on separation of powers and competitive pluralism with a protected private sphere.",
+    "summary_it": "Repubblica di diritto fondata su diritti individuali. La separazione dei poteri e il pluralismo competitivo la caratterizzano. La sfera privata è tutelata.",
     "institutions_en": "Independent executive, legislative, and judicial branches governed by an entrenched bill of rights.",
     "institutions_it": "Esecutivo, legislativo e giudiziario indipendenti vincolati a una carta dei diritti fondamentale.",
     "checks_en": "Judicial review, supermajority constitutional amendments, free speech guarantees, and periodic competitive elections.",
     "checks_it": "Controllo di costituzionalità, maggioranze qualificate per le riforme, libertà di parola ed elezioni competitive.",
     "examples_en": "Classical US constitutional design, post-war constitutional republics, Netherlands.",
     "examples_it": "Modello costituzionale classico, repubbliche costituzionali moderne, Paesi Bassi.",
-    "vector": { "Sovereignty": 18, "Economy": 58, "Culture": 38, "Progress": 28, "Ecology": -15, "Justice": -10 }
+    "vector": {
+      "Sovereignty": 18,
+      "Economy": 58,
+      "Culture": 38,
+      "Progress": 28,
+      "Ecology": -15,
+      "Justice": -10
+    }
   },
   {
     "id": "ordoliberal_social_market",
@@ -69,15 +97,22 @@
     "name_it": "Stato Costituzionale Ordoliberale",
     "category_en": "Constitutional",
     "category_it": "Costituzionale",
-    "summary_en": "Strong, rule-bound state that enforces open competition, breaks private monopolies, and guarantees monetary stability without central planning.",
-    "summary_it": "Stato forte ma vincolato alle regole che tutela la concorrenza aperta, combatte i monopoli e garantisce stabilità monetaria.",
+    "summary_en": "A strong state enforces rules. It breaks private monopolies and guarantees monetary stability without central planning, keeping competition open.",
+    "summary_it": "Lo stato è forte, ma rispetta regole che tutelano la concorrenza aperta. Combatte i monopoli e garantisce stabilità monetaria.",
     "institutions_en": "Independent central bank, robust antitrust authority, parliamentary framework law, and decentralized regional states.",
     "institutions_it": "Banca centrale indipendente, autorità antitrust robusta, legge quadro parlamentare e Länder decentralizzati.",
     "checks_en": "Balanced-budget rules, strict anti-cartel enforcement, and constitutional prohibition of discretionary state favors.",
     "checks_it": "Regole di bilancio, severa disciplina anti-cartello e divieto costituzionale di privilegi discrezionali.",
     "examples_en": "Post-war West Germany (Freiburg School), EU single-market constitutionalism.",
     "examples_it": "Germania Ovest del dopoguerra (Scuola di Friburgo), costituzionalismo del mercato unico europeo.",
-    "vector": { "Sovereignty": -30, "Economy": 48, "Culture": -18, "Progress": -8, "Ecology": 12, "Justice": -32 }
+    "vector": {
+      "Sovereignty": -30,
+      "Economy": 48,
+      "Culture": -18,
+      "Progress": -8,
+      "Ecology": 12,
+      "Justice": -32
+    }
   },
   {
     "id": "minarchist_republic",
@@ -85,15 +120,22 @@
     "name_it": "Repubblica Minarchica Costituzionale",
     "category_en": "Constitutional",
     "category_it": "Costituzionale",
-    "summary_en": "Strictly limited night-watchman state restricted to courts, contract enforcement, and basic defense, leaving welfare and industry to civil society.",
-    "summary_it": "Stato minimo limitato a tribunali, tutela dei contratti e difesa essenziale, lasciando welfare e produzione alla società civile.",
+    "summary_en": "A night-watchman state is strictly limited. It handles courts and contract enforcement, plus basic defense. Civil society takes care of welfare and industry.",
+    "summary_it": "Stato minimo, limitato a tribunali, tutela dei contratti e difesa essenziale. Lascia welfare e produzione alla società civile.",
     "institutions_en": "Enumerated-powers constitution, minimal judiciary and defense charter, and local voluntary civic associations.",
     "institutions_it": "Costituzione a poteri enumerati, magistratura e difesa essenziali, associazioni civiche volontarie locali.",
     "checks_en": "Hard constitutional caps on taxation and legislation, jury nullification, and sovereign citizen exit rights.",
     "checks_it": "Limiti costituzionali rigidi a tassazione e leggi, giurie popolari e diritti di recesso civico.",
     "examples_en": "19th-century classical liberal ideal, Nozickian night-watchman theory.",
     "examples_it": "Ideale liberale classico dell'Ottocento, teoria dello Stato minimo di Nozick.",
-    "vector": { "Sovereignty": 68, "Economy": 84, "Culture": 18, "Progress": 52, "Ecology": -45, "Justice": -22 }
+    "vector": {
+      "Sovereignty": 68,
+      "Economy": 84,
+      "Culture": 18,
+      "Progress": 52,
+      "Ecology": -45,
+      "Justice": -22
+    }
   },
   {
     "id": "polycentric_voluntary",
@@ -101,15 +143,22 @@
     "name_it": "Confederazione Policentrica Volontaria",
     "category_en": "Polycentric",
     "category_it": "Policentrica",
-    "summary_en": "No territorial state monopoly: overlapping voluntary communities, private or mutual arbitrators, and opt-in legal jurisdictions compete peacefully.",
-    "summary_it": "Nessun monopolio territoriale statale: comunità volontarie sovrapposte, arbitri mutui o privati e giurisdizioni ad adesione libera.",
+    "summary_en": "No territorial state monopoly exists. Overlapping voluntary communities, private or mutual arbitrators, and opt-in legal jurisdictions all compete peacefully.",
+    "summary_it": "No state territorial monopoly. Communities overlap voluntarily, with mutual or private arbiters and free-admission jurisdictions.",
     "institutions_en": "Competing arbitration agencies, mutual-aid societies, contract-based covenants, and federated dispute resolution.",
     "institutions_it": "Agenzie arbitrali concorrenti, società di mutuo soccorso, patti contrattuali e risoluzione federata delle dispute.",
     "checks_en": "Free exit, reputational accountability, and structural inability to levy non-consensual coercive taxation.",
     "checks_it": "Libertà di recesso, responsabilità reputazionale e assenza strutturale di prelievo fiscale coercitivo.",
     "examples_en": "Medieval Icelandic Commonwealth (Althing), medieval merchant law (Lex Mercatoria), theoretical market anarchism.",
     "examples_it": "Commonwealth islandese medievale (Althing), diritto mercantile medievale (Lex Mercatoria), anarco-capitalismo e mutualismo teorici.",
-    "vector": { "Sovereignty": 94, "Economy": 76, "Culture": 22, "Progress": 64, "Ecology": -30, "Justice": 15 }
+    "vector": {
+      "Sovereignty": 94,
+      "Economy": 76,
+      "Culture": 22,
+      "Progress": 64,
+      "Ecology": -30,
+      "Justice": 15
+    }
   },
   {
     "id": "council_syndicalist",
@@ -117,15 +166,22 @@
     "name_it": "Repubblica Federata dei Consigli Operai",
     "category_en": "Participatory",
     "category_it": "Partecipativa",
-    "summary_en": "Economic democracy organized through federated workplace and consumer councils coordinating production without private capital ownership.",
-    "summary_it": "Democrazia economica organizzata in consigli federati di lavoratori e consumatori che coordinano la produzione senza capitale privato.",
+    "summary_en": "Economic democracy runs through federated workplace councils. These councils, along with consumer ones, coordinate production without private capital owning it.",
+    "summary_it": "La democrazia economica si organizza in consigli federati. Lavoratori e consumatori coordinano la produzione senza capitale privato.",
     "institutions_en": "Workplace assemblies, industry-wide syndicates, and consumer councils linked by tiered delegate congresses.",
     "institutions_it": "Assemblee di fabbrica/ufficio, sindacati di settore e consigli dei consumatori collegati in congressi di delegati.",
     "checks_en": "Recallable delegates, transparent open-book accounting, and dual representation of producers and local communities.",
     "checks_it": "Delegati revocabili, contabilità pubblica trasparente e doppia rappresentanza tra produttori e comunità locali.",
     "examples_en": "1936 Barcelona collectives, early guild socialist theory, federated cooperative networks.",
     "examples_it": "Collettivi di Barcellona del 1936, socialismo corporativo/sindacalista, reti cooperative federate.",
-    "vector": { "Sovereignty": 58, "Economy": -86, "Culture": 55, "Progress": 30, "Ecology": 32, "Justice": 58 }
+    "vector": {
+      "Sovereignty": 58,
+      "Economy": -86,
+      "Culture": 55,
+      "Progress": 30,
+      "Ecology": 32,
+      "Justice": 58
+    }
   },
   {
     "id": "unitary_dirigiste",
@@ -133,15 +189,22 @@
     "name_it": "Repubblica Unitaria Dirigista",
     "category_en": "Dirigiste",
     "category_it": "Dirigista",
-    "summary_en": "Strong unitary state directing strategic industry, national infrastructure, and social cohesion through unified sovereign law.",
-    "summary_it": "Stato unitario forte che orienta industria strategica, infrastrutture nazionali e coesione sociale tramite una legge sovrana unica.",
+    "summary_en": "A strong unitary state directs things. It oversees strategic industry, national infrastructure, and social cohesion through unified sovereign law.",
+    "summary_it": "Uno Stato unitario forte orienta l'industria strategica, le infrastrutture nazionali e la coesione sociale con una legge sovrana unica.",
     "institutions_en": "Centralized executive and national ministries, public industrial holding companies, and unified civil administration.",
     "institutions_it": "Esecutivo centralizzato e ministeri nazionali, holding industriali pubbliche e amministrazione civile unificata.",
     "checks_en": "National parliamentary oversight, administrative courts, and universal civic-republican equality norms.",
     "checks_it": "Controllo parlamentare nazionale, giustizia amministrativa e norme di uguaglianza civico-repubblicana.",
     "examples_en": "Gaullist French Fifth Republic, post-war European industrial states, republican statism.",
     "examples_it": "Quinta Repubblica francese gollista, stati industriali europei del dopoguerra, statalismo repubblicano.",
-    "vector": { "Sovereignty": -76, "Economy": -38, "Culture": -15, "Progress": 48, "Ecology": 5, "Justice": -30 }
+    "vector": {
+      "Sovereignty": -76,
+      "Economy": -38,
+      "Culture": -15,
+      "Progress": 48,
+      "Ecology": 5,
+      "Justice": -30
+    }
   },
   {
     "id": "developmental_technocracy",
@@ -149,15 +212,22 @@
     "name_it": "Repubblica Tecnocratica Sviluppista",
     "category_en": "Dirigiste",
     "category_it": "Dirigista",
-    "summary_en": "Meritocratic, long-horizon administrative state optimizing infrastructure, scientific acceleration, and public order over partisan gridlock.",
-    "summary_it": "Stato amministrativo meritocratico a lungo orizzonte che ottimizza infrastrutture, accelerazione scientifica e ordine pubblico.",
+    "summary_en": "Administrative state is meritocratic. It optimizes infrastructure, scientific acceleration, and public order over partisan gridlock with a long horizon.",
+    "summary_it": "Uno Stato amministrativo meritocratico guarda lontano. Ottimizza infrastrutture, accelera la scienza, mantiene l'ordine pubblico.",
     "institutions_en": "Independent planning commissions, technocratic civil service, sovereign wealth funds, and strategic R&D agencies.",
     "institutions_it": "Commissioni indipendenti di pianificazione, alta dirigenza meritocratica, fondi sovrani e agenzie R&D strategiche.",
     "checks_en": "Performance auditing, anti-corruption bureaus, measurable KPIs, and long-term fiscal trusteeship.",
     "checks_it": "Audit indipendenti sulle prestazioni, agenzie anticorruzione, indicatori misurabili e disciplina fiscale.",
     "examples_en": "Singapore administrative model, East Asian developmental states, Saint-Simonian planning.",
     "examples_it": "Modello amministrativo di Singapore, stati sviluppisti dell'Asia orientale, pianificazione sansimoniana.",
-    "vector": { "Sovereignty": -78, "Economy": 30, "Culture": -28, "Progress": 82, "Ecology": -25, "Justice": -68 }
+    "vector": {
+      "Sovereignty": -78,
+      "Economy": 30,
+      "Culture": -28,
+      "Progress": 82,
+      "Ecology": -25,
+      "Justice": -68
+    }
   },
   {
     "id": "bioregional_commune",
@@ -165,15 +235,22 @@
     "name_it": "Confederazione Ecologica Bioregionale",
     "category_en": "Participatory",
     "category_it": "Partecipativa",
-    "summary_en": "Governance boundaries follow watersheds and ecosystems rather than national borders, prioritizing planetary carrying capacity and steady-state economics.",
-    "summary_it": "I confini istituzionali seguono bacini idrografici ed ecosistemi anziché frontiere nazionali, privilegiando capacità di carico e stato stazionario.",
+    "summary_en": "Governance boundaries follow watersheds. They prioritize planetary carrying capacity and ecosystems over national borders, using steady-state economics.",
+    "summary_it": "I confini istituzionali seguono bacini idrografici. Ed ecosistemi, not frontiere nazionali. They prioritize capacità di carico and stato stazionario.",
     "institutions_en": "Watershed councils, ecological citizen juries, commons land trusts, and low-throughput regional exchange networks.",
     "institutions_it": "Consigli di bacino, giurie civiche ecologiche, trust fondiari comunitari e reti regionali a basso impatto.",
     "checks_en": "Binding ecological ceilings, legal rights of nature, intergenerational trustee veto, and local stewardship.",
     "checks_it": "Limiti ecologici vincolanti, diritti giuridici della natura, veto dei tutori intergenerazionali e cura locale.",
     "examples_en": "Cascadia bioregionalism, constitutional rights-of-nature frameworks, degrowth commons theory.",
     "examples_it": "Bioregionalismo della Cascadia, costituzioni con diritti della natura, teoria della decrescita conviviale.",
-    "vector": { "Sovereignty": 62, "Economy": -72, "Culture": 48, "Progress": -52, "Ecology": 94, "Justice": 56 }
+    "vector": {
+      "Sovereignty": 62,
+      "Economy": -72,
+      "Culture": 48,
+      "Progress": -52,
+      "Ecology": 94,
+      "Justice": 56
+    }
   },
   {
     "id": "communitarian_commonwealth",
@@ -181,15 +258,22 @@
     "name_it": "Comunità Costituzionale Tradizionale",
     "category_en": "Traditional",
     "category_it": "Tradizionale",
-    "summary_en": "Subsidiarist republic rooted in enduring family, parish, guild, and regional traditions balanced by prudent constitutional stewardship.",
-    "summary_it": "Repubblica sussidiaria radicata in famiglia, comunità locali, corpi intermedi e tradizioni regionali guidate da prudenza costituzionale.",
+    "summary_en": "A subsidiarist republic has roots in family. It's also grounded in parish, guild, and regional traditions, balanced by prudent constitutional stewardship.",
+    "summary_it": "Repubblica sussidiaria radicata in famiglia. Guidata da prudenza costituzionale, si fonda su comunità locali, corpi intermedi e tradizioni regionali.",
     "institutions_en": "Intermediate civil bodies, bicameral heritage chamber, municipal councils, and charter protection for local customs.",
     "institutions_it": "Corpi intermedi civili, camera alta di continuità storica, consigli municipali e tutela delle consuetudini locali.",
     "checks_en": "Subsidiarity, intergenerational stewardship norms, customary common law, and limits on central bureaucratic uniformity.",
     "checks_it": "Sussidiarietà, tutela intergenerazionale, diritto consuetudinario e limiti all'uniformità burocratica centrale.",
     "examples_en": "Burkean constitutionalism, distributist guild models, historic Alpine and Mediterranean city-states.",
     "examples_it": "Costituzionalismo burkeano, modelli distributisti, repubbliche alpine e cittadine storiche.",
-    "vector": { "Sovereignty": 22, "Economy": 10, "Culture": -78, "Progress": -55, "Ecology": 38, "Justice": -42 }
+    "vector": {
+      "Sovereignty": 22,
+      "Economy": 10,
+      "Culture": -78,
+      "Progress": -55,
+      "Ecology": 38,
+      "Justice": -42
+    }
   },
   {
     "id": "sortition_assembly",
@@ -197,15 +281,22 @@
     "name_it": "Democrazia a Sorteggio e Assemblee Civiche",
     "category_en": "Participatory",
     "category_it": "Partecipativa",
-    "summary_en": "Legislative chambers selected by stratified random lottery rather than partisan campaigns, advised by rotating expert panels.",
-    "summary_it": "Camere legislative selezionate tramite sorteggio stratificato anziché campagne elettorali di partito.",
+    "summary_en": "Legislative chambers get picked by stratified random lottery. They're advised by rotating expert panels, not partisan campaigns.",
+    "summary_it": "Legislative cameras get selected through stratified drawing. No party election campaigns are used.",
     "institutions_en": "Allotted citizens' chamber, independent facilitator secretariat, and issue-specific deliberative juries.",
     "institutions_it": "Camera civica estratta a sorte, segretariato neutrale e giurie deliberative tematiche.",
     "checks_en": "Statistical representativeness, mandatory short rotation, and transparent public transcripts.",
     "checks_it": "Rappresentatività statistica, rotazione breve obbligatoria e verbali pubblici trasparenti.",
     "examples_en": "Classical Athenian Boule, Irish Citizens' Assembly, French Climate Convention.",
     "examples_it": "Boulé ateniese, Assemblea Civica Irlandese, Convenzione Francese per il Clima.",
-    "vector": { "Sovereignty": 64, "Economy": -30, "Culture": 56, "Progress": 35, "Ecology": 52, "Justice": 58 }
+    "vector": {
+      "Sovereignty": 64,
+      "Economy": -30,
+      "Culture": 56,
+      "Progress": 35,
+      "Ecology": 52,
+      "Justice": 58
+    }
   },
   {
     "id": "liquid_digital",
@@ -213,15 +304,22 @@
     "name_it": "Democrazia Liquida Delegativa",
     "category_en": "Participatory",
     "category_it": "Partecipativa",
-    "summary_en": "Citizens vote directly on laws via open-source verifiable platforms or delegate their vote dynamically by topic to trusted peers.",
-    "summary_it": "I cittadini votano direttamente su piattaforme open-source o delegano il voto per singola materia con revoca istantanea.",
+    "summary_en": "Citizens vote on laws directly. They use open-source verifiable platforms or delegate their vote to trusted peers by topic.",
+    "summary_it": "I cittadini votano direttamente su piattaforme open-source. Oppure delegano il voto per singola materia, con la possibilità di revoca istantanea.",
     "institutions_en": "Cryptographically auditable ballot ledger, transitive delegation engine, and open policy repositories.",
     "institutions_it": "Registro di voto verificabile, delega transitiva revocabile e proposte legislative aperte.",
     "checks_en": "Instant revocation of delegated votes, open-source audit trails, and minority petition thresholds.",
     "checks_it": "Revoca istantanea della delega, codice aperto e soglie di iniziativa per le minoranze.",
     "examples_en": "LiquidFeedback experiments, Estonian e-democracy initiatives, Pirate Party internal governance.",
     "examples_it": "Sperimentazioni LiquidFeedback, democrazia digitale estone, governance interna dei Partiti Pirata.",
-    "vector": { "Sovereignty": 70, "Economy": -15, "Culture": 64, "Progress": 82, "Ecology": 35, "Justice": 52 }
+    "vector": {
+      "Sovereignty": 70,
+      "Economy": -15,
+      "Culture": 64,
+      "Progress": 82,
+      "Ecology": 35,
+      "Justice": 52
+    }
   },
   {
     "id": "constitutional_monarchy",
@@ -229,15 +327,22 @@
     "name_it": "Monarchia Costituzionale Parlamentare",
     "category_en": "Constitutional",
     "category_it": "Costituzionale",
-    "summary_en": "Elected parliamentary cabinet holds executive power beneath a symbolic, non-partisan head of state providing historical continuity.",
-    "summary_it": "Governo parlamentare eletto affiancato da un capo di Stato simbolico che incarna stabilità e continuità storica.",
+    "summary_en": "A parliamentary cabinet has executive power. It operates under a head of state who serves as a symbolic figure, providing historical continuity without party affiliation.",
+    "summary_it": "Un governo parlamentare eletto ha accanto un capo di Stato con ruolo simbolico, che incarna stabilità e continuità storica.",
     "institutions_en": "Sovereign parliament, prime minister and cabinet, independent judiciary, and ceremonial crown.",
     "institutions_it": "Parlamento sovrano, primo ministro e gabinetto, magistratura indipendente e corona cerimoniale.",
     "checks_en": "Parliamentary confidence votes, entrenched constitutional conventions, and strict royal neutrality.",
     "checks_it": "Voto di fiducia parlamentare, convenzioni costituzionali e neutralità assoluta della corona.",
     "examples_en": "Norway, Denmark, Sweden, Netherlands, Spain, Japan.",
     "examples_it": "Norvegia, Danimarca, Svezia, Paesi Bassi, Spagna, Giappone.",
-    "vector": { "Sovereignty": -22, "Economy": -5, "Culture": 18, "Progress": 15, "Ecology": 32, "Justice": 28 }
+    "vector": {
+      "Sovereignty": -22,
+      "Economy": -5,
+      "Culture": 18,
+      "Progress": 15,
+      "Ecology": 32,
+      "Justice": 28
+    }
   },
   {
     "id": "presidential_federal",
@@ -245,15 +350,22 @@
     "name_it": "Repubblica Federale Presidenziale",
     "category_en": "Federal",
     "category_it": "Federale",
-    "summary_en": "Directly elected executive separated from a bicameral federal legislature, dividing authority across national and state governments.",
-    "summary_it": "Esecutivo eletto separatamente dal parlamento bicamerale federale, con poteri divisi tra centro e Stati.",
+    "summary_en": "A directly elected executive is separate from the bicameral federal legislature. Authority gets divided across national and state governments.",
+    "summary_it": "Esecutivo eletto separatamente. Il parlamento è bicamerale e federale, con poteri divisi tra centro e Stati.",
     "institutions_en": "Elected presidency, Senate & House, supreme constitutional court, and sovereign state governments.",
     "institutions_it": "Presidenza eletta, Camera e Senato, Corte Suprema e governi statali autonomi.",
     "checks_en": "Executive veto vs. congressional override, impeachment, judicial review, and state sovereignty.",
     "checks_it": "Veto presidenziale, impeachment, controllo costituzionale e autonomia statale.",
     "examples_en": "United States, Brazil, Mexico, Argentina.",
     "examples_it": "Stati Uniti, Brasile, Messico, Argentina.",
-    "vector": { "Sovereignty": 15, "Economy": 55, "Culture": 5, "Progress": 48, "Ecology": -28, "Justice": -35 }
+    "vector": {
+      "Sovereignty": 15,
+      "Economy": 55,
+      "Culture": 5,
+      "Progress": 48,
+      "Ecology": -28,
+      "Justice": -35
+    }
   },
   {
     "id": "distributist_subsidiary",
@@ -261,15 +373,22 @@
     "name_it": "Repubblica Distributista Sussidiaria",
     "category_en": "Traditional",
     "category_it": "Tradizionale",
-    "summary_en": "Institutional order designed to maximize widespread family, artisan, and cooperative ownership while shrinking both giant trusts and state bureaucracy.",
-    "summary_it": "Ordine istituzionale orientato alla proprietà diffusa tra famiglie, artigiani e cooperative contro grandi monopoli e burocrazia.",
+    "summary_en": "Institutional order maximizes family ownership. It also boosts artisan and cooperative ownership, shrinking giant trusts and state bureaucracy.",
+    "summary_it": "Ordine istituzionale favors widespread property ownership among families, artisans, and cooperatives. It stands against big monopolies and bureaucracy.",
     "institutions_en": "Local guilds, cooperative credit banks, municipal councils, and strict anti-concentration charters.",
     "institutions_it": "Gilde locali, banche di credito cooperativo, consigli comunali e norme anti-concentrazione.",
     "checks_en": "Subsidiarity principle, graduated land/chain limits, and family-scale economic protections.",
     "checks_it": "Principio di sussidiarietà, limiti ai monopoli di catena e tutela della piccola impresa.",
     "examples_en": "Chesterton/Belloc distributism, northern Italian industrial districts, Basque cooperatives.",
     "examples_it": "Distributismo di Chesterton/Belloc, distretti industriali italiani, cooperative basche.",
-    "vector": { "Sovereignty": 54, "Economy": -8, "Culture": -62, "Progress": -45, "Ecology": 46, "Justice": -10 }
+    "vector": {
+      "Sovereignty": 54,
+      "Economy": -8,
+      "Culture": -62,
+      "Progress": -45,
+      "Ecology": 46,
+      "Justice": -10
+    }
   },
   {
     "id": "guild_socialist",
@@ -277,15 +396,22 @@
     "name_it": "Repubblica Socialista delle Gilde",
     "category_en": "Participatory",
     "category_it": "Partecipativa",
-    "summary_en": "Dual democracy pairing consumer-citizen parliaments with autonomous self-governing producer guilds managing industry.",
-    "summary_it": "Democrazia duale che affianca parlamenti dei cittadini-consumatori a gilde autonome di produttori.",
+    "summary_en": "Dual democracy pairs consumer-citizen parliaments with autonomous producer guilds. These guilds manage industry on their own.",
+    "summary_it": "Democrazia duale: accanto ai parlamenti dei cittadini-consumatori, ci sono le gilde autonome dei produttori.",
     "institutions_en": "Industrial guild federations, territorial civic parliament, and joint price-quality arbitration boards.",
     "institutions_it": "Federazioni di gilde produttive, parlamento civico territoriale e comitati paritetici.",
     "checks_en": "Consumer veto over monopolistic pricing, democratic guild elections, and open quality audits.",
     "checks_it": "Veto dei consumatori sui prezzi, elezioni democratiche nelle gilde e verifiche aperte.",
     "examples_en": "G. D. H. Cole's guild socialism, early British industrial democracy proposals.",
     "examples_it": "Socialismo delle gilde di G. D. H. Cole, proposte storiche di democrazia industriale.",
-    "vector": { "Sovereignty": 48, "Economy": -64, "Culture": 42, "Progress": 15, "Ecology": 42, "Justice": 52 }
+    "vector": {
+      "Sovereignty": 48,
+      "Economy": -64,
+      "Culture": 42,
+      "Progress": 15,
+      "Ecology": 42,
+      "Justice": 52
+    }
   },
   {
     "id": "civic_republican",
@@ -293,15 +419,22 @@
     "name_it": "Repubblica Civica a Costituzione Mista",
     "category_en": "Constitutional",
     "category_it": "Costituzionale",
-    "summary_en": "Synthesizes civic virtue, active public deliberation, rule of law, and balanced institutions resisting both oligarchy and populism.",
-    "summary_it": "Sintetizza virtù civica, deliberazione pubblica, Stato di diritto e contrappesi contro oligarchia e populismo.",
+    "summary_en": "Civic virtue matters. Synthesizes active public deliberation, rule of law, and balanced institutions that resist oligarchy and populism.",
+    "summary_it": "Virtù civica is key. It's about deliberazione pubblica, Stato di diritto, and checks on oligarchia and populismo.",
     "institutions_en": "Popular assembly, constitutional senate, rotating executive magistrates, and public tribunes.",
     "institutions_it": "Assemblea popolare, senato costituzionale, magistrati esecutivi a rotazione e tribuni civici.",
     "checks_en": "Mixed representation, anti-domination legal guarantees, and mandatory civic service norms.",
     "checks_it": "Rappresentanza mista, garanzie legali anti-dominio e doveri civici condivisi.",
     "examples_en": "Florentine civic humanism, Roman ideal, Hannah Arendt & Philip Pettit republicanism.",
     "examples_it": "Umanesimo civico fiorentino, ideale romano, repubblicanesimo di Arendt e Pettit.",
-    "vector": { "Sovereignty": 35, "Economy": -10, "Culture": 22, "Progress": 5, "Ecology": 25, "Justice": 28 }
+    "vector": {
+      "Sovereignty": 35,
+      "Economy": -10,
+      "Culture": 22,
+      "Progress": 5,
+      "Ecology": 25,
+      "Justice": 28
+    }
   },
   {
     "id": "charter_polycentric",
@@ -309,15 +442,22 @@
     "name_it": "Città-Statuto e Giurisdizioni Competitive",
     "category_en": "Polycentric",
     "category_it": "Policentrica",
-    "summary_en": "Network of autonomous city-states competing peacefully on governance quality, tax simplicity, infrastructure, and innovation speed.",
-    "summary_it": "Rete di città-Stato autonome in competizione pacifica su qualità istituzionale, fisco semplice e innovazione.",
+    "summary_en": "Autonomous city-states compete. They focus on governance quality, tax simplicity, infrastructure, and innovation speed in a peaceful network.",
+    "summary_it": "Città-Stato autonome formano una rete. Competono in modo pacifico su qualità istituzionale e fisco semplice. Innovazione è anche un fattore.",
     "institutions_en": "City-charter councils, streamlined commercial courts, independent infrastructure trusts, and free migration.",
     "institutions_it": "Consigli di città-statuto, tribunali commerciali snelli, trust infrastrutturali e libera mobilità.",
     "checks_en": "Right of exit ('vote with your feet'), benchmark transparency, and hard fiscal covenants.",
     "checks_it": "Diritto di recesso ('votare coi piedi'), trasparenza comparata e vincoli fiscali.",
     "examples_en": "Hanseatic League, modern Singapore/Dubai/Hong Kong concepts, Paul Romer charter cities.",
     "examples_it": "Lega Anseatica, modelli di città-Stato moderne, proposte di Paul Romer.",
-    "vector": { "Sovereignty": 68, "Economy": 82, "Culture": 22, "Progress": 80, "Ecology": -22, "Justice": -18 }
+    "vector": {
+      "Sovereignty": 68,
+      "Economy": 82,
+      "Culture": 22,
+      "Progress": 80,
+      "Ecology": -22,
+      "Justice": -18
+    }
   },
   {
     "id": "deliberative_federation",
@@ -325,15 +465,22 @@
     "name_it": "Federazione Costituzionale Deliberativa",
     "category_en": "Federal",
     "category_it": "Federale",
-    "summary_en": "Multi-level constitutional democracy grounded in transparent public reason, independent science agencies, and minority rights protection.",
-    "summary_it": "Democrazia costituzionale multilivello fondata su ragione pubblica trasparente, tutela delle minoranze e agenzie indipendenti.",
+    "summary_en": "Constitutional democracy has multiple levels. It's grounded in transparent public reason, independent science agencies, and protection of minority rights.",
+    "summary_it": "Democrazia costituzionale multilivello. Fondata su ragione pubblica trasparente e tutela delle minoranze. Ci sono agenzie indipendenti.",
     "institutions_en": "Federal parliament, deliberative citizens' forums, constitutional court, and supranational treaty councils.",
     "institutions_it": "Parlamento federale, forum deliberativi, corte costituzionale e consigli di trattato.",
     "checks_en": "Public-reason justification standards, freedom of inquiry, and federal subsidiarity.",
     "checks_it": "Obbligo di motivazione pubblica, libertà di ricerca e sussidiarietà federale.",
     "examples_en": "Habermasian EU federalist vision, German-Nordic constitutional convergence.",
     "examples_it": "Visione federalista europea habermasiana, convergenza costituzionale tedesco-nordica.",
-    "vector": { "Sovereignty": -12, "Economy": -26, "Culture": 68, "Progress": 40, "Ecology": 48, "Justice": 58 }
+    "vector": {
+      "Sovereignty": -12,
+      "Economy": -26,
+      "Culture": 68,
+      "Progress": 40,
+      "Ecology": 48,
+      "Justice": 58
+    }
   },
   {
     "id": "sovereign_realist",
@@ -341,15 +488,22 @@
     "name_it": "Repubblica Sovrana Realista",
     "category_en": "Dirigiste",
     "category_it": "Dirigista",
-    "summary_en": "Prioritizes durable territorial sovereignty, national security capacity, strategic industrial self-reliance, and decisive executive leadership.",
-    "summary_it": "Privilegia sovranità territoriale, sicurezza strategica, autonomia industriale e leadership esecutiva decisa.",
+    "summary_en": "Prioritizes durable territorial sovereignty. National security capacity and strategic industrial self-reliance are key. Decisive executive leadership is also a focus.",
+    "summary_it": "Privilegia sovranità territoriale. Sicurezza strategica e autonomia industriale matter too. It's about leadership with decisa esecutiva.",
     "institutions_en": "Strong unitary presidency, national security council, strategic reserve ministries, and sovereign central bank.",
     "institutions_it": "Presidenza forte, consiglio di sicurezza nazionale, ministeri strategici e banca centrale sovrana.",
     "checks_en": "Periodic national plebiscites, constitutional term structures, and strategic accountability audits.",
     "checks_it": "Consultazioni nazionali periodiche, limiti costituzionali e audit strategici.",
     "examples_en": "Hobbesian/Machiavellian statecraft, classic Gaullist and realist national models.",
     "examples_it": "Tradizione realista hobbesiana/machiavelliana, modelli gollisti e nazionali.",
-    "vector": { "Sovereignty": -82, "Economy": 10, "Culture": -52, "Progress": 18, "Ecology": -22, "Justice": -78 }
+    "vector": {
+      "Sovereignty": -82,
+      "Economy": 10,
+      "Culture": -52,
+      "Progress": 18,
+      "Ecology": -22,
+      "Justice": -78
+    }
   },
   {
     "id": "ancom_federation",
@@ -357,15 +511,22 @@
     "name_it": "Federazione Libera Anarco-Comunista",
     "category_en": "Participatory",
     "category_it": "Partecipativa",
-    "summary_en": "Stateless horizontal network of voluntary communes sharing goods freely according to need, coordinated by mutual aid rather than money or command.",
-    "summary_it": "Rete orizzontale senza Stato di comuni volontari basata sul mutuo appoggio e sulla condivisione libera dei bisogni.",
+    "summary_en": "Voluntary communes share goods freely. They're coordinated by mutual aid, not money or command, in a stateless horizontal network.",
+    "summary_it": "Rete orizzontale senza Stato, formata da comuni volontari che si appoggiano a vicenda. Condividono liberamente i bisogni.",
     "institutions_en": "Open neighborhood assemblies, voluntary working groups, gift-network logistics hubs, and rotating delegates.",
     "institutions_it": "Assemblee di quartiere aperte, gruppi volontari, nodi logistici di condivisione e delegati a rotazione.",
     "checks_en": "Free association and exit, zero coercive police monopoly, and strict consensus norms.",
     "checks_it": "Libera associazione e recesso, assenza di monopolio coercitivo e decisioni consensuali.",
     "examples_en": "Kropotkin's mutual aid vision, 1936 Aragon rural collectives.",
     "examples_it": "Visione del mutuo appoggio di Kropotkin, collettivi rurali d'Aragona (1936).",
-    "vector": { "Sovereignty": 94, "Economy": -94, "Culture": 70, "Progress": 15, "Ecology": 66, "Justice": 76 }
+    "vector": {
+      "Sovereignty": 94,
+      "Economy": -94,
+      "Culture": 70,
+      "Progress": 15,
+      "Ecology": 66,
+      "Justice": 76
+    }
   },
   {
     "id": "eco_stewardship",
@@ -373,15 +534,22 @@
     "name_it": "Stato di Custodia Biosferica",
     "category_en": "Dirigiste",
     "category_it": "Dirigista",
-    "summary_en": "Binding ecological constitution placing planetary carrying capacity, carbon budgets, and biodiversity treaties above short-term electoral or corporate growth.",
-    "summary_it": "Costituzione ecologica vincolante che antepone limiti planetari e biodiversità alla crescita elettorale di breve periodo.",
+    "summary_en": "Ecological constitution binds planet's limits. It places planetary carrying capacity, carbon budgets, and biodiversity treaties above short-term electoral or corporate growth.",
+    "summary_it": "Costituzione ecologica vincolante: limiti planetari e biodiversità hanno priorità sulla crescita elettorale a breve termine.",
     "institutions_en": "Independent ecological guardian court, science-based planetary budget council, and national parliament.",
     "institutions_it": "Corte dei garanti ecologici, consiglio scientifico dei limiti planetari e parlamento nazionale.",
     "checks_en": "Intergenerational ecological veto, transparent emissions ledgers, and public citizen review.",
     "checks_it": "Veto ecologico intergenerazionale, bilanci ambientali pubblici e revisione civica.",
     "examples_en": "Bhutanese forest mandate, Earth Trusteeship proposals.",
     "examples_it": "Mandato forestale del Bhutan, proposte di tutela costituzionale della Terra.",
-    "vector": { "Sovereignty": -42, "Economy": -56, "Culture": 22, "Progress": -38, "Ecology": 96, "Justice": 28 }
+    "vector": {
+      "Sovereignty": -42,
+      "Economy": -56,
+      "Culture": 22,
+      "Progress": -38,
+      "Ecology": 96,
+      "Justice": 28
+    }
   },
   {
     "id": "cybernetic_planning",
@@ -389,15 +557,22 @@
     "name_it": "Repubblica a Pianificazione Cibernetica",
     "category_en": "Dirigiste",
     "category_it": "Dirigista",
-    "summary_en": "Real-time decentralized information networks coordinate public production, logistics, and renewable energy without speculative price bubbles.",
-    "summary_it": "Reti informative in tempo reale coordinano produzione pubblica, logistica ed energia senza bolle speculative.",
+    "summary_en": "Decentralized info networks run in real-time. They coordinate public production and logistics, plus renewable energy, without speculative price bubbles.",
+    "summary_it": "Reti informative in tempo reale coordinano produzione pubblica. Logistica ed energia vengono gestite senza bolle speculative.",
     "institutions_en": "Open telemetry planning hubs, federated factory sensors, citizen feedback loops, and democratic priority ballots.",
     "institutions_it": "Centri aperti di pianificazione dati, fabbriche federate, feedback civici e votazioni sulle priorità.",
     "checks_en": "Open-source forecasting algorithms, strict privacy firewalls, and democratic target overrides.",
     "checks_it": "Algoritmi di previsione open-source, garanzie sulla privacy e controllo democratico.",
     "examples_en": "Project Cybersyn (Chile 1971–73), Stafford Beer's Viable System Model.",
     "examples_it": "Progetto Cybersyn (Cile 1971–73), Modello del Sistema Vitale di Stafford Beer.",
-    "vector": { "Sovereignty": -30, "Economy": -82, "Culture": 55, "Progress": 86, "Ecology": 42, "Justice": 30 }
+    "vector": {
+      "Sovereignty": -30,
+      "Economy": -82,
+      "Culture": 55,
+      "Progress": 86,
+      "Ecology": 42,
+      "Justice": 30
+    }
   },
   {
     "id": "merchant_thalassocracy",
@@ -405,15 +580,22 @@
     "name_it": "Talassocrazia Mercantile",
     "category_en": "Polycentric",
     "category_it": "Policentrica",
-    "summary_en": "Open commercial league of trading ports prioritizing free navigation, predictable maritime law, and fiscal competition over territorial empire.",
-    "summary_it": "Lega aperta di porti commerciali fondata su libera navigazione, diritto mercantile prevedibile e concorrenza fiscale.",
+    "summary_en": "Open commercial league of trading ports. It prioritizes free navigation, predictable maritime law, and fiscal competition over territorial empire.",
+    "summary_it": "Lega aperta di porti commerciali. Fondata su libera navigazione e diritto mercantile prevedibile, con concorrenza fiscale.",
     "institutions_en": "Port-city merchant councils, neutral admiralty arbitration courts, and shared trade treaties.",
     "institutions_it": "Consigli cittadini portuali, corti arbitrali marittime neutrali e trattati commerciali.",
     "checks_en": "Mutual treaty exit, balance of rival ports, and non-monopolistic commercial charters.",
     "checks_it": "Recesso dai trattati, equilibrio tra porti rivali e carte commerciali aperte.",
     "examples_en": "Republic of Genoa, Hanseatic League, Dutch Golden Age ports.",
     "examples_it": "Repubblica di Genova, Lega Anseatica, porti olandesi del Seicento.",
-    "vector": { "Sovereignty": 48, "Economy": 80, "Culture": 10, "Progress": 35, "Ecology": -22, "Justice": -24 }
+    "vector": {
+      "Sovereignty": 48,
+      "Economy": 80,
+      "Culture": 10,
+      "Progress": 35,
+      "Ecology": -22,
+      "Justice": -24
+    }
   },
   {
     "id": "ethical_charter",
@@ -421,15 +603,22 @@
     "name_it": "Repubblica a Carta Etica",
     "category_en": "Traditional",
     "category_it": "Tradizionale",
-    "summary_en": "Constitutional order binding legislation to a shared ethical covenant protecting human dignity, obligations to neighbors, and rooted communities.",
-    "summary_it": "Ordine costituzionale che vincola le leggi a un patto etico condiviso fondato su dignità umana, doveri civici e comunità.",
+    "summary_en": "Constitutional order binds legislation to a shared ethical covenant. This covenant protects human dignity and obligations to neighbors in rooted communities.",
+    "summary_it": "Un ordine costituzionale vincola le leggi a un patto etico condiviso. Questo patto si fonda su dignità umana, doveri civici e comunità.",
     "institutions_en": "Civic parliament, ethical review council, municipal solidarity boards, and independent judiciary.",
     "institutions_it": "Parlamento civico, consiglio di revisione etica, consulte solidali municipali e magistratura.",
     "checks_en": "Enumerated duties charter, subsidiarity norms, and strong protections for family/civic associations.",
     "checks_it": "Carta dei doveri fondamentali, sussidiarietà e tutela delle associazioni civiche.",
     "examples_en": "Simone Weil's rooted obligations model, personalist constitutional traditions.",
     "examples_it": "Modello dei doveri di Simone Weil, tradizioni costituzionali personaliste.",
-    "vector": { "Sovereignty": 38, "Economy": -46, "Culture": -28, "Progress": -34, "Ecology": 58, "Justice": 52 }
+    "vector": {
+      "Sovereignty": 38,
+      "Economy": -46,
+      "Culture": -28,
+      "Progress": -34,
+      "Ecology": 58,
+      "Justice": 52
+    }
   },
   {
     "id": "noocracy_epistocracy",
@@ -437,15 +626,22 @@
     "name_it": "Repubblica Epistocratica (Noocrazia)",
     "category_en": "Dirigiste",
     "category_it": "Dirigista",
-    "summary_en": "Combines democratic rights protections with domain-qualified advisory councils and evidence-weighted legislative review for complex technical policy.",
-    "summary_it": "Unisce diritti democratici a consigli qualificati e revisione legislativa basata sulle evidenze per le scelte complesse.",
+    "summary_en": "Combines democratic rights protections with domain-qualified advisory councils. This includes evidence-weighted legislative review for complex technical policy.",
+    "summary_it": "Unisce diritti democratici a consigli qualificati. Revisione legislativa basata sulle evidenze per le scelte complesse.",
     "institutions_en": "Elected assembly paired with an expert review senate, independent statistical offices, and randomized peer audits.",
     "institutions_it": "Assemblea eletta affiancata da un senato di esperti, uffici statistici indipendenti e audit.",
     "checks_en": "Mandatory conflict-of-interest disclosure, open peer replication, and public veto on rights violations.",
     "checks_it": "Trasparenza sui conflitti d'interesse, verifica pubblica dei dati e tutela dei diritti.",
     "examples_en": "Jason Brennan's epistocracy debates, independent central-bank/scientific review bodies.",
     "examples_it": "Dibattito epistocratico contemporaneo, autorità scientifiche e tecniche indipendenti.",
-    "vector": { "Sovereignty": -58, "Economy": 35, "Culture": 18, "Progress": 72, "Ecology": 15, "Justice": -32 }
+    "vector": {
+      "Sovereignty": -58,
+      "Economy": 35,
+      "Culture": 18,
+      "Progress": 72,
+      "Ecology": 15,
+      "Justice": -32
+    }
   },
   {
     "id": "agorist_polycentric",
@@ -453,15 +649,22 @@
     "name_it": "Rete Agorista Policentrica",
     "category_en": "Polycentric",
     "category_it": "Policentrica",
-    "summary_en": "Voluntary peaceful exchange, peer-to-peer cryptography, and decentralized mutual defense replacing state taxation and regulatory monopolies.",
-    "summary_it": "Scambio volontario pacifico, reti crittografiche peer-to-peer e difesa mutua sostituiscono tassazione e monopoli statali.",
+    "summary_en": "Voluntary exchange happens peacefully. Peer-to-peer cryptography and decentralized mutual defense replace state taxation and regulatory monopolies.",
+    "summary_it": "Voluntary peaceful exchange happens. Peer-to-peer cryptographic networks and mutual defense replace taxation and state monopolies.",
     "institutions_en": "Peer-to-peer markets, cryptographic escrow/reputation protocols, and competing private arbitrators.",
     "institutions_it": "Mercati peer-to-peer, protocolli di reputazione crittografica e arbitri privati concorrenti.",
     "checks_en": "Zero compulsory jurisdiction, cryptographic verification, and immediate user exit.",
     "checks_it": "Nessuna giurisdizione obbligatoria, verifica crittografica e recesso immediato.",
     "examples_en": "Samuel Konkin III's agorism, decentralized open-protocol marketplaces.",
     "examples_it": "Agorismo di Samuel Konkin III, reti commerciali decentralizzate open-protocol.",
-    "vector": { "Sovereignty": 96, "Economy": 88, "Culture": 38, "Progress": 78, "Ecology": -18, "Justice": 12 }
+    "vector": {
+      "Sovereignty": 96,
+      "Economy": 88,
+      "Culture": 38,
+      "Progress": 78,
+      "Ecology": -18,
+      "Justice": 12
+    }
   },
   {
     "id": "codetermination_republic",
@@ -469,14 +672,21 @@
     "name_it": "Repubblica Industriale a Codeterminazione",
     "category_en": "Constitutional",
     "category_it": "Costituzionale",
-    "summary_en": "Corporations above a size threshold share half their supervisory board seats with elected employees, uniting market dynamism with workplace voice.",
-    "summary_it": "Le grandi imprese riservano metà del consiglio di sorveglianza ai rappresentanti dei lavoratori, unendo mercato e voce operaia.",
+    "summary_en": "Corporations above a size threshold give half their supervisory board seats to elected employees. This unites market dynamism with workplace voice.",
+    "summary_it": "Le grandi imprese mettono da parte metà del consiglio di sorveglianza per i rappresentanti dei lavoratori. Uniscono così mercato e voce operaia.",
     "institutions_en": "Parliamentary legislature, works councils, sectoral wage boards, and parity supervisory boards.",
     "institutions_it": "Parlamento, consigli di fabbrica/azienda, tavoli salariali di settore e consigli paritetici.",
     "checks_en": "Fiduciary accountability to both labor and capital, transparent annual audits, and antitrust law.",
     "checks_it": "Responsabilità fiduciaria verso lavoro e capitale, bilanci trasparenti e antitrust.",
     "examples_en": "German Mitbestimmung model, Nordic board-level employee representation.",
     "examples_it": "Modello tedesco Mitbestimmung, rappresentanza operaia nordica nei CDA.",
-    "vector": { "Sovereignty": -8, "Economy": -18, "Culture": 36, "Progress": 34, "Ecology": 38, "Justice": 36 }
+    "vector": {
+      "Sovereignty": -8,
+      "Economy": -18,
+      "Culture": 36,
+      "Progress": 34,
+      "Ecology": 38,
+      "Justice": 36
+    }
   }
 ]
