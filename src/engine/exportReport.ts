@@ -1,6 +1,10 @@
+import theoreticalAnchors from '@/data/anchors/theoretical_anchors.json';
 import coreAxes from '@/data/axes/core_axes.json';
 import systemsData from '@/data/countries/systems.json';
+import governmentsData from '@/data/governments/forms_of_government.json';
 import movementsData from '@/data/movements/movements.json';
+import coreValuesData from '@/data/values/core_values.json';
+import subAxesData from '@/data/values/sub_axes.json';
 import {
   AnchorMatch,
   AxisDefinition,
@@ -9,11 +13,23 @@ import {
   RecalibrationEvent,
   ResponseRecord,
   TestMode,
+  TheoreticalAnchor,
 } from '@/engine/dag/types';
 import {
   StructuralTrait,
   computeVectorMatchPct,
 } from '@/engine/math/projection';
+import {
+  CoreValueDef,
+  FormOfGovernment,
+  SubAxisDef,
+  SystemVectorRef,
+  buildIdealCabinet,
+  computeCoreValues,
+  computeFarthestOpposites,
+  computeSubAxes,
+  rankFormsOfGovernment,
+} from '@/engine/math/projectionsExtended';
 import nodesIt from '@/i18n/nodes_it.json';
 import type { Locale } from '@/i18n/useLocale';
 import { AXIS_IT, RECAL_IT } from '@/i18n/translations';
@@ -290,6 +306,100 @@ export function buildFullMarkdownReport(input: FullReportInput): string {
       `${idx + 1}. **[${axisName} · Tier ${resp.tier}]** \`${resp.node_id}\` → *${choiceText}*`
     );
   });
+  lines.push('');
+
+  // Extended NeoAxes-style Dossier Sections
+  const rankedGovs = rankFormsOfGovernment(
+    positions,
+    doubt,
+    governmentsData as FormOfGovernment[]
+  );
+  const topGov = rankedGovs[0];
+  if (topGov) {
+    lines.push(
+      isIt ? '## 7. Forma di Governo Ideale' : '## 7. Ideal Form of Government'
+    );
+    lines.push('');
+    lines.push(
+      `- **${isIt ? topGov.government.name_it : topGov.government.name_en}** (${isIt ? topGov.government.category_it : topGov.government.category_en} — **${Math.round(topGov.fitPct)}%**)`
+    );
+    lines.push(
+      `- **${isIt ? 'Istituzioni' : 'Institutions'}:** ${isIt ? topGov.government.institutions_it : topGov.government.institutions_en}`
+    );
+    lines.push(
+      `- **${isIt ? 'Contrappesi' : 'Checks & Limits'}:** ${isIt ? topGov.government.checks_it : topGov.government.checks_en}`
+    );
+    lines.push(
+      `- **${isIt ? 'Riferimenti' : 'Examples'}:** ${isIt ? topGov.government.examples_it : topGov.government.examples_en}`
+    );
+    lines.push('');
+  }
+
+  const coreValues = computeCoreValues(positions, doubt, coreValuesData as CoreValueDef[]);
+  lines.push(isIt ? '## 8. 10 Valori Fondamentali' : '## 8. 10 Core Values');
+  lines.push('');
+  lines.push(
+    isIt
+      ? '| Valore | Polo Dominante | Percentuale |'
+      : '| Value | Dominant Pole | Share |'
+  );
+  lines.push('| --- | --- | ---: |');
+  for (const cv of coreValues) {
+    const pos = cv.score >= 0;
+    const pct = pos ? cv.pct : 100 - cv.pct;
+    const pole = pos
+      ? isIt ? cv.def.pos_label_it : cv.def.pos_label_en
+      : isIt ? cv.def.neg_label_it : cv.def.neg_label_en;
+    lines.push(`| ${isIt ? cv.def.name_it : cv.def.name_en} | ${pole} | ${pct}% |`);
+  }
+  lines.push('');
+
+  const subAxes = computeSubAxes(positions, doubt, responses, subAxesData as SubAxisDef[]);
+  lines.push(isIt ? '## 9. 12 Sottocategorie Analitiche' : '## 9. 12 Analytical Sub-Axes');
+  lines.push('');
+  lines.push(
+    isIt
+      ? '| Dominio | Sottocategoria | Punteggio |'
+      : '| Domain | Sub-Axis | Score |'
+  );
+  lines.push('| --- | --- | ---: |');
+  for (const sa of subAxes) {
+    lines.push(
+      `| ${sa.def.domain} | ${isIt ? sa.def.name_it : sa.def.name_en} | ${sa.score >= 0 ? '+' : ''}${sa.score.toFixed(0)} |`
+    );
+  }
+  lines.push('');
+
+  const cabinet = buildIdealCabinet(positions, doubt, theoreticalAnchors as TheoreticalAnchor[]);
+  lines.push(
+    isIt ? '## 10. Governo Ideale (5 Ministeri)' : '## 10. Ideal Cabinet (5 Portfolios)'
+  );
+  lines.push('');
+  for (const seat of cabinet) {
+    lines.push(
+      `- **${isIt ? seat.title_it : seat.title_en}:** ${seat.anchor.thinker_name} (${seat.anchor.label}) — **${Math.round(seat.confidenceScore)}%**`
+    );
+  }
+  lines.push('');
+
+  const opposites = computeFarthestOpposites(
+    positions,
+    doubt,
+    theoreticalAnchors as TheoreticalAnchor[],
+    systemsData as SystemVectorRef[]
+  );
+  lines.push(isIt ? '## 11. Poli Opposti' : '## 11. Farthest Opposites');
+  lines.push('');
+  if (opposites.anchor) {
+    lines.push(
+      `- **${isIt ? 'Ideologia più lontana' : 'Farthest Ideology'}:** ${opposites.anchor.anchor.label} (${opposites.anchor.anchor.thinker_name}) — **${opposites.anchorDivergencePct}%**`
+    );
+  }
+  if (opposites.system) {
+    lines.push(
+      `- **${isIt ? 'Sistema più lontano' : 'Farthest System'}:** ${isIt ? opposites.system.entry.name_it : opposites.system.entry.name_en} — **${opposites.systemDivergencePct}%**`
+    );
+  }
   lines.push('');
 
   return lines.join('\n');

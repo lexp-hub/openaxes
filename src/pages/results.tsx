@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import Link from 'next/link';
 import { CompassProjection } from '@/components/canvas/CompassProjection';
 import { ExploreAffinities } from '@/components/canvas/ExploreAffinities';
+import { FullDossierPanel } from '@/components/canvas/FullDossierPanel';
 import { ShareResultCard } from '@/components/canvas/ShareResultCard';
 import { SpiderTopology } from '@/components/canvas/SpiderTopology';
 import { TreeTopology } from '@/components/canvas/TreeTopology';
@@ -227,7 +228,17 @@ export default function ResultsPage() {
         <UncertaintyBoundary positions={positions} doubt={doubt} />
       </div>
 
-      {/* 3. Tabbed Affinities & Comparisons (Thinkers, Countries, Movements, Compare) */}
+      {/* 3. Full NeoAxes-Style Dossier (Gov, 10 Values, 12 Sub-Axes, Cabinet, Opposites) */}
+      <div style={{ marginBottom: '1.5rem' }}>
+        <FullDossierPanel
+          positions={positions}
+          doubt={doubt}
+          responses={responses}
+          rankedAnchors={rankedAnchors}
+        />
+      </div>
+
+      {/* 4. Tabbed Affinities & Comparisons (Thinkers, Countries, Movements, Compare) */}
       <div style={{ marginBottom: '1.5rem' }}>
         <ExploreAffinities
           mode={modeCfg.label}
@@ -237,64 +248,67 @@ export default function ResultsPage() {
         />
       </div>
 
-      {/* 4. Shareable Card + Polar Profile + Revision Grafts */}
-      <div className="oa-grid-2" style={{ alignItems: 'start' }}>
+      {/* 5. Exportable Full Dossier Poster / Compact Card */}
+      <div style={{ marginBottom: '1.5rem' }}>
         <ShareResultCard
           modeLabel={modeCfg.label}
           positions={positions}
           doubt={doubt}
           rankedAnchors={rankedAnchors}
           graftCount={recalibrationEvents.length}
+          responses={responses}
+          recalibrationEvents={recalibrationEvents}
         />
+      </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-          <SpiderTopology positions={positions} doubt={doubt} />
+      {/* 6. Polar Profile + Revision Grafts */}
+      <div className="oa-grid-2" style={{ alignItems: 'start' }}>
+        <SpiderTopology positions={positions} doubt={doubt} />
 
-          <div className="oa-card">
-            <h3 className="oa-serif" style={{ margin: '0 0 0.75rem', fontSize: '22px' }}>
-              {t.grafts}
-            </h3>
-            {recalibrationEvents.length === 0 ? (
-              <p className="oa-muted" style={{ margin: 0, fontSize: '0.9rem' }}>
-                {t.noGrafts}
-              </p>
-            ) : (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                {recalibrationEvents.map((ev) => (
+        <div className="oa-card">
+          <h3 className="oa-serif" style={{ margin: '0 0 0.75rem', fontSize: '22px' }}>
+            {t.grafts}
+          </h3>
+          {recalibrationEvents.length === 0 ? (
+            <p className="oa-muted" style={{ margin: 0, fontSize: '0.9rem' }}>
+              {t.noGrafts}
+            </p>
+          ) : (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+              {recalibrationEvents.map((ev) => (
+                <div
+                  key={ev.rule_id}
+                  style={{
+                    padding: '0.85rem 1rem',
+                    borderRadius: '12px',
+                    background: 'var(--bg-elevated)',
+                    borderLeft: '3px solid var(--accent-crimson)',
+                  }}
+                >
                   <div
-                    key={ev.rule_id}
                     style={{
-                      padding: '0.85rem 1rem',
-                      borderRadius: '12px',
-                      background: 'var(--bg-elevated)',
-                      borderLeft: '3px solid var(--accent-crimson)',
+                      fontSize: '0.84rem',
+                      fontWeight: 700,
+                      color: 'var(--accent-crimson)',
                     }}
                   >
-                    <div
-                      style={{
-                        fontSize: '0.84rem',
-                        fontWeight: 700,
-                        color: 'var(--accent-crimson)',
-                      }}
-                    >
-                      {t.triggeredBy} “{ev.triggered_by_choice}”
-                    </div>
-                    <p style={{ margin: '0.25rem 0', fontSize: '0.88rem' }}>
-                      {locale === 'it' ? RECAL_IT[ev.rule_id] ?? ev.description : ev.description}
-                    </p>
-                    <div className="oa-mono" style={{ fontSize: '0.75rem', color: 'var(--quiet)' }}>
-                      {ev.applied_updates
-                        .map(
-                          (u) =>
-                            `${u.axis}: ${(u.recalibration_factor * 100).toFixed(0)}, +${u.uncertainty_penalty.toFixed(0)}% ${locale === 'it' ? 'dubbio' : 'doubt'}`
-                        )
-                        .join(' | ')}
-                    </div>
+                    {t.triggeredBy} “{ev.triggered_by_choice}”
                   </div>
-                ))}
-              </div>
-            )}
-          </div>
+                  <p style={{ margin: '0.25rem 0', fontSize: '0.88rem' }}>
+                    {locale === 'it' ? RECAL_IT[ev.rule_id] ?? ev.description : ev.description}
+                  </p>
+                  <div className="oa-mono" style={{ fontSize: '0.75rem', color: 'var(--quiet)' }}>
+                    {ev.applied_updates
+                      .map(
+                        (u) =>
+                          `${u.axis}: ${(u.recalibration_factor * 100).toFixed(0)}, +${u.uncertainty_penalty.toFixed(0)}% ${locale === 'it' ? 'dubbio' : 'doubt'}`
+                      )
+                      .join(' | ')}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </Shell>

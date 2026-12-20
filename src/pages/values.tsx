@@ -1,0 +1,323 @@
+import { useState } from 'react';
+import { useRouter } from 'next/router';
+import { Shell } from '@/components/layout/Shell';
+import theoreticalAnchors from '@/data/anchors/theoretical_anchors.json';
+import governmentsData from '@/data/governments/forms_of_government.json';
+import coreValuesData from '@/data/values/core_values.json';
+import decisionTreeData from '@/data/values/decision_tree.json';
+import type { TheoreticalAnchor } from '@/engine/dag/types';
+import {
+  CoreValueDef,
+  FormOfGovernment,
+  computeCoreValues,
+} from '@/engine/math/projectionsExtended';
+import { useOpenAxesStore } from '@/engine/state/store';
+import { useLocaleStore } from '@/i18n/useLocale';
+
+interface TreeOption {
+  label_en: string;
+  label_it: string;
+  desc_en: string;
+  desc_it: string;
+  next_id: string;
+}
+
+interface QuestionTreeNode {
+  id: string;
+  type: 'question';
+  prompt_en: string;
+  prompt_it: string;
+  context_en: string;
+  context_it: string;
+  options: TreeOption[];
+}
+
+interface LeafTreeNode {
+  id: string;
+  type: 'leaf';
+  title_en: string;
+  title_it: string;
+  tagline_en: string;
+  tagline_it: string;
+  summary_en: string;
+  summary_it: string;
+  anchor_id: string;
+  government_id: string;
+  positions: number[];
+  doubt: number[];
+}
+
+type TreeNode = QuestionTreeNode | LeafTreeNode;
+
+interface DecisionTree {
+  root_id: string;
+  nodes: Record<string, TreeNode>;
+}
+
+const TREE = decisionTreeData as DecisionTree;
+const ANCHORS = theoreticalAnchors as TheoreticalAnchor[];
+const GOVERNMENTS = governmentsData as FormOfGovernment[];
+const CORE_VALUES = coreValuesData as CoreValueDef[];
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
+
+export default function ValuesTreePage() {
+  const router = useRouter();
+  const locale = useLocaleStore((s) => s.locale);
+  const isIt = locale === 'it';
+  const loadProfileFromVector = useOpenAxesStore((s) => s.loadProfileFromVector);
+  const startSession = useOpenAxesStore((s) => s.startSession);
+
+  const [currentId, setCurrentId] = useState<string>(TREE.root_id);
+  const [history, setHistory] = useState<{ nodeId: string; choiceLabel: string }[]>([]);
+
+  const node = TREE.nodes[currentId];
+
+  const handleChoose = (opt: TreeOption) => {
+    setHistory((prev) => [
+      ...prev,
+      { nodeId: currentId, choiceLabel: isIt ? opt.label_it : opt.label_en },
+    ]);
+    setCurrentId(opt.next_id);
+  };
+
+  const handleBack = () => {
+    if (history.length === 0) return;
+    const prev = history[history.length - 1]!;
+    setHistory((h) => h.slice(0, -1));
+    setCurrentId(prev.nodeId);
+  };
+
+  const handleRestart = () => {
+    setHistory([]);
+    setCurrentId(TREE.root_id);
+  };
+
+  const handleOpenDossier = (leaf: LeafTreeNode) => {
+    loadProfileFromVector(leaf.positions, leaf.doubt, 'bodhi');
+    void router.push('/results');
+  };
+
+  const handleVerifyDag = () => {
+    startSession('bodhi');
+    void router.push('/evaluate');
+  };
+
+  return (
+    <Shell>
+      <div style={{ maxWidth: '820px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '12px' }}>
+          <div>
+            <span className="oa-mono" style={{ fontSize: '0.72rem', letterSpacing: '0.08em', color: 'var(--quiet)' }}>
+              {isIt ? 'ALBERO DECISIONALE RAPIDO' : 'FAST DECISION TREE'}
+            </span>
+            <h1 className="oa-serif" style={{ margin: '4px 0 0', fontSize: 'clamp(28px, 4vw, 40px)' }}>
+              Open<em>Values</em>
+            </h1>
+          </div>
+
+          <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+            {history.length > 0 && (
+              <button type="button" className="oa-btn oa-btn-secondary" onClick={handleBack} style={{ padding: '7px 14px', fontSize: '13px' }}>
+                ← {isIt ? 'Indietro' : 'Back'}
+              </button>
+            )}
+            <button type="button" className="oa-btn oa-btn-secondary" onClick={handleRestart} style={{ padding: '7px 14px', fontSize: '13px' }}>
+              {isIt ? 'Ricomincia' : 'Restart'}
+            </button>
+          </div>
+        </div>
+
+        {/* Breadcrumb trail */}
+        {history.length > 0 && (
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center' }}>
+            {history.map((step, i) => (
+              <span key={`${step.nodeId}-${i}`} className="oa-pill" style={{ fontSize: '11px' }}>
+                {i + 1}. {step.choiceLabel}
+              </span>
+            ))}
+          </div>
+        )}
+
+        {node && node.type === 'question' && (
+          <section className="oa-card" style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+              <span className="oa-mono" style={{ fontSize: '0.74rem', color: 'var(--quiet)' }}>
+                {isIt ? `PASSAGGIO ${history.length + 1}` : `STEP ${history.length + 1}`}
+              </span>
+              <span className="oa-pill">{node.id}</span>
+            </div>
+
+            <h2 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(22px, 3vw, 30px)', lineHeight: 1.25 }}>
+              {isIt ? node.prompt_it : node.prompt_en}
+            </h2>
+
+            <p className="oa-muted" style={{ margin: 0, fontSize: '0.94rem' }}>
+              {isIt ? node.context_it : node.context_en}
+            </p>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '0.25rem' }}>
+              {node.options.map((opt) => (
+                <button
+                  key={opt.next_id}
+                  type="button"
+                  onClick={() => handleChoose(opt)}
+                  className="oa-card-hover"
+                  style={{
+                    textAlign: 'left',
+                    padding: '1rem 1.2rem',
+                    borderRadius: '14px',
+                    background: 'var(--bg-elevated)',
+                    border: '1px solid var(--hair-strong)',
+                    color: 'var(--ink)',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '4px',
+                  }}
+                >
+                  <strong style={{ fontSize: '1rem' }}>
+                    {isIt ? opt.label_it : opt.label_en}
+                  </strong>
+                  <span style={{ fontSize: '0.88rem', color: 'var(--quiet)', lineHeight: 1.45 }}>
+                    {isIt ? opt.desc_it : opt.desc_en}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {node && node.type === 'leaf' && (() => {
+          const anchor = ANCHORS.find((a) => a.anchor_id === node.anchor_id);
+          const gov = GOVERNMENTS.find((g) => g.id === node.government_id);
+          const values = computeCoreValues(
+            new Float64Array(node.positions),
+            new Float64Array(node.doubt),
+            CORE_VALUES
+          )
+            .sort((a, b) => Math.abs(b.score) - Math.abs(a.score))
+            .slice(0, 4);
+
+          return (
+            <section className="oa-card" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.25rem', alignItems: 'center' }}>
+                {anchor && (
+                  <img
+                    src={`${BASE_PATH}/portraits/${anchor.anchor_id}.jpg`}
+                    alt={anchor.thinker_name}
+                    width={96}
+                    height={96}
+                    style={{
+                      width: '96px',
+                      height: '96px',
+                      borderRadius: '18px',
+                      objectFit: 'cover',
+                      objectPosition: 'top center',
+                      flexShrink: 0,
+                      border: '1.5px solid var(--hair-strong)',
+                    }}
+                  />
+                )}
+                <div style={{ flex: 1, minWidth: '220px' }}>
+                  <span className="oa-mono" style={{ fontSize: '0.72rem', letterSpacing: '0.08em', color: 'var(--quiet)' }}>
+                    {isIt ? 'RISULTATO ALBERO DECISIONALE' : 'DECISION TREE MATCH'}
+                  </span>
+                  <h2 className="oa-serif" style={{ margin: '4px 0', fontSize: 'clamp(26px, 3.5vw, 36px)' }}>
+                    {isIt ? node.title_it : node.title_en}
+                  </h2>
+                  <div style={{ fontWeight: 600, fontSize: '0.95rem', color: 'var(--quiet)' }}>
+                    {isIt ? node.tagline_it : node.tagline_en}
+                    {anchor ? ` · ${anchor.thinker_name}` : ''}
+                  </div>
+                </div>
+              </div>
+
+              <p style={{ margin: 0, fontSize: '0.98rem', lineHeight: 1.6 }}>
+                {isIt ? node.summary_it : node.summary_en}
+              </p>
+
+              {gov && (
+                <div
+                  style={{
+                    padding: '0.9rem 1.1rem',
+                    borderRadius: '14px',
+                    background: 'var(--bg-elevated)',
+                    border: '1px solid var(--hair)',
+                  }}
+                >
+                  <div className="oa-mono" style={{ fontSize: '0.7rem', color: 'var(--quiet)' }}>
+                    {isIt ? 'FORMA DI GOVERNO ASSOCIATA' : 'MATCHED FORM OF GOVERNMENT'}
+                  </div>
+                  <strong style={{ display: 'block', marginTop: '2px', fontSize: '1.05rem' }}>
+                    {isIt ? gov.name_it : gov.name_en}
+                  </strong>
+                  <span style={{ fontSize: '0.86rem', color: 'var(--quiet)' }}>
+                    {isIt ? gov.summary_it : gov.summary_en}
+                  </span>
+                </div>
+              )}
+
+              <div>
+                <div className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--quiet)', marginBottom: '8px' }}>
+                  {isIt ? 'VALORI DOMINANTI' : 'DOMINANT CORE VALUES'}
+                </div>
+                <div className="oa-grid-2" style={{ gap: '10px' }}>
+                  {values.map((cv) => {
+                    const pos = cv.score >= 0;
+                    const pct = pos ? cv.pct : 100 - cv.pct;
+                    const lbl = pos
+                      ? isIt ? cv.def.pos_label_it : cv.def.pos_label_en
+                      : isIt ? cv.def.neg_label_it : cv.def.neg_label_en;
+                    return (
+                      <div
+                        key={cv.def.id}
+                        style={{
+                          padding: '0.65rem 0.9rem',
+                          borderRadius: '12px',
+                          background: 'var(--bg-elevated)',
+                          border: '1px solid var(--hair)',
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                          gap: '8px',
+                          fontSize: '0.86rem',
+                        }}
+                      >
+                        <strong>{isIt ? cv.def.name_it : cv.def.name_en}</strong>
+                        <span className="oa-mono" style={{ fontWeight: 700, color: 'var(--quiet)' }}>
+                          {pct}% {lbl}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginTop: '0.25rem' }}>
+                <button
+                  type="button"
+                  className="oa-btn oa-btn-primary"
+                  onClick={() => handleOpenDossier(node)}
+                >
+                  {isIt ? 'Apri Dossier Completo →' : 'Open Full NeoAxes Dossier →'}
+                </button>
+                <button
+                  type="button"
+                  className="oa-btn oa-btn-secondary"
+                  onClick={handleVerifyDag}
+                >
+                  {isIt ? 'Verifica con OpenAxes DAG' : 'Verify with Full OpenAxes DAG'}
+                </button>
+                <button
+                  type="button"
+                  className="oa-btn oa-btn-secondary"
+                  onClick={handleRestart}
+                >
+                  {isIt ? 'Ricomincia alberatura' : 'Restart Decision Tree'}
+                </button>
+              </div>
+            </section>
+          );
+        })()}
+      </div>
+    </Shell>
+  );
+}

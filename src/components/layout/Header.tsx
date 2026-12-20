@@ -41,6 +41,20 @@ export function Header() {
           {t.evaluate}
         </Link>
         <Link
+          href="/values"
+          className="oa-nav-link"
+          data-active={router.pathname === '/values'}
+        >
+          {t.values}
+        </Link>
+        <Link
+          href="/atlas"
+          className="oa-nav-link"
+          data-active={router.pathname === '/atlas'}
+        >
+          {t.atlas}
+        </Link>
+        <Link
           href="/results"
           className="oa-nav-link"
           data-active={router.pathname === '/results'}

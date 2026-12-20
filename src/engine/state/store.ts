@@ -128,6 +128,8 @@ export interface OpenAxesState {
   resetSession: () => void;
   /** Restores a previously saved checkpoint from localStorage (client-side only). */
   hydrateCheckpoint: () => boolean;
+  /** Loads a completed profile directly from a 6-axis vector (e.g. OpenValues decision tree). */
+  loadProfileFromVector: (positions: number[], doubt: number[], mode?: TestMode) => void;
 }
 
 function getInitialDag(mode: TestMode): DagIndex {
@@ -367,5 +369,47 @@ export const useOpenAxesStore = create<OpenAxesState>((set, get) => ({
       hasHydratedCheckpoint: true,
     });
     return true;
+  },
+
+  loadProfileFromVector: (positions, doubt, mode = 'bodhi') => {
+    const posArr = new Float64Array(6);
+    const doubtArr = new Float64Array(6);
+    for (let i = 0; i < 6; i++) {
+      posArr[i] = positions[i] ?? 0;
+      doubtArr[i] = doubt[i] ?? 35;
+    }
+
+    const dag = getInitialDag(mode);
+    clearCheckpoint();
+    saveCheckpoint({
+      version: 1,
+      mode,
+      status: 'completed',
+      positions: Array.from(posArr),
+      doubt: Array.from(doubtArr),
+      currentNodeId: undefined,
+      visitedNodeIds: [],
+      branchQueue: [],
+      responses: [],
+      recalibrationEvents: [],
+      appliedRuleIds: [],
+      updatedAt: Date.now(),
+    });
+
+    set({
+      mode,
+      status: 'completed',
+      positions: posArr,
+      doubt: doubtArr,
+      dag,
+      currentNodeId: undefined,
+      visitedNodeIds: [],
+      branchQueue: [],
+      responses: [],
+      recalibrationEvents: [],
+      appliedRuleIds: [],
+      lastTransitionMs: 0,
+      hasHydratedCheckpoint: true,
+    });
   },
 }));

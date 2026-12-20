@@ -1,0 +1,414 @@
+import { useEffect, useState } from 'react';
+import { Shell } from '@/components/layout/Shell';
+import theoreticalAnchors from '@/data/anchors/theoretical_anchors.json';
+import systemsData from '@/data/countries/systems.json';
+import governmentsData from '@/data/governments/forms_of_government.json';
+import movementsData from '@/data/movements/movements.json';
+import coreValuesData from '@/data/values/core_values.json';
+import subAxesData from '@/data/values/sub_axes.json';
+import type { AxisName, TheoreticalAnchor } from '@/engine/dag/types';
+import { computeVectorMatchPct, rankTheoreticalAnchors } from '@/engine/math/projection';
+import type { CoreValueDef, FormOfGovernment, SubAxisDef } from '@/engine/math/projectionsExtended';
+import { useOpenAxesStore } from '@/engine/state/store';
+import { useLocaleStore } from '@/i18n/useLocale';
+
+interface CountrySystem {
+  id: string;
+  name_en: string;
+  name_it: string;
+  system_en: string;
+  system_it: string;
+  vector: Partial<Record<AxisName, number>>;
+  alignment_en: string;
+  alignment_it: string;
+  friction_en: string;
+  friction_it: string;
+}
+
+interface MovementEntry {
+  id: string;
+  region: 'italia_eu' | 'global' | 'historical';
+  name_en: string;
+  name_it: string;
+  summary_en: string;
+  summary_it: string;
+  vector: Partial<Record<AxisName, number>>;
+}
+
+const ANCHORS = theoreticalAnchors as TheoreticalAnchor[];
+const GOVERNMENTS = governmentsData as FormOfGovernment[];
+const SYSTEMS = systemsData as CountrySystem[];
+const MOVEMENTS = movementsData as MovementEntry[];
+const CORE_VALUES = coreValuesData as CoreValueDef[];
+const SUB_AXES = subAxesData as SubAxisDef[];
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
+
+type AtlasTab = 'ideologies' | 'governments' | 'countries' | 'movements' | 'values';
+type SortMode = 'default' | 'match' | 'opposite';
+
+export default function AtlasPage() {
+  const locale = useLocaleStore((s) => s.locale);
+  const isIt = locale === 'it';
+
+  const status = useOpenAxesStore((s) => s.status);
+  const positions = useOpenAxesStore((s) => s.positions);
+  const doubt = useOpenAxesStore((s) => s.doubt);
+  const hydrateCheckpoint = useOpenAxesStore((s) => s.hydrateCheckpoint);
+
+  const [tab, setTab] = useState<AtlasTab>('ideologies');
+  const [query, setQuery] = useState('');
+  const [sortMode, setSortMode] = useState<SortMode>('default');
+  const [region, setRegion] = useState<'all' | 'italia_eu' | 'global' | 'historical'>('all');
+
+  useEffect(() => {
+    hydrateCheckpoint();
+  }, [hydrateCheckpoint]);
+
+  const hasProfile = status !== 'idle';
+  const q = query.trim().toLowerCase();
+
+  const sortByFit = <T extends { fitPct: number }>(list: T[]): T[] => {
+    if (!hasProfile || sortMode === 'default') return list;
+    return [...list].sort((a, b) =>
+      sortMode === 'match' ? b.fitPct - a.fitPct : a.fitPct - b.fitPct
+    );
+  };
+
+  const anchorRows = sortByFit(
+    rankTheoreticalAnchors(positions, doubt, ANCHORS).map((m) => ({
+      ...m,
+      fitPct: m.confidenceScore,
+    }))
+  ).filter(
+    (m) =>
+      !q ||
+      m.anchor.label.toLowerCase().includes(q) ||
+      m.anchor.thinker_name.toLowerCase().includes(q) ||
+      m.anchor.school_of_thought.toLowerCase().includes(q)
+  );
+
+  const govRows = sortByFit(
+    GOVERNMENTS.map((g) => ({ g, ...computeVectorMatchPct(positions, doubt, g.vector) }))
+  ).filter(
+    (row) =>
+      !q ||
+      row.g.name_en.toLowerCase().includes(q) ||
+      row.g.name_it.toLowerCase().includes(q) ||
+      row.g.category_en.toLowerCase().includes(q) ||
+      row.g.category_it.toLowerCase().includes(q)
+  );
+
+  const sysRows = sortByFit(
+    SYSTEMS.map((s) => ({ s, ...computeVectorMatchPct(positions, doubt, s.vector) }))
+  ).filter(
+    (row) =>
+      !q ||
+      row.s.name_en.toLowerCase().includes(q) ||
+      row.s.name_it.toLowerCase().includes(q) ||
+      row.s.system_en.toLowerCase().includes(q) ||
+      row.s.system_it.toLowerCase().includes(q)
+  );
+
+  const movRows = sortByFit(
+    MOVEMENTS.filter((m) => region === 'all' || m.region === region).map((m) => ({
+      m,
+      ...computeVectorMatchPct(positions, doubt, m.vector),
+    }))
+  ).filter(
+    (row) =>
+      !q ||
+      row.m.name_en.toLowerCase().includes(q) ||
+      row.m.name_it.toLowerCase().includes(q) ||
+      row.m.summary_en.toLowerCase().includes(q) ||
+      row.m.summary_it.toLowerCase().includes(q)
+  );
+
+  const tabs: { key: AtlasTab; label: string; count: number }[] = [
+    { key: 'ideologies', label: isIt ? 'Ideologie & Pensatori' : 'Ideologies & Thinkers', count: ANCHORS.length },
+    { key: 'governments', label: isIt ? 'Forme di Governo' : 'Forms of Government', count: GOVERNMENTS.length },
+    { key: 'countries', label: isIt ? 'Paesi & Sistemi' : 'Countries & Systems', count: SYSTEMS.length },
+    { key: 'movements', label: isIt ? 'Movimenti' : 'Movements', count: MOVEMENTS.length },
+    { key: 'values', label: isIt ? 'Valori & Sottocategorie' : 'Values & Sub-Axes', count: CORE_VALUES.length + SUB_AXES.length },
+  ];
+
+  return (
+    <Shell>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+        <div>
+          <span className="oa-mono" style={{ fontSize: '0.72rem', letterSpacing: '0.08em', color: 'var(--quiet)' }}>
+            {isIt ? 'ENCICLOPEDIA UNIVERSALE' : 'UNIVERSAL ENCYCLOPEDIA'}
+          </span>
+          <h1 className="oa-serif" style={{ margin: '4px 0 6px', fontSize: 'clamp(30px, 4vw, 44px)' }}>
+            {isIt ? 'Atlante ' : 'Universal '}
+            <em>{isIt ? 'OpenAxes' : 'Atlas'}</em>
+          </h1>
+          <p className="oa-muted" style={{ margin: 0, maxWidth: '680px' }}>
+            {hasProfile
+              ? isIt
+                ? 'Profilo attivo rilevato: ogni scheda mostra la percentuale di compatibilità calcolata sul tuo vettore dual-state.'
+                : 'Active profile detected: every entry displays live compatibility against your dual-state vector.'
+              : isIt
+                ? 'Esplora ideologie, forme di governo, sistemi politici, movimenti e valori. Completa OpenAxes o OpenValues per vedere le tue percentuali di affinità.'
+                : 'Browse ideologies, forms of government, political systems, movements, and values. Complete OpenAxes or OpenValues to see live compatibility scores.'}
+          </p>
+        </div>
+
+        {/* Tabs */}
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+          {tabs.map((item) => {
+            const active = tab === item.key;
+            return (
+              <button
+                key={item.key}
+                type="button"
+                onClick={() => setTab(item.key)}
+                className="oa-btn"
+                style={{
+                  padding: '8px 14px',
+                  fontSize: '13px',
+                  background: active ? 'var(--ink)' : 'var(--surface)',
+                  color: active ? 'var(--site)' : 'var(--ink)',
+                  borderColor: active ? 'var(--ink)' : 'var(--hair-strong)',
+                }}
+              >
+                {item.label} <span className="oa-mono" style={{ opacity: 0.72, fontSize: '11px' }}>{item.count}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Search + Sort Bar */}
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center' }}>
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={isIt ? 'Cerca per nome, pensatore o categoria…' : 'Search by name, thinker, or category…'}
+            style={{
+              flex: '1 1 240px',
+              minWidth: 0,
+              padding: '10px 14px',
+              borderRadius: '999px',
+              border: '1px solid var(--hair-strong)',
+              background: 'var(--surface)',
+              color: 'var(--ink)',
+              fontSize: '14px',
+            }}
+          />
+
+          {hasProfile && tab !== 'values' && (
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+              {(
+                [
+                  ['default', isIt ? 'Ordine base' : 'Default'],
+                  ['match', isIt ? 'Più affini' : 'Best match'],
+                  ['opposite', isIt ? 'Più lontani' : 'Opposites'],
+                ] as [SortMode, string][]
+              ).map(([modeKey, lbl]) => (
+                <button
+                  key={modeKey}
+                  type="button"
+                  className="oa-pill"
+                  onClick={() => setSortMode(modeKey)}
+                  style={{
+                    cursor: 'pointer',
+                    fontWeight: sortMode === modeKey ? 700 : 400,
+                    color: sortMode === modeKey ? 'var(--ink)' : 'var(--quiet)',
+                    borderColor: sortMode === modeKey ? 'var(--ink)' : 'var(--hair)',
+                  }}
+                >
+                  {lbl}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Content */}
+        {tab === 'ideologies' && (
+          <div className="oa-grid-2">
+            {anchorRows.map((m) => (
+              <div key={m.anchor.anchor_id} className="oa-card" style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
+                <img
+                  src={`${BASE_PATH}/portraits/${m.anchor.anchor_id}.jpg`}
+                  alt={m.anchor.thinker_name}
+                  width={62}
+                  height={62}
+                  style={{ width: '62px', height: '62px', borderRadius: '14px', objectFit: 'cover', objectPosition: 'top center', flexShrink: 0 }}
+                />
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', alignItems: 'baseline' }}>
+                    <strong>{m.anchor.label}</strong>
+                    {hasProfile && (
+                      <span className="oa-mono" style={{ fontWeight: 700, fontSize: '0.85rem' }}>
+                        {Math.round(m.fitPct)}%
+                      </span>
+                    )}
+                  </div>
+                  <div style={{ fontSize: '0.84rem', color: 'var(--quiet)' }}>
+                    {m.anchor.thinker_name} · {m.anchor.thinker_role}
+                  </div>
+                  <div style={{ fontSize: '0.8rem', marginTop: '4px', color: 'var(--quiet)' }}>
+                    {m.anchor.school_of_thought}
+                  </div>
+                  <div className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--quiet)', marginTop: '6px' }}>
+                    {m.anchor.primary_texts.join(' · ')}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {tab === 'governments' && (
+          <div className="oa-grid-2">
+            {govRows.map(({ g, fitPct }) => (
+              <div key={g.id} className="oa-card" style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', alignItems: 'baseline' }}>
+                  <strong style={{ fontSize: '1.05rem' }}>{isIt ? g.name_it : g.name_en}</strong>
+                  {hasProfile && (
+                    <span className="oa-mono" style={{ fontWeight: 700, fontSize: '0.85rem' }}>
+                      {Math.round(fitPct)}%
+                    </span>
+                  )}
+                </div>
+                <span className="oa-pill" style={{ alignSelf: 'flex-start' }}>
+                  {isIt ? g.category_it : g.category_en}
+                </span>
+                <p className="oa-muted" style={{ margin: '4px 0', fontSize: '0.88rem' }}>
+                  {isIt ? g.summary_it : g.summary_en}
+                </p>
+                <div style={{ fontSize: '0.82rem' }}>
+                  <strong>{isIt ? 'Istituzioni:' : 'Institutions:'}</strong> {isIt ? g.institutions_it : g.institutions_en}
+                </div>
+                <div style={{ fontSize: '0.82rem' }}>
+                  <strong>{isIt ? 'Contrappesi:' : 'Checks:'}</strong> {isIt ? g.checks_it : g.checks_en}
+                </div>
+                <div style={{ fontSize: '0.8rem', color: 'var(--quiet)' }}>
+                  <strong>{isIt ? 'Esempi:' : 'Examples:'}</strong> {isIt ? g.examples_it : g.examples_en}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {tab === 'countries' && (
+          <div className="oa-grid-2">
+            {sysRows.map(({ s, fitPct }) => (
+              <div key={s.id} className="oa-card" style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', alignItems: 'baseline' }}>
+                  <strong>{isIt ? s.name_it : s.name_en}</strong>
+                  {hasProfile && (
+                    <span className="oa-mono" style={{ fontWeight: 700, fontSize: '0.85rem' }}>
+                      {Math.round(fitPct)}%
+                    </span>
+                  )}
+                </div>
+                <div style={{ fontSize: '0.84rem', color: 'var(--quiet)' }}>
+                  {isIt ? s.system_it : s.system_en}
+                </div>
+                <div style={{ fontSize: '0.84rem', marginTop: '4px' }}>
+                  <strong>{isIt ? 'Allineamento:' : 'Alignment:'}</strong> {isIt ? s.alignment_it : s.alignment_en}
+                </div>
+                <div style={{ fontSize: '0.84rem', color: 'var(--quiet)' }}>
+                  <strong>{isIt ? 'Attrito:' : 'Friction:'}</strong> {isIt ? s.friction_it : s.friction_en}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {tab === 'movements' && (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+              {(
+                [
+                  ['all', isIt ? 'Tutti' : 'All'],
+                  ['italia_eu', isIt ? 'Italia & Europa' : 'Italy & Europe'],
+                  ['global', isIt ? 'Globale' : 'Global'],
+                  ['historical', isIt ? 'Storici' : 'Historical'],
+                ] as const
+              ).map(([rKey, lbl]) => (
+                <button
+                  key={rKey}
+                  type="button"
+                  className="oa-pill"
+                  onClick={() => setRegion(rKey)}
+                  style={{
+                    cursor: 'pointer',
+                    fontWeight: region === rKey ? 700 : 400,
+                    color: region === rKey ? 'var(--ink)' : 'var(--quiet)',
+                    borderColor: region === rKey ? 'var(--ink)' : 'var(--hair)',
+                  }}
+                >
+                  {lbl}
+                </button>
+              ))}
+            </div>
+            <div className="oa-grid-2">
+              {movRows.map(({ m, fitPct }) => (
+                <div key={m.id} className="oa-card">
+                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', alignItems: 'baseline' }}>
+                    <strong>{isIt ? m.name_it : m.name_en}</strong>
+                    {hasProfile && (
+                      <span className="oa-mono" style={{ fontWeight: 700, fontSize: '0.85rem' }}>
+                        {Math.round(fitPct)}%
+                      </span>
+                    )}
+                  </div>
+                  <p className="oa-muted" style={{ margin: '6px 0 0', fontSize: '0.86rem' }}>
+                    {isIt ? m.summary_it : m.summary_en}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {tab === 'values' && (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+            <div>
+              <h2 className="oa-serif" style={{ margin: '0 0 0.75rem', fontSize: '26px' }}>
+                {isIt ? '10 Valori Fondamentali' : '10 Core Values'}
+              </h2>
+              <div className="oa-grid-2">
+                {CORE_VALUES.map((cv) => (
+                  <div key={cv.id} className="oa-card" style={{ borderLeft: `4px solid ${cv.color}` }}>
+                    <strong>{isIt ? cv.name_it : cv.name_en}</strong>
+                    <div className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--quiet)', margin: '3px 0 6px' }}>
+                      {isIt ? `${cv.neg_label_it} ↔ ${cv.pos_label_it}` : `${cv.neg_label_en} ↔ ${cv.pos_label_en}`}
+                    </div>
+                    <p className="oa-muted" style={{ margin: 0, fontSize: '0.85rem' }}>
+                      {isIt ? cv.desc_it : cv.desc_en}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h2 className="oa-serif" style={{ margin: '0 0 0.75rem', fontSize: '26px' }}>
+                {isIt ? '12 Sottocategorie Analitiche' : '12 Analytical Sub-Axes'}
+              </h2>
+              <div className="oa-grid-3">
+                {SUB_AXES.map((sa) => (
+                  <div key={sa.id} className="oa-card" style={{ borderTop: `3px solid ${sa.color}` }}>
+                    <span className="oa-mono" style={{ fontSize: '0.68rem', color: 'var(--quiet)' }}>
+                      {sa.domain.toUpperCase()}
+                    </span>
+                    <div style={{ fontWeight: 700, margin: '2px 0' }}>
+                      {isIt ? sa.name_it : sa.name_en}
+                    </div>
+                    <div className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--quiet)' }}>
+                      {isIt ? `${sa.neg_pole_it} ↔ ${sa.pos_pole_it}` : `${sa.neg_pole_en} ↔ ${sa.pos_pole_en}`}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    </Shell>
+  );
+}

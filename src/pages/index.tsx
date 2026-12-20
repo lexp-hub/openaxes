@@ -113,6 +113,49 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* 1b. Universal Toolkit Strip (OpenAxes DAG + OpenValues Tree + Universal Atlas) */}
+      <section style={{ padding: '0 0 48px' }}>
+        <div className="oa-grid-3" style={{ gap: '16px' }}>
+          <Link href="/evaluate" className="oa-card oa-card-hover" style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+            <span className="oa-mono" style={{ fontSize: '11px', color: 'var(--quiet)', letterSpacing: '0.06em' }}>
+              01 · {locale === 'it' ? 'DIAGNOSI ADATTIVA' : 'ADAPTIVE DAG'}
+            </span>
+            <strong style={{ fontSize: '18px' }}>OpenAxes DAG</strong>
+            <span className="oa-muted" style={{ fontSize: '14px' }}>
+              {locale === 'it'
+                ? '18, 30 o 48 nodi ramificati con dubbio epistemico, innesti di revisione e dossier completo.'
+                : '18, 30, or 48 branching nodes with epistemic doubt, revision grafts, and full dossier.'}
+            </span>
+          </Link>
+
+          <Link href="/values" className="oa-card oa-card-hover" style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+            <span className="oa-mono" style={{ fontSize: '11px', color: 'var(--quiet)', letterSpacing: '0.06em' }}>
+              02 · {locale === 'it' ? 'ALBERO DECISIONALE' : 'DECISION TREE'}
+            </span>
+            <strong style={{ fontSize: '18px' }}>OpenValues</strong>
+            <span className="oa-muted" style={{ fontSize: '14px' }}>
+              {locale === 'it'
+                ? 'Percorso rapido a bivio (stile NeoValues) che individua ideologia, governo ideale e valori.'
+                : 'Fast branching flowchart (NeoValues-style) mapping your ideology, government, and values.'}
+            </span>
+          </Link>
+
+          <Link href="/atlas" className="oa-card oa-card-hover" style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+            <span className="oa-mono" style={{ fontSize: '11px', color: 'var(--quiet)', letterSpacing: '0.06em' }}>
+              03 · {locale === 'it' ? 'ENCICLOPEDIA' : 'ENCYCLOPEDIA'}
+            </span>
+            <strong style={{ fontSize: '18px' }}>
+              {locale === 'it' ? 'Atlante Universale' : 'Universal Atlas'}
+            </strong>
+            <span className="oa-muted" style={{ fontSize: '14px' }}>
+              {locale === 'it'
+                ? 'Esplora 16 ideologie, 12 forme di governo, 18 sistemi, 14 movimenti, 10 valori e 12 sottocategorie.'
+                : 'Explore 16 ideologies, 12 forms of government, 18 systems, 14 movements, 10 values, and 12 sub-axes.'}
+            </span>
+          </Link>
+        </div>
+      </section>
+
       {/* 2. Complete Portrait Overview */}
       <section style={{ padding: '56px 0', borderTop: '1px solid var(--hair)' }}>
         <div

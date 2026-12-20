@@ -1,0 +1,133 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { describe, expect, it } from 'vitest';
+import theoreticalAnchors from '../src/data/anchors/theoretical_anchors.json';
+import systemsData from '../src/data/countries/systems.json';
+import governmentsData from '../src/data/governments/forms_of_government.json';
+import coreValuesData from '../src/data/values/core_values.json';
+import decisionTreeData from '../src/data/values/decision_tree.json';
+import subAxesData from '../src/data/values/sub_axes.json';
+import type { TheoreticalAnchor } from '../src/engine/dag/types';
+import {
+  CoreValueDef,
+  FormOfGovernment,
+  SubAxisDef,
+  SystemVectorRef,
+  buildIdealCabinet,
+  computeCoreValues,
+  computeFarthestOpposites,
+  computeSubAxes,
+  rankFormsOfGovernment,
+} from '../src/engine/math/projectionsExtended';
+
+const ANCHORS = theoreticalAnchors as TheoreticalAnchor[];
+const SYSTEMS = systemsData as SystemVectorRef[];
+const GOVERNMENTS = governmentsData as FormOfGovernment[];
+const CORE_VALUES = coreValuesData as CoreValueDef[];
+const SUB_AXES = subAxesData as SubAxisDef[];
+
+describe('Extended NeoAxes-style projections', () => {
+  it('ranks distributed vs centralized forms of government accurately', () => {
+    const doubt = new Float64Array([15, 15, 15, 15, 15, 15]);
+    const distributed = new Float64Array([88, -72, 65, 20, 62, 74]);
+    const govDist = rankFormsOfGovernment(distributed, doubt, GOVERNMENTS);
+    expect(['confederal_direct', 'bioregional_commune', 'council_syndicalist']).toContain(
+      govDist[0]!.government.id
+    );
+
+    const centralized = new Float64Array([-82, 25, -25, 80, -25, -65]);
+    const govCent = rankFormsOfGovernment(centralized, doubt, GOVERNMENTS);
+    expect(['developmental_technocracy', 'unitary_dirigiste']).toContain(
+      govCent[0]!.government.id
+    );
+  });
+
+  it('computes 10 core values strictly within bounds', () => {
+    const pos = new Float64Array([70, -60, 50, 40, 80, 60]);
+    const doubt = new Float64Array([20, 25, 20, 30, 15, 20]);
+    const vals = computeCoreValues(pos, doubt, CORE_VALUES);
+    expect(vals).toHaveLength(10);
+    for (const v of vals) {
+      expect(v.score).toBeGreaterThanOrEqual(-100);
+      expect(v.score).toBeLessThanOrEqual(100);
+      expect(v.pct).toBeGreaterThanOrEqual(0);
+      expect(v.pct).toBeLessThanOrEqual(100);
+    }
+  });
+
+  it('computes 12 sub-axes across all 4 domains', () => {
+    const pos = new Float64Array([-40, 55, -20, -10, 15, -35]);
+    const doubt = new Float64Array([30, 20, 30, 35, 35, 30]);
+    const subs = computeSubAxes(pos, doubt, [], SUB_AXES);
+    expect(subs).toHaveLength(12);
+    const domains = new Set(subs.map((s) => s.def.domain));
+    expect(domains).toEqual(new Set(['governance', 'economy', 'society', 'future_planet']));
+  });
+
+  it('builds a 5-seat ideal cabinet with 5 distinct thinkers', () => {
+    const pos = new Float64Array([80, -70, 75, 30, 85, 70]);
+    const doubt = new Float64Array([15, 15, 15, 25, 15, 15]);
+    const cabinet = buildIdealCabinet(pos, doubt, ANCHORS);
+    expect(cabinet).toHaveLength(5);
+    const uniqueIds = new Set(cabinet.map((s) => s.anchor.anchor_id));
+    expect(uniqueIds.size).toBe(5);
+  });
+
+  it('identifies farthest ideology and political system opposites', () => {
+    const pos = new Float64Array([90, -85, 80, 25, 85, 85]);
+    const doubt = new Float64Array([15, 15, 15, 25, 15, 15]);
+    const opp = computeFarthestOpposites(pos, doubt, ANCHORS, SYSTEMS);
+    expect(opp.anchor).not.toBeNull();
+    expect(opp.system).not.toBeNull();
+    expect(opp.anchorDivergencePct).toBeGreaterThan(50);
+    expect(opp.systemDivergencePct).toBeGreaterThan(50);
+    expect(opp.anchorTopAxes.length).toBeGreaterThan(0);
+    expect(opp.systemTopAxes.length).toBeGreaterThan(0);
+  });
+});
+
+describe('OpenValues decision tree integrity', () => {
+  it('has valid links, no cycles, reachable leaves, valid anchors/governments, and portraits', () => {
+    const tree = decisionTreeData as {
+      root_id: string;
+      nodes: Record<
+        string,
+        | { id: string; type: 'question'; options: { next_id: string }[] }
+        | { id: string; type: 'leaf'; anchor_id: string; government_id: string; positions: number[]; doubt: number[] }
+      >;
+    };
+
+    const anchorIds = new Set(ANCHORS.map((a) => a.anchor_id));
+    const govIds = new Set(GOVERNMENTS.map((g) => g.id));
+    expect(tree.nodes[tree.root_id]).toBeDefined();
+
+    const visited = new Set<string>();
+    const stack = new Set<string>();
+
+    const dfs = (id: string) => {
+      const node = tree.nodes[id];
+      expect(node, `Missing node ${id}`).toBeDefined();
+      expect(stack.has(id), `Cycle detected at ${id}`).toBe(false);
+      if (visited.has(id)) return;
+      visited.add(id);
+      stack.add(id);
+      if (node!.type === 'question') {
+        expect(node!.options.length).toBeGreaterThanOrEqual(2);
+        for (const opt of node!.options) {
+          dfs(opt.next_id);
+        }
+      } else {
+        expect(anchorIds.has(node!.anchor_id), `Unknown anchor ${node!.anchor_id}`).toBe(true);
+        expect(govIds.has(node!.government_id), `Unknown gov ${node!.government_id}`).toBe(true);
+        expect(node!.positions).toHaveLength(6);
+        expect(node!.doubt).toHaveLength(6);
+        const portraitPath = path.resolve(process.cwd(), 'public/portraits', `${node!.anchor_id}.jpg`);
+        expect(fs.existsSync(portraitPath), `Missing portrait ${portraitPath}`).toBe(true);
+      }
+      stack.delete(id);
+    };
+
+    dfs(tree.root_id);
+    expect(visited.size).toBe(Object.keys(tree.nodes).length);
+  });
+});

@@ -100,7 +100,7 @@
   },
   {
     "id": "eu_christian_dem",
-    "region": "europe",
+    "region": "italia_eu",
     "name_en": "European Christian Democracy (Social Market)",
     "name_it": "Democrazia Cristiana Europea (Economia Sociale di Mercato)",
     "summary_en": "Subsidiarity, family/community institutions, and a regulated social market economy.",
@@ -118,7 +118,7 @@
   },
   {
     "id": "it_municipalismo",
-    "region": "europe",
+    "region": "italia_eu",
     "name_en": "Italian Neo-Municipalism & Civic Commons",
     "name_it": "Neo-Municipalismo Italiano & Beni Comuni",
     "summary_en": "Public water, urban civic spaces, and participatory municipal budgets.",
