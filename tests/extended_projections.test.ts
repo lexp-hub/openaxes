@@ -4,27 +4,38 @@ import { describe, expect, it } from 'vitest';
 import theoreticalAnchors from '../src/data/anchors/theoretical_anchors.json';
 import systemsData from '../src/data/countries/systems.json';
 import governmentsData from '../src/data/governments/forms_of_government.json';
+import movementsData from '../src/data/movements/movements.json';
 import coreValuesData from '../src/data/values/core_values.json';
 import decisionTreeData from '../src/data/values/decision_tree.json';
+import policyIssuesData from '../src/data/values/policy_issues.json';
 import subAxesData from '../src/data/values/sub_axes.json';
 import type { TheoreticalAnchor } from '../src/engine/dag/types';
 import {
   CoreValueDef,
   FormOfGovernment,
+  MovementVectorRef,
+  PolicyIssueDef,
   SubAxisDef,
   SystemVectorRef,
   buildIdealCabinet,
   computeCoreValues,
+  computeDimensionalLeaders,
+  computeDimensionalMovements,
+  computeDimensionalStates,
   computeFarthestOpposites,
+  computeNeoValuesEmblems,
+  computePolicyIssues,
   computeSubAxes,
   rankFormsOfGovernment,
 } from '../src/engine/math/projectionsExtended';
 
 const ANCHORS = theoreticalAnchors as TheoreticalAnchor[];
 const SYSTEMS = systemsData as SystemVectorRef[];
+const MOVEMENTS = movementsData as MovementVectorRef[];
 const GOVERNMENTS = governmentsData as FormOfGovernment[];
 const CORE_VALUES = coreValuesData as CoreValueDef[];
 const SUB_AXES = subAxesData as SubAxisDef[];
+const POLICY_ISSUES = policyIssuesData as PolicyIssueDef[];
 
 describe('Extended NeoAxes-style projections', () => {
   it('ranks distributed vs centralized forms of government accurately', () => {
@@ -83,6 +94,52 @@ describe('Extended NeoAxes-style projections', () => {
     expect(opp.systemDivergencePct).toBeGreaterThan(50);
     expect(opp.anchorTopAxes.length).toBeGreaterThan(0);
     expect(opp.systemTopAxes.length).toBeGreaterThan(0);
+  });
+
+  it('meets expanded dataset minimums and validates all 36 thinker portraits', () => {
+    expect(ANCHORS.length).toBeGreaterThanOrEqual(36);
+    expect(SYSTEMS.length).toBeGreaterThanOrEqual(38);
+    expect(GOVERNMENTS.length).toBeGreaterThanOrEqual(22);
+    expect(MOVEMENTS.length).toBeGreaterThanOrEqual(32);
+    expect(POLICY_ISSUES.length).toBeGreaterThanOrEqual(8);
+
+    const modernCount = SYSTEMS.filter((s) => (s.era ?? 'modern') === 'modern').length;
+    const histCount = SYSTEMS.filter((s) => s.era === 'historical').length;
+    expect(modernCount).toBeGreaterThanOrEqual(20);
+    expect(histCount).toBeGreaterThanOrEqual(15);
+
+    for (const a of ANCHORS) {
+      const p = path.resolve(process.cwd(), 'public/portraits', `${a.anchor_id}.jpg`);
+      expect(fs.existsSync(p), `Missing portrait ${p}`).toBe(true);
+      expect(fs.statSync(p).size, `Portrait too small ${p}`).toBeGreaterThan(2000);
+    }
+  });
+
+  it('computes dimensional leaders, states, movements, policy issues, and 6 emblems', () => {
+    const pos = new Float64Array([74, -68, 70, 18, 86, 72]);
+    const doubt = new Float64Array([16, 18, 18, 24, 14, 16]);
+
+    const leaders = computeDimensionalLeaders(pos, doubt, ANCHORS);
+    expect(leaders).toHaveLength(5);
+    expect(new Set(leaders.map((l) => l.anchor.anchor_id)).size).toBe(5);
+
+    const states = computeDimensionalStates(pos, doubt, SYSTEMS);
+    expect(states.modern).toHaveLength(3);
+    expect(states.historical).toHaveLength(3);
+
+    const movs = computeDimensionalMovements(pos, doubt, MOVEMENTS);
+    expect(movs).toHaveLength(3);
+    expect(new Set(movs.map((m) => m.item.id)).size).toBe(3);
+
+    const issues = computePolicyIssues(pos, doubt, POLICY_ISSUES);
+    expect(issues).toHaveLength(8);
+    for (const is of issues) {
+      expect(is.dominantPct).toBeGreaterThanOrEqual(50);
+      expect(is.dominantPct).toBeLessThanOrEqual(100);
+    }
+
+    const emblems = computeNeoValuesEmblems(pos);
+    expect(emblems).toHaveLength(6);
   });
 });
 

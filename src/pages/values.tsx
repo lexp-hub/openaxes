@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useRouter } from 'next/router';
+import { NeoEmblemBadge } from '@/components/canvas/NeoEmblemBadge';
 import { Shell } from '@/components/layout/Shell';
 import theoreticalAnchors from '@/data/anchors/theoretical_anchors.json';
 import governmentsData from '@/data/governments/forms_of_government.json';
@@ -10,6 +11,7 @@ import {
   CoreValueDef,
   FormOfGovernment,
   computeCoreValues,
+  computeNeoValuesEmblems,
 } from '@/engine/math/projectionsExtended';
 import { useOpenAxesStore } from '@/engine/state/store';
 import { useLocaleStore } from '@/i18n/useLocale';
@@ -196,6 +198,7 @@ export default function ValuesTreePage() {
           )
             .sort((a, b) => Math.abs(b.score) - Math.abs(a.score))
             .slice(0, 4);
+          const emblems = computeNeoValuesEmblems(new Float64Array(node.positions));
 
           return (
             <section className="oa-card" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
@@ -234,6 +237,25 @@ export default function ValuesTreePage() {
               <p style={{ margin: 0, fontSize: '0.98rem', lineHeight: 1.6 }}>
                 {isIt ? node.summary_it : node.summary_en}
               </p>
+
+              {/* NeoValues 0.4-style 6 Circular Emblems */}
+              <div>
+                <div className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--quiet)', marginBottom: '12px' }}>
+                  {isIt ? 'I TUOI 6 EMBLEMI (STILE NEOVALUES)' : 'YOUR 6 EMBLEMS (NEOVALUES STYLE)'}
+                </div>
+                <div
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 118px), 1fr))',
+                    gap: '16px',
+                    justifyItems: 'center',
+                  }}
+                >
+                  {emblems.map((em) => (
+                    <NeoEmblemBadge key={em.id} emblem={em} locale={locale} size={68} />
+                  ))}
+                </div>
+              </div>
 
               {gov && (
                 <div

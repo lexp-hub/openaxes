@@ -4,6 +4,7 @@ import systemsData from '@/data/countries/systems.json';
 import governmentsData from '@/data/governments/forms_of_government.json';
 import movementsData from '@/data/movements/movements.json';
 import coreValuesData from '@/data/values/core_values.json';
+import policyIssuesData from '@/data/values/policy_issues.json';
 import subAxesData from '@/data/values/sub_axes.json';
 import {
   AnchorMatch,
@@ -22,11 +23,14 @@ import {
 import {
   CoreValueDef,
   FormOfGovernment,
+  PolicyIssueDef,
   SubAxisDef,
   SystemVectorRef,
   buildIdealCabinet,
   computeCoreValues,
+  computeDimensionalStates,
   computeFarthestOpposites,
+  computePolicyIssues,
   computeSubAxes,
   rankFormsOfGovernment,
 } from '@/engine/math/projectionsExtended';
@@ -399,6 +403,43 @@ export function buildFullMarkdownReport(input: FullReportInput): string {
     lines.push(
       `- **${isIt ? 'Sistema più lontano' : 'Farthest System'}:** ${isIt ? opposites.system.entry.name_it : opposites.system.entry.name_en} — **${opposites.systemDivergencePct}%**`
     );
+  }
+  lines.push('');
+
+  const dimStates = computeDimensionalStates(
+    positions,
+    doubt,
+    systemsData as SystemVectorRef[]
+  );
+  lines.push(
+    isIt
+      ? '## 12. Stati Moderni e Storici per Dimensione'
+      : '## 12. Modern & Historical States by Dimension'
+  );
+  lines.push('');
+  lines.push(isIt ? '**Stati moderni:**' : '**Modern states:**');
+  for (const dm of dimStates.modern) {
+    lines.push(`- ${dm.role.toUpperCase()}: **${isIt ? dm.item.name_it : dm.item.name_en}** (${Math.round(dm.fitPct)}%)`);
+  }
+  lines.push('');
+  lines.push(isIt ? '**Stati storici:**' : '**Historical states:**');
+  for (const dm of dimStates.historical) {
+    lines.push(`- ${dm.role.toUpperCase()}: **${isIt ? dm.item.name_it : dm.item.name_en}** (${Math.round(dm.fitPct)}%)`);
+  }
+  lines.push('');
+
+  const issues = computePolicyIssues(
+    positions,
+    doubt,
+    policyIssuesData as PolicyIssueDef[]
+  );
+  lines.push(isIt ? '## 13. 8 Temi di Policy' : '## 13. 8 Policy Issues');
+  lines.push('');
+  for (const is of issues) {
+    const stance = is.dominantPositive
+      ? isIt ? is.def.pos_stance_it : is.def.pos_stance_en
+      : isIt ? is.def.neg_stance_it : is.def.neg_stance_en;
+    lines.push(`- **${isIt ? is.def.topic_it : is.def.topic_en}:** ${stance} (${is.dominantPct}%)`);
   }
   lines.push('');
 

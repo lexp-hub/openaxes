@@ -43,8 +43,6 @@ export default function HomePage() {
     void router.push('/evaluate');
   };
 
-  const sampleTop = SAMPLE_ANCHORS[0]!;
-
   return (
     <Shell>
       {/* 1. Hero */}
@@ -149,8 +147,8 @@ export default function HomePage() {
             </strong>
             <span className="oa-muted" style={{ fontSize: '14px' }}>
               {locale === 'it'
-                ? 'Esplora 16 ideologie, 12 forme di governo, 18 sistemi, 14 movimenti, 10 valori e 12 sottocategorie.'
-                : 'Explore 16 ideologies, 12 forms of government, 18 systems, 14 movements, 10 values, and 12 sub-axes.'}
+                ? 'Esplora 36 ideologie e pensatori, 22 forme di governo, 39 stati, 32 movimenti, 10 valori, 12 sottocategorie e 8 temi di policy.'
+                : 'Explore 36 ideologies & thinkers, 22 forms of government, 39 states, 32 movements, 10 values, 12 sub-axes, and 8 policy issues.'}
             </span>
           </Link>
         </div>
@@ -191,79 +189,45 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. Light Result Preview */}
+      {/* 3. Full NeoAxes-Style Poster Preview */}
       <section style={{ padding: '56px 0', borderTop: '1px solid var(--hair)' }}>
-        <h2 className="oa-serif" style={{ fontSize: 'clamp(28px, 3.5vw, 40px)', margin: '0 0 28px' }}>
-          {t.preview.titleStart}
-          <em>{t.preview.titleEm}</em>
-          {locale === 'en' ? ' looks like.' : '.'}
-        </h2>
-
-        <div className="oa-grid-2" style={{ alignItems: 'stretch' }}>
-          <div className="oa-card" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <div>
-                <div className="oa-mono" style={{ fontSize: '11px', color: 'var(--quiet)' }}>
-                  {t.preview.exampleTag}
-                </div>
-                <h3 className="oa-serif" style={{ margin: '4px 0 0', fontSize: '28px' }}>
-                  {sampleTop.anchor.label}
-                </h3>
-              </div>
-              <span className="oa-pill" style={{ fontWeight: 700, color: 'var(--ink)' }}>
-                {Math.round(sampleTop.confidenceScore)}% {t.preview.fit}
-              </span>
-            </div>
-
-            <p className="oa-muted" style={{ margin: 0, fontSize: '14.5px' }}>
-              {t.preview.desc}
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            justifyContent: 'space-between',
+            alignItems: 'flex-end',
+            gap: '16px',
+            marginBottom: '24px',
+          }}
+        >
+          <div>
+            <h2 className="oa-serif" style={{ fontSize: 'clamp(28px, 3.5vw, 40px)', margin: '0 0 6px' }}>
+              {t.preview.titleStart}
+              <em>{t.preview.titleEm}</em>
+              {locale === 'en' ? ' looks like.' : '.'}
+            </h2>
+            <p className="oa-muted" style={{ margin: 0, maxWidth: '580px', fontSize: '15px' }}>
+              {locale === 'it'
+                ? 'Una scheda completa in stile NeoAxes con 18 assi, 10 valori, 36 pensatori, stati moderni e storici, forma di governo ideale, 8 temi di policy e compasso.'
+                : 'A full NeoAxes-style dossier featuring 18 axes, 10 values, 36 thinkers, modern & historical states, ideal government, 8 policy issues, and compass.'}
             </p>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginTop: '4px' }}>
-              {t.preview.bars.map((b) => (
-                <div key={b.label}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13.5px', marginBottom: '4px' }}>
-                    <span>{b.label}</span>
-                    <span className="oa-mono">{b.pct}%</span>
-                  </div>
-                  <div style={{ height: '6px', borderRadius: '999px', background: 'rgba(47,50,47,0.1)', overflow: 'hidden' }}>
-                    <div style={{ width: `${b.pct}%`, height: '100%', background: 'var(--ink)' }} />
-                  </div>
-                </div>
-              ))}
-            </div>
           </div>
+          <Link href="/results?demo=1" className="oa-btn oa-btn-primary">
+            {locale === 'it' ? 'Apri Dossier Interattivo di Esempio →' : 'Open Interactive Sample Dossier →'}
+          </Link>
+        </div>
 
-          <div className="oa-card" style={{ display: 'flex', gap: '18px', alignItems: 'center', flexWrap: 'wrap' }}>
-            <img
-              src={`${BASE_PATH}/portraits/${sampleTop.anchor.anchor_id}.jpg`}
-              alt={sampleTop.anchor.thinker_name}
-              width={110}
-              height={110}
-              style={{
-                width: '104px',
-                height: '104px',
-                borderRadius: '18px',
-                objectFit: 'cover',
-                objectPosition: 'top center',
-                flexShrink: 0,
-              }}
-            />
-            <div style={{ flex: '1 1 200px', minWidth: 0 }}>
-              <div className="oa-mono" style={{ fontSize: '11px', color: 'var(--quiet)' }}>
-                {t.preview.thinkerTag}
-              </div>
-              <h3 className="oa-serif" style={{ margin: '4px 0', fontSize: '26px' }}>
-                {sampleTop.anchor.thinker_name}
-              </h3>
-              <div style={{ fontSize: '14px', marginBottom: '8px' }}>
-                {sampleTop.anchor.thinker_role} · {sampleTop.anchor.school_of_thought}
-              </div>
-              <div className="oa-mono" style={{ fontSize: '12px', color: 'var(--quiet)' }}>
-                {sampleTop.anchor.primary_texts.join(' · ')}
-              </div>
-            </div>
-          </div>
+        <div style={{ display: 'flex', justifyContent: 'center' }}>
+          <ShareResultCard
+            modeLabel="Yggdrasil"
+            positions={SAMPLE_POSITIONS}
+            doubt={SAMPLE_DOUBT}
+            rankedAnchors={SAMPLE_ANCHORS}
+            graftCount={1}
+            defaultFormat="poster"
+            previewOnly
+          />
         </div>
       </section>
 

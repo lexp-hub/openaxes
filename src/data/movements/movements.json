@@ -2,6 +2,7 @@
   {
     "id": "it_verdi_sinistra",
     "region": "italia_eu",
+    "flag_colors": ["#15803D", "#DC2626"],
     "name_en": "European Green-Left Municipalism",
     "name_it": "Ecosocialismo & Municipalismo Verde (UE / Italia)",
     "summary_en": "Combines decarbonization, public commons, and civil pluralism.",
@@ -11,6 +12,7 @@
   {
     "id": "it_radicali",
     "region": "italia_eu",
+    "flag_colors": ["#F59E0B", "#FFFFFF"],
     "name_en": "European Civil-Libertarian Liberalism",
     "name_it": "Liberalismo Civile & Antiproibizionista (UE / Italia)",
     "summary_en": "Pro-market competition paired with radical civil liberties and justice reform.",
@@ -20,6 +22,7 @@
   {
     "id": "eu_ordolib",
     "region": "italia_eu",
+    "flag_colors": ["#1D4ED8", "#FACC15"],
     "name_en": "Continental Christian-Ordoliberalism",
     "name_it": "Ordoliberalismo & Popolarismo Europeo",
     "summary_en": "Rule-bound social market economy with traditional civic institutions.",
@@ -29,60 +32,197 @@
   {
     "id": "eu_pirate",
     "region": "italia_eu",
-    "name_en": "European Pirate & Open-Commons Movement",
-    "name_it": "Movimento Pirata & Beni Comuni Digitali (UE)",
-    "summary_en": "Open-source governance, sortition, privacy, and anti-monopoly IP reform.",
-    "summary_it": "Governance open-source, sorteggio civico, privacy e riforma dei brevetti.",
-    "vector": { "Sovereignty": 55, "Economy": -25, "Culture": 70, "Progress": 65, "Ecology": 45, "Justice": 65 }
+    "flag_colors": ["#111827", "#7C3AED"],
+    "name_en": "European Pirate / Digital Commons",
+    "name_it": "Partito Pirata Europeo (Beni Comuni Digitali)",
+    "summary_en": "Open-source governance, privacy rights, and liquid democracy.",
+    "summary_it": "Governance open-source, tutela della privacy e democrazia liquida.",
+    "vector": { "Sovereignty": 60, "Economy": -20, "Culture": 65, "Progress": 75, "Ecology": 40, "Justice": 55 }
   },
   {
-    "id": "gl_degrowth",
+    "id": "eu_christian_dem",
+    "region": "italia_eu",
+    "flag_colors": ["#0EA5E9", "#FFFFFF"],
+    "name_en": "European Christian Democracy",
+    "name_it": "Democrazia Cristiana Europea",
+    "summary_en": "Subsidiarity, family/community institutions, and a social market economy.",
+    "summary_it": "Sussidiarietà, corpi intermedi ed economia sociale di mercato.",
+    "vector": { "Sovereignty": -15, "Economy": 25, "Culture": -45, "Progress": -15, "Ecology": 20, "Justice": -15 }
+  },
+  {
+    "id": "it_municipalismo",
+    "region": "italia_eu",
+    "flag_colors": ["#0D9488", "#FFFFFF"],
+    "name_en": "Italian Neo-Municipalism & Civic Commons",
+    "name_it": "Neo-Municipalismo Italiano & Beni Comuni",
+    "summary_en": "Public water, urban civic spaces, and participatory municipal budgets.",
+    "summary_it": "Acqua pubblica, spazi civici urbani e bilanci partecipativi comunali.",
+    "vector": { "Sovereignty": 65, "Economy": -55, "Culture": 55, "Progress": 15, "Ecology": 65, "Justice": 60 }
+  },
+  {
+    "id": "it_azione_gl",
+    "region": "italia_eu",
+    "flag_colors": ["#DC2626", "#16A34A"],
+    "name_en": "Liberal Socialism (Giustizia e Libertà)",
+    "name_it": "Socialismo Liberale (Giustizia e Libertà)",
+    "summary_en": "Italian antifascist tradition uniting civil liberties with social justice.",
+    "summary_it": "Tradizione azionista che unisce libertà individuali e giustizia sociale.",
+    "vector": { "Sovereignty": 20, "Economy": -38, "Culture": 66, "Progress": 35, "Ecology": 30, "Justice": 58 }
+  },
+  {
+    "id": "it_olivetti",
+    "region": "italia_eu",
+    "flag_colors": ["#1E3A8A", "#EA580C"],
+    "name_en": "Olivettian Communitarian Movement",
+    "name_it": "Movimento Comunità (Adriano Olivetti)",
+    "summary_en": "Territorial federalism, humane industrial design, and workplace community.",
+    "summary_it": "Federalismo territoriale, industria a misura d'uomo e comunità locale.",
+    "vector": { "Sovereignty": 55, "Economy": -18, "Culture": 22, "Progress": 42, "Ecology": 52, "Justice": 48 }
+  },
+  {
+    "id": "eu_ventotene",
+    "region": "italia_eu",
+    "flag_colors": ["#003399", "#FFCC00"],
+    "name_en": "European Federalist Movement (Ventotene)",
+    "name_it": "Movimento Federalista Europeo (Ventotene)",
+    "summary_en": "Supranational federal democracy replacing competing nationalisms.",
+    "summary_it": "Democrazia federale sovranazionale per superare i nazionalismi.",
+    "vector": { "Sovereignty": -32, "Economy": -22, "Culture": 70, "Progress": 48, "Ecology": 42, "Justice": 46 }
+  },
+  {
+    "id": "eu_nordic_left",
+    "region": "italia_eu",
+    "flag_colors": ["#BE123C", "#16A34A"],
+    "name_en": "Nordic Red-Green Alliance",
+    "name_it": "Alleanza Rosso-Verde Nordica",
+    "summary_en": "Combines universal welfare, workers' rights, and rapid fossil phase-out.",
+    "summary_it": "Unisce welfare universale, diritti del lavoro e transizione ecologica.",
+    "vector": { "Sovereignty": 5, "Economy": -68, "Culture": 76, "Progress": 22, "Ecology": 82, "Justice": 74 }
+  },
+  {
+    "id": "eu_rural_sub",
+    "region": "italia_eu",
+    "flag_colors": ["#65A30D", "#78350F"],
+    "name_en": "European Rural Subsidiarity & Agrarianism",
+    "name_it": "Sussidiarietà Rurale & Agraria Europea",
+    "summary_en": "Protects family farms, food sovereignty, and local heritage against central mandates.",
+    "summary_it": "Tutela agricoltura locale, sovranità alimentare e comunità rurali.",
+    "vector": { "Sovereignty": 42, "Economy": 5, "Culture": -48, "Progress": -38, "Ecology": 52, "Justice": -15 }
+  },
+  {
+    "id": "eu_soc_patriot",
+    "region": "italia_eu",
+    "flag_colors": ["#1E40AF", "#DC2626"],
+    "name_en": "Sovereign Welfare Communitarianism",
+    "name_it": "Welfare Sovranista & Comunitario",
+    "summary_en": "Strong public industry and welfare paired with national sovereignty and tradition.",
+    "summary_it": "Industria pubblica e welfare forte uniti a sovranità nazionale e tradizione.",
+    "vector": { "Sovereignty": -58, "Economy": -36, "Culture": -55, "Progress": -18, "Ecology": 8, "Justice": -38 }
+  },
+  {
+    "id": "global_eacc",
     "region": "global",
-    "name_en": "Global Degrowth & Post-Growth Network",
-    "name_it": "Rete Globale per la Decrescita",
-    "summary_en": "Shorter workweeks, commons trusts, and strict ecological ceilings.",
-    "summary_it": "Settimane lavorative corte, beni comuni e tetti ecologici vincolanti.",
-    "vector": { "Sovereignty": 48, "Economy": -72, "Culture": 62, "Progress": -50, "Ecology": 92, "Justice": 70 }
+    "flag_colors": ["#7C3AED", "#06B6D4"],
+    "name_en": "Effective Accelerationism (e/acc)",
+    "name_it": "Accelerazionismo Efficace (e/acc)",
+    "summary_en": "Unrestricted AI, energy abundance, and market-driven civilizational scaling.",
+    "summary_it": "IA senza vincoli, abbondanza energetica e progresso guidato dal mercato.",
+    "vector": { "Sovereignty": 42, "Economy": 86, "Culture": 22, "Progress": 98, "Ecology": -68, "Justice": -12 }
   },
   {
-    "id": "gl_eacc",
+    "id": "global_foss",
     "region": "global",
-    "name_en": "Techno-Optimist / Permissionless Acceleration",
-    "name_it": "Tecno-Ottimismo & Innovazione Aperta",
-    "summary_en": "Unconstrained scientific speed, abundance via markets and compute.",
-    "summary_it": "Velocità scientifica senza freni, abbondanza tramite mercati e calcolo.",
-    "vector": { "Sovereignty": 40, "Economy": 82, "Culture": 25, "Progress": 95, "Ecology": -55, "Justice": -15 }
+    "flag_colors": ["#0F172A", "#22C55E"],
+    "name_en": "Open-Source & Digital Commons Movement",
+    "name_it": "Movimento Open-Source & Conoscenza Libera",
+    "summary_en": "Collaborative non-proprietary software, science, and peer-to-peer networks.",
+    "summary_it": "Software libero, scienza aperta e reti peer-to-peer collaborative.",
+    "vector": { "Sovereignty": 72, "Economy": -35, "Culture": 68, "Progress": 76, "Ecology": 32, "Justice": 55 }
   },
   {
-    "id": "gl_ancap",
+    "id": "global_buen_vivir",
     "region": "global",
-    "name_en": "Polycentric Voluntaryism / Anarcho-Capitalism",
-    "name_it": "Volontarismo Policentrico / Anarco-Capitalismo",
-    "summary_en": "Private arbitration, cryptographic self-custody, and zero state monopoly.",
-    "summary_it": "Arbitrato privato, autocustodia crittografica e fine del monopolio statale.",
-    "vector": { "Sovereignty": 95, "Economy": 95, "Culture": 20, "Progress": 65, "Ecology": -25, "Justice": -15 }
+    "flag_colors": ["#16A34A", "#FACC15"],
+    "name_en": "Buen Vivir & Global Degrowth",
+    "name_it": "Buen Vivir & Decrescita Globale",
+    "summary_en": "Rights of nature, indigenous stewardship, and post-GDP wellbeing.",
+    "summary_it": "Diritti della natura, saperi indigeni e benessere oltre il PIL.",
+    "vector": { "Sovereignty": 55, "Economy": -74, "Culture": 64, "Progress": -58, "Ecology": 95, "Justice": 68 }
   },
   {
-    "id": "gl_natcon",
+    "id": "global_austrian",
     "region": "global",
-    "name_en": "National Conservatism",
-    "name_it": "Conservatorismo Nazionale",
-    "summary_en": "Strong borders, inherited cultural norms, and strategic industrial policy.",
-    "summary_it": "Confini forti, tradizioni ereditate e politica industriale strategica.",
-    "vector": { "Sovereignty": -60, "Economy": 10, "Culture": -78, "Progress": -25, "Ecology": -35, "Justice": -65 }
+    "flag_colors": ["#FACC15", "#000000"],
+    "name_en": "Austrian / Voluntaryist Caucus",
+    "name_it": "Corrente Austriaca / Volontarista",
+    "summary_en": "Hard money, zero state monopolies, and voluntary contractual order.",
+    "summary_it": "Moneta sana, fine dei monopoli statali e ordine contrattuale volontario.",
+    "vector": { "Sovereignty": 94, "Economy": 95, "Culture": 18, "Progress": 58, "Ecology": -32, "Justice": -15 }
   },
   {
-    "id": "hist_syndicalism",
-    "region": "historical",
-    "name_en": "Iberian Anarcho-Syndicalism (CNT-FAI)",
-    "name_it": "Anarco-Sindacalismo Iberico (1936)",
-    "summary_en": "Federated worker syndicates replacing both state ministries and private capital.",
-    "summary_it": "Sindacati federati al posto di ministeri statali e capitale privato.",
-    "vector": { "Sovereignty": 90, "Economy": -88, "Culture": 75, "Progress": 20, "Ecology": 25, "Justice": 70 }
+    "id": "global_cascadia",
+    "region": "global",
+    "flag_colors": ["#1E3A8A", "#15803D"],
+    "name_en": "Bioregionalist Movement (Cascadia)",
+    "name_it": "Movimento Bioregionalista (Cascadia)",
+    "summary_en": "Watershed-based local governance uniting ecological and civic autonomy.",
+    "summary_it": "Autogoverno locale su base ecosistemica e bacini idrografici.",
+    "vector": { "Sovereignty": 76, "Economy": -52, "Culture": 62, "Progress": -25, "Ecology": 90, "Justice": 58 }
+  },
+  {
+    "id": "global_pragmatic_prog",
+    "region": "global",
+    "flag_colors": ["#2563EB", "#38BDF8"],
+    "name_en": "Pragmatic Progressive Reformism",
+    "name_it": "Riformismo Progressista Pragmatico",
+    "summary_en": "Evidence-based public investment, zoning reform, and clean energy abundance.",
+    "summary_it": "Investimenti pubblici basati sui dati, innovazione ed energia pulita.",
+    "vector": { "Sovereignty": -15, "Economy": -18, "Culture": 72, "Progress": 66, "Ecology": 52, "Justice": 45 }
+  },
+  {
+    "id": "global_zapatismo",
+    "region": "global",
+    "flag_colors": ["#000000", "#DC2626"],
+    "name_en": "Neozapatismo & Autonomy Networks",
+    "name_it": "Neozapatismo & Reti di Autonomia",
+    "summary_en": "Horizontal indigenous autonomy resisting extractivism and state centralization.",
+    "summary_it": "Autonomia orizzontale contro estrattivismo e centralizzazione statale.",
+    "vector": { "Sovereignty": 88, "Economy": -76, "Culture": 62, "Progress": -25, "Ecology": 82, "Justice": 76 }
+  },
+  {
+    "id": "global_civic_nat",
+    "region": "global",
+    "flag_colors": ["#0284C7", "#FDE047"],
+    "name_en": "Civic Nationalist Reformism",
+    "name_it": "Nazionalismo Civico Riformista",
+    "summary_en": "Shared constitutional citizenship, sovereign borders, and open domestic markets.",
+    "summary_it": "Cittadinanza costituzionale condivisa, sovranità e mercato interno aperto.",
+    "vector": { "Sovereignty": -28, "Economy": 32, "Culture": -28, "Progress": 15, "Ecology": 12, "Justice": -22 }
+  },
+  {
+    "id": "global_georgist",
+    "region": "global",
+    "flag_colors": ["#15803D", "#FACC15"],
+    "name_en": "Modern Georgist / Land-Tax Network",
+    "name_it": "Rete Georgista Moderna (Tassa sulla Terra)",
+    "summary_en": "Urban density, land-value capture, and citizen dividends with free enterprise.",
+    "summary_it": "Cattura della rendita fondiaria e dividendo civico con impresa libera.",
+    "vector": { "Sovereignty": 28, "Economy": 22, "Culture": 38, "Progress": 42, "Ecology": 52, "Justice": 32 }
+  },
+  {
+    "id": "global_dev_state",
+    "region": "global",
+    "flag_colors": ["#DC2626", "#FACC15"],
+    "name_en": "Techno-Developmental Statism",
+    "name_it": "Statalismo Tecno-Sviluppista",
+    "summary_en": "State-directed AI, semiconductors, high-speed rail, and energy sovereignty.",
+    "summary_it": "Politica industriale per IA, energia, ferrovie e sovranità tecnologica.",
+    "vector": { "Sovereignty": -76, "Economy": -12, "Culture": -25, "Progress": 84, "Ecology": -22, "Justice": -56 }
   },
   {
     "id": "hist_diggers",
     "region": "historical",
+    "flag_colors": ["#166534", "#92400E"],
     "name_en": "The Diggers / Agrarian Commons (1649)",
     "name_it": "I Diggers / Beni Comuni Agrari (1649)",
     "summary_en": "Non-violent reclamation of enclosed common land for shared subsistence.",
@@ -92,46 +232,91 @@
   {
     "id": "hist_georgism",
     "region": "historical",
-    "name_en": "Georgist Single-Tax Movement",
-    "name_it": "Movimento Georgista (Imposta Unica sulla Terra)",
+    "flag_colors": ["#15803D", "#EAB308"],
+    "name_en": "Georgist Single-Tax Movement (1879)",
+    "name_it": "Movimento Georgista (Imposta Unica, 1879)",
     "summary_en": "Free markets for labor and enterprise paired with 100% land-value capture.",
     "summary_it": "Mercato libero per lavoro e impresa unito alla cattura della rendita fondiaria.",
     "vector": { "Sovereignty": 25, "Economy": 15, "Culture": 30, "Progress": 35, "Ecology": 45, "Justice": 35 }
   },
   {
-    "id": "eu_christian_dem",
-    "region": "italia_eu",
-    "name_en": "European Christian Democracy (Social Market)",
-    "name_it": "Democrazia Cristiana Europea (Economia Sociale di Mercato)",
-    "summary_en": "Subsidiarity, family/community institutions, and a regulated social market economy.",
-    "summary_it": "Sussidiarietà, corpi intermedi ed economia sociale di mercato.",
-    "vector": { "Sovereignty": -15, "Economy": 25, "Culture": -45, "Progress": -15, "Ecology": 20, "Justice": -15 }
-  },
-  {
-    "id": "global_pirate",
-    "region": "global",
-    "name_en": "Pirate Party / Digital Commons Movement",
-    "name_it": "Movimento Pirata / Beni Comuni Digitali",
-    "summary_en": "Open-source governance, copyright reform, liquid democracy, and privacy rights.",
-    "summary_it": "Governance open-source, riforma del copyright, democrazia liquida e privacy.",
-    "vector": { "Sovereignty": 60, "Economy": -20, "Culture": 65, "Progress": 75, "Ecology": 40, "Justice": 55 }
-  },
-  {
-    "id": "it_municipalismo",
-    "region": "italia_eu",
-    "name_en": "Italian Neo-Municipalism & Civic Commons",
-    "name_it": "Neo-Municipalismo Italiano & Beni Comuni",
-    "summary_en": "Public water, urban civic spaces, and participatory municipal budgets.",
-    "summary_it": "Acqua pubblica, spazi civici urbani e bilanci partecipativi comunali.",
-    "vector": { "Sovereignty": 65, "Economy": -55, "Culture": 55, "Progress": 15, "Ecology": 65, "Justice": 60 }
-  },
-  {
     "id": "hist_mutualism",
     "region": "historical",
+    "flag_colors": ["#000000", "#EA580C"],
     "name_en": "Proudhonian Mutualism (1840s)",
     "name_it": "Mutualismo Proudhoniano (1840)",
     "summary_en": "Freed markets without capitalist rent or state monopoly, built on worker credit unions.",
     "summary_it": "Mercati liberi da rendita e monopolio statale, basati su banche del popolo.",
     "vector": { "Sovereignty": 82, "Economy": -25, "Culture": 45, "Progress": 15, "Ecology": 25, "Justice": 65 }
+  },
+  {
+    "id": "hist_solidarnosc",
+    "region": "historical",
+    "flag_colors": ["#FFFFFF", "#DC2626"],
+    "name_en": "Solidarity (Solidarność, 1980)",
+    "name_it": "Solidarność (Polonia, 1980)",
+    "summary_en": "Independent self-managed trade unionism uniting workers against party-state rule.",
+    "summary_it": "Sindacalismo indipendente autogestito contro il monopolio statale.",
+    "vector": { "Sovereignty": 45, "Economy": -32, "Culture": -28, "Progress": 15, "Ecology": 18, "Justice": 42 }
+  },
+  {
+    "id": "hist_distributism",
+    "region": "historical",
+    "flag_colors": ["#B91C1C", "#FACC15"],
+    "name_en": "Distributist Guild Movement (1910s)",
+    "name_it": "Movimento Distributista delle Gilde",
+    "summary_en": "Widespread family ownership, local guilds, and opposition to both monopoly & state.",
+    "summary_it": "Proprietà diffusa, gilde locali e opposizione sia ai monopoli che allo Stato totale.",
+    "vector": { "Sovereignty": 52, "Economy": -6, "Culture": -65, "Progress": -48, "Ecology": 42, "Justice": -15 }
+  },
+  {
+    "id": "hist_fabian",
+    "region": "historical",
+    "flag_colors": ["#991B1B", "#FFFFFF"],
+    "name_en": "Fabian Society (1884)",
+    "name_it": "Società Fabiana (1884)",
+    "summary_en": "Gradual, democratic reform advancing universal welfare and public ownership.",
+    "summary_it": "Riformismo graduale e democratico per welfare e proprietà pubblica.",
+    "vector": { "Sovereignty": -28, "Economy": -58, "Culture": 48, "Progress": 40, "Ecology": 15, "Justice": 38 }
+  },
+  {
+    "id": "hist_chartists",
+    "region": "historical",
+    "flag_colors": ["#1E3A8A", "#DC2626"],
+    "name_en": "Chartist Movement (1838–1857)",
+    "name_it": "Movimento Cartista (1838–1857)",
+    "summary_en": "Working-class campaign for universal suffrage, secret ballots, and equal districts.",
+    "summary_it": "Lotta operaia per suffragio universale, voto segreto e parlamento annuale.",
+    "vector": { "Sovereignty": 38, "Economy": -42, "Culture": 38, "Progress": 28, "Ecology": 0, "Justice": 45 }
+  },
+  {
+    "id": "hist_iww",
+    "region": "historical",
+    "flag_colors": ["#DC2626", "#000000"],
+    "name_en": "Industrial Workers / Syndicalism (1905)",
+    "name_it": "Sindacalismo Rivoluzionario (IWW, 1905)",
+    "summary_en": "One big union uniting workers directly to manage industrial democracy.",
+    "summary_it": "Unico grande sindacato orizzontale per la democrazia industriale.",
+    "vector": { "Sovereignty": 80, "Economy": -88, "Culture": 66, "Progress": 28, "Ecology": 22, "Justice": 58 }
+  },
+  {
+    "id": "hist_ccf",
+    "region": "historical",
+    "flag_colors": ["#EA580C", "#16A34A"],
+    "name_en": "Cooperative Commonwealth Federation",
+    "name_it": "Federazione del Commonwealth Cooperativo",
+    "summary_en": "Agrarian-labor alliance establishing universal healthcare and public utilities.",
+    "summary_it": "Alleanza agrario-operaia che fondò sanità pubblica e servizi comuni.",
+    "vector": { "Sovereignty": 15, "Economy": -56, "Culture": 42, "Progress": 22, "Ecology": 45, "Justice": 46 }
+  },
+  {
+    "id": "hist_levellers",
+    "region": "historical",
+    "flag_colors": ["#15803D", "#FFFFFF"],
+    "name_en": "The Levellers (1647)",
+    "name_it": "I Levellers (1647)",
+    "summary_en": "Early constitutional movement for popular sovereignty, religious freedom, and trade.",
+    "summary_it": "Pionieri di sovranità popolare, libertà religiosa e diritti naturali.",
+    "vector": { "Sovereignty": 70, "Economy": 32, "Culture": 42, "Progress": 25, "Ecology": 10, "Justice": 38 }
   }
 ]

@@ -290,5 +290,400 @@
       "Justice": 45.0
     },
     "euclidean_threshold": 30.0
+  },
+  {
+    "anchor_id": "MARXISM",
+    "label": "Historical Materialism / Marxism",
+    "school_of_thought": "Scientific Socialism",
+    "thinker_name": "Karl Marx",
+    "thinker_role": "Philosopher & Economist",
+    "primary_texts": [
+      "Marx, K. (1867). Capital, Vol. I.",
+      "Marx, K. & Engels, F. (1848). The Communist Manifesto."
+    ],
+    "target_vector": {
+      "Sovereignty": -35.0,
+      "Economy": -95.0,
+      "Culture": 50.0,
+      "Progress": 60.0,
+      "Ecology": 20.0,
+      "Justice": 20.0
+    },
+    "euclidean_threshold": 34.0
+  },
+  {
+    "anchor_id": "GRAMSCI_HEG",
+    "label": "Democratic Cultural Marxism",
+    "school_of_thought": "Counter-Hegemonic Praxis",
+    "thinker_name": "Antonio Gramsci",
+    "thinker_role": "Philosopher & Political Theorist",
+    "primary_texts": [
+      "Gramsci, A. (1947). Prison Notebooks.",
+      "Gramsci, A. (1920). L'Ordine Nuovo."
+    ],
+    "target_vector": {
+      "Sovereignty": -20.0,
+      "Economy": -82.0,
+      "Culture": 65.0,
+      "Progress": 35.0,
+      "Ecology": 30.0,
+      "Justice": 45.0
+    },
+    "euclidean_threshold": 32.0
+  },
+  {
+    "anchor_id": "LUXEMBURG_COUNCIL",
+    "label": "Council Communism",
+    "school_of_thought": "Democratic Workers' Councils",
+    "thinker_name": "Rosa Luxemburg",
+    "thinker_role": "Economist & Revolutionary Theorist",
+    "primary_texts": [
+      "Luxemburg, R. (1900). Reform or Revolution.",
+      "Luxemburg, R. (1918). The Russian Revolution."
+    ],
+    "target_vector": {
+      "Sovereignty": 45.0,
+      "Economy": -90.0,
+      "Culture": 72.0,
+      "Progress": 40.0,
+      "Ecology": 35.0,
+      "Justice": 60.0
+    },
+    "euclidean_threshold": 34.0
+  },
+  {
+    "anchor_id": "CABRAL_LIB",
+    "label": "Anti-Colonial Democratic Socialism",
+    "school_of_thought": "National Liberation & Popular Power",
+    "thinker_name": "Amílcar Cabral",
+    "thinker_role": "Agronomist & Liberation Leader",
+    "primary_texts": [
+      "Cabral, A. (1973). Return to the Source.",
+      "Cabral, A. (1979). Unity and Struggle."
+    ],
+    "target_vector": {
+      "Sovereignty": 20.0,
+      "Economy": -76.0,
+      "Culture": 55.0,
+      "Progress": 30.0,
+      "Ecology": 55.0,
+      "Justice": 55.0
+    },
+    "euclidean_threshold": 32.0
+  },
+  {
+    "anchor_id": "OSTROM_COMMONS",
+    "label": "Polycentric Commons Governance",
+    "school_of_thought": "Institutional Commons Economics",
+    "thinker_name": "Elinor Ostrom",
+    "thinker_role": "Nobel Political Economist",
+    "primary_texts": [
+      "Ostrom, E. (1990). Governing the Commons.",
+      "Ostrom, E. (2005). Understanding Institutional Diversity."
+    ],
+    "target_vector": {
+      "Sovereignty": 62.0,
+      "Economy": -32.0,
+      "Culture": 25.0,
+      "Progress": 20.0,
+      "Ecology": 72.0,
+      "Justice": 42.0
+    },
+    "euclidean_threshold": 30.0
+  },
+  {
+    "anchor_id": "ARENDT_CIVIC",
+    "label": "Civic Republicanism & Pluralism",
+    "school_of_thought": "Deliberative Public Sphere",
+    "thinker_name": "Hannah Arendt",
+    "thinker_role": "Political Philosopher",
+    "primary_texts": [
+      "Arendt, H. (1958). The Human Condition.",
+      "Arendt, H. (1963). On Revolution."
+    ],
+    "target_vector": {
+      "Sovereignty": 55.0,
+      "Economy": -15.0,
+      "Culture": 48.0,
+      "Progress": -15.0,
+      "Ecology": 30.0,
+      "Justice": 50.0
+    },
+    "euclidean_threshold": 30.0
+  },
+  {
+    "anchor_id": "BAKUNIN_ANARCH",
+    "label": "Collectivist Anarchism",
+    "school_of_thought": "Anti-Statist Federalism",
+    "thinker_name": "Mikhail Bakunin",
+    "thinker_role": "Revolutionary Philosopher",
+    "primary_texts": [
+      "Bakunin, M. (1873). Statism and Anarchy.",
+      "Bakunin, M. (1882). God and the State."
+    ],
+    "target_vector": {
+      "Sovereignty": 94.0,
+      "Economy": -88.0,
+      "Culture": 65.0,
+      "Progress": 20.0,
+      "Ecology": 35.0,
+      "Justice": 58.0
+    },
+    "euclidean_threshold": 35.0
+  },
+  {
+    "anchor_id": "SMITH_MORAL",
+    "label": "Moral-Sentiment Market Liberalism",
+    "school_of_thought": "Classical Political Economy",
+    "thinker_name": "Adam Smith",
+    "thinker_role": "Moral Philosopher & Economist",
+    "primary_texts": [
+      "Smith, A. (1759). The Theory of Moral Sentiments.",
+      "Smith, A. (1776). The Wealth of Nations."
+    ],
+    "target_vector": {
+      "Sovereignty": 28.0,
+      "Economy": 64.0,
+      "Culture": 10.0,
+      "Progress": 35.0,
+      "Ecology": -10.0,
+      "Justice": 12.0
+    },
+    "euclidean_threshold": 30.0
+  },
+  {
+    "anchor_id": "MILL_LIB",
+    "label": "Liberal Utilitarianism",
+    "school_of_thought": "Cooperative Reform Liberalism",
+    "thinker_name": "John Stuart Mill",
+    "thinker_role": "Philosopher & Economist",
+    "primary_texts": [
+      "Mill, J. S. (1859). On Liberty.",
+      "Mill, J. S. (1869). The Subjection of Women."
+    ],
+    "target_vector": {
+      "Sovereignty": 35.0,
+      "Economy": 18.0,
+      "Culture": 72.0,
+      "Progress": 52.0,
+      "Ecology": 25.0,
+      "Justice": 48.0
+    },
+    "euclidean_threshold": 30.0
+  },
+  {
+    "anchor_id": "FRIEDMAN_MON",
+    "label": "Monetarist Free-Market Liberalism",
+    "school_of_thought": "Chicago School Economics",
+    "thinker_name": "Milton Friedman",
+    "thinker_role": "Nobel Economist",
+    "primary_texts": [
+      "Friedman, M. (1962). Capitalism and Freedom.",
+      "Friedman, M. (1980). Free to Choose."
+    ],
+    "target_vector": {
+      "Sovereignty": 52.0,
+      "Economy": 88.0,
+      "Culture": 22.0,
+      "Progress": 55.0,
+      "Ecology": -48.0,
+      "Justice": -18.0
+    },
+    "euclidean_threshold": 32.0
+  },
+  {
+    "anchor_id": "NOZICK_MIN",
+    "label": "Constitutional Minarchism",
+    "school_of_thought": "Rights-Based Night-Watchman State",
+    "thinker_name": "Robert Nozick",
+    "thinker_role": "Political Philosopher",
+    "primary_texts": [
+      "Nozick, R. (1974). Anarchy, State, and Utopia."
+    ],
+    "target_vector": {
+      "Sovereignty": 76.0,
+      "Economy": 86.0,
+      "Culture": 28.0,
+      "Progress": 48.0,
+      "Ecology": -35.0,
+      "Justice": -24.0
+    },
+    "euclidean_threshold": 32.0
+  },
+  {
+    "anchor_id": "HOBBES_SOV",
+    "label": "Sovereign Social-Contract Realism",
+    "school_of_thought": "Order & Leviathan Theory",
+    "thinker_name": "Thomas Hobbes",
+    "thinker_role": "Political Philosopher",
+    "primary_texts": [
+      "Hobbes, T. (1651). Leviathan."
+    ],
+    "target_vector": {
+      "Sovereignty": -92.0,
+      "Economy": 20.0,
+      "Culture": -58.0,
+      "Progress": -10.0,
+      "Ecology": -25.0,
+      "Justice": -88.0
+    },
+    "euclidean_threshold": 34.0
+  },
+  {
+    "anchor_id": "MACHIAVELLI_REAL",
+    "label": "Civic Realpolitik",
+    "school_of_thought": "Republican Power Realism",
+    "thinker_name": "Niccolò Machiavelli",
+    "thinker_role": "Statesman & Philosopher",
+    "primary_texts": [
+      "Machiavelli, N. (1532). The Prince.",
+      "Machiavelli, N. (1531). Discourses on Livy."
+    ],
+    "target_vector": {
+      "Sovereignty": -52.0,
+      "Economy": 15.0,
+      "Culture": -28.0,
+      "Progress": 12.0,
+      "Ecology": -30.0,
+      "Justice": -62.0
+    },
+    "euclidean_threshold": 32.0
+  },
+  {
+    "anchor_id": "LKY_DEV",
+    "label": "Developmental Meritocratic Realism",
+    "school_of_thought": "Pragmatic Technocratic Governance",
+    "thinker_name": "Lee Kuan Yew",
+    "thinker_role": "Founding Prime Minister · Singapore",
+    "primary_texts": [
+      "Lee, K. Y. (2000). From Third World to First."
+    ],
+    "target_vector": {
+      "Sovereignty": -76.0,
+      "Economy": 42.0,
+      "Culture": -35.0,
+      "Progress": 76.0,
+      "Ecology": -22.0,
+      "Justice": -78.0
+    },
+    "euclidean_threshold": 33.0
+  },
+  {
+    "anchor_id": "DEGAULLE_SOV",
+    "label": "Sovereign Republican Dirigisme",
+    "school_of_thought": "National Strategic Statism",
+    "thinker_name": "Charles de Gaulle",
+    "thinker_role": "Statesman & President of France",
+    "primary_texts": [
+      "de Gaulle, C. (1954). War Memoirs."
+    ],
+    "target_vector": {
+      "Sovereignty": -72.0,
+      "Economy": -18.0,
+      "Culture": -45.0,
+      "Progress": 40.0,
+      "Ecology": -10.0,
+      "Justice": -42.0
+    },
+    "euclidean_threshold": 32.0
+  },
+  {
+    "anchor_id": "CHESTERTON_DIST",
+    "label": "Distributism & Subsidiarity",
+    "school_of_thought": "Widespread Small Ownership",
+    "thinker_name": "G. K. Chesterton",
+    "thinker_role": "Writer & Social Critic",
+    "primary_texts": [
+      "Chesterton, G. K. (1926). The Outline of Sanity.",
+      "Belloc, H. (1912). The Servile State."
+    ],
+    "target_vector": {
+      "Sovereignty": 52.0,
+      "Economy": -8.0,
+      "Culture": -68.0,
+      "Progress": -48.0,
+      "Ecology": 42.0,
+      "Justice": -15.0
+    },
+    "euclidean_threshold": 31.0
+  },
+  {
+    "anchor_id": "WEIL_ROOTS",
+    "label": "Rooted Ethical Communitarianism",
+    "school_of_thought": "Civic Obligations & Spiritual Labor",
+    "thinker_name": "Simone Weil",
+    "thinker_role": "Philosopher & Activist",
+    "primary_texts": [
+      "Weil, S. (1949). The Need for Roots.",
+      "Weil, S. (1934). Oppression and Liberty."
+    ],
+    "target_vector": {
+      "Sovereignty": 48.0,
+      "Economy": -58.0,
+      "Culture": -15.0,
+      "Progress": -38.0,
+      "Ecology": 62.0,
+      "Justice": 58.0
+    },
+    "euclidean_threshold": 32.0
+  },
+  {
+    "anchor_id": "SEN_CAPAB",
+    "label": "Capabilities Liberalism",
+    "school_of_thought": "Development as Freedom",
+    "thinker_name": "Amartya Sen",
+    "thinker_role": "Nobel Economist & Philosopher",
+    "primary_texts": [
+      "Sen, A. (1999). Development as Freedom.",
+      "Sen, A. (2009). The Idea of Justice."
+    ],
+    "target_vector": {
+      "Sovereignty": 5.0,
+      "Economy": -28.0,
+      "Culture": 66.0,
+      "Progress": 48.0,
+      "Ecology": 46.0,
+      "Justice": 62.0
+    },
+    "euclidean_threshold": 30.0
+  },
+  {
+    "anchor_id": "HABERMAS_DELIB",
+    "label": "Deliberative Constitutionalism",
+    "school_of_thought": "Communicative Democracy",
+    "thinker_name": "Jürgen Habermas",
+    "thinker_role": "Philosopher & Sociologist",
+    "primary_texts": [
+      "Habermas, J. (1981). Theory of Communicative Action.",
+      "Habermas, J. (1992). Between Facts and Norms."
+    ],
+    "target_vector": {
+      "Sovereignty": -12.0,
+      "Economy": -25.0,
+      "Culture": 70.0,
+      "Progress": 35.0,
+      "Ecology": 42.0,
+      "Justice": 60.0
+    },
+    "euclidean_threshold": 30.0
+  },
+  {
+    "anchor_id": "SANKARA_ECO",
+    "label": "Eco-Sovereign Populism",
+    "school_of_thought": "Anti-Imperialist Ecological Development",
+    "thinker_name": "Thomas Sankara",
+    "thinker_role": "Revolutionary Statesman · Burkina Faso",
+    "primary_texts": [
+      "Sankara, T. (1988). Thomas Sankara Speaks."
+    ],
+    "target_vector": {
+      "Sovereignty": -45.0,
+      "Economy": -82.0,
+      "Culture": 58.0,
+      "Progress": 28.0,
+      "Ecology": 72.0,
+      "Justice": 30.0
+    },
+    "euclidean_threshold": 34.0
   }
 ]

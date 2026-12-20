@@ -1,0 +1,90 @@
+[
+  {
+    "id": "healthcare_commons",
+    "topic_en": "Healthcare & Core Services",
+    "topic_it": "Sanità e Servizi Essenziali",
+    "neg_stance_en": "Universal public",
+    "neg_stance_it": "Pubblica universale",
+    "pos_stance_en": "Private insurance",
+    "pos_stance_it": "Assicurativa privata",
+    "color": "#FB7185",
+    "weights": { "Economy": 0.85, "Justice": -0.15 }
+  },
+  {
+    "id": "ai_tech_policy",
+    "topic_en": "AI & Biotech Regulation",
+    "topic_it": "Regolazione IA e Biotech",
+    "neg_stance_en": "Strict safety pause",
+    "neg_stance_it": "Pausa precauzionale",
+    "pos_stance_en": "Open acceleration",
+    "pos_stance_it": "Piena accelerazione",
+    "color": "#A78BFA",
+    "weights": { "Progress": 0.9, "Ecology": -0.1 }
+  },
+  {
+    "id": "climate_caps",
+    "topic_en": "Climate & Extraction",
+    "topic_it": "Clima ed Estrazione",
+    "neg_stance_en": "Growth & energy first",
+    "neg_stance_it": "Crescita ed energia",
+    "pos_stance_en": "Binding eco-caps",
+    "pos_stance_it": "Limiti ecologici rigidi",
+    "color": "#4ADE80",
+    "weights": { "Ecology": 0.85, "Economy": -0.15 }
+  },
+  {
+    "id": "criminal_justice",
+    "topic_en": "Prisons & Policing",
+    "topic_it": "Carceri e Sicurezza",
+    "neg_stance_en": "Tough deterrence",
+    "neg_stance_it": "Deterrenza severa",
+    "pos_stance_en": "Restorative reform",
+    "pos_stance_it": "Riforma riparativa",
+    "color": "#FBBF24",
+    "weights": { "Justice": 0.85, "Sovereignty": 0.15 }
+  },
+  {
+    "id": "local_referenda",
+    "topic_en": "Local Veto & Referenda",
+    "topic_it": "Veto Locale e Referendum",
+    "neg_stance_en": "National mandate",
+    "neg_stance_it": "Mandato nazionale",
+    "pos_stance_en": "Binding local veto",
+    "pos_stance_it": "Veto locale vincolante",
+    "color": "#34D399",
+    "weights": { "Sovereignty": 0.9, "Culture": 0.1 }
+  },
+  {
+    "id": "wealth_land_tax",
+    "topic_en": "Land & Wealth Taxation",
+    "topic_it": "Tassazione Rendita e Capitali",
+    "neg_stance_en": "Progressive / land tax",
+    "neg_stance_it": "Progressiva / rendita",
+    "pos_stance_en": "Low flat taxes",
+    "pos_stance_it": "Tasse basse e flat",
+    "color": "#F97316",
+    "weights": { "Economy": 0.78, "Ecology": -0.22 }
+  },
+  {
+    "id": "civic_pluralism",
+    "topic_en": "Culture & Integration",
+    "topic_it": "Cultura e Integrazione",
+    "neg_stance_en": "Assimilationist",
+    "neg_stance_it": "Assimilazionista",
+    "pos_stance_en": "Official pluralism",
+    "pos_stance_it": "Pluralismo aperto",
+    "color": "#38BDF8",
+    "weights": { "Culture": 0.85, "Sovereignty": 0.15 }
+  },
+  {
+    "id": "energy_scale",
+    "topic_en": "Energy Infrastructure",
+    "topic_it": "Infrastrutture Energetiche",
+    "neg_stance_en": "Low-impact local grid",
+    "neg_stance_it": "Rete locale leggera",
+    "pos_stance_en": "High-density scale",
+    "pos_stance_it": "Alta densità industriale",
+    "color": "#2DD4BF",
+    "weights": { "Progress": 0.55, "Ecology": -0.45 }
+  }
+]

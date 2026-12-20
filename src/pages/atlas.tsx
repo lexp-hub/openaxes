@@ -1,19 +1,23 @@
 import { useEffect, useState } from 'react';
+import { MiniFlag } from '@/components/canvas/NeoEmblemBadge';
 import { Shell } from '@/components/layout/Shell';
 import theoreticalAnchors from '@/data/anchors/theoretical_anchors.json';
 import systemsData from '@/data/countries/systems.json';
 import governmentsData from '@/data/governments/forms_of_government.json';
 import movementsData from '@/data/movements/movements.json';
 import coreValuesData from '@/data/values/core_values.json';
+import policyIssuesData from '@/data/values/policy_issues.json';
 import subAxesData from '@/data/values/sub_axes.json';
 import type { AxisName, TheoreticalAnchor } from '@/engine/dag/types';
 import { computeVectorMatchPct, rankTheoreticalAnchors } from '@/engine/math/projection';
-import type { CoreValueDef, FormOfGovernment, SubAxisDef } from '@/engine/math/projectionsExtended';
+import type { CoreValueDef, FormOfGovernment, PolicyIssueDef, SubAxisDef } from '@/engine/math/projectionsExtended';
 import { useOpenAxesStore } from '@/engine/state/store';
 import { useLocaleStore } from '@/i18n/useLocale';
 
 interface CountrySystem {
   id: string;
+  era?: 'modern' | 'historical';
+  flag_colors?: string[];
   name_en: string;
   name_it: string;
   system_en: string;
@@ -28,6 +32,7 @@ interface CountrySystem {
 interface MovementEntry {
   id: string;
   region: 'italia_eu' | 'global' | 'historical';
+  flag_colors?: string[];
   name_en: string;
   name_it: string;
   summary_en: string;
@@ -41,6 +46,7 @@ const SYSTEMS = systemsData as CountrySystem[];
 const MOVEMENTS = movementsData as MovementEntry[];
 const CORE_VALUES = coreValuesData as CoreValueDef[];
 const SUB_AXES = subAxesData as SubAxisDef[];
+const POLICY_ISSUES = policyIssuesData as PolicyIssueDef[];
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
 type AtlasTab = 'ideologies' | 'governments' | 'countries' | 'movements' | 'values';
@@ -59,6 +65,7 @@ export default function AtlasPage() {
   const [query, setQuery] = useState('');
   const [sortMode, setSortMode] = useState<SortMode>('default');
   const [region, setRegion] = useState<'all' | 'italia_eu' | 'global' | 'historical'>('all');
+  const [era, setEra] = useState<'all' | 'modern' | 'historical'>('all');
 
   useEffect(() => {
     hydrateCheckpoint();
@@ -99,7 +106,10 @@ export default function AtlasPage() {
   );
 
   const sysRows = sortByFit(
-    SYSTEMS.map((s) => ({ s, ...computeVectorMatchPct(positions, doubt, s.vector) }))
+    SYSTEMS.filter((s) => era === 'all' || (s.era ?? 'modern') === era).map((s) => ({
+      s,
+      ...computeVectorMatchPct(positions, doubt, s.vector),
+    }))
   ).filter(
     (row) =>
       !q ||
@@ -128,7 +138,7 @@ export default function AtlasPage() {
     { key: 'governments', label: isIt ? 'Forme di Governo' : 'Forms of Government', count: GOVERNMENTS.length },
     { key: 'countries', label: isIt ? 'Paesi & Sistemi' : 'Countries & Systems', count: SYSTEMS.length },
     { key: 'movements', label: isIt ? 'Movimenti' : 'Movements', count: MOVEMENTS.length },
-    { key: 'values', label: isIt ? 'Valori & Sottocategorie' : 'Values & Sub-Axes', count: CORE_VALUES.length + SUB_AXES.length },
+    { key: 'values', label: isIt ? 'Valori, Sottocategorie & Policy' : 'Values, Sub-Axes & Policy', count: CORE_VALUES.length + SUB_AXES.length + POLICY_ISSUES.length },
   ];
 
   return (
@@ -293,28 +303,57 @@ export default function AtlasPage() {
         )}
 
         {tab === 'countries' && (
-          <div className="oa-grid-2">
-            {sysRows.map(({ s, fitPct }) => (
-              <div key={s.id} className="oa-card" style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', alignItems: 'baseline' }}>
-                  <strong>{isIt ? s.name_it : s.name_en}</strong>
-                  {hasProfile && (
-                    <span className="oa-mono" style={{ fontWeight: 700, fontSize: '0.85rem' }}>
-                      {Math.round(fitPct)}%
-                    </span>
-                  )}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+              {(
+                [
+                  ['all', isIt ? `Tutti (${SYSTEMS.length})` : `All (${SYSTEMS.length})`],
+                  ['modern', isIt ? `Moderni (${SYSTEMS.filter((s) => (s.era ?? 'modern') === 'modern').length})` : `Modern (${SYSTEMS.filter((s) => (s.era ?? 'modern') === 'modern').length})`],
+                  ['historical', isIt ? `Storici (${SYSTEMS.filter((s) => s.era === 'historical').length})` : `Historical (${SYSTEMS.filter((s) => s.era === 'historical').length})`],
+                ] as const
+              ).map(([eKey, lbl]) => (
+                <button
+                  key={eKey}
+                  type="button"
+                  className="oa-pill"
+                  onClick={() => setEra(eKey)}
+                  style={{
+                    cursor: 'pointer',
+                    fontWeight: era === eKey ? 700 : 400,
+                    color: era === eKey ? 'var(--ink)' : 'var(--quiet)',
+                    borderColor: era === eKey ? 'var(--ink)' : 'var(--hair)',
+                  }}
+                >
+                  {lbl}
+                </button>
+              ))}
+            </div>
+            <div className="oa-grid-2">
+              {sysRows.map(({ s, fitPct }) => (
+                <div key={s.id} className="oa-card" style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', alignItems: 'center' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
+                      <MiniFlag colors={s.flag_colors} width={28} height={18} />
+                      <strong>{isIt ? s.name_it : s.name_en}</strong>
+                    </div>
+                    {hasProfile && (
+                      <span className="oa-mono" style={{ fontWeight: 700, fontSize: '0.85rem' }}>
+                        {Math.round(fitPct)}%
+                      </span>
+                    )}
+                  </div>
+                  <div style={{ fontSize: '0.84rem', color: 'var(--quiet)' }}>
+                    {isIt ? s.system_it : s.system_en}
+                  </div>
+                  <div style={{ fontSize: '0.84rem', marginTop: '4px' }}>
+                    <strong>{isIt ? 'Allineamento:' : 'Alignment:'}</strong> {isIt ? s.alignment_it : s.alignment_en}
+                  </div>
+                  <div style={{ fontSize: '0.84rem', color: 'var(--quiet)' }}>
+                    <strong>{isIt ? 'Attrito:' : 'Friction:'}</strong> {isIt ? s.friction_it : s.friction_en}
+                  </div>
                 </div>
-                <div style={{ fontSize: '0.84rem', color: 'var(--quiet)' }}>
-                  {isIt ? s.system_it : s.system_en}
-                </div>
-                <div style={{ fontSize: '0.84rem', marginTop: '4px' }}>
-                  <strong>{isIt ? 'Allineamento:' : 'Alignment:'}</strong> {isIt ? s.alignment_it : s.alignment_en}
-                </div>
-                <div style={{ fontSize: '0.84rem', color: 'var(--quiet)' }}>
-                  <strong>{isIt ? 'Attrito:' : 'Friction:'}</strong> {isIt ? s.friction_it : s.friction_en}
-                </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         )}
 
@@ -348,8 +387,11 @@ export default function AtlasPage() {
             <div className="oa-grid-2">
               {movRows.map(({ m, fitPct }) => (
                 <div key={m.id} className="oa-card">
-                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', alignItems: 'baseline' }}>
-                    <strong>{isIt ? m.name_it : m.name_en}</strong>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', alignItems: 'center' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
+                      <MiniFlag colors={m.flag_colors} width={26} height={17} />
+                      <strong>{isIt ? m.name_it : m.name_en}</strong>
+                    </div>
                     {hasProfile && (
                       <span className="oa-mono" style={{ fontWeight: 700, fontSize: '0.85rem' }}>
                         {Math.round(fitPct)}%
@@ -401,6 +443,22 @@ export default function AtlasPage() {
                     </div>
                     <div className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--quiet)' }}>
                       {isIt ? `${sa.neg_pole_it} ↔ ${sa.pos_pole_it}` : `${sa.neg_pole_en} ↔ ${sa.pos_pole_en}`}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h2 className="oa-serif" style={{ margin: '0 0 0.75rem', fontSize: '26px' }}>
+                {isIt ? '8 Temi di Policy' : '8 Policy Issues'}
+              </h2>
+              <div className="oa-grid-2">
+                {POLICY_ISSUES.map((pi) => (
+                  <div key={pi.id} className="oa-card" style={{ borderLeft: `4px solid ${pi.color}` }}>
+                    <strong>{isIt ? pi.topic_it : pi.topic_en}</strong>
+                    <div className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--quiet)', marginTop: '4px' }}>
+                      {isIt ? `${pi.neg_stance_it} ↔ ${pi.pos_stance_it}` : `${pi.neg_stance_en} ↔ ${pi.pos_stance_en}`}
                     </div>
                   </div>
                 ))}

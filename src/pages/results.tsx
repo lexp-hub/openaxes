@@ -1,5 +1,6 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/router';
 import { CompassProjection } from '@/components/canvas/CompassProjection';
 import { ExploreAffinities } from '@/components/canvas/ExploreAffinities';
 import { FullDossierPanel } from '@/components/canvas/FullDossierPanel';
@@ -10,7 +11,7 @@ import { UncertaintyBoundary } from '@/components/canvas/UncertaintyBoundary';
 import { Shell } from '@/components/layout/Shell';
 import theoreticalAnchors from '@/data/anchors/theoretical_anchors.json';
 import { MODE_CONFIGS } from '@/engine/dag/traversal';
-import type { TheoreticalAnchor } from '@/engine/dag/types';
+import type { RecalibrationEvent, ResponseRecord, TheoreticalAnchor } from '@/engine/dag/types';
 import { computeAggregateMeanDoubt } from '@/engine/math/doubt';
 import {
   computeStructuralTraits,
@@ -25,16 +26,45 @@ import { useLocaleStore } from '@/i18n/useLocale';
 
 const ANCHORS = theoreticalAnchors as TheoreticalAnchor[];
 
+/** Non-destructive sample profile used when visiting /results?demo=1 */
+const DEMO_POSITIONS = new Float64Array([74, -68, 70, 18, 86, 72]);
+const DEMO_DOUBT = new Float64Array([16, 18, 18, 24, 14, 16]);
+const DEMO_RESPONSES: ResponseRecord[] = [
+  { node_id: 'SOV_ROOT_001', tier: 1, category: 'Sovereignty', choice_id: 'C', choice_label: 'Confederated local assemblies', timestamp: 1 },
+  { node_id: 'ECO_ROOT_001', tier: 1, category: 'Economy', choice_id: 'A', choice_label: 'Public & cooperative commons', timestamp: 2 },
+  { node_id: 'CUL_ROOT_001', tier: 1, category: 'Culture', choice_id: 'C', choice_label: 'Open civic pluralism', timestamp: 3 },
+  { node_id: 'PRG_ROOT_001', tier: 1, category: 'Progress', choice_id: 'B', choice_label: 'Precautionary public science', timestamp: 4 },
+  { node_id: 'ECL_ROOT_001', tier: 1, category: 'Ecology', choice_id: 'A', choice_label: 'Binding planetary limits', timestamp: 5 },
+  { node_id: 'JUS_ROOT_001', tier: 1, category: 'Justice', choice_id: 'A', choice_label: 'Restorative mediation', timestamp: 6 },
+  { node_id: 'ECL_BR_002', tier: 2, category: 'Ecology', choice_id: 'A', choice_label: 'Watershed commons governance', timestamp: 7 },
+  { node_id: 'SOV_BR_002', tier: 2, category: 'Sovereignty', choice_id: 'C', choice_label: 'Recallable municipal delegates', timestamp: 8 },
+];
+const DEMO_GRAFTS: RecalibrationEvent[] = [
+  {
+    rule_id: 'GRAFT_GEO_ECL_03',
+    description: 'Adjusts Ecology toward Human Utility when climate responses rely on centralized mega-infrastructure.',
+    triggered_by_node: 'ECL_BR_002',
+    triggered_by_choice: 'Watershed commons governance',
+    applied_updates: [
+      { axis: 'Ecology', recalibration_factor: -0.05, uncertainty_penalty: 5 },
+      { axis: 'Progress', recalibration_factor: 0.08, uncertainty_penalty: 4 },
+    ],
+  },
+];
+
 export default function ResultsPage() {
+  const router = useRouter();
   const locale = useLocaleStore((s) => s.locale);
   const t = UI_COPY[locale].results;
+  const [manualDemo, setManualDemo] = useState(false);
 
   const {
-    mode,
-    positions,
-    doubt,
-    responses,
-    recalibrationEvents,
+    mode: storeMode,
+    status,
+    positions: storePositions,
+    doubt: storeDoubt,
+    responses: storeResponses,
+    recalibrationEvents: storeGrafts,
     resetSession,
     hydrateCheckpoint,
   } = useOpenAxesStore();
@@ -42,6 +72,15 @@ export default function ResultsPage() {
   useEffect(() => {
     hydrateCheckpoint();
   }, [hydrateCheckpoint]);
+
+  const queryDemo = router.isReady && router.query.demo === '1';
+  const isDemo = queryDemo || manualDemo || (status === 'idle' && storeResponses.length === 0);
+
+  const mode = isDemo ? 'yggdrasil' : storeMode;
+  const positions = isDemo ? DEMO_POSITIONS : storePositions;
+  const doubt = isDemo ? DEMO_DOUBT : storeDoubt;
+  const responses = isDemo ? DEMO_RESPONSES : storeResponses;
+  const recalibrationEvents = isDemo ? DEMO_GRAFTS : storeGrafts;
 
   const rankedAnchors = rankTheoreticalAnchors(positions, doubt, ANCHORS);
   const meanDoubt = computeAggregateMeanDoubt(doubt);
@@ -111,6 +150,50 @@ export default function ResultsPage() {
 
   return (
     <Shell>
+      {isDemo && (
+        <div
+          className="oa-card"
+          style={{
+            marginBottom: '1rem',
+            padding: '12px 18px',
+            background: '#1D4B3B',
+            color: '#FFFFFF',
+            border: 'none',
+            display: 'flex',
+            flexWrap: 'wrap',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            gap: '10px',
+          }}
+        >
+          <span style={{ fontSize: '0.9rem' }}>
+            <strong>{locale === 'it' ? 'Anteprima Dossier di Esempio' : 'Sample Dossier Preview'}</strong>{' '}
+            — {locale === 'it'
+              ? 'Questo è un risultato dimostrativo per mostrare la scheda completa senza dover rifare il test.'
+              : 'Viewing a sample profile so you can inspect the full dossier without retaking the test.'}
+          </span>
+          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+            {!queryDemo && storeResponses.length > 0 && (
+              <button
+                type="button"
+                className="oa-btn"
+                style={{ padding: '6px 14px', fontSize: '12.5px', background: 'rgba(255,255,255,0.16)', color: '#FFFFFF' }}
+                onClick={() => setManualDemo(false)}
+              >
+                {locale === 'it' ? 'Torna al mio risultato' : 'Back to my result'}
+              </button>
+            )}
+            <Link
+              href="/evaluate"
+              className="oa-btn"
+              style={{ padding: '6px 14px', fontSize: '12.5px', background: '#FFFFFF', color: '#1D4B3B', fontWeight: 700 }}
+            >
+              {locale === 'it' ? 'Fai il tuo test →' : 'Take your own test →'}
+            </Link>
+          </div>
+        </div>
+      )}
+
       <div
         style={{
           display: 'flex',
