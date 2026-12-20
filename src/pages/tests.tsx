@@ -123,7 +123,7 @@ const LENGTH_INFO: Record<CatalogLengthMode, { label: string; en: string; it: st
 const LENGTH_MODES: CatalogLengthMode[] = ['bodhi', 'irminsul', 'yggdrasil'];
 
 function TestBadgeIcon({ icon }: { icon: string }) {
-  const props = { size: 19, color: '#FFFFFF', strokeWidth: 2.1, 'aria-hidden': true as const };
+  const props = { size: 21, color: '#FFFFFF', strokeWidth: 2, 'aria-hidden': true as const };
   switch (icon) {
     case 'coins':
       return <Coins {...props} />;
@@ -297,8 +297,8 @@ export default function TestsArchivePage() {
             })}
           </div>
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center' }}>
-            <span className="oa-mono" style={{ fontSize: '11.5px', color: 'var(--quiet)' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
+            <span className="oa-mono" style={{ fontSize: '13px', fontWeight: 600, color: '#1F2937' }}>
               {isIt ? 'Lunghezza predefinita:' : 'Default length:'}
             </span>
             {LENGTH_MODES.map((m) => {
@@ -342,7 +342,13 @@ export default function TestsArchivePage() {
             </button>
           </div>
         ) : (
-          <div className="oa-grid-3">
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 330px), 1fr))',
+              gap: '20px',
+            }}
+          >
             {filtered.map((entry) => (
               <article
                 key={entry.id}
@@ -352,16 +358,16 @@ export default function TestsArchivePage() {
                   border: entry.kind === 'openaxes' ? '2px solid #1D4B3B' : '1px solid #D4DAD1',
                   display: 'flex',
                   flexDirection: 'column',
-                  gap: '8px',
-                  padding: '16px',
+                  gap: '12px',
+                  padding: '22px',
                 }}
               >
-                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
+                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
                   <div
                     style={{
-                      width: '36px',
-                      height: '36px',
-                      borderRadius: '10px',
+                      width: '42px',
+                      height: '42px',
+                      borderRadius: '11px',
                       background: entry.accent,
                       display: 'flex',
                       alignItems: 'center',
@@ -376,8 +382,8 @@ export default function TestsArchivePage() {
                     <div
                       className="oa-mono"
                       style={{
-                        fontSize: '9.5px',
-                        fontWeight: 700,
+                        fontSize: '10px',
+                        fontWeight: 600,
                         color: entry.accent,
                         letterSpacing: '0.05em',
                         textTransform: 'uppercase',
@@ -387,16 +393,16 @@ export default function TestsArchivePage() {
                     >
                       {subcatLabel(entry.subcategory)}
                     </div>
-                    <h2 style={{ margin: 0, fontFamily: 'var(--sans)', fontWeight: 700, fontSize: '1.02rem', lineHeight: 1.2, letterSpacing: '-0.015em', color: '#111827' }}>
+                    <h2 style={{ margin: 0, fontFamily: 'var(--sans)', fontWeight: 600, fontSize: '1.12rem', lineHeight: 1.22, letterSpacing: '-0.02em', color: '#111827' }}>
                       {isIt ? entry.title_it : entry.title_en}
                     </h2>
-                    <div style={{ fontSize: '0.78rem', color: '#6B7280', fontWeight: 500, marginTop: '2px', lineHeight: 1.3 }}>
+                    <div style={{ fontSize: '0.84rem', color: '#5A615B', fontWeight: 400, marginTop: '3px', lineHeight: 1.35 }}>
                       {isIt ? entry.subtitle_it : entry.subtitle_en}
                     </div>
                   </div>
                 </div>
 
-                <p style={{ margin: 0, fontSize: '0.84rem', color: '#374151', lineHeight: 1.45 }}>
+                <p style={{ margin: 0, fontSize: '0.92rem', color: '#374151', lineHeight: 1.55 }}>
                   {isIt ? entry.desc_it : entry.desc_en}
                 </p>
 
@@ -405,13 +411,13 @@ export default function TestsArchivePage() {
                     type="button"
                     onClick={() => handleLaunch(entry)}
                     className="oa-btn"
-                    style={{ width: '100%', marginTop: 'auto', background: entry.accent, color: '#FFFFFF', fontWeight: 700 }}
+                    style={{ width: '100%', marginTop: 'auto', background: entry.accent, color: '#FFFFFF', fontWeight: 600, padding: '10px 14px' }}
                   >
                     {isIt ? 'Avvia →' : 'Start →'}
                   </button>
                 ) : (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginTop: 'auto', paddingTop: '4px' }}>
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '6px' }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginTop: 'auto', paddingTop: '6px' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px' }}>
                       {LENGTH_MODES.map((m) => {
                         const isSel = lengthMode === m;
                         return (
@@ -420,22 +426,22 @@ export default function TestsArchivePage() {
                             type="button"
                             onClick={() => handleLaunch(entry, m)}
                             style={{
-                              padding: '7px 4px',
+                              padding: '9px 6px',
                               borderRadius: '10px',
                               border: isSel ? `1.5px solid ${entry.accent}` : '1px solid #D4DAD1',
                               background: isSel ? entry.accent : '#F6F7F5',
                               color: isSel ? '#FFFFFF' : '#1F2937',
-                              fontSize: '11.5px',
-                              fontWeight: 700,
+                              fontSize: '12px',
+                              fontWeight: 600,
                               cursor: 'pointer',
                               display: 'flex',
                               flexDirection: 'column',
                               alignItems: 'center',
-                              lineHeight: 1.2,
+                              lineHeight: 1.25,
                             }}
                           >
                             <span>{LENGTH_INFO[m].label}</span>
-                            <span style={{ fontSize: '10px', opacity: 0.78, fontWeight: 500 }}>
+                            <span style={{ fontSize: '10.5px', opacity: 0.82, fontWeight: 400 }}>
                               {getQuestionCount(entry, m)} Q
                             </span>
                           </button>

@@ -23,8 +23,8 @@
   --accent-emerald: #2f322f;
   --accent-amber: #6e726d;
   --accent-crimson: #6b2d2d;
-  --serif: "Charter", "Iowan Old Style", "Palatino Linotype", ui-serif, Georgia, serif;
   --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "SF Pro Text", "Segoe UI", Roboto, system-ui, sans-serif;
+  --serif: var(--sans);
   --mono: var(--sans);
   --gutter: clamp(16px, 4vw, 48px);
 }
@@ -149,9 +149,9 @@ button {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: 21px;
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 19px;
   letter-spacing: -0.02em;
   color: var(--ink);
   flex-shrink: 0;
@@ -214,14 +214,14 @@ button {
 }
 
 .oa-serif {
-  font-family: var(--serif);
-  font-weight: 400;
-  letter-spacing: -0.025em;
+  font-family: var(--sans);
+  font-weight: 300;
+  letter-spacing: -0.03em;
 }
 
 .oa-serif em {
-  font-style: italic;
-  font-weight: 400;
+  font-style: normal;
+  font-weight: 500;
 }
 
 .oa-mono {

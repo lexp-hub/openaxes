@@ -13,21 +13,32 @@ export function Header() {
       <div className="oa-header-inner">
         <Link href="/" className="oa-brand">
           <svg
-            width="22"
-            height="22"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.9"
-            strokeLinecap="round"
-            strokeLinejoin="round"
+            width="28"
+            height="28"
+            viewBox="0 0 32 32"
             xmlns="http://www.w3.org/2000/svg"
             aria-hidden="true"
+            style={{ flexShrink: 0, display: 'block' }}
           >
-            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
-            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+            <rect x="0" y="0" width="32" height="32" rx="7" fill="#1D4B3B" />
+            <path
+              d="M8.5 23.5C8.5 14.2 14.8 8 24 7.5C23.5 16.7 17.3 23.5 8.5 23.5Z"
+              fill="#FFFFFF"
+            />
+            <path
+              d="M9.5 22.5L20 12"
+              stroke="#1D4B3B"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+            <path
+              d="M14.2 17.8L14 13.8M14.2 17.8L18.2 18"
+              stroke="#1D4B3B"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+            />
           </svg>
-          <span style={{ position: 'relative', top: '-1px' }}>OpenAxes</span>
+          <span>OpenAxes</span>
         </Link>
 
         <nav className="oa-nav-pill" aria-label="Primary Navigation">
