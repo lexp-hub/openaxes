@@ -347,7 +347,7 @@ export function CardStackShowcase() {
                         <div className="oa-mono" style={{ fontSize: '10.5px', fontWeight: 700, color: card.accent, letterSpacing: '0.06em' }}>
                           {(isIt ? card.tag_it : card.tag_en).toUpperCase()}
                         </div>
-                        <h3 className="oa-serif" style={{ margin: 0, fontSize: '25px', lineHeight: 1.1, color: '#111827' }}>
+                        <h3 style={{ margin: 0, fontFamily: 'var(--sans)', fontWeight: 700, fontSize: '21px', lineHeight: 1.15, letterSpacing: '-0.02em', color: '#111827' }}>
                           {isIt ? card.title_it : card.title_en}
                         </h3>
                       </div>

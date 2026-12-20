@@ -114,7 +114,7 @@ export function SpiderTopology({ positions, doubt }: SpiderTopologyProps) {
                   fill="#1F2937"
                   fontSize="11"
                   fontWeight="700"
-                  fontFamily='"Montserrat", sans-serif'
+                  fontFamily='-apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, sans-serif'
                   textAnchor="middle"
                   dominantBaseline="middle"
                 >

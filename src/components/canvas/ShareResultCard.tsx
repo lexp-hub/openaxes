@@ -68,7 +68,7 @@ const CONFLICTS = conflictsData as ConflictDef[];
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
 const SOFT_SANS =
-  '"Montserrat", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+  '-apple-system, BlinkMacSystemFont, "Helvetica Neue", "SF Pro Text", "Segoe UI", Roboto, sans-serif';
 
 const TILE_COLORS = [
   '#B91C1C', '#374151', '#B45309', '#1D4ED8', '#047857', '#7E22CE',

@@ -387,7 +387,7 @@ export default function TestsArchivePage() {
                 </div>
 
                 <div>
-                  <h2 style={{ margin: '0 0 2px', fontSize: '1.14rem', color: '#111827' }}>
+                  <h2 style={{ margin: '0 0 2px', fontFamily: 'var(--sans)', fontWeight: 700, fontSize: '1.08rem', letterSpacing: '-0.015em', color: '#111827' }}>
                     {isIt ? entry.title_it : entry.title_en}
                   </h2>
                   <div style={{ fontSize: '0.82rem', color: '#6B7280', fontWeight: 500 }}>

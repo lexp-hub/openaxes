@@ -158,7 +158,7 @@ export default function PlayCatalogTestPage() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const sans = '"Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    const sans = '-apple-system, BlinkMacSystemFont, "Helvetica Neue", "SF Pro Text", "Segoe UI", Roboto, sans-serif';
     ctx.fillStyle = '#ECEEEB';
     ctx.fillRect(0, 0, W, H);
 
