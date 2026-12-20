@@ -373,26 +373,23 @@ export default function TestsArchivePage() {
                     <TestBadgeIcon icon={entry.icon} />
                   </div>
                   <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '6px' }}>
-                      <h2 style={{ margin: 0, fontFamily: 'var(--sans)', fontWeight: 700, fontSize: '1rem', lineHeight: 1.2, letterSpacing: '-0.015em', color: '#111827' }}>
-                        {isIt ? entry.title_it : entry.title_en}
-                      </h2>
-                      <span
-                        className="oa-mono"
-                        style={{
-                          fontSize: '9.5px',
-                          fontWeight: 700,
-                          padding: '2px 7px',
-                          borderRadius: '999px',
-                          background: '#EFF2EC',
-                          color: '#374151',
-                          whiteSpace: 'nowrap',
-                          flexShrink: 0,
-                        }}
-                      >
-                        {subcatLabel(entry.subcategory)}
-                      </span>
+                    <div
+                      className="oa-mono"
+                      style={{
+                        fontSize: '9.5px',
+                        fontWeight: 700,
+                        color: entry.accent,
+                        letterSpacing: '0.05em',
+                        textTransform: 'uppercase',
+                        lineHeight: 1.2,
+                        marginBottom: '2px',
+                      }}
+                    >
+                      {subcatLabel(entry.subcategory)}
                     </div>
+                    <h2 style={{ margin: 0, fontFamily: 'var(--sans)', fontWeight: 700, fontSize: '1.02rem', lineHeight: 1.2, letterSpacing: '-0.015em', color: '#111827' }}>
+                      {isIt ? entry.title_it : entry.title_en}
+                    </h2>
                     <div style={{ fontSize: '0.78rem', color: '#6B7280', fontWeight: 500, marginTop: '2px', lineHeight: 1.3 }}>
                       {isIt ? entry.subtitle_it : entry.subtitle_en}
                     </div>
