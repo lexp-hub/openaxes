@@ -68,7 +68,7 @@ const LENGTH_MODES: { key: CatalogLengthMode; label: string; en: string; it: str
 ];
 
 function DeckIcon({ icon }: { icon: string }) {
-  const props = { size: 22, color: '#FFFFFF', strokeWidth: 2, 'aria-hidden': true as const };
+  const props = { size: 19, color: '#FFFFFF', strokeWidth: 2.1, 'aria-hidden': true as const };
   switch (icon) {
     case 'coins':
       return <Coins {...props} />;
@@ -271,10 +271,10 @@ export function CardStackShowcase() {
           style={{
             position: 'relative',
             width: '100%',
-            maxWidth: '470px',
+            maxWidth: '360px',
             minWidth: 0,
-            height: '330px',
-            marginRight: '26px',
+            height: '286px',
+            marginRight: '20px',
             touchAction: 'pan-y',
           }}
         >
@@ -287,8 +287,8 @@ export function CardStackShowcase() {
               const isFront = offset === 0;
               const translateX = isFront
                 ? dragOffset
-                : offset * 28;
-              const translateY = offset * 8;
+                : offset * 20;
+              const translateY = offset * 6;
               const scale = 1 - offset * 0.055;
               const rotate = isFront
                 ? dragOffset * 0.025
@@ -313,27 +313,27 @@ export function CardStackShowcase() {
                         ? 'none'
                         : 'transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease',
                     opacity,
-                    borderRadius: '20px',
+                    borderRadius: '18px',
                     background: '#FFFFFF',
                     border: isFront ? `2px solid ${card.accent}` : '1px solid #CFD5CC',
-                    padding: '24px',
+                    padding: '18px 20px',
                     display: 'flex',
                     flexDirection: 'column',
-                    justifyContent: 'space-between',
-                    gap: '14px',
+                    justifyContent: 'flex-start',
+                    gap: '10px',
                     cursor: isFront ? 'grab' : 'pointer',
                     boxShadow: isFront
                       ? '0 14px 32px rgba(20, 30, 22, 0.12)'
                       : '0 6px 14px rgba(20, 30, 22, 0.06)',
                   }}
                 >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '8px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
                       <span
                         style={{
-                          width: '42px',
-                          height: '42px',
-                          borderRadius: '11px',
+                          width: '36px',
+                          height: '36px',
+                          borderRadius: '10px',
                           background: card.accent,
                           display: 'inline-flex',
                           alignItems: 'center',
@@ -343,22 +343,22 @@ export function CardStackShowcase() {
                       >
                         <DeckIcon icon={card.icon} />
                       </span>
-                      <div>
-                        <div className="oa-mono" style={{ fontSize: '10.5px', fontWeight: 700, color: card.accent, letterSpacing: '0.06em' }}>
+                      <div style={{ minWidth: 0 }}>
+                        <div className="oa-mono" style={{ fontSize: '10px', fontWeight: 700, color: card.accent, letterSpacing: '0.05em' }}>
                           {(isIt ? card.tag_it : card.tag_en).toUpperCase()}
                         </div>
-                        <h3 style={{ margin: 0, fontFamily: 'var(--sans)', fontWeight: 700, fontSize: '21px', lineHeight: 1.15, letterSpacing: '-0.02em', color: '#111827' }}>
+                        <h3 style={{ margin: '1px 0 0', fontFamily: 'var(--sans)', fontWeight: 700, fontSize: '18.5px', lineHeight: 1.15, letterSpacing: '-0.02em', color: '#111827' }}>
                           {isIt ? card.title_it : card.title_en}
                         </h3>
                       </div>
                     </div>
 
-                    <span className="oa-mono" style={{ fontSize: '11px', color: '#6B7280', flexShrink: 0 }}>
-                      {cardIdx + 1} / {total}
+                    <span className="oa-mono" style={{ fontSize: '10.5px', color: '#6B7280', flexShrink: 0, paddingTop: '2px' }}>
+                      {cardIdx + 1}/{total}
                     </span>
                   </div>
 
-                  <p style={{ margin: 0, fontSize: '15px', color: '#374151', lineHeight: 1.55 }}>
+                  <p style={{ margin: 0, fontSize: '13.8px', color: '#374151', lineHeight: 1.48 }}>
                     {isIt ? card.desc_it : card.desc_en}
                   </p>
 
@@ -369,6 +369,7 @@ export function CardStackShowcase() {
                       className="oa-btn"
                       style={{
                         width: '100%',
+                        marginTop: 'auto',
                         background: card.accent,
                         color: '#FFFFFF',
                         fontWeight: 700,
@@ -377,7 +378,7 @@ export function CardStackShowcase() {
                       {isIt ? 'Avvia OpenValues →' : 'Start OpenValues →'}
                     </button>
                   ) : (
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '7px', marginTop: 'auto' }}>
                       {LENGTH_MODES.map((m, mIdx) => (
                         <button
                           key={m.key}

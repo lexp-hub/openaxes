@@ -123,7 +123,7 @@ const LENGTH_INFO: Record<CatalogLengthMode, { label: string; en: string; it: st
 const LENGTH_MODES: CatalogLengthMode[] = ['bodhi', 'irminsul', 'yggdrasil'];
 
 function TestBadgeIcon({ icon }: { icon: string }) {
-  const props = { size: 22, color: '#FFFFFF', strokeWidth: 2, 'aria-hidden': true as const };
+  const props = { size: 19, color: '#FFFFFF', strokeWidth: 2.1, 'aria-hidden': true as const };
   switch (icon) {
     case 'coins':
       return <Coins {...props} />;
@@ -352,50 +352,54 @@ export default function TestsArchivePage() {
                   border: entry.kind === 'openaxes' ? '2px solid #1D4B3B' : '1px solid #D4DAD1',
                   display: 'flex',
                   flexDirection: 'column',
-                  gap: '12px',
-                  padding: '20px',
+                  gap: '8px',
+                  padding: '16px',
                 }}
               >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '10px' }}>
+                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
                   <div
                     style={{
-                      width: '42px',
-                      height: '42px',
-                      borderRadius: '11px',
+                      width: '36px',
+                      height: '36px',
+                      borderRadius: '10px',
                       background: entry.accent,
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
                       flexShrink: 0,
+                      marginTop: '1px',
                     }}
                   >
                     <TestBadgeIcon icon={entry.icon} />
                   </div>
-                  <span
-                    className="oa-mono"
-                    style={{
-                      fontSize: '10px',
-                      fontWeight: 700,
-                      padding: '3px 8px',
-                      borderRadius: '999px',
-                      background: '#EFF2EC',
-                      color: '#374151',
-                    }}
-                  >
-                    {subcatLabel(entry.subcategory)}
-                  </span>
-                </div>
-
-                <div>
-                  <h2 style={{ margin: '0 0 2px', fontFamily: 'var(--sans)', fontWeight: 700, fontSize: '1.08rem', letterSpacing: '-0.015em', color: '#111827' }}>
-                    {isIt ? entry.title_it : entry.title_en}
-                  </h2>
-                  <div style={{ fontSize: '0.82rem', color: '#6B7280', fontWeight: 500 }}>
-                    {isIt ? entry.subtitle_it : entry.subtitle_en}
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '6px' }}>
+                      <h2 style={{ margin: 0, fontFamily: 'var(--sans)', fontWeight: 700, fontSize: '1rem', lineHeight: 1.2, letterSpacing: '-0.015em', color: '#111827' }}>
+                        {isIt ? entry.title_it : entry.title_en}
+                      </h2>
+                      <span
+                        className="oa-mono"
+                        style={{
+                          fontSize: '9.5px',
+                          fontWeight: 700,
+                          padding: '2px 7px',
+                          borderRadius: '999px',
+                          background: '#EFF2EC',
+                          color: '#374151',
+                          whiteSpace: 'nowrap',
+                          flexShrink: 0,
+                        }}
+                      >
+                        {subcatLabel(entry.subcategory)}
+                      </span>
+                    </div>
+                    <div style={{ fontSize: '0.78rem', color: '#6B7280', fontWeight: 500, marginTop: '2px', lineHeight: 1.3 }}>
+                      {isIt ? entry.subtitle_it : entry.subtitle_en}
+                    </div>
                   </div>
                 </div>
 
-                <p style={{ margin: 0, fontSize: '0.87rem', color: '#374151', lineHeight: 1.5, flex: 1 }}>
+                <p style={{ margin: 0, fontSize: '0.84rem', color: '#374151', lineHeight: 1.45 }}>
                   {isIt ? entry.desc_it : entry.desc_en}
                 </p>
 
@@ -404,12 +408,12 @@ export default function TestsArchivePage() {
                     type="button"
                     onClick={() => handleLaunch(entry)}
                     className="oa-btn"
-                    style={{ width: '100%', background: entry.accent, color: '#FFFFFF', fontWeight: 700 }}
+                    style={{ width: '100%', marginTop: 'auto', background: entry.accent, color: '#FFFFFF', fontWeight: 700 }}
                   >
                     {isIt ? 'Avvia →' : 'Start →'}
                   </button>
                 ) : (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginTop: 'auto', paddingTop: '4px' }}>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '6px' }}>
                       {LENGTH_MODES.map((m) => {
                         const isSel = lengthMode === m;
