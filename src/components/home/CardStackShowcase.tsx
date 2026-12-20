@@ -273,7 +273,7 @@ export function CardStackShowcase() {
             width: '100%',
             maxWidth: '360px',
             minWidth: 0,
-            height: '286px',
+            height: '232px',
             marginRight: '20px',
             touchAction: 'pan-y',
           }}

@@ -150,9 +150,9 @@ button {
   align-items: center;
   gap: 10px;
   font-family: var(--serif);
-  font-weight: 700;
+  font-weight: 400;
   font-size: 21px;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   color: var(--ink);
   flex-shrink: 0;
 }
@@ -215,18 +215,13 @@ button {
 
 .oa-serif {
   font-family: var(--serif);
-  font-weight: 600;
+  font-weight: 400;
   letter-spacing: -0.025em;
-}
-
-h1.oa-serif,
-h2.oa-serif {
-  font-weight: 700;
 }
 
 .oa-serif em {
   font-style: italic;
-  font-weight: 600;
+  font-weight: 400;
 }
 
 .oa-mono {
