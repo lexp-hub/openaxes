@@ -99,15 +99,35 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div style={{ display: 'flex', justifyContent: 'center' }}>
-          <ShareResultCard
-            modeLabel="Yggdrasil"
-            positions={SAMPLE_POSITIONS}
-            doubt={SAMPLE_DOUBT}
-            rankedAnchors={SAMPLE_ANCHORS}
-            graftCount={1}
-            previewOnly
-          />
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px' }}>
+          <Link
+            href="/results?demo=1"
+            style={{ display: 'block', width: '100%' }}
+            aria-label={
+              locale === 'it'
+                ? 'Apri il dossier interattivo di esempio'
+                : 'Open interactive sample dossier'
+            }
+          >
+            <ShareResultCard
+              modeLabel="Yggdrasil"
+              positions={SAMPLE_POSITIONS}
+              doubt={SAMPLE_DOUBT}
+              rankedAnchors={SAMPLE_ANCHORS}
+              graftCount={1}
+              defaultFormat="poster"
+              previewOnly
+            />
+          </Link>
+          <Link
+            href="/results?demo=1"
+            className="oa-mono"
+            style={{ fontSize: '12px', color: 'var(--quiet)' }}
+          >
+            {locale === 'it'
+              ? 'Clicca per aprire il dossier interattivo completo →'
+              : 'Click to explore full interactive dossier →'}
+          </Link>
         </div>
       </section>
 

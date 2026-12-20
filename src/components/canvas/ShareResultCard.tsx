@@ -336,101 +336,226 @@ export function ShareResultCard({
       canvas.width = W;
       canvas.height = H;
 
+      // Soft light-gray sheet canvas (NeoAxes aesthetic)
+      ctx.fillStyle = '#ECEEEB';
+      drawRoundedRect(ctx, 0, 0, W, H, 22);
+      ctx.fill();
+
+      // Colored top header banner with ruler ticks
+      ctx.save();
+      drawRoundedRect(ctx, 0, 0, W, 166, 22);
+      ctx.clip();
       ctx.fillStyle = bannerHex;
-      drawRoundedRect(ctx, 0, 0, W, H, 28);
-      ctx.fill();
+      ctx.fillRect(0, 0, W, 166);
+      ctx.fillStyle = 'rgba(255,255,255,0.14)';
+      for (let tx = 16; tx < W; tx += 20) {
+        const th = tx % 100 === 0 ? 18 : 9;
+        ctx.fillRect(tx, 166 - th, 2, th);
+      }
+      ctx.restore();
 
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = `700 20px ${SOFT_SANS}`;
-      ctx.textAlign = 'left';
-      ctx.fillText('OpenAxes', 48, 56);
-      ctx.fillStyle = 'rgba(255,255,255,0.72)';
-      ctx.font = '13px ui-monospace, monospace';
-      ctx.textAlign = 'right';
-      ctx.fillText(`${isIt ? 'RISULTATO' : 'MY RESULT'} · ${modeLabel.toUpperCase()}`, W - 48, 54);
-
-      ctx.textAlign = 'left';
-      ctx.fillStyle = 'rgba(255,255,255,0.72)';
-      ctx.font = '13px ui-monospace, monospace';
-      ctx.fillText(top.anchor.school_of_thought.toUpperCase(), 48, 102);
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = `700 38px ${SOFT_SANS}`;
-      ctx.fillText(trunc(top.anchor.label, 34), 48, 148);
-
-      drawPortraitCover(ctx, portrait, 48, 180, 310, 330, 18);
-      ctx.fillStyle = 'rgba(255,255,255,0.12)';
-      drawRoundedRect(ctx, 48, 528, 310, 186, 16);
-      ctx.fill();
-      ctx.fillStyle = 'rgba(255,255,255,0.7)';
-      ctx.font = '11px ui-monospace, monospace';
-      ctx.fillText(isIt ? 'PENSATORI PIÙ VICINI' : 'CLOSEST THINKERS', 66, 554);
-      rankedAnchors.slice(0, 3).forEach((m, idx) => {
-        const ry = 586 + idx * 44;
-        ctx.fillStyle = '#FFFFFF';
-        ctx.font = `600 14.5px ${SOFT_SANS}`;
-        ctx.fillText(`${idx + 1}. ${m.anchor.thinker_name}`, 66, ry);
-        ctx.textAlign = 'right';
-        ctx.font = '700 14px ui-monospace, monospace';
-        ctx.fillText(`${Math.round(m.confidenceScore)}%`, 340, ry);
-        ctx.textAlign = 'left';
-        ctx.fillStyle = 'rgba(255,255,255,0.7)';
-        ctx.font = `11.5px ${SOFT_SANS}`;
-        ctx.fillText(trunc(m.anchor.label, 28), 66, ry + 16);
-      });
-
-      ctx.fillStyle = 'rgba(255,255,255,0.12)';
-      drawRoundedRect(ctx, 48, 730, 310, 180, 16);
-      ctx.fill();
+      // Header row
       ctx.fillStyle = '#FFFFFF';
       ctx.font = `700 22px ${SOFT_SANS}`;
-      ctx.fillText(`${Math.round(coherence)}% ${isIt ? 'Coerenza' : 'Coherence'}`, 66, 774);
-      ctx.fillStyle = 'rgba(255,255,255,0.8)';
-      ctx.font = `13px ${SOFT_SANS}`;
-      if (topSystem) ctx.fillText(trunc(isIt ? topSystem.name_it : topSystem.name_en, 28), 66, 814);
-      if (topMovement) ctx.fillText(trunc(isIt ? topMovement.name_it : topMovement.name_en, 28), 66, 840);
-      ctx.fillText(`${graftCount} ${isIt ? 'innesti di revisione' : 'revision grafts'}`, 66, 876);
-
-      ctx.fillStyle = 'rgba(255,255,255,0.1)';
-      drawRoundedRect(ctx, 396, 180, 396, 376, 18);
+      ctx.textAlign = 'left';
+      ctx.fillText('OpenAxes', 36, 46);
+      ctx.fillStyle = 'rgba(255,255,255,0.82)';
+      ctx.font = `500 12px ${SOFT_SANS}`;
+      ctx.textAlign = 'center';
+      ctx.fillText(
+        `v2 · ${modeLabel} · ${Math.round(coherence)}% ${isIt ? 'coerenza' : 'coherence'}`,
+        W / 2,
+        44
+      );
+      ctx.fillStyle = '#FFFFFF';
+      drawRoundedRect(ctx, W - 126, 24, 90, 26, 6);
       ctx.fill();
-      ctx.fillStyle = 'rgba(255,255,255,0.75)';
-      ctx.font = '12px ui-monospace, monospace';
-      ctx.fillText(isIt ? 'I TUOI 6 ASSI' : 'YOUR 6 AXES', 418, 212);
-      const colors = ['#34D399', '#FB7185', '#38BDF8', '#A78BFA', '#4ADE80', '#FBBF24'];
+      ctx.fillStyle = bannerHex;
+      ctx.font = `700 11.5px ${SOFT_SANS}`;
+      ctx.textAlign = 'center';
+      ctx.fillText(isIt ? 'Risultato' : 'My result', W - 81, 41);
+
+      ctx.fillStyle = 'rgba(255,255,255,0.22)';
+      drawRoundedRect(ctx, 36, 66, 178, 22, 6);
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = `600 11px ${SOFT_SANS}`;
+      ctx.textAlign = 'left';
+      ctx.fillText(familyLabel, 46, 81);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = `800 38px ${SOFT_SANS}`;
+      ctx.fillText(trunc(top.anchor.label, 34), 36, 138);
+
+      // Left Column
+      const lx = 32;
+      const lw = 356;
+
+      // Hero Thinker Card
+      drawWhiteCard(ctx, lx, 190, lw, 300, 14);
+      drawPortraitCover(ctx, portrait, lx + 14, 204, lw - 28, 196, 10);
+      ctx.fillStyle = '#111827';
+      ctx.font = `800 30px ${SOFT_SANS}`;
+      ctx.textAlign = 'left';
+      ctx.fillText(`${Math.round(top.confidenceScore)}%`, lx + 16, 434);
+      ctx.fillStyle = '#6B7280';
+      ctx.font = `700 8.5px ${SOFT_SANS}`;
+      ctx.fillText(
+        isIt ? 'PENSATORE PIÙ COMPATIBILE' : 'MOST COMPATIBLE THINKER',
+        lx + 102,
+        420
+      );
+      ctx.fillStyle = '#111827';
+      ctx.font = `700 18px ${SOFT_SANS}`;
+      ctx.fillText(trunc(top.anchor.thinker_name, 22), lx + 102, 440);
+      ctx.fillStyle = '#6B7280';
+      ctx.font = `500 11.5px ${SOFT_SANS}`;
+      ctx.fillText(trunc(top.anchor.thinker_role, 38), lx + 16, 468);
+
+      // Closest Thinkers Card
+      drawWhiteCard(ctx, lx, 506, lw, 202, 14);
+      drawSectionHeader(ctx, isIt ? 'PENSATORI PIÙ VICINI' : 'CLOSEST THINKERS', lx + 16, 530);
+      rankedAnchors.slice(0, 3).forEach((m, idx) => {
+        const ry = 558 + idx * 48;
+        ctx.fillStyle = '#111827';
+        ctx.font = `700 14px ${SOFT_SANS}`;
+        ctx.textAlign = 'left';
+        ctx.fillText(`${idx + 1}. ${trunc(m.anchor.thinker_name, 24)}`, lx + 16, ry);
+        ctx.textAlign = 'right';
+        ctx.font = `700 13.5px ui-monospace, monospace`;
+        ctx.fillText(`${Math.round(m.confidenceScore)}%`, lx + lw - 16, ry);
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#6B7280';
+        ctx.font = `500 11.5px ${SOFT_SANS}`;
+        ctx.fillText(trunc(m.anchor.label, 34), lx + 16, ry + 17);
+        if (idx < 2) {
+          ctx.fillStyle = '#ECEEEB';
+          ctx.fillRect(lx + 16, ry + 26, lw - 32, 1);
+        }
+      });
+
+      // Closest System & Movement Card
+      drawWhiteCard(ctx, lx, 724, lw, 198, 14);
+      drawSectionHeader(
+        ctx,
+        isIt ? 'STATO & MOVIMENTO AFFINI' : 'CLOSEST STATE & MOVEMENT',
+        lx + 16,
+        748
+      );
+      if (topSystem) {
+        drawMiniFlagCanvas(ctx, topSystem.flag_colors, lx + 16, 766, 30, 20);
+        ctx.fillStyle = '#111827';
+        ctx.font = `700 13.5px ${SOFT_SANS}`;
+        ctx.fillText(trunc(isIt ? topSystem.name_it : topSystem.name_en, 24), lx + 56, 781);
+        ctx.textAlign = 'right';
+        ctx.font = `700 13px ui-monospace, monospace`;
+        ctx.fillText(`${Math.round(topSystem.fitPct)}%`, lx + lw - 16, 781);
+        ctx.textAlign = 'left';
+      }
+      if (topMovement) {
+        drawMiniFlagCanvas(ctx, topMovement.flag_colors, lx + 16, 804, 30, 20);
+        ctx.fillStyle = '#111827';
+        ctx.font = `700 13px ${SOFT_SANS}`;
+        ctx.fillText(trunc(isIt ? topMovement.name_it : topMovement.name_en, 25), lx + 56, 819);
+        ctx.textAlign = 'right';
+        ctx.font = `700 13px ui-monospace, monospace`;
+        ctx.fillText(`${Math.round(topMovement.fitPct)}%`, lx + lw - 16, 819);
+        ctx.textAlign = 'left';
+      }
+      ctx.fillStyle = '#ECEEEB';
+      ctx.fillRect(lx + 16, 844, lw - 32, 1);
+      ctx.fillStyle = '#111827';
+      ctx.font = `800 20px ${SOFT_SANS}`;
+      ctx.fillText(`${Math.round(coherence)}% ${isIt ? 'Coerenza' : 'Coherence'}`, lx + 16, 878);
+      ctx.fillStyle = '#6B7280';
+      ctx.font = `500 12px ${SOFT_SANS}`;
+      ctx.fillText(
+        `${graftCount} ${isIt ? 'innesti di revisione' : 'revision grafts'}`,
+        lx + 16,
+        900
+      );
+
+      // Right Column
+      const rx = 406;
+      const rw = 402;
+
+      // 6 Core Axes Card
+      drawWhiteCard(ctx, rx, 190, rw, 366, 14);
+      drawSectionHeader(ctx, isIt ? 'I TUOI 6 ASSI' : 'YOUR 6 AXES', rx + 18, 216);
+      const colors = ['#2563EB', '#DC2626', '#059669', '#7C3AED', '#D97706', '#0D9488'];
       CORE_AXES_ORDER.forEach((axisName, idx) => {
         const val = positions[idx] ?? 0;
         const def = AXES_DEF.get(axisName);
         const itDef = isIt ? AXIS_IT[axisName] : null;
         const pole =
-          val >= 0 ? itDef?.positive_pole ?? def?.positive_pole : itDef?.negative_pole ?? def?.negative_pole;
+          val >= 0
+            ? itDef?.positive_pole ?? def?.positive_pole
+            : itDef?.negative_pole ?? def?.negative_pole;
         const pct = Math.round(((Math.abs(val) + 100) / 200) * 100);
-        const rowY = 252 + idx * 49;
-        ctx.fillStyle = '#FFFFFF';
-        ctx.font = `600 13px ${SOFT_SANS}`;
-        ctx.fillText(trunc(`${itDef ? itDef.name : axisName} · ${pole ?? ''}`, 30), 418, rowY);
-        ctx.textAlign = 'right';
-        ctx.font = '700 13.5px ui-monospace, monospace';
-        ctx.fillText(`${pct}%`, 770, rowY);
+        const rowY = 250 + idx * 50;
+        const color = colors[idx % colors.length]!;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(rx + 25, rowY - 4, 5.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#111827';
+        ctx.font = `700 12.5px ${SOFT_SANS}`;
         ctx.textAlign = 'left';
-        ctx.fillStyle = 'rgba(255,255,255,0.18)';
-        drawRoundedRect(ctx, 418, rowY + 9, 352, 7, 3.5);
+        ctx.fillText(trunc(`${itDef ? itDef.name : axisName} · ${pole ?? ''}`, 30), rx + 38, rowY);
+        ctx.textAlign = 'right';
+        ctx.font = `700 12.5px ui-monospace, monospace`;
+        ctx.fillText(`${pct}%`, rx + rw - 18, rowY);
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#E5E7EB';
+        drawRoundedRect(ctx, rx + 38, rowY + 9, rw - 56, 7, 3.5);
         ctx.fill();
-        ctx.fillStyle = colors[idx % colors.length]!;
-        drawRoundedRect(ctx, 418, rowY + 9, Math.max(10, (352 * pct) / 100), 7, 3.5);
+        ctx.fillStyle = color;
+        drawRoundedRect(ctx, rx + 38, rowY + 9, Math.max(10, ((rw - 56) * pct) / 100), 7, 3.5);
         ctx.fill();
+        ctx.fillStyle = 'rgba(17,24,39,0.3)';
+        ctx.fillRect(rx + 38 + (rw - 56) / 2, rowY + 7, 1, 11);
       });
 
-      ctx.fillStyle = '#FFFFFF';
-      drawRoundedRect(ctx, 396, 574, 396, 336, 18);
-      ctx.fill();
-      drawGradientCompass(ctx, 484, 626, 220, compass, meanDoubt, isIt);
+      // Political Compass Card (4-corner gradient, Authority TOP / Liberty BOTTOM)
+      drawWhiteCard(ctx, rx, 572, rw, 350, 14);
+      drawSectionHeader(ctx, isIt ? 'COMPASSO POLITICO' : 'POLITICAL COMPASS', rx + 18, 598);
+      drawGradientCompass(ctx, rx + (rw - 240) / 2, 636, 240, compass, meanDoubt, isIt);
 
-      ctx.fillStyle = 'rgba(255,255,255,0.75)';
-      ctx.font = '12px ui-monospace, monospace';
+      // Summary Values Strip
+      drawWhiteCard(ctx, lx, 940, W - 64, 146, 14);
+      drawSectionHeader(ctx, isIt ? 'VALORI PRINCIPALI' : 'TOP CORE VALUES', lx + 18, 964);
+      const compactVals = computeCoreValues(positions, doubt, CORE_VALUES).slice(0, 4);
+      const cValColors = ['#B91C1C', '#047857', '#1D4ED8', '#7E22CE'];
+      const cvW = (W - 64 - 36 - 30) / 4;
+      compactVals.forEach((cv, i) => {
+        const vx = lx + 18 + i * (cvW + 10);
+        const vy = 982;
+        const domPos = cv.score >= 0;
+        const chosen = domPos
+          ? (isIt ? cv.def.pos_label_it : cv.def.pos_label_en)
+          : (isIt ? cv.def.neg_label_it : cv.def.neg_label_en);
+        const domPct = domPos ? cv.pct : 100 - cv.pct;
+        ctx.fillStyle = cValColors[i % cValColors.length]!;
+        drawRoundedRect(ctx, vx, vy, cvW, 82, 10);
+        ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,0.82)';
+        ctx.font = `700 9px ${SOFT_SANS}`;
+        ctx.fillText(trunc((isIt ? cv.def.name_it : cv.def.name_en).split(' vs.')[0]!.toUpperCase(), 20), vx + 14, vy + 24);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = `700 14px ${SOFT_SANS}`;
+        ctx.fillText(trunc(chosen, 19), vx + 14, vy + 46);
+        ctx.font = `700 13px ui-monospace, monospace`;
+        ctx.fillText(`${domPct}%`, vx + 14, vy + 68);
+      });
+
+      // Footer
+      ctx.fillStyle = '#4B5563';
+      ctx.font = `700 12px ${SOFT_SANS}`;
       ctx.textAlign = 'left';
-      ctx.fillText('OPENAXES · OPEN SOURCE DIAGNOSTIC', 48, H - 38);
+      ctx.fillText('lexp-hub.github.io/openaxes ↗', 36, H - 24);
       ctx.textAlign = 'right';
-      ctx.fillText('LEXP-HUB.GITHUB.IO/OPENAXES', W - 48, H - 38);
+      ctx.font = `600 11px ui-monospace, monospace`;
+      ctx.fillText('OPENAXES · OPEN SOURCE UNIVERSAL DIAGNOSTIC', W - 36, H - 24);
       setReady(true);
     };
 
