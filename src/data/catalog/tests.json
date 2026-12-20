@@ -1,0 +1,786 @@
+[
+  {
+    "id": "econ_architecture",
+    "category": "economics",
+    "depth": "standard",
+    "accent": "#B91C1C",
+    "icon": "coins",
+    "title_en": "Economic Architecture",
+    "title_it": "Architettura Economica",
+    "subtitle_en": "Property, credit, pricing & workplace power",
+    "subtitle_it": "Proprietà, credito, prezzi e governo d'impresa",
+    "desc_en": "Maps how you think wealth, enterprise, labor, taxation, and trade should be organized across four independent economic axes.",
+    "desc_it": "Mappa come dovrebbero essere organizzati ricchezza, impresa, lavoro, fisco e commercio lungo quattro assi economici indipendenti.",
+    "minutes": 4,
+    "tags": ["economics", "markets", "mutualism", "distributism", "trade", "labor"],
+    "axes": [
+      { "id": "ownership", "name_en": "Ownership", "name_it": "Proprietà", "neg_en": "Commons / Co-op", "neg_it": "Comuni / Coop", "pos_en": "Private Capital", "pos_it": "Capitale Privato", "color": "#DC2626" },
+      { "id": "coord", "name_en": "Coordination", "name_it": "Coordinamento", "neg_en": "Planned Policy", "neg_it": "Pianificazione", "pos_en": "Free Prices", "pos_it": "Prezzi Liberi", "color": "#D97706" },
+      { "id": "scale", "name_en": "Enterprise Scale", "name_it": "Scala Produttiva", "neg_en": "Local / Small", "neg_it": "Locale / Diffusa", "pos_en": "Global Scale", "pos_it": "Grande Scala", "color": "#0F766E" },
+      { "id": "trade", "name_en": "Global Trade", "name_it": "Commercio", "neg_en": "Protectionist", "neg_it": "Protezionismo", "pos_en": "Open Exchange", "pos_it": "Scambio Aperto", "color": "#2563EB" }
+    ],
+    "questions": [
+      {
+        "id": "ec1",
+        "prompt_en": "Who should govern a profitable 500-person factory?",
+        "prompt_it": "Chi dovrebbe governare una fabbrica redditizia da 500 dipendenti?",
+        "context_en": "Contrasts shareholder primacy, worker syndicalism, co-determination, and distributist split-up.",
+        "context_it": "Contrappone primato degli azionisti, autogestione operaia, codeterminazione e piccola proprietà diffusa.",
+        "choices": [
+          { "id": "A", "label_en": "The workers directly (co-op / syndicate)", "label_it": "I lavoratori direttamente (cooperativa)", "reasoning_en": "Those who produce value should hold decision-making rights.", "reasoning_it": "Chi produce valore deve detenere il potere decisionale.", "impacts": { "ownership": -30, "scale": -15 } },
+          { "id": "B", "label_en": "Shared 50/50 board of labor & capital", "label_it": "Consiglio paritetico lavoro-capitale", "reasoning_en": "Co-determination aligns long-term stability with enterprise vigor.", "reasoning_it": "La codeterminazione unisce stabilità sociale e slancio produttivo.", "impacts": { "ownership": -10, "coord": -10 } },
+          { "id": "C", "label_en": "Private shareholders & founders", "label_it": "Fondatori e azionisti privati", "reasoning_en": "Residual risk-bearers allocate capital most efficiently.", "reasoning_it": "Chi si assume il rischio di capitale alloca meglio le risorse.", "impacts": { "ownership": 30, "scale": 15 } }
+        ]
+      },
+      {
+        "id": "ec2",
+        "prompt_en": "How should scarce housing in growing cities be allocated?",
+        "prompt_it": "Come andrebbero allocate le case scarse nelle città in crescita?",
+        "context_en": "Examines public housing models vs. land-value capture vs. zoning deregulation.",
+        "context_it": "Esamina edilizia pubblica, tassa sulla rendita fondiaria e liberalizzazione dell'offerta.",
+        "choices": [
+          { "id": "A", "label_en": "Universal public & cooperative housing", "label_it": "Edilizia pubblica e cooperativa universale", "reasoning_en": "Shelter is a basic need that must be de-commodified.", "reasoning_it": "La casa è un diritto primario da sottrarre alla speculazione.", "impacts": { "ownership": -25, "coord": -25 } },
+          { "id": "B", "label_en": "Tax land rent heavily, free construction", "label_it": "Tassare la rendita fondiaria e liberare l'edilizia", "reasoning_en": "Georgist taxation penalizes hoarding while unleashing supply.", "reasoning_it": "Colpire la rendita incentiva costruzione e riduce i prezzi.", "impacts": { "ownership": 5, "coord": 15, "scale": -5 } },
+          { "id": "C", "label_en": "Abolish rent caps & build privately", "label_it": "Abolire vincoli e lasciare costruire ai privati", "reasoning_en": "Price signals are the fastest engine to eliminate shortages.", "reasoning_it": "I prezzi liberi sono il segnale più rapido per eliminare la scarsità.", "impacts": { "ownership": 25, "coord": 30, "scale": 10 } }
+        ]
+      },
+      {
+        "id": "ec3",
+        "prompt_en": "When a giant tech monopoly dominates distribution, what is the best fix?",
+        "prompt_it": "Quando un grande monopolio domina il mercato, qual è la soluzione migliore?",
+        "context_en": "Separates public utility nationalization, distributist breakup, and market contestability.",
+        "context_it": "Distingue nazionalizzazione, frammentazione distributista e concorrenza aperta.",
+        "choices": [
+          { "id": "A", "label_en": "Turn it into a public digital utility", "label_it": "Trasformarlo in utility pubblica digitale", "reasoning_en": "Natural monopolies belong under democratic oversight.", "reasoning_it": "I monopoli naturali richiedono gestione democratica pubblica.", "impacts": { "ownership": -30, "coord": -20, "scale": 15 } },
+          { "id": "B", "label_en": "Break it up into small local/independent firms", "label_it": "Smantellarlo in piccole imprese locali", "reasoning_en": "Widespread small ownership preserves civic independence.", "reasoning_it": "La proprietà diffusa protegge la libertà civica ed economica.", "impacts": { "ownership": 5, "scale": -35, "coord": -5 } },
+          { "id": "C", "label_en": "Remove regulatory moats & let rivals disrupt it", "label_it": "Togliere barriere normative e aprire alla concorrenza", "reasoning_en": "State licenses protect incumbents more than free markets do.", "reasoning_it": "Spesso le licenze pubbliche proteggono chi è già dominante.", "impacts": { "ownership": 25, "coord": 30, "scale": 15, "trade": 15 } }
+        ]
+      },
+      {
+        "id": "ec4",
+        "prompt_en": "How should credit and banking operate?",
+        "prompt_it": "Come dovrebbero operare il credito e le banche?",
+        "context_en": "Explores public banking, Proudhonian mutual credit, and private capital markets.",
+        "context_it": "Esplora banca pubblica, credito mutualistico e mercati privati dei capitali.",
+        "choices": [
+          { "id": "A", "label_en": "Public development banks directing green & social goals", "label_it": "Banca pubblica per obiettivi sociali e verdi", "reasoning_en": "Credit creation shapes society and should serve public priorities.", "reasoning_it": "Il credito plasma l'economia e va orientato al bene comune.", "impacts": { "ownership": -25, "coord": -25 } },
+          { "id": "B", "label_en": "Community mutual-aid credit unions at cost", "label_it": "Casse mutue di credito locale a basso costo", "reasoning_en": "Decentralized reciprocal credit keeps wealth rooted locally.", "reasoning_it": "Il credito mutualistico mantiene la ricchezza sul territorio.", "impacts": { "ownership": -15, "scale": -30, "coord": 5 } },
+          { "id": "C", "label_en": "Competitive private banks & sound hard money", "label_it": "Banche private competitive e moneta solida", "reasoning_en": "Market interest rates discipline bad investments automatically.", "reasoning_it": "I tassi di mercato disciplinano naturalmente gli investimenti.", "impacts": { "ownership": 30, "coord": 25, "trade": 15 } }
+        ]
+      },
+      {
+        "id": "ec5",
+        "prompt_en": "What should trade policy prioritize for critical manufacturing?",
+        "prompt_it": "Cosa deve privilegiare il commercio per le filiere strategiche?",
+        "context_en": "Weighs strategic tariffs/reshoring against comparative advantage and open borders.",
+        "context_it": "Soppesa dazi strategici e filiere locali rispetto al libero scambio globale.",
+        "choices": [
+          { "id": "A", "label_en": "Protective tariffs & domestic self-reliance", "label_it": "Dazi protettivi e autonomia produttiva", "reasoning_en": "Resilient supply chains and wages outweigh cheaper imports.", "reasoning_it": "Sicurezza delle filiere e salari valgono più dei prezzi bassi.", "impacts": { "trade": -35, "coord": -15, "scale": -15 } },
+          { "id": "B", "label_en": "Fair-trade compacts with labor/eco standards", "label_it": "Accordi di commercio equo con standard sociali", "reasoning_en": "Stay open to allies while preventing a race to the bottom.", "reasoning_it": "Scambio aperto tra partner che rispettano diritti e ambiente.", "impacts": { "trade": 5, "coord": -10 } },
+          { "id": "C", "label_en": "Zero tariffs & frictionless global exchange", "label_it": "Zero dazi e libero scambio globale", "reasoning_en": "Free trade maximizes specialization and lifts living standards.", "reasoning_it": "Il libero scambio massimizza specializzazione e benessere.", "impacts": { "trade": 35, "coord": 20, "scale": 25 } }
+        ]
+      },
+      {
+        "id": "ec6",
+        "prompt_en": "Which tax base is fairest for funding public goods?",
+        "prompt_it": "Quale base fiscale è più equa per finanziare i beni pubblici?",
+        "context_en": "Compares progressive wealth taxes, land/carbon taxes, and low flat consumption taxes.",
+        "context_it": "Confronta imposte patrimoniali progressive, tasse su terra/carbonio e flat tax.",
+        "choices": [
+          { "id": "A", "label_en": "Steep progressive wealth & capital taxes", "label_it": "Tassazione fortemente progressiva su patrimoni", "reasoning_en": "Extreme concentration erodes both equality and democracy.", "reasoning_it": "Le grandi concentrazioni minano equità e democrazia.", "impacts": { "ownership": -25, "coord": -20, "trade": -10 } },
+          { "id": "B", "label_en": "Tax land rent & pollution, cut tax on labor", "label_it": "Tassare rendita e inquinamento, liberare il lavoro", "reasoning_en": "Charge for unearned scarcity, never for productive effort.", "reasoning_it": "Si tassa ciò che è scarso e non prodotto dall'uomo, non il lavoro.", "impacts": { "coord": 10, "ownership": 0, "scale": -10 } },
+          { "id": "C", "label_en": "Minimal flat tax or consumption-only model", "label_it": "Tassa piatta minima sui consumi", "reasoning_en": "Reward saving, investment, and individual initiative.", "reasoning_it": "Premiare risparmio, investimento e iniziativa individuale.", "impacts": { "ownership": 30, "coord": 25, "trade": 15 } }
+        ]
+      }
+    ],
+    "archetypes": [
+      { "id": "ec_synd", "title_en": "Federated Mutualist / Syndicalist", "title_it": "Mutualismo / Sindacalismo Federato", "summary_en": "Worker-owned production, reciprocal credit, and small decentralized scale free from monopoly.", "summary_it": "Imprese dei lavoratori, credito reciproco e scala locale libera da monopoli.", "target": { "ownership": -60, "coord": 10, "scale": -65, "trade": -15 } },
+      { "id": "ec_plan", "title_en": "Democratic Planned Socialism", "title_it": "Socialismo Democratico Pianificato", "summary_en": "Public ownership, strategic planning, and strong redistribution to guarantee universal needs.", "summary_it": "Proprietà pubblica, pianificazione strategica e garanzie universali.", "target": { "ownership": -80, "coord": -75, "scale": 10, "trade": -25 } },
+      { "id": "ec_dist", "title_en": "Distributist Localism", "title_it": "Localismo Distributista", "summary_en": "Widespread small property, family enterprise, and protection from global corporate scale.", "summary_it": "Proprietà diffusa, piccole imprese e difesa dalla concentrazione globale.", "target": { "ownership": 15, "coord": -10, "scale": -80, "trade": -55 } },
+      { "id": "ec_geo", "title_en": "Georgist Social Market", "title_it": "Economia Sociale Georgista", "summary_en": "Free productive exchange paired with public capture of land and monopoly rent.", "summary_it": "Scambio produttivo libero abbinato alla cattura della rendita fondiaria.", "target": { "ownership": 20, "coord": 40, "scale": -15, "trade": 35 } },
+      { "id": "ec_hayek", "title_en": "Classical Free-Market Liberalism", "title_it": "Liberalismo Classico di Mercato", "summary_en": "Private property, free price signals, open global trade, and minimal state intervention.", "summary_it": "Proprietà privata, prezzi liberi, commercio aperto e Stato leggero.", "target": { "ownership": 80, "coord": 80, "scale": 45, "trade": 75 } },
+      { "id": "ec_keynes", "title_en": "Managed Mixed Economy", "title_it": "Economia Mista Regolata", "summary_en": "Balances enterprise innovation with active public investment, co-determination, and fair trade.", "summary_it": "Bilancia impresa, investimenti pubblici, codeterminazione e scambio equo.", "target": { "ownership": -20, "coord": -35, "scale": 10, "trade": 15 } }
+    ]
+  },
+  {
+    "id": "moral_ethics",
+    "category": "ethics",
+    "depth": "standard",
+    "accent": "#7C3AED",
+    "icon": "scale",
+    "title_en": "Moral Foundations & Ethics",
+    "title_it": "Fondamenti Morali ed Etica",
+    "subtitle_en": "Duty, outcomes, virtue & community loyalty",
+    "subtitle_it": "Dovere, conseguenze, virtù e lealtà comunitaria",
+    "desc_en": "Identifies the ethical operating system behind your judgments: consequentialist welfare, universal duties, civic virtue, and binding loyalty.",
+    "desc_it": "Individua il sistema etico che guida i tuoi giudizi: utilitarismo, deontologia, etica della virtù e legami comunitari.",
+    "minutes": 4,
+    "tags": ["ethics", "morality", "kant", "utilitarianism", "virtue", "psychology"],
+    "axes": [
+      { "id": "conseq", "name_en": "Outcome vs. Rule", "name_it": "Esito vs. Regola", "neg_en": "Strict Duty", "neg_it": "Dovere Rigoroso", "pos_en": "Outcomes First", "pos_it": "Risultati / Utilità", "color": "#7C3AED" },
+      { "id": "scope", "name_en": "Moral Circle", "name_it": "Cerchio Morale", "neg_en": "Family & Community", "neg_it": "Comunità Locale", "pos_en": "Universal Humanity", "pos_it": "Umanità Intera", "color": "#0284C7" },
+      { "id": "fairness", "name_en": "Fairness Frame", "name_it": "Idea di Equità", "neg_en": "Proportional Merit", "neg_it": "Merito Proporzionale", "pos_en": "Equal Care", "pos_it": "Cura Egualitaria", "color": "#059669" },
+      { "id": "order", "name_en": "Moral Authority", "name_it": "Autorità Morale", "neg_en": "Sacred Tradition", "neg_it": "Tradizione Condivisa", "pos_en": "Individual Conscience", "pos_it": "Coscienza Individuale", "color": "#D97706" }
+    ],
+    "questions": [
+      {
+        "id": "me1",
+        "prompt_en": "When a truthful report would spark panic and harm hundreds, should it be published immediately?",
+        "prompt_it": "Se una notizia vera può scatenare panico e danni immediati, va pubblicata subito?",
+        "context_en": "Classic clash between Kantian honesty duties and consequentialist harm minimization.",
+        "context_it": "Conflitto classico tra dovere di verità e riduzione del danno.",
+        "choices": [
+          { "id": "A", "label_en": "Yes — honesty is an unconditional duty", "label_it": "Sì — la verità è un dovere incondizionato", "reasoning_en": "People have a right to reality regardless of discomfort.", "reasoning_it": "Le persone hanno diritto alla realtà senza paternalismi.", "impacts": { "conseq": -30, "order": 15 } },
+          { "id": "B", "label_en": "Delay briefly until emergency safeguards exist", "label_it": "Attendere il minimo necessario per mettere in sicurezza", "reasoning_en": "Balance integrity with responsible stewardship of outcomes.", "reasoning_it": "Bilanciare integrità informativa e prevenzione del danno.", "impacts": { "conseq": 20, "fairness": 10 } },
+          { "id": "C", "label_en": "Withhold if secrecy clearly saves more lives", "label_it": "Ometterla se il silenzio salva chiaramente più vite", "reasoning_en": "Net human welfare outweighs abstract disclosure rules.", "reasoning_it": "Il benessere netto prevale su regole astratte.", "impacts": { "conseq": 35, "order": -15 } }
+        ]
+      },
+      {
+        "id": "me2",
+        "prompt_en": "A finite emergency fund can help 5 neighbors nearby or 50 strangers abroad. Where does it go?",
+        "prompt_it": "Un fondo d'emergenza può aiutare 5 vicini o 50 sconosciuti lontani. Come lo assegni?",
+        "context_en": "Tests universal impartiality against partial communal obligations.",
+        "context_it": "Verifica l'imparzialità universalistica rispetto ai legami di prossimità.",
+        "choices": [
+          { "id": "A", "label_en": "Neighbors first — obligations radiate outward", "label_it": "Prima i vicini — i doveri partono dalla comunità", "reasoning_en": "Thick local trust is the foundation of moral life.", "reasoning_it": "I legami concreti di comunità sostengono la responsabilità.", "impacts": { "scope": -35, "order": -10 } },
+          { "id": "B", "label_en": "Split between local care and highest global impact", "label_it": "Dividere tra cura locale e massimo impatto globale", "reasoning_en": "Honor special bonds without abandoning strangers.", "reasoning_it": "Onorare la prossimità senza ignorare chi soffre altrove.", "impacts": { "scope": 5, "fairness": 10 } },
+          { "id": "C", "label_en": "The 50 strangers — every life counts equally", "label_it": "I 50 sconosciuti — ogni vita vale uguale", "reasoning_en": "Geography is morally arbitrary when suffering is equal.", "reasoning_it": "La distanza geografica non cambia il valore di una vita.", "impacts": { "scope": 35, "conseq": 20, "fairness": 20 } }
+        ]
+      },
+      {
+        "id": "me3",
+        "prompt_en": "What makes a distribution of rewards morally fair?",
+        "prompt_it": "Cosa rende moralmente equa una distribuzione di risorse?",
+        "context_en": "Contrasts effort/desert proportionality with needs-based care.",
+        "context_it": "Contrappone proporzionalità al merito e attenzione ai bisogni.",
+        "choices": [
+          { "id": "A", "label_en": "Each receives strictly in proportion to contribution", "label_it": "Ognuno riceve in proporzione al proprio contributo", "reasoning_en": "Fairness means no free-riding and clear reward for effort.", "reasoning_it": "L'equità premia sforzo e responsabilità individuale.", "impacts": { "fairness": -35, "conseq": 5 } },
+          { "id": "B", "label_en": "Equal starting line, then reward effort", "label_it": "Pari opportunità di partenza, poi merito", "reasoning_en": "Blend solidarity at the floor with freedom at the top.", "reasoning_it": "Solidarietà alla base e libertà di crescita sopra.", "impacts": { "fairness": 5, "scope": 10 } },
+          { "id": "C", "label_en": "Guarantee dignity to the weakest first", "label_it": "Garantire prima dignità ai più vulnerabili", "reasoning_en": "Morality is measured by how we protect those least able to compete.", "reasoning_it": "La qualità morale si misura dalla tutela dei più fragili.", "impacts": { "fairness": 35, "scope": 15 } }
+        ]
+      },
+      {
+        "id": "me4",
+        "prompt_en": "Where does moral wisdom primarily come from?",
+        "prompt_it": "Da dove nasce principalmente la saggezza morale?",
+        "context_en": "Distinguishes inherited cultural norms from autonomous rational reflection.",
+        "context_it": "Distingue tradizioni condivise e coscienza razionale autonoma.",
+        "choices": [
+          { "id": "A", "label_en": "Enduring cultural & spiritual traditions", "label_it": "Tradizioni culturali e spirituali durature", "reasoning_en": "Generations encode hard-won lessons in custom and virtue.", "reasoning_it": "Le tradizioni custodiscono lezioni maturate in secoli.", "impacts": { "order": -35, "scope": -15 } },
+          { "id": "B", "label_en": "Cultivating personal character through practice", "label_it": "Coltivare virtù e carattere attraverso la pratica", "reasoning_en": "Good judgment grows from habit, empathy, and self-mastery.", "reasoning_it": "Il giudizio etico matura con abitudine ed empatia.", "impacts": { "order": -5, "conseq": -10 } },
+          { "id": "C", "label_en": "Autonomous reason & testable universal principles", "label_it": "Ragione autonoma e principi universali verificabili", "reasoning_en": "Every inherited norm must answer to conscious critique.", "reasoning_it": "Ogni norma va sottoposta a critica cosciente e razionale.", "impacts": { "order": 35, "scope": 20 } }
+        ]
+      },
+      {
+        "id": "me5",
+        "prompt_en": "Is breaking an unjust law morally justified?",
+        "prompt_it": "È moralmente giustificato violare una legge ingiusta?",
+        "context_en": "Evaluates binding civic order versus individual moral sovereignty.",
+        "context_it": "Valuta il rispetto dell'ordine civico rispetto alla coscienza individuale.",
+        "choices": [
+          { "id": "A", "label_en": "Almost never — change laws through legal channels", "label_it": "Quasi mai — le leggi si cambiano solo per via legale", "reasoning_en": "Eroding lawfulness risks destroying social trust for everyone.", "reasoning_it": "Indebolire la legalità mette a rischio la convivenza.", "impacts": { "order": -30, "conseq": 10 } },
+          { "id": "B", "label_en": "Yes, peacefully and openly accepting the penalty", "label_it": "Sì, pacificamente e accettando apertamente le conseguenze", "reasoning_en": "Civil disobedience honors the rule of law while appealing to conscience.", "reasoning_it": "La disobbedienza civile rispetta il patto sociale sfidando l'errore.", "impacts": { "order": 20, "conseq": -10, "scope": 10 } },
+          { "id": "C", "label_en": "Yes — conscience always overrides unjust commands", "label_it": "Sì — la coscienza prevale sempre sugli ordini ingiusti", "reasoning_en": "Legitimacy belongs to justice, never mere statute.", "reasoning_it": "La legittimità risiede nella giustizia, non nella forza.", "impacts": { "order": 35, "fairness": 15 } }
+        ]
+      },
+      {
+        "id": "me6",
+        "prompt_en": "Should non-human sentient animals receive strong legal rights?",
+        "prompt_it": "Gli animali senzienti devono godere di forti diritti legali?",
+        "context_en": "Probes how far the respondent extends moral concern beyond humanity.",
+        "context_it": "Misura l'estensione del cerchio morale oltre la specie umana.",
+        "choices": [
+          { "id": "A", "label_en": "Human flourishing remains the decisive priority", "label_it": "Il benessere umano resta la priorità decisiva", "reasoning_en": "Prevent cruelty, but treat human needs as distinct in kind.", "reasoning_it": "Evitare crudeltà, ma dare priorità ai bisogni umani.", "impacts": { "scope": -25, "fairness": -15 } },
+          { "id": "B", "label_en": "Strict welfare duties without full personhood", "label_it": "Tutele rigorose senza piena personalità giuridica", "reasoning_en": "Stewardship limits suffering while preserving human judgment.", "reasoning_it": "La custodia limita la sofferenza senza equiparare i diritti.", "impacts": { "scope": 10, "order": -5 } },
+          { "id": "C", "label_en": "Yes — capacity to suffer grants moral standing", "label_it": "Sì — la capacità di soffrire fonda diritti morali", "reasoning_en": "Any sentient being deserves protection from exploitation.", "reasoning_it": "Ogni essere senziente merita protezione dalla sofferenza.", "impacts": { "scope": 35, "fairness": 30, "conseq": 15 } }
+        ]
+      }
+    ],
+    "archetypes": [
+      { "id": "me_util", "title_en": "Cosmopolitan Consequentialist", "title_it": "Utilitarismo Cosmopolita", "summary_en": "Optimizes total sentient welfare impartially across borders using evidence-based outcomes.", "summary_it": "Massimizza il benessere complessivo in modo imparziale oltre ogni confine.", "target": { "conseq": 75, "scope": 75, "fairness": 50, "order": 40 } },
+      { "id": "me_kant", "title_en": "Principled Deontologist", "title_it": "Deontologia Principiata", "summary_en": "Grounds ethics in universalizable rules, honesty, autonomy, and inviolable rights.", "summary_it": "Fonda l'etica su doveri universali, sincerità, autonomia e diritti inviolabili.", "target": { "conseq": -75, "scope": 45, "fairness": 20, "order": 60 } },
+      { "id": "me_virtue", "title_en": "Communitarian Virtue Ethics", "title_it": "Etica Comunitaria della Virtù", "summary_en": "Emphasizes character, thick local obligations, practical wisdom, and shared traditions.", "summary_it": "Valorizza carattere, legami locali, saggezza pratica e tradizioni condivise.", "target": { "conseq": -20, "scope": -60, "fairness": -25, "order": -65 } },
+      { "id": "me_care", "title_en": "Universal Ethics of Care", "title_it": "Etica Universale della Cura", "summary_en": "Centers vulnerability, compassion, restorative protection, and moral inclusion.", "summary_it": "Mette al centro vulnerabilità, compassione e protezione dei più deboli.", "target": { "conseq": 20, "scope": 65, "fairness": 80, "order": 25 } },
+      { "id": "me_merit", "title_en": "Civic Merit & Duty Realism", "title_it": "Realismo Civico del Merito", "summary_en": "Pairs proportional accountability with rule-of-law predictability and community order.", "summary_it": "Unisce merito proporzionale, legalità e ordine comunitario.", "target": { "conseq": 15, "scope": -40, "fairness": -70, "order": -40 } }
+    ]
+  },
+  {
+    "id": "trolley_minigame",
+    "category": "minigame",
+    "depth": "quick",
+    "accent": "#EA580C",
+    "icon": "crown",
+    "title_en": "Trolley & Dilemmas Mini-Game",
+    "title_it": "Mini-Gioco: Carrello e Dilemmi",
+    "subtitle_en": "6 rapid high-stakes ethical trade-offs",
+    "subtitle_it": "6 scelte rapide ad alta tensione morale",
+    "desc_en": "A fast, punchy scenario game testing whether you pull the lever, protect absolute boundaries, or take radical collective bets under pressure.",
+    "desc_it": "Un mini-gioco rapido basato su scenari estremi per scoprire se premi la leva, difendi limiti assoluti o agisci d'istinto sotto pressione.",
+    "minutes": 2,
+    "tags": ["minigame", "trolley", "ethics", "quick", "dilemmas"],
+    "axes": [
+      { "id": "lever", "name_en": "Action Bias", "name_it": "Propensione all'Azione", "neg_en": "Do No Direct Harm", "neg_it": "Non Agire Male", "pos_en": "Minimize Total Loss", "pos_it": "Minimizza Perdite", "color": "#EA580C" },
+      { "id": "risk", "name_en": "Risk Appetite", "name_it": "Tolleranza al Rischio", "neg_en": "Safe Certainty", "neg_it": "Certezza Sicura", "pos_en": "High-Stakes Bet", "pos_it": "Scommessa Alta", "color": "#DC2626" },
+      { "id": "dignity", "name_en": "Rights Boundary", "name_it": "Confine dei Diritti", "neg_en": "Flexible Trade-off", "neg_it": "Scambio Flessibile", "pos_en": "Absolute Rights", "pos_it": "Diritti Assoluti", "color": "#0F766E" }
+    ],
+    "questions": [
+      {
+        "id": "tr1",
+        "prompt_en": "Classic Switch: Pull the lever to divert a runaway tram from 5 workers onto 1.",
+        "prompt_it": "Lo Scambio Classico: devii il tram fuori controllo da 5 operai verso 1?",
+        "context_en": "One deliberate act causes 1 death to prevent 5.",
+        "context_it": "Un atto intenzionale causa 1 vittima per salvarne 5.",
+        "choices": [
+          { "id": "A", "label_en": "Pull the lever — save five", "label_it": "Tiro la leva — salvo cinque vite", "reasoning_en": "Four net lives saved justifies redirecting harm.", "reasoning_it": "Quattro vite salvate giustificano il cambio di binario.", "impacts": { "lever": 35, "dignity": -20 } },
+          { "id": "B", "label_en": "Do not pull — refuse to choose who dies", "label_it": "Non tiro la leva — non decido chi muore", "reasoning_en": "Intentionally diverting danger crosses a moral boundary.", "reasoning_it": "Redirigere il pericolo deliberatamente viola un confine etico.", "impacts": { "lever": -35, "dignity": 30 } }
+        ]
+      },
+      {
+        "id": "tr2",
+        "prompt_en": "Autonomous Car: Should self-driving software save 5 pedestrians by sacrificing its 1 passenger?",
+        "prompt_it": "Auto Autonoma: il software deve salvare 5 pedoni sacrificando l'unico passeggero?",
+        "context_en": "Now the decision is pre-programmed as a public rule.",
+        "context_it": "La scelta viene codificata preventivamente come regola pubblica.",
+        "choices": [
+          { "id": "A", "label_en": "Always minimize total casualties", "label_it": "Minimizzare sempre il numero totale di vittime", "reasoning_en": "Public safety rules must treat every human equally.", "reasoning_it": "Le regole pubbliche devono pesare ogni vita allo stesso modo.", "impacts": { "lever": 30, "dignity": -25, "risk": 10 } },
+          { "id": "B", "label_en": "Protect the occupant who bought the car", "label_it": "Proteggere sempre chi è a bordo", "reasoning_en": "Nobody buys a machine programmed to execute them.", "reasoning_it": "Nessuno accetterebbe un contratto che prevede il proprio sacrificio.", "impacts": { "lever": -20, "dignity": 25, "risk": -15 } },
+          { "id": "C", "label_en": "Randomize / never encode life-value formulas", "label_it": "Non codificare algoritmi di valore della vita", "reasoning_en": "Human lives must never be ranked by software.", "reasoning_it": "Le vite umane non devono essere ordinate da un algoritmo.", "impacts": { "dignity": 35, "risk": -10 } }
+        ]
+      },
+      {
+        "id": "tr3",
+        "prompt_en": "Lifeboat Gamble: Guaranteed loss of 200 jobs vs. a 50% shot at saving 1,000 jobs (or losing all).",
+        "prompt_it": "Scommessa Economica: perdita certa di 200 posti oppure 50% di probabilità di salvarne 1.000 (o perderli tutti).",
+        "context_en": "Measures certainty preference under asymmetric stakes.",
+        "context_it": "Misura la preferenza per la certezza sotto rischio asimmetrico.",
+        "choices": [
+          { "id": "A", "label_en": "Take the safe option — protect the 800", "label_it": "Scelta sicura — proteggo gli 800 certi", "reasoning_en": "Avoid catastrophic ruin when people depend on certainty.", "reasoning_it": "Evitare il disastro totale quando ci sono famiglie in gioco.", "impacts": { "risk": -35, "dignity": 10 } },
+          { "id": "B", "label_en": "Take the 50/50 gamble for maximum upside", "label_it": "Accetto la scommessa 50/50 per il massimo risultato", "reasoning_en": "Expected value strongly favors bold action.", "reasoning_it": "Il valore atteso favorisce una decisione coraggiosa.", "impacts": { "risk": 35, "lever": 15 } }
+        ]
+      },
+      {
+        "id": "tr4",
+        "prompt_en": "AI Pandemic Lab: Shut down a promising cure project because of a 1% catastrophic leak risk?",
+        "prompt_it": "Laboratorio Biomedico: fermare una cura promettente per un rischio dell'1% di fuga catastrofica?",
+        "context_en": "Pits precautionary survival against medical upside.",
+        "context_it": "Contrappone principio di precauzione e progresso salvavita.",
+        "choices": [
+          { "id": "A", "label_en": "Halt immediately until risk approaches zero", "label_it": "Fermare subito finché il rischio non è vicino a zero", "reasoning_en": "Irreversible tail risk cannot be traded for speed.", "reasoning_it": "Un rischio irreversibile non si baratta con la velocità.", "impacts": { "risk": -35, "dignity": 15 } },
+          { "id": "B", "label_en": "Proceed with strict layered containment", "label_it": "Procedere con protocolli di sicurezza stratificati", "reasoning_en": "Inaction also costs lives from the untreated disease.", "reasoning_it": "Anche l'inazione ha un costo umano reale.", "impacts": { "risk": 20, "lever": 20 } }
+        ]
+      },
+      {
+        "id": "tr5",
+        "prompt_en": "Whistleblower Leak: Expose illegal surveillance knowing it may endanger 2 covert agents?",
+        "prompt_it": "Rivelazione Pubblica: svelare una sorveglianza illegale sapendo che può esporre 2 agenti?",
+        "context_en": "Tests rights transparency against immediate operational risk.",
+        "context_it": "Verifica trasparenza dei diritti contro rischio operativo immediato.",
+        "choices": [
+          { "id": "A", "label_en": "Publish — citizens cannot be secretly governed", "label_it": "Pubblicare — i cittadini non vanno governati in segreto", "reasoning_en": "Systemic freedom outweighs operational secrecy.", "reasoning_it": "La libertà collettiva supera il segreto operativo.", "impacts": { "lever": 25, "dignity": 20, "risk": 15 } },
+          { "id": "B", "label_en": "Keep confidential & escalate internally", "label_it": "Tenere riservato e segnalare solo agli organi interni", "reasoning_en": "Do not gamble directly with identified lives.", "reasoning_it": "Non mettere direttamente a rischio vite note.", "impacts": { "lever": -25, "risk": -20 } }
+        ]
+      },
+      {
+        "id": "tr6",
+        "prompt_en": "Surgeon Dilemma: Use 1 healthy patient's organs against their will to save 5 dying patients?",
+        "prompt_it": "Il Chirurgo: preleveresti gli organi di 1 paziente sano contro la sua volontà per salvarne 5?",
+        "context_en": "Tests whether absolute bodily rights ever bend to arithmetic.",
+        "context_it": "Verifica se i diritti inviolabili cedono mai all'aritmetica.",
+        "choices": [
+          { "id": "A", "label_en": "Never — bodily sovereignty is inviolable", "label_it": "Mai — la sovranità sul proprio corpo è inviolabile", "reasoning_en": "A society permitting this destroys trust for everyone.", "reasoning_it": "Una società che lo ammette distrugge la fiducia di tutti.", "impacts": { "dignity": 40, "lever": -25 } },
+          { "id": "B", "label_en": "In a strict extreme hypothetical, five outweigh one", "label_it": "Solo in teoria estrema, cinque vite superano una", "reasoning_en": "Pure arithmetic prioritizes minimizing total deaths.", "reasoning_it": "La matematica pura privilegia il minor numero di decessi.", "impacts": { "dignity": -40, "lever": 30 } }
+        ]
+      }
+    ],
+    "archetypes": [
+      { "id": "tm_calc", "title_en": "Cold Utilitarian Strategist", "title_it": "Stratega Utilitarista", "summary_en": "You pull levers decisively to minimize total loss, accepting uncomfortable trade-offs.", "summary_it": "Agisci con decisione per ridurre le perdite totali accettando scambi difficili.", "target": { "lever": 75, "risk": 40, "dignity": -60 } },
+      { "id": "tm_guard", "title_en": "Inviolable Rights Guardian", "title_it": "Custode dei Diritti Assoluti", "summary_en": "Firm moral boundaries never bend to arithmetic or panic, even under extreme pressure.", "summary_it": "I confini morali non si piegano mai al calcolo numerico o al panico.", "target": { "lever": -60, "risk": -35, "dignity": 80 } },
+      { "id": "tm_caut", "title_en": "Precautionary Steward", "title_it": "Custode Precauzionale", "summary_en": "Protects baseline safety and rejects catastrophic gambles when stakes are irreversible.", "summary_it": "Protegge la sicurezza di base rifiutando scommesse irreversibili.", "target": { "lever": -15, "risk": -75, "dignity": 40 } },
+      { "id": "tm_bold", "title_en": "High-Agency Pragmatist", "title_it": "Pragmatico d'Azione", "summary_en": "Takes calculated risks to rescue the many while retaining pragmatic judgment on rights.", "summary_it": "Si assume rischi calcolati per salvare il più possibile restando pragmatico.", "target": { "lever": 60, "risk": 65, "dignity": 15 } }
+    ]
+  },
+  {
+    "id": "geopolitics_order",
+    "category": "geopolitics",
+    "depth": "standard",
+    "accent": "#0369A1",
+    "icon": "globe",
+    "title_en": "Geopolitics & World Order",
+    "title_it": "Geopolitica e Ordine Mondiale",
+    "subtitle_en": "Sovereignty, alliances, borders & diplomacy",
+    "subtitle_it": "Sovranità, alleanze, confini e diplomazia",
+    "desc_en": "Evaluates how nations should balance strategic autonomy, multilateral treaties, military deterrence, and global integration.",
+    "desc_it": "Valuta come gli Stati dovrebbero bilanciare autonomia strategica, trattati multilaterali, deterrenza e integrazione globale.",
+    "minutes": 4,
+    "tags": ["geopolitics", "diplomacy", "realism", "multilateralism", "borders"],
+    "axes": [
+      { "id": "global", "name_en": "Global Scope", "name_it": "Orizzonte Globale", "neg_en": "National Sovereignty", "neg_it": "Sovranità Nazionale", "pos_en": "World Federalism", "pos_it": "Integrazione Globale", "color": "#0284C7" },
+      { "id": "hawk", "name_en": "Force Posture", "name_it": "Sicurezza e Forza", "neg_en": "Pacifist Diplomacy", "neg_it": "Diplomazia Pacifica", "pos_en": "Strong Deterrence", "pos_it": "Deterrenza Forte", "color": "#475569" },
+      { "id": "realist", "name_en": "Foreign Doctrine", "name_it": "Dottrina Estera", "neg_en": "Value-Based Rights", "neg_it": "Principi e Diritti", "pos_en": "Realpolitik Interests", "pos_it": "Realpolitik", "color": "#B91C1C" },
+      { "id": "open", "name_en": "Borders & Mobility", "name_it": "Confini e Mobilità", "neg_en": "Strict Control", "neg_it": "Controllo Rigido", "pos_en": "Open Movement", "pos_it": "Libera Mobilità", "color": "#059669" }
+    ],
+    "questions": [
+      {
+        "id": "gp1",
+        "prompt_en": "Should democratic nations pool sovereignty into binding supranational federations?",
+        "prompt_it": "Le democrazie devono cedere sovranità a federazioni sovranazionali vincolanti?",
+        "context_en": "Contrasts federalist integration against classic Westphalian nation-states.",
+        "context_it": "Contrappone integrazione federale e Stato-nazione classico.",
+        "choices": [
+          { "id": "A", "label_en": "No — keep final democratic veto strictly national", "label_it": "No — il veto democratico finale resta nazionale", "reasoning_en": "Accountability shrinks when decisions move too far away.", "reasoning_it": "La responsabilità democratica si perde se il potere si allontana.", "impacts": { "global": -35, "open": -10 } },
+          { "id": "B", "label_en": "Coordinate via treaties, keep national parliaments supreme", "label_it": "Cooperare tramite trattati senza cedere la sovranità", "reasoning_en": "Pragmatic alliances solve shared problems without losing voice.", "reasoning_it": "Gli accordi cooperativi risolvono problemi senza perdere controllo.", "impacts": { "global": 5, "realist": 10 } },
+          { "id": "C", "label_en": "Yes — build federal institutions for climate, peace & law", "label_it": "Sì — creare istituzioni federali per pace e clima", "reasoning_en": "Global threats cannot be solved by rival sovereign silos.", "reasoning_it": "Le crisi globali non si risolvono con Stati rivali isolati.", "impacts": { "global": 35, "open": 20 } }
+        ]
+      },
+      {
+        "id": "gp2",
+        "prompt_en": "What is the most reliable guarantor of lasting peace?",
+        "prompt_it": "Qual è il garante più affidabile di una pace duratura?",
+        "context_en": "Contrasts military deterrence against trade interdependence and disarmament.",
+        "context_it": "Contrappone deterrenza militare, commercio reciproco e disarmo.",
+        "choices": [
+          { "id": "A", "label_en": "Credible military deterrence & defense autonomy", "label_it": "Deterrenza militare credibile e autonomia difensiva", "reasoning_en": "Weakness invites coercion in an anarchic world.", "reasoning_it": "La debolezza incoraggia pressioni in un ordine anarchico.", "impacts": { "hawk": 35, "realist": 25 } },
+          { "id": "B", "label_en": "Deep trade & cultural interdependence", "label_it": "Forte interdipendenza commerciale e culturale", "reasoning_en": "Nations that prosper together rarely profit from war.", "reasoning_it": "I popoli che collaborano economicamente evitano lo scontro.", "impacts": { "hawk": -15, "global": 20, "open": 15 } },
+          { "id": "C", "label_en": "Neutrality, arms limits & mediation diplomacy", "label_it": "Neutralità attiva, limiti agli armamenti e mediazione", "reasoning_en": "Security dilemmas spiral when everyone rearms.", "reasoning_it": "Il riarmo reciproco alimenta spirali di tensione.", "impacts": { "hawk": -35, "realist": -20 } }
+        ]
+      },
+      {
+        "id": "gp3",
+        "prompt_en": "Should a country trade closely with authoritarian regimes for strategic minerals?",
+        "prompt_it": "Uno Stato dovrebbe commerciare con regimi autoritari per materie prime strategiche?",
+        "context_en": "Tests values-first diplomacy against pragmatic national interest.",
+        "context_it": "Verifica la diplomazia etica rispetto al realismo strategico.",
+        "choices": [
+          { "id": "A", "label_en": "Yes — pursue pragmatic interest & avoid moralizing", "label_it": "Sì — prevale l'interesse nazionale pragmatico", "reasoning_en": "Foreign policy exists to secure citizens, not lecture the world.", "reasoning_it": "La politica estera protegge i cittadini senza fare prediche.", "impacts": { "realist": 35, "hawk": 10 } },
+          { "id": "B", "label_en": "Diversify supply chains gradually to reduce leverage", "label_it": "Diversificare gradualmente le forniture per ridurre ricatti", "reasoning_en": "Balance realism with resilience and democratic values.", "reasoning_it": "Bilanciare realismo economico e autonomia politica.", "impacts": { "realist": 10, "global": -5 } },
+          { "id": "C", "label_en": "No — condition trade strictly on human rights", "label_it": "No — legare ogni accordo al rispetto dei diritti umani", "reasoning_en": "Financing repression undermines long-term global justice.", "reasoning_it": "Finanziare regimi oppressivi tradisce i principi democratici.", "impacts": { "realist": -35, "global": 15 } }
+        ]
+      },
+      {
+        "id": "gp4",
+        "prompt_en": "How should national borders treat labor migration and asylum?",
+        "prompt_it": "Come dovrebbero gestire i confini migrazione lavorativa e diritto d'asilo?",
+        "context_en": "Compares strict sovereign control, merit-based corridors, and open mobility.",
+        "context_it": "Confronta controllo rigido, canali regolati e libera circolazione.",
+        "choices": [
+          { "id": "A", "label_en": "Strict quotas prioritizing domestic social cohesion", "label_it": "Quote rigide a tutela della coesione interna", "reasoning_en": "Welfare states and trust depend on clear membership limits.", "reasoning_it": "Welfare e fiducia richiedono confini chiari e sostenibili.", "impacts": { "open": -35, "global": -20 } },
+          { "id": "B", "label_en": "Rule-based work visas & shared refugee quotas", "label_it": "Visti regolati per lavoro e accoglienza condivisa", "reasoning_en": "Orderly migration benefits hosts and newcomers alike.", "reasoning_it": "Un'immigrazione ordinata giova a chi arriva e a chi ospita.", "impacts": { "open": 5, "global": 10 } },
+          { "id": "C", "label_en": "Broad freedom of movement across borders", "label_it": "Ampia libertà di movimento tra gli Stati", "reasoning_en": "Place of birth should not trap people in poverty.", "reasoning_it": "Il luogo di nascita non dovrebbe limitare il futuro umano.", "impacts": { "open": 35, "global": 25, "realist": -15 } }
+        ]
+      },
+      {
+        "id": "gp5",
+        "prompt_en": "If a humanitarian crisis erupts abroad, what is the right response?",
+        "prompt_it": "Di fronte a una grave crisi umanitaria estera, qual è la risposta giusta?",
+        "context_en": "Explores non-interventionism vs. multilateral peacekeeping.",
+        "context_it": "Esplora non-interventismo rispetto a missioni multilaterali.",
+        "choices": [
+          { "id": "A", "label_en": "Stay out militarily; offer humanitarian aid only", "label_it": "Nessun intervento militare, solo aiuti umanitari", "reasoning_en": "Foreign military interventions routinely worsen chaos.", "reasoning_it": "Gli interventi militari esterni aggravano spesso le crisi.", "impacts": { "hawk": -25, "global": -10, "realist": 10 } },
+          { "id": "B", "label_en": "Join multilateral peacekeepers under clear mandate", "label_it": "Partecipare a missioni multilaterali con mandato chiaro", "reasoning_en": "Shared responsibility prevents unchecked atrocities.", "reasoning_it": "La responsabilità condivisa argina le atrocità gravi.", "impacts": { "global": 25, "hawk": 15, "realist": -20 } },
+          { "id": "C", "label_en": "Intervene only when core national security is at stake", "label_it": "Intervenire solo se è in gioco la sicurezza nazionale", "reasoning_en": "States owe their citizens sober restraint over crusades.", "reasoning_it": "Gli Stati devono prudenza ai propri cittadini prima di tutto.", "impacts": { "realist": 30, "global": -25, "hawk": 15 } }
+        ]
+      },
+      {
+        "id": "gp6",
+        "prompt_en": "How should global climate and AI treaties be enforced?",
+        "prompt_it": "Come vanno fatti rispettare i trattati globali su clima e IA?",
+        "context_en": "Pits binding international courts against voluntary sovereign pledges.",
+        "context_it": "Contrappone tribunali internazionali vincolanti e impegni volontari.",
+        "choices": [
+          { "id": "A", "label_en": "Voluntary national pledges only", "label_it": "Solo impegni nazionali volontari", "reasoning_en": "Binding global regulators bypass democratic consent.", "reasoning_it": "Autorità globali vincolanti aggirano il consenso democratico.", "impacts": { "global": -30, "realist": 20 } },
+          { "id": "B", "label_en": "Border tariff adjustments & coalition incentives", "label_it": "Incentivi commerciali e dazi ambientali comuni", "reasoning_en": "Pragmatic coalitions align economic self-interest with compliance.", "reasoning_it": "Gli incentivi economici allineano interesse e rispetto delle regole.", "impacts": { "global": 10, "realist": 15 } },
+          { "id": "C", "label_en": "Binding supranational inspection & sanctions court", "label_it": "Ispezioni e sanzioni sovranazionali vincolanti", "reasoning_en": "Planetary commons require enforceable global law.", "reasoning_it": "I beni comuni planetari esigono norme globali vincolanti.", "impacts": { "global": 35, "realist": -25, "hawk": 10 } }
+        ]
+      }
+    ],
+    "archetypes": [
+      { "id": "gp_real", "title_en": "Sovereign Realist", "title_it": "Realista Sovrano", "summary_en": "Centers national interest, credible deterrence, border control, and cautious skepticism of global agencies.", "summary_it": "Mette al centro interesse nazionale, deterrenza e controllo dei confini.", "target": { "global": -75, "hawk": 60, "realist": 75, "open": -60 } },
+      { "id": "gp_fed", "title_en": "Cosmopolitan Federalist", "title_it": "Federalista Cosmopolita", "summary_en": "Champions binding supranational democracy, open mobility, and enforceable global rights.", "summary_it": "Promuove democrazia sovranazionale, libera mobilità e diritti globali.", "target": { "global": 80, "hawk": -20, "realist": -65, "open": 70 } },
+      { "id": "gp_pac", "title_en": "Non-Aligned Peacemaker", "title_it": "Diplomatico Neutrale", "summary_en": "Prioritizes active neutrality, disarmament, mediation, and anti-interventionist restraint.", "summary_it": "Privilegia neutralità attiva, disarmo, mediazione e prudenza militare.", "target": { "global": 15, "hawk": -80, "realist": -25, "open": 25 } },
+      { "id": "gp_intl", "title_en": "Liberal Institutionalist", "title_it": "Istituzionalista Liberale", "summary_en": "Combines treaty alliances, orderly migration, trade integration, and pragmatic rights defense.", "summary_it": "Unisce alleanze multilaterali, migrazione ordinata e scambio aperto.", "target": { "global": 45, "hawk": 15, "realist": 5, "open": 20 } },
+      { "id": "gp_civ", "title_en": "Civic Non-Interventionist", "title_it": "Sovranista Costituzionale", "summary_en": "Protects local democratic consent and resists both foreign wars and unchecked supranational power.", "summary_it": "Tutela il consenso democratico interno evitando guerre e burocrazie globali.", "target": { "global": -60, "hawk": -40, "realist": 35, "open": -30 } }
+    ]
+  },
+  {
+    "id": "tech_future",
+    "category": "technology",
+    "depth": "standard",
+    "accent": "#4F46E5",
+    "icon": "cpu",
+    "title_en": "AI, Tech & Future Governance",
+    "title_it": "IA, Tecnologia e Futuro",
+    "subtitle_en": "Acceleration, open-source, privacy & automation",
+    "subtitle_it": "Accelerazione, open-source, privacy e automazione",
+    "desc_en": "Maps your philosophy on frontier AI, open weights vs. corporate labs, digital privacy, biotech, and the future of human work.",
+    "desc_it": "Mappa la tua visione su IA di frontiera, open-source vs laboratori chiusi, privacy digitale, biotech e futuro del lavoro.",
+    "minutes": 4,
+    "tags": ["ai", "technology", "opensource", "privacy", "automation", "acceleration"],
+    "axes": [
+      { "id": "speed", "name_en": "Tech Velocity", "name_it": "Velocità Tecnologica", "neg_en": "Safety Precaution", "neg_it": "Precauzione", "pos_en": "Full Acceleration", "pos_it": "Accelerazione", "color": "#7C3AED" },
+      { "id": "openness", "name_en": "Code & Knowledge", "name_it": "Codice e Conoscenza", "neg_en": "Proprietary / Licensed", "neg_it": "Proprietario / Chiuso", "pos_en": "Open Source", "pos_it": "Open Source", "color": "#059669" },
+      { "id": "privacy", "name_en": "Digital Rights", "name_it": "Diritti Digitali", "neg_en": "Oversight & Security", "neg_it": "Sicurezza / Controllo", "pos_en": "Strong Anonymity", "pos_it": "Piena Privacy", "color": "#0284C7" },
+      { "id": "work", "name_en": "Automation Model", "name_it": "Modello Automazione", "neg_en": "Public Dividend", "neg_it": "Dividendo Pubblico", "pos_en": "Market Upside", "pos_it": "Iniziativa Privata", "color": "#D97706" }
+    ],
+    "questions": [
+      {
+        "id": "tf1",
+        "prompt_en": "How should frontier AI models be released?",
+        "prompt_it": "Come dovrebbero essere rilasciati i modelli di IA di frontiera?",
+        "context_en": "Compares open-weight democratization with safety-gated licensing.",
+        "context_it": "Confronta rilascio open-weight con licenze controllate.",
+        "choices": [
+          { "id": "A", "label_en": "Open-source weights so nobody monopolizes intelligence", "label_it": "Pesi open-source affinché nessuno monopolizzi l'IA", "reasoning_en": "Concentrated AI power is riskier than open public scrutiny.", "reasoning_it": "Il monopolio sull'IA è più rischioso della trasparenza aperta.", "impacts": { "openness": 35, "speed": 20 } },
+          { "id": "B", "label_en": "Tiered safety audits before broad release", "label_it": "Audit di sicurezza indipendenti prima del rilascio", "reasoning_en": "Verify critical risks without handing control to one firm.", "reasoning_it": "Verificare i rischi critici evitando monopoli privati.", "impacts": { "openness": 5, "speed": -15 } },
+          { "id": "C", "label_en": "Keep strongest models restricted & heavily licensed", "label_it": "Restringere i modelli più potenti con licenze rigide", "reasoning_en": "Dual-use capability demands nuclear-style containment.", "reasoning_it": "Capacità dual-use richiedono controlli rigorosi.", "impacts": { "openness": -35, "speed": -30 } }
+        ]
+      },
+      {
+        "id": "tf2",
+        "prompt_en": "Should governments impose a temporary pause on rapid AI scaling?",
+        "prompt_it": "I governi dovrebbero imporre una pausa allo scaling rapido dell'IA?",
+        "context_en": "Tests decelerationist safety caution against innovation momentum.",
+        "context_it": "Contrappone cautela precauzionale e spinta innovativa.",
+        "choices": [
+          { "id": "A", "label_en": "Yes — halt scaling until alignment is solved", "label_it": "Sì — fermare finché l'allineamento non è garantito", "reasoning_en": "Mistakes at superhuman scale may be irreversible.", "reasoning_it": "Gli errori su scala estrema possono essere irreversibili.", "impacts": { "speed": -35, "openness": -15 } },
+          { "id": "B", "label_en": "Regulate high-risk uses, never ban research", "label_it": "Regolare gli usi rischiosi, mai vietare la ricerca", "reasoning_en": "Targeted rules catch real harm without freezing discovery.", "reasoning_it": "Regole mirate bloccano gli abusi senza fermare la scienza.", "impacts": { "speed": 5, "openness": 10 } },
+          { "id": "C", "label_en": "No — accelerate to capture medical & energy breakthroughs", "label_it": "No — accelerare per sbloccare cure ed energia", "reasoning_en": "Stagnation kills silently; abundance is worth the push.", "reasoning_it": "La stagnazione costa vite; l'abbondanza va perseguita.", "impacts": { "speed": 35, "work": 20 } }
+        ]
+      },
+      {
+        "id": "tf3",
+        "prompt_en": "End-to-end encryption makes law enforcement harder. What is the right law?",
+        "prompt_it": "La crittografia end-to-end ostacola le indagini. Qual è la legge giusta?",
+        "context_en": "Pits absolute privacy rights against state security access.",
+        "context_it": "Contrappone diritto alla privacy assoluta e accesso giudiziario.",
+        "choices": [
+          { "id": "A", "label_en": "Protect unbreakable encryption with zero backdoors", "label_it": "Difendere crittografia integra senza backdoor", "reasoning_en": "A backdoor for police becomes a doorway for every attacker.", "reasoning_it": "Una backdoor per lo Stato diventa una falla per tutti.", "impacts": { "privacy": 35, "openness": 15 } },
+          { "id": "B", "label_en": "Allow strictly court-warranted targeted access only", "label_it": "Solo accesso mirato su mandato giudiziario", "reasoning_en": "Balance democratic accountability with strong safeguards.", "reasoning_it": "Bilanciare garanzie giudiziarie e sicurezza pubblica.", "impacts": { "privacy": -15 } },
+          { "id": "C", "label_en": "Mandate lawful scanning tools on major platforms", "label_it": "Obbligare le piattaforme a strumenti di controllo", "reasoning_en": "Public safety overrides absolute anonymous spaces.", "reasoning_it": "La sicurezza pubblica prevale sull'anonimato totale.", "impacts": { "privacy": -35, "speed": -5 } }
+        ]
+      },
+      {
+        "id": "tf4",
+        "prompt_en": "If automation replaces 40% of routine labor, who should capture the windfall?",
+        "prompt_it": "Se l'automazione sostituisce il 40% del lavoro di routine, chi beneficia dei guadagni?",
+        "context_en": "Contrasts universal public dividends against market ownership.",
+        "context_it": "Confronta dividendo pubblico universale e proprietà privata.",
+        "choices": [
+          { "id": "A", "label_en": "Fund universal basic dividend & shorter workweeks", "label_it": "Finanziare dividendo universale e riduzione orario", "reasoning_en": "Automation stands on collective human knowledge.", "reasoning_it": "L'automazione poggia su conoscenza umana collettiva.", "impacts": { "work": -35, "openness": 10 } },
+          { "id": "B", "label_en": "Support reskilling & employee equity sharing", "label_it": "Sostenere formazione e partecipazione azionaria", "reasoning_en": "Bridge workers into higher-value roles and ownership.", "reasoning_it": "Accompagnare i lavoratori verso ruoli e quote proprietarie.", "impacts": { "work": -5, "speed": 10 } },
+          { "id": "C", "label_en": "Let innovators keep returns; lower costs help everyone", "label_it": "Premiare gli innovatori; i prezzi bassi aiutano tutti", "reasoning_en": "Profits drive faster reinvestment into new industries.", "reasoning_it": "I profitti alimentano nuovi investimenti e abbondanza.", "impacts": { "work": 35, "speed": 20 } }
+        ]
+      },
+      {
+        "id": "tf5",
+        "prompt_en": "What is your view on genetic editing & human cognitive enhancement?",
+        "prompt_it": "Cosa pensi dell'editing genetico e del potenziamento cognitivo umano?",
+        "context_en": "Distinguishes medical-only caution from radical morphological freedom.",
+        "context_it": "Distingue cautela terapeutica e libertà morfologica.",
+        "choices": [
+          { "id": "A", "label_en": "Ban enhancement; allow only severe disease cures", "label_it": "Vietare il potenziamento, consentire solo cure gravi", "reasoning_en": "Enhancement risks deepening irreversible class inequality.", "reasoning_it": "Il potenziamento rischia nuove disuguaglianze irreversibili.", "impacts": { "speed": -30, "work": -10 } },
+          { "id": "B", "label_en": "Regulate safely & ensure equitable public access", "label_it": "Regolare in sicurezza garantendo accesso equo", "reasoning_en": "Technology should lift baseline human health broadly.", "reasoning_it": "La tecnologia deve migliorare la salute di tutti.", "impacts": { "speed": 10, "work": -15 } },
+          { "id": "C", "label_en": "Full freedom of personal enhancement & biotech", "label_it": "Piena libertà individuale sulle biotecnologie", "reasoning_en": "Adults own their biology and frontier health choices.", "reasoning_it": "Gli adulti sono sovrani della propria biologia.", "impacts": { "speed": 35, "privacy": 20, "work": 15 } }
+        ]
+      },
+      {
+        "id": "tf6",
+        "prompt_en": "How should software patents and copyright adapt to the AI era?",
+        "prompt_it": "Come devono adattarsi brevetti software e copyright nell'era IA?",
+        "context_en": "Measures openness of intellectual commons.",
+        "context_it": "Misura l'apertura dei beni comuni della conoscenza.",
+        "choices": [
+          { "id": "A", "label_en": "Dramatically shrink patents; expand public domain", "label_it": "Ridurre drasticamente i brevetti e ampliare il dominio pubblico", "reasoning_en": "Knowledge compounds fastest when freely reusable.", "reasoning_it": "La conoscenza cresce più velocemente se condivisa.", "impacts": { "openness": 35, "work": -15 } },
+          { "id": "B", "label_en": "Protect human creators while keeping research open", "label_it": "Tutelare gli autori umani lasciando libera la ricerca", "reasoning_en": "Balanced attribution keeps incentives without monopolies.", "reasoning_it": "L'equilibrio protegge i creatori senza creare monopoli.", "impacts": { "openness": 5, "privacy": 5 } },
+          { "id": "C", "label_en": "Enforce strict IP royalties for all training data", "label_it": "Imporre licenze e royalty rigide su tutti i dati", "reasoning_en": "Creators deserve full property protection for their work.", "reasoning_it": "Gli autori meritano piena tutela proprietaria.", "impacts": { "openness": -30, "work": 25 } }
+        ]
+      }
+    ],
+    "archetypes": [
+      { "id": "tf_foss", "title_en": "Open-Source Accelerationist", "title_it": "Accelerazionista Open-Source", "summary_en": "Pushes rapid frontier progress powered by transparent code, strong privacy, and zero closed monopolies.", "summary_it": "Spinge l'innovazione con codice aperto, forte privacy e zero monopoli.", "target": { "speed": 75, "openness": 85, "privacy": 75, "work": -15 } },
+      { "id": "tf_safe", "title_en": "Precautionary AI Steward", "title_it": "Custode della Sicurezza IA", "summary_en": "Prioritizes verifiable alignment, careful audits, and public oversight ahead of raw speed.", "summary_it": "Prioritizza sicurezza verificabile, audit e controllo pubblico.", "target": { "speed": -75, "openness": -35, "privacy": 15, "work": -25 } },
+      { "id": "tf_post", "title_en": "Post-Work Commons Futurist", "title_it": "Futurista dei Beni Comuni", "summary_en": "Harnesses automation and open science to fund shared dividends and universal leisure.", "summary_it": "Usa automazione e scienza aperta per finanziare dividendi comuni.", "target": { "speed": 45, "openness": 65, "privacy": 40, "work": -80 } },
+      { "id": "tf_mkt", "title_en": "Market Innovationist", "title_it": "Innovatore di Mercato", "summary_en": "Champions founder-led biotech, energy, and AI scaling driven by private capital and minimal delay.", "summary_it": "Sostiene biotech, energia e IA guidate da impresa e capitale privato.", "target": { "speed": 80, "openness": -15, "privacy": 35, "work": 80 } },
+      { "id": "tf_gov", "title_en": "Civic Digital Constitutionalist", "title_it": "Costituzionalista Digitale", "summary_en": "Balances privacy guarantees, creator rights, and evidence-based safety laws.", "summary_it": "Bilancia privacy, diritti degli autori e regole proporzionate.", "target": { "speed": -15, "openness": 15, "privacy": 45, "work": -10 } }
+    ]
+  },
+  {
+    "id": "philosophy_worldview",
+    "category": "ethics",
+    "depth": "standard",
+    "accent": "#0F766E",
+    "icon": "book",
+    "title_en": "Philosophy & Epistemology",
+    "title_it": "Filosofia ed Epistemologia",
+    "subtitle_en": "Reason, empiricism, determinism & truth",
+    "subtitle_it": "Ragione, empirismo, determinismo e verità",
+    "desc_en": "Maps the deeper philosophical assumptions beneath your political thinking: how we know truth, whether free will holds, and human nature.",
+    "desc_it": "Mappa le premesse filosofiche profonde sotto le tue idee politiche: conoscenza, libero arbitrio e natura umana.",
+    "minutes": 3,
+    "tags": ["philosophy", "epistemology", "rationalism", "empiricism", "truth"],
+    "axes": [
+      { "id": "know", "name_en": "Knowledge Source", "name_it": "Fonte del Sapere", "neg_en": "Pure Reason", "neg_it": "Ragione / Teoria", "pos_en": "Empirical Data", "pos_it": "Esperienza / Dati", "color": "#0F766E" },
+      { "id": "truth", "name_en": "Nature of Truth", "name_it": "Natura della Verità", "neg_en": "Objective Absolutes", "neg_it": "Verità Oggettiva", "pos_en": "Contextual Pluralism", "pos_it": "Pluralismo Contestuale", "color": "#2563EB" },
+      { "id": "will", "name_en": "Human Agency", "name_it": "Agire Umano", "neg_en": "Structural Forces", "neg_it": "Fattori Strutturali", "pos_en": "Free Agency", "pos_it": "Libero Arbitrio", "color": "#D97706" },
+      { "id": "nature", "name_en": "Human Nature", "name_it": "Natura Umana", "neg_en": "Competitive / Selfish", "neg_it": "Competitiva", "pos_en": "Cooperative / Social", "pos_it": "Cooperativa", "color": "#059669" }
+    ],
+    "questions": [
+      {
+        "id": "ph1",
+        "prompt_en": "When a clean theory clashes with messy real-world observations, which wins?",
+        "prompt_it": "Quando una teoria elegante si scontra con dati reali confusi, chi ha ragione?",
+        "context_en": "Classic rationalism vs. empiricism fork.",
+        "context_it": "Classico bivio tra razionalismo ed empirismo.",
+        "choices": [
+          { "id": "A", "label_en": "Trust first principles — observations can mislead", "label_it": "Fidarsi dei principi primi — i dati possono ingannare", "reasoning_en": "Logic anchors interpretation before noisy anecdotes.", "reasoning_it": "La logica guida l'interpretazione oltre il rumore.", "impacts": { "know": -35, "truth": -15 } },
+          { "id": "B", "label_en": "Revise the theory until it explains the evidence", "label_it": "Rivedere la teoria finché non spiega i fatti", "reasoning_en": "Reality is the final arbiter of every conceptual model.", "reasoning_it": "La realtà empirica resta il giudice ultimo di ogni modello.", "impacts": { "know": 35, "truth": 5 } }
+        ]
+      },
+      {
+        "id": "ph2",
+        "prompt_en": "Are moral standards discovered universally or constructed by cultures?",
+        "prompt_it": "I valori morali si scoprono come leggi universali o si costruiscono culturalmente?",
+        "context_en": "Explores moral realism vs. pluralism/relativism.",
+        "context_it": "Esplora realismo morale rispetto a pluralismo storico.",
+        "choices": [
+          { "id": "A", "label_en": "Objective truths exist independently of opinion", "label_it": "Esistono verità oggettive indipendenti dall'opinione", "reasoning_en": "Without objective standards, critique becomes pure power.", "reasoning_it": "Senza criteri oggettivi la critica diventa pura forza.", "impacts": { "truth": -35 } },
+          { "id": "B", "label_en": "Shared principles emerge from plural human dialogue", "label_it": "Principi comuni nascono dal dialogo plurale", "reasoning_en": "Different cultures express overlapping lived insights.", "reasoning_it": "Culture diverse esprimono intuizioni parzialmente sovrapposte.", "impacts": { "truth": 35, "nature": 10 } }
+        ]
+      },
+      {
+        "id": "ph3",
+        "prompt_en": "What drives individual life outcomes more strongly?",
+        "prompt_it": "Cosa determina maggiormente gli esiti della vita di una persona?",
+        "context_en": "Separates structural determinism from autonomous agency.",
+        "context_it": "Separa determinismo strutturale e libero arbitrio.",
+        "choices": [
+          { "id": "A", "label_en": "Environment, upbringing & institutional structure", "label_it": "Contesto sociale, educazione e strutture materiali", "reasoning_en": "Choices are deeply shaped by starting conditions.", "reasoning_it": "Le scelte dipendono fortemente dalle condizioni di partenza.", "impacts": { "will": -35, "know": 10 } },
+          { "id": "B", "label_en": "Personal decision, character & deliberate effort", "label_it": "Decisione personale, carattere e impegno", "reasoning_en": "Meaning and responsibility require genuine agency.", "reasoning_it": "Responsabilità e senso richiedono reale autonomia.", "impacts": { "will": 35 } }
+        ]
+      },
+      {
+        "id": "ph4",
+        "prompt_en": "Left without strong external rules, how do humans behave most naturally?",
+        "prompt_it": "Senza regole esterne forti, come si comportano più spesso gli esseri umani?",
+        "context_en": "Contrasts Hobbesian suspicion with Kropotkinian mutual aid.",
+        "context_it": "Contrappone pessimismo hobbesiano e mutuo appoggio.",
+        "choices": [
+          { "id": "A", "label_en": "Competitive and prone to conflict over status", "label_it": "Competitivi e inclini allo scontro per status", "reasoning_en": "Institutions are essential to channel rivalry peacefully.", "reasoning_it": "Le istituzioni servono a incanalare la rivalità.", "impacts": { "nature": -35, "truth": -10 } },
+          { "id": "B", "label_en": "Cooperative and inclined toward mutual aid", "label_it": "Cooperativi e inclini al mutuo appoggio", "reasoning_en": "Evolution rewarded social trust and reciprocal care.", "reasoning_it": "L'evoluzione ha premiato fiducia e cura reciproca.", "impacts": { "nature": 35 } }
+        ]
+      },
+      {
+        "id": "ph5",
+        "prompt_en": "Is history driven mainly by material economics or inspiring ideas?",
+        "prompt_it": "La storia è mossa soprattutto dall'economia materiale o dalle idee?",
+        "context_en": "Historical materialism vs. philosophical idealism.",
+        "context_it": "Materialismo storico vs. idealismo filosofico.",
+        "choices": [
+          { "id": "A", "label_en": "Material technology, geography & class interests", "label_it": "Tecnologia materiale, geografia e interessi economici", "reasoning_en": "Ideas flourish when material realities make them viable.", "reasoning_it": "Le idee attecchiscono quando le condizioni materiali le sostengono.", "impacts": { "know": 25, "will": -20 } },
+          { "id": "B", "label_en": "Moral visions, culture & courageous individuals", "label_it": "Visioni morali, cultura e individui coraggiosi", "reasoning_en": "Paradigm shifts start inside the human imagination.", "reasoning_it": "Le grandi svolte nascono prima nella mente umana.", "impacts": { "know": -20, "will": 25 } }
+        ]
+      },
+      {
+        "id": "ph6",
+        "prompt_en": "What attitude should a thinker hold toward deeply held beliefs?",
+        "prompt_it": "Quale atteggiamento deve tenere un pensatore verso le proprie convinzioni?",
+        "context_en": "Tests epistemic humility vs. resolute conviction.",
+        "context_it": "Verifica umiltà epistemica rispetto a fermezza dottrinale.",
+        "choices": [
+          { "id": "A", "label_en": "Treat every belief as a revisable hypothesis", "label_it": "Trattare ogni idea come un'ipotesi sempre rivedibile", "reasoning_en": "Continuous updating guards against dogma and blindness.", "reasoning_it": "La revisione continua protegge dal dogma.", "impacts": { "know": 25, "truth": 25 } },
+          { "id": "B", "label_en": "Hold firm anchors once rationally verified", "label_it": "Mantenere ancore salde una volta verificate", "reasoning_en": "Endless doubt paralyzes moral clarity and action.", "reasoning_it": "Il dubbio infinito paralizza l'azione e il giudizio.", "impacts": { "truth": -25, "will": 15 } }
+        ]
+      }
+    ],
+    "archetypes": [
+      { "id": "ph_prag", "title_en": "Pragmatic Empiricist", "title_it": "Empirista Pragmatico", "summary_en": "Treats truth and institutions as revisable tools tested continuously against lived outcomes.", "summary_it": "Tratta verità e istituzioni come ipotesi verificate continuamente nei fatti.", "target": { "know": 75, "truth": 55, "will": 15, "nature": 30 } },
+      { "id": "ph_rat", "title_en": "Principled Rationalist", "title_it": "Razionalista Principiato", "summary_en": "Grounds judgments in coherent first principles, objective truth, and autonomous reason.", "summary_it": "Fonda il giudizio su principi primi coerenti, verità oggettiva e ragione.", "target": { "know": -75, "truth": -70, "will": 55, "nature": 10 } },
+      { "id": "ph_mat", "title_en": "Structural Materialist", "title_it": "Materialista Strutturale", "summary_en": "Traces human behavior and history primarily to material conditions, class, and incentives.", "summary_it": "Legge storia e società attraverso condizioni materiali e incentivi.", "target": { "know": 60, "truth": 15, "will": -75, "nature": 20 } },
+      { "id": "ph_coop", "title_en": "Cooperative Humanist", "title_it": "Umanista Cooperativo", "summary_en": "Trusts mutual aid, pluralistic dialogue, and human capacity for shared self-governance.", "summary_it": "Ha fiducia nel mutuo appoggio, nel dialogo plurale e nell'autogoverno.", "target": { "know": 20, "truth": 50, "will": 20, "nature": 80 } },
+      { "id": "ph_real", "title_en": "Classical Realist", "title_it": "Realista Classico", "summary_en": "Balances sober awareness of human rivalry with durable objective standards and personal responsibility.", "summary_it": "Bilancia realismo sui conflitti umani, criteri solidi e responsabilità.", "target": { "know": -20, "truth": -55, "will": 35, "nature": -75 } }
+    ]
+  },
+  {
+    "id": "ecology_planet",
+    "category": "technology",
+    "depth": "quick",
+    "accent": "#15803D",
+    "icon": "leaf",
+    "title_en": "Ecology & Planetary Futures",
+    "title_it": "Ecologia e Futuro Planetario",
+    "subtitle_en": "Ecomodernism, degrowth, conservation & energy",
+    "subtitle_it": "Ecomodernismo, decrescita, tutela ed energia",
+    "desc_en": "Separates post-growth sufficiency, bioregional conservation, and high-energy ecomodernist decarbonization across three crisp axes.",
+    "desc_it": "Distingue sobrietà post-crescita, tutela bioregionale ed ecomodernismo ad alta energia lungo tre assi chiari.",
+    "minutes": 2,
+    "tags": ["ecology", "climate", "energy", "degrowth", "nuclear", "quick"],
+    "axes": [
+      { "id": "growth", "name_en": "Growth Strategy", "name_it": "Strategia Crescita", "neg_en": "Steady-State / Degrowth", "neg_it": "Stato Stazionario", "pos_en": "Green Abundance", "pos_it": "Abbondanza Verde", "color": "#16A34A" },
+      { "id": "energy", "name_en": "Energy Mix", "name_it": "Mix Energetico", "neg_en": "Local Low-Impact", "neg_it": "Locale Leggero", "pos_en": "Nuclear & Mega-Grid", "pos_it": "Nucleare / Scala", "color": "#2563EB" },
+      { "id": "nature", "name_en": "Land Ethics", "name_it": "Etica della Terra", "neg_en": "Human Utility", "neg_it": "Utilità Umana", "pos_en": "Rights of Nature", "pos_it": "Diritti della Natura", "color": "#059669" }
+    ],
+    "questions": [
+      {
+        "id": "ep1",
+        "prompt_en": "Can technological decoupling sustain high economic growth within planetary limits?",
+        "prompt_it": "La tecnologia può disaccoppiare la crescita economica dai limiti planetari?",
+        "context_en": "Core debate between ecomodernism and degrowth.",
+        "context_it": "Dibattito centrale tra ecomodernismo e decrescita.",
+        "choices": [
+          { "id": "A", "label_en": "No — rich nations must deliberately reduce throughput", "label_it": "No — i Paesi ricchi devono ridurre i consumi materiali", "reasoning_en": "Efficiency gains historically rebound into higher total consumption.", "reasoning_it": "L'efficienza storica tende a far crescere il consumo totale.", "impacts": { "growth": -35, "nature": 20 } },
+          { "id": "B", "label_en": "Yes — clean energy unlocks prosperity with less land", "label_it": "Sì — l'energia pulita offre benessere consumando meno suolo", "reasoning_en": "Abundant zero-carbon power lets humans spare nature.", "reasoning_it": "Energia pulita abbondante libera spazi per la natura.", "impacts": { "growth": 35, "energy": 20 } }
+        ]
+      },
+      {
+        "id": "ep2",
+        "prompt_en": "Which power backbone best replaces fossil fuels quickly?",
+        "prompt_it": "Quale spina dorsale energetica sostituisce più in fretta i fossili?",
+        "context_en": "Contrasts decentralized solar/wind with nuclear baseload.",
+        "context_it": "Contrappone rinnovabili distribuite e nucleare di base.",
+        "choices": [
+          { "id": "A", "label_en": "Community solar, wind & demand reduction", "label_it": "Solare, eolico diffuso e risparmio energetico", "reasoning_en": "Fastest to build and democratically owned locally.", "reasoning_it": "Più rapido da installare e gestibile localmente.", "impacts": { "energy": -35, "growth": -10 } },
+          { "id": "B", "label_en": "Modern nuclear baseload paired with renewables", "label_it": "Nucleare moderno abbinato alle rinnovabili", "reasoning_en": "Minimal footprint and rock-solid reliability for heavy industry.", "reasoning_it": "Minimo consumo di suolo e continuità totale.", "impacts": { "energy": 35, "growth": 15 } }
+        ]
+      },
+      {
+        "id": "ep3",
+        "prompt_en": "Should rivers, forests, and ecosystems hold binding legal personhood?",
+        "prompt_it": "Fiumi, foreste ed ecosistemi dovrebbero avere diritti giuridici propri?",
+        "context_en": "Compares anthropocentric utility with ecocentric law.",
+        "context_it": "Confronta utilità umana e diritto ecocentrico.",
+        "choices": [
+          { "id": "A", "label_en": "No — protect nature through human health & property rules", "label_it": "No — tutelarli tramite diritti e salute umana", "reasoning_en": "Clear human stewardship avoids vague legal deadlocks.", "reasoning_it": "La cura umana diretta evita blocchi legali confusi.", "impacts": { "nature": -30 } },
+          { "id": "B", "label_en": "Yes — grant ecosystems enforceable guardian rights", "label_it": "Sì — istituire tutori legali per gli ecosistemi", "reasoning_en": "Living systems deserve protection beyond economic profit.", "reasoning_it": "I sistemi viventi valgono oltre il profitto umano.", "impacts": { "nature": 35, "growth": -10 } }
+        ]
+      },
+      {
+        "id": "ep4",
+        "prompt_en": "Where should populations ideally concentrate to lower environmental impact?",
+        "prompt_it": "Dove dovrebbe concentrarsi la popolazione per ridurre l'impatto?",
+        "context_en": "Urban density vs. bioregional decentralization.",
+        "context_it": "Densità urbana vs. decentramento bioregionale.",
+        "choices": [
+          { "id": "A", "label_en": "Low-impact rural towns & local food systems", "label_it": "Piccoli centri rurali e filiere alimentari locali", "reasoning_en": "Shorter loops reconnect communities directly to soil.", "reasoning_it": "Filiere corte riconnettono le comunità alla terra.", "impacts": { "energy": -25, "growth": -25, "nature": 15 } },
+          { "id": "B", "label_en": "Dense transit-rich cities returning land to wilderness", "label_it": "Città dense servite da treni per lasciare spazio alla natura", "reasoning_en": "Urban density slashes per-capita energy and land use.", "reasoning_it": "La densità urbana riduce energia e suolo pro capite.", "impacts": { "energy": 25, "growth": 25 } }
+        ]
+      },
+      {
+        "id": "ep5",
+        "prompt_en": "What is your view on planetary geoengineering as an emergency climate tool?",
+        "prompt_it": "Cosa pensi della geoingegneria climatica come misura d'emergenza?",
+        "context_en": "Pits strict natural limits against technocratic intervention.",
+        "context_it": "Contrappone limiti naturali e intervento tecnico.",
+        "choices": [
+          { "id": "A", "label_en": "Ban it — never gamble with the sky to avoid cutting emissions", "label_it": "Vietarla — non rischiare il clima per evitare di tagliare emissioni", "reasoning_en": "Side effects could destabilize monsoons and global justice.", "reasoning_it": "Gli effetti collaterali rischiano di stravolgere il pianeta.", "impacts": { "growth": -25, "nature": 25, "energy": -15 } },
+          { "id": "B", "label_en": "Research it transparently as a break-glass safety net", "label_it": "Studiarla apertamente come ultima rete di sicurezza", "reasoning_en": "Preparedness prevents worst-case tipping points.", "reasoning_it": "La ricerca preventiva evita punti di non ritorno.", "impacts": { "growth": 25, "energy": 20, "nature": -15 } }
+        ]
+      },
+      {
+        "id": "ep6",
+        "prompt_en": "Should industrial farming shift toward agroecology or lab-grown / precision biotech?",
+        "prompt_it": "L'agricoltura deve puntare su agroecologia o biotecnologie di precisione?",
+        "context_en": "Small-farm restoration vs. high-yield food science.",
+        "context_it": "Agricoltura rigenerativa vs. biotecnologie ad alta resa.",
+        "choices": [
+          { "id": "A", "label_en": "Regenerative small-scale agroecology & seed commons", "label_it": "Agroecologia rigenerativa e semi liberi", "reasoning_en": "Restores living soil and resists corporate seed monopolies.", "reasoning_it": "Rigenera il suolo ed evita monopoli sui semi.", "impacts": { "energy": -20, "growth": -20, "nature": 25 } },
+          { "id": "B", "label_en": "Precision fermentation, vertical farms & resilient crops", "label_it": "Agricoltura di precisione e colture resistenti", "reasoning_en": "Feed 10 billion while rewilding vast pastures.", "reasoning_it": "Nutrire tutti restituendo enormi aree alla natura.", "impacts": { "energy": 20, "growth": 30 } }
+        ]
+      }
+    ],
+    "archetypes": [
+      { "id": "ep_ecomo", "title_en": "High-Energy Ecomodernist", "title_it": "Ecomodernista ad Alta Energia", "summary_en": "Spares nature through dense cities, nuclear power, biotech food, and zero-carbon abundance.", "summary_it": "Protegge la natura tramite città dense, nucleare e abbondanza pulita.", "target": { "growth": 80, "energy": 80, "nature": -20 } },
+      { "id": "ep_degr", "title_en": "Convivial Degrowth Steward", "title_it": "Custode della Decrescita", "summary_en": "Lowers material throughput, restores local soils, and defends enforceable rights of nature.", "summary_it": "Riduce i consumi materiali, cura il suolo e difende i diritti della natura.", "target": { "growth": -80, "energy": -65, "nature": 80 } },
+      { "id": "ep_prag", "title_en": "Green Pragmatist", "title_it": "Pragmatico Verde", "summary_en": "Blends renewable buildout, sensible nuclear backup, and strong habitat protection.", "summary_it": "Combina rinnovabili, nucleare di supporto e tutela degli habitat.", "target": { "growth": 20, "energy": 15, "nature": 25 } },
+      { "id": "ep_bio", "title_en": "Bioregional Commoner", "title_it": "Comunitarista Bioregionale", "summary_en": "Centers watershed autonomy, regenerative farming, and small decentralized communities.", "summary_it": "Mette al centro bacini idrografici, agroecologia e piccole comunità.", "target": { "growth": -45, "energy": -75, "nature": 65 } }
+    ]
+  },
+  {
+    "id": "statecraft_minigame",
+    "category": "minigame",
+    "depth": "quick",
+    "accent": "#1D4B3B",
+    "icon": "compass",
+    "title_en": "Build Your Republic (5 Crises)",
+    "title_it": "Costruisci la Tua Repubblica",
+    "subtitle_en": "Interactive 5-turn statecraft mini-game",
+    "subtitle_it": "Mini-gioco di governo in 5 crisi",
+    "desc_en": "Lead a newly founded republic through five rapid crises and watch how your choices shape Stability, Liberty, Prosperity, and Solidarity.",
+    "desc_it": "Guida una giovane repubblica attraverso cinque crisi rapide e scopri come le tue scelte modellano Stabilità, Libertà, Prosperità e Solidarietà.",
+    "minutes": 2,
+    "tags": ["minigame", "republic", "statecraft", "quick", "game"],
+    "axes": [
+      { "id": "stability", "name_en": "Order & Stability", "name_it": "Ordine e Stabilità", "neg_en": "Disruptive Change", "neg_it": "Cambiamento", "pos_en": "Iron Stability", "pos_it": "Stabilità Forte", "color": "#334155" },
+      { "id": "liberty", "name_en": "Civic Liberty", "name_it": "Libertà Civica", "neg_en": "Emergency Power", "neg_it": "Potere Emergenziale", "pos_en": "Broad Autonomy", "pos_it": "Piena Autonomia", "color": "#0284C7" },
+      { "id": "prosperity", "name_en": "Market Growth", "name_it": "Crescita Privata", "neg_en": "Shared Restraint", "neg_it": "Sobrietà Comune", "pos_en": "Rapid Prosperity", "pos_it": "Alta Prosperità", "color": "#D97706" },
+      { "id": "solidarity", "name_en": "Social Solidarity", "name_it": "Solidarietà", "neg_en": "Self-Reliance", "neg_it": "Auto-Responsabilità", "pos_en": "Universal Care", "pos_it": "Welfare Universale", "color": "#059669" }
+    ],
+    "questions": [
+      {
+        "id": "sc1",
+        "prompt_en": "Year 1 — Drafting the Constitution: How do you divide authority?",
+        "prompt_it": "Anno 1 — Costituzione: come dividi il potere?",
+        "context_en": "Your founding choice sets the republic's institutional DNA.",
+        "context_it": "La scelta fondativa definisce l'architettura della repubblica.",
+        "choices": [
+          { "id": "A", "label_en": "Strong presidency to prevent gridlock", "label_it": "Presidenza forte contro la paralisi", "reasoning_en": "Rapid decisions matter when a young republic faces shocks.", "reasoning_it": "Nelle emergenze servono decisioni rapide e chiare.", "impacts": { "stability": 35, "liberty": -20 } },
+          { "id": "B", "label_en": "Federal parliament + binding citizen referenda", "label_it": "Parlamento federale e referendum vincolanti", "reasoning_en": "Shared power builds lasting legitimacy.", "reasoning_it": "Il potere condiviso genera legittimità duratura.", "impacts": { "liberty": 30, "stability": 10, "solidarity": 10 } },
+          { "id": "C", "label_en": "Local communes & recallable delegates", "label_it": "Comuni autonomi e delegati revocabili", "reasoning_en": "Never create a throne anyone can abuse.", "reasoning_it": "Non creare mai un centro di comando abusabile.", "impacts": { "liberty": 35, "stability": -20, "solidarity": 20 } }
+        ]
+      },
+      {
+        "id": "sc2",
+        "prompt_en": "Year 2 — Inflation Spike: Prices jump 18% overnight. What do you do?",
+        "prompt_it": "Anno 2 — Inflazione al 18%: come reagisci?",
+        "context_en": "Balances price controls, central-bank austerity, and supply deregulation.",
+        "context_it": "Bilancia controlli, stretta monetaria e apertura dell'offerta.",
+        "choices": [
+          { "id": "A", "label_en": "Freeze essentials & subsidize working families", "label_it": "Blocco beni essenziali e sussidi alle famiglie", "reasoning_en": "Shield vulnerable citizens from sudden price shocks.", "reasoning_it": "Proteggere subito i cittadini più esposti.", "impacts": { "solidarity": 35, "prosperity": -20 } },
+          { "id": "B", "label_en": "Raise rates & trim spending for credibility", "label_it": "Aumentare i tassi e ridurre spesa per stabilità", "reasoning_en": "Anchor currency trust before prices spiral.", "reasoning_it": "Difendere la moneta prima che i prezzi sfuggano.", "impacts": { "stability": 30, "prosperity": 15, "solidarity": -15 } },
+          { "id": "C", "label_en": "Slash tariffs & deregulate production to flood supply", "label_it": "Tagliare dazi e burocrazia per aumentare l'offerta", "reasoning_en": "More goods competing in markets cures inflation fastest.", "reasoning_it": "Più offerta competitiva raffredda i prezzi.", "impacts": { "prosperity": 35, "liberty": 15, "stability": -10 } }
+        ]
+      },
+      {
+        "id": "sc3",
+        "prompt_en": "Year 3 — Viral Protest Wave: Crowds block the central railway demanding reform.",
+        "prompt_it": "Anno 3 — Proteste di massa: bloccata la ferrovia centrale.",
+        "context_en": "How does your republic respond to disruption?",
+        "context_it": "Come risponde la tua repubblica al conflitto civile?",
+        "choices": [
+          { "id": "A", "label_en": "Clear the lines immediately to restore order", "label_it": "Sgomberare subito per ristabilire l'ordine", "reasoning_en": "Critical infrastructure cannot be held hostage.", "reasoning_it": "Le infrastrutture vitali non vanno paralizzate.", "impacts": { "stability": 35, "liberty": -30 } },
+          { "id": "B", "label_en": "Convene a televised citizens' assembly within 48h", "label_it": "Convocare un'assemblea civica entro 48 ore", "reasoning_en": "Turn street tension into structured democratic dialogue.", "reasoning_it": "Trasformare la tensione in dialogo democratico.", "impacts": { "liberty": 20, "solidarity": 20, "stability": 5 } },
+          { "id": "C", "label_en": "Protect their right to protest & negotiate demands", "label_it": "Tutelare la protesta e aprire una trattativa diretta", "reasoning_en": "Dissent is the vital immune system of freedom.", "reasoning_it": "Il dissenso è il sistema immunitario della libertà.", "impacts": { "liberty": 35, "stability": -20 } }
+        ]
+      },
+      {
+        "id": "sc4",
+        "prompt_en": "Year 4 — Sovereign Energy Choice: A giant lithium & solar reserve is discovered.",
+        "prompt_it": "Anno 4 — Scoperta di un enorme giacimento strategico.",
+        "context_en": "Who develops the republic's natural windfall?",
+        "context_it": "Chi gestisce la ricchezza naturale scoperta?",
+        "choices": [
+          { "id": "A", "label_en": "Nationalize into a sovereign wealth & green fund", "label_it": "Fondo sovrano pubblico per welfare e transizione", "reasoning_en": "Natural wealth belongs to all future generations.", "reasoning_it": "Le risorse naturali appartengono alle generazioni future.", "impacts": { "solidarity": 30, "stability": 15, "prosperity": -10 } },
+          { "id": "B", "label_en": "Auction private licenses with strict eco-taxes", "label_it": "Concessioni private con rigorose tasse ambientali", "reasoning_en": "Fastest capital deployment plus strong public revenue.", "reasoning_it": "Sviluppo rapido combinato a entrate pubbliche.", "impacts": { "prosperity": 30, "solidarity": 10 } },
+          { "id": "C", "label_en": "Leave most protected & invest in low-impact recycling", "label_it": "Lasciare gran parte protetta e puntare sul riciclo", "reasoning_en": "Preserving living ecosystems outlasts any boom.", "reasoning_it": "Gli ecosistemi valgono più di ogni boom estrattivo.", "impacts": { "solidarity": 15, "prosperity": -25, "liberty": 10 } }
+        ]
+      },
+      {
+        "id": "sc5",
+        "prompt_en": "Year 5 — Legacy Charter: One final amendment will define your era.",
+        "prompt_it": "Anno 5 — Ultimo emendamento: cosa lascia il tuo governo?",
+        "context_en": "Cements your republic's long-term identity.",
+        "context_it": "Suggella l'identità storica della repubblica.",
+        "choices": [
+          { "id": "A", "label_en": "Universal healthcare, housing & education guarantee", "label_it": "Garanzia costituzionale di sanità, casa e scuola", "reasoning_en": "True freedom requires solid material security.", "reasoning_it": "La libertà reale richiede sicurezza materiale.", "impacts": { "solidarity": 35, "prosperity": -5 } },
+          { "id": "B", "label_en": "Ironclad limits on taxation, debt & executive power", "label_it": "Limiti costituzionali rigidi a tasse, debito e governo", "reasoning_en": "Restricting power keeps the future prosperous and free.", "reasoning_it": "Limitare il potere garantisce libertà e prosperità.", "impacts": { "prosperity": 30, "liberty": 25, "solidarity": -15 } },
+          { "id": "C", "label_en": "Permanent national council for long-horizon stability", "label_it": "Consiglio strategico permanente di lungo periodo", "reasoning_en": "Civilizations endure when continuity beats short cycles.", "reasoning_it": "La continuità istituzionale batte i cicli brevi.", "impacts": { "stability": 35, "liberty": -15 } }
+        ]
+      }
+    ],
+    "archetypes": [
+      { "id": "sc_nordic", "title_en": "Resilient Social Republic", "title_it": "Repubblica Sociale Resiliente", "summary_en": "High citizen trust, universal guarantees, and constructive consensus across crises.", "summary_it": "Alta fiducia civica, garanzie universali e consenso costruttivo.", "target": { "stability": 25, "liberty": 45, "prosperity": -10, "solidarity": 80 } },
+      { "id": "sc_swiss", "title_en": "Confederal Free Commonwealth", "title_it": "Commonwealth Confederale Libero", "summary_en": "Decentralized democracy, open markets, fiscal discipline, and strong local autonomy.", "summary_it": "Democrazia locale, mercati aperti, rigore fiscale e forte autonomia.", "target": { "stability": 20, "liberty": 75, "prosperity": 65, "solidarity": -10 } },
+      { "id": "sc_iron", "title_en": "Developmental Strong State", "title_it": "Stato Sviluppista Forte", "summary_en": "Order, long-horizon industrial discipline, and decisive crisis command.", "summary_it": "Ordine, disciplina strategica di lungo periodo e decisione rapida.", "target": { "stability": 85, "liberty": -65, "prosperity": 40, "solidarity": 10 } },
+      { "id": "sc_commune", "title_en": "Bottom-Up Ecological Commune", "title_it": "Comune Ecologica dal Basso", "summary_en": "Direct solidarity, local assemblies, restraint, and deep skepticism of central command.", "summary_it": "Solidarietà diretta, assemblee locali, sobrietà e rifiuto del potere centrale.", "target": { "stability": -40, "liberty": 75, "prosperity": -55, "solidarity": 75 } },
+      { "id": "sc_dyn", "title_en": "Dynamic Frontier Republic", "title_it": "Repubblica Dinamica di Frontiera", "summary_en": "Unleashes bold enterprise, low friction, and individual liberty ahead of safety nets.", "summary_it": "Libera impresa audace, bassa burocrazia e libertà individuale.", "target": { "stability": -10, "liberty": 55, "prosperity": 85, "solidarity": -45 } }
+    ]
+  }
+]

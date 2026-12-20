@@ -802,5 +802,240 @@
       "Justice": -42.0
     },
     "euclidean_threshold": 34.0
+  },
+  {
+    "anchor_id": "KROPOTKIN_ANCOM",
+    "label": "Anarcho-Communism & Mutual Aid",
+    "school_of_thought": "Stateless Cooperative Communism",
+    "thinker_name": "Peter Kropotkin",
+    "thinker_role": "Naturalist & Geographer",
+    "primary_texts": [
+      "Kropotkin, P. (1892). The Conquest of Bread.",
+      "Kropotkin, P. (1902). Mutual Aid: A Factor of Evolution."
+    ],
+    "target_vector": {
+      "Sovereignty": 94.0,
+      "Economy": -94.0,
+      "Culture": 70.0,
+      "Progress": 15.0,
+      "Ecology": 65.0,
+      "Justice": 76.0
+    },
+    "euclidean_threshold": 34.0
+  },
+  {
+    "anchor_id": "STIRNER_EGO",
+    "label": "Egoist Anarchism",
+    "school_of_thought": "Union of Egoists & Radical Autonomy",
+    "thinker_name": "Max Stirner",
+    "thinker_role": "Philosopher",
+    "primary_texts": [
+      "Stirner, M. (1844). The Ego and Its Own."
+    ],
+    "target_vector": {
+      "Sovereignty": 98.0,
+      "Economy": 10.0,
+      "Culture": 55.0,
+      "Progress": 35.0,
+      "Ecology": -15.0,
+      "Justice": 15.0
+    },
+    "euclidean_threshold": 36.0
+  },
+  {
+    "anchor_id": "THOREAU_CIVIL",
+    "label": "Individualist Civil Disobedience",
+    "school_of_thought": "Transcendentalist Autonomy",
+    "thinker_name": "Henry David Thoreau",
+    "thinker_role": "Essayist & Naturalist",
+    "primary_texts": [
+      "Thoreau, H. D. (1849). Civil Disobedience.",
+      "Thoreau, H. D. (1854). Walden."
+    ],
+    "target_vector": {
+      "Sovereignty": 86.0,
+      "Economy": 12.0,
+      "Culture": 42.0,
+      "Progress": -38.0,
+      "Ecology": 82.0,
+      "Justice": 58.0
+    },
+    "euclidean_threshold": 33.0
+  },
+  {
+    "anchor_id": "CATTANEO_FED",
+    "label": "Civic Federalism",
+    "school_of_thought": "Polycentric Municipal Federation",
+    "thinker_name": "Carlo Cattaneo",
+    "thinker_role": "Philosopher & Federalist Historian",
+    "primary_texts": [
+      "Cattaneo, C. (1858). The City as Ideal Principle."
+    ],
+    "target_vector": {
+      "Sovereignty": 72.0,
+      "Economy": 32.0,
+      "Culture": 38.0,
+      "Progress": 48.0,
+      "Ecology": 15.0,
+      "Justice": 32.0
+    },
+    "euclidean_threshold": 31.0
+  },
+  {
+    "anchor_id": "PARETO_ELITE",
+    "label": "Elite Realism & Efficiency",
+    "school_of_thought": "Sociological Realism & Welfare Math",
+    "thinker_name": "Vilfredo Pareto",
+    "thinker_role": "Economist & Sociologist",
+    "primary_texts": [
+      "Pareto, V. (1906). Manual of Political Economy.",
+      "Pareto, V. (1916). The Mind and Society."
+    ],
+    "target_vector": {
+      "Sovereignty": -42.0,
+      "Economy": 66.0,
+      "Culture": -38.0,
+      "Progress": 22.0,
+      "Ecology": -35.0,
+      "Justice": -54.0
+    },
+    "euclidean_threshold": 32.0
+  },
+  {
+    "anchor_id": "SCHUMPETER_DYN",
+    "label": "Evolutionary Market Realism",
+    "school_of_thought": "Creative Destruction & Elites",
+    "thinker_name": "Joseph Schumpeter",
+    "thinker_role": "Political Economist",
+    "primary_texts": [
+      "Schumpeter, J. (1942). Capitalism, Socialism and Democracy."
+    ],
+    "target_vector": {
+      "Sovereignty": -18.0,
+      "Economy": 58.0,
+      "Culture": -10.0,
+      "Progress": 68.0,
+      "Ecology": -32.0,
+      "Justice": -22.0
+    },
+    "euclidean_threshold": 31.0
+  },
+  {
+    "anchor_id": "KEYNES_MIXED",
+    "label": "Keynesian Managed Liberalism",
+    "school_of_thought": "Demand-Stabilized Mixed Economy",
+    "thinker_name": "John Maynard Keynes",
+    "thinker_role": "Macroeconomist",
+    "primary_texts": [
+      "Keynes, J. M. (1936). The General Theory of Employment, Interest and Money."
+    ],
+    "target_vector": {
+      "Sovereignty": -34.0,
+      "Economy": -24.0,
+      "Culture": 38.0,
+      "Progress": 35.0,
+      "Ecology": 12.0,
+      "Justice": 28.0
+    },
+    "euclidean_threshold": 30.0
+  },
+  {
+    "anchor_id": "ILLICH_CONVIV",
+    "label": "Convivial De-Institutionalism",
+    "school_of_thought": "Radical Tool Autonomy & Limits",
+    "thinker_name": "Ivan Illich",
+    "thinker_role": "Philosopher & Social Critic",
+    "primary_texts": [
+      "Illich, I. (1971). Deschooling Society.",
+      "Illich, I. (1973). Tools for Conviviality."
+    ],
+    "target_vector": {
+      "Sovereignty": 82.0,
+      "Economy": -56.0,
+      "Culture": 22.0,
+      "Progress": -74.0,
+      "Ecology": 86.0,
+      "Justice": 62.0
+    },
+    "euclidean_threshold": 34.0
+  },
+  {
+    "anchor_id": "SHIVA_ECOFEM",
+    "label": "Ecofeminism & Seed Sovereignty",
+    "school_of_thought": "Living Commons & Anti-Extractivism",
+    "thinker_name": "Vandana Shiva",
+    "thinker_role": "Physicist & Ecological Activist",
+    "primary_texts": [
+      "Shiva, V. (1988). Staying Alive.",
+      "Shiva, V. (2005). Earth Democracy."
+    ],
+    "target_vector": {
+      "Sovereignty": 58.0,
+      "Economy": -74.0,
+      "Culture": 66.0,
+      "Progress": -62.0,
+      "Ecology": 96.0,
+      "Justice": 68.0
+    },
+    "euclidean_threshold": 34.0
+  },
+  {
+    "anchor_id": "SCHMITT_DEC",
+    "label": "Decisionist Sovereign Realism",
+    "school_of_thought": "Political Theology & Exception",
+    "thinker_name": "Carl Schmitt",
+    "thinker_role": "Jurist & Political Theorist",
+    "primary_texts": [
+      "Schmitt, C. (1922). Political Theology.",
+      "Schmitt, C. (1932). The Concept of the Political."
+    ],
+    "target_vector": {
+      "Sovereignty": -94.0,
+      "Economy": -10.0,
+      "Culture": -74.0,
+      "Progress": -25.0,
+      "Ecology": -15.0,
+      "Justice": -86.0
+    },
+    "euclidean_threshold": 34.0
+  },
+  {
+    "anchor_id": "ROUSSEAU_WILL",
+    "label": "Popular Sovereignty & General Will",
+    "school_of_thought": "Radical Democratic Contract",
+    "thinker_name": "Jean-Jacques Rousseau",
+    "thinker_role": "Enlightenment Philosopher",
+    "primary_texts": [
+      "Rousseau, J.-J. (1762). The Social Contract.",
+      "Rousseau, J.-J. (1755). Discourse on Inequality."
+    ],
+    "target_vector": {
+      "Sovereignty": 15.0,
+      "Economy": -58.0,
+      "Culture": 10.0,
+      "Progress": -30.0,
+      "Ecology": 56.0,
+      "Justice": 18.0
+    },
+    "euclidean_threshold": 31.0
+  },
+  {
+    "anchor_id": "MONTESQUIEU_BAL",
+    "label": "Separation of Powers Constitutionalism",
+    "school_of_thought": "Balanced Institutional Liberty",
+    "thinker_name": "Montesquieu",
+    "thinker_role": "Legal Philosopher",
+    "primary_texts": [
+      "Montesquieu (1748). The Spirit of the Laws."
+    ],
+    "target_vector": {
+      "Sovereignty": 34.0,
+      "Economy": 32.0,
+      "Culture": -10.0,
+      "Progress": 15.0,
+      "Ecology": 10.0,
+      "Justice": 24.0
+    },
+    "euclidean_threshold": 30.0
   }
 ]

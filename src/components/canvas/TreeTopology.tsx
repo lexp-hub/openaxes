@@ -215,15 +215,14 @@ export function TreeTopology({
         </div>
       )}
 
-      {/* Organic Botanical Tree Canvas */}
+      {/* Solid flat organic tree canvas — no gradients, no glow filters, no faint borders */}
       <div
         style={{
           width: '100%',
           overflowX: 'auto',
-          borderRadius: '18px',
-          background: 'linear-gradient(180deg, #F7F9F6 0%, #EEF2EC 100%)',
-          border: '1px solid #D8DFD5',
-          padding: '10px 6px',
+          borderRadius: '16px',
+          background: '#ECEFE9',
+          padding: '12px 6px',
         }}
       >
         <svg
@@ -232,21 +231,6 @@ export function TreeTopology({
           role="img"
           aria-label={isIt ? 'Albero organico del ragionamento' : 'Organic reasoning tree'}
         >
-          <defs>
-            <radialGradient id="oa-seed-grad" cx="35%" cy="30%" r="75%">
-              <stop offset="0%" stopColor="#2F6B54" />
-              <stop offset="100%" stopColor="#1A3B2E" />
-            </radialGradient>
-            <filter id="oa-leaf-shadow" x="-20%" y="-20%" width="140%" height="150%">
-              <feDropShadow dx="0" dy="2" stdDeviation="2.5" floodColor="#1D2B24" floodOpacity="0.1" />
-            </filter>
-          </defs>
-
-          {/* Faint tier guide arcs */}
-          <path d={`M 55 196 Q ${W / 2} 148, ${W - 55} 196`} fill="none" stroke="rgba(29,75,59,0.08)" strokeDasharray="4 6" />
-          {hasT2 && <path d={`M 55 332 Q ${W / 2} 298, ${W - 55} 332`} fill="none" stroke="rgba(29,75,59,0.08)" strokeDasharray="4 6" />}
-          {hasT3 && <path d={`M 55 454 Q ${W / 2} 418, ${W - 55} 454`} fill="none" stroke="rgba(29,75,59,0.08)" strokeDasharray="4 6" />}
-
           {/* Tier labels along left edge */}
           <text x="20" y="180" fill="#849087" fontSize="9.5" fontFamily="ui-monospace, monospace" fontWeight="700">
             {isIt ? 'RADICI · T1' : 'ROOTS · T1'}
@@ -313,10 +297,9 @@ export function TreeTopology({
             );
           })}
 
-          {/* Root Seed Medallion */}
-          <g transform={`translate(${rootX}, ${rootY})`} filter="url(#oa-leaf-shadow)">
-            <ellipse cx="0" cy="0" rx="134" ry="30" fill="url(#oa-seed-grad)" />
-            <ellipse cx="0" cy="0" rx="128" ry="25" fill="none" stroke="rgba(255,255,255,0.22)" strokeWidth="1" />
+          {/* Root Seed Medallion (solid flat color) */}
+          <g transform={`translate(${rootX}, ${rootY})`}>
+            <ellipse cx="0" cy="0" rx="134" ry="30" fill="#1D4B3B" />
             <circle cx="-102" cy="0" r="5" fill="#86EFAC" />
             <circle cx="102" cy="0" r="5" fill="#86EFAC" />
             <text y="-3" textAnchor="middle" fill="#FFFFFF" fontSize="13" fontWeight="700" fontFamily='-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'>
@@ -347,7 +330,6 @@ export function TreeTopology({
                   if (e.key === 'Enter' || e.key === ' ') setSelectedId(active ? null : n.r.node_id);
                 }}
                 style={{ cursor: 'pointer' }}
-                filter="url(#oa-leaf-shadow)"
               >
                 <path
                   d={podPath(132, 50)}
@@ -385,7 +367,6 @@ export function TreeTopology({
                   if (e.key === 'Enter' || e.key === ' ') setSelectedId(active ? null : n.r.node_id);
                 }}
                 style={{ cursor: 'pointer' }}
-                filter="url(#oa-leaf-shadow)"
               >
                 <path d={leafPath(72, 24)} fill={fill} stroke={stroke} strokeWidth={active ? 2.6 : 1.75} />
                 <line x1="-60" y1="0" x2="60" y2="0" stroke={isGraft ? 'rgba(184,93,59,0.22)' : 'rgba(29,75,59,0.12)'} strokeWidth="1" />
@@ -415,7 +396,6 @@ export function TreeTopology({
                   if (e.key === 'Enter' || e.key === ' ') setSelectedId(active ? null : n.r.node_id);
                 }}
                 style={{ cursor: 'pointer' }}
-                filter="url(#oa-leaf-shadow)"
               >
                 <circle r="20" fill={isGraft ? '#FDE4DC' : '#FFFFFF'} stroke={active ? '#111827' : accent} strokeWidth={active ? 2.5 : 1.8} />
                 <circle r="6" fill={accent} cy="-6" />

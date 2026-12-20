@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import theoreticalAnchors from '../src/data/anchors/theoretical_anchors.json';
+import catalogTestsData from '../src/data/catalog/tests.json';
 import systemsData from '../src/data/countries/systems.json';
 import governmentsData from '../src/data/governments/forms_of_government.json';
 import movementsData from '../src/data/movements/movements.json';
@@ -11,6 +12,8 @@ import decisionTreeData from '../src/data/values/decision_tree.json';
 import policyIssuesData from '../src/data/values/policy_issues.json';
 import subAxesData from '../src/data/values/sub_axes.json';
 import type { TheoreticalAnchor } from '../src/engine/dag/types';
+import { scoreCatalogTest } from '../src/engine/catalog/runner';
+import type { CatalogTestDef } from '../src/engine/catalog/types';
 import {
   ConflictDef,
   CoreValueDef,
@@ -40,6 +43,7 @@ const CORE_VALUES = coreValuesData as CoreValueDef[];
 const SUB_AXES = subAxesData as SubAxisDef[];
 const POLICY_ISSUES = policyIssuesData as PolicyIssueDef[];
 const CONFLICTS = conflictsData as ConflictDef[];
+const CATALOG_TESTS = catalogTestsData as CatalogTestDef[];
 
 describe('Extended downstream projections', () => {
   it('ranks distributed vs centralized forms of government accurately', () => {
@@ -100,10 +104,10 @@ describe('Extended downstream projections', () => {
     expect(opp.systemTopAxes.length).toBeGreaterThan(0);
   });
 
-  it('meets expanded dataset minimums and validates all 42 thinker portraits', () => {
-    expect(ANCHORS.length).toBeGreaterThanOrEqual(42);
+  it('meets expanded dataset minimums and validates all 54 thinker portraits', () => {
+    expect(ANCHORS.length).toBeGreaterThanOrEqual(54);
     expect(SYSTEMS.length).toBeGreaterThanOrEqual(38);
-    expect(GOVERNMENTS.length).toBeGreaterThanOrEqual(22);
+    expect(GOVERNMENTS.length).toBeGreaterThanOrEqual(30);
     expect(MOVEMENTS.length).toBeGreaterThanOrEqual(32);
     expect(POLICY_ISSUES.length).toBeGreaterThanOrEqual(8);
     expect(CORE_VALUES.length).toBeGreaterThanOrEqual(16);
@@ -206,5 +210,39 @@ describe('OpenValues decision tree integrity', () => {
     expect(visited.size).toBe(Object.keys(tree.nodes).length);
     const leafCount = Object.values(tree.nodes).filter((n) => n.type === 'leaf').length;
     expect(leafCount).toBeGreaterThanOrEqual(22);
+  });
+});
+
+describe('OpenAxes Test Hub catalog & scoring engine', () => {
+  it('validates all 8 standalone tests & mini-games and scores cleanly', () => {
+    expect(CATALOG_TESTS.length).toBeGreaterThanOrEqual(8);
+
+    for (const test of CATALOG_TESTS) {
+      expect(test.questions.length, `${test.id} needs >=5 questions`).toBeGreaterThanOrEqual(5);
+      expect(test.archetypes.length, `${test.id} needs >=4 archetypes`).toBeGreaterThanOrEqual(4);
+      const axisIds = new Set(test.axes.map((a) => a.id));
+
+      const sampleAnswers: Record<string, string> = {};
+      for (const q of test.questions) {
+        expect(q.choices.length).toBeGreaterThanOrEqual(2);
+        sampleAnswers[q.id] = q.choices[0]!.id;
+        for (const ch of q.choices) {
+          for (const key of Object.keys(ch.impacts)) {
+            expect(axisIds.has(key), `Invalid axis ${key} in ${test.id}/${q.id}`).toBe(true);
+          }
+        }
+      }
+
+      const result = scoreCatalogTest(test, sampleAnswers);
+      expect(result.axisScores).toHaveLength(test.axes.length);
+      for (const s of result.axisScores) {
+        expect(s.score).toBeGreaterThanOrEqual(-100);
+        expect(s.score).toBeLessThanOrEqual(100);
+        expect(s.pct).toBeGreaterThanOrEqual(0);
+        expect(s.pct).toBeLessThanOrEqual(100);
+      }
+      expect(result.rankedArchetypes[0]).toBeDefined();
+      expect(result.rankedArchetypes[0]!.fitPct).toBeGreaterThan(0);
+    }
   });
 });

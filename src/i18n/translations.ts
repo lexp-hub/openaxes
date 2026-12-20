@@ -4,7 +4,7 @@ import type { Locale } from './useLocale';
 export const UI_COPY: Record<
   Locale,
   {
-    nav: { axes: string; evaluate: string; values: string; atlas: string; results: string; start: string };
+    nav: { axes: string; tests: string; evaluate: string; values: string; atlas: string; results: string; start: string };
     footerRight: string;
     hero: {
       titleStart: string;
@@ -103,7 +103,7 @@ export const UI_COPY: Record<
   }
 > = {
   en: {
-    nav: { axes: 'Axes', evaluate: 'Evaluate', values: 'Values', atlas: 'Atlas', results: 'Results', start: 'START' },
+    nav: { axes: 'Axes', tests: 'Tests', evaluate: 'Evaluate', values: 'Values', atlas: 'Atlas', results: 'Results', start: 'START' },
     footerRight: '6 axes · branching premises',
     hero: {
       titleStart: 'A calmer way to map your ',
@@ -230,7 +230,7 @@ export const UI_COPY: Record<
     },
   },
   it: {
-    nav: { axes: 'Assi', evaluate: 'Valuta', values: 'Valori', atlas: 'Atlante', results: 'Risultati', start: 'INIZIA' },
+    nav: { axes: 'Assi', tests: 'Test', evaluate: 'Valuta', values: 'Valori', atlas: 'Atlante', results: 'Risultati', start: 'INIZIA' },
     footerRight: '6 assi · premesse ramificate',
     hero: {
       titleStart: 'Un modo più calmo per mappare le tue ',

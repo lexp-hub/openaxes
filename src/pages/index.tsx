@@ -131,9 +131,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 1b. Universal Toolkit Strip (OpenAxes DAG + OpenValues Tree + Universal Atlas) */}
+      {/* 1b. Universal Toolkit Strip (OpenAxes DAG + Test Hub + OpenValues + Universal Atlas) */}
       <section style={{ padding: '0 0 48px' }}>
-        <div className="oa-grid-3" style={{ gap: '16px' }}>
+        <div className="oa-grid-2" style={{ gap: '16px' }}>
           <Link href="/evaluate" className="oa-card oa-card-hover" style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
             <span className="oa-mono" style={{ fontSize: '11px', color: 'var(--quiet)', letterSpacing: '0.06em' }}>
               01 · {locale === 'it' ? 'DIAGNOSI ADATTIVA' : 'ADAPTIVE DAG'}
@@ -146,9 +146,23 @@ export default function HomePage() {
             </span>
           </Link>
 
+          <Link href="/tests" className="oa-card oa-card-hover" style={{ display: 'flex', flexDirection: 'column', gap: '6px', background: '#1D4B3B', color: '#FFFFFF', border: 'none' }}>
+            <span className="oa-mono" style={{ fontSize: '11px', color: '#D1FAE5', letterSpacing: '0.06em' }}>
+              02 · {locale === 'it' ? 'MARKETPLACE' : 'MARKETPLACE'}
+            </span>
+            <strong style={{ fontSize: '18px', color: '#FFFFFF' }}>
+              {locale === 'it' ? 'Catalogo Test & Mini-Giochi (12)' : 'Test Hub & Mini-Games (12)'}
+            </strong>
+            <span style={{ fontSize: '14px', color: '#E2ECE6' }}>
+              {locale === 'it'
+                ? 'Politica, economia, etica, geopolitica, IA, ecologia e mini-giochi rapidi con ricerca e filtri.'
+                : 'Politics, economics, ethics, geopolitics, AI, ecology, and rapid mini-games with search & filters.'}
+            </span>
+          </Link>
+
           <Link href="/values" className="oa-card oa-card-hover" style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
             <span className="oa-mono" style={{ fontSize: '11px', color: 'var(--quiet)', letterSpacing: '0.06em' }}>
-              02 · {locale === 'it' ? 'ALBERO DECISIONALE' : 'DECISION TREE'}
+              03 · {locale === 'it' ? 'ALBERO DECISIONALE' : 'DECISION TREE'}
             </span>
             <strong style={{ fontSize: '18px' }}>OpenValues</strong>
             <span className="oa-muted" style={{ fontSize: '14px' }}>
@@ -160,15 +174,15 @@ export default function HomePage() {
 
           <Link href="/atlas" className="oa-card oa-card-hover" style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
             <span className="oa-mono" style={{ fontSize: '11px', color: 'var(--quiet)', letterSpacing: '0.06em' }}>
-              03 · {locale === 'it' ? 'ENCICLOPEDIA' : 'ENCYCLOPEDIA'}
+              04 · {locale === 'it' ? 'ENCICLOPEDIA' : 'ENCYCLOPEDIA'}
             </span>
             <strong style={{ fontSize: '18px' }}>
               {locale === 'it' ? 'Atlante Universale' : 'Universal Atlas'}
             </strong>
             <span className="oa-muted" style={{ fontSize: '14px' }}>
               {locale === 'it'
-                ? 'Esplora 42 ideologie e pensatori, 22 forme di governo, 39 stati, 32 movimenti, 16 valori, 12 sottocategorie e 18 conflitti.'
-                : 'Explore 42 ideologies & thinkers, 22 forms of government, 39 states, 32 movements, 16 values, 12 sub-axes, and 18 conflicts.'}
+                ? 'Esplora 54 ideologie e pensatori, 30 forme di governo, 39 stati, 32 movimenti, 16 valori e 18 conflitti.'
+                : 'Explore 54 ideologies & thinkers, 30 forms of government, 39 states, 32 movements, 16 values, and 18 conflicts.'}
             </span>
           </Link>
         </div>
