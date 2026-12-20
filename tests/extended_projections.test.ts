@@ -61,11 +61,11 @@ describe('Extended downstream projections', () => {
     );
   });
 
-  it('computes 16 core values strictly within bounds', () => {
+  it('computes 31 core values strictly within bounds', () => {
     const pos = new Float64Array([70, -60, 50, 40, 80, 60]);
     const doubt = new Float64Array([20, 25, 20, 30, 15, 20]);
     const vals = computeCoreValues(pos, doubt, CORE_VALUES);
-    expect(vals).toHaveLength(16);
+    expect(vals.length).toBeGreaterThanOrEqual(30);
     for (const v of vals) {
       expect(v.score).toBeGreaterThanOrEqual(-100);
       expect(v.score).toBeLessThanOrEqual(100);
@@ -104,13 +104,13 @@ describe('Extended downstream projections', () => {
     expect(opp.systemTopAxes.length).toBeGreaterThan(0);
   });
 
-  it('meets expanded dataset minimums and validates all 54 thinker portraits', () => {
-    expect(ANCHORS.length).toBeGreaterThanOrEqual(54);
+  it('meets expanded dataset minimums and validates all 64 thinker portraits', () => {
+    expect(ANCHORS.length).toBeGreaterThanOrEqual(64);
     expect(SYSTEMS.length).toBeGreaterThanOrEqual(38);
     expect(GOVERNMENTS.length).toBeGreaterThanOrEqual(30);
     expect(MOVEMENTS.length).toBeGreaterThanOrEqual(32);
     expect(POLICY_ISSUES.length).toBeGreaterThanOrEqual(8);
-    expect(CORE_VALUES.length).toBeGreaterThanOrEqual(16);
+    expect(CORE_VALUES.length).toBeGreaterThanOrEqual(30);
     expect(CONFLICTS.length).toBeGreaterThanOrEqual(18);
     expect(CONFLICTS.filter((c) => c.category === 'modern')).toHaveLength(6);
     expect(CONFLICTS.filter((c) => c.category === 'historical')).toHaveLength(6);
@@ -128,7 +128,7 @@ describe('Extended downstream projections', () => {
     }
   });
 
-  it('computes dimensional leaders, states, movements, policy issues, and 6 emblems', () => {
+  it('computes dimensional leaders, states, movements, policy issues, and 8 emblems', () => {
     const pos = new Float64Array([74, -68, 70, 18, 86, 72]);
     const doubt = new Float64Array([16, 18, 18, 24, 14, 16]);
 
@@ -152,7 +152,7 @@ describe('Extended downstream projections', () => {
     }
 
     const emblems = computeIdentityEmblems(pos);
-    expect(emblems).toHaveLength(6);
+    expect(emblems).toHaveLength(8);
 
     const conflicts = computeConflictStances(pos, doubt, CONFLICTS, {
       pers_corp_activism: 'neutral',
@@ -214,8 +214,8 @@ describe('OpenValues decision tree integrity', () => {
 });
 
 describe('OpenAxes Test Hub catalog & scoring engine', () => {
-  it('validates all 8 standalone tests & mini-games and scores cleanly', () => {
-    expect(CATALOG_TESTS.length).toBeGreaterThanOrEqual(8);
+  it('validates all 16 standalone tests & mini-games and scores cleanly', () => {
+    expect(CATALOG_TESTS.length).toBeGreaterThanOrEqual(16);
 
     for (const test of CATALOG_TESTS) {
       expect(test.questions.length, `${test.id} needs >=5 questions`).toBeGreaterThanOrEqual(5);

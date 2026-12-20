@@ -52,7 +52,9 @@ const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
 const TILE_COLORS = [
   '#B91C1C', '#374151', '#B45309', '#1D4ED8', '#047857', '#7E22CE',
   '#BE185D', '#0F766E', '#4338CA', '#334155', '#DB2777', '#0D9488',
-  '#D97706', '#DC2626', '#6D28D9', '#0284C7',
+  '#D97706', '#DC2626', '#6D28D9', '#0284C7', '#15803D', '#9A3412',
+  '#1E40AF', '#7C2D12', '#4D7C0F', '#9F1239', '#0E7490', '#475569',
+  '#6B21A8', '#A16207', '#1D4B3B', '#B91C1C', '#0369A1', '#3F6212',
 ];
 
 const DOMAIN_META: Record<SubAxisDomain, { en: string; it: string }> = {
@@ -107,7 +109,7 @@ export function FullDossierPanel({
           {isIt ? '— EMBLEMI IDENTITARI' : '— IDENTITY EMBLEMS'}
         </span>
         <h2 className="oa-serif" style={{ margin: '2px 0 1.1rem', fontSize: '28px', color: '#111827' }}>
-          {isIt ? 'I Tuoi 6 Emblemi' : 'Your 6 Identity Emblems'}
+          {isIt ? `I Tuoi ${emblems.length} Emblemi` : `Your ${emblems.length} Identity Emblems`}
         </h2>
         <div
           style={{

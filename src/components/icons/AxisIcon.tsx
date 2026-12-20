@@ -1,0 +1,155 @@
+/**
+ * @fileoverview Unified open-source vector icon helpers (MIT-licensed lucide-react)
+ * for OpenAxes' six foundational axes, plus plain-language beginner guides and
+ * crisp inline SVG glyph paths for direct embedding inside TreeTopology nodes.
+ */
+import { Coins, Landmark, Scale, Sprout, Users, Zap } from 'lucide-react';
+import type { AxisName } from '@/engine/dag/types';
+
+export const AXIS_COLORS: Record<AxisName, string> = {
+  Sovereignty: '#2563EB',
+  Economy: '#DC2626',
+  Culture: '#059669',
+  Progress: '#7C3AED',
+  Ecology: '#16A34A',
+  Justice: '#D97706',
+};
+
+/**
+ * Everyday plain-language guide for each axis so users who are less familiar
+ * with political theory immediately understand what a question is asking about.
+ */
+export const AXIS_PLAIN_GUIDE: Record<AxisName, { en: string; it: string }> = {
+  Sovereignty: {
+    en: 'Who makes the final rules: a central national government or local communities and regions?',
+    it: 'Chi decide le regole finali: uno Stato centrale forte oppure comunità locali e regioni?',
+  },
+  Economy: {
+    en: 'How we share land, work, and wealth: public/cooperative ownership or private markets and prices?',
+    it: 'Come si organizza il lavoro e la ricchezza: proprietà comune/cooperativa oppure mercato privato?',
+  },
+  Culture: {
+    en: 'How society handles identity and values: keeping shared traditions or opening to diverse new norms?',
+    it: 'Come si vive l’identità e i valori: tutelare le tradizioni comuni o favorire pluralismo e cambiamento?',
+  },
+  Progress: {
+    en: 'How fast we adopt big technologies (AI, biotech, energy): slow down for safety or push ahead?',
+    it: 'Con che ritmo adottare nuove tecnologie (IA, bioetica, energia): prudenza oppure spinta rapida?',
+  },
+  Ecology: {
+    en: 'How we treat nature: protect planetary limits first or prioritize industrial growth and output?',
+    it: 'Come trattare la natura: rispettare prima i limiti ecologici o dare priorità a crescita e produzione?',
+  },
+  Justice: {
+    en: 'How society responds to crime and harm: strict deterrence/punishment or repair and reintegration?',
+    it: 'Come reagire a un reato o a un danno: punizione e deterrenza oppure mediazione e riparazione?',
+  },
+};
+
+export function AxisIcon({
+  axis,
+  size = 15,
+  color,
+  strokeWidth = 2.1,
+}: {
+  axis: AxisName;
+  size?: number;
+  color?: string;
+  strokeWidth?: number;
+}) {
+  const c = color ?? AXIS_COLORS[axis] ?? '#1D4B3B';
+  switch (axis) {
+    case 'Sovereignty':
+      return <Landmark size={size} color={c} strokeWidth={strokeWidth} aria-hidden="true" />;
+    case 'Economy':
+      return <Coins size={size} color={c} strokeWidth={strokeWidth} aria-hidden="true" />;
+    case 'Culture':
+      return <Users size={size} color={c} strokeWidth={strokeWidth} aria-hidden="true" />;
+    case 'Progress':
+      return <Zap size={size} color={c} strokeWidth={strokeWidth} aria-hidden="true" />;
+    case 'Ecology':
+      return <Sprout size={size} color={c} strokeWidth={strokeWidth} aria-hidden="true" />;
+    case 'Justice':
+      return <Scale size={size} color={c} strokeWidth={strokeWidth} aria-hidden="true" />;
+  }
+}
+
+/**
+ * Renders crisp Lucide-compatible 24x24 vector path geometry directly inside
+ * an inline `<svg>` element (e.g. TreeTopology node badges).
+ */
+export function AxisSvgGlyph({
+  axis,
+  x,
+  y,
+  size = 16,
+  color,
+}: {
+  axis: AxisName;
+  x: number;
+  y: number;
+  size?: number;
+  color?: string;
+}) {
+  const scale = size / 24;
+  const stroke = color ?? AXIS_COLORS[axis] ?? '#1D4B3B';
+
+  return (
+    <g
+      transform={`translate(${x - size / 2}, ${y - size / 2}) scale(${scale})`}
+      fill="none"
+      stroke={stroke}
+      strokeWidth={2.2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {axis === 'Sovereignty' && (
+        <>
+          <polygon points="12 3 21 8 3 8 12 3" />
+          <line x1="6" y1="11" x2="6" y2="17" />
+          <line x1="10" y1="11" x2="10" y2="17" />
+          <line x1="14" y1="11" x2="14" y2="17" />
+          <line x1="18" y1="11" x2="18" y2="17" />
+          <line x1="3" y1="20" x2="21" y2="20" />
+        </>
+      )}
+      {axis === 'Economy' && (
+        <>
+          <circle cx="9" cy="9" r="5.5" />
+          <path d="M18.2 10.6a5.5 5.5 0 1 1-7.6 7.6" />
+          <path d="M9 6.5v5" />
+          <path d="M7.3 8.2h2.6a1.1 1.1 0 0 1 0 2.2H7.6" />
+        </>
+      )}
+      {axis === 'Culture' && (
+        <>
+          <circle cx="9" cy="8" r="3.2" />
+          <path d="M3 19a6 6 0 0 1 12 0" />
+          <circle cx="17" cy="9.5" r="2.5" />
+          <path d="M16.5 19a4.5 4.5 0 0 0-1.5-3.4c.5-.4 1.2-.6 2-.6a4.5 4.5 0 0 1 4 4" />
+        </>
+      )}
+      {axis === 'Progress' && (
+        <polygon points="13 2 4 14 11 14 10 22 20 10 13 10 13 2" />
+      )}
+      {axis === 'Ecology' && (
+        <>
+          <path d="M12 21V11" />
+          <path d="M12 13C12 8.5 8 6 4 6c0 4 2.5 7 8 7Z" />
+          <path d="M12 11c0-4.5 4-7 8-7 0 4-2.5 7-8 7Z" />
+          <path d="M7 21h10" />
+        </>
+      )}
+      {axis === 'Justice' && (
+        <>
+          <path d="M12 3v17" />
+          <path d="M5 7h14" />
+          <path d="M5 7l-2.5 6h5L5 7Z" />
+          <path d="M19 7l-2.5 6h5L19 7Z" />
+          <path d="M8 20h8" />
+        </>
+      )}
+    </g>
+  );
+}

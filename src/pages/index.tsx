@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
+import { AXIS_COLORS, AxisIcon } from '@/components/icons/AxisIcon';
 import { ShareResultCard } from '@/components/canvas/ShareResultCard';
 import { Shell } from '@/components/layout/Shell';
 import theoreticalAnchors from '@/data/anchors/theoretical_anchors.json';
@@ -151,7 +152,7 @@ export default function HomePage() {
               02 · {locale === 'it' ? 'MARKETPLACE' : 'MARKETPLACE'}
             </span>
             <strong style={{ fontSize: '18px', color: '#FFFFFF' }}>
-              {locale === 'it' ? 'Catalogo Test & Mini-Giochi (12)' : 'Test Hub & Mini-Games (12)'}
+              {locale === 'it' ? 'Catalogo Test & Mini-Giochi (20)' : 'Test Hub & Mini-Games (20)'}
             </strong>
             <span style={{ fontSize: '14px', color: '#E2ECE6' }}>
               {locale === 'it'
@@ -181,8 +182,8 @@ export default function HomePage() {
             </strong>
             <span className="oa-muted" style={{ fontSize: '14px' }}>
               {locale === 'it'
-                ? 'Esplora 54 ideologie e pensatori, 30 forme di governo, 39 stati, 32 movimenti, 16 valori e 18 conflitti.'
-                : 'Explore 54 ideologies & thinkers, 30 forms of government, 39 states, 32 movements, 16 values, and 18 conflicts.'}
+                ? 'Esplora 64 ideologie e pensatori, 30 forme di governo, 39 stati, 32 movimenti, 31 valori e 18 conflitti.'
+                : 'Explore 64 ideologies & thinkers, 30 forms of government, 39 states, 32 movements, 31 values, and 18 conflicts.'}
             </span>
           </Link>
         </div>
@@ -243,8 +244,8 @@ export default function HomePage() {
             </h2>
             <p className="oa-muted" style={{ margin: 0, maxWidth: '580px', fontSize: '15px' }}>
               {locale === 'it'
-                ? 'Un dossier completo esportabile in versione orizzontale e verticale con 18 assi, 16 valori, 42 pensatori, stati moderni e storici, conflitti personali, governo ideale e compasso.'
-                : 'A complete dossier exportable in both horizontal and vertical posters featuring 18 axes, 16 values, 42 thinkers, modern & historical states, conflicts, ideal government, and compass.'}
+                ? 'Un dossier completo esportabile in versione orizzontale e verticale con 18 assi, 31 valori, 64 pensatori, stati moderni e storici, conflitti personali, governo ideale e compasso.'
+                : 'A complete dossier exportable in both horizontal and vertical posters featuring 18 axes, 31 values, 64 thinkers, modern & historical states, conflicts, ideal government, and compass.'}
             </p>
           </div>
           <Link href="/results?demo=1" className="oa-btn oa-btn-primary">
@@ -308,7 +309,21 @@ export default function HomePage() {
             const it = locale === 'it' ? AXIS_IT[axis.name] : null;
             return (
               <div key={axis.id} className="oa-card oa-card-hover" style={{ padding: '20px' }}>
-                <div style={{ display: 'flex', alignItems: 'baseline', gap: '10px', marginBottom: '4px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '6px' }}>
+                  <span
+                    style={{
+                      width: '32px',
+                      height: '32px',
+                      borderRadius: '9px',
+                      background: AXIS_COLORS[axis.name],
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      flexShrink: 0,
+                    }}
+                  >
+                    <AxisIcon axis={axis.name} size={17} color="#FFFFFF" strokeWidth={2.1} />
+                  </span>
                   <span className="oa-mono" style={{ fontSize: '12px', color: 'var(--quiet)' }}>
                     {String(idx + 1).padStart(2, '0')}
                   </span>

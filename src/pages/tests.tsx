@@ -1,5 +1,21 @@
 import { useMemo, useState } from 'react';
 import { useRouter } from 'next/router';
+import {
+  BookOpen,
+  Coins,
+  Compass,
+  Crown,
+  Flag,
+  Flame,
+  Globe,
+  Landmark,
+  Cpu,
+  Scale,
+  Shield,
+  Sprout,
+  Users,
+  Zap,
+} from 'lucide-react';
 import { Shell } from '@/components/layout/Shell';
 import catalogData from '@/data/catalog/tests.json';
 import type { CatalogCategory, CatalogDepth, CatalogTestDef } from '@/engine/catalog/types';
@@ -39,8 +55,8 @@ const FLAGSHIP_ENTRIES: MarketEntry[] = [
     title_it: 'OpenAxes Bodhi',
     subtitle_en: 'Focused 18-node branching tree',
     subtitle_it: 'Albero ramificato rapido (18 nodi)',
-    desc_en: 'Fast adaptive political evaluation mapping your core axioms, 6 axes, 16 values, 54 thinkers, and 30 forms of government.',
-    desc_it: 'Diagnosi politica rapida su 6 assi, 16 valori, 54 pensatori e 30 forme di governo con innesti di revisione.',
+    desc_en: 'Fast adaptive political evaluation mapping your core axioms, 6 axes, 31 values, 64 thinkers, and 30 forms of government.',
+    desc_it: 'Diagnosi politica rapida su 6 assi, 31 valori, 64 pensatori e 30 forme di governo con innesti di revisione.',
     questionCount: 18,
     minutes: 5,
     tags: ['politics', 'core', 'dag', 'bodhi', 'quick'],
@@ -63,8 +79,8 @@ const FLAGSHIP_ENTRIES: MarketEntry[] = [
     questionCount: 30,
     minutes: 8,
     tags: ['politics', 'core', 'dag', 'irminsul', 'standard'],
-    chipLabels_en: ['6 Core Axes', '12 Sub-Axes', '16 Values', '18 Conflicts'],
-    chipLabels_it: ['6 Assi', '12 Sottocategorie', '16 Valori', '18 Conflitti'],
+    chipLabels_en: ['6 Core Axes', '12 Sub-Axes', '31 Values', '18 Conflicts'],
+    chipLabels_it: ['6 Assi', '12 Sottocategorie', '31 Valori', '18 Conflitti'],
     kind: 'irminsul',
   },
   {
@@ -82,8 +98,8 @@ const FLAGSHIP_ENTRIES: MarketEntry[] = [
     questionCount: 48,
     minutes: 13,
     tags: ['politics', 'deep', 'dag', 'yggdrasil', 'full', 'comprehensive'],
-    chipLabels_en: ['Full DAG', 'Revision Grafts', '54 Thinkers', '39 States'],
-    chipLabels_it: ['DAG Completo', 'Innesti', '54 Pensatori', '39 Stati'],
+    chipLabels_en: ['Full DAG', 'Revision Grafts', '64 Thinkers', '39 States'],
+    chipLabels_it: ['DAG Completo', 'Innesti', '64 Pensatori', '39 Stati'],
     kind: 'yggdrasil',
   },
   {
@@ -96,13 +112,13 @@ const FLAGSHIP_ENTRIES: MarketEntry[] = [
     title_it: 'Albero Decisionale OpenValues',
     subtitle_en: 'Fast 22-outcome branching flowchart',
     subtitle_it: 'Flusso decisionale rapido (22 esiti)',
-    desc_en: 'Direct question-to-question flowchart identifying your ideology, 6 identity emblems, and matching form of government.',
-    desc_it: 'Percorso rapido a bivio che individua ideologia, 6 emblemi identitari e forma di governo affine.',
+    desc_en: 'Direct question-to-question flowchart identifying your ideology, 8 identity emblems, and matching form of government.',
+    desc_it: 'Percorso rapido a bivio che individua ideologia, 8 emblemi identitari e forma di governo affine.',
     questionCount: 4,
     minutes: 2,
     tags: ['politics', 'flowchart', 'quick', 'values', 'emblems'],
-    chipLabels_en: ['22 Outcomes', '6 Emblems', 'Instant Dossier'],
-    chipLabels_it: ['22 Esiti', '6 Emblemi', 'Dossier Rapido'],
+    chipLabels_en: ['22 Outcomes', '8 Emblems', 'Instant Dossier'],
+    chipLabels_it: ['22 Esiti', '8 Emblemi', 'Dossier Rapido'],
     kind: 'values',
   },
 ];
@@ -131,26 +147,37 @@ const ALL_ENTRIES: MarketEntry[] = [
 ];
 
 function TestBadgeIcon({ icon }: { icon: string }) {
-  const props = { width: 22, height: 22, viewBox: '0 0 24 24', fill: 'none', stroke: '#FFFFFF', strokeWidth: 2, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
+  const props = { size: 22, color: '#FFFFFF', strokeWidth: 2, 'aria-hidden': true as const };
   switch (icon) {
     case 'coins':
-      return <svg {...props}><circle cx="12" cy="12" r="9" /><path d="M12 7v10M9 10c0-1.1 1.3-2 3-2s3 .9 3 2-1.3 2-3 2-3 .9-3 2 1.3 2 3 2 3-.9 3-2" /></svg>;
+      return <Coins {...props} />;
     case 'scale':
-      return <svg {...props}><path d="M12 4v16M6 8h12M6 8l-2 6h4l-2-6ZM18 8l-2 6h4l-2-6ZM8 20h8" /></svg>;
+      return <Scale {...props} />;
     case 'globe':
-      return <svg {...props}><circle cx="12" cy="12" r="9" /><ellipse cx="12" cy="12" rx="4" ry="9" /><path d="M3 12h18" /></svg>;
+      return <Globe {...props} />;
     case 'cpu':
-      return <svg {...props}><rect x="6" y="6" width="12" height="12" rx="2" /><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" /></svg>;
+      return <Cpu {...props} />;
     case 'book':
-      return <svg {...props}><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z" /><path d="M6 19h13" /></svg>;
+      return <BookOpen {...props} />;
     case 'leaf':
-      return <svg {...props}><path d="M5 19c0-8 6-14 14-14 0 8-6 14-14 14Zm0 0 8-8" /></svg>;
+    case 'sprout':
+      return <Sprout {...props} />;
     case 'crown':
-      return <svg {...props}><path d="M4 17l2-9 6 4 6-4 2 9H4ZM4 20h16" /></svg>;
+      return <Crown {...props} />;
     case 'shield':
-      return <svg {...props}><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3Z" /></svg>;
+      return <Shield {...props} />;
+    case 'flame':
+      return <Flame {...props} />;
+    case 'users':
+      return <Users {...props} />;
+    case 'landmark':
+      return <Landmark {...props} />;
+    case 'flag':
+      return <Flag {...props} />;
+    case 'zap':
+      return <Zap {...props} />;
     default:
-      return <svg {...props}><circle cx="12" cy="12" r="9" /><polygon points="10,10 16,8 14,14 8,16" /></svg>;
+      return <Compass {...props} />;
   }
 }
 

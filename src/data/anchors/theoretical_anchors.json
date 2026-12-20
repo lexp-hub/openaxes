@@ -1037,5 +1037,195 @@
       "Justice": 24.0
     },
     "euclidean_threshold": 30.0
+  },
+  {
+    "anchor_id": "PRIMO_NATSYND",
+    "label": "National-Syndicalism",
+    "school_of_thought": "Integral Corporate Syndicalism",
+    "thinker_name": "José Antonio Primo de Rivera",
+    "thinker_role": "Political Theorist & Jurist",
+    "primary_texts": [
+      "Primo de Rivera, J. A. (1933). Discurso de Fundación de la Falange."
+    ],
+    "target_vector": {
+      "Sovereignty": -72.0,
+      "Economy": -30.0,
+      "Culture": -78.0,
+      "Progress": 10.0,
+      "Ecology": -10.0,
+      "Justice": -65.0
+    },
+    "euclidean_threshold": 33.0
+  },
+  {
+    "anchor_id": "DEBORD_POSTLEFT",
+    "label": "Situationist & Post-Left Critique",
+    "school_of_thought": "Anti-Spectacle Autonomy",
+    "thinker_name": "Guy Debord",
+    "thinker_role": "Theorist & Filmmaker",
+    "primary_texts": [
+      "Debord, G. (1967). The Society of the Spectacle."
+    ],
+    "target_vector": {
+      "Sovereignty": 86.0,
+      "Economy": -78.0,
+      "Culture": 82.0,
+      "Progress": -25.0,
+      "Ecology": 55.0,
+      "Justice": 72.0
+    },
+    "euclidean_threshold": 34.0
+  },
+  {
+    "anchor_id": "SAITO_ECOCOM",
+    "label": "Degrowth Eco-Communism",
+    "school_of_thought": "Ecological Marxist Commons",
+    "thinker_name": "Kohei Saito",
+    "thinker_role": "Political Economist & Philosopher",
+    "primary_texts": [
+      "Saito, K. (2022). Slow Down: The Degrowth Manifesto."
+    ],
+    "target_vector": {
+      "Sovereignty": 35.0,
+      "Economy": -85.0,
+      "Culture": 68.0,
+      "Progress": -45.0,
+      "Ecology": 95.0,
+      "Justice": 65.0
+    },
+    "euclidean_threshold": 34.0
+  },
+  {
+    "anchor_id": "BERNSTEIN_SOCDEM",
+    "label": "Evolutionary Social Democracy",
+    "school_of_thought": "Parliamentary Reformist Socialism",
+    "thinker_name": "Eduard Bernstein",
+    "thinker_role": "Political Theorist & Parliamentarian",
+    "primary_texts": [
+      "Bernstein, E. (1899). Evolutionary Socialism."
+    ],
+    "target_vector": {
+      "Sovereignty": -10.0,
+      "Economy": -45.0,
+      "Culture": 55.0,
+      "Progress": 35.0,
+      "Ecology": 30.0,
+      "Justice": 52.0
+    },
+    "euclidean_threshold": 30.0
+  },
+  {
+    "anchor_id": "GOBETTI_RADLIB",
+    "label": "Radical Liberalism",
+    "school_of_thought": "Liberal Revolution & Civic Conflict",
+    "thinker_name": "Piero Gobetti",
+    "thinker_role": "Political Writer & Publisher",
+    "primary_texts": [
+      "Gobetti, P. (1924). La Rivoluzione Liberale."
+    ],
+    "target_vector": {
+      "Sovereignty": 42.0,
+      "Economy": 18.0,
+      "Culture": 74.0,
+      "Progress": 40.0,
+      "Ecology": 20.0,
+      "Justice": 64.0
+    },
+    "euclidean_threshold": 31.0
+  },
+  {
+    "anchor_id": "EINAUDI_LIBCON",
+    "label": "Liberal Conservatism",
+    "school_of_thought": "Fiscal Discipline & Civic Markets",
+    "thinker_name": "Luigi Einaudi",
+    "thinker_role": "Economist & Statesman",
+    "primary_texts": [
+      "Einaudi, L. (1949). Lezioni di politica sociale."
+    ],
+    "target_vector": {
+      "Sovereignty": 25.0,
+      "Economy": 72.0,
+      "Culture": -22.0,
+      "Progress": 15.0,
+      "Ecology": 5.0,
+      "Justice": -15.0
+    },
+    "euclidean_threshold": 30.0
+  },
+  {
+    "anchor_id": "HOBHOUSE_SOCLIB",
+    "label": "New Social Liberalism",
+    "school_of_thought": "Equal Liberty & Welfare State",
+    "thinker_name": "L. T. Hobhouse",
+    "thinker_role": "Sociologist & Philosopher",
+    "primary_texts": [
+      "Hobhouse, L. T. (1911). Liberalism."
+    ],
+    "target_vector": {
+      "Sovereignty": -15.0,
+      "Economy": -20.0,
+      "Culture": 65.0,
+      "Progress": 30.0,
+      "Ecology": 25.0,
+      "Justice": 60.0
+    },
+    "euclidean_threshold": 30.0
+  },
+  {
+    "anchor_id": "SPINELLI_EURO",
+    "label": "European Federalism",
+    "school_of_thought": "Supranational Constitutional Federalism",
+    "thinker_name": "Altiero Spinelli",
+    "thinker_role": "Political Theorist & Federalist",
+    "primary_texts": [
+      "Spinelli, A. & Rossi, E. (1941). The Ventotene Manifesto."
+    ],
+    "target_vector": {
+      "Sovereignty": -25.0,
+      "Economy": -28.0,
+      "Culture": 72.0,
+      "Progress": 45.0,
+      "Ecology": 40.0,
+      "Justice": 62.0
+    },
+    "euclidean_threshold": 31.0
+  },
+  {
+    "anchor_id": "TUCKER_INDANARCH",
+    "label": "Individualist Mutualism",
+    "school_of_thought": "Stateless Free-Market Mutualism",
+    "thinker_name": "Benjamin Tucker",
+    "thinker_role": "Political Theorist & Editor",
+    "primary_texts": [
+      "Tucker, B. (1893). Instead of a Book."
+    ],
+    "target_vector": {
+      "Sovereignty": 92.0,
+      "Economy": 15.0,
+      "Culture": 65.0,
+      "Progress": 30.0,
+      "Ecology": 25.0,
+      "Justice": 58.0
+    },
+    "euclidean_threshold": 32.0
+  },
+  {
+    "anchor_id": "GESELL_FREIWIRT",
+    "label": "Freiwirtschaft (Free Economy)",
+    "school_of_thought": "Demurrage Money & Land Reform",
+    "thinker_name": "Silvio Gesell",
+    "thinker_role": "Economist & Social Reformer",
+    "primary_texts": [
+      "Gesell, S. (1916). The Natural Economic Order."
+    ],
+    "target_vector": {
+      "Sovereignty": 52.0,
+      "Economy": 12.0,
+      "Culture": 35.0,
+      "Progress": 20.0,
+      "Ecology": 45.0,
+      "Justice": 45.0
+    },
+    "euclidean_threshold": 31.0
   }
 ]

@@ -16,7 +16,7 @@
  *   - `computeDimensionalLeaders`: 5 distinct thinkers (2 Overall + Political / Economic / Social).
  *   - `computeDimensionalStates`: Modern & Historical states by Political / Economic / Social fit.
  *   - `computeDimensionalMovements`: 3 distinct movements by Political / Economic / Social fit.
- *   - `computeIdentityEmblems`: 6 iconic circular identity emblems.
+ *   - `computeIdentityEmblems`: 8 crisp circular identity emblems.
  *   - `computeFarthestOpposites`: Identifies the most divergent ideology & system.
  */
 import {
@@ -194,17 +194,20 @@ export interface OppositesSummary {
 
 export type EmblemIcon =
   | 'scales'
-  | 'leaf'
+  | 'sprout'
   | 'crown'
-  | 'gear'
+  | 'cog'
   | 'globe'
   | 'yin'
   | 'flag'
   | 'shield'
-  | 'flame'
-  | 'hex'
-  | 'columns'
-  | 'spark';
+  | 'handshake'
+  | 'landmark'
+  | 'zap'
+  | 'compass'
+  | 'users'
+  | 'hexagon'
+  | 'sparkles';
 
 export interface IdeologyEmblem {
   id: string;
@@ -625,8 +628,9 @@ export function computeDimensionalMovements(
 }
 
 /**
- * Generates 6 circular identity emblems summarizing the respondent's profile
- * across economic order, governance, culture, future horizon, ecology, and doctrine.
+ * Generates 8 circular identity emblems summarizing the respondent's profile
+ * across economic order, governance, culture, future horizon, ecology,
+ * justice doctrine, strategy of change, and worldview scale.
  */
 export function computeIdentityEmblems(positions: Float64Array): IdeologyEmblem[] {
   const sov = positions[0] ?? 0;
@@ -636,55 +640,63 @@ export function computeIdentityEmblems(positions: Float64Array): IdeologyEmblem[
   const eco = positions[4] ?? 0;
   const just = positions[5] ?? 0;
 
-  // 1. Economic-Civic Archetype (highlights Syndicalism, Mutualism, Distributism, Georgism)
+  // 1. Economic-Civic Archetype (Syndicalism, National-Syndicalism, Mutualism, Distributism, Georgism)
   const econEmblem: IdeologyEmblem =
-    econ <= -55
+    econ <= -50
       ? sov >= 35
-        ? { id: 'em_econ', slot_en: 'Economic Order', slot_it: 'Ordine Economico', label_en: 'Syndicalist Commons', label_it: 'Sindacalismo Comunitario', bg: '#C62828', accent: '#FFD54F', icon: 'flame' }
-        : { id: 'em_econ', slot_en: 'Economic Order', slot_it: 'Ordine Economico', label_en: 'Social Planning', label_it: 'Pianificazione Sociale', bg: '#991B1B', accent: '#FFFFFF', icon: 'gear' }
+        ? { id: 'em_econ', slot_en: 'Economic Order', slot_it: 'Ordine Economico', label_en: 'Syndicalist Commons', label_it: 'Sindacalismo Comunitario', bg: '#B91C1C', accent: '#FFFFFF', icon: 'handshake' }
+        : { id: 'em_econ', slot_en: 'Economic Order', slot_it: 'Ordine Economico', label_en: 'Social Planning', label_it: 'Pianificazione Sociale', bg: '#991B1B', accent: '#FFFFFF', icon: 'cog' }
+      : econ <= -18 && cult <= -35 && sov <= -25
+      ? { id: 'em_econ', slot_en: 'Economic Order', slot_it: 'Ordine Economico', label_en: 'National-Syndicalism', label_it: 'Nazional-Sindacalismo', bg: '#7F1D1D', secondaryBg: '#18181B', accent: '#FDE047', icon: 'shield' }
       : econ < -15
-      ? sov >= 40
-        ? { id: 'em_econ', slot_en: 'Economic Order', slot_it: 'Ordine Economico', label_en: 'Mutualism', label_it: 'Mutualismo', bg: '#0F766E', accent: '#FDE047', icon: 'scales' }
-        : { id: 'em_econ', slot_en: 'Economic Order', slot_it: 'Ordine Economico', label_en: 'Social-Distributism', label_it: 'Social-Distributismo', bg: '#B91C1C', accent: '#FDE047', icon: 'scales' }
+      ? sov >= 35
+        ? { id: 'em_econ', slot_en: 'Economic Order', slot_it: 'Ordine Economico', label_en: 'Distributist Mutualism', label_it: 'Mutualismo Distributista', bg: '#0F766E', accent: '#FDE047', icon: 'handshake' }
+        : { id: 'em_econ', slot_en: 'Economic Order', slot_it: 'Ordine Economico', label_en: 'Social-Distributism', label_it: 'Social-Distributismo', bg: '#B45309', accent: '#FFFFFF', icon: 'scales' }
       : econ <= 28
-      ? { id: 'em_econ', slot_en: 'Economic Order', slot_it: 'Ordine Economico', label_en: 'Social-Georgism', label_it: 'Social-Georgismo', bg: '#9F1239', accent: '#FFFFFF', icon: 'leaf' }
-      : { id: 'em_econ', slot_en: 'Economic Order', slot_it: 'Ordine Economico', label_en: 'Free Market Order', label_it: 'Ordine di Mercato', bg: '#EAB308', accent: '#111827', icon: 'crown' };
+      ? { id: 'em_econ', slot_en: 'Economic Order', slot_it: 'Ordine Economico', label_en: 'Social-Georgism', label_it: 'Social-Georgismo', bg: '#9F1239', accent: '#FFFFFF', icon: 'sprout' }
+      : { id: 'em_econ', slot_en: 'Economic Order', slot_it: 'Ordine Economico', label_en: 'Free Market Order', label_it: 'Ordine di Mercato', bg: '#D97706', accent: '#FFFFFF', icon: 'crown' };
 
   // 2. Governance Archetype
   const govEmblem: IdeologyEmblem =
     sov >= 55
       ? econ >= 30
-        ? { id: 'em_gov', slot_en: 'State Model', slot_it: 'Modello Statale', label_en: 'Minarchism', label_it: 'Minarchismo', bg: '#FACC15', accent: '#18181B', icon: 'shield' }
-        : { id: 'em_gov', slot_en: 'State Model', slot_it: 'Modello Statale', label_en: 'Municipalism', label_it: 'Municipalismo', bg: '#0F766E', accent: '#FFFFFF', icon: 'columns' }
+        ? { id: 'em_gov', slot_en: 'State Model', slot_it: 'Modello Statale', label_en: 'Minarchism', label_it: 'Minarchismo', bg: '#CA8A04', accent: '#FFFFFF', icon: 'shield' }
+        : { id: 'em_gov', slot_en: 'State Model', slot_it: 'Modello Statale', label_en: 'Communalism', label_it: 'Comunalismo', bg: '#0F766E', accent: '#FFFFFF', icon: 'landmark' }
       : sov >= 10
-      ? { id: 'em_gov', slot_en: 'State Model', slot_it: 'Modello Statale', label_en: 'Federal Consensus', label_it: 'Federalismo Consensuale', bg: '#0284C7', accent: '#FDE047', icon: 'flag' }
-      : { id: 'em_gov', slot_en: 'State Model', slot_it: 'Modello Statale', label_en: 'Civic Sovereignty', label_it: 'Sovranità Civica', bg: '#1D4ED8', accent: '#FACC15', icon: 'flag' };
+      ? { id: 'em_gov', slot_en: 'State Model', slot_it: 'Modello Statale', label_en: 'Federal Consensus', label_it: 'Federalismo Consensuale', bg: '#0284C7', accent: '#FFFFFF', icon: 'flag' }
+      : { id: 'em_gov', slot_en: 'State Model', slot_it: 'Modello Statale', label_en: 'Civic Sovereignty', label_it: 'Sovranità Civica', bg: '#1D4ED8', accent: '#FFFFFF', icon: 'landmark' };
 
-  // 3. Culture / Synthesis Archetype
+  // 3. Culture / Civil Ethos Archetype
   const cultEmblem: IdeologyEmblem =
     cult >= 20 && prog <= -15
-      ? { id: 'em_cult', slot_en: 'Cultural Ethos', slot_it: 'Ethos Culturale', label_en: 'Progressive Conservatism', label_it: 'Conservatorismo Progressivo', bg: '#22C55E', secondaryBg: '#38BDF8', accent: '#FFFFFF', icon: 'globe' }
+      ? { id: 'em_cult', slot_en: 'Cultural Ethos', slot_it: 'Ethos Culturale', label_en: 'Progressive Conservatism', label_it: 'Conservatorismo Progressivo', bg: '#16A34A', secondaryBg: '#0284C7', accent: '#FFFFFF', icon: 'globe' }
+      : cult >= 45 && sov >= 25
+      ? { id: 'em_cult', slot_en: 'Cultural Ethos', slot_it: 'Ethos Culturale', label_en: 'Civil Libertarianism', label_it: 'Liberismo Civile', bg: '#0EA5E9', accent: '#FFFFFF', icon: 'users' }
       : cult >= 25
-      ? { id: 'em_cult', slot_en: 'Cultural Ethos', slot_it: 'Ethos Culturale', label_en: 'Open Pluralism', label_it: 'Pluralismo Aperto', bg: '#0EA5E9', accent: '#FFFFFF', icon: 'globe' }
+      ? { id: 'em_cult', slot_en: 'Cultural Ethos', slot_it: 'Ethos Culturale', label_en: 'Open Pluralism', label_it: 'Pluralismo Aperto', bg: '#0284C7', accent: '#FFFFFF', icon: 'globe' }
       : cult <= -30
-      ? { id: 'em_cult', slot_en: 'Cultural Ethos', slot_it: 'Ethos Culturale', label_en: 'Heritage Stewardship', label_it: 'Custodia Storica', bg: '#1E3A8A', accent: '#FBBF24', icon: 'columns' }
-      : { id: 'em_cult', slot_en: 'Cultural Ethos', slot_it: 'Ethos Culturale', label_en: 'Civic Nationalism', label_it: 'Nazionalismo Civico', bg: '#0369A1', accent: '#FDE047', icon: 'flag' };
+      ? { id: 'em_cult', slot_en: 'Cultural Ethos', slot_it: 'Ethos Culturale', label_en: 'Heritage Stewardship', label_it: 'Custodia Storica', bg: '#1E3A8A', accent: '#FFFFFF', icon: 'landmark' }
+      : { id: 'em_cult', slot_en: 'Cultural Ethos', slot_it: 'Ethos Culturale', label_en: 'Civic Nationalism', label_it: 'Nazionalismo Civico', bg: '#0369A1', accent: '#FFFFFF', icon: 'flag' };
 
   // 4. Tech / Future Archetype
   const techEmblem: IdeologyEmblem =
     prog >= 45
-      ? { id: 'em_tech', slot_en: 'Future Horizon', slot_it: 'Orizzonte Futuro', label_en: 'Tech Acceleration', label_it: 'Accelerazione Tech', bg: '#6D28D9', accent: '#67E8F9', icon: 'spark' }
+      ? { id: 'em_tech', slot_en: 'Future Horizon', slot_it: 'Orizzonte Futuro', label_en: 'Tech Acceleration', label_it: 'Accelerazione Tech', bg: '#6D28D9', accent: '#FFFFFF', icon: 'zap' }
       : prog <= -25
-      ? { id: 'em_tech', slot_en: 'Future Horizon', slot_it: 'Orizzonte Futuro', label_en: 'Convivial Precaution', label_it: 'Precauzione Conviviale', bg: '#4D7C0F', accent: '#FEF08A', icon: 'leaf' }
-      : { id: 'em_tech', slot_en: 'Future Horizon', slot_it: 'Orizzonte Futuro', label_en: 'Pragmatic Inquiry', label_it: 'Ricerca Pragmatica', bg: '#4338CA', accent: '#FFFFFF', icon: 'hex' };
+      ? { id: 'em_tech', slot_en: 'Future Horizon', slot_it: 'Orizzonte Futuro', label_en: 'Convivial Precaution', label_it: 'Precauzione Conviviale', bg: '#4D7C0F', accent: '#FFFFFF', icon: 'sprout' }
+      : { id: 'em_tech', slot_en: 'Future Horizon', slot_it: 'Orizzonte Futuro', label_en: 'Pragmatic Inquiry', label_it: 'Ricerca Pragmatica', bg: '#4338CA', accent: '#FFFFFF', icon: 'hexagon' };
 
   // 5. Ecological Archetype
   const ecoEmblem: IdeologyEmblem =
-    eco >= 45
-      ? { id: 'em_eco', slot_en: 'Biosphere', slot_it: 'Biosfera', label_en: 'Social Ecology', label_it: 'Ecologia Sociale', bg: '#15803D', accent: '#FDE047', icon: 'leaf' }
+    eco >= 55 && econ <= -45
+      ? { id: 'em_eco', slot_en: 'Biosphere', slot_it: 'Biosfera', label_en: 'Eco-Communism', label_it: 'Eco-Comunismo', bg: '#15803D', secondaryBg: '#991B1B', accent: '#FFFFFF', icon: 'sprout' }
+      : eco >= 40 && prog >= 30
+      ? { id: 'em_eco', slot_en: 'Biosphere', slot_it: 'Biosfera', label_en: 'Ecomodernism', label_it: 'Ecomodernismo', bg: '#059669', secondaryBg: '#6D28D9', accent: '#FFFFFF', icon: 'sparkles' }
+      : eco >= 35
+      ? { id: 'em_eco', slot_en: 'Biosphere', slot_it: 'Biosfera', label_en: 'Social Ecology', label_it: 'Ecologia Sociale', bg: '#15803D', accent: '#FFFFFF', icon: 'sprout' }
       : eco <= -25
-      ? { id: 'em_eco', slot_en: 'Biosphere', slot_it: 'Biosfera', label_en: 'Industrial Scale', label_it: 'Scala Industriale', bg: '#334155', accent: '#38BDF8', icon: 'gear' }
-      : { id: 'em_eco', slot_en: 'Biosphere', slot_it: 'Biosfera', label_en: 'Green Moderation', label_it: 'Equilibrio Verde', bg: '#059669', accent: '#FFFFFF', icon: 'globe' };
+      ? { id: 'em_eco', slot_en: 'Biosphere', slot_it: 'Biosfera', label_en: 'Industrial Scale', label_it: 'Scala Industriale', bg: '#334155', accent: '#FFFFFF', icon: 'cog' }
+      : { id: 'em_eco', slot_en: 'Biosphere', slot_it: 'Biosfera', label_en: 'Green Moderation', label_it: 'Equilibrio Verde', bg: '#047857', accent: '#FFFFFF', icon: 'globe' };
 
   // 6. Justice / Power Realism Archetype
   const justEmblem: IdeologyEmblem =
@@ -694,7 +706,36 @@ export function computeIdentityEmblems(positions: Float64Array): IdeologyEmblem[
       ? { id: 'em_just', slot_en: 'Justice & Doctrine', slot_it: 'Giustizia e Dottrina', label_en: 'Realpolitik', label_it: 'Realpolitik', bg: '#111827', secondaryBg: '#FFFFFF', accent: '#111827', icon: 'yin' }
       : { id: 'em_just', slot_en: 'Justice & Doctrine', slot_it: 'Giustizia e Dottrina', label_en: 'Rule-of-Law Balance', label_it: 'Equilibrio di Diritto', bg: '#27272A', secondaryBg: '#F4F4F5', accent: '#27272A', icon: 'yin' };
 
-  return [econEmblem, govEmblem, cultEmblem, techEmblem, ecoEmblem, justEmblem];
+  // 7. Change Strategy Archetype (Post-Left, Revolution, Reform, Continuity)
+  const changeEmblem: IdeologyEmblem =
+    sov >= 55 && cult >= 40 && prog <= 10
+      ? { id: 'em_change', slot_en: 'Change Strategy', slot_it: 'Strategia di Cambiamento', label_en: 'Post-Left Autonomy', label_it: 'Autonomia Post-Left', bg: '#18181B', secondaryBg: '#0F766E', accent: '#FFFFFF', icon: 'compass' }
+      : Math.abs(econ) >= 60 && Math.abs(prog) >= 35
+      ? { id: 'em_change', slot_en: 'Change Strategy', slot_it: 'Strategia di Cambiamento', label_en: 'Systemic Rupture', label_it: 'Rottura Sistemica', bg: '#7C2D12', accent: '#FFFFFF', icon: 'zap' }
+      : cult >= 10 || prog >= 0
+      ? { id: 'em_change', slot_en: 'Change Strategy', slot_it: 'Strategia di Cambiamento', label_en: 'Evolutionary Reform', label_it: 'Riforma Graduale', bg: '#1D4B3B', accent: '#FFFFFF', icon: 'scales' }
+      : { id: 'em_change', slot_en: 'Change Strategy', slot_it: 'Strategia di Cambiamento', label_en: 'Institutional Continuity', label_it: 'Continuità Istituzionale', bg: '#475569', accent: '#FFFFFF', icon: 'shield' };
+
+  // 8. Worldview & Geographic Scale Archetype (Europeanism, Internationalism, Localism, Sovereignty)
+  const worldEmblem: IdeologyEmblem =
+    cult >= 30 && prog >= 15 && sov <= 15
+      ? { id: 'em_world', slot_en: 'Worldview & Scale', slot_it: 'Orizzonte e Scala', label_en: 'European Federalism', label_it: 'Federalismo Europeo', bg: '#1E40AF', accent: '#FDE047', icon: 'sparkles' }
+      : cult >= 30 && just >= 20
+      ? { id: 'em_world', slot_en: 'Worldview & Scale', slot_it: 'Orizzonte e Scala', label_en: 'Internationalism', label_it: 'Internazionalismo', bg: '#0E7490', accent: '#FFFFFF', icon: 'globe' }
+      : sov >= 40
+      ? { id: 'em_world', slot_en: 'Worldview & Scale', slot_it: 'Orizzonte e Scala', label_en: 'Bioregional Localism', label_it: 'Localismo Bioregionale', bg: '#3F6212', accent: '#FFFFFF', icon: 'compass' }
+      : { id: 'em_world', slot_en: 'Worldview & Scale', slot_it: 'Orizzonte e Scala', label_en: 'National Sovereignty', label_it: 'Sovranità Nazionale', bg: '#1E293B', accent: '#FFFFFF', icon: 'flag' };
+
+  return [
+    econEmblem,
+    govEmblem,
+    cultEmblem,
+    techEmblem,
+    ecoEmblem,
+    justEmblem,
+    changeEmblem,
+    worldEmblem,
+  ];
 }
 
 function getTopDivergingAxes(

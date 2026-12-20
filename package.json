@@ -12,6 +12,7 @@
     "test:watch": "vitest"
   },
   "dependencies": {
+    "lucide-react": "^1.94.0",
     "mermaid": "^12.4.1",
     "next": "^15.3.2",
     "react": "^19.1.0",

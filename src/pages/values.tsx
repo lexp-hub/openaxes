@@ -238,10 +238,10 @@ export default function ValuesTreePage() {
                 {isIt ? node.summary_it : node.summary_en}
               </p>
 
-              {/* 6 Circular Identity Emblems */}
+              {/* Circular Identity Emblems */}
               <div>
                 <div className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--quiet)', marginBottom: '12px' }}>
-                  {isIt ? 'I TUOI 6 EMBLEMI IDENTITARI' : 'YOUR 6 IDENTITY EMBLEMS'}
+                  {isIt ? `I TUOI ${emblems.length} EMBLEMI IDENTITARI` : `YOUR ${emblems.length} IDENTITY EMBLEMS`}
                 </div>
                 <div
                   style={{

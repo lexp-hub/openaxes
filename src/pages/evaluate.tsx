@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
+import { AXIS_COLORS, AxisIcon } from '@/components/icons/AxisIcon';
 import { Shell } from '@/components/layout/Shell';
 import { BranchIndicator } from '@/components/questionnaire/BranchIndicator';
 import { QuestionCard } from '@/components/questionnaire/QuestionCard';
@@ -105,7 +106,10 @@ export default function EvaluatePage() {
                         paddingBottom: '0.35rem',
                       }}
                     >
-                      <span className="oa-muted">{axisLabel}</span>
+                      <span className="oa-muted" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                        <AxisIcon axis={axis} size={14} color={AXIS_COLORS[axis]} />
+                        {axisLabel}
+                      </span>
                       <span className="oa-mono">
                         {p >= 0 ? `+${p.toFixed(0)}` : p.toFixed(0)}{' '}
                         <span style={{ color: 'var(--text-muted)' }}>({d.toFixed(0)}% {t.doubt})</span>

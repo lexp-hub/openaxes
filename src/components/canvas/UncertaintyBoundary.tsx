@@ -1,3 +1,4 @@
+import { AXIS_COLORS, AxisIcon } from '@/components/icons/AxisIcon';
 import coreAxes from '@/data/axes/core_axes.json';
 import { AxisDefinition, CORE_AXES_ORDER } from '@/engine/dag/types';
 import { AXIS_IT, UI_COPY } from '@/i18n/translations';
@@ -11,8 +12,6 @@ interface UncertaintyBoundaryProps {
 const AXES_BY_NAME = new Map<string, AxisDefinition>(
   (coreAxes as AxisDefinition[]).map((a) => [a.name, a])
 );
-
-const AXIS_COLORS = ['#2563EB', '#DC2626', '#059669', '#7C3AED', '#D97706', '#0D9488'];
 
 /**
  * Modern color-coded Dual-State Axis Coordinates card matching the white-card
@@ -55,7 +54,7 @@ export function UncertaintyBoundary({ positions, doubt }: UncertaintyBoundaryPro
           const halfBandPct = (d / 200) * 45;
           const bandLeft = Math.max(0, posPct - halfBandPct);
           const bandWidth = Math.min(100 - bandLeft, halfBandPct * 2);
-          const color = AXIS_COLORS[idx % AXIS_COLORS.length]!;
+          const color = AXIS_COLORS[axisName] ?? AXIS_COLORS.Sovereignty;
           const domPole =
             pos >= 0
               ? it?.positive_pole ?? def?.positive_pole
@@ -83,13 +82,18 @@ export function UncertaintyBoundary({ positions, doubt }: UncertaintyBoundaryPro
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
                   <span
                     style={{
-                      width: '10px',
-                      height: '10px',
-                      borderRadius: '50%',
+                      width: '24px',
+                      height: '24px',
+                      borderRadius: '7px',
                       background: color,
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
                       flexShrink: 0,
                     }}
-                  />
+                  >
+                    <AxisIcon axis={axisName} size={13} color="#FFFFFF" strokeWidth={2.2} />
+                  </span>
                   <strong style={{ fontSize: '0.88rem', color: '#111827' }}>
                     {it ? it.name : axisName}
                   </strong>

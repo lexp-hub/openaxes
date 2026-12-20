@@ -1,3 +1,19 @@
+import {
+  Cog,
+  Compass,
+  Crown,
+  Flag,
+  Globe,
+  Handshake,
+  Hexagon,
+  Landmark,
+  Scale,
+  Shield,
+  Sparkles,
+  Sprout,
+  Users,
+  Zap,
+} from 'lucide-react';
 import type { EmblemIcon, IdeologyEmblem } from '@/engine/math/projectionsExtended';
 
 /** Miniature crisp vector flag rendered from 2 or 3 hex stripe colors. */
@@ -33,116 +49,46 @@ export function MiniFlag({
   );
 }
 
-function EmblemGlyph({ icon, color }: { icon: EmblemIcon; color: string }) {
+function EmblemLucideIcon({ icon, color, size }: { icon: EmblemIcon; color: string; size: number }) {
+  const props = { size, color, strokeWidth: 2.1, 'aria-hidden': true as const };
   switch (icon) {
     case 'scales':
-      return (
-        <g stroke={color} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" fill="none">
-          <path d="M12 20h24M24 14v22M17 36h14M14 20l-3 7h6l-3-7ZM34 20l-3 7h6l-3-7Z" />
-        </g>
-      );
-    case 'leaf':
-      return (
-        <path
-          d="M15 33c0-10 8-18 19-19-1 11-9 19-19 19Zm0 0 11-11"
-          stroke={color}
-          strokeWidth="2.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          fill="none"
-        />
-      );
+      return <Scale {...props} />;
+    case 'sprout':
+      return <Sprout {...props} />;
     case 'crown':
-      return (
-        <path
-          d="M12 31l2-14 7 6 3-9 3 9 7-6 2 14H12Zm0 4h24"
-          stroke={color}
-          strokeWidth="2.3"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          fill="none"
-        />
-      );
-    case 'gear':
-      return (
-        <g stroke={color} strokeWidth="2.4" fill="none" strokeLinecap="round">
-          <circle cx="24" cy="24" r="6" />
-          <path d="M24 12v4M24 32v4M12 24h4M32 24h4M15.5 15.5l2.8 2.8M29.7 29.7l2.8 2.8M32.5 15.5l-2.8 2.8M18.3 29.7l-2.8 2.8" />
-        </g>
-      );
+      return <Crown {...props} />;
+    case 'cog':
+      return <Cog {...props} />;
     case 'globe':
-      return (
-        <g stroke={color} strokeWidth="2.2" fill="none">
-          <circle cx="24" cy="24" r="11" />
-          <ellipse cx="24" cy="24" rx="5" ry="11" />
-          <path d="M13 24h22M15 18h18M15 30h18" />
-        </g>
-      );
+      return <Globe {...props} />;
     case 'flag':
-      return (
-        <g stroke={color} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" fill="none">
-          <path d="M16 36V13M16 14h16l-3 5.5 3 5.5H16" />
-        </g>
-      );
+      return <Flag {...props} />;
     case 'shield':
-      return (
-        <path
-          d="M24 12l11 4v8c0 7-5 11-11 13-6-2-11-6-11-13v-8l11-4Z"
-          stroke={color}
-          strokeWidth="2.4"
-          strokeLinejoin="round"
-          fill="none"
-        />
-      );
-    case 'flame':
-      return (
-        <path
-          d="M24 12c2 5 9 8 9 15a9 9 0 1 1-18 0c0-4 2-7 5-10 0 3 2 4 4 4-1-3-1-6 0-9Z"
-          stroke={color}
-          strokeWidth="2.3"
-          strokeLinejoin="round"
-          fill="none"
-        />
-      );
-    case 'hex':
-      return (
-        <path
-          d="M24 12l10.4 6v12L24 36l-10.4-6V18L24 12Z"
-          stroke={color}
-          strokeWidth="2.4"
-          strokeLinejoin="round"
-          fill="none"
-        />
-      );
-    case 'columns':
-      return (
-        <g stroke={color} strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" fill="none">
-          <path d="M12 18l12-6 12 6H12ZM16 22v10M24 22v10M32 22v10M12 35h24" />
-        </g>
-      );
-    case 'spark':
-      return (
-        <path
-          d="M26 11L15 26h8l-2 11 12-15h-8l1-11Z"
-          stroke={color}
-          strokeWidth="2.2"
-          strokeLinejoin="round"
-          fill="none"
-        />
-      );
+      return <Shield {...props} />;
+    case 'handshake':
+      return <Handshake {...props} />;
+    case 'landmark':
+      return <Landmark {...props} />;
+    case 'zap':
+      return <Zap {...props} />;
+    case 'compass':
+      return <Compass {...props} />;
+    case 'users':
+      return <Users {...props} />;
+    case 'hexagon':
+      return <Hexagon {...props} />;
+    case 'sparkles':
+      return <Sparkles {...props} />;
     case 'yin':
-      return (
-        <g>
-          <path d="M24 4a20 20 0 0 1 0 40 10 10 0 0 1 0-20 10 10 0 0 0 0-20Z" fill="#FFFFFF" />
-          <path d="M24 4a20 20 0 0 0 0 40 10 10 0 0 0 0-20 10 10 0 0 1 0-20Z" fill="#111827" />
-          <circle cx="24" cy="14" r="3" fill="#FFFFFF" />
-          <circle cx="24" cy="34" r="3" fill="#111827" />
-        </g>
-      );
+      return null;
   }
 }
 
-/** Circular ideological identity emblem badge derived from the 6-axis profile. */
+/**
+ * Solid flat circular ideological identity emblem badge powered by open-source
+ * lucide-react vector icons (no drop shadows, no gradients).
+ */
 export function IdentityEmblemBadge({
   emblem,
   locale,
@@ -153,35 +99,49 @@ export function IdentityEmblemBadge({
   size?: number;
 }) {
   const isIt = locale === 'it';
+  const iconSize = Math.round(size * 0.44);
+
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: '8px' }}>
-      <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true" style={{ filter: 'drop-shadow(0 4px 10px rgba(0,0,0,0.14))' }}>
-        {emblem.icon === 'yin' ? (
-          <>
-            <circle cx="24" cy="24" r="21" fill="#111827" stroke="#18181B" strokeWidth="2" />
-            <EmblemGlyph icon="yin" color={emblem.accent} />
-          </>
-        ) : emblem.secondaryBg ? (
-          <>
-            <defs>
-              <clipPath id={`clip-${emblem.id}`}>
-                <circle cx="24" cy="24" r="21" />
-              </clipPath>
-            </defs>
-            <g clipPath={`url(#clip-${emblem.id})`}>
-              <rect x="0" y="0" width="48" height="48" fill={emblem.bg} />
-              <polygon points="0,48 48,0 48,48" fill={emblem.secondaryBg} />
-            </g>
-            <circle cx="24" cy="24" r="21" fill="none" stroke="rgba(0,0,0,0.18)" strokeWidth="2" />
-            <EmblemGlyph icon={emblem.icon} color={emblem.accent} />
-          </>
-        ) : (
-          <>
-            <circle cx="24" cy="24" r="21" fill={emblem.bg} stroke="rgba(255,255,255,0.65)" strokeWidth="2" />
-            <EmblemGlyph icon={emblem.icon} color={emblem.accent} />
-          </>
+      <div
+        style={{
+          width: `${size}px`,
+          height: `${size}px`,
+          borderRadius: '999px',
+          position: 'relative',
+          overflow: 'hidden',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          background: emblem.bg,
+          border: '2px solid rgba(17, 24, 39, 0.16)',
+          flexShrink: 0,
+        }}
+      >
+        {emblem.secondaryBg && emblem.icon !== 'yin' && (
+          <svg
+            width={size}
+            height={size}
+            viewBox="0 0 48 48"
+            style={{ position: 'absolute', inset: 0 }}
+            aria-hidden="true"
+          >
+            <polygon points="0,48 48,0 48,48" fill={emblem.secondaryBg} />
+          </svg>
         )}
-      </svg>
+        {emblem.icon === 'yin' ? (
+          <svg width={size} height={size} viewBox="0 0 48 48" style={{ position: 'relative' }} aria-hidden="true">
+            <path d="M24 0a24 24 0 0 1 0 48 12 12 0 0 1 0-24 12 12 0 0 0 0-24Z" fill="#FFFFFF" />
+            <path d="M24 0a24 24 0 0 0 0 48 12 12 0 0 0 0-24 12 12 0 0 1 0-24Z" fill="#111827" />
+            <circle cx="24" cy="12" r="3.4" fill="#FFFFFF" />
+            <circle cx="24" cy="36" r="3.4" fill="#111827" />
+          </svg>
+        ) : (
+          <span style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <EmblemLucideIcon icon={emblem.icon} color={emblem.accent} size={iconSize} />
+          </span>
+        )}
+      </div>
       <div>
         <div style={{ fontWeight: 700, fontSize: '0.88rem', lineHeight: 1.2 }}>
           {isIt ? emblem.label_it : emblem.label_en}

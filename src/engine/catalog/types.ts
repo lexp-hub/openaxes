@@ -59,7 +59,22 @@ export interface CatalogTestDef {
   category: CatalogCategory;
   depth: CatalogDepth;
   accent: string;
-  icon: 'compass' | 'coins' | 'scale' | 'globe' | 'cpu' | 'book' | 'leaf' | 'crown';
+  icon:
+    | 'compass'
+    | 'coins'
+    | 'scale'
+    | 'globe'
+    | 'cpu'
+    | 'book'
+    | 'leaf'
+    | 'crown'
+    | 'flame'
+    | 'users'
+    | 'landmark'
+    | 'sprout'
+    | 'flag'
+    | 'zap'
+    | 'shield';
   title_en: string;
   title_it: string;
   subtitle_en: string;
