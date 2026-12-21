@@ -18,7 +18,8 @@ import {
 } from '@/engine/dag/types';
 import { drawFlagOnCanvas } from '@/engine/flags/flagRenderer';
 import { computeAggregateMeanDoubt } from '@/engine/math/doubt';
-import { projectToCompass } from '@/engine/math/projection';
+import { computeVectorMatchPct, projectToCompass } from '@/engine/math/projection';
+import { encodeQrVersion3L } from '@/engine/qr/encodeQr';
 import {
   ConflictDef,
   ConflictSide,
@@ -52,7 +53,7 @@ interface ShareResultCardProps {
   recalibrationEvents?: readonly RecalibrationEvent[];
   conflictOverrides?: Record<string, ConflictSide>;
   previewOnly?: boolean;
-  defaultFormat?: 'horizontal' | 'vertical';
+  defaultFormat?: 'horizontal' | 'vertical' | 'compact';
 }
 
 const AXES_DEF = new Map<string, AxisDefinition>(
@@ -344,7 +345,7 @@ export function ShareResultCard({
 }: ShareResultCardProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [ready, setReady] = useState(false);
-  const [format, setFormat] = useState<'horizontal' | 'vertical'>(defaultFormat);
+  const [format, setFormat] = useState<'horizontal' | 'vertical' | 'compact'>(defaultFormat);
   const locale = useLocaleStore((s) => s.locale);
   const t = UI_COPY[locale].results;
 
@@ -391,6 +392,10 @@ export function ShareResultCard({
     const dimMovs = computeDimensionalMovements(positions, doubt, MOVEMENTS);
     const cabinet = buildIdealCabinet(positions, doubt, ANCHORS);
     const opposites = computeFarthestOpposites(positions, doubt, ANCHORS, SYSTEMS);
+    const top3ModernCountries = SYSTEMS.filter((s) => (s.era ?? 'modern') === 'modern')
+      .map((item) => ({ item, ...computeVectorMatchPct(positions, doubt, item.vector) }))
+      .sort((a, b) => a.distance - b.distance)
+      .slice(0, 3);
 
     const axisPalette = ['#2563EB', '#DC2626', '#059669', '#7C3AED', '#D97706', '#0D9488'];
     const combinedAxes = [
@@ -875,6 +880,7 @@ export function ShareResultCard({
       setReady(true);
     };
 
+
     const renderVertical = (portraitMap: Map<string, HTMLImageElement>) => {
       if (cancelled) return;
       const W = 1080;
@@ -1129,9 +1135,469 @@ export function ShareResultCard({
       setReady(true);
     };
 
+    const drawCompactLeafMark = (x: number, y: number, size: number) => {
+      ctx.save();
+      ctx.translate(x, y);
+      const s = size / 32;
+      ctx.scale(s, s);
+      // Leaf silhouette
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.moveTo(5.5, 26.5);
+      ctx.bezierCurveTo(5.5, 13.2, 13.8, 4.8, 27, 4);
+      ctx.bezierCurveTo(26.2, 17.2, 17.8, 26.5, 5.5, 26.5);
+      ctx.closePath();
+      ctx.fill();
+      // Cutout central vein in dark header color
+      ctx.strokeStyle = '#3D444D';
+      ctx.lineWidth = 2.2;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(7.5, 24.5);
+      ctx.lineTo(21, 11);
+      ctx.moveTo(13.8, 18.2);
+      ctx.lineTo(13.5, 13.5);
+      ctx.moveTo(13.8, 18.2);
+      ctx.lineTo(18.5, 18.5);
+      ctx.stroke();
+      // White stem
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(4.2, 27.8);
+      ctx.lineTo(7.2, 24.8);
+      ctx.stroke();
+      ctx.restore();
+    };
+
+    const drawMicroAxisGlyph = (cx: number, cy: number, idx: number) => {
+      ctx.save();
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.fillStyle = '#FFFFFF';
+      ctx.lineWidth = 1.6;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      switch (idx % 6) {
+        case 0: // Column / Sovereignty
+          ctx.moveTo(cx - 5, cy - 2);
+          ctx.lineTo(cx, cy - 5.5);
+          ctx.lineTo(cx + 5, cy - 2);
+          ctx.moveTo(cx - 3, cy - 1);
+          ctx.lineTo(cx - 3, cy + 4);
+          ctx.moveTo(cx + 3, cy - 1);
+          ctx.lineTo(cx + 3, cy + 4);
+          ctx.moveTo(cx - 5.5, cy + 5);
+          ctx.lineTo(cx + 5.5, cy + 5);
+          ctx.stroke();
+          break;
+        case 1: // Coin / Economy
+          ctx.arc(cx, cy, 4.5, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(cx, cy - 2.6);
+          ctx.lineTo(cx, cy + 2.6);
+          ctx.stroke();
+          break;
+        case 2: // People / Culture
+          ctx.arc(cx, cy - 2.2, 2.3, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(cx, cy + 5.2, 4.4, Math.PI * 1.15, Math.PI * 1.85);
+          ctx.stroke();
+          break;
+        case 3: // Bolt / Progress
+          ctx.moveTo(cx + 1, cy - 5.5);
+          ctx.lineTo(cx - 3.5, cy + 0.5);
+          ctx.lineTo(cx + 0.5, cy + 0.5);
+          ctx.lineTo(cx - 1, cy + 5.5);
+          ctx.lineTo(cx + 3.5, cy - 0.5);
+          ctx.lineTo(cx - 0.5, cy - 0.5);
+          ctx.closePath();
+          ctx.fill();
+          break;
+        case 4: // Leaf / Ecology
+          ctx.moveTo(cx - 4.5, cy + 4.5);
+          ctx.quadraticCurveTo(cx - 4.5, cy - 4.5, cx + 4.5, cy - 4.5);
+          ctx.quadraticCurveTo(cx + 4.5, cy + 4.5, cx - 4.5, cy + 4.5);
+          ctx.stroke();
+          break;
+        default: // Scales / Justice
+          ctx.moveTo(cx, cy - 5);
+          ctx.lineTo(cx, cy + 5);
+          ctx.moveTo(cx - 4.5, cy - 2.5);
+          ctx.lineTo(cx + 4.5, cy - 2.5);
+          ctx.moveTo(cx - 3.5, cy + 5);
+          ctx.lineTo(cx + 3.5, cy + 5);
+          ctx.stroke();
+          break;
+      }
+      ctx.restore();
+    };
+
+    const drawCompactPanel = (x: number, y: number, w: number, h: number, r = 20) => {
+      ctx.fillStyle = '#2F353E';
+      drawRoundedRect(ctx, x, y, w, h, r);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+      ctx.lineWidth = 1;
+      drawRoundedRect(ctx, x, y, w, h, r);
+      ctx.stroke();
+    };
+
+    const renderCompact = (portraitMap: Map<string, HTMLImageElement>) => {
+      if (cancelled) return;
+      const W = 900;
+      const H = 1350;
+      canvas.width = W;
+      canvas.height = H;
+
+      // Matte charcoal-slate outer card
+      ctx.fillStyle = '#3D444D';
+      drawRoundedRect(ctx, 0, 0, W, H, 32);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+      ctx.lineWidth = 1.5;
+      drawRoundedRect(ctx, 1, 1, W - 2, H - 2, 32);
+      ctx.stroke();
+
+      // Header (y=0..176)
+      drawCompactLeafMark(46, 30, 26);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = `700 22px ${SOFT_SANS}`;
+      ctx.textAlign = 'left';
+      ctx.fillText('OpenAxes', 80, 50);
+
+      ctx.fillStyle = '#C5CCD4';
+      ctx.font = `600 13px ${SOFT_SANS}`;
+      ctx.textAlign = 'right';
+      ctx.fillText(isIt ? 'IL MIO RISULTATO' : 'MY RESULT', W - 46, 48);
+      ctx.textAlign = 'left';
+
+      ctx.fillStyle = 'rgba(255,255,255,0.12)';
+      ctx.fillRect(46, 70, W - 92, 1);
+
+      ctx.fillStyle = '#C5CCD4';
+      ctx.font = `700 13px ${SOFT_SANS}`;
+      ctx.fillText(familyLabel.toUpperCase(), 46, 102);
+
+      const titleStr = trunc(top.anchor.label, 34);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = `800 ${titleStr.length > 26 ? 34 : 40}px ${SOFT_SANS}`;
+      ctx.fillText(titleStr, 46, 148);
+
+      // Middle 2-column split (y=194..816)
+      const midY = 194;
+      const midH = 622;
+      const leftW = 320;
+      const rightX = 46 + leftW + 20;
+      const rightW = W - rightX - 46;
+
+      // Left Hero Card (Tall Portrait + Big % + Thinker)
+      drawCompactPanel(46, midY, leftW, midH, 20);
+      const portH = 382;
+      ctx.save();
+      drawRoundedRect(ctx, 46, midY, leftW, portH, 20);
+      ctx.clip();
+      const heroImg = portraitMap.get(top.anchor.anchor_id) ?? null;
+      drawPortraitCover(ctx, heroImg, 46, midY, leftW, portH, 0);
+      const fadeGrad = ctx.createLinearGradient(0, midY + portH - 130, 0, midY + portH);
+      fadeGrad.addColorStop(0, 'rgba(47,53,62,0)');
+      fadeGrad.addColorStop(1, 'rgba(47,53,62,1)');
+      ctx.fillStyle = fadeGrad;
+      ctx.fillRect(46, midY + portH - 130, leftW, 130);
+      ctx.restore();
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = `800 50px ${SOFT_SANS}`;
+      ctx.textAlign = 'left';
+      ctx.fillText(`${Math.round(top.confidenceScore)}%`, 68, midY + portH + 46);
+
+      ctx.fillStyle = '#C5CCD4';
+      ctx.font = `700 11.5px ${SOFT_SANS}`;
+      ctx.fillText(isIt ? 'PIÙ COMPATIBILE' : 'MOST COMPATIBLE', 68, midY + portH + 72);
+
+      // Wrap thinker name cleanly up to 2 lines
+      const nameParts = top.anchor.thinker_name.split(' ');
+      let line1 = '';
+      let line2 = '';
+      for (const word of nameParts) {
+        if ((line1 + ' ' + word).trim().length <= 15) {
+          line1 = (line1 + ' ' + word).trim();
+        } else {
+          line2 = (line2 + ' ' + word).trim();
+        }
+      }
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = `700 26px ${SOFT_SANS}`;
+      ctx.fillText(line1, 68, midY + portH + 108);
+      if (line2) {
+        ctx.fillText(trunc(line2, 18), 68, midY + portH + 138);
+      }
+
+      ctx.fillStyle = '#AAB2BC';
+      ctx.font = `500 12.5px ${SOFT_SANS}`;
+      ctx.fillText(
+        trunc(top.anchor.thinker_role, 34),
+        68,
+        midY + portH + (line2 ? 168 : 138)
+      );
+      ctx.fillText(
+        `${Math.round(coherence)}% ${isIt ? 'coerenza' : 'coherence'} · ${modeLabel}`,
+        68,
+        midY + portH + (line2 ? 188 : 158)
+      );
+
+      // Right Card: 6 Core OpenAxes + top 6 highest-conviction Sub-Axes
+      drawCompactPanel(rightX, midY, rightW, midH, 20);
+      ctx.fillStyle = '#C5CCD4';
+      ctx.font = `700 12px ${SOFT_SANS}`;
+      ctx.fillText(isIt ? 'ASSI PRINCIPALI (12)' : 'CORE & SUB-AXES (12)', rightX + 24, midY + 34);
+
+      const top6SubAxes = [...subAxes]
+        .sort((a, b) => Math.abs(b.score) - Math.abs(a.score))
+        .slice(0, 6);
+
+      const compact12 = [
+        ...CORE_AXES_ORDER.map((axisName, idx) => {
+          const val = positions[idx] ?? 0;
+          const def = AXES_DEF.get(axisName);
+          const itDef = isIt ? AXIS_IT[axisName] : null;
+          const domPos = val >= 0;
+          const pct = Math.round(((Math.abs(val) + 100) / 200) * 100);
+          return {
+            label: domPos
+              ? itDef?.positive_pole ?? def?.positive_pole ?? axisName
+              : itDef?.negative_pole ?? def?.negative_pole ?? axisName,
+            pct,
+            color: axisPalette[idx % axisPalette.length]!,
+            glyphIdx: idx,
+          };
+        }),
+        ...top6SubAxes.map((sa, idx) => ({
+          label: sa.score >= 0
+            ? (isIt ? sa.def.pos_pole_it : sa.def.pos_pole_en)
+            : (isIt ? sa.def.neg_pole_it : sa.def.neg_pole_en),
+          pct: sa.score >= 0 ? sa.pct : 100 - sa.pct,
+          color: sa.def.color,
+          glyphIdx: idx,
+        })),
+      ];
+
+      compact12.forEach((ax, i) => {
+        const ry = midY + 56 + i * 45.5;
+        const bx = rightX + 22;
+        ctx.fillStyle = ax.color;
+        drawRoundedRect(ctx, bx, ry, 24, 24, 6);
+        ctx.fill();
+        drawMicroAxisGlyph(bx + 12, ry + 12, ax.glyphIdx);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = `700 12.5px ${SOFT_SANS}`;
+        ctx.textAlign = 'left';
+        ctx.fillText(trunc(ax.label, 21), bx + 34, ry + 16.5);
+
+        const barX = rightX + 266;
+        const barW = 128;
+        ctx.fillStyle = 'rgba(255,255,255,0.14)';
+        drawRoundedRect(ctx, barX, ry + 8.5, barW, 7, 3.5);
+        ctx.fill();
+        ctx.fillStyle = ax.color;
+        drawRoundedRect(ctx, barX, ry + 8.5, Math.max(8, (barW * ax.pct) / 100), 7, 3.5);
+        ctx.fill();
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = `700 13px ${SOFT_SANS}`;
+        ctx.textAlign = 'right';
+        ctx.fillText(`${ax.pct}%`, rightX + rightW - 22, ry + 16.5);
+        ctx.textAlign = 'left';
+      });
+
+      // Lower 2-column split (y=836..1218)
+      const lowY = 836;
+      const lowLeftW = 420;
+      const lowRightX = 46 + lowLeftW + 20;
+      const lowRightW = W - lowRightX - 46;
+
+      // Left Top: PERSONALITÀ / THINKERS
+      drawCompactPanel(46, lowY, lowLeftW, 184, 20);
+      ctx.fillStyle = '#C5CCD4';
+      ctx.font = `700 12px ${SOFT_SANS}`;
+      ctx.fillText(isIt ? 'PERSONALITÀ' : 'THINKERS', 68, lowY + 32);
+
+      rankedAnchors.slice(1, 4).forEach((m, i) => {
+        const ry = lowY + 50 + i * 42;
+        drawPortraitCover(ctx, portraitMap.get(m.anchor.anchor_id) ?? null, 68, ry, 34, 34, 17);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = `700 14px ${SOFT_SANS}`;
+        ctx.textAlign = 'left';
+        ctx.fillText(trunc(m.anchor.thinker_name, 26), 114, ry + 22);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = `700 14px ${SOFT_SANS}`;
+        ctx.textAlign = 'right';
+        ctx.fillText(`${Math.round(m.confidenceScore)}%`, 46 + lowLeftW - 22, ry + 22);
+        ctx.textAlign = 'left';
+      });
+
+      // Left Bottom: PAESI / COUNTRIES (top 3 modern countries with accurate flags)
+      const countriesY = lowY + 198;
+      drawCompactPanel(46, countriesY, lowLeftW, 184, 20);
+      ctx.fillStyle = '#C5CCD4';
+      ctx.font = `700 12px ${SOFT_SANS}`;
+      ctx.fillText(isIt ? 'PAESI' : 'COUNTRIES', 68, countriesY + 32);
+
+      top3ModernCountries.forEach((entry, i) => {
+        const ry = countriesY + 54 + i * 41;
+        drawMiniFlagCanvas(ctx, entry.item.id, entry.item.flag_colors, 68, ry + 2, 34, 22);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = `700 14px ${SOFT_SANS}`;
+        ctx.textAlign = 'left';
+        ctx.fillText(trunc(isIt ? entry.item.name_it : entry.item.name_en, 24), 114, ry + 18);
+        ctx.textAlign = 'right';
+        ctx.fillText(`${Math.round(entry.fitPct)}%`, 46 + lowLeftW - 22, ry + 18);
+        ctx.textAlign = 'left';
+      });
+
+      // Right: BUSSOLA POLITICA / POLITICAL COMPASS
+      drawCompactPanel(lowRightX, lowY, lowRightW, 382, 20);
+      ctx.fillStyle = '#C5CCD4';
+      ctx.font = `700 12px ${SOFT_SANS}`;
+      ctx.fillText(isIt ? 'BUSSOLA POLITICA' : 'POLITICAL COMPASS', lowRightX + 24, lowY + 32);
+
+      const cs = 258;
+      const cx0 = lowRightX + Math.round((lowRightW - cs) / 2);
+      const cy0 = lowY + 70;
+      const steps = 16;
+      const cw = cs / steps;
+      const tl: [number, number, number] = [235, 92, 118];
+      const tr: [number, number, number] = [88, 152, 235];
+      const bl: [number, number, number] = [104, 206, 134];
+      const br: [number, number, number] = [245, 208, 92];
+
+      ctx.save();
+      drawRoundedRect(ctx, cx0, cy0, cs, cs, 10);
+      ctx.clip();
+      for (let iy = 0; iy < steps; iy++) {
+        const ty = iy / (steps - 1);
+        for (let ix = 0; ix < steps; ix++) {
+          const tx = ix / (steps - 1);
+          const rr = Math.round(
+            (1 - tx) * (1 - ty) * tl[0] + tx * (1 - ty) * tr[0] + (1 - tx) * ty * bl[0] + tx * ty * br[0]
+          );
+          const gg = Math.round(
+            (1 - tx) * (1 - ty) * tl[1] + tx * (1 - ty) * tr[1] + (1 - tx) * ty * bl[1] + tx * ty * br[1]
+          );
+          const bb = Math.round(
+            (1 - tx) * (1 - ty) * tl[2] + tx * (1 - ty) * tr[2] + (1 - tx) * ty * bl[2] + tx * ty * br[2]
+          );
+          ctx.fillStyle = `rgb(${rr},${gg},${bb})`;
+          ctx.fillRect(cx0 + ix * cw, cy0 + iy * cw, cw + 0.8, cw + 0.8);
+        }
+      }
+      // Subtle 10×10 gridlines
+      ctx.strokeStyle = 'rgba(17,24,39,0.14)';
+      ctx.lineWidth = 0.8;
+      for (let i = 1; i < 10; i++) {
+        const p = (cs * i) / 10;
+        ctx.beginPath();
+        ctx.moveTo(cx0 + p, cy0);
+        ctx.lineTo(cx0 + p, cy0 + cs);
+        ctx.moveTo(cx0, cy0 + p);
+        ctx.lineTo(cx0 + cs, cy0 + p);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Center axes + frame
+      ctx.strokeStyle = 'rgba(17,24,39,0.58)';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(cx0 + cs / 2, cy0);
+      ctx.lineTo(cx0 + cs / 2, cy0 + cs);
+      ctx.moveTo(cx0, cy0 + cs / 2);
+      ctx.lineTo(cx0 + cs, cy0 + cs / 2);
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+      ctx.lineWidth = 1.2;
+      drawRoundedRect(ctx, cx0, cy0, cs, cs, 10);
+      ctx.stroke();
+
+      // Crisp white outer labels
+      ctx.fillStyle = '#E5E7EB';
+      ctx.font = `700 10.5px ${SOFT_SANS}`;
+      ctx.textAlign = 'center';
+      ctx.fillText(isIt ? 'AUTORITÀ' : 'AUTHORITY', cx0 + cs / 2, cy0 - 10);
+      ctx.fillText(isIt ? 'LIBERTÀ' : 'LIBERTY', cx0 + cs / 2, cy0 + cs + 18);
+      ctx.save();
+      ctx.translate(cx0 - 12, cy0 + cs / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.fillText(isIt ? 'SINISTRA' : 'LEFT', 0, 0);
+      ctx.restore();
+      ctx.save();
+      ctx.translate(cx0 + cs + 14, cy0 + cs / 2);
+      ctx.rotate(Math.PI / 2);
+      ctx.fillText(isIt ? 'DESTRA' : 'RIGHT', 0, 0);
+      ctx.restore();
+      ctx.textAlign = 'left';
+
+      // Dark rounded square marker with white ×
+      const mx = cx0 + ((compass.x + 100) / 200) * cs;
+      const my = cy0 + ((compass.y + 100) / 200) * cs;
+      ctx.fillStyle = '#111827';
+      drawRoundedRect(ctx, mx - 11, my - 11, 22, 22, 5);
+      ctx.fill();
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 2;
+      drawRoundedRect(ctx, mx - 11, my - 11, 22, 22, 5);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(mx - 4.5, my - 4.5);
+      ctx.lineTo(mx + 4.5, my + 4.5);
+      ctx.moveTo(mx + 4.5, my - 4.5);
+      ctx.lineTo(mx - 4.5, my + 4.5);
+      ctx.stroke();
+
+      // Footer (y=1234..1326) with real scannable QR code
+      ctx.fillStyle = '#C5CCD4';
+      ctx.font = `600 13px ${SOFT_SANS}`;
+      ctx.textAlign = 'left';
+      ctx.fillText(isIt ? 'SCOPRI IL TUO PROFILO' : 'DISCOVER YOUR PROFILE', 46, 1274);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = `700 16px ${SOFT_SANS}`;
+      ctx.fillText('LEXP-HUB.GITHUB.IO/OPENAXES ↗', 46, 1300);
+
+      const qrBoxSize = 86;
+      const qrX = W - 46 - qrBoxSize;
+      const qrY = 1236;
+      ctx.fillStyle = '#FFFFFF';
+      drawRoundedRect(ctx, qrX, qrY, qrBoxSize, qrBoxSize, 10);
+      ctx.fill();
+
+      const qrMatrix = encodeQrVersion3L('https://lexp-hub.github.io/openaxes');
+      const qrPad = 6;
+      const qrCell = (qrBoxSize - qrPad * 2) / qrMatrix.length;
+      ctx.fillStyle = '#111827';
+      qrMatrix.forEach((row, r) => {
+        row.forEach((dark, c) => {
+          if (dark) {
+            ctx.fillRect(
+              qrX + qrPad + c * qrCell,
+              qrY + qrPad + r * qrCell,
+              qrCell + 0.15,
+              qrCell + 0.15
+            );
+          }
+        });
+      });
+
+      setReady(true);
+    };
+
     const ids = Array.from(
       new Set([
         top.anchor.anchor_id,
+        ...rankedAnchors.slice(1, 4).map((m) => m.anchor.anchor_id),
         ...leaders.map((l) => l.anchor.anchor_id),
         ...cabinet.map((c) => c.anchor.anchor_id),
         ...(opposites.anchor ? [opposites.anchor.anchor.anchor_id] : []),
@@ -1141,7 +1607,8 @@ export function ShareResultCard({
     let remaining = ids.length;
     const finish = () => {
       if (format === 'horizontal') renderHorizontal(loaded);
-      else renderVertical(loaded);
+      else if (format === 'vertical') renderVertical(loaded);
+      else renderCompact(loaded);
     };
 
     if (remaining === 0) {
@@ -1199,7 +1666,7 @@ export function ShareResultCard({
         ref={canvasRef}
         style={{
           width: '100%',
-          maxWidth: format === 'vertical' ? '520px' : '100%',
+          maxWidth: format === 'compact' ? '480px' : format === 'vertical' ? '520px' : '100%',
           height: 'auto',
           borderRadius: '16px',
           boxShadow: '0 24px 60px rgba(47, 50, 47, 0.18)',
@@ -1260,6 +1727,20 @@ export function ShareResultCard({
           </button>
           <button
             type="button"
+            className="oa-btn"
+            onClick={() => setFormat('compact')}
+            style={{
+              padding: '7px 14px',
+              fontSize: '12.5px',
+              background: format === 'compact' ? '#1D4B3B' : 'transparent',
+              color: format === 'compact' ? '#FFFFFF' : '#1F2937',
+              borderColor: format === 'compact' ? '#1D4B3B' : 'var(--hair-strong)',
+            }}
+          >
+            {locale === 'it' ? 'Poster Compatto (900×1350)' : 'Compact Card (900×1350)'}
+          </button>
+          <button
+            type="button"
             className="oa-btn oa-btn-primary"
             disabled={!ready}
             onClick={handleDownloadPng}
@@ -1274,7 +1755,7 @@ export function ShareResultCard({
           ref={canvasRef}
           style={{
             width: '100%',
-            maxWidth: format === 'vertical' ? '640px' : '100%',
+            maxWidth: format === 'compact' ? '480px' : format === 'vertical' ? '640px' : '100%',
             height: 'auto',
             borderRadius: '14px',
             boxShadow: '0 20px 44px rgba(47, 50, 47, 0.16)',

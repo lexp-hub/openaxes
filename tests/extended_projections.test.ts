@@ -22,6 +22,7 @@ import {
   hasExplicitFlagSpec,
   renderFlagSvgString,
 } from '../src/engine/flags/flagRenderer';
+import { encodeQrVersion3L } from '../src/engine/qr/encodeQr';
 import { getQuestionsForLengthMode, scoreCatalogTest } from '../src/engine/catalog/runner';
 import type { CatalogLengthMode, CatalogTestDef } from '../src/engine/catalog/types';
 import {
@@ -461,5 +462,39 @@ describe('Vexillological flag renderer', () => {
     expect(svg).toContain('<svg width="28" height="18" viewBox="0 0 30 20"');
     expect(svg).toContain('#009246');
     expect(svg).toContain('#CE2B37');
+  });
+});
+
+describe('QR Version 3-L encoder', () => {
+  it('encodes the OpenAxes URL into a valid 29×29 matrix with intact finders and timing', () => {
+    const m = encodeQrVersion3L('https://lexp-hub.github.io/openaxes');
+    expect(m).toHaveLength(29);
+    for (const row of m) expect(row).toHaveLength(29);
+
+    const checkFinder = (top: number, left: number) => {
+      for (let dr = 0; dr < 7; dr++) {
+        for (let dc = 0; dc < 7; dc++) {
+          const expected =
+            dr === 0 ||
+            dr === 6 ||
+            dc === 0 ||
+            dc === 6 ||
+            (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4);
+          expect(m[top + dr]![left + dc]).toBe(expected);
+        }
+      }
+    };
+    checkFinder(0, 0);
+    checkFinder(0, 22);
+    checkFinder(22, 0);
+
+    // Timing patterns (row 6 and col 6, indices 8..20)
+    for (let i = 8; i <= 20; i++) {
+      expect(m[6]![i]).toBe(i % 2 === 0);
+      expect(m[i]![6]).toBe(i % 2 === 0);
+    }
+
+    // Dark module (row 21, col 8)
+    expect(m[21]![8]).toBe(true);
   });
 });
