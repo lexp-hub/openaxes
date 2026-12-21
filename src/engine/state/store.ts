@@ -49,11 +49,24 @@ interface SerializedCheckpoint {
   currentNodeId?: string;
   visitedNodeIds: string[];
   branchQueue: string[];
+  deferredNodeIds?: string[];
   responses: ResponseRecord[];
   recalibrationEvents: RecalibrationEvent[];
   appliedRuleIds: string[];
   conflictOverrides?: Record<string, 'A' | 'neutral' | 'B'>;
   updatedAt: number;
+}
+
+interface HistorySnapshot {
+  positions: number[];
+  doubt: number[];
+  currentNodeId: string | undefined;
+  visitedNodeIds: string[];
+  branchQueue: string[];
+  deferredNodeIds: string[];
+  responses: ResponseRecord[];
+  recalibrationEvents: RecalibrationEvent[];
+  appliedRuleIds: string[];
 }
 
 function saveCheckpoint(payload: SerializedCheckpoint): void {
@@ -115,6 +128,8 @@ export interface OpenAxesState {
   currentNodeId: string | undefined;
   visitedNodeIds: string[];
   branchQueue: string[];
+  deferredNodeIds: string[];
+  historyStack: HistorySnapshot[];
   responses: ResponseRecord[];
   recalibrationEvents: RecalibrationEvent[];
   appliedRuleIds: string[];
@@ -126,6 +141,12 @@ export interface OpenAxesState {
   startSession: (mode: TestMode) => void;
   /** Records a choice, updates dual-state vectors, advances the DAG, and saves a checkpoint. */
   submitChoice: (choiceId: string) => void;
+  /** Sends the current card to the back of the deck to be revisited after all other cards. */
+  deferCurrentNode: () => void;
+  /** Reverts to the previous card and state before the last answer. */
+  undoLastChoice: () => void;
+  /** Completes the evaluation early using the responses collected so far (min 12). */
+  finishEarly: () => void;
   /** Sets or clears a user override on a modern, historical, or personal conflict dilemma. */
   setConflictOverride: (id: string, side: 'A' | 'neutral' | 'B' | null) => void;
   /** Resets the active session and clears local checkpoint storage. */
@@ -149,6 +170,8 @@ export const useOpenAxesStore = create<OpenAxesState>((set, get) => ({
   currentNodeId: undefined,
   visitedNodeIds: [],
   branchQueue: [],
+  deferredNodeIds: [],
+  historyStack: [],
   responses: [],
   recalibrationEvents: [],
   appliedRuleIds: [],
@@ -182,6 +205,7 @@ export const useOpenAxesStore = create<OpenAxesState>((set, get) => ({
       currentNodeId: nextNodeId,
       visitedNodeIds: [],
       branchQueue: [],
+      deferredNodeIds: [],
       responses: [],
       recalibrationEvents: [],
       appliedRuleIds: [],
@@ -198,6 +222,8 @@ export const useOpenAxesStore = create<OpenAxesState>((set, get) => ({
       currentNodeId: nextNodeId,
       visitedNodeIds: [],
       branchQueue: [],
+      deferredNodeIds: [],
+      historyStack: [],
       responses: [],
       recalibrationEvents: [],
       appliedRuleIds: [],
@@ -220,6 +246,19 @@ export const useOpenAxesStore = create<OpenAxesState>((set, get) => ({
 
     const config = MODE_CONFIGS[state.mode];
 
+    // Save snapshot so user can step back / undo effortlessly.
+    const snapshot: HistorySnapshot = {
+      positions: Array.from(state.positions),
+      doubt: Array.from(state.doubt),
+      currentNodeId: state.currentNodeId,
+      visitedNodeIds: [...state.visitedNodeIds],
+      branchQueue: [...state.branchQueue],
+      deferredNodeIds: [...state.deferredNodeIds],
+      responses: [...state.responses],
+      recalibrationEvents: [...state.recalibrationEvents],
+      appliedRuleIds: [...state.appliedRuleIds],
+    };
+
     // 1. Update dual-state vectors (position & epistemic doubt)
     let nextPositions = updatePositionVector(
       state.positions,
@@ -236,6 +275,10 @@ export const useOpenAxesStore = create<OpenAxesState>((set, get) => ({
     // 2. Branch to the premise's target node if present
     const nextVisited = new Set(state.visitedNodeIds);
     nextVisited.add(currentNode.node_id);
+
+    // Remove the answered card from deferred queue if it was being revisited.
+    const nextDeferred = state.deferredNodeIds.filter((id) => id !== currentNode.node_id);
+    const deferredSet = new Set(nextDeferred);
 
     const nextBranchQueue = [...state.branchQueue];
     if (choice.next_node_id && !nextVisited.has(choice.next_node_id)) {
@@ -258,14 +301,22 @@ export const useOpenAxesStore = create<OpenAxesState>((set, get) => ({
       },
     ];
 
-    // 3. Determine next node
-    const { nextNodeId, remainingBranchQueue } = selectNextNodeId(
+    // 3. Determine next non-deferred node; once exhausted, pop deferred cards FIFO
+    let { nextNodeId, remainingBranchQueue } = selectNextNodeId(
       state.dag,
       nextVisited,
       nextBranchQueue,
       config.maxDepth,
-      config.targetNodes
+      config.targetNodes,
+      deferredSet
     );
+    if (
+      nextNodeId === undefined &&
+      nextVisited.size < config.targetNodes &&
+      nextDeferred.length > 0
+    ) {
+      nextNodeId = nextDeferred.shift();
+    }
     const isCompleted = nextNodeId === undefined;
 
     // 4. Retroactive recalibration pass (active in all 3 modes)
@@ -306,6 +357,7 @@ export const useOpenAxesStore = create<OpenAxesState>((set, get) => ({
       currentNodeId: nextNodeId,
       visitedNodeIds: nextVisitedArr,
       branchQueue: remainingBranchQueue,
+      deferredNodeIds: nextDeferred,
       responses: nextResponses,
       recalibrationEvents: nextRecalEvents,
       appliedRuleIds: nextAppliedArr,
@@ -319,11 +371,138 @@ export const useOpenAxesStore = create<OpenAxesState>((set, get) => ({
       currentNodeId: nextNodeId,
       visitedNodeIds: nextVisitedArr,
       branchQueue: remainingBranchQueue,
+      deferredNodeIds: nextDeferred,
+      historyStack: [...state.historyStack, snapshot],
       responses: nextResponses,
       recalibrationEvents: nextRecalEvents,
       appliedRuleIds: nextAppliedArr,
       status: nextStatus,
       lastTransitionMs: Math.max(0, t1 - t0),
+    });
+  },
+
+  deferCurrentNode: () => {
+    const state = get();
+    if (state.status !== 'in_progress' || !state.currentNodeId) return;
+
+    const config = MODE_CONFIGS[state.mode];
+    const currentId = state.currentNodeId;
+    const visitedSet = new Set(state.visitedNodeIds);
+
+    // Move current card to the back of the deferred deck (deduplicated).
+    const nextDeferred = [
+      ...state.deferredNodeIds.filter((id) => id !== currentId),
+      currentId,
+    ];
+    const deferredSet = new Set(nextDeferred);
+
+    let { nextNodeId, remainingBranchQueue } = selectNextNodeId(
+      state.dag,
+      visitedSet,
+      state.branchQueue,
+      config.maxDepth,
+      config.targetNodes,
+      deferredSet
+    );
+
+    if (nextNodeId === undefined) {
+      // Only deferred cards remain: cycle FIFO so the oldest deferred card comes forward.
+      nextNodeId = nextDeferred.shift();
+      // If only 1 card remains total, keep it in place cleanly without adding it back.
+      if (nextNodeId === currentId && nextDeferred.length === 0) {
+        return;
+      }
+    }
+
+    saveCheckpoint({
+      version: 1,
+      mode: state.mode,
+      status: state.status,
+      positions: Array.from(state.positions),
+      doubt: Array.from(state.doubt),
+      currentNodeId: nextNodeId,
+      visitedNodeIds: state.visitedNodeIds,
+      branchQueue: remainingBranchQueue,
+      deferredNodeIds: nextDeferred,
+      responses: state.responses,
+      recalibrationEvents: state.recalibrationEvents,
+      appliedRuleIds: state.appliedRuleIds,
+      conflictOverrides: state.conflictOverrides,
+      updatedAt: Date.now(),
+    });
+
+    set({
+      currentNodeId: nextNodeId,
+      branchQueue: remainingBranchQueue,
+      deferredNodeIds: nextDeferred,
+    });
+  },
+
+  undoLastChoice: () => {
+    const state = get();
+    if (state.historyStack.length === 0) return;
+
+    const nextHistory = [...state.historyStack];
+    const prev = nextHistory.pop()!;
+
+    saveCheckpoint({
+      version: 1,
+      mode: state.mode,
+      status: 'in_progress',
+      positions: prev.positions,
+      doubt: prev.doubt,
+      currentNodeId: prev.currentNodeId,
+      visitedNodeIds: prev.visitedNodeIds,
+      branchQueue: prev.branchQueue,
+      deferredNodeIds: prev.deferredNodeIds,
+      responses: prev.responses,
+      recalibrationEvents: prev.recalibrationEvents,
+      appliedRuleIds: prev.appliedRuleIds,
+      conflictOverrides: state.conflictOverrides,
+      updatedAt: Date.now(),
+    });
+
+    set({
+      status: 'in_progress',
+      positions: new Float64Array(prev.positions),
+      doubt: new Float64Array(prev.doubt),
+      currentNodeId: prev.currentNodeId,
+      visitedNodeIds: prev.visitedNodeIds,
+      branchQueue: prev.branchQueue,
+      deferredNodeIds: prev.deferredNodeIds,
+      historyStack: nextHistory,
+      responses: prev.responses,
+      recalibrationEvents: prev.recalibrationEvents,
+      appliedRuleIds: prev.appliedRuleIds,
+    });
+  },
+
+  finishEarly: () => {
+    const state = get();
+    if (state.status !== 'in_progress' || state.responses.length < 12) return;
+
+    saveCheckpoint({
+      version: 1,
+      mode: state.mode,
+      status: 'completed',
+      positions: Array.from(state.positions),
+      doubt: Array.from(state.doubt),
+      currentNodeId: undefined,
+      visitedNodeIds: state.visitedNodeIds,
+      branchQueue: [],
+      deferredNodeIds: [],
+      responses: state.responses,
+      recalibrationEvents: state.recalibrationEvents,
+      appliedRuleIds: state.appliedRuleIds,
+      conflictOverrides: state.conflictOverrides,
+      updatedAt: Date.now(),
+    });
+
+    set({
+      status: 'completed',
+      currentNodeId: undefined,
+      branchQueue: [],
+      deferredNodeIds: [],
     });
   },
 
@@ -338,6 +517,8 @@ export const useOpenAxesStore = create<OpenAxesState>((set, get) => ({
       currentNodeId: undefined,
       visitedNodeIds: [],
       branchQueue: [],
+      deferredNodeIds: [],
+      historyStack: [],
       responses: [],
       recalibrationEvents: [],
       appliedRuleIds: [],
@@ -366,6 +547,7 @@ export const useOpenAxesStore = create<OpenAxesState>((set, get) => ({
         currentNodeId: state.currentNodeId,
         visitedNodeIds: state.visitedNodeIds,
         branchQueue: state.branchQueue,
+        deferredNodeIds: state.deferredNodeIds,
         responses: state.responses,
         recalibrationEvents: state.recalibrationEvents,
         appliedRuleIds: state.appliedRuleIds,
@@ -399,6 +581,8 @@ export const useOpenAxesStore = create<OpenAxesState>((set, get) => ({
       currentNodeId: saved.currentNodeId,
       visitedNodeIds: saved.visitedNodeIds,
       branchQueue: saved.branchQueue,
+      deferredNodeIds: saved.deferredNodeIds ?? [],
+      historyStack: [],
       responses: saved.responses,
       recalibrationEvents: saved.recalibrationEvents,
       appliedRuleIds: saved.appliedRuleIds,

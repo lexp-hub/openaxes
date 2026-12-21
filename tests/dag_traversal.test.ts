@@ -3,7 +3,9 @@ import bodhiNodes from '@/data/nodes/bodhi.json';
 import irminsulNodes from '@/data/nodes/irminsul.json';
 import yggdrasilNodes from '@/data/nodes/yggdrasil.json';
 import recalibrationsData from '@/data/rules/recalibrations.json';
+import { findGlossaryTerms } from '@/data/glossary/terms';
 import nodesItData from '@/i18n/nodes_it.json';
+import { useOpenAxesStore } from '@/engine/state/store';
 import {
   MODE_CONFIGS,
   buildDagIndex,
@@ -152,5 +154,88 @@ describe('DAG Traversal & Premise Dataset Integrity', () => {
     );
     expect(nextNodeId).toBeDefined();
     expect(bodhiDag.nodeMap.get(nextNodeId!)?.category).not.toBe('Sovereignty');
+  });
+
+  it('skips deferred nodes while non-deferred nodes remain', () => {
+    const bodhi = bodhiNodes as QuestionNode[];
+    const bodhiDag = buildDagIndex(bodhi, MODE_CONFIGS.bodhi.maxDepth);
+
+    const { nextNodeId } = selectNextNodeId(
+      bodhiDag,
+      new Set<string>(),
+      ['ECO_ROOT_002'],
+      MODE_CONFIGS.bodhi.maxDepth,
+      MODE_CONFIGS.bodhi.targetNodes,
+      new Set<string>(['SOV_ROOT_001', 'ECO_ROOT_002'])
+    );
+    expect(nextNodeId).toBeDefined();
+    expect(nextNodeId).not.toBe('SOV_ROOT_001');
+    expect(nextNodeId).not.toBe('ECO_ROOT_002');
+  });
+
+  it('defers cards to the back of the deck, revisits them at the end, and undoes cleanly', () => {
+    const store = useOpenAxesStore.getState();
+    store.startSession('bodhi');
+
+    const firstId = useOpenAxesStore.getState().currentNodeId!;
+    expect(firstId).toBeDefined();
+
+    // Defer the first card -> moves to deferredNodeIds and picks a different card
+    useOpenAxesStore.getState().deferCurrentNode();
+    const afterDefer = useOpenAxesStore.getState();
+    expect(afterDefer.deferredNodeIds).toContain(firstId);
+    expect(afterDefer.currentNodeId).not.toBe(firstId);
+
+    // Answer the next card, then undo -> restores exact state right before answering
+    const secondId = afterDefer.currentNodeId!;
+    const secondNode = afterDefer.dag.nodeMap.get(secondId)!;
+    const prePositions = Array.from(afterDefer.positions);
+    useOpenAxesStore.getState().submitChoice(secondNode.choices[0]!.choice_id);
+    expect(useOpenAxesStore.getState().visitedNodeIds).toContain(secondId);
+
+    useOpenAxesStore.getState().undoLastChoice();
+    const afterUndo = useOpenAxesStore.getState();
+    expect(afterUndo.currentNodeId).toBe(secondId);
+    expect(afterUndo.visitedNodeIds).not.toContain(secondId);
+    expect(Array.from(afterUndo.positions)).toEqual(prePositions);
+    expect(afterUndo.deferredNodeIds).toContain(firstId);
+
+    // Answer all remaining non-deferred cards -> deferred card must return at the end
+    let guard = 0;
+    while (guard < 40) {
+      guard += 1;
+      const st = useOpenAxesStore.getState();
+      if (st.status === 'completed' || !st.currentNodeId) break;
+      if (st.currentNodeId === firstId) break;
+      const node = st.dag.nodeMap.get(st.currentNodeId)!;
+      st.submitChoice(node.choices[0]!.choice_id);
+    }
+    const revisited = useOpenAxesStore.getState();
+    expect(revisited.currentNodeId).toBe(firstId);
+    expect(revisited.visitedNodeIds.length).toBe(29);
+
+    // Answer the deferred card -> session completes cleanly at 30/30
+    const firstNode = revisited.dag.nodeMap.get(firstId)!;
+    revisited.submitChoice(firstNode.choices[0]!.choice_id);
+    expect(useOpenAxesStore.getState().status).toBe('completed');
+    expect(useOpenAxesStore.getState().visitedNodeIds.length).toBe(30);
+  });
+
+  it('matches bilingual plain-language glossary terms cleanly', () => {
+    const itMatches = findGlossaryTerms(
+      'Preferisci il mutualismo o la decrescita con giustizia riparativa?',
+      'it'
+    );
+    expect(itMatches.map((m) => m.entry.id)).toEqual([
+      'mutualism',
+      'degrowth',
+      'restorative_justice',
+    ]);
+
+    const enMatches = findGlossaryTerms(
+      'Should sortition replace career parliaments under federalism?',
+      'en'
+    );
+    expect(enMatches.map((m) => m.entry.id)).toEqual(['sortition', 'federalism']);
   });
 });

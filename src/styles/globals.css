@@ -379,3 +379,60 @@ button {
 .oa-faq-item summary::-webkit-details-marker {
   display: none;
 }
+
+/* Tactile card-deck wrapper & defer/enter animations */
+@keyframes oa-card-defer-anim {
+  0% {
+    opacity: 1;
+    transform: translateX(0) rotate(0deg) scale(1);
+  }
+  55% {
+    opacity: 0.55;
+    transform: translateX(34px) rotate(2.5deg) scale(0.97);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(52px) rotate(4deg) scale(0.92);
+  }
+}
+
+.oa-deck-wrap {
+  position: relative;
+  padding-bottom: 14px;
+}
+
+.oa-deck-peek {
+  position: absolute;
+  border-radius: 20px;
+  pointer-events: none;
+  border: 1px solid rgba(47, 50, 47, 0.14);
+  background: #edf0eb;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.oa-deck-peek-1 {
+  inset: 8px 10px 6px 10px;
+  z-index: 1;
+  background: #f4f6f3;
+}
+
+.oa-deck-peek-2 {
+  inset: 16px 22px 0 22px;
+  z-index: 0;
+  background: #e7ebe5;
+}
+
+.oa-deck-front {
+  position: relative;
+  z-index: 2;
+}
+
+.oa-card-deferring {
+  animation: oa-card-defer-anim 0.2s ease forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oa-card-deferring {
+    animation: none;
+  }
+}

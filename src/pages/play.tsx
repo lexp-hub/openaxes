@@ -1,8 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
+import { ArrowLeft, Clock, RotateCcw } from 'lucide-react';
 import { Shell } from '@/components/layout/Shell';
+import { GlossaryText, GlossaryTooltip } from '@/components/questionnaire/GlossaryText';
 import catalogData from '@/data/catalog/tests.json';
+import type { GlossaryEntry } from '@/data/glossary/terms';
 import { saveArchiveTestResult } from '@/engine/catalog/history';
 import { getQuestionsForLengthMode, scoreCatalogTest } from '@/engine/catalog/runner';
 import type { CatalogLengthMode, CatalogTestDef } from '@/engine/catalog/types';
@@ -34,21 +37,40 @@ export default function PlayCatalogTestPage() {
   const test = STANDALONE_TESTS.find((t) => t.id === testId);
 
   const [lengthMode, setLengthMode] = useState<CatalogLengthMode>(queryMode);
-  const [step, setStep] = useState(0);
+  const [deckQueue, setDeckQueue] = useState<string[]>([]);
+  const [deferredIds, setDeferredIds] = useState<string[]>([]);
+  const [answeredOrder, setAnsweredOrder] = useState<string[]>([]);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [completed, setCompleted] = useState(false);
-
-  useEffect(() => {
-    setLengthMode(queryMode);
-    setStep(0);
-    setAnswers({});
-    setCompleted(false);
-  }, [testId, queryMode]);
+  const [activeTerm, setActiveTerm] = useState<GlossaryEntry | null>(null);
+  const [largeText, setLargeText] = useState(false);
+  const [isDeferring, setIsDeferring] = useState(false);
 
   const activeQuestions = useMemo(
     () => (test ? getQuestionsForLengthMode(test, lengthMode) : []),
     [test, lengthMode]
   );
+
+  const questionMap = useMemo(
+    () => new Map(activeQuestions.map((q) => [q.id, q])),
+    [activeQuestions]
+  );
+
+  // Sync mode when URL query changes
+  useEffect(() => {
+    setLengthMode(queryMode);
+  }, [testId, queryMode]);
+
+  // Reset the card deck cleanly whenever test or lengthMode changes
+  useEffect(() => {
+    setDeckQueue(activeQuestions.map((q) => q.id));
+    setDeferredIds([]);
+    setAnsweredOrder([]);
+    setAnswers({});
+    setCompleted(false);
+    setActiveTerm(null);
+    setIsDeferring(false);
+  }, [testId, lengthMode, activeQuestions]);
 
   if (!router.isReady) {
     return (
@@ -83,21 +105,30 @@ export default function PlayCatalogTestPage() {
   const handleSwitchMode = (nextMode: CatalogLengthMode) => {
     if (nextMode === lengthMode) return;
     setLengthMode(nextMode);
-    setStep(0);
-    setAnswers({});
-    setCompleted(false);
   };
 
-  const currentQuestion = activeQuestions[step];
-  const progressPct = completed
-    ? 100
-    : Math.round(((step + 1) / Math.max(1, activeQuestions.length)) * 100);
+  const currentQuestionId = deckQueue[0];
+  const currentQuestion = currentQuestionId ? questionMap.get(currentQuestionId) : undefined;
+  const totalCount = Math.max(1, activeQuestions.length);
+  const answeredCount = answeredOrder.length;
+  const progressPct = completed ? 100 : Math.round((answeredCount / totalCount) * 100);
+  const estMinutes = Math.ceil((Math.max(0, deckQueue.length) * 10) / 60);
+  const isCurrentDeferred = Boolean(currentQuestionId && deferredIds.includes(currentQuestionId));
 
   const handleSelect = (choiceId: string) => {
-    if (!currentQuestion) return;
+    if (!currentQuestion || isDeferring) return;
     const nextAnswers = { ...answers, [currentQuestion.id]: choiceId };
+    const nextQueue = deckQueue.slice(1);
+    const nextAnswered = [...answeredOrder, currentQuestion.id];
+    const nextDeferred = deferredIds.filter((id) => id !== currentQuestion.id);
+
     setAnswers(nextAnswers);
-    if (step + 1 >= activeQuestions.length) {
+    setDeckQueue(nextQueue);
+    setAnsweredOrder(nextAnswered);
+    setDeferredIds(nextDeferred);
+    setActiveTerm(null);
+
+    if (nextQueue.length === 0) {
       const scored = scoreCatalogTest(test, nextAnswers, activeQuestions);
       const top = scored.rankedArchetypes[0];
       if (top) {
@@ -131,24 +162,37 @@ export default function PlayCatalogTestPage() {
         });
       }
       setCompleted(true);
-    } else {
-      setStep(step + 1);
     }
+  };
+
+  const handleDefer = () => {
+    if (!currentQuestionId || deckQueue.length <= 1 || isDeferring) return;
+    setIsDeferring(true);
+    setActiveTerm(null);
+    setTimeout(() => {
+      setDeckQueue((prev) => (prev.length <= 1 ? prev : [...prev.slice(1), prev[0]!]));
+      setDeferredIds((prev) => (prev.includes(currentQuestionId) ? prev : [...prev, currentQuestionId]));
+      setIsDeferring(false);
+    }, 180);
   };
 
   const handleBack = () => {
-    if (completed) {
-      setCompleted(false);
-      setStep(Math.max(0, activeQuestions.length - 1));
-    } else if (step > 0) {
-      setStep(step - 1);
-    }
+    if (answeredOrder.length === 0) return;
+    const prevId = answeredOrder[answeredOrder.length - 1]!;
+    setAnsweredOrder((prev) => prev.slice(0, -1));
+    setDeckQueue((prev) => [prevId, ...prev.filter((id) => id !== prevId)]);
+    setCompleted(false);
+    setActiveTerm(null);
   };
 
   const handleRestart = () => {
+    setDeckQueue(activeQuestions.map((q) => q.id));
+    setDeferredIds([]);
+    setAnsweredOrder([]);
     setAnswers({});
-    setStep(0);
     setCompleted(false);
+    setActiveTerm(null);
+    setIsDeferring(false);
   };
 
   const result = completed ? scoreCatalogTest(test, answers, activeQuestions) : null;
@@ -268,9 +312,10 @@ export default function PlayCatalogTestPage() {
           </div>
 
           <div style={{ display: 'flex', gap: '8px' }}>
-            {(step > 0 || completed) && (
-              <button type="button" className="oa-btn oa-btn-secondary" onClick={handleBack} style={{ padding: '7px 14px', fontSize: '13px' }}>
-                ← {isIt ? 'Indietro' : 'Back'}
+            {answeredOrder.length > 0 && (
+              <button type="button" className="oa-btn oa-btn-secondary" onClick={handleBack} style={{ padding: '7px 14px', fontSize: '13px', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                <ArrowLeft size={14} aria-hidden="true" />
+                {isIt ? 'Indietro' : 'Back'}
               </button>
             )}
             <button type="button" className="oa-btn oa-btn-secondary" onClick={handleRestart} style={{ padding: '7px 14px', fontSize: '13px' }}>
@@ -313,57 +358,161 @@ export default function PlayCatalogTestPage() {
         </div>
 
         {!completed && currentQuestion && (
-          <section
-            className="oa-card"
-            style={{ background: '#FFFFFF', border: '1px solid #D4DAD1', display: 'flex', flexDirection: 'column', gap: '1rem' }}
-          >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span className="oa-mono" style={{ fontSize: '0.74rem', fontWeight: 700, color: test.accent }}>
-                {LENGTH_META[lengthMode].label.toUpperCase()} ·{' '}
-                {isIt
-                  ? `DOMANDA ${step + 1} DI ${activeQuestions.length}`
-                  : `QUESTION ${step + 1} OF ${activeQuestions.length}`}
-              </span>
-              <span className="oa-mono" style={{ fontSize: '0.72rem', color: '#6B7280' }}>
-                {progressPct}%
-              </span>
-            </div>
+          <div className="oa-deck-wrap">
+            {deckQueue.length > 2 && <div className="oa-deck-peek oa-deck-peek-2" aria-hidden="true" />}
+            {deckQueue.length > 1 && <div className="oa-deck-peek oa-deck-peek-1" aria-hidden="true" />}
 
-            <h2 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(22px, 3vw, 29px)', lineHeight: 1.25, color: '#111827' }}>
-              {isIt ? currentQuestion.prompt_it : currentQuestion.prompt_en}
-            </h2>
-
-            <p style={{ margin: 0, fontSize: '0.94rem', color: '#4B5563' }}>
-              {isIt ? currentQuestion.context_it : currentQuestion.context_en}
-            </p>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '4px' }}>
-              {currentQuestion.choices.map((ch) => (
-                <button
-                  key={ch.id}
-                  type="button"
-                  onClick={() => handleSelect(ch.id)}
-                  className="oa-card-hover"
-                  style={{
-                    textAlign: 'left',
-                    padding: '1rem 1.15rem',
-                    borderRadius: '14px',
-                    background: answers[currentQuestion.id] === ch.id ? '#ECFDF5' : '#F6F7F5',
-                    border: answers[currentQuestion.id] === ch.id ? `2px solid ${test.accent}` : '1.5px solid #CFD5CC',
-                    color: '#111827',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '4px',
-                  }}
-                >
-                  <strong style={{ fontSize: '1rem' }}>{isIt ? ch.label_it : ch.label_en}</strong>
-                  <span style={{ fontSize: '0.88rem', color: '#4B5563', lineHeight: 1.45 }}>
-                    {isIt ? ch.reasoning_it : ch.reasoning_en}
+            <section
+              key={currentQuestion.id}
+              className={`oa-card oa-deck-front${isDeferring ? ' oa-card-deferring' : ''}`}
+              style={{
+                background: '#FFFFFF',
+                border: isCurrentDeferred ? '1.5px solid #D97706' : '1px solid #D4DAD1',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '0.95rem',
+              }}
+            >
+              <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px' }}>
+                  <span className="oa-mono" style={{ fontSize: '0.74rem', fontWeight: 700, color: test.accent }}>
+                    {LENGTH_META[lengthMode].label.toUpperCase()} ·{' '}
+                    {isIt ? `${answeredCount} / ${totalCount}` : `${answeredCount} / ${totalCount}`}
                   </span>
-                </button>
-              ))}
-            </div>
-          </section>
+                  {deferredIds.length > 0 && (
+                    <span
+                      className="oa-pill"
+                      style={{ background: '#FEF3C7', borderColor: '#F59E0B', color: '#92400E', fontWeight: 700 }}
+                    >
+                      {deferredIds.length} {isIt ? 'rimandate' : 'deferred'}
+                    </span>
+                  )}
+                </div>
+
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '0.74rem', color: '#6B7280' }}>
+                    <Clock size={12} aria-hidden="true" />
+                    {deckQueue.length <= 3 ? '< 1 min' : `~${estMinutes} min`}
+                  </span>
+                  <button
+                    type="button"
+                    className="oa-btn oa-btn-secondary"
+                    style={{ padding: '0.26rem 0.62rem', fontSize: '0.74rem', fontWeight: largeText ? 700 : 500 }}
+                    onClick={() => setLargeText((v) => !v)}
+                  >
+                    {largeText ? 'A−' : 'A+'}
+                  </button>
+                </div>
+              </div>
+
+              <h2
+                className="oa-serif"
+                style={{
+                  margin: 0,
+                  fontSize: largeText ? 'clamp(24px, 3.2vw, 31px)' : 'clamp(21px, 2.8vw, 27px)',
+                  lineHeight: 1.25,
+                  color: '#111827',
+                }}
+              >
+                <GlossaryText
+                  text={isIt ? currentQuestion.prompt_it : currentQuestion.prompt_en}
+                  locale={locale}
+                  onSelectTerm={setActiveTerm}
+                />
+              </h2>
+
+              <p style={{ margin: 0, fontSize: largeText ? '1rem' : '0.92rem', color: '#4B5563', lineHeight: 1.48 }}>
+                <GlossaryText
+                  text={isIt ? currentQuestion.context_it : currentQuestion.context_en}
+                  locale={locale}
+                  onSelectTerm={setActiveTerm}
+                />
+              </p>
+
+              {activeTerm && (
+                <GlossaryTooltip entry={activeTerm} locale={locale} onClose={() => setActiveTerm(null)} />
+              )}
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '2px' }}>
+                {currentQuestion.choices.map((ch) => (
+                  <button
+                    key={ch.id}
+                    type="button"
+                    onClick={() => handleSelect(ch.id)}
+                    className="oa-card-hover"
+                    style={{
+                      textAlign: 'left',
+                      padding: '1rem 1.15rem',
+                      borderRadius: '14px',
+                      background: answers[currentQuestion.id] === ch.id ? '#ECFDF5' : '#F6F7F5',
+                      border: answers[currentQuestion.id] === ch.id ? `2px solid ${test.accent}` : '1.5px solid #CFD5CC',
+                      color: '#111827',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '4px',
+                    }}
+                  >
+                    <strong style={{ fontSize: largeText ? '1.08rem' : '0.98rem' }}>
+                      <GlossaryText
+                        text={isIt ? ch.label_it : ch.label_en}
+                        locale={locale}
+                        onSelectTerm={setActiveTerm}
+                      />
+                    </strong>
+                    <span style={{ fontSize: largeText ? '0.96rem' : '0.86rem', color: '#4B5563', lineHeight: 1.45 }}>
+                      <GlossaryText
+                        text={isIt ? ch.reasoning_it : ch.reasoning_en}
+                        locale={locale}
+                        onSelectTerm={setActiveTerm}
+                      />
+                    </span>
+                  </button>
+                ))}
+              </div>
+
+              <div
+                style={{
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  gap: '8px',
+                  paddingTop: '0.55rem',
+                  borderTop: '1px solid #E5E7EB',
+                }}
+              >
+                {deckQueue.length > 1 ? (
+                  <button
+                    type="button"
+                    className="oa-btn oa-btn-secondary"
+                    style={{
+                      padding: '0.46rem 0.9rem',
+                      fontSize: '0.8rem',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '5px',
+                      background: '#FFFBEB',
+                      borderColor: '#F59E0B',
+                      color: '#92400E',
+                      fontWeight: 600,
+                    }}
+                    onClick={handleDefer}
+                  >
+                    <RotateCcw size={13} aria-hidden="true" />
+                    {isIt ? 'Rimanda in fondo' : 'Send to back'}
+                  </button>
+                ) : (
+                  <span style={{ fontSize: '0.76rem', color: '#6B7280' }}>
+                    {isIt ? 'Ultima carta rimasta' : 'Last remaining card'}
+                  </span>
+                )}
+
+                <span style={{ fontSize: '0.74rem', color: '#6B7280' }}>
+                  {isIt ? 'Tocca le parole sottolineate per il significato' : 'Tap underlined terms for plain meanings'}
+                </span>
+              </div>
+            </section>
+          </div>
         )}
 
         {completed && result && topArchetype && (

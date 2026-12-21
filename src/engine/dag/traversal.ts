@@ -87,28 +87,34 @@ export function findMatchingChoice(
 }
 
 /**
- * Selects the next unvisited node ID from the branch priority queue first,
- * falling back to an axis-balanced selection from the base queue:
+ * Selects the next unvisited, non-deferred node ID from the branch priority
+ * queue first, falling back to an axis-balanced selection from the base queue:
  *   1. Unvisited Tier 1 root axioms first, picking the least-visited axis.
  *   2. Then remaining eligible unvisited nodes (tier <= maxDepth), picking the
  *      least-visited axis (preserving baseQueue order on ties).
- * Returns undefined when targetNodes is reached or no eligible nodes remain.
+ * Nodes in `deferred` are skipped until all non-deferred eligible nodes are
+ * visited (the store pops deferred cards back FIFO at the end of the deck).
+ * Returns undefined when targetNodes is reached or no non-deferred eligible
+ * nodes remain.
  */
 export function selectNextNodeId(
   dag: DagIndex,
   visited: ReadonlySet<string>,
   branchQueue: readonly string[],
   maxDepth: 1 | 2 | 3,
-  targetNodes: number
+  targetNodes: number,
+  deferred?: ReadonlySet<string>
 ): { nextNodeId: string | undefined; remainingBranchQueue: string[] } {
   if (visited.size >= targetNodes) {
     return { nextNodeId: undefined, remainingBranchQueue: [...branchQueue] };
   }
 
+  const isDeferred = (id: string) => Boolean(deferred && deferred.has(id));
+
   const remainingBranchQueue = [...branchQueue];
   while (remainingBranchQueue.length > 0) {
     const candidateId = remainingBranchQueue.shift()!;
-    if (visited.has(candidateId)) continue;
+    if (visited.has(candidateId) || isDeferred(candidateId)) continue;
     const candidate = dag.nodeMap.get(candidateId);
     if (candidate && candidate.tier <= maxDepth) {
       return { nextNodeId: candidateId, remainingBranchQueue };
@@ -129,7 +135,7 @@ export function selectNextNodeId(
   let bestOtherCount = Infinity;
 
   for (const candidateId of dag.baseQueue) {
-    if (visited.has(candidateId)) continue;
+    if (visited.has(candidateId) || isDeferred(candidateId)) continue;
     const candidate = dag.nodeMap.get(candidateId);
     if (!candidate || candidate.tier > maxDepth) continue;
 
