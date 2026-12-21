@@ -122,12 +122,12 @@ export const UI_COPY: Record<
       subtitle:
         'More than a left-right label: see how your reasoning branches, where tensions appear, and which thinkers share your premises.',
       features: [
-        { title: 'Closest Ideology', desc: 'Your primary theoretical family based on how your premises align.' },
-        { title: 'Matched Thinker', desc: 'The philosopher or political economist closest to your coordinates.' },
-        { title: 'Primary Literature', desc: 'Foundational books and essays linked to your top matches.' },
-        { title: 'Six Polar Axes', desc: 'Balanced scores across Sovereignty, Economy, Culture, Progress, Ecology, and Justice.' },
-        { title: 'Reasoning Tree', desc: 'An interactive map of the axioms, branches, and turns you took.' },
-        { title: 'Revision Grafts', desc: 'Transparent adjustments when deep answers challenge earlier premises.' },
+        { title: 'Ideology & Heterodox Currents', desc: 'Your primary family across mainstream and niche traditions, from social democracy to mutualism or distributism.' },
+        { title: 'Closest States & Systems', desc: 'Compare your vector against 39 real modern and historical political systems with accurate flags and friction notes.' },
+        { title: 'Thinker & 5-Seat Cabinet', desc: 'Match with 64 theorists and assemble a 5-ministry cabinet weighted by your epistemic doubt.' },
+        { title: 'Reading List, Values & Emblems', desc: '30 core values, 8 circular identity emblems, primary texts, and 30 institutional forms of government.' },
+        { title: 'Reasoning Tree & Grafts', desc: 'An interactive map of the axioms, branches, and 15 retroactive revision grafts triggered by tensions.' },
+        { title: 'Compare & Full Exports', desc: 'Shareable compare links, 3 PNG posters (horizontal, vertical, compact with QR), Markdown, JSON, and PDF.' },
       ],
     },
     preview: {
@@ -161,20 +161,44 @@ export const UI_COPY: Record<
       subtitle: 'How the branching evaluation works, how doubt is measured, and what stays on your device.',
       items: [
         {
+          q: 'Is OpenAxes free and open source?',
+          a: 'Yes. OpenAxes is completely free, requires no account or GitHub login, runs with zero ads or tracking, and publishes its source code and datasets openly.',
+        },
+        {
+          q: 'How long does each depth mode take?',
+          a: 'Bodhi takes 5–6 minutes with 30 balanced nodes (5 per axis). Irminsul takes 12–15 minutes with 72 nodes and activates all 15 revision grafts. Yggdrasil is the full 135-node deep diagnostic (~25 minutes).',
+        },
+        {
           q: 'Why premise choices instead of agree/disagree sliders?',
-          a: 'Two people agree on a statement for opposite reasons. The principle behind your answer shows up when you choose between lines of reasoning. This opens relevant follow-up branches.',
+          a: 'Two people can agree on a statement for opposite reasons. Choosing between explicit lines of reasoning reveals the underlying principle and routes you into the most relevant follow-up branches.',
         },
         {
-          q: 'How long does each mode take?',
-          a: 'Bodhi takes 5–6 minutes with 30 nodes. Irminsul takes around 12–15 minutes with 72 nodes. Yggdrasil is the full 135-node deep diagnostic (~25 minutes).',
+          q: 'What is a revision graft and how is doubt measured?',
+          a: 'Each axis starts at 100% epistemic doubt and stabilizes as consistent premises accumulate. When a deeper answer creates tension with an earlier axiom, the engine records a revision graft and transparently updates both position and doubt.',
         },
         {
-          q: 'What is a revision graft?',
-          a: 'A later branch answer can introduce tension with an earlier axiom. For example, defending market property through centralized state policing creates a problem. The engine records a graft and updates both position and doubt.',
+          q: 'How does it match thinkers, countries, and governments?',
+          a: 'Matches use doubt-weighted Euclidean distance against curated 6-axis vectors covering 64 thinkers, 39 modern and historical states, 32 movements, and 30 institutional forms of government.',
+        },
+        {
+          q: 'Is there a right answer or built-in political bias?',
+          a: 'No. Every premise represents a coherent philosophical perspective written in neutral terms, and the framework includes traditions across left, right, liberal, traditionalist, and heterodox currents.',
+        },
+        {
+          q: 'Can I pause, resume, or retake the test?',
+          a: 'Yes. Progress saves automatically in your browser’s local storage as a checkpoint so you can resume anytime. Starting a new evaluation cleanly replaces the previous session.',
+        },
+        {
+          q: 'How can I share or export my results?',
+          a: 'From the Results page you can export a screenshot-style vector PDF report, 3 PNG posters (horizontal, vertical, and dark compact with QR code), Markdown, JSON, or a hash link to compare profiles with a friend.',
         },
         {
           q: 'Is my data sent to any server?',
-          a: 'Everything runs locally in your browser memory. Nothing goes to a remote server. You can export your tree as JSON or PNG whenever you like.',
+          a: 'Never. Everything runs 100% locally in your browser memory and local storage. Nothing leaves your device unless you intentionally share an exported file or link.',
+        },
+        {
+          q: 'What else is inside the Archive?',
+          a: 'Beyond the main OpenAxes diagnostic, the Archive includes OpenValues (36 branching outcomes and 8 emblems) plus 16 standalone tests covering ethics, economics, democracy, Europe, ecology, and political strategy.',
         },
       ],
     },
@@ -250,12 +274,12 @@ export const UI_COPY: Record<
       subtitle:
         'Oltre la solita etichetta destra-sinistra: osserva come si ramifica il tuo ragionamento, dove emergono tensioni e quali pensatori condividono le tue premesse.',
       features: [
-        { title: 'Ideologia più vicina', desc: 'La tua famiglia teorica principale in base all’allineamento delle premesse.' },
-        { title: 'Pensatore compatibile', desc: 'Il filosofo o economista politico più vicino alle tue coordinate.' },
-        { title: 'Testi di riferimento', desc: 'Opere e saggi fondamentali associati ai tuoi profili più affini.' },
-        { title: 'Sei assi polari', desc: 'Punteggi bilanciati su Sovranità, Economia, Cultura, Progresso, Ecologia e Giustizia.' },
-        { title: 'Albero del ragionamento', desc: 'Una mappa interattiva degli assiomi, dei rami e delle svolte scelte.' },
-        { title: 'Innesti di revisione', desc: 'Correzioni trasparenti quando risposte profonde mettono in tensione premesse iniziali.' },
+        { title: 'Ideologia e correnti eterodosse', desc: 'La tua famiglia teorica principale tra correnti classiche e di nicchia, dalla socialdemocrazia al mutualismo o distributismo.' },
+        { title: 'Paese e sistemi più affini', desc: 'Confronto con 39 sistemi politici moderni e storici completi di bandiere corrette, allineamenti e punti di attrito.' },
+        { title: 'Pensatore e gabinetto ideale', desc: 'Abbinamento con 64 teorici e composizione di un gabinetto da 5 ministeri pesato sul tuo dubbio epistemico.' },
+        { title: 'Testi, valori ed emblemi', desc: '30 valori fondamentali, 8 emblemi circolari, letture di riferimento e 30 forme di governo.' },
+        { title: 'Albero e innesti di revisione', desc: 'Una mappa interattiva degli assiomi, dei rami e dei 15 innesti retroattivi attivati dalle tensioni interne.' },
+        { title: 'Confronto ed export completi', desc: 'Link di confronto, 3 poster PNG (orizzontale, verticale e compatto con QR), Markdown, JSON e PDF vettoriale.' },
       ],
     },
     preview: {
@@ -289,20 +313,44 @@ export const UI_COPY: Record<
       subtitle: 'Come funziona il percorso ramificato, come si misura il dubbio e cosa resta sul tuo dispositivo.',
       items: [
         {
-          q: 'Perché scelte tra premesse invece degli slider?',
-          a: 'Due persone possono concordare sulla stessa frase, ma per motivi opposti. La scelta tra ragionamenti espliciti rivela il principio alla base della risposta e apre così i rami pertinenti.',
+          q: 'Il test è gratuito e open source?',
+          a: 'Sì. OpenAxes è completamente gratuito, funziona senza account né login GitHub, non ha pubblicità o tracciamento e pubblica codice e dataset in modo aperto.',
         },
         {
           q: 'Quanto tempo richiede ogni modalità?',
-          a: 'Bodhi richiede 5–6 minuti con 30 nodi. Irminsul circa 12–15 minuti con 72 nodi. Yggdrasil è la diagnosi completa da 135 nodi (circa 25 minuti).',
+          a: 'Bodhi richiede 5–6 minuti con 30 nodi bilanciati (5 per asse). Irminsul circa 12–15 minuti con 72 nodi e attiva tutti i 15 innesti di revisione. Yggdrasil è la diagnosi completa da 135 nodi (~25 minuti).',
         },
         {
-          q: 'Cos’è un innesto di revisione?',
-          a: 'Se una risposta successiva entra in tensione con un assioma iniziale, ad esempio difendere la proprietà di mercato tramite polizia centralizzata, il motore registra un innesto. Aggiorna posizione e dubbio.',
+          q: 'Perché scelte tra premesse invece degli slider?',
+          a: 'Due persone possono concordare sulla stessa frase per motivi opposti. Scegliere tra ragionamenti espliciti rivela il principio alla base della risposta e apre i rami successivi più pertinenti.',
+        },
+        {
+          q: 'Cos’è un innesto di revisione e come si misura il dubbio?',
+          a: 'Ogni asse parte dal 100% di dubbio epistemico e si stabilizza con risposte coerenti. Se una scelta profonda entra in tensione con un assioma iniziale, il motore registra un innesto e aggiorna posizione e dubbio.',
+        },
+        {
+          q: 'Come vengono abbinati pensatori, paesi e forme di governo?',
+          a: 'Con distanza euclidea pesata sul dubbio rispetto a vettori calibrati sui 6 assi per 64 pensatori, 39 Stati moderni e storici, 32 movimenti e 30 forme di governo.',
+        },
+        {
+          q: 'Esiste una risposta giusta o un orientamento integrato?',
+          a: 'No. Ogni premessa esprime un argomento filosofico coerente in tono neutrale, coprendo tradizioni di sinistra, destra, liberali, tradizionaliste ed eterodosse.',
+        },
+        {
+          q: 'Posso interrompere, riprendere o rifare il test?',
+          a: 'Sì. L’avanzamento viene salvato automaticamente nel browser come checkpoint per riprendere in qualsiasi momento. Avviare un nuovo test sostituisce in modo pulito la sessione precedente.',
+        },
+        {
+          q: 'Come posso condividere o esportare i risultati?',
+          a: 'Dalla pagina Risultati puoi esportare il report PDF vettoriale in stile dossier, 3 poster PNG (orizzontale, verticale e compatto scuro con QR), Markdown, JSON o un link di confronto con un amico.',
         },
         {
           q: 'I miei dati vengono inviati a un server?',
-          a: 'Tutto gira localmente nella memoria del browser. Non viene salvato nulla su server remoti. Puoi esportare il tuo albero in JSON o PNG quando vuoi.',
+          a: 'Mai. Tutto gira localmente nella memoria e nel localStorage del browser. Nessun dato lascia il tuo dispositivo a meno che tu non scelga di condividere un file o un link.',
+        },
+        {
+          q: 'Oltre al test principale, cosa c’è nell’Archivio?',
+          a: 'L’Archivio raccoglie OpenValues (36 esiti ramificati e 8 emblemi) più 16 test indipendenti su etica, economia, democrazia, Europa, ecologia e strategia politica.',
         },
       ],
     },
