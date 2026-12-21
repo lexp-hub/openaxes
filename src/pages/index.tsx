@@ -296,7 +296,7 @@ export default function HomePage() {
       <HomeHowItWorksBand />
 
       {/* 5. The 6 Core Axes + 12 Analytical Sub-Axes Overview */}
-      <section id="axes" style={{ padding: '52px 0', borderTop: '1px solid var(--hair)' }}>
+      <section id="axes" className="oa-home-sec" style={{ padding: '52px 0', borderTop: '1px solid var(--hair)' }}>
         <div
           style={{
             display: 'grid',
@@ -428,12 +428,12 @@ export default function HomePage() {
       <HomeSpectrumSection />
 
       {/* 7. Interactive Archive Card-Stack Showcase Carousel */}
-      <section style={{ padding: '44px 0 56px', borderTop: '1px solid var(--hair)' }}>
+      <section className="oa-home-sec" style={{ padding: '44px 0 56px', borderTop: '1px solid var(--hair)' }}>
         <CardStackShowcase />
       </section>
 
       {/* 8. Expanded FAQ (10 items) */}
-      <section style={{ padding: '44px 0 48px', borderTop: '1px solid var(--hair)' }}>
+      <section className="oa-home-sec" style={{ padding: '44px 0 48px', borderTop: '1px solid var(--hair)' }}>
         <div
           style={{
             display: 'grid',

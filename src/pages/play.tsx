@@ -433,23 +433,22 @@ export default function PlayCatalogTestPage() {
                 <GlossaryTooltip entry={activeTerm} locale={locale} onClose={() => setActiveTerm(null)} />
               )}
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '2px' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '2px' }}>
                 {currentQuestion.choices.map((ch) => (
                   <button
                     key={ch.id}
                     type="button"
                     onClick={() => handleSelect(ch.id)}
-                    className="oa-card-hover"
+                    className="oa-card-hover oa-option-btn"
                     style={{
                       textAlign: 'left',
-                      padding: '1rem 1.15rem',
-                      borderRadius: '14px',
+                      borderRadius: '12px',
                       background: answers[currentQuestion.id] === ch.id ? '#ECFDF5' : '#F6F7F5',
                       border: answers[currentQuestion.id] === ch.id ? `2px solid ${test.accent}` : '1.5px solid #CFD5CC',
                       color: '#111827',
                       display: 'flex',
                       flexDirection: 'column',
-                      gap: '4px',
+                      gap: '3px',
                     }}
                   >
                     <strong style={{ fontSize: largeText ? '1.08rem' : '0.98rem' }}>
@@ -507,7 +506,7 @@ export default function PlayCatalogTestPage() {
                   </span>
                 )}
 
-                <span style={{ fontSize: '0.74rem', color: '#6B7280' }}>
+                <span className="oa-hide-mobile" style={{ fontSize: '0.74rem', color: '#6B7280' }}>
                   {isIt ? 'Tocca le parole sottolineate per il significato' : 'Tap underlined terms for plain meanings'}
                 </span>
               </div>

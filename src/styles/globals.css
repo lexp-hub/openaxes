@@ -436,3 +436,138 @@ button {
     animation: none;
   }
 }
+
+/* Mobile-first sub-navigation strip inside header */
+.oa-mobile-nav {
+  display: none;
+}
+
+@media (max-width: 820px) {
+  .oa-mobile-nav {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 var(--gutter) 9px;
+    overflow-x: auto;
+  }
+  .oa-mobile-nav a {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--quiet);
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--hair);
+    background: rgba(255, 255, 255, 0.55);
+    white-space: nowrap;
+  }
+  .oa-mobile-nav a[data-active='true'] {
+    color: #FFFFFF;
+    background: #1D4B3B;
+    border-color: #1D4B3B;
+  }
+}
+
+/* Compass row & companion vertical bars */
+.oa-compass-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+}
+
+.oa-compass-vbars {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-shrink: 0;
+  padding-right: 4px;
+}
+
+.oa-compass-vbar-track {
+  width: 14px;
+  height: 210px;
+}
+
+/* Mobile compactness helpers */
+.oa-option-btn {
+  padding: 0.95rem 1.05rem;
+}
+
+.oa-eval-aside-summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.oa-eval-aside-summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  body {
+    font-size: 15px;
+  }
+  .oa-header-inner {
+    padding: 9px 12px;
+  }
+  .oa-brand {
+    font-size: 17px;
+  }
+  .oa-main {
+    padding: 14px 12px 52px;
+  }
+  .oa-card {
+    padding: 14px;
+    border-radius: 16px;
+  }
+  .oa-band-dark {
+    padding: 20px 15px;
+    border-radius: 18px;
+  }
+  .oa-hero-grid {
+    padding: 8px 0 26px;
+    gap: 18px;
+  }
+  .oa-grid-2,
+  .oa-grid-3 {
+    gap: 12px;
+  }
+  .oa-option-btn {
+    padding: 0.72rem 0.85rem;
+    border-radius: 10px;
+  }
+  .oa-hide-mobile {
+    display: none !important;
+  }
+  .oa-mobile-2col {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .oa-home-sec {
+    padding: 26px 0 30px !important;
+  }
+  .oa-faq-item {
+    padding: 12px 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .oa-compass-row {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .oa-compass-vbars {
+    gap: 20px;
+    padding-right: 0;
+  }
+  .oa-compass-vbar-track {
+    height: 112px;
+  }
+  .oa-deck-arrow {
+    display: none !important;
+  }
+}

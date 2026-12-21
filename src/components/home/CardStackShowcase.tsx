@@ -248,6 +248,7 @@ export function CardStackShowcase() {
       >
         <button
           type="button"
+          className="oa-deck-arrow"
           onClick={goPrev}
           aria-label={isIt ? 'Scheda precedente' : 'Previous card'}
           style={{
@@ -426,6 +427,7 @@ export function CardStackShowcase() {
 
         <button
           type="button"
+          className="oa-deck-arrow"
           onClick={goNext}
           aria-label={isIt ? 'Scheda successiva' : 'Next card'}
           style={{

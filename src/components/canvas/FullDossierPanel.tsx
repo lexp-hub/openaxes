@@ -112,6 +112,7 @@ export function FullDossierPanel({
           {isIt ? `I Tuoi ${emblems.length} Emblemi` : `Your ${emblems.length} Identity Emblems`}
         </h2>
         <div
+          className="oa-mobile-2col"
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 140px), 1fr))',
@@ -390,6 +391,7 @@ export function FullDossierPanel({
           {isIt ? `I Tuoi ${coreValues.length} Valori Fondamentali` : `Your ${coreValues.length} Core Values`}
         </h2>
         <div
+          className="oa-mobile-2col"
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 230px), 1fr))',
@@ -577,7 +579,7 @@ export function FullDossierPanel({
         <h2 className="oa-serif" style={{ margin: '2px 0 1rem', fontSize: '28px', color: '#111827' }}>
           {isIt ? 'I 5 Ministeri del Tuo Gabinetto' : 'Your 5-Seat Ideal Cabinet'}
         </h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 190px), 1fr))', gap: '12px' }}>
+        <div className="oa-mobile-2col" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 190px), 1fr))', gap: '12px' }}>
           {cabinet.map((seat) => (
             <div key={seat.seat_id} style={{ padding: '0.9rem', borderRadius: '14px', background: '#F6F7F5', border: '1px solid #E5E7EB', display: 'flex', flexDirection: 'column', gap: '8px' }}>
               <div className="oa-mono" style={{ fontSize: '0.66rem', color: '#6B7280' }}>

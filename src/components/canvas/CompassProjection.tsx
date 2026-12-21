@@ -269,7 +269,7 @@ export function CompassProjection({
         </span>
       </div>
 
-      <div style={{ display: 'flex', gap: '12px', alignItems: 'center', justifyContent: 'center', flexWrap: 'nowrap' }}>
+      <div className="oa-compass-row">
         <canvas
           ref={canvasRef}
           style={{
@@ -284,7 +284,7 @@ export function CompassProjection({
         />
 
         {/* Companion vertical spectrum bars */}
-        <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexShrink: 0, paddingRight: '4px' }}>
+        <div className="oa-compass-vbars">
           {vBars.map((vb) => {
             const pct = ((vb.val + 100) / 200) * 100;
             return (
@@ -293,9 +293,8 @@ export function CompassProjection({
                   {vb.topLbl}
                 </span>
                 <div
+                  className="oa-compass-vbar-track"
                   style={{
-                    width: '14px',
-                    height: '210px',
                     borderRadius: '999px',
                     background: `linear-gradient(to bottom, ${vb.topC}, ${vb.botC})`,
                     position: 'relative',

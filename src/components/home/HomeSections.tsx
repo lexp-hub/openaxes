@@ -17,7 +17,7 @@ export function HomePortraitSection() {
   const t = UI_COPY[locale].portrait;
 
   return (
-    <section style={{ padding: '48px 0 54px', borderTop: '1px solid var(--hair)' }}>
+    <section className="oa-home-sec" style={{ padding: '48px 0 54px', borderTop: '1px solid var(--hair)' }}>
       <div
         style={{
           display: 'grid',
@@ -212,7 +212,7 @@ export function HomeSpectrumSection() {
   const isIt = locale === 'it';
 
   return (
-    <section style={{ padding: '48px 0 54px', borderTop: '1px solid var(--hair)' }}>
+    <section className="oa-home-sec" style={{ padding: '48px 0 54px', borderTop: '1px solid var(--hair)' }}>
       <div
         style={{
           display: 'flex',
@@ -267,6 +267,7 @@ export function HomeSpectrumSection() {
       </div>
 
       <div
+        className="oa-mobile-2col"
         style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 235px), 1fr))',

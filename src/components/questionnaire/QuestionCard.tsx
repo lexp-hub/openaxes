@@ -45,6 +45,13 @@ export function QuestionCard({
   const [isDeferring, setIsDeferring] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  // On phones keep the plain-words box collapsed by default so prompt + all choices fit on one screen
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.innerWidth <= 768) {
+      setShowContext(false);
+    }
+  }, []);
+
   const locale = useLocaleStore((s) => s.locale);
   const isIt = locale === 'it';
   const t = UI_COPY[locale].evaluate;
@@ -302,7 +309,7 @@ export function QuestionCard({
           }}
         >
           <span>{t.choosePrompt}</span>
-          <span style={{ fontSize: '0.72rem', fontWeight: 500, color: '#6B7280' }}>
+          <span className="oa-hide-mobile" style={{ fontSize: '0.72rem', fontWeight: 500, color: '#6B7280' }}>
             {isIt
               ? 'Suggerimento: tocca le parole sottolineate per la spiegazione'
               : 'Tip: tap underlined terms for a plain definition'}
@@ -310,7 +317,7 @@ export function QuestionCard({
         </div>
 
         {/* Premise Choice Cards */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.7rem' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
           {node.choices.map((choice, idx) => {
             const isSelected = selectedChoiceId === choice.choice_id;
             const itChoice = itNode?.choices?.[choice.choice_id];
@@ -321,17 +328,17 @@ export function QuestionCard({
               <button
                 key={choice.choice_id}
                 type="button"
+                className="oa-option-btn"
                 onClick={() => handleOptionClick(choice.choice_id)}
                 style={{
                   textAlign: 'left',
-                  padding: '0.95rem 1.05rem',
                   borderRadius: '12px',
                   border: isSelected ? `2px solid ${axisColor}` : '1px solid #D4DAD1',
                   background: isSelected ? '#F2F5F0' : '#FFFFFF',
                   transition: 'border-color 0.14s ease, background-color 0.14s ease, transform 0.1s ease',
                   display: 'flex',
                   alignItems: 'flex-start',
-                  gap: '0.8rem',
+                  gap: '0.68rem',
                 }}
               >
                 <span
@@ -451,7 +458,7 @@ export function QuestionCard({
               {t.confirmBtn}
             </button>
           ) : (
-            <span style={{ fontSize: '0.74rem', color: '#6B7280' }}>
+            <span className="oa-hide-mobile" style={{ fontSize: '0.74rem', color: '#6B7280' }}>
               {isIt ? 'Tasti: 1–4 scegli · S rimanda' : 'Keys: 1–4 pick · S defer'}
             </span>
           )}

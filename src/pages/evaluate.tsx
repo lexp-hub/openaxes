@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
 import { Check, Clock, HelpCircle, RotateCcw } from 'lucide-react';
@@ -38,9 +38,13 @@ export default function EvaluatePage() {
     finishEarly,
     hydrateCheckpoint,
   } = useOpenAxesStore();
+  const [asideOpen, setAsideOpen] = useState(true);
 
   useEffect(() => {
     hydrateCheckpoint();
+    if (typeof window !== 'undefined' && window.innerWidth <= 860) {
+      setAsideOpen(false);
+    }
   }, [hydrateCheckpoint]);
 
   useEffect(() => {
@@ -168,52 +172,68 @@ export default function EvaluatePage() {
               isDeferredReview={reviewingDeferred}
             />
 
-            <aside className="oa-card" style={{ padding: '1.2rem' }}>
-              <div
+            <aside className="oa-card" style={{ padding: '1rem 1.15rem' }}>
+              <button
+                type="button"
+                className="oa-eval-aside-summary"
+                onClick={() => setAsideOpen((v) => !v)}
                 style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  marginBottom: '0.8rem',
+                  width: '100%',
+                  border: 'none',
+                  background: 'transparent',
+                  padding: 0,
+                  marginBottom: asideOpen ? '0.8rem' : 0,
+                  textAlign: 'left',
+                  color: 'inherit',
                 }}
               >
                 <strong style={{ fontSize: '0.92rem' }}>{t.liveTitle}</strong>
                 <span className="oa-mono" style={{ fontSize: '0.76rem', color: 'var(--accent-primary)' }}>
-                  {t.coherence} {coherence.toFixed(0)}%
+                  {t.coherence} {coherence.toFixed(0)}% {asideOpen ? '▾' : '▸'}
                 </span>
-              </div>
+              </button>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
-                {CORE_AXES_ORDER.map((axis, idx) => {
-                  const p = positions[idx] ?? 0;
-                  const d = doubt[idx] ?? 100;
-                  const axisLabel = isIt ? AXIS_IT[axis].name : axis;
-                  return (
-                    <div
-                      key={axis}
-                      style={{
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        fontSize: '0.8rem',
-                        borderBottom: '1px solid var(--border-subtle)',
-                        paddingBottom: '0.35rem',
-                      }}
-                    >
-                      <span className="oa-muted" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                        <AxisIcon axis={axis} size={14} color={AXIS_COLORS[axis]} />
-                        {axisLabel}
-                      </span>
-                      <span className="oa-mono">
-                        {p >= 0 ? `+${p.toFixed(0)}` : p.toFixed(0)}{' '}
-                        <span style={{ color: 'var(--text-muted)' }}>({d.toFixed(0)}% {t.doubt})</span>
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
+              {asideOpen && (
+                <>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
+                    {CORE_AXES_ORDER.map((axis, idx) => {
+                      const p = positions[idx] ?? 0;
+                      const d = doubt[idx] ?? 100;
+                      const axisLabel = isIt ? AXIS_IT[axis].name : axis;
+                      return (
+                        <div
+                          key={axis}
+                          style={{
+                            display: 'flex',
+                            justifyContent: 'space-between',
+                            fontSize: '0.8rem',
+                            borderBottom: '1px solid var(--border-subtle)',
+                            paddingBottom: '0.35rem',
+                          }}
+                        >
+                          <span className="oa-muted" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                            <AxisIcon axis={axis} size={14} color={AXIS_COLORS[axis]} />
+                            {axisLabel}
+                          </span>
+                          <span className="oa-mono">
+                            {p >= 0 ? `+${p.toFixed(0)}` : p.toFixed(0)}{' '}
+                            <span style={{ color: 'var(--text-muted)' }}>({d.toFixed(0)}% {t.doubt})</span>
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
 
-              <div style={{ marginTop: '1rem', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                {visitedNodeIds.length >= 12 && (
+                  <div style={{ marginTop: '0.85rem' }}>
+                    <Link href="/results" className="oa-btn oa-btn-secondary" style={{ width: '100%', fontSize: '0.82rem' }}>
+                      {t.viewTree}
+                    </Link>
+                  </div>
+                </>
+              )}
+
+              {visitedNodeIds.length >= 12 && (
+                <div style={{ marginTop: asideOpen ? '8px' : '10px' }}>
                   <button
                     type="button"
                     className="oa-btn oa-btn-primary"
@@ -224,11 +244,8 @@ export default function EvaluatePage() {
                       ? `Vai al risultato ora (${visitedNodeIds.length} risp.) →`
                       : `View result now (${visitedNodeIds.length} ans.) →`}
                   </button>
-                )}
-                <Link href="/results" className="oa-btn oa-btn-secondary" style={{ width: '100%', fontSize: '0.82rem' }}>
-                  {t.viewTree}
-                </Link>
-              </div>
+                </div>
+              )}
             </aside>
           </div>
         </div>

@@ -65,7 +65,7 @@ export function BranchIndicator({
           <span className="oa-pill" style={{ color: '#1D4B3B', fontWeight: 700, background: '#FFFFFF' }}>
             {config.label}
           </span>
-          <span className="oa-pill">{stageLabel}</span>
+          <span className="oa-pill oa-hide-mobile">{stageLabel}</span>
           {isReviewingDeferred && (
             <span
               className="oa-pill"
@@ -80,7 +80,7 @@ export function BranchIndicator({
               }}
             >
               <RotateCcw size={11} aria-hidden="true" />
-              {isIt ? 'Ripasso carte rimandate' : 'Reviewing deferred cards'}
+              {isIt ? 'Ripasso rimandate' : 'Deferred'}
             </span>
           )}
           {!isReviewingDeferred && deferredCount > 0 && (
@@ -95,23 +95,23 @@ export function BranchIndicator({
             >
               {deferredCount}{' '}
               {isIt
-                ? deferredCount === 1 ? 'rimandata in fondo' : 'rimandate in fondo'
-                : deferredCount === 1 ? 'deferred to end' : 'deferred to end'}
+                ? deferredCount === 1 ? 'rimandata' : 'rimandate'
+                : 'deferred'}
             </span>
           )}
           {branchQueueLength > 0 && (
-            <span className="oa-pill" style={{ color: 'var(--accent-secondary)' }}>
+            <span className="oa-pill oa-hide-mobile" style={{ color: 'var(--accent-secondary)' }}>
               {branchQueueLength} {t.queued}
             </span>
           )}
           {recalibrationCount > 0 && (
-            <span className="oa-pill" style={{ color: 'var(--accent-crimson)' }}>
+            <span className="oa-pill oa-hide-mobile" style={{ color: 'var(--accent-crimson)' }}>
               {recalibrationCount} {t.grafts}
             </span>
           )}
           {milestone && (
             <span
-              className="oa-pill"
+              className="oa-pill oa-hide-mobile"
               style={{ background: '#ECFDF5', borderColor: '#A7F3D0', color: '#065F46', fontWeight: 700 }}
             >
               {milestone}

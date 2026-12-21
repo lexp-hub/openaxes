@@ -117,6 +117,21 @@ export function Header() {
           </Link>
         </nav>
       </div>
+
+      <nav className="oa-mobile-nav" aria-label="Mobile Navigation">
+        <Link
+          href="/tests"
+          data-active={router.pathname === '/tests' || router.pathname === '/play' || router.pathname === '/values'}
+        >
+          {t.tests}
+        </Link>
+        <Link href="/atlas" data-active={router.pathname === '/atlas'}>
+          {t.atlas}
+        </Link>
+        <Link href="/results" data-active={router.pathname === '/results'}>
+          {t.results}
+        </Link>
+      </nav>
     </header>
   );
 }
