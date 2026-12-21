@@ -21,6 +21,7 @@ import coreValuesData from '@/data/values/core_values.json';
 import policyIssuesData from '@/data/values/policy_issues.json';
 import subAxesData from '@/data/values/sub_axes.json';
 import type { ArchivedTestResult } from '@/engine/catalog/history';
+import { renderFlagSvgString } from '@/engine/flags/flagRenderer';
 import {
   AnchorMatch,
   AxisDefinition,
@@ -149,16 +150,8 @@ function portraitAvatar(
   return `<div style="width:${size}px;height:${size}px;border-radius:${radius};background:#1D4B3B;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:${fontSize}px;flex-shrink:0;border:${borderStyle}">${esc(initials(anchor.thinker_name))}</div>`;
 }
 
-function miniFlagSvg(colors?: string[], w = 26, h = 17): string {
-  const pal = colors && colors.length > 0 ? colors : ['#334155', '#E2E8F0'];
-  const sh = h / pal.length;
-  const rects = pal
-    .map(
-      (c, i) =>
-        `<rect x="0" y="${(i * sh).toFixed(2)}" width="${w}" height="${(sh + 0.3).toFixed(2)}" fill="${esc(c)}"/>`
-    )
-    .join('');
-  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="border-radius:3px;border:0.6px solid rgba(0,0,0,0.18);flex-shrink:0;display:block">${rects}</svg>`;
+function miniFlagSvg(id: string | undefined, colors?: string[], w = 26, h = 17): string {
+  return renderFlagSvgString(id, colors, w, h);
 }
 
 function emblemIconPaths(icon: EmblemIcon, color: string): string {
@@ -810,7 +803,7 @@ export function buildPrintablePdfReportHtml(input: PdfReportInput): string {
           ${dimStates.modern
             .map(
               (dm) => `<div style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:9px;background:#F6F7F5">
-                ${miniFlagSvg(dm.item.flag_colors)}
+                ${miniFlagSvg(dm.item.id, dm.item.flag_colors)}
                 <div style="flex:1;min-width:0">
                   <div style="font-size:6.2px;color:#6B7280;text-transform:uppercase">${esc(dm.role)}</div>
                   <strong style="font-size:8.6px;color:#111827">${esc(isIt ? dm.item.name_it : dm.item.name_en)}</strong>
@@ -827,7 +820,7 @@ export function buildPrintablePdfReportHtml(input: PdfReportInput): string {
           ${dimStates.historical
             .map(
               (dm) => `<div style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:9px;background:#F6F7F5">
-                ${miniFlagSvg(dm.item.flag_colors)}
+                ${miniFlagSvg(dm.item.id, dm.item.flag_colors)}
                 <div style="flex:1;min-width:0">
                   <div style="font-size:6.2px;color:#6B7280;text-transform:uppercase">${esc(dm.role)}</div>
                   <strong style="font-size:8.6px;color:#111827">${esc(isIt ? dm.item.name_it : dm.item.name_en)}</strong>
@@ -861,7 +854,7 @@ export function buildPrintablePdfReportHtml(input: PdfReportInput): string {
       ${dimMovs
         .map(
           (dm) => `<div style="display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:9px;background:#F6F7F5">
-            ${miniFlagSvg(dm.item.flag_colors, 24, 15)}
+            ${miniFlagSvg(dm.item.id, dm.item.flag_colors, 24, 15)}
             <div style="flex:1;min-width:0">
               <div style="font-size:6.1px;color:#6B7280;text-transform:uppercase">${esc(dm.role)}</div>
               <strong style="font-size:8.2px;color:#111827">${esc(isIt ? dm.item.name_it : dm.item.name_en)}</strong>

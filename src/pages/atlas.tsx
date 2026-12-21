@@ -335,7 +335,7 @@ export default function AtlasPage() {
                 <div key={s.id} className="oa-card" style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', alignItems: 'center' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
-                      <MiniFlag colors={s.flag_colors} width={28} height={18} />
+                      <MiniFlag id={s.id} colors={s.flag_colors} width={28} height={18} />
                       <strong>{isIt ? s.name_it : s.name_en}</strong>
                     </div>
                     {hasProfile && (
@@ -391,7 +391,7 @@ export default function AtlasPage() {
                 <div key={m.id} className="oa-card">
                   <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', alignItems: 'center' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
-                      <MiniFlag colors={m.flag_colors} width={26} height={17} />
+                      <MiniFlag id={m.id} colors={m.flag_colors} width={26} height={17} />
                       <strong>{isIt ? m.name_it : m.name_en}</strong>
                     </div>
                     {hasProfile && (

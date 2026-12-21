@@ -17,6 +17,11 @@ import {
   type TheoreticalAnchor,
 } from '../src/engine/dag/types';
 import { buildPrintablePdfReportHtml } from '../src/engine/exportPdfReport';
+import {
+  getFlagPrimitives,
+  hasExplicitFlagSpec,
+  renderFlagSvgString,
+} from '../src/engine/flags/flagRenderer';
 import { getQuestionsForLengthMode, scoreCatalogTest } from '../src/engine/catalog/runner';
 import type { CatalogLengthMode, CatalogTestDef } from '../src/engine/catalog/types';
 import {
@@ -395,5 +400,58 @@ describe('Vector SVG PDF report builder', () => {
       const ranked = rankTheoreticalAnchors(vec, zeroDoubt, ANCHORS);
       expect(ranked[0]?.anchor.anchor_id, `${id} should rank #1 at its exact vector`).toBe(id);
     }
+  });
+});
+
+describe('Vexillological flag renderer', () => {
+  it('provides explicit accurate flag specs for all 39 modern & historical systems', () => {
+    expect(SYSTEMS.length).toBeGreaterThanOrEqual(39);
+    for (const sys of SYSTEMS) {
+      expect(hasExplicitFlagSpec(sys.id), `Missing explicit flag spec for ${sys.id}`).toBe(true);
+    }
+
+    // Italy & France: vertical tricolors (3 stripes of width ~10 at x=0, 10, 20)
+    for (const id of ['italy', 'france']) {
+      const prims = getFlagPrimitives(id);
+      expect(prims).toHaveLength(3);
+      for (const p of prims) {
+        expect(p.kind).toBe('rect');
+        if (p.kind === 'rect') {
+          expect(p.h).toBe(20);
+          expect(p.w).toBeCloseTo(10.15, 2);
+        }
+      }
+      expect(prims.map((p) => (p.kind === 'rect' ? p.x : -1))).toEqual([0, 10, 20]);
+    }
+
+    // Switzerland: red field + centered white cross (NOT 3 horizontal bands)
+    const ch = getFlagPrimitives('switzerland');
+    expect(ch).toHaveLength(3);
+    expect(ch[0]).toEqual({ kind: 'rect', x: 0, y: 0, w: 30, h: 20, fill: '#D52B1E' });
+    const whiteArms = ch.filter((p) => p.kind === 'rect' && p.fill === '#FFFFFF');
+    expect(whiteArms).toHaveLength(2);
+
+    // Nordic crosses: contain off-center vertical cross bar (crossX ~ 9.0–9.2, h=20)
+    for (const id of ['sweden', 'denmark', 'norway', 'finland', 'iceland']) {
+      const prims = getFlagPrimitives(id);
+      const hasVerticalCrossBar = prims.some(
+        (p) => p.kind === 'rect' && p.x >= 8 && p.x <= 10 && p.h === 20 && p.w < 6
+      );
+      expect(hasVerticalCrossBar, `${id} should render a Nordic cross`).toBe(true);
+    }
+
+    // Japan: centered crimson disc
+    const jp = getFlagPrimitives('japan');
+    expect(jp.some((p) => p.kind === 'circle' && p.cx === 15 && p.cy === 10)).toBe(true);
+
+    // USA: 13 stripes + blue canton + stars
+    const us = getFlagPrimitives('usa');
+    expect(us.filter((p) => p.kind === 'rect' && p.w === 30)).toHaveLength(13);
+    expect(us.some((p) => p.kind === 'rect' && p.fill === '#3C3B6E')).toBe(true);
+
+    const svg = renderFlagSvgString('italy', undefined, 28, 18);
+    expect(svg).toContain('<svg width="28" height="18" viewBox="0 0 30 20"');
+    expect(svg).toContain('#009246');
+    expect(svg).toContain('#CE2B37');
   });
 });

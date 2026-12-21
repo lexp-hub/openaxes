@@ -11,9 +11,11 @@ import {
 } from '@/engine/math/projection';
 import { AXIS_IT } from '@/i18n/translations';
 import { useLocaleStore } from '@/i18n/useLocale';
+import { MiniFlag } from './IdentityEmblemBadge';
 
 interface CountrySystem {
   id: string;
+  flag_colors?: string[];
   name_en: string;
   name_it: string;
   system_en: string;
@@ -27,6 +29,7 @@ interface CountrySystem {
 
 interface MovementEntry {
   id: string;
+  flag_colors?: string[];
   region: 'italia_eu' | 'global' | 'historical';
   name_en: string;
   name_it: string;
@@ -220,8 +223,11 @@ export function ExploreAffinities({
                 border: idx === 0 ? '1.5px solid var(--ink)' : '1px solid var(--hair)',
               }}
             >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '8px' }}>
-                <strong>{isIt ? sys.name_it : sys.name_en}</strong>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
+                  <MiniFlag id={sys.id} colors={sys.flag_colors} width={24} height={16} />
+                  <strong>{isIt ? sys.name_it : sys.name_en}</strong>
+                </div>
                 <span className="oa-mono" style={{ fontWeight: 700 }}>
                   {Math.round(sys.fitPct)}%
                 </span>
@@ -285,8 +291,11 @@ export function ExploreAffinities({
                   border: idx === 0 ? '1.5px solid var(--ink)' : '1px solid var(--hair)',
                 }}
               >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '8px' }}>
-                  <strong>{isIt ? mov.name_it : mov.name_en}</strong>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
+                    <MiniFlag id={mov.id} colors={mov.flag_colors} width={22} height={15} />
+                    <strong>{isIt ? mov.name_it : mov.name_en}</strong>
+                  </div>
                   <span className="oa-mono" style={{ fontWeight: 700 }}>
                     {Math.round(mov.fitPct)}%
                   </span>

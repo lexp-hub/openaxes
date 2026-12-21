@@ -16,6 +16,7 @@ import {
   ResponseRecord,
   TheoreticalAnchor,
 } from '@/engine/dag/types';
+import { drawFlagOnCanvas } from '@/engine/flags/flagRenderer';
 import { computeAggregateMeanDoubt } from '@/engine/math/doubt';
 import { projectToCompass } from '@/engine/math/projection';
 import {
@@ -119,26 +120,14 @@ function drawWhiteCard(
 
 function drawMiniFlagCanvas(
   ctx: CanvasRenderingContext2D,
+  id: string | undefined,
   colors: string[] | undefined,
   x: number,
   y: number,
   w: number,
   h: number
 ) {
-  const palette = colors && colors.length > 0 ? colors : ['#334155', '#E2E8F0'];
-  const sh = h / palette.length;
-  ctx.save();
-  drawRoundedRect(ctx, x, y, w, h, 3);
-  ctx.clip();
-  palette.forEach((c, i) => {
-    ctx.fillStyle = c;
-    ctx.fillRect(x, y + i * sh, w, sh + 0.5);
-  });
-  ctx.restore();
-  ctx.strokeStyle = 'rgba(0,0,0,0.16)';
-  ctx.lineWidth = 0.8;
-  drawRoundedRect(ctx, x, y, w, h, 3);
-  ctx.stroke();
+  drawFlagOnCanvas(ctx, id, colors, x, y, w, h);
 }
 
 function drawPortraitCover(
@@ -629,10 +618,10 @@ export function ShareResultCard({
       const qw = (colW - 10) / 2;
       const qh = 58;
       const quickItems = [
-        { lbl: isIt ? 'STATO MODERNO' : 'MODERN STATE', name: dimStates.modern[0] ? (isIt ? dimStates.modern[0].item.name_it : dimStates.modern[0].item.name_en) : '—', pct: dimStates.modern[0]?.fitPct ?? 0, colors: dimStates.modern[0]?.item.flag_colors },
-        { lbl: isIt ? 'STATO STORICO' : 'HISTORICAL STATE', name: dimStates.historical[0] ? (isIt ? dimStates.historical[0].item.name_it : dimStates.historical[0].item.name_en) : '—', pct: dimStates.historical[0]?.fitPct ?? 0, colors: dimStates.historical[0]?.item.flag_colors },
-        { lbl: isIt ? 'FORMA DI GOVERNO' : 'GOVERNMENT', name: topGov ? (isIt ? topGov.government.name_it : topGov.government.name_en) : '—', pct: topGov?.fitPct ?? 0, colors: [bannerHex, '#F3F4F6'] },
-        { lbl: isIt ? 'MOVIMENTO' : 'MOVEMENT', name: dimMovs[0] ? (isIt ? dimMovs[0].item.name_it : dimMovs[0].item.name_en) : '—', pct: dimMovs[0]?.fitPct ?? 0, colors: dimMovs[0]?.item.flag_colors },
+        { id: dimStates.modern[0]?.item.id, lbl: isIt ? 'STATO MODERNO' : 'MODERN STATE', name: dimStates.modern[0] ? (isIt ? dimStates.modern[0].item.name_it : dimStates.modern[0].item.name_en) : '—', pct: dimStates.modern[0]?.fitPct ?? 0, colors: dimStates.modern[0]?.item.flag_colors },
+        { id: dimStates.historical[0]?.item.id, lbl: isIt ? 'STATO STORICO' : 'HISTORICAL STATE', name: dimStates.historical[0] ? (isIt ? dimStates.historical[0].item.name_it : dimStates.historical[0].item.name_en) : '—', pct: dimStates.historical[0]?.fitPct ?? 0, colors: dimStates.historical[0]?.item.flag_colors },
+        { id: undefined, lbl: isIt ? 'FORMA DI GOVERNO' : 'GOVERNMENT', name: topGov ? (isIt ? topGov.government.name_it : topGov.government.name_en) : '—', pct: topGov?.fitPct ?? 0, colors: [bannerHex, '#F3F4F6'] },
+        { id: dimMovs[0]?.item.id, lbl: isIt ? 'MOVIMENTO' : 'MOVEMENT', name: dimMovs[0] ? (isIt ? dimMovs[0].item.name_it : dimMovs[0].item.name_en) : '—', pct: dimMovs[0]?.fitPct ?? 0, colors: dimMovs[0]?.item.flag_colors },
       ];
       quickItems.forEach((qi, i) => {
         const qx = c1 + (i % 2) * (qw + 10);
@@ -646,7 +635,7 @@ export function ShareResultCard({
         ctx.textAlign = 'right';
         ctx.fillText(`${Math.round(qi.pct)}%`, qx + qw - 12, qyy + 18);
         ctx.textAlign = 'left';
-        drawMiniFlagCanvas(ctx, qi.colors, qx + 12, qyy + 28, 28, 18);
+        drawMiniFlagCanvas(ctx, qi.id, qi.colors, qx + 12, qyy + 28, 28, 18);
         ctx.fillStyle = '#111827';
         ctx.font = `700 12px ${SOFT_SANS}`;
         ctx.fillText(trunc(qi.name, 22), qx + 48, qyy + 42);
@@ -681,7 +670,7 @@ export function ShareResultCard({
       drawSectionHeader(ctx, isIt ? 'MOVIMENTI' : 'MOVEMENTS', c1 + 16, movY + 22);
       dimMovs.slice(0, 3).forEach((dm, i) => {
         const ry = movY + 40 + i * 48;
-        drawMiniFlagCanvas(ctx, dm.item.flag_colors, c1 + 16, ry + 4, 30, 20);
+        drawMiniFlagCanvas(ctx, dm.item.id, dm.item.flag_colors, c1 + 16, ry + 4, 30, 20);
         ctx.fillStyle = '#6B7280';
         ctx.font = `700 8.5px ${SOFT_SANS}`;
         ctx.fillText(dm.role.toUpperCase(), c1 + 56, ry + 11);
@@ -721,7 +710,7 @@ export function ShareResultCard({
       }
       if (opposites.system) {
         const sy = oppY + 132;
-        drawMiniFlagCanvas(ctx, opposites.system.entry.flag_colors, c1 + 16, sy + 6, 34, 22);
+        drawMiniFlagCanvas(ctx, opposites.system.entry.id, opposites.system.entry.flag_colors, c1 + 16, sy + 6, 34, 22);
         ctx.fillStyle = '#B91C1C';
         ctx.font = `700 8.5px ${SOFT_SANS}`;
         ctx.fillText(isIt ? 'STATO PIÙ LONTANO' : 'FARTHEST STATE', c1 + 60, sy + 12);
@@ -803,7 +792,7 @@ export function ShareResultCard({
       drawSectionHeader(ctx, isIt ? 'STATI MODERNI' : 'MODERN STATES', c3 + 16, topY + 22);
       dimStates.modern.slice(0, 3).forEach((dm, i) => {
         const ry = topY + 36 + i * 39;
-        drawMiniFlagCanvas(ctx, dm.item.flag_colors, c3 + 16, ry + 4, 28, 18);
+        drawMiniFlagCanvas(ctx, dm.item.id, dm.item.flag_colors, c3 + 16, ry + 4, 28, 18);
         ctx.fillStyle = '#6B7280';
         ctx.font = `700 8px ${SOFT_SANS}`;
         ctx.fillText(dm.role.toUpperCase(), c3 + 54, ry + 10);
@@ -821,7 +810,7 @@ export function ShareResultCard({
       drawSectionHeader(ctx, isIt ? 'STATI STORICI' : 'HISTORICAL STATES', c3 + 16, histY + 22);
       dimStates.historical.slice(0, 3).forEach((dm, i) => {
         const ry = histY + 36 + i * 39;
-        drawMiniFlagCanvas(ctx, dm.item.flag_colors, c3 + 16, ry + 4, 28, 18);
+        drawMiniFlagCanvas(ctx, dm.item.id, dm.item.flag_colors, c3 + 16, ry + 4, 28, 18);
         ctx.fillStyle = '#6B7280';
         ctx.font = `700 8px ${SOFT_SANS}`;
         ctx.fillText(dm.role.toUpperCase(), c3 + 54, ry + 10);
@@ -927,10 +916,10 @@ export function ShareResultCard({
       const qw = (rw - 10) / 2;
       const qh = 83;
       const quickItems = [
-        { lbl: isIt ? 'STATO MODERNO' : 'MODERN STATE', name: dimStates.modern[0] ? (isIt ? dimStates.modern[0].item.name_it : dimStates.modern[0].item.name_en) : '—', pct: dimStates.modern[0]?.fitPct ?? 0, colors: dimStates.modern[0]?.item.flag_colors },
-        { lbl: isIt ? 'STATO STORICO' : 'HISTORICAL STATE', name: dimStates.historical[0] ? (isIt ? dimStates.historical[0].item.name_it : dimStates.historical[0].item.name_en) : '—', pct: dimStates.historical[0]?.fitPct ?? 0, colors: dimStates.historical[0]?.item.flag_colors },
-        { lbl: isIt ? 'GOVERNO IDEALE' : 'GOVERNMENT', name: topGov ? (isIt ? topGov.government.name_it : topGov.government.name_en) : '—', pct: topGov?.fitPct ?? 0, colors: [bannerHex, '#E5E7EB'] },
-        { lbl: isIt ? 'MOVIMENTO' : 'MOVEMENT', name: dimMovs[0] ? (isIt ? dimMovs[0].item.name_it : dimMovs[0].item.name_en) : '—', pct: dimMovs[0]?.fitPct ?? 0, colors: dimMovs[0]?.item.flag_colors },
+        { id: dimStates.modern[0]?.item.id, lbl: isIt ? 'STATO MODERNO' : 'MODERN STATE', name: dimStates.modern[0] ? (isIt ? dimStates.modern[0].item.name_it : dimStates.modern[0].item.name_en) : '—', pct: dimStates.modern[0]?.fitPct ?? 0, colors: dimStates.modern[0]?.item.flag_colors },
+        { id: dimStates.historical[0]?.item.id, lbl: isIt ? 'STATO STORICO' : 'HISTORICAL STATE', name: dimStates.historical[0] ? (isIt ? dimStates.historical[0].item.name_it : dimStates.historical[0].item.name_en) : '—', pct: dimStates.historical[0]?.fitPct ?? 0, colors: dimStates.historical[0]?.item.flag_colors },
+        { id: undefined, lbl: isIt ? 'GOVERNO IDEALE' : 'GOVERNMENT', name: topGov ? (isIt ? topGov.government.name_it : topGov.government.name_en) : '—', pct: topGov?.fitPct ?? 0, colors: [bannerHex, '#E5E7EB'] },
+        { id: dimMovs[0]?.item.id, lbl: isIt ? 'MOVIMENTO' : 'MOVEMENT', name: dimMovs[0] ? (isIt ? dimMovs[0].item.name_it : dimMovs[0].item.name_en) : '—', pct: dimMovs[0]?.fitPct ?? 0, colors: dimMovs[0]?.item.flag_colors },
       ];
       quickItems.forEach((qi, i) => {
         const qx = rx + (i % 2) * (qw + 10);
@@ -944,7 +933,7 @@ export function ShareResultCard({
         ctx.textAlign = 'right';
         ctx.fillText(`${Math.round(qi.pct)}%`, qx + qw - 12, qy + 20);
         ctx.textAlign = 'left';
-        drawMiniFlagCanvas(ctx, qi.colors, qx + 12, qy + 38, 30, 20);
+        drawMiniFlagCanvas(ctx, qi.id, qi.colors, qx + 12, qy + 38, 30, 20);
         ctx.fillStyle = '#111827';
         ctx.font = `700 12px ${SOFT_SANS}`;
         ctx.fillText(trunc(qi.name, 20), qx + 50, qy + 52);
@@ -984,7 +973,7 @@ export function ShareResultCard({
       drawSectionHeader(ctx, isIt ? 'STATI MODERNI' : 'MODERN STATES', rx + 16, r4y + 20);
       dimStates.modern.slice(0, 3).forEach((dm, i) => {
         const ry = r4y + 34 + i * 37;
-        drawMiniFlagCanvas(ctx, dm.item.flag_colors, rx + 16, ry + 3, 28, 18);
+        drawMiniFlagCanvas(ctx, dm.item.id, dm.item.flag_colors, rx + 16, ry + 3, 28, 18);
         ctx.fillStyle = '#6B7280';
         ctx.font = `700 8px ${SOFT_SANS}`;
         ctx.fillText(dm.role.toUpperCase(), rx + 54, ry + 9);
@@ -1000,7 +989,7 @@ export function ShareResultCard({
       drawSectionHeader(ctx, isIt ? 'STATI STORICI' : 'HISTORICAL STATES', rx + 16, r4y + 180);
       dimStates.historical.slice(0, 3).forEach((dm, i) => {
         const ry = r4y + 194 + i * 37;
-        drawMiniFlagCanvas(ctx, dm.item.flag_colors, rx + 16, ry + 3, 28, 18);
+        drawMiniFlagCanvas(ctx, dm.item.id, dm.item.flag_colors, rx + 16, ry + 3, 28, 18);
         ctx.fillStyle = '#6B7280';
         ctx.font = `700 8px ${SOFT_SANS}`;
         ctx.fillText(dm.role.toUpperCase(), rx + 54, ry + 9);
@@ -1049,7 +1038,7 @@ export function ShareResultCard({
       drawSectionHeader(ctx, isIt ? 'MOVIMENTI' : 'MOVEMENTS', rx + 16, r5y + 20);
       dimMovs.slice(0, 3).forEach((dm, i) => {
         const ry = r5y + 34 + i * 37;
-        drawMiniFlagCanvas(ctx, dm.item.flag_colors, rx + 16, ry + 3, 28, 18);
+        drawMiniFlagCanvas(ctx, dm.item.id, dm.item.flag_colors, rx + 16, ry + 3, 28, 18);
         ctx.fillStyle = '#6B7280';
         ctx.font = `700 8px ${SOFT_SANS}`;
         ctx.fillText(dm.role.toUpperCase(), rx + 54, ry + 9);
@@ -1075,7 +1064,7 @@ export function ShareResultCard({
         ctx.textAlign = 'left';
       }
       if (opposites.system) {
-        drawMiniFlagCanvas(ctx, opposites.system.entry.flag_colors, rx + 16, r5y + 242, 28, 18);
+        drawMiniFlagCanvas(ctx, opposites.system.entry.id, opposites.system.entry.flag_colors, rx + 16, r5y + 242, 28, 18);
         ctx.fillStyle = '#111827';
         ctx.font = `700 12.5px ${SOFT_SANS}`;
         ctx.fillText(trunc(isIt ? opposites.system.entry.name_it : opposites.system.entry.name_en, 28), rx + 54, r5y + 256);

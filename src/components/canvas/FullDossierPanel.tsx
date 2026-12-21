@@ -309,7 +309,7 @@ export function FullDossierPanel({
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               {dimStates.modern.map((dm) => (
                 <div key={`mod-${dm.role}`} style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '8px 10px', borderRadius: '10px', background: '#F6F7F5' }}>
-                  <MiniFlag colors={dm.item.flag_colors} width={28} height={18} />
+                  <MiniFlag id={dm.item.id} colors={dm.item.flag_colors} width={28} height={18} />
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div className="oa-mono" style={{ fontSize: '0.64rem', color: '#6B7280' }}>{dm.role.toUpperCase()}</div>
                     <strong style={{ fontSize: '0.9rem', color: '#111827' }}>{isIt ? dm.item.name_it : dm.item.name_en}</strong>
@@ -327,7 +327,7 @@ export function FullDossierPanel({
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               {dimStates.historical.map((dm) => (
                 <div key={`hist-${dm.role}`} style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '8px 10px', borderRadius: '10px', background: '#F6F7F5' }}>
-                  <MiniFlag colors={dm.item.flag_colors} width={28} height={18} />
+                  <MiniFlag id={dm.item.id} colors={dm.item.flag_colors} width={28} height={18} />
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div className="oa-mono" style={{ fontSize: '0.64rem', color: '#6B7280' }}>{dm.role.toUpperCase()}</div>
                     <strong style={{ fontSize: '0.9rem', color: '#111827' }}>{isIt ? dm.item.name_it : dm.item.name_en}</strong>
@@ -370,7 +370,7 @@ export function FullDossierPanel({
           </div>
           {dimMovs.map((dm) => (
             <div key={`mov-${dm.role}`} style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '7px 10px', borderRadius: '10px', background: '#F6F7F5' }}>
-              <MiniFlag colors={dm.item.flag_colors} width={26} height={17} />
+              <MiniFlag id={dm.item.id} colors={dm.item.flag_colors} width={26} height={17} />
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div className="oa-mono" style={{ fontSize: '0.64rem', color: '#6B7280' }}>{dm.role.toUpperCase()}</div>
                 <strong style={{ fontSize: '0.88rem', color: '#111827' }}>{isIt ? dm.item.name_it : dm.item.name_en}</strong>

@@ -14,37 +14,65 @@ import {
   Users,
   Zap,
 } from 'lucide-react';
+import { getFlagPrimitives } from '@/engine/flags/flagRenderer';
 import type { EmblemIcon, IdeologyEmblem } from '@/engine/math/projectionsExtended';
 
-/** Miniature crisp vector flag rendered from 2 or 3 hex stripe colors. */
+/** Miniature crisp vexillological vector flag rendered from the unified 30×20 renderer. */
 export function MiniFlag({
+  id,
   colors,
   width = 24,
   height = 16,
 }: {
+  id?: string;
   colors?: string[];
   width?: number;
   height?: number;
 }) {
-  const palette = colors && colors.length > 0 ? colors : ['#334155', '#E2E8F0'];
-  const stripeH = height / palette.length;
+  const prims = getFlagPrimitives(id, colors);
 
   return (
     <svg
       width={width}
       height={height}
-      viewBox={`0 0 ${width} ${height}`}
+      viewBox="0 0 30 20"
+      preserveAspectRatio="xMidYMid slice"
       style={{
         borderRadius: '3px',
-        border: '1px solid rgba(0, 0, 0, 0.14)',
+        border: '1px solid rgba(0, 0, 0, 0.16)',
         flexShrink: 0,
         display: 'block',
       }}
       aria-hidden="true"
     >
-      {palette.map((c, idx) => (
-        <rect key={`${c}-${idx}`} x={0} y={idx * stripeH} width={width} height={stripeH + 0.3} fill={c} />
-      ))}
+      {prims.map((p, idx) => {
+        if (p.kind === 'rect') {
+          return <rect key={idx} x={p.x} y={p.y} width={p.w} height={p.h} fill={p.fill} />;
+        }
+        if (p.kind === 'circle') {
+          return <circle key={idx} cx={p.cx} cy={p.cy} r={p.r} fill={p.fill} />;
+        }
+        if (p.kind === 'line') {
+          return (
+            <line
+              key={idx}
+              x1={p.x1}
+              y1={p.y1}
+              x2={p.x2}
+              y2={p.y2}
+              stroke={p.stroke}
+              strokeWidth={p.strokeWidth}
+            />
+          );
+        }
+        return (
+          <polygon
+            key={idx}
+            points={p.points.map(([px, py]) => `${px},${py}`).join(' ')}
+            fill={p.fill}
+          />
+        );
+      })}
     </svg>
   );
 }
