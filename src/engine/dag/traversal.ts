@@ -88,8 +88,11 @@ export function findMatchingChoice(
 
 /**
  * Selects the next unvisited node ID from the branch priority queue first,
- * falling back to the base queue. Returns undefined when targetNodes is reached
- * or no eligible nodes remain.
+ * falling back to an axis-balanced selection from the base queue:
+ *   1. Unvisited Tier 1 root axioms first, picking the least-visited axis.
+ *   2. Then remaining eligible unvisited nodes (tier <= maxDepth), picking the
+ *      least-visited axis (preserving baseQueue order on ties).
+ * Returns undefined when targetNodes is reached or no eligible nodes remain.
  */
 export function selectNextNodeId(
   dag: DagIndex,
@@ -112,15 +115,40 @@ export function selectNextNodeId(
     }
   }
 
+  // Count visited nodes per axis so fallback always maximizes topic balance.
+  const visitedCounts = new Map<string, number>();
+  for (const id of visited) {
+    const node = dag.nodeMap.get(id);
+    if (!node) continue;
+    visitedCounts.set(node.category, (visitedCounts.get(node.category) ?? 0) + 1);
+  }
+
+  let bestTier1Id: string | undefined;
+  let bestTier1Count = Infinity;
+  let bestOtherId: string | undefined;
+  let bestOtherCount = Infinity;
+
   for (const candidateId of dag.baseQueue) {
     if (visited.has(candidateId)) continue;
     const candidate = dag.nodeMap.get(candidateId);
-    if (candidate && candidate.tier <= maxDepth) {
-      return { nextNodeId: candidateId, remainingBranchQueue };
+    if (!candidate || candidate.tier > maxDepth) continue;
+
+    const count = visitedCounts.get(candidate.category) ?? 0;
+    if (candidate.tier === 1) {
+      if (count < bestTier1Count) {
+        bestTier1Count = count;
+        bestTier1Id = candidateId;
+      }
+    } else if (count < bestOtherCount) {
+      bestOtherCount = count;
+      bestOtherId = candidateId;
     }
   }
 
-  return { nextNodeId: undefined, remainingBranchQueue };
+  return {
+    nextNodeId: bestTier1Id ?? bestOtherId,
+    remainingBranchQueue,
+  };
 }
 
 /**

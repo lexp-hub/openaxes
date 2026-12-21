@@ -1,12 +1,14 @@
 /**
- * @fileoverview True vector-SVG multi-page A4 PDF Report generator for OpenAxes.
+ * @fileoverview Screenshot-style vector-SVG A4 PDF Report generator for OpenAxes.
  *
- * Builds a complete, standalone, print-optimized HTML5 document containing pure
- * inline vector SVG graphics (never rasterized screenshots) so every chart,
- * diagram, emblem, flag, and the **100% expanded reasoning tree** stays razor
- * sharp at infinite zoom inside the exported PDF.
+ * Renders the `/results` page faithfully as a standalone print-optimized HTML5
+ * document with pure inline vector SVGs on the signature sage canvas (`#D3D8D1`)
+ * and crisp white rounded cards (`#FFFFFF`, `border-radius: 16px`,
+ * `1px solid #DCDFD9`). Intentionally omits the interactive Reasoning Tree and
+ * verbose premise log so the exported PDF mirrors a clean visual snapshot of
+ * the final diagnostic dossier.
  *
- * Printing uses a clean hidden iframe with `@page { size: A4; margin: 13mm; }`
+ * Printing uses a clean hidden iframe with `@page { size: A4; margin: 7mm; }`
  * and `print-color-adjust: exact` (zero external dependencies, 100% offline).
  */
 import theoreticalAnchors from '@/data/anchors/theoretical_anchors.json';
@@ -30,11 +32,9 @@ import {
   TestMode,
   TheoreticalAnchor,
 } from '@/engine/dag/types';
+import { StructuralTrait, projectToCompass } from '@/engine/math/projection';
 import {
-  StructuralTrait,
-  projectToCompass,
-} from '@/engine/math/projection';
-import {
+  ConflictCategory,
   ConflictDef,
   ConflictSide,
   CoreValueDef,
@@ -58,7 +58,6 @@ import {
   computeSubAxes,
   rankFormsOfGovernment,
 } from '@/engine/math/projectionsExtended';
-import nodesItRaw from '@/i18n/nodes_it.json';
 import { AXIS_IT, RECAL_IT } from '@/i18n/translations';
 import type { Locale } from '@/i18n/useLocale';
 
@@ -71,7 +70,6 @@ const CORE_VALUES = coreValuesData as CoreValueDef[];
 const SUB_AXES = subAxesData as SubAxisDef[];
 const POLICY_ISSUES = policyIssuesData as PolicyIssueDef[];
 const CONFLICTS = conflictsData as ConflictDef[];
-const NODES_IT = nodesItRaw as Record<string, { choices?: Record<string, { label?: string }> }>;
 
 const AXIS_COLORS: Record<AxisName, string> = {
   Sovereignty: '#2563EB',
@@ -82,47 +80,13 @@ const AXIS_COLORS: Record<AxisName, string> = {
   Justice: '#D97706',
 };
 
-const VALUE_TILE_COLORS = [
+const TILE_COLORS = [
   '#B91C1C', '#374151', '#B45309', '#1D4ED8', '#047857', '#7E22CE',
   '#BE185D', '#0F766E', '#4338CA', '#334155', '#DB2777', '#0D9488',
   '#D97706', '#DC2626', '#6D28D9', '#0284C7', '#15803D', '#9A3412',
   '#1E40AF', '#7C2D12', '#4D7C0F', '#9F1239', '#0E7490', '#475569',
   '#6B21A8', '#A16207', '#1D4B3B', '#B91C1C', '#0369A1', '#3F6212',
-  '#1E3A8A',
 ];
-
-const SUBDOMAIN_LABELS: Record<string, { en: string; it: string }> = {
-  SOV_ROOT_001: { en: 'Source of Rule', it: 'Fonte del Potere' },
-  ECO_ROOT_002: { en: 'Economic Order', it: 'Ordine Economico' },
-  CUL_ROOT_003: { en: 'Civic Identity', it: 'Identità Civica' },
-  PRG_ROOT_004: { en: 'Tech Pace', it: 'Ritmo Tecnico' },
-  ECL_ROOT_005: { en: 'Nature & Growth', it: 'Natura e Crescita' },
-  JUS_ROOT_006: { en: 'Purpose of Law', it: 'Senso della Pena' },
-  SOV_EXEC_013: { en: 'Executive Power', it: 'Potere Esecutivo' },
-  ECO_PROP_014: { en: 'Property Model', it: 'Modello Proprietà' },
-  ECO_PLAN_015: { en: 'Plan vs. Market', it: 'Piano vs. Mercato' },
-  CUL_SYN_016: { en: 'Cultural Norms', it: 'Norme Culturali' },
-  PRG_SYN_017: { en: 'AI Governance', it: 'Governance IA' },
-  JUS_SYN_018: { en: 'Harm & Repair', it: 'Danno e Riparo' },
-  SOV_FED_019: { en: 'Federalism', it: 'Federalismo' },
-  ECO_LAND_020: { en: 'Land & Rent', it: 'Terra e Rendita' },
-  CUL_SPEECH_021: { en: 'Free Expression', it: 'Libertà Espressione' },
-  PRG_GEO_022: { en: 'Geoengineering', it: 'Geoingegneria' },
-  ECL_REW_023: { en: 'Rewilding', it: 'Rinaturazione' },
-  JUS_ABOL_024: { en: 'Carceral System', it: 'Sistema Carcerario' },
-  SOV_SORT_025: { en: 'Direct Democracy', it: 'Democrazia Diretta' },
-  ECO_PAT_026: { en: 'Commons & Patents', it: 'Brevetti e Comuni' },
-  CUL_ASSIM_028: { en: 'Integration', it: 'Integrazione' },
-  PRG_BIO_029: { en: 'Biotech Ethics', it: 'Bioetica' },
-  ECL_WORK_030: { en: 'Work & Degrowth', it: 'Lavoro e Decrescita' },
-  JUS_MED_031: { en: 'Mediation', it: 'Mediazione' },
-  SOV_CONF_032: { en: 'Confederalism', it: 'Confederalismo' },
-  ECO_CYB_033: { en: 'Cybernetic Plan', it: 'Piano Cibernetico' },
-  CUL_KIN_034: { en: 'Kinship & Family', it: 'Famiglia e Legami' },
-  PRG_SLOW_035: { en: 'Reform vs. Rupture', it: 'Riforma vs. Rottura' },
-  ECL_SEA_036: { en: 'Ocean Commons', it: 'Comuni Marini' },
-  JUS_PREV_038: { en: 'Root Prevention', it: 'Prevenzione' },
-};
 
 const DOMAIN_META: Record<SubAxisDomain, { en: string; it: string }> = {
   governance: { en: 'Governance & Power', it: 'Governance e Potere' },
@@ -151,6 +115,7 @@ export interface PdfReportInput {
   conflictOverrides?: Record<string, ConflictSide>;
   archiveResults?: readonly ArchivedTestResult[];
   portraitDataUrl?: string | null;
+  portraitMap?: Record<string, string>;
 }
 
 function esc(str: string): string {
@@ -161,35 +126,39 @@ function esc(str: string): string {
     .replace(/"/g, '&quot;');
 }
 
-function trunc(text: string, maxLen: number): string {
-  const clean = text.replace(/\s+/g, ' ').trim();
-  return clean.length > maxLen ? `${clean.slice(0, maxLen - 1)}…` : clean;
+function initials(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return '?';
+  if (parts.length === 1) return parts[0]!.slice(0, 2).toUpperCase();
+  return `${parts[0]![0] ?? ''}${parts[parts.length - 1]![0] ?? ''}`.toUpperCase();
 }
 
-function axisGlyphPaths(axis: AxisName): string {
-  switch (axis) {
-    case 'Sovereignty':
-      return `<polygon points="12 3 21 8 3 8 12 3"/><line x1="6" y1="11" x2="6" y2="17"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/><line x1="18" y1="11" x2="18" y2="17"/><line x1="3" y1="20" x2="21" y2="20"/>`;
-    case 'Economy':
-      return `<circle cx="9" cy="9" r="5.5"/><path d="M18.2 10.6a5.5 5.5 0 1 1-7.6 7.6"/><path d="M9 6.5v5"/><path d="M7.3 8.2h2.6a1.1 1.1 0 0 1 0 2.2H7.6"/>`;
-    case 'Culture':
-      return `<circle cx="9" cy="8" r="3.2"/><path d="M3 19a6 6 0 0 1 12 0"/><circle cx="17" cy="9.5" r="2.5"/><path d="M16.5 19a4.5 4.5 0 0 0-1.5-3.4c.5-.4 1.2-.6 2-.6a4.5 4.5 0 0 1 4 4"/>`;
-    case 'Progress':
-      return `<polygon points="13 2 4 14 11 14 10 22 20 10 13 10 13 2"/>`;
-    case 'Ecology':
-      return `<path d="M12 21V11"/><path d="M12 13C12 8.5 8 6 4 6c0 4 2.5 7 8 7Z"/><path d="M12 11c0-4.5 4-7 8-7 0 4-2.5 7-8 7Z"/><path d="M7 21h10"/>`;
-    case 'Justice':
-      return `<path d="M12 3v17"/><path d="M5 7h14"/><path d="M5 7l-2.5 6h5L5 7Z"/><path d="M19 7l-2.5 6h5L19 7Z"/><path d="M8 20h8"/>`;
+function portraitAvatar(
+  anchor: TheoreticalAnchor,
+  size: number,
+  radius: string,
+  portraitMap: Record<string, string>,
+  fallbackDataUrl?: string | null,
+  borderStyle = '1px solid #E5E7EB'
+): string {
+  const src = portraitMap[anchor.anchor_id] ?? fallbackDataUrl ?? null;
+  if (src) {
+    return `<img src="${src}" alt="${esc(anchor.thinker_name)}" width="${size}" height="${size}" style="width:${size}px;height:${size}px;border-radius:${radius};object-fit:cover;object-position:top center;flex-shrink:0;display:block;border:${borderStyle}"/>`;
   }
+  const fontSize = Math.max(9, Math.round(size * 0.34));
+  return `<div style="width:${size}px;height:${size}px;border-radius:${radius};background:#1D4B3B;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:${fontSize}px;flex-shrink:0;border:${borderStyle}">${esc(initials(anchor.thinker_name))}</div>`;
 }
 
-function miniFlagSvg(colors?: string[], w = 22, h = 14): string {
+function miniFlagSvg(colors?: string[], w = 26, h = 17): string {
   const pal = colors && colors.length > 0 ? colors : ['#334155', '#E2E8F0'];
   const sh = h / pal.length;
   const rects = pal
-    .map((c, i) => `<rect x="0" y="${(i * sh).toFixed(2)}" width="${w}" height="${(sh + 0.3).toFixed(2)}" fill="${esc(c)}"/>`)
+    .map(
+      (c, i) =>
+        `<rect x="0" y="${(i * sh).toFixed(2)}" width="${w}" height="${(sh + 0.3).toFixed(2)}" fill="${esc(c)}"/>`
+    )
     .join('');
-  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="border-radius:2px;border:0.5px solid rgba(0,0,0,0.2);flex-shrink:0;display:inline-block;vertical-align:middle">${rects}</svg>`;
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="border-radius:3px;border:0.6px solid rgba(0,0,0,0.18);flex-shrink:0;display:block">${rects}</svg>`;
 }
 
 function emblemIconPaths(icon: EmblemIcon, color: string): string {
@@ -227,7 +196,7 @@ function emblemIconPaths(icon: EmblemIcon, color: string): string {
   }
 }
 
-function emblemSvg(em: IdeologyEmblem, size = 46): string {
+function emblemSvg(em: IdeologyEmblem, size = 48): string {
   if (em.icon === 'yin') {
     return `<svg width="${size}" height="${size}" viewBox="0 0 48 48" style="display:block;border-radius:999px;border:1.5px solid rgba(17,24,39,0.2)">
       <path d="M24 0a24 24 0 0 1 0 48 12 12 0 0 1 0-24 12 12 0 0 0 0-24Z" fill="#FFFFFF"/>
@@ -256,8 +225,8 @@ function buildCompassSvg(
   rankedAnchors: AnchorMatch[],
   isIt: boolean
 ): string {
-  const S = 290;
-  const pad = 28;
+  const S = 280;
+  const pad = 26;
   const inner = S - pad * 2;
   const cx = S / 2;
   const cy = S / 2;
@@ -268,7 +237,7 @@ function buildCompassSvg(
   const userX = toX(compass.x);
   const userY = toY(compass.y);
   const avgDoubt = ((doubt[0] ?? 40) + (doubt[1] ?? 40)) / 2;
-  const haloR = Math.max(10, (avgDoubt / 100) * 38);
+  const haloR = Math.max(10, (avgDoubt / 100) * 36);
 
   const q = inner / 2;
   const anchorDots = rankedAnchors
@@ -280,36 +249,36 @@ function buildCompassSvg(
       const ay = toY(as);
       const lastName = m.anchor.thinker_name.split(' ').slice(-1)[0] ?? '';
       return `<g>
-        <circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="3.6" fill="#FFFFFF" stroke="#111827" stroke-width="1.3"/>
-        <text x="${(ax + 5).toFixed(1)}" y="${(ay + 3).toFixed(1)}" font-size="8" font-weight="600" fill="#1F2937">${esc(lastName)}</text>
+        <circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="3.4" fill="#FFFFFF" stroke="#111827" stroke-width="1.3"/>
+        <text x="${(ax + 5).toFixed(1)}" y="${(ay + 3).toFixed(1)}" font-size="7.8" font-weight="600" fill="#1F2937">${esc(lastName)}</text>
       </g>`;
     })
     .join('');
 
-  return `<svg viewBox="0 0 ${S} ${S}" width="100%" style="max-width:290px;display:block;margin:0 auto" role="img" aria-label="Political Compass">
-    <rect x="${pad}" y="${pad}" width="${q}" height="${q}" fill="#E6B8BE"/>
+  return `<svg viewBox="0 0 ${S} ${S}" width="100%" style="max-width:265px;display:block;margin:0 auto" role="img" aria-label="Political Compass">
+    <rect x="${pad}" y="${pad}" width="${q}" height="${q}" fill="#E6B8BE" rx="2"/>
     <rect x="${pad + q}" y="${pad}" width="${q}" height="${q}" fill="#BDD2EB"/>
     <rect x="${pad}" y="${pad + q}" width="${q}" height="${q}" fill="#C7E3CE"/>
     <rect x="${pad + q}" y="${pad + q}" width="${q}" height="${q}" fill="#E8E1F0"/>
     <line x1="${cx}" y1="${pad}" x2="${cx}" y2="${pad + inner}" stroke="#334155" stroke-width="1"/>
     <line x1="${pad}" y1="${cy}" x2="${pad + inner}" y2="${cy}" stroke="#334155" stroke-width="1"/>
-    <rect x="${pad}" y="${pad}" width="${inner}" height="${inner}" fill="none" stroke="#334155" stroke-width="1.2"/>
-    <text x="${cx}" y="17" text-anchor="middle" font-size="9.5" font-weight="700" fill="#111827">${isIt ? 'AUTORITÀ · CENTRALISMO' : 'AUTHORITY · CENTRALIZED'}</text>
-    <text x="${cx}" y="${S - 9}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#111827">${isIt ? 'LIBERTÀ · AUTONOMIA' : 'LIBERTY · DISTRIBUTED'}</text>
-    <text x="11" y="${cy}" text-anchor="middle" font-size="9" font-weight="700" fill="#111827" transform="rotate(-90 11 ${cy})">${isIt ? 'BENI COMUNI' : 'COMMONS'}</text>
-    <text x="${S - 11}" y="${cy}" text-anchor="middle" font-size="9" font-weight="700" fill="#111827" transform="rotate(90 ${S - 11} ${cy})">${isIt ? 'MERCATI' : 'MARKETS'}</text>
+    <rect x="${pad}" y="${pad}" width="${inner}" height="${inner}" fill="none" stroke="#334155" stroke-width="1.15"/>
+    <text x="${cx}" y="16" text-anchor="middle" font-size="9" font-weight="700" fill="#111827">${isIt ? 'AUTORITÀ · CENTRALISMO' : 'AUTHORITY · CENTRALIZED'}</text>
+    <text x="${cx}" y="${S - 8}" text-anchor="middle" font-size="9" font-weight="700" fill="#111827">${isIt ? 'LIBERTÀ · AUTONOMIA' : 'LIBERTY · DISTRIBUTED'}</text>
+    <text x="11" y="${cy}" text-anchor="middle" font-size="8.6" font-weight="700" fill="#111827" transform="rotate(-90 11 ${cy})">${isIt ? 'BENI COMUNI' : 'COMMONS'}</text>
+    <text x="${S - 11}" y="${cy}" text-anchor="middle" font-size="8.6" font-weight="700" fill="#111827" transform="rotate(90 ${S - 11} ${cy})">${isIt ? 'MERCATI' : 'MARKETS'}</text>
     ${anchorDots}
     <circle cx="${userX.toFixed(1)}" cy="${userY.toFixed(1)}" r="${haloR.toFixed(1)}" fill="rgba(29,75,59,0.16)" stroke="#1D4B3B" stroke-width="1.2" stroke-dasharray="3 2.5"/>
-    <circle cx="${userX.toFixed(1)}" cy="${userY.toFixed(1)}" r="6" fill="#1D4B3B" stroke="#FFFFFF" stroke-width="2"/>
+    <circle cx="${userX.toFixed(1)}" cy="${userY.toFixed(1)}" r="5.6" fill="#1D4B3B" stroke="#FFFFFF" stroke-width="2"/>
   </svg>`;
 }
 
 /** 6-Axis Polar Radar SVG with epistemic uncertainty envelope. */
 function buildRadarSvg(positions: Float64Array, doubt: Float64Array, isIt: boolean): string {
-  const S = 290;
+  const S = 270;
   const cx = S / 2;
   const cy = S / 2;
-  const R = 92;
+  const R = 84;
   const n = CORE_AXES_ORDER.length;
 
   const pt = (idx: number, radius: number) => {
@@ -341,12 +310,12 @@ function buildRadarSvg(positions: Float64Array, doubt: Float64Array, isIt: boole
     const lbl = isIt ? AXIS_IT[axis].name : axis;
     const val = positions[i] ?? 0;
     return `<line x1="${cx}" y1="${cy}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="#CBD5E1" stroke-width="1"/>
-      <circle cx="${vx.toFixed(1)}" cy="${vy.toFixed(1)}" r="3.8" fill="${AXIS_COLORS[axis]}" stroke="#FFFFFF" stroke-width="1.4"/>
-      <text x="${lx.toFixed(1)}" y="${(ly - 2).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#111827">${esc(lbl)}</text>
-      <text x="${lx.toFixed(1)}" y="${(ly + 9).toFixed(1)}" text-anchor="middle" font-size="8.5" fill="#4B5563">${val >= 0 ? '+' : ''}${val.toFixed(0)}</text>`;
+      <circle cx="${vx.toFixed(1)}" cy="${vy.toFixed(1)}" r="3.6" fill="${AXIS_COLORS[axis]}" stroke="#FFFFFF" stroke-width="1.3"/>
+      <text x="${lx.toFixed(1)}" y="${(ly - 2).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="700" fill="#111827">${esc(lbl)}</text>
+      <text x="${lx.toFixed(1)}" y="${(ly + 9).toFixed(1)}" text-anchor="middle" font-size="8" fill="#4B5563">${val >= 0 ? '+' : ''}${val.toFixed(0)}</text>`;
   }).join('');
 
-  return `<svg viewBox="0 0 ${S} ${S}" width="100%" style="max-width:290px;display:block;margin:0 auto" role="img" aria-label="6-Axis Polar Radar">
+  return `<svg viewBox="0 0 ${S} ${S}" width="100%" style="max-width:255px;display:block;margin:0 auto" role="img" aria-label="6-Axis Polar Radar">
     <polygon points="${ring(1)}" fill="#F6F7F5" stroke="#CBD5E1" stroke-width="1"/>
     <polygon points="${ring(0.75)}" fill="none" stroke="#E2E8F0" stroke-width="0.9"/>
     <polygon points="${ring(0.5)}" fill="none" stroke="#64748B" stroke-width="1" stroke-dasharray="3 2.5"/>
@@ -369,230 +338,45 @@ function buildDualStateBarsHtml(positions: Float64Array, doubt: Float64Array, is
     const color = AXIS_COLORS[axisName];
     const posPct = ((pos + 100) / 200) * 100;
     const domPct = Math.round(((Math.abs(pos) + 100) / 200) * 100);
-    const domPole = pos >= 0
-      ? it?.positive_pole ?? def?.positive_pole ?? ''
-      : it?.negative_pole ?? def?.negative_pole ?? '';
+    const domPole =
+      pos >= 0
+        ? (it?.positive_pole ?? def?.positive_pole ?? '')
+        : (it?.negative_pole ?? def?.negative_pole ?? '');
     const halfBand = (d / 200) * 45;
     const bandLeft = Math.max(0, posPct - halfBand);
     const bandW = Math.min(100 - bandLeft, halfBand * 2);
     const fillX = pos >= 0 ? 50 : posPct;
     const fillW = Math.abs(posPct - 50);
 
-    return `<div style="padding:7px 10px;border:1px solid #E2E7DF;border-radius:8px;background:#F8F9F7;break-inside:avoid">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;font-size:10.5px">
-        <span><strong style="color:#111827">${esc(it ? it.name : axisName)}</strong> <span style="color:${color};font-weight:600;margin-left:4px">${esc(domPole)}</span></span>
-        <span style="font-variant-numeric:tabular-nums"><strong style="color:#111827">${domPct}%</strong> <span style="color:#6B7280;font-size:9px">P${pos >= 0 ? '+' : ''}${pos.toFixed(0)} · D${d.toFixed(0)}%</span></span>
+    return `<div style="padding:7px 9px;border:1px solid #E5E7EB;border-radius:10px;background:#F6F7F5">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:3px;font-size:9.3px;gap:6px">
+        <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">
+          <strong style="color:#111827">${esc(it ? it.name : axisName)}</strong>
+          <span style="color:${color};font-weight:600;margin-left:4px;font-size:8.2px">${esc(domPole)}</span>
+        </span>
+        <span style="font-variant-numeric:tabular-nums;white-space:nowrap">
+          <strong style="color:#111827">${domPct}%</strong>
+          <span style="color:#6B7280;font-size:7.6px"> P${pos >= 0 ? '+' : ''}${pos.toFixed(0)} · D${d.toFixed(0)}%</span>
+        </span>
       </div>
-      <svg viewBox="0 0 100 6" width="100%" height="9" preserveAspectRatio="none" style="display:block;border-radius:4px;overflow:hidden">
+      <svg viewBox="0 0 100 6" width="100%" height="7" preserveAspectRatio="none" style="display:block;border-radius:4px;overflow:hidden">
         <rect x="0" y="0" width="100" height="6" fill="#E5E7EB"/>
         <rect x="${bandLeft.toFixed(2)}" y="0" width="${bandW.toFixed(2)}" height="6" fill="${color}" fill-opacity="0.28"/>
         <rect x="${fillX.toFixed(2)}" y="0" width="${fillW.toFixed(2)}" height="6" fill="${color}"/>
         <rect x="49.7" y="0" width="0.6" height="6" fill="#111827"/>
-        <circle cx="${posPct.toFixed(2)}" cy="3" r="2.2" fill="#111827" stroke="#FFFFFF" stroke-width="0.6"/>
+        <circle cx="${posPct.toFixed(2)}" cy="3" r="2.1" fill="#111827" stroke="#FFFFFF" stroke-width="0.6"/>
       </svg>
-      <div style="display:flex;justify-content:space-between;font-size:8.3px;color:#6B7280;margin-top:2px">
-        <span>${esc(it ? it.negative_pole : def?.negative_pole ?? '')}</span>
-        <span>${esc(it ? it.positive_pole : def?.positive_pole ?? '')}</span>
+      <div style="display:flex;justify-content:space-between;font-size:7.2px;color:#6B7280;margin-top:2px">
+        <span>${esc(it ? it.negative_pole : (def?.negative_pole ?? ''))}</span>
+        <span>${esc(it ? it.positive_pole : (def?.positive_pole ?? ''))}</span>
       </div>
     </div>`;
   }).join('');
 }
 
 /**
- * Full 100% EXPANDED Reasoning Tree SVG — every single Tier 1, Tier 2, and
- * Tier 3 node is expanded simultaneously with zero overlap and a dedicated left
- * tier-label gutter. Tier 2 and Tier 3 automatically wrap into balanced bands
- * (max 7 cards per row) so even a full 135-node Yggdrasil evaluation stays
- * razor sharp and readable on A4 PDF pages.
- */
-function buildExpandedTreeSvg(
-  responses: readonly ResponseRecord[],
-  recalibrationEvents: readonly RecalibrationEvent[],
-  coherence: number,
-  isIt: boolean
-): string {
-  const graftByNode = new Map<string, RecalibrationEvent>();
-  for (const ev of recalibrationEvents) graftByNode.set(ev.triggered_by_node, ev);
-
-  const t1ByAxis = new Map<AxisName, ResponseRecord>();
-  for (const r of responses) {
-    if (r.tier === 1 && !t1ByAxis.has(r.category)) t1ByAxis.set(r.category, r);
-  }
-  const tier1 = CORE_AXES_ORDER.map((ax) => t1ByAxis.get(ax)).filter(
-    (r): r is ResponseRecord => Boolean(r)
-  );
-  const tier2 = responses.filter((r) => r.tier === 2);
-  const tier3 = responses.filter((r) => r.tier === 3);
-
-  const LEFT_GUTTER = 104;
-  const MAX_COLS = 7;
-  const T1_W = 158, T1_H = 56, T1_GAP = 168;
-  const T2_W = 152, T2_H = 52, T2_GAP = 162, T2_ROW_GAP = 72;
-  const T3_W = 148, T3_H = 48, T3_GAP = 158, T3_ROW_GAP = 66;
-
-  const t1StartX = LEFT_GUTTER + 16 + T1_W / 2;
-  const t1Nodes = tier1.map((r, i) => ({ r, x: t1StartX + i * T1_GAP, y: 158 }));
-  const t1Pos = new Map(t1Nodes.map((n) => [n.r.category, n]));
-
-  const chunkRows = <T,>(items: T[], cols: number): T[][] => {
-    const rows: T[][] = [];
-    for (let i = 0; i < items.length; i += cols) rows.push(items.slice(i, i + cols));
-    return rows;
-  };
-
-  // Order Tier 2 & Tier 3 by axis order so related branches stay adjacent within each wrapped band.
-  const axisRank = (ax: AxisName) => CORE_AXES_ORDER.indexOf(ax);
-  const t2Ordered = [...tier2].sort((a, b) => axisRank(a.category) - axisRank(b.category));
-  const t3Ordered = [...tier3].sort((a, b) => axisRank(a.category) - axisRank(b.category));
-
-  const t2Rows = chunkRows(t2Ordered, MAX_COLS);
-  const t3Rows = chunkRows(t3Ordered, MAX_COLS);
-
-  const contentCols = Math.max(
-    tier1.length,
-    t2Rows.length ? Math.max(...t2Rows.map((r) => r.length)) : 0,
-    t3Rows.length ? Math.max(...t3Rows.map((r) => r.length)) : 0,
-    6
-  );
-  const contentWidth = contentCols * T1_GAP;
-  const W = LEFT_GUTTER + 24 + contentWidth;
-
-  const layoutBand = (
-    rows: ResponseRecord[][],
-    startY: number,
-    rowGap: number,
-    cardW: number,
-    cardGap: number
-  ) => {
-    const nodes: { r: ResponseRecord; x: number; y: number; rowIdx: number }[] = [];
-    rows.forEach((row, rowIdx) => {
-      const y = startY + rowIdx * rowGap;
-      const rowWidth = (row.length - 1) * cardGap;
-      const startX = LEFT_GUTTER + 16 + Math.max(cardW / 2, (contentWidth - rowWidth) / 2);
-      row.forEach((r, colIdx) => {
-        nodes.push({ r, x: startX + colIdx * cardGap, y, rowIdx });
-      });
-    });
-    return nodes;
-  };
-
-  const t2StartY = 266;
-  const t2Nodes = layoutBand(t2Rows, t2StartY, T2_ROW_GAP, T2_W, T2_GAP);
-  const t2Pos = new Map<AxisName, { x: number; y: number }>();
-  for (const n of t2Nodes) {
-    if (!t2Pos.has(n.r.category)) t2Pos.set(n.r.category, { x: n.x, y: n.y });
-  }
-
-  const hasT2 = t2Nodes.length > 0;
-  const t2BottomY = hasT2
-    ? t2StartY + (t2Rows.length - 1) * T2_ROW_GAP + T2_H / 2
-    : 158 + T1_H / 2;
-
-  const t3StartY = t2BottomY + 62;
-  const t3Nodes = layoutBand(t3Rows, t3StartY, T3_ROW_GAP, T3_W, T3_GAP);
-  const hasT3 = t3Nodes.length > 0;
-  const t3BottomY = hasT3
-    ? t3StartY + (t3Rows.length - 1) * T3_ROW_GAP + T3_H / 2
-    : t2BottomY;
-
-  const H = t3BottomY + 28;
-  const rootX = t1Nodes.length
-    ? (t1Nodes[0]!.x + t1Nodes[t1Nodes.length - 1]!.x) / 2
-    : W / 2;
-
-  const curve = (x1: number, y1: number, x2: number, y2: number) => {
-    const my = y1 + (y2 - y1) * 0.5;
-    return `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${x1.toFixed(1)} ${my.toFixed(1)}, ${x2.toFixed(1)} ${my.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
-  };
-
-  const getSub = (r: ResponseRecord) => {
-    const exact = SUBDOMAIN_LABELS[r.node_id];
-    if (exact) return isIt ? exact.it : exact.en;
-    return isIt ? AXIS_IT[r.category].name : r.category;
-  };
-  const getChoice = (r: ResponseRecord) =>
-    isIt ? NODES_IT[r.node_id]?.choices?.[r.choice_id]?.label ?? r.choice_label : r.choice_label;
-
-  const edges1 = t1Nodes
-    .map((n) => `<path d="${curve(rootX, 74, n.x, n.y - T1_H / 2)}" fill="none" stroke="${graftByNode.has(n.r.node_id) ? '#B85D3B' : '#4C6B5C'}" stroke-width="2.4" ${graftByNode.has(n.r.node_id) ? 'stroke-dasharray="5 3"' : ''}/>`)
-    .join('');
-
-  // Connect first row of Tier 2 directly to Tier 1 parent nodes; connect subsequent rows with subtle spine lines to avoid spiderweb clutter.
-  const edges2 = t2Nodes
-    .map((n) => {
-      const g = graftByNode.has(n.r.node_id);
-      if (n.rowIdx === 0) {
-        const px = t1Pos.get(n.r.category)?.x ?? rootX;
-        const py = (t1Pos.get(n.r.category)?.y ?? 158) + T1_H / 2;
-        return `<path d="${curve(px, py, n.x, n.y - T2_H / 2)}" fill="none" stroke="${g ? '#B85D3B' : '#648574'}" stroke-width="1.8" ${g ? 'stroke-dasharray="4 3"' : ''}/>`;
-      }
-      const prevRowY = n.y - T2_ROW_GAP + T2_H / 2;
-      return `<line x1="${n.x.toFixed(1)}" y1="${prevRowY.toFixed(1)}" x2="${n.x.toFixed(1)}" y2="${(n.y - T2_H / 2).toFixed(1)}" stroke="${g ? '#B85D3B' : '#94ADA0'}" stroke-width="1.3" ${g ? 'stroke-dasharray="3 3"' : ''}/>`;
-    })
-    .join('');
-
-  const edges3 = t3Nodes
-    .map((n) => {
-      const g = graftByNode.has(n.r.node_id);
-      if (n.rowIdx === 0) {
-        const p2 = t2Pos.get(n.r.category);
-        const p1 = t1Pos.get(n.r.category);
-        const px = p2?.x ?? p1?.x ?? rootX;
-        const py = hasT2 ? t2BottomY : (p1?.y ?? 158) + T1_H / 2;
-        return `<path d="${curve(px, py, n.x, n.y - T3_H / 2)}" fill="none" stroke="${g ? '#B85D3B' : '#7E9C8B'}" stroke-width="1.4" stroke-opacity="0.7" ${g ? 'stroke-dasharray="4 3"' : ''}/>`;
-      }
-      const prevRowY = n.y - T3_ROW_GAP + T3_H / 2;
-      return `<line x1="${n.x.toFixed(1)}" y1="${prevRowY.toFixed(1)}" x2="${n.x.toFixed(1)}" y2="${(n.y - T3_H / 2).toFixed(1)}" stroke="${g ? '#B85D3B' : '#B4C7BD'}" stroke-width="1.1" ${g ? 'stroke-dasharray="3 3"' : ''}/>`;
-    })
-    .join('');
-
-  const renderNode = (
-    r: ResponseRecord,
-    x: number,
-    y: number,
-    w: number,
-    h: number,
-    tierTag: string
-  ) => {
-    const g = graftByNode.has(r.node_id);
-    const accent = g ? '#B85D3B' : AXIS_COLORS[r.category];
-    const fill = g ? '#FCEAE3' : '#FFFFFF';
-    return `<g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)})">
-      <rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="9" fill="${fill}" stroke="${accent}" stroke-width="1.6"/>
-      <rect x="${-w / 2 + 8}" y="${-h / 2 + 8}" width="18" height="18" rx="5" fill="${accent}"/>
-      <g transform="translate(${-w / 2 + 10.5},${-h / 2 + 10.5}) scale(0.54)" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${axisGlyphPaths(r.category)}</g>
-      <text x="${-w / 2 + 31}" y="${-h / 2 + 17}" font-size="9" font-weight="700" fill="${g ? '#9A3412' : '#111827'}">${esc(trunc(getSub(r), 19))}</text>
-      <text x="${-w / 2 + 31}" y="${-h / 2 + 26.5}" font-size="7.2" fill="#6B7280">${esc(isIt ? AXIS_IT[r.category].name : r.category)} · ${tierTag}</text>
-      <text x="${-w / 2 + 8}" y="${h / 2 - 9}" font-size="7.8" fill="#374151">${esc(trunc(getChoice(r), 22))}</text>
-    </g>`;
-  };
-
-  const nodes1 = t1Nodes.map((n) => renderNode(n.r, n.x, n.y, T1_W, T1_H, 'T1')).join('');
-  const nodes2 = t2Nodes.map((n) => renderNode(n.r, n.x, n.y, T2_W, T2_H, 'T2')).join('');
-  const nodes3 = t3Nodes.map((n) => renderNode(n.r, n.x, n.y, T3_W, T3_H, 'T3')).join('');
-
-  const t2BandMidY = hasT2 ? (t2StartY + t2StartY + (t2Rows.length - 1) * T2_ROW_GAP) / 2 : 0;
-  const t3BandMidY = hasT3 ? (t3StartY + t3StartY + (t3Rows.length - 1) * T3_ROW_GAP) / 2 : 0;
-
-  return `<svg viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" width="100%" style="display:block;border:1px solid #D4DAD1;border-radius:10px;background:#ECEFE9" role="img" aria-label="Full Expanded Reasoning Tree">
-    <rect x="0" y="0" width="${LEFT_GUTTER - 6}" height="${H.toFixed(0)}" fill="#E1E6DD"/>
-    <line x1="${LEFT_GUTTER - 6}" y1="0" x2="${LEFT_GUTTER - 6}" y2="${H.toFixed(0)}" stroke="#CBD3C7" stroke-width="1.2"/>
-    <text x="12" y="54" font-size="9" font-weight="700" fill="#4B5563">${isIt ? 'ORIGINE' : 'ORIGIN'}</text>
-    <text x="12" y="161" font-size="9" font-weight="700" fill="#1D4B3B">${isIt ? 'RADICI · T1' : 'ROOTS · T1'}</text>
-    ${hasT2 ? `<text x="12" y="${(t2BandMidY - 2).toFixed(1)}" font-size="9" font-weight="700" fill="#4B5563">${isIt ? 'RAMI · T2' : 'BRANCHES · T2'}</text><text x="12" y="${(t2BandMidY + 10).toFixed(1)}" font-size="7.5" fill="#6B7280">${t2Nodes.length} ${isIt ? 'nodi' : 'nodes'}</text>` : ''}
-    ${hasT3 ? `<text x="12" y="${(t3BandMidY - 2).toFixed(1)}" font-size="9" font-weight="700" fill="#4B5563">${isIt ? 'CHIOMA · T3' : 'CANOPY · T3'}</text><text x="12" y="${(t3BandMidY + 10).toFixed(1)}" font-size="7.5" fill="#6B7280">${t3Nodes.length} ${isIt ? 'nodi' : 'nodes'}</text>` : ''}
-    ${edges1}${edges2}${edges3}
-    <g transform="translate(${rootX.toFixed(1)}, 50)">
-      <rect x="-126" y="-24" width="252" height="48" rx="12" fill="#1D4B3B"/>
-      <text y="-3" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">${isIt ? 'Radice Epistemica' : 'Epistemic Root'}</text>
-      <text y="12" text-anchor="middle" font-size="9.5" fill="#D1FAE5">${Math.round(coherence)}% ${isIt ? 'Coerenza' : 'Coherence'} · ${responses.length} ${isIt ? 'nodi' : 'nodes'}</text>
-    </g>
-    ${nodes1}${nodes2}${nodes3}
-  </svg>`;
-}
-
-/**
- * Generates the complete standalone HTML5 + inline vector SVG A4 PDF report.
+ * Generates the complete screenshot-style `/results` HTML5 + inline vector SVG
+ * A4 PDF report WITHOUT the Reasoning Tree or premise log.
  */
 export function buildPrintablePdfReportHtml(input: PdfReportInput): string {
   const {
@@ -609,6 +393,7 @@ export function buildPrintablePdfReportHtml(input: PdfReportInput): string {
     conflictOverrides = {},
     archiveResults = [],
     portraitDataUrl,
+    portraitMap = {},
   } = input;
 
   const isIt = locale === 'it';
@@ -631,37 +416,26 @@ export function buildPrintablePdfReportHtml(input: PdfReportInput): string {
   const compassSvg = buildCompassSvg(positions, doubt, rankedAnchors, isIt);
   const radarSvg = buildRadarSvg(positions, doubt, isIt);
   const dualBarsHtml = buildDualStateBarsHtml(positions, doubt, isIt);
-  const treeSvg = buildExpandedTreeSvg(responses, recalibrationEvents, coherence, isIt);
 
-  const graftByNode = new Map<string, RecalibrationEvent>();
-  for (const ev of recalibrationEvents) graftByNode.set(ev.triggered_by_node, ev);
+  const leafMarkSvg = `<svg width="22" height="22" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;display:block">
+    <defs><mask id="pdf-leaf-mask"><rect width="32" height="32" fill="#FFFFFF"/><path d="M7.5 24.5L21 11" stroke="#000000" stroke-width="2.2" stroke-linecap="round"/><path d="M13.8 18.2L13.5 13.5M13.8 18.2L18.5 18.5" stroke="#000000" stroke-width="1.6" stroke-linecap="round"/></mask></defs>
+    <path d="M5.5 26.5C5.5 13.2 13.8 4.8 27 4C26.2 17.2 17.8 26.5 5.5 26.5Z" fill="#1D4B3B" mask="url(#pdf-leaf-mask)"/>
+    <path d="M4.2 27.8L7.2 24.8" stroke="#1D4B3B" stroke-width="2.2" stroke-linecap="round"/>
+  </svg>`;
 
-  const auditRowsHtml = responses
-    .map((r, i) => {
-      const choiceTxt = isIt
-        ? NODES_IT[r.node_id]?.choices?.[r.choice_id]?.label ?? r.choice_label
-        : r.choice_label;
-      const graft = graftByNode.get(r.node_id);
-      const axLbl = isIt ? AXIS_IT[r.category].name : r.category;
-      const note = graft
-        ? `<span style="color:#9A3412;font-weight:600">${esc(isIt ? RECAL_IT[graft.rule_id] ?? graft.description : graft.description)}</span>`
-        : '—';
-      return `<tr>
-        <td style="font-variant-numeric:tabular-nums;color:#6B7280">${i + 1}</td>
-        <td><strong>T${r.tier}</strong></td>
-        <td><span style="display:inline-block;width:7px;height:7px;border-radius:99px;background:${AXIS_COLORS[r.category]};margin-right:5px"></span>${esc(axLbl)}</td>
-        <td>${esc(choiceTxt)}</td>
-        <td style="font-size:8.6px">${note}</td>
-      </tr>`;
-    })
+  const traitsHtml = traits
+    .map(
+      (tr) =>
+        `<span style="display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,0.68);border:1px solid rgba(47,50,47,0.16);color:#2F322F;font-size:8.4px;font-weight:600">◆ ${esc(isIt ? tr.label_it : tr.label_en)}</span>`
+    )
     .join('');
 
   const emblemsHtml = emblems
     .map(
       (em) => `<div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px">
-        ${emblemSvg(em, 44)}
-        <div style="font-size:9px;font-weight:700;line-height:1.15;color:#111827">${esc(isIt ? em.label_it : em.label_en)}</div>
-        <div style="font-size:7.6px;color:#6B7280">${esc(isIt ? em.slot_it : em.slot_en)}</div>
+        ${emblemSvg(em, 48)}
+        <div style="font-size:8.8px;font-weight:700;line-height:1.15;color:#111827">${esc(isIt ? em.label_it : em.label_en)}</div>
+        <div style="font-size:7.2px;color:#6B7280">${esc(isIt ? em.slot_it : em.slot_en)}</div>
       </div>`
     )
     .join('');
@@ -671,15 +445,42 @@ export function buildPrintablePdfReportHtml(input: PdfReportInput): string {
       const pos = cv.score >= 0;
       const domPct = pos ? cv.pct : 100 - cv.pct;
       const chosen = pos
-        ? isIt ? cv.def.pos_label_it : cv.def.pos_label_en
-        : isIt ? cv.def.neg_label_it : cv.def.neg_label_en;
+        ? isIt
+          ? cv.def.pos_label_it
+          : cv.def.pos_label_en
+        : isIt
+        ? cv.def.neg_label_it
+        : cv.def.neg_label_en;
       const cat = (isIt ? cv.def.name_it : cv.def.name_en).split(' vs.')[0] ?? '';
-      return `<div style="background:${VALUE_TILE_COLORS[idx % VALUE_TILE_COLORS.length]};color:#FFFFFF;border-radius:7px;padding:6px 8px;display:flex;justify-content:space-between;align-items:center;gap:6px;break-inside:avoid">
+      return `<div style="background:${TILE_COLORS[idx % TILE_COLORS.length]};color:#FFFFFF;border-radius:10px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;gap:6px">
         <div style="min-width:0">
-          <div style="font-size:6.8px;text-transform:uppercase;opacity:0.86;letter-spacing:0.04em;font-weight:600">${esc(cat)}</div>
-          <div style="font-size:8.8px;font-weight:700;line-height:1.15">${esc(chosen)}</div>
+          <div style="font-size:6.4px;text-transform:uppercase;opacity:0.86;letter-spacing:0.05em;font-weight:700">${esc(cat)}</div>
+          <div style="font-size:8.8px;font-weight:700;line-height:1.18">${esc(chosen)}</div>
         </div>
-        <span style="font-size:9px;font-weight:700;font-variant-numeric:tabular-nums">${domPct}%</span>
+        <span style="font-size:8.8px;font-weight:700;font-variant-numeric:tabular-nums;opacity:0.95">${domPct}%</span>
+      </div>`;
+    })
+    .join('');
+
+  const issuesHtml = issues
+    .map((item) => {
+      const stance = item.dominantPositive
+        ? isIt
+          ? item.def.pos_stance_it
+          : item.def.pos_stance_en
+        : isIt
+        ? item.def.neg_stance_it
+        : item.def.neg_stance_en;
+      return `<div style="padding:8px 10px;border-radius:10px;background:#F6F7F5;border:1px solid #E5E7EB">
+        <div style="font-size:6.8px;color:#6B7280;text-transform:uppercase;letter-spacing:0.04em">${esc(isIt ? item.def.topic_it : item.def.topic_en)}</div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin:2px 0 4px;gap:6px">
+          <strong style="font-size:9px;color:#111827">${esc(stance)}</strong>
+          <span style="font-size:8.4px;font-weight:700;color:#111827;font-variant-numeric:tabular-nums">${item.dominantPct}%</span>
+        </div>
+        <svg viewBox="0 0 100 4" width="100%" height="5" preserveAspectRatio="none" style="display:block;border-radius:99px">
+          <rect x="0" y="0" width="100" height="4" fill="#E5E7EB"/>
+          <rect x="0" y="0" width="${item.dominantPct}" height="4" fill="${esc(item.def.color)}"/>
+        </svg>
       </div>`;
     })
     .join('');
@@ -690,99 +491,163 @@ export function buildPrintablePdfReportHtml(input: PdfReportInput): string {
       const rows = items
         .map((sa) => {
           const domPos = sa.score >= 0;
-          const domPct = domPos ? sa.pct : 100 - sa.pct;
           const pole = domPos
-            ? isIt ? sa.def.pos_pole_it : sa.def.pos_pole_en
-            : isIt ? sa.def.neg_pole_it : sa.def.neg_pole_en;
-          return `<div style="margin-bottom:5px">
-            <div style="display:flex;justify-content:space-between;font-size:8.5px;margin-bottom:2px">
-              <strong>${esc(isIt ? sa.def.name_it : sa.def.name_en)}</strong>
-              <span style="color:${sa.def.color};font-weight:700">${domPct}% ${esc(pole)}</span>
+            ? isIt
+              ? sa.def.pos_pole_it
+              : sa.def.pos_pole_en
+            : isIt
+            ? sa.def.neg_pole_it
+            : sa.def.neg_pole_en;
+          return `<div>
+            <div style="display:flex;justify-content:space-between;font-size:8.3px;margin-bottom:2px;gap:6px">
+              <strong style="color:#111827">${esc(isIt ? sa.def.name_it : sa.def.name_en)}</strong>
+              <span style="color:${sa.def.color};font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap">${sa.score >= 0 ? '+' : ''}${sa.score.toFixed(0)} · ${esc(pole)}</span>
             </div>
-            <svg viewBox="0 0 100 4" width="100%" height="5" preserveAspectRatio="none" style="display:block;border-radius:3px">
+            <svg viewBox="0 0 100 4" width="100%" height="5" preserveAspectRatio="none" style="display:block;border-radius:99px">
               <rect x="0" y="0" width="100" height="4" fill="#E5E7EB"/>
-              <rect x="${domPos ? 50 : sa.pct}" y="0" width="${Math.abs(sa.pct - 50)}" height="4" fill="${sa.def.color}"/>
+              <rect x="${domPos ? 50 : sa.pct}" y="0" width="${Math.abs(sa.pct - 50)}" height="4" fill="${esc(sa.def.color)}"/>
               <rect x="49.6" y="0" width="0.8" height="4" fill="#111827"/>
             </svg>
+            <div style="display:flex;justify-content:space-between;font-size:6.8px;color:#6B7280;margin-top:1.5px">
+              <span>${esc(isIt ? sa.def.neg_pole_it : sa.def.neg_pole_en)}</span>
+              <span>${esc(isIt ? sa.def.pos_pole_it : sa.def.pos_pole_en)}</span>
+            </div>
           </div>`;
         })
         .join('');
-      return `<div style="border:1px solid #E2E7DF;border-radius:8px;padding:8px 10px;background:#F8F9F7;break-inside:avoid">
-        <div style="font-size:8.2px;font-weight:700;text-transform:uppercase;color:#1D4B3B;letter-spacing:0.05em;margin-bottom:5px">${esc(isIt ? DOMAIN_META[dom].it : DOMAIN_META[dom].en)}</div>
+      return `<div style="border:1px solid #E5E7EB;border-radius:12px;padding:10px 12px;background:#F6F7F5;display:flex;flex-direction:column;gap:8px">
+        <div style="font-size:7.2px;font-weight:700;text-transform:uppercase;color:#374151;letter-spacing:0.06em">${esc(isIt ? DOMAIN_META[dom].it : DOMAIN_META[dom].en)}</div>
         ${rows}
       </div>`;
     })
     .join('');
 
-  const conflictsHtml = conflicts
-    .map((c) => {
-      const sideLabel = c.side === 'neutral'
-        ? isIt ? 'Neutrale' : 'Neutral'
-        : c.side === 'A'
-        ? isIt ? c.def.side_a_it : c.def.side_a_en
-        : isIt ? c.def.side_b_it : c.def.side_b_en;
-      const sideColor = c.side === 'neutral' ? '#64748B' : c.side === 'A' ? c.def.side_a_color : c.def.side_b_color;
-      return `<tr>
-        <td style="font-size:8px;color:#6B7280;text-transform:uppercase">${esc(c.def.category)}</td>
-        <td style="font-weight:600">${esc(isIt ? c.def.title_it : c.def.title_en)}</td>
-        <td><span style="color:${sideColor};font-weight:700">${esc(sideLabel)}</span></td>
-        <td style="text-align:right;font-variant-numeric:tabular-nums"><strong>${c.pct}%</strong>${c.isUserOverride ? ' ★' : ''}</td>
-      </tr>`;
-    })
+  const cabinetHtml = cabinet
+    .map(
+      (seat) => `<div style="padding:9px;border-radius:12px;background:#F6F7F5;border:1px solid #E5E7EB;display:flex;flex-direction:column;gap:6px">
+        <div style="font-size:6.4px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#6B7280">${esc(isIt ? seat.title_it : seat.title_en)}</div>
+        <div style="display:flex;align-items:center;gap:7px">
+          ${portraitAvatar(seat.anchor, 36, '8px', portraitMap, null)}
+          <div style="min-width:0">
+            <div style="font-weight:700;font-size:8.4px;line-height:1.15;color:#111827">${esc(seat.anchor.thinker_name)}</div>
+            <div style="font-size:7.4px;color:#6B7280;font-variant-numeric:tabular-nums">${Math.round(seat.confidenceScore)}%</div>
+          </div>
+        </div>
+        <div style="font-size:7.2px;color:#6B7280;line-height:1.25">${esc(seat.anchor.label)}</div>
+      </div>`
+    )
     .join('');
 
-  const issuesHtml = issues
-    .map((it) => {
-      const stance = it.dominantPositive
-        ? isIt ? it.def.pos_stance_it : it.def.pos_stance_en
-        : isIt ? it.def.neg_stance_it : it.def.neg_stance_en;
-      return `<div style="display:flex;justify-content:space-between;align-items:center;padding:5px 8px;border-radius:6px;background:#F8F9F7;border:1px solid #E2E7DF;font-size:8.7px;break-inside:avoid">
-        <span><strong style="color:#111827">${esc(isIt ? it.def.topic_it : it.def.topic_en)}</strong>: <span style="color:${it.def.color};font-weight:600">${esc(stance)}</span></span>
-        <strong style="font-variant-numeric:tabular-nums">${it.dominantPct}%</strong>
+  const conflictCategories: [ConflictCategory, string][] = [
+    ['personal', isIt ? 'Personali' : 'Personal'],
+    ['modern', isIt ? 'Moderni' : 'Modern'],
+    ['historical', isIt ? 'Storici' : 'Historical'],
+  ];
+
+  const conflictsHtml = conflictCategories
+    .map(([cat, label]) => {
+      const items = conflicts.filter((c) => c.def.category === cat);
+      const cards = items
+        .map((cr) => {
+          const sideColor =
+            cr.side === 'neutral'
+              ? '#6B7280'
+              : cr.side === 'A'
+              ? cr.def.side_a_color
+              : cr.def.side_b_color;
+          const sideLabel =
+            cr.side === 'neutral'
+              ? isIt
+                ? 'Neutrale'
+                : 'Neutral'
+              : cr.side === 'A'
+              ? isIt
+                ? cr.def.side_a_it
+                : cr.def.side_a_en
+              : isIt
+              ? cr.def.side_b_it
+              : cr.def.side_b_en;
+          const barLeft = cr.side === 'neutral' ? 40 : 0;
+          const barWidth = cr.side === 'neutral' ? 20 : cr.pct;
+          return `<div style="padding:7px 9px;border-radius:10px;background:#F6F7F5;border:1px solid #E5E7EB">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:4px">
+              <strong style="font-size:8.2px;color:#111827">${esc(isIt ? cr.def.title_it : cr.def.title_en)}</strong>
+              <span style="font-size:7.4px;font-weight:700;color:${sideColor};white-space:nowrap;font-variant-numeric:tabular-nums">${esc(sideLabel)} · ${cr.pct}%${cr.isUserOverride ? ' ★' : ''}</span>
+            </div>
+            <svg viewBox="0 0 100 4" width="100%" height="5" preserveAspectRatio="none" style="display:block;border-radius:99px">
+              <rect x="0" y="0" width="100" height="4" fill="#E5E7EB"/>
+              <rect x="${barLeft}" y="0" width="${barWidth}" height="4" fill="${sideColor}"/>
+            </svg>
+          </div>`;
+        })
+        .join('');
+      return `<div style="margin-bottom:8px">
+        <div style="font-size:7px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#6B7280;margin-bottom:5px">— ${esc(label)}</div>
+        <div class="grid-2" style="gap:6px">${cards}</div>
       </div>`;
     })
     .join('');
 
+  const graftsHtml =
+    recalibrationEvents.length === 0
+      ? `<p style="margin:0;font-size:8.6px;color:#6B7280">${isIt ? 'Nessuna contraddizione assiomatica ha attivato un innesto di revisione in questa sessione.' : 'No axiomatic contradictions triggered a revision graft in this session.'}</p>`
+      : recalibrationEvents
+          .map(
+            (ev) => `<div style="padding:8px 10px;border-radius:10px;background:#F6F7F5;border-left:3px solid #B85D3B;margin-bottom:6px">
+              <div style="font-size:7.8px;font-weight:700;color:#9A3412">
+                ${esc(ev.rule_id)} · ${isIt ? 'Attivato da' : 'Triggered by'} “${esc(ev.triggered_by_choice)}”
+              </div>
+              <div style="font-size:8.2px;color:#1F2937;margin:2px 0">${esc(isIt ? (RECAL_IT[ev.rule_id] ?? ev.description) : ev.description)}</div>
+              <div style="font-size:7.2px;color:#6B7280;font-variant-numeric:tabular-nums">${ev.applied_updates
+                .map(
+                  (u) =>
+                    `${esc(isIt ? AXIS_IT[u.axis].name : u.axis)}: ${(u.recalibration_factor * 100).toFixed(0)}, +${u.uncertainty_penalty.toFixed(0)}% ${isIt ? 'dubbio' : 'doubt'}`
+                )
+                .join(' | ')}</div>
+            </div>`
+          )
+          .join('');
+
   const archiveSectionHtml =
     archiveResults.length > 0
-      ? `<section class="section page-break-before">
-          <div class="sec-kicker">${isIt ? 'TEST DELL’ARCHIVIO COMPLETATI' : 'COMPLETED ARCHIVE TESTS'}</div>
-          <h2 class="sec-title">${isIt ? `Altri Test Completati (${archiveResults.length})` : `Completed Archive Tests (${archiveResults.length})`}</h2>
-          <div style="display:grid;grid-template-columns:1fr;gap:10px">
+      ? `<section class="oa-card">
+          <div class="kicker">— ${isIt ? 'TEST DELL’ARCHIVIO COMPLETATI' : 'COMPLETED ARCHIVE TESTS'}</div>
+          <h2 class="sec-h2">${isIt ? `Altri Test Completati (${archiveResults.length})` : `Completed Archive Tests (${archiveResults.length})`}</h2>
+          <div style="display:flex;flex-direction:column;gap:9px">
             ${archiveResults
               .map((tr) => {
                 const bars = tr.axes
                   .map((ax) => {
                     const dp = ax.score >= 0;
                     const dPct = dp ? ax.pct : 100 - ax.pct;
-                    const lbl = dp ? (isIt ? ax.pos_it : ax.pos_en) : (isIt ? ax.neg_it : ax.neg_en);
-                    return `<div style="margin-bottom:4px">
-                      <div style="display:flex;justify-content:space-between;font-size:8.5px;margin-bottom:1.5px">
-                        <strong>${esc(isIt ? ax.name_it : ax.name_en)}</strong>
-                        <span style="color:${ax.color};font-weight:700">${dPct}% ${esc(lbl)}</span>
+                    const lbl = dp ? (isIt ? ax.pos_it : ax.pos_en) : isIt ? ax.neg_it : ax.neg_en;
+                    return `<div>
+                      <div style="display:flex;justify-content:space-between;font-size:8px;margin-bottom:1.5px;gap:4px">
+                        <strong style="color:#111827">${esc(isIt ? ax.name_it : ax.name_en)}</strong>
+                        <span style="color:${ax.color};font-weight:700;font-variant-numeric:tabular-nums">${dPct}% ${esc(lbl)}</span>
                       </div>
-                      <svg viewBox="0 0 100 4" width="100%" height="5" preserveAspectRatio="none" style="display:block;border-radius:3px">
+                      <svg viewBox="0 0 100 4" width="100%" height="4.5" preserveAspectRatio="none" style="display:block;border-radius:99px">
                         <rect x="0" y="0" width="100" height="4" fill="#E5E7EB"/>
-                        <rect x="${dp ? 50 : ax.pct}" y="0" width="${Math.abs(ax.pct - 50)}" height="4" fill="${ax.color}"/>
+                        <rect x="${dp ? 50 : ax.pct}" y="0" width="${Math.abs(ax.pct - 50)}" height="4" fill="${esc(ax.color)}"/>
                         <rect x="49.6" y="0" width="0.8" height="4" fill="#111827"/>
                       </svg>
                     </div>`;
                   })
                   .join('');
-                return `<div style="border:1.2px solid #D4DAD1;border-radius:10px;overflow:hidden;break-inside:avoid">
+                return `<div style="border:1px solid #DCDFD9;border-radius:12px;overflow:hidden;break-inside:avoid">
                   <div style="background:${esc(tr.accent)};color:#FFFFFF;padding:8px 12px;display:flex;justify-content:space-between;align-items:center">
                     <div>
-                      <div style="font-size:7.6px;opacity:0.86;text-transform:uppercase;letter-spacing:0.06em">${esc(tr.mode)} · ${tr.questionCount} Q · ${esc(tr.completedAt.slice(0, 10))}</div>
-                      <div style="font-size:12.5px;font-weight:700">${esc(isIt ? tr.title_it : tr.title_en)}</div>
+                      <div style="font-size:7px;opacity:0.86;text-transform:uppercase;letter-spacing:0.06em">${esc(tr.mode)} · ${tr.questionCount} Q · ${esc(tr.completedAt.slice(0, 10))}</div>
+                      <div style="font-size:11.5px;font-weight:700">${esc(isIt ? tr.title_it : tr.title_en)}</div>
                     </div>
                     <div style="text-align:right">
-                      <div style="font-size:7.5px;opacity:0.86">${esc(isIt ? tr.topArchetype.title_it : tr.topArchetype.title_en)}</div>
-                      <div style="font-size:15px;font-weight:700;font-variant-numeric:tabular-nums">${tr.topArchetype.fitPct}%</div>
+                      <div style="font-size:7.2px;opacity:0.88">${esc(isIt ? tr.topArchetype.title_it : tr.topArchetype.title_en)}</div>
+                      <div style="font-size:14px;font-weight:700;font-variant-numeric:tabular-nums">${tr.topArchetype.fitPct}%</div>
                     </div>
                   </div>
-                  <div style="padding:9px 12px;background:#FFFFFF">
-                    <p style="margin:0 0 7px;font-size:8.6px;color:#374151">${esc(isIt ? tr.topArchetype.summary_it : tr.topArchetype.summary_en)}</p>
-                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 14px">${bars}</div>
+                  <div style="padding:8px 12px;background:#FFFFFF">
+                    <p style="margin:0 0 6px;font-size:8.2px;color:#374151">${esc(isIt ? tr.topArchetype.summary_it : tr.topArchetype.summary_en)}</p>
+                    <div class="grid-2" style="gap:5px 12px">${bars}</div>
                   </div>
                 </div>`;
               })
@@ -791,332 +656,344 @@ export function buildPrintablePdfReportHtml(input: PdfReportInput): string {
         </section>`
       : '';
 
-  const leafMarkSvg = `<svg width="24" height="24" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0">
-    <defs><mask id="pdf-leaf-mask"><rect width="32" height="32" fill="#FFFFFF"/><path d="M7.5 24.5L21 11" stroke="#000000" stroke-width="2.2" stroke-linecap="round"/><path d="M13.8 18.2L13.5 13.5M13.8 18.2L18.5 18.5" stroke="#000000" stroke-width="1.6" stroke-linecap="round"/></mask></defs>
-    <path d="M5.5 26.5C5.5 13.2 13.8 4.8 27 4C26.2 17.2 17.8 26.5 5.5 26.5Z" fill="#FFFFFF" mask="url(#pdf-leaf-mask)"/>
-    <path d="M4.2 27.8L7.2 24.8" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
-  </svg>`;
-
-  const portraitHtml = portraitDataUrl
-    ? `<img src="${portraitDataUrl}" alt="${esc(topAnchor?.anchor.thinker_name ?? '')}" style="width:74px;height:74px;border-radius:10px;object-fit:cover;object-position:top center;border:2px solid rgba(255,255,255,0.4);flex-shrink:0"/>`
-    : '';
-
-  const traitsHtml = traits
-    .map(
-      (tr) => `<span style="display:inline-block;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,0.16);color:#FFFFFF;font-size:8.2px;font-weight:600;margin-right:5px">◆ ${esc(isIt ? tr.label_it : tr.label_en)}</span>`
-    )
-    .join('');
-
   return `<!DOCTYPE html>
 <html lang="${locale}">
 <head>
 <meta charset="utf-8"/>
-<title>OpenAxes — ${isIt ? 'Resoconto Diagnostico PDF' : 'Diagnostic PDF Report'} (${dateStr})</title>
+<title>OpenAxes — ${isIt ? 'Risultato' : 'Result'} (${dateStr})</title>
 <style>
-  @page { size: A4; margin: 12mm; }
+  @page { size: A4; margin: 7mm; background: #D3D8D1; }
   * { box-sizing: border-box; }
-  body {
+  html, body {
     margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-    color: #111827;
-    background: #FFFFFF;
-    font-size: 9.8px;
-    line-height: 1.42;
+    padding: 0;
+    background: #D3D8D1;
+    color: #2F322F;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "SF Pro Text", "Segoe UI", Roboto, system-ui, sans-serif;
+    font-size: 9.5px;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
-  .section { margin-bottom: 14px; }
-  .page-break-before { page-break-before: always; break-before: page; }
-  .avoid-break { break-inside: avoid; page-break-inside: avoid; }
-  .sec-kicker {
-    font-size: 7.4px;
+  .page-wrap { padding: 4px; }
+  .oa-card {
+    background: #FFFFFF;
+    border: 1px solid #DCDFD9;
+    border-radius: 16px;
+    padding: 13px 15px;
+    margin-bottom: 10px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .oa-hero {
+    background: #1D4B3B;
+    color: #FFFFFF;
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .kicker {
+    font-size: 6.9px;
     font-weight: 700;
-    text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: #1D4B3B;
+    text-transform: uppercase;
+    color: #6B7280;
     margin-bottom: 2px;
   }
-  .sec-title {
-    margin: 0 0 8px;
-    font-size: 14.5px;
+  .sec-h2 {
+    margin: 0 0 9px;
+    font-size: 16.5px;
     font-weight: 700;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
     color: #111827;
-    border-bottom: 1px solid #D4DAD1;
-    padding-bottom: 4px;
+  }
+  .sec-h2 em, h1 em {
+    font-style: italic;
+    color: #1D4B3B;
   }
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-  .card {
-    border: 1px solid #D4DAD1;
-    border-radius: 10px;
-    padding: 10px;
-    background: #FFFFFF;
-    break-inside: avoid;
-  }
-  table { width: 100%; border-collapse: collapse; font-size: 8.6px; }
-  th {
-    text-align: left;
-    font-size: 7.4px;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: #4B5563;
-    border-bottom: 1.2px solid #CBD3C7;
-    padding: 4px 6px;
-    background: #F4F6F3;
-  }
-  td { border-bottom: 0.8px solid #E5E7EB; padding: 4px 6px; vertical-align: top; }
-  .footer-note {
-    margin-top: 16px;
-    padding-top: 8px;
-    border-top: 1px solid #D4DAD1;
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .footer-bar {
     display: flex;
     justify-content: space-between;
-    font-size: 7.8px;
-    color: #6B7280;
+    align-items: center;
+    padding: 8px 4px 2px;
+    border-top: 1px solid rgba(47, 50, 47, 0.14);
+    font-size: 7.6px;
+    color: #6E726D;
   }
 </style>
 </head>
 <body>
-  <!-- 1. EXECUTIVE COVER HEADER -->
-  <header style="background:#1D4B3B;color:#FFFFFF;border-radius:12px;padding:16px 18px;margin-bottom:14px">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-      <div style="display:flex;align-items:center;gap:8px">
-        ${leafMarkSvg}
-        <strong style="font-size:15px;letter-spacing:-0.02em">OpenAxes</strong>
-        <span style="font-size:9px;opacity:0.8">· ${isIt ? 'Resoconto Completo' : 'Full Diagnostic Report'}</span>
-      </div>
-      <div style="font-size:8.4px;opacity:0.88;font-variant-numeric:tabular-nums">
-        ${MODE_LABELS[mode]} · ${responses.length} ${isIt ? 'nodi' : 'nodes'} · ${dateStr}
-      </div>
+<div class="page-wrap">
+  <!-- TOP BRAND & RESULTS HEADER -->
+  <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;margin-bottom:10px;border-bottom:1px solid rgba(47,50,47,0.14)">
+    <div style="display:flex;align-items:center;gap:7px">
+      ${leafMarkSvg}
+      <strong style="font-size:15px;letter-spacing:-0.025em;color:#2F322F">OpenAxes</strong>
     </div>
+    <span style="font-size:8px;font-weight:600;color:#6E726D;font-variant-numeric:tabular-nums">
+      ${MODE_LABELS[mode]} · ${responses.length} ${isIt ? 'nodi' : 'nodes'} · ${dateStr}
+    </span>
+  </div>
+
+  <div style="margin-bottom:10px">
+    <h1 style="margin:0 0 2px;font-size:26px;font-weight:700;letter-spacing:-0.03em;color:#2F322F;line-height:1.1">
+      ${isIt ? 'Il tuo <em>Risultato</em>.' : 'Your Epistemic <em>Result</em>.'}
+    </h1>
+    <div style="font-size:8.6px;color:#6E726D;font-variant-numeric:tabular-nums;margin-bottom:${traits.length ? '7px' : '0'}">
+      ${MODE_LABELS[mode]} · ${responses.length} ${isIt ? 'Nodi' : 'Nodes'} · ${isIt ? 'Coerenza' : 'Coherence'}: ${Math.round(coherence)}% · ${isIt ? 'Innesti di revisione' : 'Revision Grafts'}: ${recalibrationEvents.length}
+    </div>
+    ${traits.length > 0 ? `<div style="display:flex;flex-wrap:wrap;gap:5px">${traitsHtml}</div>` : ''}
+  </div>
+
+  <!-- HERO SUMMARY CARD -->
+  <section class="oa-hero">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:14px">
       <div style="min-width:0;flex:1">
-        <div style="font-size:8px;letter-spacing:0.08em;text-transform:uppercase;color:#A7F3D0;font-weight:700;margin-bottom:2px">
+        <div style="font-size:7.6px;letter-spacing:0.08em;text-transform:uppercase;color:#A7F3D0;font-weight:700;margin-bottom:2px">
           ${esc(topAnchor?.anchor.school_of_thought ?? 'OpenAxes Profile')}
         </div>
-        <h1 style="margin:0 0 4px;font-size:24px;font-weight:700;letter-spacing:-0.025em;line-height:1.1">
+        <div style="font-size:21px;font-weight:700;letter-spacing:-0.025em;line-height:1.12;margin-bottom:5px">
           ${esc(topAnchor?.anchor.label ?? '—')}
-        </h1>
-        <div style="font-size:10px;opacity:0.92;margin-bottom:8px">
+        </div>
+        <div style="font-size:9px;opacity:0.94">
           ${isIt ? 'Pensatore più affine' : 'Closest thinker'}: <strong>${esc(topAnchor?.anchor.thinker_name ?? '—')}</strong> (${Math.round(topAnchor?.confidenceScore ?? 0)}%) ·
           ${isIt ? 'Coerenza' : 'Coherence'}: <strong>${Math.round(coherence)}%</strong> ·
-          ${isIt ? 'Innesti' : 'Grafts'}: <strong>${recalibrationEvents.length}</strong> ·
           ${isIt ? 'Compasso' : 'Compass'}: <strong>(${compass.x >= 0 ? '+' : ''}${compass.x.toFixed(0)}, ${compass.y >= 0 ? '+' : ''}${compass.y.toFixed(0)})</strong>
         </div>
-        <div>${traitsHtml}</div>
       </div>
-      ${portraitHtml}
+      ${topAnchor ? portraitAvatar(topAnchor.anchor, 64, '12px', portraitMap, portraitDataUrl, '2px solid rgba(255,255,255,0.4)') : ''}
     </div>
-  </header>
-
-  <!-- 2. CORE VISUAL CHARTS (COMPASS + RADAR + DUAL-STATE BARS) -->
-  <section class="section avoid-break">
-    <div class="sec-kicker">${isIt ? 'GRAFICI VETTORIALI PRINCIPALI' : 'CORE VECTOR CHARTS'}</div>
-    <h2 class="sec-title">${isIt ? 'Compasso Politico e Profilo Polare' : 'Political Compass & Polar Profile'}</h2>
-    <div class="grid-2" style="margin-bottom:10px">
-      <div class="card">
-        <div style="font-size:8.6px;font-weight:700;margin-bottom:4px;text-align:center">${isIt ? 'Compasso Ortogonale 2D' : '2D Orthogonal Compass'}</div>
-        ${compassSvg}
-      </div>
-      <div class="card">
-        <div style="font-size:8.6px;font-weight:700;margin-bottom:4px;text-align:center">${isIt ? 'Profilo Polare a 6 Assi' : '6-Axis Polar Profile'}</div>
-        ${radarSvg}
-      </div>
-    </div>
-    <div class="grid-2" style="gap:7px">${dualBarsHtml}</div>
   </section>
 
-  <!-- 3. 100% EXPANDED REASONING TREE SVG -->
-  <section class="section page-break-before">
-    <div class="sec-kicker">${isIt ? 'PROCESSO COMPLETO (ESPANSO)' : 'FULL PROCESS (EXPANDED)'}</div>
-    <h2 class="sec-title">${isIt ? 'Albero del Ragionamento Completo' : 'Full Expanded Reasoning Tree'}</h2>
-    <p style="margin:0 0 8px;font-size:8.8px;color:#4B5563">
-      ${isIt
-        ? 'Tutti i nodi di primo, secondo e terzo livello sono espansi contemporaneamente in formato vettoriale SVG.'
-        : 'All Tier 1, Tier 2, and Tier 3 nodes are expanded simultaneously in crisp vector SVG format.'}
-    </p>
-    ${treeSvg}
+  <!-- 1. COMPASS + DUAL-STATE COORDINATES -->
+  <div class="grid-2" style="margin-bottom:10px;align-items:stretch">
+    <section class="oa-card" style="margin-bottom:0">
+      <div class="kicker">— ${isIt ? 'PROIEZIONE 2D' : '2D PROJECTION'}</div>
+      <h2 class="sec-h2" style="font-size:14.5px;margin-bottom:5px">${isIt ? 'Compasso Ortogonale 2D' : '2D Orthogonal Compass'}</h2>
+      ${compassSvg}
+      <div style="font-size:7.3px;color:#6B7280;text-align:center;margin-top:4px">
+        ${isIt ? 'Il raggio dell’alone scala con il dubbio epistemico medio' : 'Halo radius scales with aggregate epistemic doubt'}
+      </div>
+    </section>
 
-    ${recalibrationEvents.length > 0 ? `
-      <div style="margin-top:10px">
-        <div class="sec-kicker">${isIt ? 'INNESTI DI REVISIONE' : 'REVISION GRAFTS'}</div>
+    <section class="oa-card" style="margin-bottom:0;display:flex;flex-direction:column;gap:5.5px">
+      <div class="kicker">— ${isIt ? 'COORDINATE DUAL-STATE' : 'DUAL-STATE COORDINATES'}</div>
+      <h2 class="sec-h2" style="font-size:14.5px;margin-bottom:2px">${isIt ? 'Posizione Pᵢ & Dubbio Dᵢ' : 'Position Pᵢ & Doubt Dᵢ'}</h2>
+      ${dualBarsHtml}
+    </section>
+  </div>
+
+  <!-- 2. IDENTITY EMBLEMS -->
+  <section class="oa-card">
+    <div class="kicker">— ${isIt ? 'EMBLEMI IDENTITARI' : 'IDENTITY EMBLEMS'}</div>
+    <h2 class="sec-h2">${isIt ? `I Tuoi ${emblems.length} Emblemi` : `Your ${emblems.length} Identity Emblems`}</h2>
+    <div class="grid-4">${emblemsHtml}</div>
+  </section>
+
+  <!-- 3. STATES + LEADERS & MOVEMENTS -->
+  <div class="grid-2" style="margin-bottom:10px;align-items:start">
+    <section class="oa-card" style="margin-bottom:0;display:flex;flex-direction:column;gap:10px">
+      <div>
+        <div class="kicker">— ${isIt ? 'CONFRONTO STORICO & ATTUALE' : 'MODERN & HISTORICAL STATES'}</div>
+        <h2 class="sec-h2" style="font-size:14.5px;margin-bottom:0">${isIt ? 'Stati Più Affini per Dimensione' : 'Closest States by Dimension'}</h2>
+      </div>
+      <div>
+        <div class="kicker" style="margin-bottom:4px">— ${isIt ? 'STATI MODERNI' : 'MODERN STATES'}</div>
         <div style="display:flex;flex-direction:column;gap:5px">
-          ${recalibrationEvents
+          ${dimStates.modern
             .map(
-              (ev) => `<div style="border-left:3px solid #B85D3B;background:#FCEAE3;padding:6px 10px;border-radius:6px;font-size:8.7px;break-inside:avoid">
-                <strong style="color:#9A3412">${esc(ev.rule_id)}</strong> — ${esc(isIt ? RECAL_IT[ev.rule_id] ?? ev.description : ev.description)}
+              (dm) => `<div style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:9px;background:#F6F7F5">
+                ${miniFlagSvg(dm.item.flag_colors)}
+                <div style="flex:1;min-width:0">
+                  <div style="font-size:6.2px;color:#6B7280;text-transform:uppercase">${esc(dm.role)}</div>
+                  <strong style="font-size:8.6px;color:#111827">${esc(isIt ? dm.item.name_it : dm.item.name_en)}</strong>
+                </div>
+                <strong style="font-size:8.4px;font-variant-numeric:tabular-nums;color:#111827">${Math.round(dm.fitPct)}%</strong>
               </div>`
             )
             .join('')}
         </div>
-      </div>` : ''}
-
-    <div style="margin-top:12px">
-      <div class="sec-kicker">${isIt ? 'REGISTRO DELLE PREMESSE' : 'PREMISE LOG'}</div>
-      <table>
-        <thead>
-          <tr>
-            <th style="width:24px">#</th>
-            <th style="width:34px">Tier</th>
-            <th style="width:94px">${isIt ? 'Asse' : 'Axis'}</th>
-            <th>${isIt ? 'Premessa Scelta' : 'Chosen Premise'}</th>
-            <th style="width:170px">${isIt ? 'Note / Innesto' : 'Notes / Graft'}</th>
-          </tr>
-        </thead>
-        <tbody>${auditRowsHtml}</tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- 4. IDENTITY EMBLEMS, THINKERS & CABINET -->
-  <section class="section page-break-before">
-    <div class="sec-kicker">${isIt ? 'IDENTITÀ E AFFINITÀ TEORICHE' : 'IDENTITY & THEORETICAL ALIGNMENT'}</div>
-    <h2 class="sec-title">${isIt ? `I Tuoi ${emblems.length} Emblemi Identitari` : `Your ${emblems.length} Identity Emblems`}</h2>
-    <div class="grid-4" style="margin-bottom:12px;background:#F8F9F7;border:1px solid #D4DAD1;border-radius:10px;padding:10px">
-      ${emblemsHtml}
-    </div>
-
-    <div class="grid-2">
-      <div class="card">
-        <div class="sec-kicker">${isIt ? 'PENSATORI PER RUOLO' : 'THINKERS BY ROLE'}</div>
-        <table>
-          <tbody>
-            ${leaders
-              .map(
-                (ld) => `<tr>
-                  <td style="font-size:7.6px;color:#6B7280;text-transform:uppercase">${esc(ld.role)}</td>
-                  <td><strong>${esc(ld.anchor.thinker_name)}</strong><br/><span style="font-size:7.6px;color:#4B5563">${esc(ld.anchor.label)}</span></td>
-                  <td style="text-align:right;font-weight:700;font-variant-numeric:tabular-nums">${Math.round(ld.confidenceScore)}%</td>
-                </tr>`
-              )
-              .join('')}
-          </tbody>
-        </table>
       </div>
-
-      <div class="card">
-        <div class="sec-kicker">${isIt ? 'GABINETTO IDEALE (5 DICASTERI)' : 'IDEAL CABINET (5 SEATS)'}</div>
-        <table>
-          <tbody>
-            ${cabinet
-              .map(
-                (seat) => `<tr>
-                  <td style="font-size:7.6px;color:#6B7280">${esc(isIt ? seat.title_it : seat.title_en)}</td>
-                  <td><strong>${esc(seat.anchor.thinker_name)}</strong></td>
-                  <td style="text-align:right;font-weight:700;font-variant-numeric:tabular-nums">${Math.round(seat.confidenceScore)}%</td>
-                </tr>`
-              )
-              .join('')}
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    ${topGov ? `
-    <div class="card" style="margin-top:10px">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px">
-        <div>
-          <div class="sec-kicker">${isIt ? 'FORMA DI GOVERNO PIÙ AFFINE' : 'IDEAL FORM OF GOVERNMENT'}</div>
-          <h3 style="margin:0;font-size:13px">${esc(isIt ? topGov.government.name_it : topGov.government.name_en)}</h3>
+      <div>
+        <div class="kicker" style="margin-bottom:4px">— ${isIt ? 'STATI STORICI' : 'HISTORICAL STATES'}</div>
+        <div style="display:flex;flex-direction:column;gap:5px">
+          ${dimStates.historical
+            .map(
+              (dm) => `<div style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:9px;background:#F6F7F5">
+                ${miniFlagSvg(dm.item.flag_colors)}
+                <div style="flex:1;min-width:0">
+                  <div style="font-size:6.2px;color:#6B7280;text-transform:uppercase">${esc(dm.role)}</div>
+                  <strong style="font-size:8.6px;color:#111827">${esc(isIt ? dm.item.name_it : dm.item.name_en)}</strong>
+                </div>
+                <strong style="font-size:8.4px;font-variant-numeric:tabular-nums;color:#111827">${Math.round(dm.fitPct)}%</strong>
+              </div>`
+            )
+            .join('')}
         </div>
-        <strong style="font-size:13px;color:#1D4B3B;font-variant-numeric:tabular-nums">${Math.round(topGov.fitPct)}%</strong>
       </div>
-      <p style="margin:0 0 6px;font-size:8.8px;color:#374151">${esc(isIt ? topGov.government.summary_it : topGov.government.summary_en)}</p>
-      <div class="grid-3" style="font-size:8.2px;color:#374151">
-        <div><strong>${isIt ? 'Istituzioni' : 'Institutions'}:</strong> ${esc(isIt ? topGov.government.institutions_it : topGov.government.institutions_en)}</div>
-        <div><strong>${isIt ? 'Contrappesi' : 'Checks'}:</strong> ${esc(isIt ? topGov.government.checks_it : topGov.government.checks_en)}</div>
-        <div><strong>${isIt ? 'Esempi' : 'Examples'}:</strong> ${esc(isIt ? topGov.government.examples_it : topGov.government.examples_en)}</div>
-      </div>
-    </div>` : ''}
+    </section>
 
-    <div class="grid-3" style="margin-top:10px">
-      <div class="card">
-        <div class="sec-kicker">${isIt ? 'STATI MODERNI' : 'MODERN STATES'}</div>
-        ${dimStates.modern
-          .map(
-            (dm) => `<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px;font-size:8.6px">
-              ${miniFlagSvg(dm.item.flag_colors)}
-              <span style="flex:1"><strong>${esc(isIt ? dm.item.name_it : dm.item.name_en)}</strong><br/><span style="font-size:7.3px;color:#6B7280">${esc(dm.role)}</span></span>
-              <strong>${Math.round(dm.fitPct)}%</strong>
-            </div>`
-          )
-          .join('')}
+    <section class="oa-card" style="margin-bottom:0;display:flex;flex-direction:column;gap:6px">
+      <div>
+        <div class="kicker">— ${isIt ? 'LEADER & MOVIMENTI' : 'LEADERS & MOVEMENTS'}</div>
+        <h2 class="sec-h2" style="font-size:14.5px;margin-bottom:4px">${isIt ? '5 Pensatori per Ruolo' : '5 Thinkers by Role'}</h2>
       </div>
-      <div class="card">
-        <div class="sec-kicker">${isIt ? 'STATI STORICI' : 'HISTORICAL STATES'}</div>
-        ${dimStates.historical
-          .map(
-            (dm) => `<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px;font-size:8.6px">
-              ${miniFlagSvg(dm.item.flag_colors)}
-              <span style="flex:1"><strong>${esc(isIt ? dm.item.name_it : dm.item.name_en)}</strong><br/><span style="font-size:7.3px;color:#6B7280">${esc(dm.role)}</span></span>
-              <strong>${Math.round(dm.fitPct)}%</strong>
-            </div>`
-          )
-          .join('')}
+      ${leaders
+        .map(
+          (ld) => `<div style="display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:9px;background:#F6F7F5">
+            ${portraitAvatar(ld.anchor, 28, '999px', portraitMap, null)}
+            <div style="flex:1;min-width:0">
+              <div style="font-size:6.1px;color:#6B7280;text-transform:uppercase">${esc(ld.role)}</div>
+              <strong style="font-size:8.4px;color:#111827">${esc(ld.anchor.thinker_name)}</strong>
+            </div>
+            <strong style="font-size:8.2px;font-variant-numeric:tabular-nums;color:#111827">${Math.round(ld.confidenceScore)}%</strong>
+          </div>`
+        )
+        .join('')}
+      <div class="kicker" style="margin-top:4px">— ${isIt ? 'MOVIMENTI AFFINI' : 'CLOSEST MOVEMENTS'}</div>
+      ${dimMovs
+        .map(
+          (dm) => `<div style="display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:9px;background:#F6F7F5">
+            ${miniFlagSvg(dm.item.flag_colors, 24, 15)}
+            <div style="flex:1;min-width:0">
+              <div style="font-size:6.1px;color:#6B7280;text-transform:uppercase">${esc(dm.role)}</div>
+              <strong style="font-size:8.2px;color:#111827">${esc(isIt ? dm.item.name_it : dm.item.name_en)}</strong>
+            </div>
+            <strong style="font-size:8.2px;font-variant-numeric:tabular-nums;color:#111827">${Math.round(dm.fitPct)}%</strong>
+          </div>`
+        )
+        .join('')}
+    </section>
+  </div>
+
+  <!-- 4. ALL 30 CORE VALUES -->
+  <section class="oa-card">
+    <div class="kicker">— ${isIt ? 'PROIEZIONE VALORICA' : 'VALUE PROJECTION'}</div>
+    <h2 class="sec-h2">${isIt ? `I Tuoi ${coreValues.length} Valori Fondamentali` : `Your ${coreValues.length} Core Values`}</h2>
+    <div class="grid-3">${valuesHtml}</div>
+  </section>
+
+  <!-- 5. 8 POLICY ISSUES -->
+  <section class="oa-card">
+    <div class="kicker">— ${isIt ? 'POSIZIONI CONCRETE' : 'CONCRETE STANCES'}</div>
+    <h2 class="sec-h2">${isIt ? '8 Temi di Policy' : '8 Policy Issues'}</h2>
+    <div class="grid-2" style="gap:7px">${issuesHtml}</div>
+  </section>
+
+  <!-- 6. IDEAL FORM OF GOVERNMENT -->
+  ${topGov ? `
+  <section class="oa-card">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px">
+      <div>
+        <div class="kicker">— ${isIt ? 'ARCHITETTURA ISTITUZIONALE' : 'INSTITUTIONAL ARCHITECTURE'}</div>
+        <h2 class="sec-h2" style="margin-bottom:0">${isIt ? 'Forma di Governo Ideale' : 'Ideal Form of Government'}</h2>
       </div>
-      <div class="card">
-        <div class="sec-kicker">${isIt ? 'MOVIMENTI AFFINI' : 'CLOSEST MOVEMENTS'}</div>
-        ${dimMovs
-          .map(
-            (dm) => `<div style="display:flex;align-items:center;gap:6px;margin-bottom:5px;font-size:8.6px">
-              ${miniFlagSvg(dm.item.flag_colors)}
-              <span style="flex:1"><strong>${esc(isIt ? dm.item.name_it : dm.item.name_en)}</strong><br/><span style="font-size:7.3px;color:#6B7280">${esc(dm.role)}</span></span>
-              <strong>${Math.round(dm.fitPct)}%</strong>
-            </div>`
-          )
-          .join('')}
+      <span style="padding:3px 10px;border-radius:999px;background:#F3F4F6;font-size:8px;font-weight:700;color:#111827;white-space:nowrap">
+        ${esc(isIt ? topGov.government.category_it : topGov.government.category_en)} · ${Math.round(topGov.fitPct)}%
+      </span>
+    </div>
+    <div style="padding:10px 12px;border-radius:12px;background:#F6F7F5;border:1.5px solid #1D4B3B;margin-bottom:8px">
+      <strong style="font-size:12px;color:#111827">${esc(isIt ? topGov.government.name_it : topGov.government.name_en)}</strong>
+      <p style="margin:4px 0 8px;font-size:8.6px;color:#374151">${esc(isIt ? topGov.government.summary_it : topGov.government.summary_en)}</p>
+      <div class="grid-3" style="font-size:7.8px;color:#374151">
+        <div><div class="kicker">${isIt ? 'ISTITUZIONI' : 'INSTITUTIONS'}</div>${esc(isIt ? topGov.government.institutions_it : topGov.government.institutions_en)}</div>
+        <div><div class="kicker">${isIt ? 'CONTRAPPESI' : 'CHECKS & LIMITS'}</div>${esc(isIt ? topGov.government.checks_it : topGov.government.checks_en)}</div>
+        <div><div class="kicker">${isIt ? 'RIFERIMENTI' : 'EXAMPLES'}</div>${esc(isIt ? topGov.government.examples_it : topGov.government.examples_en)}</div>
       </div>
     </div>
+    <div class="grid-2" style="gap:7px">
+      ${rankedGovs
+        .slice(1, 3)
+        .map(
+          (item, idx) => `<div style="padding:7px 10px;border-radius:10px;background:#F6F7F5;border:1px solid #E5E7EB">
+            <div style="display:flex;justify-content:space-between;gap:6px">
+              <strong style="font-size:8.6px;color:#111827">${idx + 2}. ${esc(isIt ? item.government.name_it : item.government.name_en)}</strong>
+              <span style="font-size:8.2px;font-weight:700;font-variant-numeric:tabular-nums">${Math.round(item.fitPct)}%</span>
+            </div>
+            <div style="font-size:7.4px;color:#6B7280">${esc(isIt ? item.government.category_it : item.government.category_en)}</div>
+          </div>`
+        )
+        .join('')}
+    </div>
+  </section>` : ''}
 
+  <!-- 7. 12 DOMAIN SUB-AXES -->
+  <section class="oa-card">
+    <div class="kicker">— ${isIt ? 'SOTTOCATEGORIE ANALITICHE' : 'ANALYTICAL SUBCATEGORIES'}</div>
+    <h2 class="sec-h2">${isIt ? '12 Sottocategorie per Dominio' : '12 Domain Sub-Axes'}</h2>
+    <div class="grid-2" style="gap:9px">${subAxesHtml}</div>
+  </section>
+
+  <!-- 8. 5-SEAT IDEAL CABINET & OPPOSITES -->
+  <section class="oa-card">
+    <div class="kicker">— ${isIt ? 'GOVERNO IDEALE' : 'IDEAL CABINET'}</div>
+    <h2 class="sec-h2">${isIt ? 'I 5 Ministeri del Tuo Gabinetto' : 'Your 5-Seat Ideal Cabinet'}</h2>
+    <div class="grid-5" style="margin-bottom:10px">${cabinetHtml}</div>
     ${opposites.anchor && opposites.system ? `
-    <div class="grid-2" style="margin-top:10px">
-      <div class="card" style="background:#FEF2F2;border-color:#FECACA">
-        <div class="sec-kicker" style="color:#991B1B">${isIt ? 'PENSATORE PIÙ DISTANTE' : 'FARTHEST THINKER'}</div>
-        <strong>${esc(opposites.anchor.anchor.thinker_name)}</strong> (${opposites.anchorDivergencePct}% ${isIt ? 'divergenza' : 'divergence'})<br/>
-        <span style="font-size:8.1px;color:#4B5563">${esc(opposites.anchor.anchor.label)}</span>
+    <div class="grid-2" style="gap:8px">
+      <div style="padding:8px 10px;border-radius:10px;background:#FEF2F2;border-left:3px solid #B91C1C">
+        <div class="kicker" style="color:#991B1B">${isIt ? 'IDEOLOGIA PIÙ LONTANA' : 'FARTHEST IDEOLOGY'}</div>
+        <div style="display:flex;justify-content:space-between;gap:6px">
+          <strong style="font-size:8.8px;color:#111827">${esc(opposites.anchor.anchor.label)} (${esc(opposites.anchor.anchor.thinker_name)})</strong>
+          <strong style="font-size:8.4px;color:#B91C1C;font-variant-numeric:tabular-nums">${opposites.anchorDivergencePct}%</strong>
+        </div>
+        <div style="font-size:7.4px;color:#6B7280;margin-top:2px">${opposites.anchorTopAxes
+          .map((ax) => `${esc(isIt ? AXIS_IT[ax.axis].name : ax.axis)} (Δ${Math.round(ax.gap)})`)
+          .join(' · ')}</div>
       </div>
-      <div class="card" style="background:#FEF2F2;border-color:#FECACA">
-        <div class="sec-kicker" style="color:#991B1B">${isIt ? 'SISTEMA PIÙ DISTANTE' : 'FARTHEST SYSTEM'}</div>
-        <strong>${esc(isIt ? opposites.system.entry.name_it : opposites.system.entry.name_en)}</strong> (${opposites.systemDivergencePct}% ${isIt ? 'divergenza' : 'divergence'})<br/>
-        <span style="font-size:8.1px;color:#4B5563">${esc(isIt ? opposites.system.entry.system_it : opposites.system.entry.system_en)}</span>
+      <div style="padding:8px 10px;border-radius:10px;background:#FEF2F2;border-left:3px solid #B91C1C">
+        <div class="kicker" style="color:#991B1B">${isIt ? 'SISTEMA PIÙ LONTANO' : 'FARTHEST SYSTEM'}</div>
+        <div style="display:flex;justify-content:space-between;gap:6px">
+          <strong style="font-size:8.8px;color:#111827">${esc(isIt ? opposites.system.entry.name_it : opposites.system.entry.name_en)}</strong>
+          <strong style="font-size:8.4px;color:#B91C1C;font-variant-numeric:tabular-nums">${opposites.systemDivergencePct}%</strong>
+        </div>
+        <div style="font-size:7.4px;color:#6B7280;margin-top:2px">${opposites.systemTopAxes
+          .map((ax) => `${esc(isIt ? AXIS_IT[ax.axis].name : ax.axis)} (Δ${Math.round(ax.gap)})`)
+          .join(' · ')}</div>
       </div>
     </div>` : ''}
   </section>
 
-  <!-- 5. ALL 31 CORE VALUES, 12 SUB-AXES, 8 POLICY ISSUES & 18 CONFLICTS -->
-  <section class="section page-break-before">
-    <div class="sec-kicker">${isIt ? 'VALORI, SOTTO-ASSI E CONFLITTI' : 'VALUES, SUB-AXES & CONFLICTS'}</div>
-    <h2 class="sec-title">${isIt ? `I Tuoi ${coreValues.length} Valori Fondamentali` : `Your ${coreValues.length} Core Values`}</h2>
-    <div class="grid-3" style="gap:6px;margin-bottom:12px">${valuesHtml}</div>
-
-    <div class="sec-kicker">${isIt ? '12 SOTTO-ASSI ANALITICI' : '12 ANALYTICAL SUB-AXES'}</div>
-    <div class="grid-2" style="gap:8px;margin-bottom:12px">${subAxesHtml}</div>
-
-    <div class="sec-kicker">${isIt ? '8 TEMI DI POLICY' : '8 POLICY ISSUES'}</div>
-    <div class="grid-2" style="gap:6px;margin-bottom:12px">${issuesHtml}</div>
-
-    <div class="sec-kicker">${isIt ? '18 CONFLITTI E POSIZIONI PERSONALI (★ = scelta manuale)' : '18 CONFLICTS & PERSONAL STANCES (★ = manual override)'}</div>
-    <table>
-      <thead>
-        <tr>
-          <th style="width:74px">${isIt ? 'Tipo' : 'Category'}</th>
-          <th>${isIt ? 'Tema / Conflitto' : 'Dilemma / Conflict'}</th>
-          <th>${isIt ? 'Posizione' : 'Stance'}</th>
-          <th style="width:58px;text-align:right">%</th>
-        </tr>
-      </thead>
-      <tbody>${conflictsHtml}</tbody>
-    </table>
+  <!-- 9. 18 CONFLICTS & PERSONAL STANCES -->
+  <section class="oa-card">
+    <div class="kicker">— ${isIt ? 'CONFLITTI & DILEMMI' : 'CONFLICTS & DILEMMAS'}</div>
+    <h2 class="sec-h2" style="margin-bottom:6px">${isIt ? 'Conflitti e Posizioni Personali' : 'Conflicts & Personal Stances'}</h2>
+    ${conflictsHtml}
   </section>
 
+  <!-- 10. POLAR PROFILE + REVISION GRAFTS -->
+  <div class="grid-2" style="margin-bottom:10px;align-items:start">
+    <section class="oa-card" style="margin-bottom:0">
+      <div class="kicker">— ${isIt ? 'COERENZA & INCERTEZZA' : 'COHERENCE & UNCERTAINTY'}</div>
+      <h2 class="sec-h2" style="font-size:14.5px;margin-bottom:4px">${isIt ? 'Profilo Polare a 6 Assi' : '6-Axis Polar Profile'}</h2>
+      ${radarSvg}
+      <div style="font-size:7.2px;color:#6B7280;text-align:center;margin-top:4px">
+        ${isIt ? 'L’anello tratteggiato indica lo zero (0); le fasce esterne mostrano ±0.35·Dᵢ.' : 'Dashed ring marks neutral (0); envelopes show ±0.35·Dᵢ uncertainty.'}
+      </div>
+    </section>
+
+    <section class="oa-card" style="margin-bottom:0">
+      <div class="kicker">— ${isIt ? 'CORREZIONI RETROATTIVE' : 'RETROACTIVE REVISIONS'}</div>
+      <h2 class="sec-h2" style="font-size:14.5px;margin-bottom:6px">${isIt ? 'Innesti di revisione' : 'Revision Grafts'}</h2>
+      ${graftsHtml}
+    </section>
+  </div>
+
+  <!-- 11. COMPLETED ARCHIVE TESTS -->
   ${archiveSectionHtml}
 
-  <footer class="footer-note">
-    <span>OpenAxes — ${isIt ? 'Report Diagnostico Vettoriale SVG/PDF (100% locale e open source)' : 'Vector SVG/PDF Diagnostic Report (100% local & open source)'}</span>
+  <footer class="footer-bar">
+    <span>OpenAxes · ${isIt ? '6 assi · open source' : '6 axes · open source'}</span>
     <span>lexp-hub.github.io/openaxes · ${dateStr}</span>
   </footer>
+</div>
 </body>
 </html>`;
 }
@@ -1138,19 +1015,32 @@ async function fetchAsDataUrl(url: string): Promise<string | null> {
 }
 
 /**
- * Generates the vector SVG report and opens the browser's native Print-to-PDF
+ * Preloads portraits for the hero thinker, 5 dimensional leaders, and 5
+ * cabinet seats in parallel, then opens the browser's native Print-to-PDF
  * dialog via a hidden iframe (with a Blob new-tab fallback if blocked).
  */
 export async function openAndPrintPdfReport(
-  input: Omit<PdfReportInput, 'portraitDataUrl'>,
+  input: Omit<PdfReportInput, 'portraitDataUrl' | 'portraitMap'>,
   basePath = ''
 ): Promise<void> {
+  const leaders = computeDimensionalLeaders(input.positions, input.doubt, ANCHORS);
+  const cabinet = buildIdealCabinet(input.positions, input.doubt, ANCHORS);
+  const uniqueIds = new Set<string>();
   const topAnchorId = input.rankedAnchors[0]?.anchor.anchor_id;
-  const portraitDataUrl = topAnchorId
-    ? await fetchAsDataUrl(`${basePath}/portraits/${topAnchorId}.jpg`)
-    : null;
+  if (topAnchorId) uniqueIds.add(topAnchorId);
+  for (const ld of leaders) uniqueIds.add(ld.anchor.anchor_id);
+  for (const seat of cabinet) uniqueIds.add(seat.anchor.anchor_id);
 
-  const html = buildPrintablePdfReportHtml({ ...input, portraitDataUrl });
+  const portraitMap: Record<string, string> = {};
+  await Promise.all(
+    Array.from(uniqueIds).map(async (id) => {
+      const dataUrl = await fetchAsDataUrl(`${basePath}/portraits/${id}.jpg`);
+      if (dataUrl) portraitMap[id] = dataUrl;
+    })
+  );
+
+  const portraitDataUrl = topAnchorId ? (portraitMap[topAnchorId] ?? null) : null;
+  const html = buildPrintablePdfReportHtml({ ...input, portraitDataUrl, portraitMap });
 
   const iframe = document.createElement('iframe');
   iframe.style.position = 'fixed';

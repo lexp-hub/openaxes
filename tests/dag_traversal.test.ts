@@ -28,6 +28,33 @@ describe('DAG Traversal & Premise Dataset Integrity', () => {
     const ids = new Set(yggdrasil.map((n) => n.node_id));
     expect(ids.size).toBe(135);
 
+    const checkSubset = (subset: QuestionNode[], expectedPerAxis: number, label: string) => {
+      const subIds = new Set(subset.map((n) => n.node_id));
+      expect(subIds.size, `${label} duplicate IDs`).toBe(subset.length);
+      const counts = new Map<string, number>();
+      for (const node of subset) {
+        expect(ids.has(node.node_id), `${label} node ${node.node_id} not in yggdrasil`).toBe(true);
+        counts.set(node.category, (counts.get(node.category) ?? 0) + 1);
+        for (const choice of node.choices) {
+          if (choice.next_node_id) {
+            expect(subIds.has(choice.next_node_id), `${label} dangling next ${node.node_id}.${choice.choice_id} -> ${choice.next_node_id}`).toBe(true);
+            expect(choice.next_node_id).not.toBe(node.node_id);
+          }
+        }
+      }
+      expect(counts.size).toBe(6);
+      for (const [axis, count] of counts.entries()) {
+        expect(count, `${label} axis ${axis} count`).toBe(expectedPerAxis);
+      }
+      return subIds;
+    };
+
+    const bodhiIds = checkSubset(bodhi, 5, 'bodhi');
+    const irminsulIds = checkSubset(irminsul, 12, 'irminsul');
+    for (const id of bodhiIds) {
+      expect(irminsulIds.has(id), `bodhi node ${id} missing from irminsul`).toBe(true);
+    }
+
     for (const node of yggdrasil) {
       expect(node.choices.length).toBeGreaterThanOrEqual(3);
       expect(node.choices.length).toBeLessThanOrEqual(4);
@@ -108,5 +135,22 @@ describe('DAG Traversal & Premise Dataset Integrity', () => {
       MODE_CONFIGS.bodhi.targetNodes
     );
     expect(nextNodeId).toBe('ECO_PROP_014');
+  });
+
+  it('balances axes in fallback selection when branchQueue is empty', () => {
+    const bodhi = bodhiNodes as QuestionNode[];
+    const bodhiDag = buildDagIndex(bodhi, MODE_CONFIGS.bodhi.maxDepth);
+
+    // After visiting Sovereignty T1, fallback with empty branchQueue should NOT pick another Sovereignty node.
+    const visited = new Set<string>(['SOV_ROOT_001']);
+    const { nextNodeId } = selectNextNodeId(
+      bodhiDag,
+      visited,
+      [],
+      MODE_CONFIGS.bodhi.maxDepth,
+      MODE_CONFIGS.bodhi.targetNodes
+    );
+    expect(nextNodeId).toBeDefined();
+    expect(bodhiDag.nodeMap.get(nextNodeId!)?.category).not.toBe('Sovereignty');
   });
 });

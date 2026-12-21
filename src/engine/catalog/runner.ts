@@ -107,19 +107,135 @@ function buildDeepSynthesisQuestions(test: CatalogTestDef): CatalogQuestionDef[]
     ],
   };
 
+  const pairSpecs: [typeof a0, typeof a0, string, string][] =
+    axes.length >= 4
+      ? [
+          [a0, a1, 'Crisis tradeoff', 'Scelta di crisi'],
+          [a2, a3, 'Long-horizon priority', 'Priorità a 25 anni'],
+          [a0, a2, 'Institutional tension', 'Tensione istituzionale'],
+          [a1, a3, 'Practical compromise', 'Compromesso pratico'],
+          [a0, a3, 'Constitutional anchor', 'Principio cardine'],
+        ]
+      : axes.length === 3
+      ? [
+          [a0, a1, 'Crisis tradeoff', 'Scelta di crisi'],
+          [a1, a2, 'Long-horizon priority', 'Priorità a 25 anni'],
+          [a2, a0, 'Institutional tension', 'Tensione istituzionale'],
+          [a0, a2, 'Practical compromise', 'Compromesso pratico'],
+          [a1, a0, 'Constitutional anchor', 'Principio cardine'],
+        ]
+      : [
+          [a0, a1, 'Crisis tradeoff', 'Scelta di crisi'],
+          [a1, a0, 'Long-horizon priority', 'Priorità a 25 anni'],
+          [a0, a1, 'Institutional tension', 'Tensione istituzionale'],
+          [a1, a0, 'Practical compromise', 'Compromesso pratico'],
+          [a0, a1, 'Constitutional anchor', 'Principio cardine'],
+        ];
+
   return [
-    pairQuestion(1, a0, a1, 'Crisis tradeoff', 'Scelta di crisi'),
-    pairQuestion(2, a2, a3, 'Long-horizon priority', 'Priorità a 25 anni'),
-    pairQuestion(3, a0, a2, 'Institutional tension', 'Tensione istituzionale'),
-    pairQuestion(4, a1, a3, 'Practical compromise', 'Compromesso pratico'),
-    pairQuestion(5, a0, a3, 'Constitutional anchor', 'Principio cardine'),
+    ...pairSpecs.map(([axA, axB, enTitle, itTitle], idx) =>
+      pairQuestion(idx + 1, axA, axB, enTitle, itTitle)
+    ),
     q6,
   ];
 }
 
 /**
+ * Deterministically selects `targetCount` questions from `test.questions` to
+ * maximize axis coverage, multi-axis breadth, and balance between foundational
+ * (first half) and discriminating heterodox (second half) items.
+ * Returns the selected questions in their original chronological order.
+ */
+function selectOptimalShortQuestions(
+  test: CatalogTestDef,
+  targetCount: number
+): CatalogQuestionDef[] {
+  const questions = test.questions;
+  if (targetCount >= questions.length) return [...questions];
+
+  const halfSplit = Math.ceil(questions.length / 2);
+  const axisIds = test.axes.map((a) => a.id);
+
+  const meta = questions.map((q, index) => {
+    const power: Record<string, number> = {};
+    let axesTouched = 0;
+    for (const axId of axisIds) {
+      let maxAbs = 0;
+      for (const ch of q.choices) {
+        const val = Math.abs(ch.impacts[axId] ?? 0);
+        if (val > maxAbs) maxAbs = val;
+      }
+      power[axId] = maxAbs;
+      if (maxAbs > 0) axesTouched += 1;
+    }
+    return { q, index, power, axesTouched, isFirstHalf: index < halfSplit };
+  });
+
+  const selectedIndices: number[] = [];
+  const chosenSet = new Set<number>();
+  const coveredPower: Record<string, number> = {};
+  const coveredCount: Record<string, number> = {};
+  for (const axId of axisIds) {
+    coveredPower[axId] = 0;
+    coveredCount[axId] = 0;
+  }
+  let firstHalfCount = 0;
+  let secondHalfCount = 0;
+
+  while (selectedIndices.length < targetCount) {
+    let bestIdx = -1;
+    let bestScore = -Infinity;
+
+    for (const item of meta) {
+      if (chosenSet.has(item.index)) continue;
+
+      let gain = 0;
+      for (const axId of axisIds) {
+        const p = item.power[axId] ?? 0;
+        if (p <= 0) continue;
+        const cCount = coveredCount[axId] ?? 0;
+        const boost = cCount === 0 ? 1.8 : cCount === 1 ? 1.25 : 1.0;
+        gain += (p / ((coveredPower[axId] ?? 0) + 18)) * boost;
+      }
+
+      gain += 0.12 * item.axesTouched;
+
+      if (
+        (item.isFirstHalf && firstHalfCount < secondHalfCount) ||
+        (!item.isFirstHalf && secondHalfCount < firstHalfCount)
+      ) {
+        gain += 0.22;
+      }
+
+      if (gain > bestScore) {
+        bestScore = gain;
+        bestIdx = item.index;
+      }
+    }
+
+    if (bestIdx === -1) break;
+    const picked = meta[bestIdx]!;
+    chosenSet.add(bestIdx);
+    selectedIndices.push(bestIdx);
+    if (picked.isFirstHalf) firstHalfCount += 1;
+    else secondHalfCount += 1;
+    for (const axId of axisIds) {
+      const p = picked.power[axId] ?? 0;
+      if (p > 0) {
+        coveredPower[axId] = (coveredPower[axId] ?? 0) + p;
+        coveredCount[axId] = (coveredCount[axId] ?? 0) + 1;
+      }
+    }
+  }
+
+  return selectedIndices
+    .sort((a, b) => a - b)
+    .map((idx) => questions[idx]!);
+}
+
+/**
  * Returns the question sequence for a given Archive test and length mode:
- *   - `bodhi`: 6 core questions (quick snapshot)
+ *   - `bodhi`: 6 optimally selected questions maximizing axis & topic coverage
  *   - `irminsul`: full base handcrafted set (12 questions)
  *   - `yggdrasil`: full base set + 6 deep synthesis tradeoffs (18 questions)
  */
@@ -129,7 +245,7 @@ export function getQuestionsForLengthMode(
 ): CatalogQuestionDef[] {
   if (mode === 'bodhi') {
     const shortCount = Math.max(3, Math.min(6, test.questions.length - 1));
-    return test.questions.slice(0, shortCount);
+    return selectOptimalShortQuestions(test, shortCount);
   }
   if (mode === 'yggdrasil') {
     return [...test.questions, ...buildDeepSynthesisQuestions(test)];

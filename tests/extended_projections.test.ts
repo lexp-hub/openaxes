@@ -235,6 +235,37 @@ describe('OpenAxes Archive catalog & universal length modes', () => {
       expect(irminsulQs.length).toBe(12);
       expect(yggQs.length).toBe(18);
 
+      // Verify Bodhi (6 Q) achieves broad coverage across every single axis.
+      const fullCounts = new Map<string, number>();
+      const shortCounts = new Map<string, number>();
+      for (const ax of test.axes) {
+        fullCounts.set(ax.id, 0);
+        shortCounts.set(ax.id, 0);
+      }
+      for (const q of test.questions) {
+        const touched = new Set(q.choices.flatMap((c) => Object.keys(c.impacts)));
+        for (const axId of touched) fullCounts.set(axId, (fullCounts.get(axId) ?? 0) + 1);
+      }
+      for (const q of bodhiQs) {
+        const touched = new Set(q.choices.flatMap((c) => Object.keys(c.impacts)));
+        for (const axId of touched) shortCounts.set(axId, (shortCounts.get(axId) ?? 0) + 1);
+      }
+      for (const ax of test.axes) {
+        const expectedMin = Math.min(2, fullCounts.get(ax.id) ?? 0);
+        expect(
+          shortCounts.get(ax.id) ?? 0,
+          `${test.id} Bodhi axis ${ax.id} coverage too low`
+        ).toBeGreaterThanOrEqual(expectedMin);
+      }
+
+      // Verify Yggdrasil synthesis pairs (_ygg_1.._ygg_5) always contrast >= 2 distinct axes.
+      const pairQs = yggQs.filter((q) => /_ygg_[1-5]$/.test(q.id));
+      expect(pairQs.length).toBe(5);
+      for (const pq of pairQs) {
+        const touched = new Set(pq.choices.flatMap((c) => Object.keys(c.impacts)));
+        expect(touched.size, `${test.id}/${pq.id} must impact >=2 distinct axes`).toBeGreaterThanOrEqual(2);
+      }
+
       for (const m of modes) {
         const qs = getQuestionsForLengthMode(test, m);
         const sampleAnswers: Record<string, string> = {};
@@ -264,7 +295,7 @@ describe('OpenAxes Archive catalog & universal length modes', () => {
 });
 
 describe('Vector SVG PDF report builder', () => {
-  it('renders full expanded tree, all core SVGs, values, and Archive tests with zero external refs', () => {
+  it('renders a Results screenshot-style PDF without the Reasoning Tree and with zero external refs', () => {
     const pos = new Float64Array([74, -68, 70, 18, 86, 72]);
     const doubt = new Float64Array([16, 18, 18, 24, 14, 16]);
     const html = buildPrintablePdfReportHtml({
@@ -330,11 +361,12 @@ describe('Vector SVG PDF report builder', () => {
       ],
     });
 
+    expect(html).toContain('#D3D8D1');
     expect(html).toContain('aria-label="Political Compass"');
     expect(html).toContain('aria-label="6-Axis Polar Radar"');
-    expect(html).toContain('aria-label="Full Expanded Reasoning Tree"');
-    expect(html).toContain('Piano vs. Mercato');
-    expect(html).toContain('Comuni Marini');
+    expect(html).not.toContain('aria-label="Full Expanded Reasoning Tree"');
+    expect(html).not.toContain('Albero del Ragionamento');
+    expect(html).not.toContain('Registro delle Premesse');
     expect(html).toContain('GRAFT_PLAN_SOV_02');
     expect(html).toContain('Architettura Economica');
     expect(html).toContain('Economia Sociale Georgista');
