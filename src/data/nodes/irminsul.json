@@ -1765,5 +1765,2535 @@
         "doubt_modifier": 1
       }
     ]
+  },
+  {
+    "node_id": "EX_T2_051",
+    "tier": 2,
+    "category": "Economy",
+    "prompt": "Should employers and workers be organized into unified vertical syndicates to replace class conflict?",
+    "epistemic_context": "Separates national-syndicalist/corporate unity from class struggle and laissez-faire labor markets.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Yes, state-recognized vertical syndicates",
+        "reasoning": "Labor and capital must serve one unified national economy.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": -10
+          },
+          {
+            "axis": "Economy",
+            "delta": -5
+          },
+          {
+            "axis": "Culture",
+            "delta": -9
+          }
+        ],
+        "next_node_id": "EX_T3_081"
+      },
+      {
+        "choice_id": "B",
+        "label": "Independent worker-only unions",
+        "reasoning": "Shared boards blur opposing material interests and weaken workers.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": -9
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": 7
+          }
+        ],
+        "next_node_id": "EX_T3_082"
+      },
+      {
+        "choice_id": "C",
+        "label": "Parity co-determination (50/50)",
+        "reasoning": "Equal board representation balances stability with productivity.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": -3
+          },
+          {
+            "axis": "Culture",
+            "delta": 2
+          },
+          {
+            "axis": "Justice",
+            "delta": 4
+          }
+        ]
+      },
+      {
+        "choice_id": "D",
+        "label": "Individual voluntary employment contracts",
+        "reasoning": "Group cartels restrict mobility, wages, and enterprise speed.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": 10
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": 6
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "node_id": "EX_T2_052",
+    "tier": 2,
+    "category": "Sovereignty",
+    "prompt": "Should parliaments represent territorial parties or organized productive professions and guilds?",
+    "epistemic_context": "Contrasts organic corporatism/syndical representation with liberal party democracy.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Organic chambers of professions & syndicates",
+        "reasoning": "People vote most competently through the real work they perform.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": -9
+          },
+          {
+            "axis": "Culture",
+            "delta": -8
+          },
+          {
+            "axis": "Economy",
+            "delta": -4
+          }
+        ],
+        "next_node_id": "EX_T3_083"
+      },
+      {
+        "choice_id": "B",
+        "label": "Federated workplace & commune councils",
+        "reasoning": "Direct worker delegates avoid party machines without state capture.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": 10
+          },
+          {
+            "axis": "Economy",
+            "delta": -8
+          }
+        ],
+        "next_node_id": "EX_T3_084"
+      },
+      {
+        "choice_id": "C",
+        "label": "Competitive multi-party parliament",
+        "reasoning": "Political ideas cut across professions and need open voting.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": 3
+          },
+          {
+            "axis": "Culture",
+            "delta": 5
+          },
+          {
+            "axis": "Justice",
+            "delta": 4
+          }
+        ]
+      },
+      {
+        "choice_id": "D",
+        "label": "Non-partisan technocratic senate + local vote",
+        "reasoning": "Separate long-term expertise from short-term partisan noise.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": -6
+          },
+          {
+            "axis": "Progress",
+            "delta": 8
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "node_id": "EX_T2_053",
+    "tier": 2,
+    "category": "Culture",
+    "prompt": "Is a nation primarily a civic pact of laws or a historic spiritual-organic community?",
+    "epistemic_context": "Key divider between civic republicanism, falangist/traditionalist organicism, and anti-organicism.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "A historic spiritual & organic community",
+        "reasoning": "Shared destiny and duty precede abstract individual contracts.",
+        "vector_impacts": [
+          {
+            "axis": "Culture",
+            "delta": -11
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": -7
+          }
+        ],
+        "next_node_id": "EX_T3_085"
+      },
+      {
+        "choice_id": "B",
+        "label": "A civic nation anchored in constitutional law",
+        "reasoning": "Anyone committed to shared laws and language belongs equally.",
+        "vector_impacts": [
+          {
+            "axis": "Culture",
+            "delta": 3
+          },
+          {
+            "axis": "Justice",
+            "delta": 4
+          }
+        ]
+      },
+      {
+        "choice_id": "C",
+        "label": "A federation of local cultural communities",
+        "reasoning": "Scale identity down to real neighborhoods and regions.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": 9
+          },
+          {
+            "axis": "Culture",
+            "delta": -2
+          },
+          {
+            "axis": "Ecology",
+            "delta": 4
+          }
+        ]
+      },
+      {
+        "choice_id": "D",
+        "label": "A fluid network with no organic essence",
+        "reasoning": "Nations are constructed fictions; free associations come first.",
+        "vector_impacts": [
+          {
+            "axis": "Culture",
+            "delta": 11
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": 7
+          }
+        ],
+        "next_node_id": "EX_T3_086"
+      }
+    ]
+  },
+  {
+    "node_id": "EX_T2_054",
+    "tier": 2,
+    "category": "Economy",
+    "prompt": "Should society cap corporate size and actively break big firms into family and artisanal shops?",
+    "epistemic_context": "Core distributist premise (Chesterton / Belloc) opposing both corporate and state concentration.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Yes — widespread small ownership above scale",
+        "reasoning": "Independent families with tools resist both bosses and bureaucrats.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": 6
+          },
+          {
+            "axis": "Economy",
+            "delta": -3
+          },
+          {
+            "axis": "Progress",
+            "delta": -6
+          },
+          {
+            "axis": "Ecology",
+            "delta": 6
+          }
+        ],
+        "next_node_id": "EX_T3_087"
+      },
+      {
+        "choice_id": "B",
+        "label": "Use anti-trust laws only for true monopolies",
+        "reasoning": "Keep innovation scale while curbing abusive dominance.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": 6
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": 2
+          }
+        ]
+      },
+      {
+        "choice_id": "C",
+        "label": "Keep big plants but transfer them to worker co-ops",
+        "reasoning": "Industrial efficiency should stay, owned democratically by staff.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": -8
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": 4
+          }
+        ]
+      },
+      {
+        "choice_id": "D",
+        "label": "Let global markets choose optimal firm size",
+        "reasoning": "Artificial caps inflate consumer prices and slow R&D.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": 11
+          },
+          {
+            "axis": "Progress",
+            "delta": 6
+          },
+          {
+            "axis": "Ecology",
+            "delta": -4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "node_id": "EX_T2_055",
+    "tier": 2,
+    "category": "Economy",
+    "prompt": "Should local artisanal guilds set craft quality standards, apprenticeships, and fair prices?",
+    "epistemic_context": "Distinguishes guild socialism and distributist guilds from open-market deregulation.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Yes, revived democratic craft guilds",
+        "reasoning": "Mutual standards protect craftsmanship and prevent races to the bottom.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": -5
+          },
+          {
+            "axis": "Culture",
+            "delta": -6
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": 5
+          }
+        ],
+        "next_node_id": "EX_T3_088"
+      },
+      {
+        "choice_id": "B",
+        "label": "Guilds for public-sector & strategic crafts only",
+        "reasoning": "Blend professional trust with flexible private services.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": -2
+          },
+          {
+            "axis": "Culture",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "choice_id": "C",
+        "label": "Replace licensing with open consumer reviews",
+        "reasoning": "Guilds easily morph into closed cartels blocking newcomers.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": 9
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": 6
+          },
+          {
+            "axis": "Progress",
+            "delta": 4
+          }
+        ]
+      },
+      {
+        "choice_id": "D",
+        "label": "Direct state ministry licensing & wage floors",
+        "reasoning": "Uniform national standards treat every region equally.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": -7
+          },
+          {
+            "axis": "Economy",
+            "delta": -5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "node_id": "EX_T2_056",
+    "tier": 2,
+    "category": "Economy",
+    "prompt": "Should inheritance law break up giant estates into small family holdings?",
+    "epistemic_context": "Probes distributist and social-liberal estate policy vs. unconditional bequest.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Break up concentrated estates into many owners",
+        "reasoning": "Broad property ownership preserves civic equality across generations.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": -6
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": 3
+          },
+          {
+            "axis": "Culture",
+            "delta": -3
+          }
+        ],
+        "next_node_id": "EX_T3_089"
+      },
+      {
+        "choice_id": "B",
+        "label": "Steep progressive estate tax funding a youth grant",
+        "reasoning": "Gives every young adult starting capital for education or craft.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": -5
+          },
+          {
+            "axis": "Justice",
+            "delta": 6
+          }
+        ]
+      },
+      {
+        "choice_id": "C",
+        "label": "Exempt family homes & farms, tax financial wealth",
+        "reasoning": "Protects rooted households while curbing dynastic rent.",
+        "vector_impacts": [
+          {
+            "axis": "Culture",
+            "delta": -4
+          },
+          {
+            "axis": "Economy",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "choice_id": "D",
+        "label": "Zero estate tax — preserve family continuity",
+        "reasoning": "Assets already taxed once belong strictly to heirs.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": 10
+          },
+          {
+            "axis": "Culture",
+            "delta": -4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "node_id": "EX_T2_057",
+    "tier": 2,
+    "category": "Economy",
+    "prompt": "Should property in land and workshops rest on occupancy-and-use rather than absentee paper title?",
+    "epistemic_context": "Signature premise of Proudhonian and Tuckerite mutualism.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Yes — occupancy & active use only",
+        "reasoning": "Eliminating absentee landlordism frees exchange from passive rent.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": 10
+          },
+          {
+            "axis": "Economy",
+            "delta": -4
+          },
+          {
+            "axis": "Justice",
+            "delta": 5
+          }
+        ],
+        "next_node_id": "EX_T3_090"
+      },
+      {
+        "choice_id": "B",
+        "label": "Keep private title but tax land value steeply",
+        "reasoning": "Georgism captures unearned rent without disrupting possession.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": 2
+          },
+          {
+            "axis": "Ecology",
+            "delta": 5
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": 2
+          }
+        ],
+        "next_node_id": "EX_T3_091"
+      },
+      {
+        "choice_id": "C",
+        "label": "Full communal commons without private lots",
+        "reasoning": "Stewardship is cleaner when land belongs to everyone.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": -10
+          },
+          {
+            "axis": "Ecology",
+            "delta": 7
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": 4
+          }
+        ]
+      },
+      {
+        "choice_id": "D",
+        "label": "Absolute private title including rental leasing",
+        "reasoning": "Rental markets provide flexibility and spur construction.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": 11
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": 4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "node_id": "EX_T2_058",
+    "tier": 2,
+    "category": "Economy",
+    "prompt": "Should interest on idle money be replaced by demurrage currency or cost-price mutual credit?",
+    "epistemic_context": "Separates Silvio Gesell’s Freiwirtschaft and mutual banking from orthodox fiat or hard money.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Circulating demurrage money (Gesell)",
+        "reasoning": "Idle cash loses value slowly, ending hoarding and usury.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": -2
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": 6
+          },
+          {
+            "axis": "Progress",
+            "delta": 3
+          }
+        ],
+        "next_node_id": "EX_T3_092"
+      },
+      {
+        "choice_id": "B",
+        "label": "Free mutual credit banks charging cost only",
+        "reasoning": "Proudhonian mutual credit cuts the monopoly rent of banking.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": 9
+          },
+          {
+            "axis": "Economy",
+            "delta": -3
+          }
+        ],
+        "next_node_id": "EX_T3_093"
+      },
+      {
+        "choice_id": "C",
+        "label": "Public central bank steering social credit",
+        "reasoning": "Democratic credit should fund housing, care, and green grids.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": -8
+          },
+          {
+            "axis": "Economy",
+            "delta": -7
+          }
+        ]
+      },
+      {
+        "choice_id": "D",
+        "label": "Sound hard money & competitive market interest",
+        "reasoning": "Interest coordinates saving and real long-term capital.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": 11
+          },
+          {
+            "axis": "Progress",
+            "delta": 4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "node_id": "EX_T2_059",
+    "tier": 2,
+    "category": "Economy",
+    "prompt": "Should prices converge toward labor cost (cost-the-limit-of-price) or subjective market demand?",
+    "epistemic_context": "Distinguishes classical mutualism from Austrian/neoclassical marginalism.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Toward labor cost through freed mutual exchange",
+        "reasoning": "Removing legal monopolies wipes out unearned profit margins.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": -4
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": 8
+          },
+          {
+            "axis": "Justice",
+            "delta": 4
+          }
+        ]
+      },
+      {
+        "choice_id": "B",
+        "label": "Direct need-based allocation without prices",
+        "reasoning": "Essential goods should never depend on purchasing power.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": -11
+          },
+          {
+            "axis": "Ecology",
+            "delta": 4
+          }
+        ]
+      },
+      {
+        "choice_id": "C",
+        "label": "Subjective marginal prices in open competition",
+        "reasoning": "Only consumer willingness reveals what is actually worth making.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": 10
+          },
+          {
+            "axis": "Progress",
+            "delta": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "node_id": "EX_T2_060",
+    "tier": 2,
+    "category": "Culture",
+    "prompt": "Is mass ideological activism itself alienating — better replaced by informal affinity and lived autonomy?",
+    "epistemic_context": "Captures Situationist / Post-Left critique of spectacle, parties, and moralism.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Yes — shed rigid ideology & live freely now",
+        "reasoning": "Organizations turn living desires into hollow slogans.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": 10
+          },
+          {
+            "axis": "Culture",
+            "delta": 9
+          },
+          {
+            "axis": "Progress",
+            "delta": -3
+          }
+        ],
+        "next_node_id": "EX_T3_094"
+      },
+      {
+        "choice_id": "B",
+        "label": "Pair everyday autonomy with horizontal unions",
+        "reasoning": "Counter-power still needs durable shared coordination.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": 6
+          },
+          {
+            "axis": "Economy",
+            "delta": -6
+          }
+        ]
+      },
+      {
+        "choice_id": "C",
+        "label": "Organized mass parties are indispensable",
+        "reasoning": "Informal cliques cannot defend vulnerable people at scale.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": -8
+          },
+          {
+            "axis": "Culture",
+            "delta": -2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "node_id": "EX_T2_061",
+    "tier": 2,
+    "category": "Culture",
+    "prompt": "Should individuals reject sacred moral duties (State, Nation, Duty) in favor of voluntary self-interest?",
+    "epistemic_context": "Tests Stirnerite egoism and anti-moralism against civic duty and altruism.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Yes — act through voluntary unions of egoists",
+        "reasoning": "Cooperation works best when chosen openly, not coerced by guilt.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": 11
+          },
+          {
+            "axis": "Culture",
+            "delta": 8
+          },
+          {
+            "axis": "Economy",
+            "delta": 4
+          }
+        ],
+        "next_node_id": "EX_T3_095"
+      },
+      {
+        "choice_id": "B",
+        "label": "Honor voluntary mutual care without coercive state",
+        "reasoning": "Empathy is real in human life, not merely an external spook.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": 8
+          },
+          {
+            "axis": "Economy",
+            "delta": -5
+          },
+          {
+            "axis": "Culture",
+            "delta": 4
+          }
+        ]
+      },
+      {
+        "choice_id": "C",
+        "label": "Civic duty anchors free rights and trust",
+        "reasoning": "Communities unravel when nobody accepts binding obligations.",
+        "vector_impacts": [
+          {
+            "axis": "Culture",
+            "delta": -8
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": -6
+          },
+          {
+            "axis": "Justice",
+            "delta": -3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "node_id": "EX_T2_062",
+    "tier": 2,
+    "category": "Progress",
+    "prompt": "Should we aim to abolish wage work altogether or dignify skilled productive labor?",
+    "epistemic_context": "Separates post-work/anti-work currents from syndicalism, distributism, and national-syndicalism.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Shrink work drastically via automation & commons",
+        "reasoning": "Human creativity flourishes outside forced employment.",
+        "vector_impacts": [
+          {
+            "axis": "Progress",
+            "delta": 10
+          },
+          {
+            "axis": "Economy",
+            "delta": -8
+          },
+          {
+            "axis": "Culture",
+            "delta": 5
+          }
+        ]
+      },
+      {
+        "choice_id": "B",
+        "label": "Reject consumer pace, revive convivial craft",
+        "reasoning": "Useful local craft brings meaning without industrial burnout.",
+        "vector_impacts": [
+          {
+            "axis": "Progress",
+            "delta": -7
+          },
+          {
+            "axis": "Ecology",
+            "delta": 7
+          },
+          {
+            "axis": "Economy",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "choice_id": "C",
+        "label": "Honor productive labor as core civic virtue",
+        "reasoning": "Builders and makers sustain the nation and deserve primacy.",
+        "vector_impacts": [
+          {
+            "axis": "Culture",
+            "delta": -7
+          },
+          {
+            "axis": "Economy",
+            "delta": 1
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": -4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "node_id": "EX_T2_063",
+    "tier": 2,
+    "category": "Ecology",
+    "prompt": "Is capitalism inherently incompatible with halting ecological breakdown?",
+    "epistemic_context": "Separates degrowth eco-communism (Saito) from green markets and ecomodernism.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Yes — replace profit growth with eco-commons",
+        "reasoning": "Compound accumulation cannot stop consuming finite biospheres.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": -11
+          },
+          {
+            "axis": "Ecology",
+            "delta": 10
+          },
+          {
+            "axis": "Progress",
+            "delta": -5
+          }
+        ],
+        "next_node_id": "EX_T3_096"
+      },
+      {
+        "choice_id": "B",
+        "label": "No — clean tech & nuclear decouple growth",
+        "reasoning": "Prosperity can rise while material footprint shrinks sharply.",
+        "vector_impacts": [
+          {
+            "axis": "Progress",
+            "delta": 10
+          },
+          {
+            "axis": "Ecology",
+            "delta": 4
+          },
+          {
+            "axis": "Economy",
+            "delta": 6
+          }
+        ],
+        "next_node_id": "EX_T3_097"
+      },
+      {
+        "choice_id": "C",
+        "label": "Reform markets via carbon caps & circular rules",
+        "reasoning": "Strong pricing steers private ingenuity into sustainability.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": 1
+          },
+          {
+            "axis": "Ecology",
+            "delta": 6
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "node_id": "EX_T2_064",
+    "tier": 2,
+    "category": "Ecology",
+    "prompt": "Should ecological protection rely on centralized climate mandates or bioregional citizen councils?",
+    "epistemic_context": "Distinguishes eco-authoritarian/state planning from Bookchin’s social ecology.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Bioregional assemblies managing watersheds",
+        "reasoning": "Local residents read ecological limits faster than distant ministries.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": 9
+          },
+          {
+            "axis": "Ecology",
+            "delta": 9
+          },
+          {
+            "axis": "Culture",
+            "delta": 3
+          }
+        ]
+      },
+      {
+        "choice_id": "B",
+        "label": "Binding global & national climate agencies",
+        "reasoning": "Atmosphere and oceans need unified enforceable treaties.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": -8
+          },
+          {
+            "axis": "Ecology",
+            "delta": 8
+          }
+        ]
+      },
+      {
+        "choice_id": "C",
+        "label": "Property rights & tort liability for polluters",
+        "reasoning": "Strong private standing lets victims sue emitters directly.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": 9
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": 5
+          },
+          {
+            "axis": "Ecology",
+            "delta": -2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "node_id": "EX_T2_065",
+    "tier": 2,
+    "category": "Sovereignty",
+    "prompt": "Should European nations transfer core sovereignty to a federal European Republic?",
+    "epistemic_context": "Tests Spinellian Ventotene federalism against Europe of nations and regionalism.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Yes — full federal constitution & parliament",
+        "reasoning": "Continent-scale democracy ends destructive national rivalries.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": -5
+          },
+          {
+            "axis": "Culture",
+            "delta": 8
+          },
+          {
+            "axis": "Progress",
+            "delta": 5
+          }
+        ],
+        "next_node_id": "EX_T3_098"
+      },
+      {
+        "choice_id": "B",
+        "label": "Loose confederation retaining national vetoes",
+        "reasoning": "Cooperate on trade while keeping laws accountable to each nation.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": 3
+          },
+          {
+            "axis": "Culture",
+            "delta": -6
+          }
+        ]
+      },
+      {
+        "choice_id": "C",
+        "label": "Dissolve supranational blocs for local communes",
+        "reasoning": "True freedom thrives at human scale, not continental capitals.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": 10
+          },
+          {
+            "axis": "Ecology",
+            "delta": 4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "node_id": "EX_T2_066",
+    "tier": 2,
+    "category": "Economy",
+    "prompt": "Is vigorous civic conflict and enterprise dynamism healthier than protective paternalism?",
+    "epistemic_context": "Captures Piero Gobetti’s radical liberalism (liberal revolution) vs. paternalist welfare.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Yes — open conflict breeds self-reliant citizens",
+        "reasoning": "Both state patrons and passive monopolies dull civic courage.",
+        "vector_impacts": [
+          {
+            "axis": "Culture",
+            "delta": 8
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": 6
+          },
+          {
+            "axis": "Economy",
+            "delta": 4
+          }
+        ],
+        "next_node_id": "EX_T3_099"
+      },
+      {
+        "choice_id": "B",
+        "label": "Combine active enterprise with a strong social floor",
+        "reasoning": "Basic security lets people take bolder risks without ruin.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": -3
+          },
+          {
+            "axis": "Culture",
+            "delta": 5
+          },
+          {
+            "axis": "Justice",
+            "delta": 4
+          }
+        ]
+      },
+      {
+        "choice_id": "C",
+        "label": "Stable harmony and protection matter more",
+        "reasoning": "Constant antagonism fractures solidarity and trust.",
+        "vector_impacts": [
+          {
+            "axis": "Culture",
+            "delta": -6
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": -5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "node_id": "EX_T2_067",
+    "tier": 2,
+    "category": "Economy",
+    "prompt": "Should constitutional balanced-budget rules restrain governments even during slow growth?",
+    "epistemic_context": "Separates Einaudian liberal conservatism & ordoliberalism from Keynesian demand management.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Yes — ironclad debt limits protect future citizens",
+        "reasoning": "Easy deficit spending breeds inflation and political patronage.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": 10
+          },
+          {
+            "axis": "Culture",
+            "delta": -4
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": 3
+          }
+        ],
+        "next_node_id": "EX_T3_100"
+      },
+      {
+        "choice_id": "B",
+        "label": "Rule-based flexibility for public investment only",
+        "reasoning": "Borrow for lasting infrastructure, balance current spending.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": 2
+          },
+          {
+            "axis": "Progress",
+            "delta": 3
+          }
+        ]
+      },
+      {
+        "choice_id": "C",
+        "label": "Active counter-cyclical deficits when jobs lag",
+        "reasoning": "Austerity during downturns deepens unemployment needlessly.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": -8
+          },
+          {
+            "axis": "Justice",
+            "delta": 4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "node_id": "EX_T2_068",
+    "tier": 2,
+    "category": "Justice",
+    "prompt": "Does liberty mean merely absence of interference, or guaranteed material means to flourish?",
+    "epistemic_context": "Core split between classical liberalism and Hobhouse/Rawls/Sen social liberalism.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Positive capabilities: health, schooling, housing",
+        "reasoning": "Formal rights ring hollow without the means to exercise them.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": -6
+          },
+          {
+            "axis": "Culture",
+            "delta": 5
+          },
+          {
+            "axis": "Justice",
+            "delta": 6
+          }
+        ]
+      },
+      {
+        "choice_id": "B",
+        "label": "Hybrid: legal liberty plus minimal safety net",
+        "reasoning": "Prevent destitution without licensing sweeping state control.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": 2
+          },
+          {
+            "axis": "Culture",
+            "delta": 4
+          },
+          {
+            "axis": "Justice",
+            "delta": 2
+          }
+        ]
+      },
+      {
+        "choice_id": "C",
+        "label": "Strictly negative liberty from coercion",
+        "reasoning": "Positive claims inevitably force others to provide them.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": 10
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": 7
+          },
+          {
+            "axis": "Justice",
+            "delta": -3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "node_id": "EX_T2_069",
+    "tier": 2,
+    "category": "Economy",
+    "prompt": "Should trade unions stay strictly independent of political parties and the state?",
+    "epistemic_context": "Distinguishes revolutionary/anarcho-syndicalism from party unions and national-syndicalism.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Yes — autonomous workplace syndicates only",
+        "reasoning": "Parties dilute direct labor leverage into electoral deals.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": 8
+          },
+          {
+            "axis": "Economy",
+            "delta": -6
+          }
+        ]
+      },
+      {
+        "choice_id": "B",
+        "label": "Integrate syndicates inside national state law",
+        "reasoning": "Public recognition prevents chaotic strikes and binds contracts.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": -9
+          },
+          {
+            "axis": "Culture",
+            "delta": -6
+          },
+          {
+            "axis": "Economy",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "choice_id": "C",
+        "label": "Ally openly with reformist parliamentary parties",
+        "reasoning": "Workplace gains endure longer when codified into statutes.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": -2
+          },
+          {
+            "axis": "Economy",
+            "delta": -5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "node_id": "EX_T2_070",
+    "tier": 2,
+    "category": "Economy",
+    "prompt": "Should consumer prices be shielded from global shocks via strategic domestic tariffs?",
+    "epistemic_context": "Economic nationalism/protectionism vs. open comparative advantage.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Strong protective tariffs & reshoring",
+        "reasoning": "National resilience outweighs slightly cheaper imports.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": -4
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": -5
+          },
+          {
+            "axis": "Culture",
+            "delta": -5
+          }
+        ]
+      },
+      {
+        "choice_id": "B",
+        "label": "Eco/labor border adjustments only",
+        "reasoning": "Keep trade open without rewarding pollution or sweatshops.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": 1
+          },
+          {
+            "axis": "Ecology",
+            "delta": 5
+          },
+          {
+            "axis": "Justice",
+            "delta": 3
+          }
+        ]
+      },
+      {
+        "choice_id": "C",
+        "label": "Zero tariffs & unilateral free trade",
+        "reasoning": "Open exchange raises purchasing power for everyone.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": 10
+          },
+          {
+            "axis": "Progress",
+            "delta": 4
+          },
+          {
+            "axis": "Culture",
+            "delta": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "node_id": "EX_T2_071",
+    "tier": 2,
+    "category": "Sovereignty",
+    "prompt": "Should citizens have liquid proxy voting — delegating each topic to someone they trust and revoking anytime?",
+    "epistemic_context": "Tests digital direct/liquid democracy vs. fixed terms and sortition.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Yes — liquid revocable delegation",
+        "reasoning": "Blends everyday focus with instant democratic accountability.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": 8
+          },
+          {
+            "axis": "Progress",
+            "delta": 8
+          }
+        ]
+      },
+      {
+        "choice_id": "B",
+        "label": "In-person neighborhood assemblies instead",
+        "reasoning": "Face-to-face deliberation builds real empathy digital voting lacks.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": 7
+          },
+          {
+            "axis": "Progress",
+            "delta": -5
+          },
+          {
+            "axis": "Culture",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "choice_id": "C",
+        "label": "Fixed parliamentary terms for stability",
+        "reasoning": "Constant polling prevents tough long-term governance.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": -6
+          },
+          {
+            "axis": "Progress",
+            "delta": -1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "node_id": "EX_T2_072",
+    "tier": 2,
+    "category": "Sovereignty",
+    "prompt": "Should a crisis cabinet be able to bypass courts temporarily to secure public survival?",
+    "epistemic_context": "Tests Schmittian decisionism vs. Montesquieu constitutional separation.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Yes — sovereign exception preserves the order",
+        "reasoning": "Rules presume a normal situation that only order guarantees.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": -12
+          },
+          {
+            "axis": "Justice",
+            "delta": -8
+          }
+        ]
+      },
+      {
+        "choice_id": "B",
+        "label": "Only with automatic sunset & supermajority",
+        "reasoning": "Contain emergency flexibility inside tight legal rails.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": -3
+          },
+          {
+            "axis": "Justice",
+            "delta": 2
+          }
+        ]
+      },
+      {
+        "choice_id": "C",
+        "label": "Never — courts and local councils stay sovereign",
+        "reasoning": "Every lasting dictatorship starts with a temporary crisis.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": 9
+          },
+          {
+            "axis": "Justice",
+            "delta": 7
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "node_id": "EX_T2_073",
+    "tier": 2,
+    "category": "Culture",
+    "prompt": "Should public life maintain strict secular neutrality or honor historic religious heritage?",
+    "epistemic_context": "Separates laïcité, open pluralism, and traditionalist cultural continuity.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Strict secular separation in state spaces",
+        "reasoning": "Neutral institutions protect believers and skeptics equally.",
+        "vector_impacts": [
+          {
+            "axis": "Culture",
+            "delta": 9
+          },
+          {
+            "axis": "Progress",
+            "delta": 3
+          }
+        ]
+      },
+      {
+        "choice_id": "B",
+        "label": "Open pluralism welcoming all faiths equally",
+        "reasoning": "Freedom of conscience thrives visibly, not hidden away.",
+        "vector_impacts": [
+          {
+            "axis": "Culture",
+            "delta": 6
+          },
+          {
+            "axis": "Justice",
+            "delta": 3
+          }
+        ]
+      },
+      {
+        "choice_id": "C",
+        "label": "Honor historic faith as shared cultural root",
+        "reasoning": "Inherited symbols anchor moral memory and cohesion.",
+        "vector_impacts": [
+          {
+            "axis": "Culture",
+            "delta": -10
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": -2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "node_id": "EX_T2_074",
+    "tier": 2,
+    "category": "Culture",
+    "prompt": "Should consenting adults be free from moral policing on lifestyle, speech, and personal risk?",
+    "epistemic_context": "Core civil libertarianism check across left and right profiles.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Yes — regulate only direct harm to others",
+        "reasoning": "Self-ownership is the bedrock of personal dignity.",
+        "vector_impacts": [
+          {
+            "axis": "Culture",
+            "delta": 8
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": 7
+          }
+        ]
+      },
+      {
+        "choice_id": "B",
+        "label": "Nudge gently via education & health policy",
+        "reasoning": "Inform choices without turning habits into crimes.",
+        "vector_impacts": [
+          {
+            "axis": "Culture",
+            "delta": 2
+          },
+          {
+            "axis": "Justice",
+            "delta": 2
+          }
+        ]
+      },
+      {
+        "choice_id": "C",
+        "label": "Law should uphold shared family & civic virtue",
+        "reasoning": "Private vice inevitably weakens community solidarity.",
+        "vector_impacts": [
+          {
+            "axis": "Culture",
+            "delta": -9
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": -5
+          },
+          {
+            "axis": "Justice",
+            "delta": -4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "node_id": "EX_T2_075",
+    "tier": 2,
+    "category": "Progress",
+    "prompt": "Should open-source software, medicines, and science bypass private patent monopolies?",
+    "epistemic_context": "Tests intellectual property skepticism (mutualist/left) against patent incentives.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Abolish most patents as artificial monopolies",
+        "reasoning": "Ideas are non-scarce; copying should never be fenced off.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": 7
+          },
+          {
+            "axis": "Economy",
+            "delta": -6
+          },
+          {
+            "axis": "Progress",
+            "delta": 5
+          }
+        ]
+      },
+      {
+        "choice_id": "B",
+        "label": "Public prizes instead of exclusive rights",
+        "reasoning": "Fund innovation once and share the result freely.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": -4
+          },
+          {
+            "axis": "Progress",
+            "delta": 6
+          },
+          {
+            "axis": "Justice",
+            "delta": 3
+          }
+        ]
+      },
+      {
+        "choice_id": "C",
+        "label": "Strong patents reward risky private capital",
+        "reasoning": "Without returns, costly breakthroughs slow sharply.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": 10
+          },
+          {
+            "axis": "Progress",
+            "delta": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "node_id": "EX_T2_076",
+    "tier": 2,
+    "category": "Progress",
+    "prompt": "Should society pursue radical life extension and genetic enhancement if safe?",
+    "epistemic_context": "Probes transhumanist acceleration vs. bioconservative/convivial restraint.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Yes — expand human healthspan openly",
+        "reasoning": "Conquering aging and disease continues medicine’s mission.",
+        "vector_impacts": [
+          {
+            "axis": "Progress",
+            "delta": 11
+          },
+          {
+            "axis": "Culture",
+            "delta": 4
+          },
+          {
+            "axis": "Ecology",
+            "delta": -3
+          }
+        ]
+      },
+      {
+        "choice_id": "B",
+        "label": "Allow therapy for illness only, bar enhancement",
+        "reasoning": "Heal suffering without creating biological castes.",
+        "vector_impacts": [
+          {
+            "axis": "Progress",
+            "delta": 1
+          },
+          {
+            "axis": "Justice",
+            "delta": 4
+          },
+          {
+            "axis": "Culture",
+            "delta": -3
+          }
+        ]
+      },
+      {
+        "choice_id": "C",
+        "label": "Halt germline edits to honor human limits",
+        "reasoning": "Treating biology as raw engineering erodes dignity.",
+        "vector_impacts": [
+          {
+            "axis": "Progress",
+            "delta": -10
+          },
+          {
+            "axis": "Culture",
+            "delta": -6
+          },
+          {
+            "axis": "Ecology",
+            "delta": 5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "node_id": "EX_T2_077",
+    "tier": 2,
+    "category": "Ecology",
+    "prompt": "Should rivers, forests, and ecosystems hold legal personhood and court representation?",
+    "epistemic_context": "Deep ecology & bioregional rights vs. anthropocentric resource management.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Yes — legally binding rights of nature",
+        "reasoning": "Living systems deserve guardians equal to corporations.",
+        "vector_impacts": [
+          {
+            "axis": "Ecology",
+            "delta": 11
+          },
+          {
+            "axis": "Culture",
+            "delta": 3
+          },
+          {
+            "axis": "Economy",
+            "delta": -4
+          }
+        ]
+      },
+      {
+        "choice_id": "B",
+        "label": "Public stewardship laws without personhood",
+        "reasoning": "Protect biodiversity firmly while keeping humans accountable.",
+        "vector_impacts": [
+          {
+            "axis": "Ecology",
+            "delta": 4
+          },
+          {
+            "axis": "Justice",
+            "delta": 2
+          }
+        ]
+      },
+      {
+        "choice_id": "C",
+        "label": "No — law exists solely for human rights",
+        "reasoning": "Ecological lawsuits stall housing and infrastructure.",
+        "vector_impacts": [
+          {
+            "axis": "Ecology",
+            "delta": -9
+          },
+          {
+            "axis": "Economy",
+            "delta": 6
+          },
+          {
+            "axis": "Progress",
+            "delta": 4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "node_id": "EX_T2_078",
+    "tier": 2,
+    "category": "Ecology",
+    "prompt": "Is nuclear power essential for a low-carbon future or a dangerous centralized burden?",
+    "epistemic_context": "Sharp split inside ecology between ecomodernism and convivial/localist greens.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Essential clean high-density baseload",
+        "reasoning": "Fission frees land and delivers reliable industrial power.",
+        "vector_impacts": [
+          {
+            "axis": "Progress",
+            "delta": 9
+          },
+          {
+            "axis": "Ecology",
+            "delta": 2
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": -4
+          }
+        ]
+      },
+      {
+        "choice_id": "B",
+        "label": "Renewables & local microgrids only",
+        "reasoning": "Decentralized power keeps control out of state monopolies.",
+        "vector_impacts": [
+          {
+            "axis": "Ecology",
+            "delta": 8
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": 7
+          },
+          {
+            "axis": "Progress",
+            "delta": -3
+          }
+        ]
+      },
+      {
+        "choice_id": "C",
+        "label": "Keep all affordable fuels during transition",
+        "reasoning": "Sudden shutoffs punish working families and industry.",
+        "vector_impacts": [
+          {
+            "axis": "Ecology",
+            "delta": -8
+          },
+          {
+            "axis": "Economy",
+            "delta": 5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "node_id": "EX_T2_079",
+    "tier": 2,
+    "category": "Justice",
+    "prompt": "Is human nature mostly cooperative when scarcity eases, or power-seeking without firm restraint?",
+    "epistemic_context": "Anthropological optimism (Kropotkin/Rousseau) vs. realism/pessimism (Hobbes/Pareto).",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Mostly cooperative — fear drives conflict",
+        "reasoning": "Solidarity expands once coercive scarcity recedes.",
+        "vector_impacts": [
+          {
+            "axis": "Justice",
+            "delta": 9
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": 7
+          },
+          {
+            "axis": "Culture",
+            "delta": 4
+          }
+        ]
+      },
+      {
+        "choice_id": "B",
+        "label": "Mixed — incentivize virtue with smart checks",
+        "reasoning": "Balanced institutions bring out our better instincts.",
+        "vector_impacts": [
+          {
+            "axis": "Justice",
+            "delta": 1
+          },
+          {
+            "axis": "Culture",
+            "delta": 1
+          }
+        ]
+      },
+      {
+        "choice_id": "C",
+        "label": "Power-seeking — strong order prevents ruin",
+        "reasoning": "Naive trust invites predatory elites and chaos.",
+        "vector_impacts": [
+          {
+            "axis": "Justice",
+            "delta": -9
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": -7
+          },
+          {
+            "axis": "Culture",
+            "delta": -4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "node_id": "EX_T2_080",
+    "tier": 2,
+    "category": "Justice",
+    "prompt": "Should white-collar corporate fraud be punished more severely than street theft?",
+    "epistemic_context": "Measures structural harm accountability vs. formal offense parity.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Yes — systemic abuse harms thousands",
+        "reasoning": "Breaching public trust deserves heavier restitution and bars.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": -6
+          },
+          {
+            "axis": "Justice",
+            "delta": 3
+          }
+        ]
+      },
+      {
+        "choice_id": "B",
+        "label": "Focus on full restitution & banning future posts",
+        "reasoning": "Repair financial harm directly without relying on long cages.",
+        "vector_impacts": [
+          {
+            "axis": "Justice",
+            "delta": 7
+          },
+          {
+            "axis": "Economy",
+            "delta": -2
+          }
+        ]
+      },
+      {
+        "choice_id": "C",
+        "label": "Strict parity by measurable dollar loss",
+        "reasoning": "Impartial courts judge the act, not the defendant’s class.",
+        "vector_impacts": [
+          {
+            "axis": "Justice",
+            "delta": -5
+          },
+          {
+            "axis": "Economy",
+            "delta": 4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "node_id": "SOV_CONF_032",
+    "tier": 3,
+    "category": "Sovereignty",
+    "prompt": "Can federated communes maintain common defense without a standing army or central tax?",
+    "epistemic_context": "Deep probe into stateless confederation.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "No, common defense requires central taxation",
+        "reasoning": "Without binding fiscal capacity, federations collapse under external pressure.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": -22
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "B",
+        "label": "Yes, via federated mutual-aid compacts",
+        "reasoning": "Recallable militias and voluntary compacts avoid permanent military bureaucracy.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": 24
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "C",
+        "label": "Minimum federal defense only",
+        "reasoning": "Keep defense pooled at the federal level while leaving domestic life local.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": 6
+          }
+        ],
+        "doubt_modifier": 1
+      }
+    ]
+  },
+  {
+    "node_id": "ECO_CYB_033",
+    "tier": 3,
+    "category": "Economy",
+    "prompt": "Could real-time physical accounting replace monetary prices in core supply chains?",
+    "epistemic_context": "Evaluates cybernetic in-kind planning vs. price discovery.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Yes, compute physical inputs directly",
+        "reasoning": "Modern telemetry can balance material needs without speculative markets.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": -24
+          },
+          {
+            "axis": "Progress",
+            "delta": 14
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "B",
+        "label": "No, dispersed preferences need prices",
+        "reasoning": "No algorithm can capture tacit, shifting human trade-offs like market prices.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": 24
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "C",
+        "label": "Use physical budgets only for carbon & energy",
+        "reasoning": "Keep prices for consumer goods, physical quotas for ecological limits.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": -6
+          },
+          {
+            "axis": "Ecology",
+            "delta": 18
+          }
+        ],
+        "doubt_modifier": 1
+      }
+    ]
+  },
+  {
+    "node_id": "CUL_KIN_034",
+    "tier": 3,
+    "category": "Culture",
+    "prompt": "Should legal kinship and caregiving rights extend equally to non-nuclear and chosen households?",
+    "epistemic_context": "Deep probe into family law pluralism.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Anchor law on the nuclear family",
+        "reasoning": "Stable intergenerational bonds thrive best with clear traditional legal forms.",
+        "vector_impacts": [
+          {
+            "axis": "Culture",
+            "delta": -24
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "B",
+        "label": "Recognize all consenting care networks",
+        "reasoning": "Law should support real caregiving relationships rather than prescribing one model.",
+        "vector_impacts": [
+          {
+            "axis": "Culture",
+            "delta": 24
+          },
+          {
+            "axis": "Justice",
+            "delta": 6
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "C",
+        "label": "De-couple benefits from marriage entirely",
+        "reasoning": "Attach social and medical rights directly to individuals.",
+        "vector_impacts": [
+          {
+            "axis": "Culture",
+            "delta": 16
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": 10
+          }
+        ],
+        "doubt_modifier": 1
+      }
+    ]
+  },
+  {
+    "node_id": "PRG_SLOW_035",
+    "tier": 3,
+    "category": "Progress",
+    "prompt": "Should algorithmic feeds be legally required to slow down viral amplification?",
+    "epistemic_context": "Tests attention-ecology precaution vs. open information flow.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Yes, mandate friction & chronological feeds",
+        "reasoning": "Protecting deliberative attention outweighs platform engagement metrics.",
+        "vector_impacts": [
+          {
+            "axis": "Progress",
+            "delta": -18
+          },
+          {
+            "axis": "Culture",
+            "delta": -6
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "B",
+        "label": "Require open, user-selectable algorithms",
+        "reasoning": "Let users pick or build their own ranking feeds instead of banning virality.",
+        "vector_impacts": [
+          {
+            "axis": "Progress",
+            "delta": 14
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": 16
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "C",
+        "label": "No state regulation of feeds",
+        "reasoning": "Speech and ranking choices belong to private platforms and users.",
+        "vector_impacts": [
+          {
+            "axis": "Progress",
+            "delta": 18
+          },
+          {
+            "axis": "Economy",
+            "delta": 14
+          }
+        ],
+        "doubt_modifier": 1
+      }
+    ]
+  },
+  {
+    "node_id": "ECL_SEA_036",
+    "tier": 3,
+    "category": "Ecology",
+    "prompt": "If deep-sea mining accelerates battery abundance, is the seabed disturbance worth it?",
+    "epistemic_context": "Deep trade-off between green-tech acceleration and ocean ecosystems.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Yes, accelerate mineral supply",
+        "reasoning": "Rapid electrification outweighs localized seabed disruption.",
+        "vector_impacts": [
+          {
+            "axis": "Ecology",
+            "delta": -20
+          },
+          {
+            "axis": "Progress",
+            "delta": 20
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "B",
+        "label": "Moratorium on deep-sea extraction",
+        "reasoning": "Use recycling, smaller batteries, and transit instead of disturbing fragile oceans.",
+        "vector_impacts": [
+          {
+            "axis": "Ecology",
+            "delta": 24
+          },
+          {
+            "axis": "Progress",
+            "delta": -12
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "C",
+        "label": "Only under strict international commons rules",
+        "reasoning": "Permit limited extraction only if vetted by independent marine science.",
+        "vector_impacts": [
+          {
+            "axis": "Ecology",
+            "delta": 4
+          }
+        ],
+        "doubt_modifier": 1
+      }
+    ]
+  },
+  {
+    "node_id": "JUS_PREV_038",
+    "tier": 3,
+    "category": "Justice",
+    "prompt": "Should individuals flagged as high-risk repeat offenders face indefinite preventive detention?",
+    "epistemic_context": "Triggers GRAFT_REST_JUS_04 when endorsed.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Yes, public safety comes first",
+        "reasoning": "Preventing predictable future harm justifies extended detention.",
+        "vector_impacts": [
+          {
+            "axis": "Justice",
+            "delta": -26
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": -12
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "B",
+        "label": "Never—punish only proven acts",
+        "reasoning": "Preventive detention destroys due process and presumes guilt.",
+        "vector_impacts": [
+          {
+            "axis": "Justice",
+            "delta": 22
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": 10
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "C",
+        "label": "Replace detention with intensive support",
+        "reasoning": "Provide housing, clinical care, and community supervision instead.",
+        "vector_impacts": [
+          {
+            "axis": "Justice",
+            "delta": 24
+          }
+        ],
+        "doubt_modifier": 1
+      }
+    ]
+  },
+  {
+    "node_id": "YGG_SOV_039",
+    "tier": 3,
+    "category": "Sovereignty",
+    "prompt": "Should neighborhood assemblies control local policing budgets directly?",
+    "epistemic_context": "Deep-branch probe exploring Sovereignty under boundary conditions.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Keep municipal police under national standards",
+        "reasoning": "Central oversight prevents local abuse and guarantees uniform civil-rights enforcement.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": -18
+          }
+        ]
+      },
+      {
+        "choice_id": "B",
+        "label": "Transfer policing budgets to neighborhood assemblies",
+        "reasoning": "Residents directly affected by policing should control its mandate, priorities, and funding.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": 20
+          }
+        ]
+      },
+      {
+        "choice_id": "C",
+        "label": "Shared oversight with civilian review boards",
+        "reasoning": "Keep professional policing within national law while giving local boards real budget vetoes.",
+        "vector_impacts": [
+          {
+            "axis": "Sovereignty",
+            "delta": 4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "node_id": "YGG_ECO_040",
+    "tier": 3,
+    "category": "Economy",
+    "prompt": "Should smart-contract escrow and private arbiters handle cross-border trade?",
+    "epistemic_context": "Deep-branch probe exploring Economy under boundary conditions.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Smart contracts and private arbitration",
+        "reasoning": "Cross-border trade moves faster when parties choose neutral cryptographic escrow and private arbiters.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": 20
+          }
+        ]
+      },
+      {
+        "choice_id": "B",
+        "label": "Public international trade courts",
+        "reasoning": "Binding public courts prevent powerful firms from rigging private arbitration clauses.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": -16
+          }
+        ]
+      },
+      {
+        "choice_id": "C",
+        "label": "Open protocol standards with public appeal",
+        "reasoning": "Use automated escrow for routine settlement, with public courts as final safeguard.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": 6
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "node_id": "YGG_CUL_041",
+    "tier": 3,
+    "category": "Culture",
+    "prompt": "Should public funds support art that deconstructs national myths?",
+    "epistemic_context": "Deep-branch probe exploring Culture under boundary conditions.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Fund critical and iconoclastic art",
+        "reasoning": "Public culture thrives when artists are free to question national myths and inherited narratives.",
+        "vector_impacts": [
+          {
+            "axis": "Culture",
+            "delta": 20
+          }
+        ]
+      },
+      {
+        "choice_id": "B",
+        "label": "Reserve public grants for shared heritage",
+        "reasoning": "Taxpayer funds should strengthen civic cohesion rather than subsidize deconstruction.",
+        "vector_impacts": [
+          {
+            "axis": "Culture",
+            "delta": -18
+          }
+        ]
+      },
+      {
+        "choice_id": "C",
+        "label": "Arm’s-length peer juries",
+        "reasoning": "Remove political criteria completely and let independent artistic juries allocate grants.",
+        "vector_impacts": [
+          {
+            "axis": "Culture",
+            "delta": 4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "node_id": "YGG_PRO_042",
+    "tier": 3,
+    "category": "Progress",
+    "prompt": "Should compute clusters above critical thresholds require international licensing?",
+    "epistemic_context": "Deep-branch probe exploring Progress under boundary conditions.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Require international compute licensing",
+        "reasoning": "Frontier training runs pose global risks that justify verifiable hardware thresholds and licensing.",
+        "vector_impacts": [
+          {
+            "axis": "Progress",
+            "delta": -20
+          }
+        ]
+      },
+      {
+        "choice_id": "B",
+        "label": "Keep compute permissionless and open",
+        "reasoning": "Hardware licensing entrenches incumbent labs and slows open scientific progress.",
+        "vector_impacts": [
+          {
+            "axis": "Progress",
+            "delta": 22
+          }
+        ]
+      },
+      {
+        "choice_id": "C",
+        "label": "Audit outputs, not raw hardware",
+        "reasoning": "Regulate high-risk deployments in medicine or infrastructure without licensing general compute.",
+        "vector_impacts": [
+          {
+            "axis": "Progress",
+            "delta": 6
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "node_id": "YGG_ECO_043",
+    "tier": 3,
+    "category": "Ecology",
+    "prompt": "Should watersheds rather than historic counties define local governance borders?",
+    "epistemic_context": "Deep-branch probe exploring Ecology under boundary conditions.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Organize governance around watersheds",
+        "reasoning": "Ecological realities ignore historic county lines; bioregions align authority with water and land.",
+        "vector_impacts": [
+          {
+            "axis": "Ecology",
+            "delta": 22
+          }
+        ]
+      },
+      {
+        "choice_id": "B",
+        "label": "Preserve historic municipal boundaries",
+        "reasoning": "Established civic communities and legal jurisdictions provide stability and democratic continuity.",
+        "vector_impacts": [
+          {
+            "axis": "Ecology",
+            "delta": -16
+          }
+        ]
+      },
+      {
+        "choice_id": "C",
+        "label": "Add cross-border watershed councils",
+        "reasoning": "Keep existing towns intact while giving bioregional councils binding authority over water and land.",
+        "vector_impacts": [
+          {
+            "axis": "Ecology",
+            "delta": 4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "node_id": "YGG_JUS_044",
+    "tier": 3,
+    "category": "Justice",
+    "prompt": "Should unpaid community care count equally with formal employment for civic pensions?",
+    "epistemic_context": "Deep-branch probe exploring Justice under boundary conditions.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Credit unpaid care equally in pensions",
+        "reasoning": "Childcare, eldercare, and community mentoring sustain society just as much as waged labor.",
+        "vector_impacts": [
+          {
+            "axis": "Justice",
+            "delta": 16
+          }
+        ]
+      },
+      {
+        "choice_id": "B",
+        "label": "Tie pensions strictly to formal contributions",
+        "reasoning": "Contributory systems remain solvent and fair when benefits match paid employment.",
+        "vector_impacts": [
+          {
+            "axis": "Justice",
+            "delta": -16
+          }
+        ]
+      },
+      {
+        "choice_id": "C",
+        "label": "Universal basic pension floor + top-ups",
+        "reasoning": "Guarantee a dignified flat pension for all residents regardless of care or wage history.",
+        "vector_impacts": [
+          {
+            "axis": "Justice",
+            "delta": 4
+          }
+        ]
+      }
+    ]
   }
 ]

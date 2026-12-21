@@ -4,18 +4,20 @@
     "description": "Grafts Sovereignty toward Centralized Authority when market property claims rely on state police and emergency injunctions.",
     "antecedent_conditions": {
       "node_id": "ECO_PROP_014",
-      "choice_ids": ["A"]
+      "choice_ids": [
+        "A"
+      ]
     },
     "target_updates": [
       {
         "axis": "Sovereignty",
         "recalibration_factor": -0.35,
-        "uncertainty_penalty": 15.0
+        "uncertainty_penalty": 15
       },
       {
         "axis": "Economy",
         "recalibration_factor": -0.15,
-        "uncertainty_penalty": 5.0
+        "uncertainty_penalty": 5
       }
     ]
   },
@@ -24,13 +26,15 @@
     "description": "Grafts Sovereignty toward Centralized Authority when egalitarian distribution relies on binding national quotas.",
     "antecedent_conditions": {
       "node_id": "ECO_PLAN_015",
-      "choice_ids": ["A"]
+      "choice_ids": [
+        "A"
+      ]
     },
     "target_updates": [
       {
         "axis": "Sovereignty",
         "recalibration_factor": -0.25,
-        "uncertainty_penalty": 12.0
+        "uncertainty_penalty": 12
       }
     ]
   },
@@ -39,18 +43,20 @@
     "description": "Revises Ecology toward Human Utility when climate solutions rely on unilateral geoengineering megaprojects.",
     "antecedent_conditions": {
       "node_id": "PRG_GEO_022",
-      "choice_ids": ["A"]
+      "choice_ids": [
+        "A"
+      ]
     },
     "target_updates": [
       {
         "axis": "Ecology",
         "recalibration_factor": -0.2,
-        "uncertainty_penalty": 10.0
+        "uncertainty_penalty": 10
       },
       {
         "axis": "Progress",
         "recalibration_factor": 0.15,
-        "uncertainty_penalty": 5.0
+        "uncertainty_penalty": 5
       }
     ]
   },
@@ -59,13 +65,15 @@
     "description": "Revises Justice toward Retributive Deterrence when restorative rhetoric still endorses indefinite preventive detention.",
     "antecedent_conditions": {
       "node_id": "JUS_PREV_038",
-      "choice_ids": ["A"]
+      "choice_ids": [
+        "A"
+      ]
     },
     "target_updates": [
       {
         "axis": "Justice",
         "recalibration_factor": -0.3,
-        "uncertainty_penalty": 14.0
+        "uncertainty_penalty": 14
       }
     ]
   },
@@ -74,13 +82,205 @@
     "description": "Adjusts Sovereignty toward Centralized Authority when cultural preservation requires state-enforced assimilation.",
     "antecedent_conditions": {
       "node_id": "CUL_ASSIM_028",
-      "choice_ids": ["A"]
+      "choice_ids": [
+        "A"
+      ]
     },
     "target_updates": [
       {
         "axis": "Sovereignty",
         "recalibration_factor": -0.2,
-        "uncertainty_penalty": 10.0
+        "uncertainty_penalty": 10
+      }
+    ]
+  },
+  {
+    "rule_id": "GRAFT_CORP_SOV_06",
+    "description": "Revises Sovereignty toward Centralized Authority when vertical syndicates replace independent strikes with binding state labor courts.",
+    "antecedent_conditions": {
+      "node_id": "EX_T3_081",
+      "choice_ids": [
+        "A"
+      ]
+    },
+    "target_updates": [
+      {
+        "axis": "Sovereignty",
+        "recalibration_factor": -0.18,
+        "uncertainty_penalty": 8
+      }
+    ]
+  },
+  {
+    "rule_id": "GRAFT_PARTY_CUL_07",
+    "description": "Shifts Culture toward Inherited Tradition and Sovereignty downward when replacing multi-party pluralism with organic corporate chambers.",
+    "antecedent_conditions": {
+      "node_id": "EX_T3_083",
+      "choice_ids": [
+        "A"
+      ]
+    },
+    "target_updates": [
+      {
+        "axis": "Culture",
+        "recalibration_factor": -0.14,
+        "uncertainty_penalty": 7
+      },
+      {
+        "axis": "Sovereignty",
+        "recalibration_factor": -0.14,
+        "uncertainty_penalty": 7
+      }
+    ]
+  },
+  {
+    "rule_id": "GRAFT_MUT_ECON_08",
+    "description": "Refines Economy toward mixed reciprocity when occupancy-and-use land rules rely on neighborhood arbitration councils.",
+    "antecedent_conditions": {
+      "node_id": "EX_T3_090",
+      "choice_ids": [
+        "A"
+      ]
+    },
+    "target_updates": [
+      {
+        "axis": "Sovereignty",
+        "recalibration_factor": 0.1,
+        "uncertainty_penalty": 6
+      }
+    ]
+  },
+  {
+    "rule_id": "GRAFT_GEO_TAX_09",
+    "description": "Adjusts Justice toward Restorative Repair when Georgist land rent funds an unconditional citizen dividend.",
+    "antecedent_conditions": {
+      "node_id": "EX_T3_091",
+      "choice_ids": [
+        "A"
+      ]
+    },
+    "target_updates": [
+      {
+        "axis": "Justice",
+        "recalibration_factor": 0.08,
+        "uncertainty_penalty": 5
+      }
+    ]
+  },
+  {
+    "rule_id": "GRAFT_GESELL_SOV_10",
+    "description": "Increases doubt on Economy when demurrage currency is mandated outside voluntary local communities.",
+    "antecedent_conditions": {
+      "node_id": "EX_T3_092",
+      "choice_ids": [
+        "A"
+      ]
+    },
+    "target_updates": [
+      {
+        "axis": "Economy",
+        "recalibration_factor": -0.05,
+        "uncertainty_penalty": 7
+      }
+    ]
+  },
+  {
+    "rule_id": "GRAFT_ECOCOM_PROG_11",
+    "description": "Revises Progress toward Precautionary Restraint when luxury bans override consumer choice for ecological budgets.",
+    "antecedent_conditions": {
+      "node_id": "EX_T3_096",
+      "choice_ids": [
+        "A"
+      ]
+    },
+    "target_updates": [
+      {
+        "axis": "Progress",
+        "recalibration_factor": -0.12,
+        "uncertainty_penalty": 6
+      },
+      {
+        "axis": "Sovereignty",
+        "recalibration_factor": -0.08,
+        "uncertainty_penalty": 6
+      }
+    ]
+  },
+  {
+    "rule_id": "GRAFT_ECOMOD_SOV_12",
+    "description": "Adjusts Sovereignty slightly downward when high-density nuclear ecomodernism relies on centralized infrastructure.",
+    "antecedent_conditions": {
+      "node_id": "EX_T2_078",
+      "choice_ids": [
+        "A"
+      ]
+    },
+    "target_updates": [
+      {
+        "axis": "Sovereignty",
+        "recalibration_factor": -0.08,
+        "uncertainty_penalty": 5
+      }
+    ]
+  },
+  {
+    "rule_id": "GRAFT_EXC_JUS_13",
+    "description": "Strongly revises Justice toward Retributive Deterrence when emergency executive exception bypasses judicial oversight.",
+    "antecedent_conditions": {
+      "node_id": "EX_T2_072",
+      "choice_ids": [
+        "A"
+      ]
+    },
+    "target_updates": [
+      {
+        "axis": "Sovereignty",
+        "recalibration_factor": -0.18,
+        "uncertainty_penalty": 10
+      },
+      {
+        "axis": "Justice",
+        "recalibration_factor": -0.12,
+        "uncertainty_penalty": 8
+      }
+    ]
+  },
+  {
+    "rule_id": "GRAFT_EXIT_SOV_14",
+    "description": "Reinforces Distributed Autonomy when unconditional right of exit anchors political legitimacy.",
+    "antecedent_conditions": {
+      "node_id": "EX_T3_137",
+      "choice_ids": [
+        "A"
+      ]
+    },
+    "target_updates": [
+      {
+        "axis": "Sovereignty",
+        "recalibration_factor": 0.12,
+        "uncertainty_penalty": 4
+      }
+    ]
+  },
+  {
+    "rule_id": "GRAFT_EGO_CUL_15",
+    "description": "Shifts Culture toward Emancipatory Pluralism when voluntary unions of egoists replace abstract moral duties.",
+    "antecedent_conditions": {
+      "node_id": "EX_T2_061",
+      "choice_ids": [
+        "A"
+      ]
+    },
+    "target_updates": [
+      {
+        "axis": "Culture",
+        "recalibration_factor": 0.1,
+        "uncertainty_penalty": 6
+      },
+      {
+        "axis": "Sovereignty",
+        "recalibration_factor": 0.1,
+        "uncertainty_penalty": 5
       }
     ]
   }

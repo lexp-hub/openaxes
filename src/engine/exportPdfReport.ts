@@ -398,24 +398,12 @@ function buildDualStateBarsHtml(positions: Float64Array, doubt: Float64Array, is
   }).join('');
 }
 
-function resolveRowOverlaps<T extends { x: number }>(items: T[], minGap: number, minX: number): T[] {
-  const sorted = [...items].sort((a, b) => a.x - b.x);
-  for (let i = 0; i < sorted.length; i += 1) {
-    const cur = sorted[i]!;
-    if (i === 0) {
-      if (cur.x < minX) cur.x = minX;
-    } else {
-      const prev = sorted[i - 1]!;
-      if (cur.x - prev.x < minGap) cur.x = prev.x + minGap;
-    }
-  }
-  return sorted;
-}
-
 /**
  * Full 100% EXPANDED Reasoning Tree SVG — every single Tier 1, Tier 2, and
  * Tier 3 node is expanded simultaneously with zero overlap and a dedicated left
- * tier-label gutter.
+ * tier-label gutter. Tier 2 and Tier 3 automatically wrap into balanced bands
+ * (max 7 cards per row) so even a full 135-node Yggdrasil evaluation stays
+ * razor sharp and readable on A4 PDF pages.
  */
 function buildExpandedTreeSvg(
   responses: readonly ResponseRecord[],
@@ -437,49 +425,77 @@ function buildExpandedTreeSvg(
   const tier3 = responses.filter((r) => r.tier === 3);
 
   const LEFT_GUTTER = 104;
-  const T1_W = 158, T1_H = 56, T1_GAP = 170;
-  const T2_W = 152, T2_H = 52, T2_GAP = 164;
-  const T3_W = 146, T3_H = 48, T3_GAP = 158;
+  const MAX_COLS = 7;
+  const T1_W = 158, T1_H = 56, T1_GAP = 168;
+  const T2_W = 152, T2_H = 52, T2_GAP = 162, T2_ROW_GAP = 72;
+  const T3_W = 148, T3_H = 48, T3_GAP = 158, T3_ROW_GAP = 66;
 
   const t1StartX = LEFT_GUTTER + 16 + T1_W / 2;
   const t1Nodes = tier1.map((r, i) => ({ r, x: t1StartX + i * T1_GAP, y: 158 }));
   const t1Pos = new Map(t1Nodes.map((n) => [n.r.category, n]));
 
-  const t2Grouped = new Map<AxisName, ResponseRecord[]>();
-  for (const r of tier2) {
-    const arr = t2Grouped.get(r.category) ?? [];
-    arr.push(r);
-    t2Grouped.set(r.category, arr);
-  }
-  const t2Draft: { r: ResponseRecord; x: number; y: number }[] = [];
-  t2Grouped.forEach((arr, ax) => {
-    const px = t1Pos.get(ax)?.x ?? t1StartX;
-    arr.forEach((r, i) => {
-      t2Draft.push({ r, x: px + (i - (arr.length - 1) / 2) * T2_GAP, y: 266 });
+  const chunkRows = <T,>(items: T[], cols: number): T[][] => {
+    const rows: T[][] = [];
+    for (let i = 0; i < items.length; i += cols) rows.push(items.slice(i, i + cols));
+    return rows;
+  };
+
+  // Order Tier 2 & Tier 3 by axis order so related branches stay adjacent within each wrapped band.
+  const axisRank = (ax: AxisName) => CORE_AXES_ORDER.indexOf(ax);
+  const t2Ordered = [...tier2].sort((a, b) => axisRank(a.category) - axisRank(b.category));
+  const t3Ordered = [...tier3].sort((a, b) => axisRank(a.category) - axisRank(b.category));
+
+  const t2Rows = chunkRows(t2Ordered, MAX_COLS);
+  const t3Rows = chunkRows(t3Ordered, MAX_COLS);
+
+  const contentCols = Math.max(
+    tier1.length,
+    t2Rows.length ? Math.max(...t2Rows.map((r) => r.length)) : 0,
+    t3Rows.length ? Math.max(...t3Rows.map((r) => r.length)) : 0,
+    6
+  );
+  const contentWidth = contentCols * T1_GAP;
+  const W = LEFT_GUTTER + 24 + contentWidth;
+
+  const layoutBand = (
+    rows: ResponseRecord[][],
+    startY: number,
+    rowGap: number,
+    cardW: number,
+    cardGap: number
+  ) => {
+    const nodes: { r: ResponseRecord; x: number; y: number; rowIdx: number }[] = [];
+    rows.forEach((row, rowIdx) => {
+      const y = startY + rowIdx * rowGap;
+      const rowWidth = (row.length - 1) * cardGap;
+      const startX = LEFT_GUTTER + 16 + Math.max(cardW / 2, (contentWidth - rowWidth) / 2);
+      row.forEach((r, colIdx) => {
+        nodes.push({ r, x: startX + colIdx * cardGap, y, rowIdx });
+      });
     });
-  });
-  const t2Nodes = resolveRowOverlaps(t2Draft, T2_GAP, LEFT_GUTTER + 16 + T2_W / 2);
+    return nodes;
+  };
+
+  const t2StartY = 266;
+  const t2Nodes = layoutBand(t2Rows, t2StartY, T2_ROW_GAP, T2_W, T2_GAP);
   const t2Pos = new Map<AxisName, { x: number; y: number }>();
   for (const n of t2Nodes) {
     if (!t2Pos.has(n.r.category)) t2Pos.set(n.r.category, { x: n.x, y: n.y });
   }
 
   const hasT2 = t2Nodes.length > 0;
-  const t3Y = hasT2 ? 368 : 266;
-  const t3Draft = tier3.map((r, i) => {
-    const p = t2Pos.get(r.category) ?? t1Pos.get(r.category);
-    return { r, x: p?.x ?? t1StartX + i * T3_GAP, y: t3Y };
-  });
-  const t3Nodes = resolveRowOverlaps(t3Draft, T3_GAP, LEFT_GUTTER + 16 + T3_W / 2);
-  const hasT3 = t3Nodes.length > 0;
+  const t2BottomY = hasT2
+    ? t2StartY + (t2Rows.length - 1) * T2_ROW_GAP + T2_H / 2
+    : 158 + T1_H / 2;
 
-  const maxRight = Math.max(
-    t1Nodes.length ? t1Nodes[t1Nodes.length - 1]!.x + T1_W / 2 : 700,
-    t2Nodes.length ? t2Nodes[t2Nodes.length - 1]!.x + T2_W / 2 : 0,
-    t3Nodes.length ? t3Nodes[t3Nodes.length - 1]!.x + T3_W / 2 : 0
-  );
-  const W = Math.max(LEFT_GUTTER + 6 * T1_GAP + 28, maxRight + 28);
-  const H = hasT3 ? (hasT2 ? 420 : 318) : hasT2 ? 318 : 216;
+  const t3StartY = t2BottomY + 62;
+  const t3Nodes = layoutBand(t3Rows, t3StartY, T3_ROW_GAP, T3_W, T3_GAP);
+  const hasT3 = t3Nodes.length > 0;
+  const t3BottomY = hasT3
+    ? t3StartY + (t3Rows.length - 1) * T3_ROW_GAP + T3_H / 2
+    : t2BottomY;
+
+  const H = t3BottomY + 28;
   const rootX = t1Nodes.length
     ? (t1Nodes[0]!.x + t1Nodes[t1Nodes.length - 1]!.x) / 2
     : W / 2;
@@ -500,22 +516,33 @@ function buildExpandedTreeSvg(
   const edges1 = t1Nodes
     .map((n) => `<path d="${curve(rootX, 74, n.x, n.y - T1_H / 2)}" fill="none" stroke="${graftByNode.has(n.r.node_id) ? '#B85D3B' : '#4C6B5C'}" stroke-width="2.4" ${graftByNode.has(n.r.node_id) ? 'stroke-dasharray="5 3"' : ''}/>`)
     .join('');
+
+  // Connect first row of Tier 2 directly to Tier 1 parent nodes; connect subsequent rows with subtle spine lines to avoid spiderweb clutter.
   const edges2 = t2Nodes
     .map((n) => {
-      const px = t1Pos.get(n.r.category)?.x ?? rootX;
-      const py = (t1Pos.get(n.r.category)?.y ?? 158) + T1_H / 2;
       const g = graftByNode.has(n.r.node_id);
-      return `<path d="${curve(px, py, n.x, n.y - T2_H / 2)}" fill="none" stroke="${g ? '#B85D3B' : '#648574'}" stroke-width="2" ${g ? 'stroke-dasharray="4 3"' : ''}/>`;
+      if (n.rowIdx === 0) {
+        const px = t1Pos.get(n.r.category)?.x ?? rootX;
+        const py = (t1Pos.get(n.r.category)?.y ?? 158) + T1_H / 2;
+        return `<path d="${curve(px, py, n.x, n.y - T2_H / 2)}" fill="none" stroke="${g ? '#B85D3B' : '#648574'}" stroke-width="1.8" ${g ? 'stroke-dasharray="4 3"' : ''}/>`;
+      }
+      const prevRowY = n.y - T2_ROW_GAP + T2_H / 2;
+      return `<line x1="${n.x.toFixed(1)}" y1="${prevRowY.toFixed(1)}" x2="${n.x.toFixed(1)}" y2="${(n.y - T2_H / 2).toFixed(1)}" stroke="${g ? '#B85D3B' : '#94ADA0'}" stroke-width="1.3" ${g ? 'stroke-dasharray="3 3"' : ''}/>`;
     })
     .join('');
+
   const edges3 = t3Nodes
     .map((n) => {
-      const p2 = t2Pos.get(n.r.category);
-      const p1 = t1Pos.get(n.r.category);
-      const px = p2?.x ?? p1?.x ?? rootX;
-      const py = p2 ? p2.y + T2_H / 2 : (p1?.y ?? 158) + T1_H / 2;
       const g = graftByNode.has(n.r.node_id);
-      return `<path d="${curve(px, py, n.x, n.y - T3_H / 2)}" fill="none" stroke="${g ? '#B85D3B' : '#7E9C8B'}" stroke-width="1.8" ${g ? 'stroke-dasharray="4 3"' : ''}/>`;
+      if (n.rowIdx === 0) {
+        const p2 = t2Pos.get(n.r.category);
+        const p1 = t1Pos.get(n.r.category);
+        const px = p2?.x ?? p1?.x ?? rootX;
+        const py = hasT2 ? t2BottomY : (p1?.y ?? 158) + T1_H / 2;
+        return `<path d="${curve(px, py, n.x, n.y - T3_H / 2)}" fill="none" stroke="${g ? '#B85D3B' : '#7E9C8B'}" stroke-width="1.4" stroke-opacity="0.7" ${g ? 'stroke-dasharray="4 3"' : ''}/>`;
+      }
+      const prevRowY = n.y - T3_ROW_GAP + T3_H / 2;
+      return `<line x1="${n.x.toFixed(1)}" y1="${prevRowY.toFixed(1)}" x2="${n.x.toFixed(1)}" y2="${(n.y - T3_H / 2).toFixed(1)}" stroke="${g ? '#B85D3B' : '#B4C7BD'}" stroke-width="1.1" ${g ? 'stroke-dasharray="3 3"' : ''}/>`;
     })
     .join('');
 
@@ -531,12 +558,12 @@ function buildExpandedTreeSvg(
     const accent = g ? '#B85D3B' : AXIS_COLORS[r.category];
     const fill = g ? '#FCEAE3' : '#FFFFFF';
     return `<g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)})">
-      <rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="9" fill="${fill}" stroke="${accent}" stroke-width="1.7"/>
+      <rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="9" fill="${fill}" stroke="${accent}" stroke-width="1.6"/>
       <rect x="${-w / 2 + 8}" y="${-h / 2 + 8}" width="18" height="18" rx="5" fill="${accent}"/>
       <g transform="translate(${-w / 2 + 10.5},${-h / 2 + 10.5}) scale(0.54)" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${axisGlyphPaths(r.category)}</g>
-      <text x="${-w / 2 + 31}" y="${-h / 2 + 17}" font-size="9.2" font-weight="700" fill="${g ? '#9A3412' : '#111827'}">${esc(trunc(getSub(r), 20))}</text>
-      <text x="${-w / 2 + 31}" y="${-h / 2 + 26.5}" font-size="7.3" fill="#6B7280">${esc(isIt ? AXIS_IT[r.category].name : r.category)} · ${tierTag}</text>
-      <text x="${-w / 2 + 8}" y="${h / 2 - 9}" font-size="7.9" fill="#374151">${esc(trunc(getChoice(r), 22))}</text>
+      <text x="${-w / 2 + 31}" y="${-h / 2 + 17}" font-size="9" font-weight="700" fill="${g ? '#9A3412' : '#111827'}">${esc(trunc(getSub(r), 19))}</text>
+      <text x="${-w / 2 + 31}" y="${-h / 2 + 26.5}" font-size="7.2" fill="#6B7280">${esc(isIt ? AXIS_IT[r.category].name : r.category)} · ${tierTag}</text>
+      <text x="${-w / 2 + 8}" y="${h / 2 - 9}" font-size="7.8" fill="#374151">${esc(trunc(getChoice(r), 22))}</text>
     </g>`;
   };
 
@@ -544,13 +571,16 @@ function buildExpandedTreeSvg(
   const nodes2 = t2Nodes.map((n) => renderNode(n.r, n.x, n.y, T2_W, T2_H, 'T2')).join('');
   const nodes3 = t3Nodes.map((n) => renderNode(n.r, n.x, n.y, T3_W, T3_H, 'T3')).join('');
 
-  return `<svg viewBox="0 0 ${W.toFixed(0)} ${H}" width="100%" style="display:block;border:1px solid #D4DAD1;border-radius:10px;background:#ECEFE9" role="img" aria-label="Full Expanded Reasoning Tree">
-    <rect x="0" y="0" width="${LEFT_GUTTER - 6}" height="${H}" fill="#E1E6DD"/>
-    <line x1="${LEFT_GUTTER - 6}" y1="0" x2="${LEFT_GUTTER - 6}" y2="${H}" stroke="#CBD3C7" stroke-width="1.2"/>
+  const t2BandMidY = hasT2 ? (t2StartY + t2StartY + (t2Rows.length - 1) * T2_ROW_GAP) / 2 : 0;
+  const t3BandMidY = hasT3 ? (t3StartY + t3StartY + (t3Rows.length - 1) * T3_ROW_GAP) / 2 : 0;
+
+  return `<svg viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" width="100%" style="display:block;border:1px solid #D4DAD1;border-radius:10px;background:#ECEFE9" role="img" aria-label="Full Expanded Reasoning Tree">
+    <rect x="0" y="0" width="${LEFT_GUTTER - 6}" height="${H.toFixed(0)}" fill="#E1E6DD"/>
+    <line x1="${LEFT_GUTTER - 6}" y1="0" x2="${LEFT_GUTTER - 6}" y2="${H.toFixed(0)}" stroke="#CBD3C7" stroke-width="1.2"/>
     <text x="12" y="54" font-size="9" font-weight="700" fill="#4B5563">${isIt ? 'ORIGINE' : 'ORIGIN'}</text>
     <text x="12" y="161" font-size="9" font-weight="700" fill="#1D4B3B">${isIt ? 'RADICI · T1' : 'ROOTS · T1'}</text>
-    ${hasT2 ? `<text x="12" y="269" font-size="9" font-weight="700" fill="#4B5563">${isIt ? 'RAMI · T2' : 'BRANCHES · T2'}</text>` : ''}
-    ${hasT3 ? `<text x="12" y="${t3Y + 3}" font-size="9" font-weight="700" fill="#4B5563">${isIt ? 'CHIOMA · T3' : 'CANOPY · T3'}</text>` : ''}
+    ${hasT2 ? `<text x="12" y="${(t2BandMidY - 2).toFixed(1)}" font-size="9" font-weight="700" fill="#4B5563">${isIt ? 'RAMI · T2' : 'BRANCHES · T2'}</text><text x="12" y="${(t2BandMidY + 10).toFixed(1)}" font-size="7.5" fill="#6B7280">${t2Nodes.length} ${isIt ? 'nodi' : 'nodes'}</text>` : ''}
+    ${hasT3 ? `<text x="12" y="${(t3BandMidY - 2).toFixed(1)}" font-size="9" font-weight="700" fill="#4B5563">${isIt ? 'CHIOMA · T3' : 'CANOPY · T3'}</text><text x="12" y="${(t3BandMidY + 10).toFixed(1)}" font-size="7.5" fill="#6B7280">${t3Nodes.length} ${isIt ? 'nodi' : 'nodes'}</text>` : ''}
     ${edges1}${edges2}${edges3}
     <g transform="translate(${rootX.toFixed(1)}, 50)">
       <rect x="-126" y="-24" width="252" height="48" rx="12" fill="#1D4B3B"/>

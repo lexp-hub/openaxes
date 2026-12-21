@@ -327,6 +327,265 @@
             }
           }
         ]
+      },
+      {
+        "id": "ec7",
+        "prompt_en": "Should interest on idle money be replaced by demurrage currency (Gesell)?",
+        "prompt_it": "L’interesse sul denaro fermo va sostituito da moneta circolante a leggero deprezzamento (Gesell)?",
+        "context_en": "Separates Freiwirtschaft currency reform from conventional banking.",
+        "context_it": "Distingue la Freiwirtschaft di Gesell dal sistema bancario classico.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Yes — penalize hoarding so cash circulates",
+            "label_it": "Sì — colpire il ristagno sterile perché la moneta circoli",
+            "reasoning_en": "Eliminates passive usury and stabilizes demand.",
+            "reasoning_it": "Riduce la rendita passiva e sostiene l’economia reale.",
+            "impacts": {
+              "coord": -10,
+              "ownership": -15,
+              "scale": -15
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Prefer cost-price local mutual credit unions",
+            "label_it": "Meglio casse mutue locali al solo costo",
+            "reasoning_en": "Lower credit rent without expiring savings.",
+            "reasoning_it": "Riduce il costo del credito senza far scadere il risparmio.",
+            "impacts": {
+              "ownership": -10,
+              "scale": -25
+            }
+          },
+          {
+            "id": "C",
+            "label_en": "Keep sound savings & market interest rates",
+            "label_it": "Tenere risparmio stabile e tassi liberi di mercato",
+            "reasoning_en": "Thrift funds real long-term capital investment.",
+            "reasoning_it": "Il risparmio finanzia investimenti produttivi duraturi.",
+            "impacts": {
+              "ownership": 25,
+              "coord": 20
+            }
+          }
+        ]
+      },
+      {
+        "id": "ec8",
+        "prompt_en": "Should employers and workers form state-guided vertical syndicates to replace class conflict?",
+        "prompt_it": "Imprenditori e lavoratori dovrebbero unirsi in sindacati verticali guidati dallo Stato?",
+        "context_en": "Probes national-syndicalist corporatism vs. autonomous unions and markets.",
+        "context_it": "Esplora il nazional-sindacalismo corporativo contro sindacati liberi e mercati.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Yes — vertical national syndicates unify production",
+            "label_it": "Sì — sindacati verticali nazionali per unità produttiva",
+            "reasoning_en": "Overcomes destructive strikes through shared duty.",
+            "reasoning_it": "Supera il conflitto di classe in nome della produzione nazionale.",
+            "impacts": {
+              "ownership": -15,
+              "coord": -30,
+              "trade": -25
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Independent worker-run syndicates only",
+            "label_it": "Solo sindacati autonomi dei lavoratori",
+            "reasoning_en": "Workers need independent leverage outside bosses and state.",
+            "reasoning_it": "Serve forza indipendente da padroni e Stato.",
+            "impacts": {
+              "ownership": -25,
+              "scale": -20
+            }
+          },
+          {
+            "id": "C",
+            "label_en": "Free individual labor contracts & open hiring",
+            "label_it": "Contratti individuali liberi senza monopoli sindacali",
+            "reasoning_en": "Voluntary bargaining boosts wages and mobility.",
+            "reasoning_it": "La contrattazione libera favorisce mobilità e impresa.",
+            "impacts": {
+              "ownership": 25,
+              "coord": 25,
+              "trade": 15
+            }
+          }
+        ]
+      },
+      {
+        "id": "ec9",
+        "prompt_en": "Should absentee land rent be replaced by occupancy-and-use possession?",
+        "prompt_it": "La rendita immobiliare assenteista dovrebbe cedere il passo al possesso per uso diretto?",
+        "context_en": "Signature distinction of Proudhonian/Tuckerite mutualism.",
+        "context_it": "Premessa distintiva del mutualismo di Proudhon e Tucker.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Yes — possession ties strictly to active use",
+            "label_it": "Sì — il possesso dipende dall’uso diretto",
+            "reasoning_en": "Stops passive landlords from taxing real work.",
+            "reasoning_it": "Impedisce alla rendita passiva di tassare chi lavora.",
+            "impacts": {
+              "ownership": -20,
+              "scale": -20,
+              "coord": 10
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Keep title, tax unimproved land value heavily",
+            "label_it": "Tenere il titolo tassando forte la rendita dei terreni",
+            "reasoning_en": "Georgist land capture avoids direct redistribution.",
+            "reasoning_it": "Colpisce la rendita fondiaria senza espropri.",
+            "impacts": {
+              "ownership": 5,
+              "coord": 10
+            }
+          },
+          {
+            "id": "C",
+            "label_en": "Defend full leasing & private property rights",
+            "label_it": "Difendere pieni diritti di locazione e proprietà",
+            "reasoning_en": "Rental supply gives mobility and attracts builders.",
+            "reasoning_it": "Il mercato degli affitti garantisce offerta e mobilità.",
+            "impacts": {
+              "ownership": 28,
+              "coord": 20
+            }
+          }
+        ]
+      },
+      {
+        "id": "ec10",
+        "prompt_en": "Should firms above 50 staff be split into networks of family shops and artisanal guilds?",
+        "prompt_it": "Le imprese sopra i 50 addetti dovrebbero frazionarsi in botteghe familiari e gilde locali?",
+        "context_en": "Tests Chestertonian distributism against corporate and public scale.",
+        "context_it": "Contrappone il distributismo alla grande scala privata o statale.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Yes — widespread small ownership beats scale",
+            "label_it": "Sì — la proprietà diffusa conta più della grande scala",
+            "reasoning_en": "Independent families anchor durable civic liberty.",
+            "reasoning_it": "Famiglie autonome sostengono vera libertà civica.",
+            "impacts": {
+              "scale": -35,
+              "ownership": 5,
+              "trade": -15
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Keep scale but convert ownership to worker co-ops",
+            "label_it": "Tenere la scala ma in forma cooperativa",
+            "reasoning_en": "Efficiency stays while profits stay local.",
+            "reasoning_it": "Mantiene efficienza condividendo gli utili.",
+            "impacts": {
+              "ownership": -25,
+              "scale": 15
+            }
+          },
+          {
+            "id": "C",
+            "label_en": "No — global scale slashes unit costs dramatically",
+            "label_it": "No — la grande scala abbatte i costi per tutti",
+            "reasoning_en": "Size unlocks R&D, supply resilience, and lower prices.",
+            "reasoning_it": "Le grandi dimensioni abbassano prezzi e spingono ricerca.",
+            "impacts": {
+              "scale": 35,
+              "trade": 20,
+              "ownership": 15
+            }
+          }
+        ]
+      },
+      {
+        "id": "ec11",
+        "prompt_en": "Should intellectual patents on medicines and software be abolished as artificial monopolies?",
+        "prompt_it": "I brevetti su farmaci e software andrebbero aboliti come monopoli artificiali?",
+        "context_en": "Tests knowledge commons vs. IP incentives.",
+        "context_it": "Contrasta beni comuni della conoscenza e tutela proprietaria.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Abolish patents — ideas belong in the commons",
+            "label_it": "Abolire i brevetti — le idee sono bene comune",
+            "reasoning_en": "Non-scarce knowledge should never be fenced off.",
+            "reasoning_it": "La conoscenza non è scarsa e non va recintata.",
+            "impacts": {
+              "ownership": -25,
+              "trade": 15,
+              "coord": 10
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Replace monopolies with public discovery prizes",
+            "label_it": "Sostituire i brevetti con premi pubblici aperti",
+            "reasoning_en": "Rewards breakthroughs while freeing access at once.",
+            "reasoning_it": "Premia chi scopre rendendo subito aperta la formula.",
+            "impacts": {
+              "ownership": -10,
+              "coord": -15
+            }
+          },
+          {
+            "id": "C",
+            "label_en": "Preserve strong patents to fund risky research",
+            "label_it": "Mantenere brevetti forti per finanziare la ricerca",
+            "reasoning_en": "Investors require exclusivity for costly trials.",
+            "reasoning_it": "Senza tutela economica calano gli investimenti ad alto rischio.",
+            "impacts": {
+              "ownership": 25,
+              "scale": 15
+            }
+          }
+        ]
+      },
+      {
+        "id": "ec12",
+        "prompt_en": "Should essential services (water, energy baseline, transit) be free universals funded by progressive tax?",
+        "prompt_it": "I servizi essenziali (acqua, quota energia, trasporti) dovrebbero essere gratuiti via fisco progressivo?",
+        "context_en": "Universal Basic Services vs. market tariffs.",
+        "context_it": "Servizi universali di base contro tariffe di mercato.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Yes — de-commodify core survival needs",
+            "label_it": "Sì — sottrarre i bisogni essenziali al mercato",
+            "reasoning_en": "True freedom requires unconditional material security.",
+            "reasoning_it": "La dignità richiede accesso universale garantito.",
+            "impacts": {
+              "ownership": -25,
+              "coord": -25
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Low lifeline tier, progressive surcharges above",
+            "label_it": "Fascia minima gratuita, tariffe crescenti sugli sprechi",
+            "reasoning_en": "Protects households while discouraging waste.",
+            "reasoning_it": "Tutela le famiglie scoraggiando gli eccessi.",
+            "impacts": {
+              "ownership": -10,
+              "coord": -10
+            }
+          },
+          {
+            "id": "C",
+            "label_en": "Competitive cost-reflective pricing with cash aid",
+            "label_it": "Prezzi reali competitivi con aiuti mirati",
+            "reasoning_en": "Keeps real scarcity visible without bureaucratizing services.",
+            "reasoning_it": "Evita sprechi e burocrazia mantenendo il segnale di costo.",
+            "impacts": {
+              "ownership": 25,
+              "coord": 20
+            }
+          }
+        ]
       }
     ],
     "archetypes": [
@@ -728,6 +987,214 @@
             }
           }
         ]
+      },
+      {
+        "id": "me7",
+        "prompt_en": "Are moral duties objective universal truths or human conventions crafted to reduce friction?",
+        "prompt_it": "I doveri morali sono verità oggettive universali o convenzioni create per convivere meglio?",
+        "context_en": "Meta-ethical split between Kantian realism and pragmatic/egoist conventionalism.",
+        "context_it": "Contrasto tra realismo morale e convenzionalismo pragmatico.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Objective binding duties valid everywhere",
+            "label_it": "Doveri oggettivi validi ovunque e per tutti",
+            "reasoning_en": "Human dignity cannot depend on shifting popular polls.",
+            "reasoning_it": "La dignità umana non dipende dal consenso del momento.",
+            "impacts": {
+              "conseq": -25,
+              "order": 15
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Practical agreements tested by lived well-being",
+            "label_it": "Accordi pratici misurati sul benessere concreto",
+            "reasoning_en": "Good rules survive because they lower real suffering.",
+            "reasoning_it": "Le regole valide riducono la sofferenza concreta.",
+            "impacts": {
+              "conseq": 25,
+              "scope": 10
+            }
+          },
+          {
+            "id": "C",
+            "label_en": "Fluid voluntary ethics chosen among consenting peers",
+            "label_it": "Etica volontaria scelta liberamente tra pari",
+            "reasoning_en": "Rejects sacred abstractions imposed from outside.",
+            "reasoning_it": "Rifiuta dogmi astratti imposti dall’alto.",
+            "impacts": {
+              "order": -25,
+              "conseq": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "me8",
+        "prompt_en": "Should moral loyalty prioritize family and local neighbors over distant strangers?",
+        "prompt_it": "La lealtà morale deve privilegiare famiglia e vicini rispetto a estranei lontani?",
+        "context_en": "Concentric communitarian care vs. universalist impartiality.",
+        "context_it": "Etica comunitaria concentrica contro imparzialità cosmopolita.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Yes — real duty begins in concrete local bonds",
+            "label_it": "Sì — il dovere nasce dai legami concreti vicini",
+            "reasoning_en": "You sustain the world by caring first for your own home.",
+            "reasoning_it": "Ci si prende cura del mondo partendo dalla propria comunità.",
+            "impacts": {
+              "scope": -30,
+              "order": 10
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "No — every human counts identically regardless of border",
+            "label_it": "No — ogni essere umano ha identico valore morale",
+            "reasoning_en": "Birthplace is morally arbitrary and confers no priority.",
+            "reasoning_it": "Il luogo di nascita non giustifica gerarchie di valore.",
+            "impacts": {
+              "scope": 30,
+              "fairness": 15
+            }
+          },
+          {
+            "id": "C",
+            "label_en": "Stronger care locally, universal floor globally",
+            "label_it": "Legame più forte localmente ma soglia universale ovunque",
+            "reasoning_en": "Balances human psychology with basic cosmopolitan decency.",
+            "reasoning_it": "Concilia affetti reali e doveri umani minimi.",
+            "impacts": {
+              "scope": 5
+            }
+          }
+        ]
+      },
+      {
+        "id": "me9",
+        "prompt_en": "When mercy clashes with proportional justice after a serious wrong, which prevails?",
+        "prompt_it": "Quando la clemenza entra in conflitto con la giustizia proporzionale, cosa deve prevalere?",
+        "context_en": "Tests restorative forgiveness vs. retributive desert.",
+        "context_it": "Giustizia riparativa e perdono contro retribuzione rigorosa.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Proportional punishment upholds moral balance",
+            "label_it": "La pena proporzionale ristabilisce l’equilibrio morale",
+            "reasoning_en": "Excusing harm betrays innocent victims and weakens trust.",
+            "reasoning_it": "Senza pena equa viene meno la fiducia nella giustizia.",
+            "impacts": {
+              "order": 25,
+              "conseq": -15,
+              "fairness": 10
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Mercy & repair whenever genuine accountability occurs",
+            "label_it": "Riparazione e perdono quando c’è assunzione reale di colpa",
+            "reasoning_en": "Restoring broken people serves society far better than vengeance.",
+            "reasoning_it": "Ricostruire le persone giova più della vendetta.",
+            "impacts": {
+              "conseq": 20,
+              "fairness": 20,
+              "order": -15
+            }
+          }
+        ]
+      },
+      {
+        "id": "me10",
+        "prompt_en": "Should society tolerate deeply unpopular dissenting ideas to preserve moral independence?",
+        "prompt_it": "La società deve tollerare idee profondamente impopolari per tutelare la libertà di coscienza?",
+        "context_en": "Tests Millian anti-conformity vs. moral guardianship.",
+        "context_it": "Contrappone tutela del dissenso e conformità morale.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Yes — open dissent keeps conscience sharp",
+            "label_it": "Sì — il dissenso tiene sveglia la coscienza libera",
+            "reasoning_en": "Suppressing error also freezes moral progress.",
+            "reasoning_it": "Vietare l’errore impedisce anche la scoperta della verità.",
+            "impacts": {
+              "order": -25,
+              "scope": 15
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Protect free inquiry, restrain corrosive public harm",
+            "label_it": "Proteggere la ricerca ma contenere i danni pubblici",
+            "reasoning_en": "Decency requires baseline norms alongside liberty.",
+            "reasoning_it": "La convivenza richiede limiti minimi accanto alla libertà.",
+            "impacts": {
+              "order": 20,
+              "fairness": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "me11",
+        "prompt_en": "Is intent or measurable outcome more decisive when judging a failed public policy?",
+        "prompt_it": "Nel giudicare una politica pubblica fallita, conta di più la buona intenzione o il risultato reale?",
+        "context_en": "Pure consequentialism vs. deontological intention.",
+        "context_it": "Consequenzialismo pratico contro etica dell’intenzione.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Results alone — good intentions do not heal harm",
+            "label_it": "Contano solo gli esiti — le intenzioni non bastano",
+            "reasoning_en": "Ethics demands measuring real consequences honestly.",
+            "reasoning_it": "La politica si valuta sugli effetti reali sulla vita.",
+            "impacts": {
+              "conseq": 30
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Noble principle matters even against hard odds",
+            "label_it": "Il principio giusto conta anche quando la strada è dura",
+            "reasoning_en": "Never betray core integrity just to chase easy numbers.",
+            "reasoning_it": "Non si sacrifica l’integrità per calcoli a breve.",
+            "impacts": {
+              "conseq": -25,
+              "order": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "me12",
+        "prompt_en": "Should moral rules treat non-human sentient animals on par with human well-being?",
+        "prompt_it": "La sfera morale deve includere pienamente gli animali senzienti accanto agli esseri umani?",
+        "context_en": "Expansive utilitarian circle vs. human exceptionalism.",
+        "context_it": "Cerchio morale esteso contro antropocentrismo etico.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Yes — suffering matters regardless of species",
+            "label_it": "Sì — la sofferenza conta indipendentemente dalla specie",
+            "reasoning_en": "Expanding compassion defines moral maturity.",
+            "reasoning_it": "Allargare la compassione segna la maturità etica.",
+            "impacts": {
+              "scope": 30,
+              "conseq": 15
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Humane care without equating animals to humans",
+            "label_it": "Tutela dal maltrattamento senza equiparazione totale",
+            "reasoning_en": "Prevent cruelty while honoring distinct human duties.",
+            "reasoning_it": "Evita crudeltà mantenendo priorità ai diritti umani.",
+            "impacts": {
+              "scope": -10,
+              "order": 10
+            }
+          }
+        ]
       }
     ],
     "archetypes": [
@@ -1047,6 +1514,192 @@
             "impacts": {
               "dignity": -40,
               "lever": 30
+            }
+          }
+        ]
+      },
+      {
+        "id": "tr7",
+        "prompt_en": "Scenario 7 — An autonomous ambulance must swerve: hit 1 parked pedestrian or risk 3 passengers?",
+        "prompt_it": "Scenario 7 — Un’ambulanza autonoma deve scegliere: 1 pedone fermo o rischio grave per 3 passeggeri?",
+        "context_en": "Automated algorithmic triage under zero reaction time.",
+        "context_it": "Scelta morale algoritmica senza tempo di reazione.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Minimize total expected deaths (save the 3)",
+            "label_it": "Minimizzare i decessi attesi (salvare i 3)",
+            "reasoning_en": "Every life weighs equally inside an emergency rule.",
+            "reasoning_it": "Ogni vita ha lo stesso peso nella scelta critica.",
+            "impacts": {
+              "lever": 25,
+              "risk": 15
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Never actively steer into an innocent bystander",
+            "label_it": "Non deviare mai intenzionalmente contro un passante",
+            "reasoning_en": "Machines must not target uninvolved persons.",
+            "reasoning_it": "Nessun algoritmo deve colpire un estraneo.",
+            "impacts": {
+              "lever": -25,
+              "dignity": 20
+            }
+          }
+        ]
+      },
+      {
+        "id": "tr8",
+        "prompt_en": "Scenario 8 — A rare antidote can cure 5 elders or 1 young child. Which rule?",
+        "prompt_it": "Scenario 8 — Un antidoto raro può salvare 5 anziani o 1 bambino. Quale criterio scegli?",
+        "context_en": "Tests life-years weighting vs. strict headcount equality.",
+        "context_it": "Anni di vita residui contro uguaglianza numerica delle persone.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Save the 5 — count persons equally, not ages",
+            "label_it": "Salvare i 5 — ogni persona conta allo stesso modo",
+            "reasoning_en": "Assigning age scores degrades equal human worth.",
+            "reasoning_it": "Dare un voto all’età viola la pari dignità.",
+            "impacts": {
+              "dignity": 25,
+              "lever": 10
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Save the child — maximize future life-years",
+            "label_it": "Salvare il bambino — massimizzare gli anni di vita futuri",
+            "reasoning_en": "Fair innings gives youth a chance to live fully.",
+            "reasoning_it": "Offre una vita intera ancora da vivere.",
+            "impacts": {
+              "lever": 20,
+              "risk": 15
+            }
+          }
+        ]
+      },
+      {
+        "id": "tr9",
+        "prompt_en": "Scenario 9 — Break one ironclad promise to save 10 strangers from severe ruin.",
+        "prompt_it": "Scenario 9 — Infrangere una promessa solenne per salvare 10 sconosciuti dalla rovina.",
+        "context_en": "Direct clash between fidelity and aggregate outcome.",
+        "context_it": "Conflitto diretto tra lealtà e risultato complessivo.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Break the promise and rescue the 10",
+            "label_it": "Infrangere la promessa per salvare le 10 persone",
+            "reasoning_en": "Concrete misery outweighs abstract promise-keeping.",
+            "reasoning_it": "Dieci vite rovinate pesano più di un vincolo formale.",
+            "impacts": {
+              "lever": 25,
+              "dignity": -10
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Keep the oath — trust collapses when promises bend",
+            "label_it": "Rispettare il patto — senza fiducia crolla tutto",
+            "reasoning_en": "If oaths yield under stress, none remain credible.",
+            "reasoning_it": "Le regole valgono proprio quando è difficile rispettarle.",
+            "impacts": {
+              "dignity": 25,
+              "lever": -20
+            }
+          }
+        ]
+      },
+      {
+        "id": "tr10",
+        "prompt_en": "Scenario 10 — Release a cure that saves 1,000 today with a 2% chance of fatal side-effects for 50.",
+        "prompt_it": "Scenario 10 — Distribuire una cura che salva 1.000 persone ma ha un rischio del 2% letale.",
+        "context_en": "Risk tolerance vs. precautionary zero-harm duty.",
+        "context_it": "Propensione al rischio contro principio di precauzione.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Deploy immediately with informed consent",
+            "label_it": "Distribuire subito con consenso informato",
+            "reasoning_en": "Transparent choice saves hundreds right now.",
+            "reasoning_it": "Il consenso trasparente salva moltissime vite subito.",
+            "impacts": {
+              "risk": 25,
+              "lever": 15
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Hold back until side-effects drop near zero",
+            "label_it": "Attendere finché il rischio scende vicino allo zero",
+            "reasoning_en": "State approval implies ironclad safety guarantees.",
+            "reasoning_it": "Chi autorizza deve garantire sicurezza piena.",
+            "impacts": {
+              "risk": -25,
+              "dignity": 15
+            }
+          }
+        ]
+      },
+      {
+        "id": "tr11",
+        "prompt_en": "Scenario 11 — A runaway data breach exposes guilty corrupt officials AND 20 innocent witnesses.",
+        "prompt_it": "Scenario 11 — Pubblicare un archivio smaschera funzionari corrotti ma espone 20 testimoni innocenti.",
+        "context_en": "Truth/accountability versus protecting bystanders.",
+        "context_it": "Trasparenza radicale contro tutela degli innocenti.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Publish fully — systemic corruption harms millions",
+            "label_it": "Pubblicare tutto — la corruzione danneggia milioni di persone",
+            "reasoning_en": "Sunlight defeats far larger hidden violence.",
+            "reasoning_it": "La verità pubblica evita danni ben più vasti.",
+            "impacts": {
+              "lever": 20,
+              "risk": 25
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Redact strictly & withhold until witnesses are safe",
+            "label_it": "Oscurare e attendere finché i testimoni siano al sicuro",
+            "reasoning_en": "Never sacrifice innocent helpers to catch villains.",
+            "reasoning_it": "Non si espongono innocenti per colpire i colpevoli.",
+            "impacts": {
+              "dignity": 25,
+              "risk": -20
+            }
+          }
+        ]
+      },
+      {
+        "id": "tr12",
+        "prompt_en": "Scenario 12 — Vote to fund a 1% existential-risk shield or double local hospitals right now.",
+        "prompt_it": "Scenario 12 — Finanziare una difesa contro un rischio catastrofico dell’1% o raddoppiare gli ospedali subito.",
+        "context_en": "Longtermist expected value vs. immediate visible care.",
+        "context_it": "Rischi remoti catastrofici contro urgenze reali immediate.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Build the shield — catastrophic tail risk dominates",
+            "label_it": "Finanziare la difesa — il rischio estremo domina tutto",
+            "reasoning_en": "Preventing total collapse outweighs incremental gains.",
+            "reasoning_it": "Evitare una catastrofe conta più di miglioramenti graduali.",
+            "impacts": {
+              "risk": 25,
+              "lever": 15
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Double hospitals — heal real patients alive today",
+            "label_it": "Raddoppiare gli ospedali — curare chi soffre oggi",
+            "reasoning_en": "Certain suffering now beats speculative probability.",
+            "reasoning_it": "La sofferenza certa di oggi precede ipotesi astratte.",
+            "impacts": {
+              "risk": -20,
+              "dignity": 20
             }
           }
         ]
@@ -1420,6 +2073,205 @@
               "global": 35,
               "realist": -25,
               "hawk": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "gp7",
+        "prompt_en": "Should major continents unite into regional federations (e.g. EU, African Union) or keep nation-states?",
+        "prompt_it": "I continenti dovrebbero unirsi in federazioni regionali o conservare Stati nazionali separati?",
+        "context_en": "Compares continental federalism (Spinelli) with Westphalian sovereignty.",
+        "context_it": "Federalismo continentale contro sovranità degli Stati nazionali.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Build strong continental federations",
+            "label_it": "Costruire forti federazioni continentali",
+            "reasoning_en": "Balanced regional blocs stabilize multipolar peace.",
+            "reasoning_it": "Blocchi regionali forti bilanciano la pace globale.",
+            "impacts": {
+              "global": 25,
+              "open": 15
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Loose trade treaties among sovereign parliaments",
+            "label_it": "Accordi commerciali leggeri tra parlamenti sovrani",
+            "reasoning_en": "Cooperate freely without erasing self-rule.",
+            "reasoning_it": "Cooperare senza cedere il controllo democratico interno.",
+            "impacts": {
+              "global": -25
+            }
+          }
+        ]
+      },
+      {
+        "id": "gp8",
+        "prompt_en": "Should strategic industries (chips, medicine, energy) be reshored even at higher prices?",
+        "prompt_it": "Le filiere strategiche (chip, farmaci, energia) vanno riportate in casa anche a costi maggiori?",
+        "context_en": "Resilience & sovereignty vs. global efficiency.",
+        "context_it": "Resilienza strategica contro efficienza del libero scambio.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Yes — never rely on rivals for essentials",
+            "label_it": "Sì — mai dipendere da rivali per beni essenziali",
+            "reasoning_en": "Supply blackmail turns trade into a weapon.",
+            "reasoning_it": "La dipendenza trasforma il commercio in arma.",
+            "impacts": {
+              "open": -30,
+              "realist": 20
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Diversify across friendly open markets",
+            "label_it": "Diversificare tra paesi partner aperti",
+            "reasoning_en": "Resilience comes from multiple allies, not autarky.",
+            "reasoning_it": "La sicurezza nasce dalla diversificazione, non dall’autarchia.",
+            "impacts": {
+              "open": 20,
+              "global": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "gp9",
+        "prompt_en": "Should smaller nations pursue armed neutrality (Swiss model) instead of joining military alliances?",
+        "prompt_it": "Le nazioni medie dovrebbero puntare alla neutralità armata anziché alle alleanze militari?",
+        "context_en": "Tests non-aligned deterrence vs. collective security.",
+        "context_it": "Neutralità armata svizzera contro sicurezza collettiva.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Armed neutrality keeps us out of others’ wars",
+            "label_it": "La neutralità armata evita guerre altrui",
+            "reasoning_en": "Strong domestic defense deters without entangling pacts.",
+            "reasoning_it": "Difesa forte senza vincoli automatici di guerra.",
+            "impacts": {
+              "global": -25,
+              "hawk": -10,
+              "realist": 15
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Collective defense alliances deter aggressors best",
+            "label_it": "Le alleanze di difesa dissuadono meglio gli aggressori",
+            "reasoning_en": "United deterrence raises the cost of invasion.",
+            "reasoning_it": "La risposta condivisa scoraggia l’aggressione.",
+            "impacts": {
+              "global": 20,
+              "hawk": 20
+            }
+          }
+        ]
+      },
+      {
+        "id": "gp10",
+        "prompt_en": "Should UN Security Council vetoes be abolished in favor of majority voting?",
+        "prompt_it": "Il diritto di veto nel Consiglio di Sicurezza ONU dovrebbe essere abolito?",
+        "context_en": "Cosmopolitan legalism vs. great-power realism.",
+        "context_it": "Cosmopolitismo istituzionale contro realismo delle grandi potenze.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Yes — no great power should sit above the law",
+            "label_it": "Sì — nessuna potenza deve stare sopra il diritto",
+            "reasoning_en": "Vetoes paralyze peace and breed cynicism.",
+            "reasoning_it": "Il veto blocca ogni mediazione credibile.",
+            "impacts": {
+              "global": 30,
+              "realist": -20
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "No — vetoes keep nuclear powers inside the table",
+            "label_it": "No — il veto mantiene le potenze al tavolo",
+            "reasoning_en": "Without vetoes, rivals simply walk out.",
+            "reasoning_it": "Senza veto le grandi potenze uscirebbero dall’ONU.",
+            "impacts": {
+              "realist": 30,
+              "global": -10
+            }
+          }
+        ]
+      },
+      {
+        "id": "gp11",
+        "prompt_en": "Should economic sanctions be used freely to pressure authoritarian regimes?",
+        "prompt_it": "Le sanzioni economiche vanno usate ampiamente per fare pressione sui regimi autoritari?",
+        "context_en": "Moral leverage vs. realist trade pragmatism.",
+        "context_it": "Pressione valoriale contro pragmatismo commerciale realista.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Yes — deny cash to human-rights abusers",
+            "label_it": "Sì — togliere risorse a chi viola i diritti umani",
+            "reasoning_en": "Peaceful pressure beats passive complicity or war.",
+            "reasoning_it": "È una leva pacifica alternativa alla complicità.",
+            "impacts": {
+              "realist": -20,
+              "hawk": 15,
+              "open": -15
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "No — sanctions hurt ordinary citizens & backfire",
+            "label_it": "No — colpiscono i cittadini comuni e compattano i regimi",
+            "reasoning_en": "Open trade slowly erodes closed power better.",
+            "reasoning_it": "Lo scambio aperto erode i sistemi chiusi nel lungo periodo.",
+            "impacts": {
+              "realist": 20,
+              "open": 20,
+              "hawk": -15
+            }
+          }
+        ]
+      },
+      {
+        "id": "gp12",
+        "prompt_en": "Should wealthy democracies link migration strictly to labor needs or open broad humanitarian paths?",
+        "prompt_it": "Le democrazie devono legare l’immigrazione ai bisogni lavorativi o aprire ampi canali umanitari?",
+        "context_en": "Balances border openness with national cohesion.",
+        "context_it": "Bilancia apertura dei confini e coesione sociale interna.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Generous open mobility & universal asylum",
+            "label_it": "Ampia libertà di movimento e asilo universale",
+            "reasoning_en": "Freedom to move multiplies wealth and dignity.",
+            "reasoning_it": "La libertà di spostarsi crea dignità e sviluppo.",
+            "impacts": {
+              "open": 30,
+              "global": 20
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Selective skilled visas + regulated refugee quotas",
+            "label_it": "Visti selettivi per lavoro e quote umanitarie chiare",
+            "reasoning_en": "Balances compassion with strong civic integration.",
+            "reasoning_it": "Equilibra accoglienza e tenuta del welfare.",
+            "impacts": {
+              "open": 5,
+              "realist": 10
+            }
+          },
+          {
+            "id": "C",
+            "label_en": "Strict limits protecting local wages & cohesion",
+            "label_it": "Limiti rigorosi a tutela di salari e coesione locale",
+            "reasoning_en": "States owe priority security to existing residents.",
+            "reasoning_it": "Ogni comunità ha il diritto di regolare gli ingressi.",
+            "impacts": {
+              "open": -30,
+              "global": -15
             }
           }
         ]
@@ -1808,6 +2660,207 @@
             }
           }
         ]
+      },
+      {
+        "id": "tf7",
+        "prompt_en": "Should algorithms making hiring, credit, or bail decisions be legally banned or open-audited?",
+        "prompt_it": "Gli algoritmi su lavoro, credito o giustizia vanno vietati o resi ispezionabili pubblicamente?",
+        "context_en": "Accountable AI governance vs. frictionless automation.",
+        "context_it": "Trasparenza algoritmica contro automazione non regolata.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Mandate human final decision & open source audits",
+            "label_it": "Decisione umana finale e verifiche aperte sul codice",
+            "reasoning_en": "People deserve explanations for life-changing calls.",
+            "reasoning_it": "Nessuno dovrebbe subire scelte opache senza appello.",
+            "impacts": {
+              "openness": 25,
+              "privacy": 15,
+              "speed": -10
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Allow automated scoring if metrics beat human bias",
+            "label_it": "Consentirli se statisticamente meno distorti dell’uomo",
+            "reasoning_en": "Fast consistent rules can reduce human favoritism.",
+            "reasoning_it": "Sistemi coerenti possono ridurre favoritismi umani.",
+            "impacts": {
+              "speed": 25,
+              "work": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "tf8",
+        "prompt_en": "Should governments mandate universal digital ID wallets or protect cash and anonymous use?",
+        "prompt_it": "Meglio un’identità digitale pubblica unica o tutelare contante e accesso anonimo?",
+        "context_en": "Civil-libertarian privacy check vs. seamless state efficiency.",
+        "context_it": "Privacy e anonimato contro efficienza digitale integrata.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Protect physical cash & strict anonymous access",
+            "label_it": "Tutelare contante e diritto all’anonimato",
+            "reasoning_en": "Centralized IDs turn convenience into total leverage.",
+            "reasoning_it": "Un’identità unica facilita controlli invasivi.",
+            "impacts": {
+              "privacy": 30,
+              "openness": 10
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Adopt optional open-protocol digital ID with privacy proofs",
+            "label_it": "Identità digitale facoltativa con crittografia privacy",
+            "reasoning_en": "Fast public access without centralized tracking.",
+            "reasoning_it": "Comodità digitale senza tracciamento centrale.",
+            "impacts": {
+              "privacy": 15,
+              "openness": 20,
+              "speed": 10
+            }
+          },
+          {
+            "id": "C",
+            "label_en": "Unified mandatory digital ID eliminates fraud",
+            "label_it": "Identità digitale unica contro frodi ed evasione",
+            "reasoning_en": "Seamless administration saves billions yearly.",
+            "reasoning_it": "Semplifica i servizi pubblici e riduce le frodi.",
+            "impacts": {
+              "speed": 25,
+              "privacy": -25
+            }
+          }
+        ]
+      },
+      {
+        "id": "tf9",
+        "prompt_en": "Should major AI labs be treated as public research utilities or competitive private startups?",
+        "prompt_it": "I grandi laboratori IA dovrebbero operare come beni comuni pubblici o startup private?",
+        "context_en": "Public compute commons vs. venture-capital speed.",
+        "context_it": "Infrastruttura IA pubblica contro iniziativa privata.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Public/cooperative compute & open weights",
+            "label_it": "Calcolo pubblico/cooperativo e modelli aperti",
+            "reasoning_en": "General intelligence belongs to humanity, not 3 CEOs.",
+            "reasoning_it": "Una leva così potente non va chiusa in monopoli privati.",
+            "impacts": {
+              "openness": 30,
+              "work": 15
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Competitive private startups with transparent safety bars",
+            "label_it": "Startup private libere con soglie di sicurezza chiare",
+            "reasoning_en": "Competition accelerates breakthroughs and avoids state stagnation.",
+            "reasoning_it": "La concorrenza evita il monopolio sia privato sia statale.",
+            "impacts": {
+              "speed": 25,
+              "openness": 5
+            }
+          }
+        ]
+      },
+      {
+        "id": "tf10",
+        "prompt_en": "Should schools ban smartphones and AI tutors for young kids or embrace personalized AI learning?",
+        "prompt_it": "La scuola dovrebbe vietare schermi e tutor IA ai più piccoli o integrarli subito?",
+        "context_en": "Convivial attention protection vs. accelerated digital literacy.",
+        "context_it": "Tutela dell’attenzione contro didattica digitale accelerata.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Screen-free basics early; introduce tech thoughtfully later",
+            "label_it": "Niente schermi nei primi anni; tecnologia graduale dopo",
+            "reasoning_en": "Deep focus and human bonding grow before gadgets.",
+            "reasoning_it": "Concentrazione e relazioni nascono prima degli schermi.",
+            "impacts": {
+              "speed": -25,
+              "privacy": 10
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Embrace open personalized AI tutors to boost every child",
+            "label_it": "Tutor IA aperti per personalizzare lo studio di ciascuno",
+            "reasoning_en": "Gives every student a patient 1-on-1 teacher.",
+            "reasoning_it": "Offre un supporto paziente su misura a ogni studente.",
+            "impacts": {
+              "speed": 25,
+              "openness": 15
+            }
+          }
+        ]
+      },
+      {
+        "id": "tf11",
+        "prompt_en": "Should deep-fake voice and video synthesis require cryptographic provenance watermarks?",
+        "prompt_it": "Audio e video sintetici IA dovrebbero avere firma crittografica obbligatoria d’origine?",
+        "context_en": "Information integrity vs. unrestricted open tools.",
+        "context_it": "Integrità informativa contro libertà totale degli strumenti.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Yes — mandatory cryptographic signing for synthetic media",
+            "label_it": "Sì — firma d’origine verificabile per contenuti sintetici",
+            "reasoning_en": "Protects shared truth without censoring real voices.",
+            "reasoning_it": "Difende la fiducia informativa senza censurare opinioni.",
+            "impacts": {
+              "privacy": -5,
+              "speed": -10,
+              "openness": 10
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Voluntary standards only — never police open code",
+            "label_it": "Solo standard volontari — mai vincolare il codice aperto",
+            "reasoning_en": "Watermarks break easily and risk criminalizing creators.",
+            "reasoning_it": "I marchi forzati colpiscono gli autori più dei truffatori.",
+            "impacts": {
+              "openness": 25,
+              "privacy": 20,
+              "speed": 15
+            }
+          }
+        ]
+      },
+      {
+        "id": "tf12",
+        "prompt_en": "If AI doubles productivity, should workers get a 20-hour week or higher consumer output?",
+        "prompt_it": "Se l’IA raddoppia la produttività, meglio settimana corta o più beni e ricchezza?",
+        "context_en": "Post-work leisure vs. material abundance.",
+        "context_it": "Tempo libero post-lavoro contro crescita materiale.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Cut hours radically & share universal leisure",
+            "label_it": "Tagliare l’orario di lavoro e liberare tempo di vita",
+            "reasoning_en": "Free time is the truest dividend of machines.",
+            "reasoning_it": "Il tempo liberato è la ricchezza più vera.",
+            "impacts": {
+              "work": 30,
+              "speed": 10
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Keep full work pace to conquer disease & poverty fast",
+            "label_it": "Mantenere il ritmo per battere prima malattie e povertà",
+            "reasoning_en": "Compounding progress lifts everyone higher.",
+            "reasoning_it": "L’abbondanza accelera il benessere globale.",
+            "impacts": {
+              "speed": 25,
+              "work": -20
+            }
+          }
+        ]
       }
     ],
     "archetypes": [
@@ -2123,6 +3176,202 @@
             }
           }
         ]
+      },
+      {
+        "id": "pw7",
+        "prompt_en": "Is history shaped chiefly by material economics or by bold ideas and cultural myths?",
+        "prompt_it": "La storia è mossa soprattutto dall’economia materiale o dalle idee e dai miti culturali?",
+        "context_en": "Historical materialism vs. idealism/Sorelian myth.",
+        "context_it": "Materialismo storico contro idealismo e forza delle idee.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Material incentives, tech & class structures drive change",
+            "label_it": "Tecnica, economia e interessi materiali guidano la storia",
+            "reasoning_en": "Ideas usually rationalize deeper shifts in production.",
+            "reasoning_it": "Le idee riflettono spesso trasformazioni produttive profonde.",
+            "impacts": {
+              "nature": -20,
+              "know": 15
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Ideas, values & heroic willpower remake institutions",
+            "label_it": "Idee, valori e volontà cambiano davvero la società",
+            "reasoning_en": "Great turns begin inside human conviction first.",
+            "reasoning_it": "Le grandi svolte nascono prima nelle convinzioni.",
+            "impacts": {
+              "will": 25,
+              "nature": 15
+            }
+          }
+        ]
+      },
+      {
+        "id": "pw8",
+        "prompt_en": "Should philosophy seek timeless universal systems or local pragmatic tools that simply work?",
+        "prompt_it": "La filosofia dovrebbe cercare sistemi universali eterni o strumenti pratici che funzionano?",
+        "context_en": "Rationalist grand theory vs. Deweyan pragmatism.",
+        "context_it": "Grandi sistemi razionalisti contro pragmatismo sperimentale.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Pragmatic, revisable tools tested in daily life",
+            "label_it": "Strumenti pratici rivedibili testati nell’esperienza",
+            "reasoning_en": "Rigid blueprints always break against living reality.",
+            "reasoning_it": "I dogmi rigidi falliscono davanti alla realtà concreta.",
+            "impacts": {
+              "know": 25,
+              "truth": 15
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Coherent first-principles frameworks for all time",
+            "label_it": "Sistemi coerenti fondati su principi primi stabili",
+            "reasoning_en": "Without firm axioms, pragmatism drifts opportunistically.",
+            "reasoning_it": "Senza principi chiari il pragmatismo diventa opportunismo.",
+            "impacts": {
+              "know": -25,
+              "truth": -20
+            }
+          }
+        ]
+      },
+      {
+        "id": "pw9",
+        "prompt_en": "Is human nature fundamentally selfish, cooperative, or endlessly malleable?",
+        "prompt_it": "La natura umana è soprattutto egoista, cooperativa o profondamente plasmabile?",
+        "context_en": "Core anthropological premise underlying politics.",
+        "context_it": "Premessa antropologica alla base di ogni teoria politica.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Cooperative when freed from coercive scarcity",
+            "label_it": "Cooperativa se libera da paura e scarsità",
+            "reasoning_en": "Mutual aid is a natural evolutionary strength.",
+            "reasoning_it": "Il mutuo appoggio è parte profonda dell’evoluzione.",
+            "impacts": {
+              "nature": 25,
+              "will": 10
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Flawed & power-seeking — requires firm order",
+            "label_it": "Fragile e incline al potere — serve ordine fermo",
+            "reasoning_en": "Realism guards against naive utopian traps.",
+            "reasoning_it": "Il realismo evita illusioni utopiche pericolose.",
+            "impacts": {
+              "nature": -25
+            }
+          },
+          {
+            "id": "C",
+            "label_en": "Open clay reshaped by culture & institutions",
+            "label_it": "Plasmabile da cultura, scuola e istituzioni",
+            "reasoning_en": "How we live together teaches us who we become.",
+            "reasoning_it": "Le istituzioni insegnano concretamente chi diventiamo.",
+            "impacts": {
+              "know": 15,
+              "will": 20
+            }
+          }
+        ]
+      },
+      {
+        "id": "pw10",
+        "prompt_en": "Can true beauty and meaning exist in a purely material, secular cosmos?",
+        "prompt_it": "Bellezza e senso profondo esistono pienamente anche in un universo puramente materiale?",
+        "context_en": "Secular humanism vs. transcendent metaphysics.",
+        "context_it": "Umanesimo laico contro fondamento trascendente.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Yes — wonder, art & love need zero supernatural backing",
+            "label_it": "Sì — arte, meraviglia e amore bastano a se stessi",
+            "reasoning_en": "Finite human life glows brighter when treasured directly.",
+            "reasoning_it": "La vita finita acquista ancora più valore proprio così.",
+            "impacts": {
+              "truth": 20,
+              "nature": 15
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Meaning deepens when anchored in something transcendent",
+            "label_it": "Il senso è più profondo se legato a qualcosa che ci trascende",
+            "reasoning_en": "Pure materialism leaves ethics oddly weightless.",
+            "reasoning_it": "Senza orizzonte superiore anche l’etica perde peso.",
+            "impacts": {
+              "truth": -25,
+              "will": -10
+            }
+          }
+        ]
+      },
+      {
+        "id": "pw11",
+        "prompt_en": "Is skepticism of authority a core intellectual virtue or a source of cynicism?",
+        "prompt_it": "Lo scetticismo verso l’autorità è una virtù critica o una fonte di cinismo sociale?",
+        "context_en": "Anti-authoritarian epistemology vs. institutional trust.",
+        "context_it": "Spirito critico anti-autoritario contro fiducia istituzionale.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Essential virtue — verify every claim independently",
+            "label_it": "Virtù essenziale — verificare ogni autorità autonomamente",
+            "reasoning_en": "Blind trust breeds error and unchecked domination.",
+            "reasoning_it": "La fiducia cieca favorisce errori e soprusi.",
+            "impacts": {
+              "know": 20,
+              "will": 15
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Balance healthy doubt with respect for earned trust",
+            "label_it": "Bilanciare dubbio sano e rispetto per competenze reali",
+            "reasoning_en": "Total cynicism paralyzes cooperation just as badly.",
+            "reasoning_it": "Il cinismo totale paralizza ogni impresa comune.",
+            "impacts": {
+              "nature": 15,
+              "truth": -10
+            }
+          }
+        ]
+      },
+      {
+        "id": "pw12",
+        "prompt_en": "Do language and concepts merely describe reality or actively build the world we perceive?",
+        "prompt_it": "Il linguaggio descrive soltanto la realtà o costruisce attivamente il mondo che percepiamo?",
+        "context_en": "Correspondence realism vs. interpretive constructivism.",
+        "context_it": "Realismo diretto contro costruttivismo linguistico.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Reality sits solidly outside our shifting words",
+            "label_it": "La realtà oggettiva resta salda fuori dalle parole",
+            "reasoning_en": "Facts push back hard regardless of how we frame them.",
+            "reasoning_it": "I fatti esistono indipendentemente da come li nominiamo.",
+            "impacts": {
+              "truth": -25,
+              "know": 10
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Our language frames what we notice and value",
+            "label_it": "Le parole guidano ciò che notiamo e consideriamo reale",
+            "reasoning_en": "Changing metaphors transforms social possibilities.",
+            "reasoning_it": "Cambiare linguaggio trasforma anche le scelte possibili.",
+            "impacts": {
+              "truth": 25,
+              "will": 15
+            }
+          }
+        ]
       }
     ],
     "archetypes": [
@@ -2432,6 +3681,194 @@
             "impacts": {
               "energy": 20,
               "growth": 30
+            }
+          }
+        ]
+      },
+      {
+        "id": "ep7",
+        "prompt_en": "Should society choose eco-communist degrowth or high-tech nuclear ecomodernism?",
+        "prompt_it": "Meglio l’eco-comunismo della decrescita o l’ecomodernismo nucleare ad alta tecnologia?",
+        "context_en": "Core ecological fork of the 21st century.",
+        "context_it": "La scelta centrale dell’ecologia contemporanea.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Degrowth commons & lower material throughput",
+            "label_it": "Decrescita, eco-comuni e meno consumi materiali",
+            "reasoning_en": "Infinite growth breaks finite living webs.",
+            "reasoning_it": "La crescita infinita supera i limiti del pianeta.",
+            "impacts": {
+              "growth": -30,
+              "energy": -15,
+              "nature": 20
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "High-tech nuclear, geothermal & land-sparing cities",
+            "label_it": "Nucleare, geotermia e città dense per liberare natura",
+            "reasoning_en": "Decouple prosperity so nature heals while wealth grows.",
+            "reasoning_it": "Sviluppare energia pulita densa lasciando spazio ai boschi.",
+            "impacts": {
+              "growth": 25,
+              "energy": 30,
+              "nature": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "ep8",
+        "prompt_en": "Should planned obsolescence be banned with a strict 15-year repairability law?",
+        "prompt_it": "Va vietata l’obsolescenza programmata con diritto alla riparazione per 15 anni?",
+        "context_en": "Circular sufficiency vs. rapid hardware turnover.",
+        "context_it": "Economia circolare contro ricambio continuo.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Yes — open manuals, replaceable parts, durability",
+            "label_it": "Sì — manuali aperti, ricambi e durata lunga",
+            "reasoning_en": "Ends mountains of e-waste and empowers owners.",
+            "reasoning_it": "Taglia i rifiuti e restituisce autonomia a chi acquista.",
+            "impacts": {
+              "growth": -15,
+              "nature": 20
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Prefer durability ratings so innovation moves fast",
+            "label_it": "Meglio etichette di durata senza bloccare il design",
+            "reasoning_en": "Rapid cycles bring cleaner chips and motors sooner.",
+            "reasoning_it": "Il ricambio rapido porta efficienza più in fretta.",
+            "impacts": {
+              "growth": 20,
+              "energy": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "ep9",
+        "prompt_en": "Should rivers and old-growth forests hold enforceable legal personhood?",
+        "prompt_it": "Fiumi e foreste secolari dovrebbero avere personalità giuridica propria in tribunale?",
+        "context_en": "Rights of nature vs. human stewardship.",
+        "context_it": "Diritti della natura contro gestione umana.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Yes — living ecosystems deserve legal guardians",
+            "label_it": "Sì — gli ecosistemi meritano tutori legali diretti",
+            "reasoning_en": "Balances corporate legal power with natural law.",
+            "reasoning_it": "Bilancia i diritti d’impresa con la vita degli ecosistemi.",
+            "impacts": {
+              "nature": 30,
+              "growth": -10
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Protect through democratic regulation, not personhood",
+            "label_it": "Tutelare con leggi pubbliche senza personalità giuridica",
+            "reasoning_en": "Voters should weigh nature alongside housing & jobs.",
+            "reasoning_it": "I cittadini bilanciano natura, casa e lavoro.",
+            "impacts": {
+              "nature": -10,
+              "growth": 15
+            }
+          }
+        ]
+      },
+      {
+        "id": "ep10",
+        "prompt_en": "Should intensive factory farming be taxed heavily to shrink land use and emissions?",
+        "prompt_it": "Gli allevamenti intensivi vanno tassati duramente per liberare suolo e tagliare emissioni?",
+        "context_en": "Dietary ecology vs. cultural food liberty.",
+        "context_it": "Ecologia alimentare contro libertà delle scelte private.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Yes — price true water & methane damage",
+            "label_it": "Sì — far pagare il reale costo idrico e climatico",
+            "reasoning_en": "Rewilding pastures heals biodiversity fastest.",
+            "reasoning_it": "Riduce emissioni e restituisce spazio alla natura.",
+            "impacts": {
+              "nature": 25,
+              "growth": -10
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Invest in lab meat & greener feed, avoid food taxes",
+            "label_it": "Investire in alternative e mangimi puliti senza tasse sul cibo",
+            "reasoning_en": "Better substitutes win consumers peacefully.",
+            "reasoning_it": "Le alternative migliori convincono senza divieti.",
+            "impacts": {
+              "energy": 15,
+              "growth": 15
+            }
+          }
+        ]
+      },
+      {
+        "id": "ep11",
+        "prompt_en": "Should car-free city centers and free public transit replace private urban driving?",
+        "prompt_it": "Centri senza auto e trasporto pubblico gratuito dovrebbero sostituire le auto urbane?",
+        "context_en": "Commons mobility vs. private transport.",
+        "context_it": "Mobilità comune ecologica contro libertà dell’auto.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Yes — clean air & transit belong to everyone",
+            "label_it": "Sì — aria pulita e mobilità comune per tutti",
+            "reasoning_en": "Dense transit moves far more people quietly.",
+            "reasoning_it": "Il trasporto pubblico occupa meno spazio e inquina meno.",
+            "impacts": {
+              "nature": 20,
+              "growth": -10
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Electrify cars & improve transit together",
+            "label_it": "Elettrificare le auto potenziando insieme i mezzi",
+            "reasoning_en": "Practical freedom for outer suburbs and small trades.",
+            "reasoning_it": "Soluzione pratica anche per periferie e artigiani.",
+            "impacts": {
+              "energy": 20,
+              "growth": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "ep12",
+        "prompt_en": "Should rich nations pay direct climate reparations to vulnerable nations?",
+        "prompt_it": "I paesi ricchi dovrebbero versare risarcimenti climatici diretti ai paesi più colpiti?",
+        "context_en": "Global climate solidarity vs. domestic adaptation.",
+        "context_it": "Giustizia climatica globale contro adattamento interno.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Yes — historic emitters owe fair repair",
+            "label_it": "Sì — chi ha emesso di più contribuisca alla riparazione",
+            "reasoning_en": "Vulnerable regions hit first emitted the least.",
+            "reasoning_it": "Chi paga prima spesso ha contribuito meno alla crisi.",
+            "impacts": {
+              "nature": 20,
+              "growth": -15
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Share clean tech openly instead of cash transfers",
+            "label_it": "Condividere tecnologia pulita anziché semplici trasferimenti",
+            "reasoning_en": "Builds lasting resilient energy directly.",
+            "reasoning_it": "Crea autonomia energetica reale senza sprechi.",
+            "impacts": {
+              "energy": 20,
+              "growth": 10
             }
           }
         ]
@@ -2765,6 +4202,232 @@
             "impacts": {
               "stability": 35,
               "liberty": -15
+            }
+          }
+        ]
+      },
+      {
+        "id": "sc6",
+        "prompt_en": "Year 6 — Housing prices double in the capital. Your decree?",
+        "prompt_it": "Anno 6 — Il prezzo delle case raddoppia in capitale. Qual è la tua scelta?",
+        "context_en": "Balances public housing, land taxation, and deregulation.",
+        "context_it": "Casa pubblica, rendita fondiaria o liberalizzazione edilizia.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Build vast public & cooperative housing blocks",
+            "label_it": "Costruire ampia edilizia pubblica e cooperativa",
+            "reasoning_en": "De-commodify shelter for working families.",
+            "reasoning_it": "Rende la casa accessibile fuori dalla speculazione.",
+            "impacts": {
+              "solidarity": 30,
+              "stability": 10,
+              "prosperity": -10
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Tax empty land steeply & lift zoning caps",
+            "label_it": "Tassare i terreni sfitti e liberalizzare le altezze",
+            "reasoning_en": "Georgist supply surge breaks hoarding fast.",
+            "reasoning_it": "Colpisce l’accumulo liberando subito nuovi alloggi.",
+            "impacts": {
+              "prosperity": 30,
+              "liberty": 15
+            }
+          }
+        ]
+      },
+      {
+        "id": "sc7",
+        "prompt_en": "Year 7 — Regional towns demand full autonomy over schools and local taxes.",
+        "prompt_it": "Anno 7 — Le regioni chiedono piena autonomia su scuole e tasse locali.",
+        "context_en": "Federal decentralization vs. national uniformity.",
+        "context_it": "Autonomia federale contro unità nazionale.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Grant broad federal self-rule & local budgets",
+            "label_it": "Concedere ampia autonomia federale e fiscale",
+            "reasoning_en": "Local democracy lowers national resentment.",
+            "reasoning_it": "Avvicina le decisioni e spegne le tensioni.",
+            "impacts": {
+              "liberty": 30,
+              "stability": -5
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Keep national unity so rich regions aid poor ones",
+            "label_it": "Mantenere unità nazionale per perequare le regioni",
+            "reasoning_en": "Equal schooling preserves one republic.",
+            "reasoning_it": "Garantisce standard uguali in tutto il Paese.",
+            "impacts": {
+              "stability": 25,
+              "solidarity": 20,
+              "liberty": -15
+            }
+          }
+        ]
+      },
+      {
+        "id": "sc8",
+        "prompt_en": "Year 8 — Giant banks face a liquidity panic after risky bets.",
+        "prompt_it": "Anno 8 — Grandi banche rischiano il fallimento dopo scommesse speculative.",
+        "context_en": "Anti-bailout discipline vs. mutual conversion vs. rescue.",
+        "context_it": "Lasciar fallire, convertire in mutue o salvare.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Protect savers, convert banks into public/mutual credit",
+            "label_it": "Tutelare i depositi e trasformarle in casse mutue/pubbliche",
+            "reasoning_en": "Never hand taxpayers the bill without ownership.",
+            "reasoning_it": "Se paga il pubblico, la funzione resta pubblica.",
+            "impacts": {
+              "solidarity": 30,
+              "stability": 10,
+              "prosperity": -10
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Zero bailouts — let reckless owners lose everything",
+            "label_it": "Zero salvataggi — chi sbaglia paga di tasca propria",
+            "reasoning_en": "Real discipline prevents the next bubble.",
+            "reasoning_it": "La disciplina vera evita nuove bolle future.",
+            "impacts": {
+              "liberty": 20,
+              "prosperity": 20,
+              "stability": -20
+            }
+          }
+        ]
+      },
+      {
+        "id": "sc9",
+        "prompt_en": "Year 9 — A viral AI disinformation storm erupts before a crucial vote.",
+        "prompt_it": "Anno 9 — Scoppia un’ondata di disinformazione IA prima di un voto decisivo.",
+        "context_en": "Free expression resilience vs. emergency oversight.",
+        "context_it": "Libertà di parola contro tutela d’emergenza.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Create temporary verification board & label bots",
+            "label_it": "Verifiche trasparenti e obbligo di segnalare i bot",
+            "reasoning_en": "Keeps debate factual without banning opinions.",
+            "reasoning_it": "Difende i fatti senza censurare le opinioni.",
+            "impacts": {
+              "stability": 20,
+              "liberty": -5
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Refuse state speech controls — trust citizen media",
+            "label_it": "Nessun controllo statale — fiducia nella stampa libera",
+            "reasoning_en": "A ministry of truth is worse than online noise.",
+            "reasoning_it": "Un censore statale è più rischioso del rumore in rete.",
+            "impacts": {
+              "liberty": 30,
+              "stability": -15
+            }
+          }
+        ]
+      },
+      {
+        "id": "sc10",
+        "prompt_en": "Year 10 — Should the republic join a larger continental federation?",
+        "prompt_it": "Anno 10 — La repubblica dovrebbe aderire a una federazione continentale più ampia?",
+        "context_en": "Regional federation vs. sovereign independence.",
+        "context_it": "Integrazione federale contro sovranità autonoma.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Yes — merge defense, currency & rights charters",
+            "label_it": "Sì — unire difesa, moneta e carta dei diritti",
+            "reasoning_en": "Larger scale secures peace and shared trade.",
+            "reasoning_it": "Una scala maggiore rafforza pace e peso globale.",
+            "impacts": {
+              "prosperity": 20,
+              "stability": 15,
+              "liberty": -10
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "No — keep full independent sovereignty & treaties",
+            "label_it": "No — tenere piena sovranità e accordi bilaterali",
+            "reasoning_en": "Direct accountability stays inside our own assembly.",
+            "reasoning_it": "La responsabilità resta chiara nel parlamento interno.",
+            "impacts": {
+              "liberty": 20,
+              "stability": 10,
+              "prosperity": -5
+            }
+          }
+        ]
+      },
+      {
+        "id": "sc11",
+        "prompt_en": "Year 11 — A drought forces strict rationing across farms and cities.",
+        "prompt_it": "Anno 11 — Una siccità impone scelte rigorose sull’acqua tra città e agricoltura.",
+        "context_en": "Common allocation vs. scarcity pricing.",
+        "context_it": "Gestione comune solidale contro prezzo di scarsità.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Equal basic water quota for all, ban pools & waste",
+            "label_it": "Quota vitale uguale per tutti e stop agli sprechi",
+            "reasoning_en": "Crisis fairness builds deep civic solidarity.",
+            "reasoning_it": "L’equità in crisi rafforza la fiducia comune.",
+            "impacts": {
+              "solidarity": 30,
+              "stability": 15,
+              "liberty": -15
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Price excess water steeply, rebate low-income homes",
+            "label_it": "Prezzo alto sugli eccessi con rimborso ai redditi bassi",
+            "reasoning_en": "Cuts waste fast while shielding essentials.",
+            "reasoning_it": "Riduce gli sprechi tutelando chi ha meno.",
+            "impacts": {
+              "prosperity": 20,
+              "liberty": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "sc12",
+        "prompt_en": "Year 12 — Re-election charter: how should your republic pick future leaders?",
+        "prompt_it": "Anno 12 — Riforma finale: come dovrebbe scegliere i futuri rappresentanti la repubblica?",
+        "context_en": "Sortition, direct democracy, or strong presidency.",
+        "context_it": "Sorteggio civico, democrazia diretta o esecutivo forte.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Direct referenda + randomly drawn citizen senate",
+            "label_it": "Referendum diretti e senato sorteggiato tra cittadini",
+            "reasoning_en": "Breaks career lobbying permanently.",
+            "reasoning_it": "Spezza definitivamente le lobby di mestiere.",
+            "impacts": {
+              "liberty": 25,
+              "solidarity": 20,
+              "stability": -5
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Strong single executive accountable every 5 years",
+            "label_it": "Esecutivo forte con mandato chiaro di 5 anni",
+            "reasoning_en": "Decisive action beats endless committee deadlock.",
+            "reasoning_it": "La chiarezza di guida evita la paralisi.",
+            "impacts": {
+              "stability": 35,
+              "liberty": -15,
+              "prosperity": 10
             }
           }
         ]
@@ -3156,6 +4819,192 @@
             }
           }
         ]
+      },
+      {
+        "id": "ls7",
+        "prompt_en": "Should radical movements seek state takeover or dissolve power from below (municipalism)?",
+        "prompt_it": "I movimenti dovrebbero puntare al governo statale o costruire autonomia dal basso?",
+        "context_en": "Classic divide between Marxists and libertarian municipalists/anarchists.",
+        "context_it": "Divario classico tra strategia statale e municipalismo libertario.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Win the state to break giant private capital",
+            "label_it": "Conquistare lo Stato per spezzare il grande capitale",
+            "reasoning_en": "Power vacuums leave corporate networks intact.",
+            "reasoning_it": "Senza leva statale il grande capitale resta intatto.",
+            "impacts": {
+              "org": -35,
+              "strategy": 10
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Build confederated communes outside the state",
+            "label_it": "Costruire comuni federati fuori dallo Stato",
+            "reasoning_en": "State power inevitably corrupts liberatory aims.",
+            "reasoning_it": "Il potere centrale finisce per corrompere ogni ideale.",
+            "impacts": {
+              "org": 35,
+              "strategy": 15
+            }
+          }
+        ]
+      },
+      {
+        "id": "ls8",
+        "prompt_en": "Is parliamentary coalition reform genuine progress or a trap that cools militancy?",
+        "prompt_it": "Le riforme parlamentari sono vero progresso o una trappola che spegne il conflitto?",
+        "context_en": "Separates evolutionary social democracy (Bernstein) from revolutionary rupture (Luxemburg).",
+        "context_it": "Distingue socialdemocrazia evolutiva e rottura rivoluzionaria.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Real gains — winning welfare now saves real lives",
+            "label_it": "Conquiste reali — il welfare migliora vite concrete subito",
+            "reasoning_en": "Better daily life empowers workers further.",
+            "reasoning_it": "Condizioni migliori rafforzano la dignità reale.",
+            "impacts": {
+              "strategy": -35,
+              "org": -10
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Useful only if tied to disruptive strikes outside",
+            "label_it": "Utili solo se sostenute da conflitto sociale fuori",
+            "reasoning_en": "Parliament reacts only to organized pressure.",
+            "reasoning_it": "Il parlamento cede solo davanti a pressione reale.",
+            "impacts": {
+              "strategy": 25,
+              "org": 15
+            }
+          }
+        ]
+      },
+      {
+        "id": "ls9",
+        "prompt_en": "Should work remain a central social duty or shrink rapidly toward a post-work society?",
+        "prompt_it": "Il lavoro deve restare valore centrale oppure ridursi verso una società post-lavoro?",
+        "context_en": "Labor-movement pride vs. post-work automation/post-left.",
+        "context_it": "Centralità operaia contro post-work e rifiuto del salariato.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Shrink work sharply — liberate human time",
+            "label_it": "Ridurre il lavoro al minimo — liberare tempo umano",
+            "reasoning_en": "People exist to create, care, and live, not clock in.",
+            "reasoning_it": "Il valore umano va oltre la produttività salariata.",
+            "impacts": {
+              "ecology": 15,
+              "org": 15,
+              "strategy": 10
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Dignify useful labor under worker self-management",
+            "label_it": "Nobilitare il lavoro utile in forma autogestita",
+            "reasoning_en": "Meaningful craft builds solidarity and pride.",
+            "reasoning_it": "Il lavoro autogestito costruisce dignità e comunità.",
+            "impacts": {
+              "org": 15,
+              "ecology": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "ls10",
+        "prompt_en": "Should public climate policy ration high-emission luxury goods directly?",
+        "prompt_it": "Le politiche climatiche dovrebbero limitare direttamente i consumi di lusso ad alte emissioni?",
+        "context_en": "Degrowth eco-communism (Saito) vs. abundance ecomodernism.",
+        "context_it": "Eco-comunismo della decrescita contro abbondanza tecnologica.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Yes — cap waste & expand free shared services",
+            "label_it": "Sì — stop agli sprechi ed espansione dei servizi comuni",
+            "reasoning_en": "Planetary limits outrank extreme vanity spending.",
+            "reasoning_it": "I limiti ecologici vengono prima dello sfarzo.",
+            "impacts": {
+              "ecology": 35,
+              "scope": 10
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Focus on clean energy abundance instead of rationing",
+            "label_it": "Puntare sull’abbondanza energetica pulita, non sui divieti",
+            "reasoning_en": "Abundance builds wider majorities than austerity.",
+            "reasoning_it": "L’energia pulita unisce più del razionamento.",
+            "impacts": {
+              "ecology": -30
+            }
+          }
+        ]
+      },
+      {
+        "id": "ls11",
+        "prompt_en": "How should a left government treat independent dissent and opposition unions?",
+        "prompt_it": "Come dovrebbe trattare i sindacati autonomi e il dissenso interno un governo di sinistra?",
+        "context_en": "Council pluralism vs. vanguard centralism.",
+        "context_it": "Pluralismo consiliare contro centralismo avanguardista.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Full unconditional freedom — criticism keeps power honest",
+            "label_it": "Piena libertà — la critica mantiene onesto il potere",
+            "reasoning_en": "Suppressing dissent turns socialism into bureaucracy.",
+            "reasoning_it": "Zittire il dissenso trasforma la causa in burocrazia.",
+            "impacts": {
+              "org": 30,
+              "scope": 15
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Unity discipline during acute existential defense",
+            "label_it": "Disciplina unitaria nei momenti di minaccia estrema",
+            "reasoning_en": "Fragmentation invites swift counter-reaction.",
+            "reasoning_it": "Troppa divisione espone alla reazione avversaria.",
+            "impacts": {
+              "org": -30,
+              "strategy": 15
+            }
+          }
+        ]
+      },
+      {
+        "id": "ls12",
+        "prompt_en": "Should solidarity stay focused on national working classes or abolish immigration controls?",
+        "prompt_it": "La solidarietà deve concentrarsi sui lavoratori nazionali o superare i controlli alle frontiere?",
+        "context_en": "National welfare vs. borderless internationalism.",
+        "context_it": "Welfare nazionale contro internazionalismo senza confini.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Global equal freedom of movement & rights",
+            "label_it": "Piena libertà globale di movimento e pari diritti",
+            "reasoning_en": "Borders divide workers who share the same struggle.",
+            "reasoning_it": "I confini dividono chi condivide gli stessi bisogni.",
+            "impacts": {
+              "scope": 35,
+              "org": 10
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Prioritize national wage floors & controlled inflows",
+            "label_it": "Difendere salari interni con flussi regolati",
+            "reasoning_en": "Strong welfare states need predictable membership.",
+            "reasoning_it": "Il welfare solido richiede equilibri sostenibili.",
+            "impacts": {
+              "scope": -35,
+              "strategy": -15
+            }
+          }
+        ]
       }
     ],
     "archetypes": [
@@ -3505,6 +5354,226 @@
             }
           }
         ]
+      },
+      {
+        "id": "rs6",
+        "prompt_en": "Should political parties be replaced by organic chambers of families, towns, and vertical syndicates?",
+        "prompt_it": "I partiti andrebbero sostituiti da camere organiche di famiglie, comuni e sindacati verticali?",
+        "context_en": "Signature distinction of Falangism/National-Syndicalism vs. liberal-conservatism.",
+        "context_it": "Snodo chiave tra falangismo/nazional-sindacalismo e liberal-conservatorismo.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Yes — organic national representation ends faction war",
+            "label_it": "Sì — la rappresentanza organica supera le fazioni",
+            "reasoning_en": "Unifies producers under shared national duty.",
+            "reasoning_it": "Unisce i produttori nel dovere comune nazionale.",
+            "impacts": {
+              "state": 35,
+              "econ": -20,
+              "culture": 25
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "No — multi-party parliamentary checks protect liberty",
+            "label_it": "No — il parlamento pluralista tutela la libertà",
+            "reasoning_en": "Suppressing parties creates unchecked monopoly power.",
+            "reasoning_it": "Abolire i partiti concentra un potere pericoloso.",
+            "impacts": {
+              "state": -35,
+              "culture": -15
+            }
+          }
+        ]
+      },
+      {
+        "id": "rs7",
+        "prompt_en": "Should big speculative finance be tightly curbed in favor of productive national labor?",
+        "prompt_it": "La grande finanza speculativa va frenata a favore del lavoro produttivo reale?",
+        "context_en": "Separates national-syndicalism & distributism from market globalism.",
+        "context_it": "Distingue nazional-sindacalismo e distributismo dalla finanza globale.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Yes — subordinate finance to national producers",
+            "label_it": "Sì — subordinare la finanza alla produzione reale",
+            "reasoning_en": "Real craft and industry build civilization, not leverage.",
+            "reasoning_it": "Il lavoro concreto costruisce comunità, la rendita le svuota.",
+            "impacts": {
+              "econ": -30,
+              "nation": 25
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Keep capital markets open under strict rule of law",
+            "label_it": "Mantenere mercati dei capitali aperti con regole chiare",
+            "reasoning_en": "Liquid capital funds modern enterprise and growth.",
+            "reasoning_it": "La finanza sana alimenta crescita e nuove imprese.",
+            "impacts": {
+              "econ": 30,
+              "nation": -15
+            }
+          }
+        ]
+      },
+      {
+        "id": "rs8",
+        "prompt_en": "Should anti-trust break up giant retailers to revive independent family shops?",
+        "prompt_it": "L’antitrust dovrebbe smantellare i colossi per rilanciare botteghe familiari e artigiane?",
+        "context_en": "Distributist conservatism vs. free-market scale.",
+        "context_it": "Distributismo contro efficienza di grande scala.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Yes — rooted small owners anchor conservative stability",
+            "label_it": "Sì — i piccoli proprietari radicano la stabilità sociale",
+            "reasoning_en": "Independent households beat salaried corporate dependency.",
+            "reasoning_it": "La proprietà diffusa rafforza famiglia e libertà.",
+            "impacts": {
+              "econ": -15,
+              "culture": 25,
+              "state": -10
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "No — consumer prices & efficiency come first",
+            "label_it": "No — contano prezzi bassi ed efficienza competitiva",
+            "reasoning_en": "Artificial caps hurt families at the checkout.",
+            "reasoning_it": "I limiti dimensionali aumentano il costo della vita.",
+            "impacts": {
+              "econ": 30,
+              "nation": -10
+            }
+          }
+        ]
+      },
+      {
+        "id": "rs9",
+        "prompt_en": "Should the state uphold historic religious heritage publicly or keep strict neutral law?",
+        "prompt_it": "Lo Stato deve valorizzare pubblicamente le radici religiose o restare rigorosamente neutrale?",
+        "context_en": "Traditionalist heritage vs. Einaudian liberal-conservatism.",
+        "context_it": "Tradizionalismo storico contro liberalismo costituzionale.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Honor inherited faith as shared moral compass",
+            "label_it": "Riconoscere la tradizione religiosa come bussola comune",
+            "reasoning_en": "Shared sacred memory anchors law and trust.",
+            "reasoning_it": "Le radici morali tengono coesa la comunità.",
+            "impacts": {
+              "culture": 35,
+              "state": 10
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Respect heritage privately while keeping law neutral",
+            "label_it": "Rispetto culturale ma legge neutrale per tutti",
+            "reasoning_en": "Civic order works best without state dogma.",
+            "reasoning_it": "Lo stato di diritto protegge ogni coscienza.",
+            "impacts": {
+              "culture": -25,
+              "state": -15
+            }
+          }
+        ]
+      },
+      {
+        "id": "rs10",
+        "prompt_en": "Should balanced-budget amendments block deficit spending even in tough recessions?",
+        "prompt_it": "Il pareggio di bilancio deve bloccare il deficit anche durante le recessioni?",
+        "context_en": "Fiscal orthodoxy (Einaudi) vs. activist national economics.",
+        "context_it": "Rigore fiscale einaudiano contro interventismo nazionale.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Yes — sound budgets prevent inflation & decline",
+            "label_it": "Sì — conti sani prevengono inflazione e declino",
+            "reasoning_en": "Debt shifts burdens onto unborn generations.",
+            "reasoning_it": "Il debito scarica errori sui nostri figli.",
+            "impacts": {
+              "econ": 30,
+              "state": -15
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Borrow boldly for strategic national industry & defense",
+            "label_it": "Investire a debito per industria strategica e difesa",
+            "reasoning_en": "Strength requires long-term productive mobilization.",
+            "reasoning_it": "La forza nazionale richiede investimenti mirati.",
+            "impacts": {
+              "econ": -15,
+              "state": 25,
+              "nation": 20
+            }
+          }
+        ]
+      },
+      {
+        "id": "rs11",
+        "prompt_en": "Should immigration policy prioritize tight cultural assimilation over labor-market demand?",
+        "prompt_it": "Sull’immigrazione deve prevalere la coesione culturale o il fabbisogno economico delle imprese?",
+        "context_en": "National conservatism vs. business-friendly liberalism.",
+        "context_it": "Conservatorismo nazionale contro apertura economica.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Cultural cohesion & strict limits come first",
+            "label_it": "Coesione culturale e ingressi rigorosamente limitati",
+            "reasoning_en": "A nation is more than a GDP zone.",
+            "reasoning_it": "Una nazione non è solo un mercato di manodopera.",
+            "impacts": {
+              "nation": 30,
+              "culture": 25
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Open skilled visas whenever firms need talent",
+            "label_it": "Visti aperti quando le imprese cercano competenze",
+            "reasoning_en": "Dynamic growth strengthens national prosperity.",
+            "reasoning_it": "Il talento rafforza crescita e competitività.",
+            "impacts": {
+              "nation": -25,
+              "econ": 20
+            }
+          }
+        ]
+      },
+      {
+        "id": "rs12",
+        "prompt_en": "Should strong national energy rely on domestic coal/nuclear sovereignty or clean market tech?",
+        "prompt_it": "La sicurezza energetica punta su sovranità nucleare/fossile o su innovazione di mercato?",
+        "context_en": "Energy realism vs. global clean-market competitiveness.",
+        "context_it": "Sicurezza nazionale contro efficienza tecnologica.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Full domestic independence (nuclear + reserves)",
+            "label_it": "Piena indipendenza nazionale (nucleare + riserve)",
+            "reasoning_en": "Energy dependence invites geopolitical blackmail.",
+            "reasoning_it": "La dipendenza energetica è debolezza strategica.",
+            "impacts": {
+              "nation": 25,
+              "state": 15
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Lowest-cost open market energy mix",
+            "label_it": "Mix energetico aperto al costo più basso",
+            "reasoning_en": "Cheap reliable power drives manufacturing.",
+            "reasoning_it": "Energia accessibile sostiene competitività e famiglie.",
+            "impacts": {
+              "econ": 25,
+              "nation": -15
+            }
+          }
+        ]
       }
     ],
     "archetypes": [
@@ -3828,6 +5897,223 @@
             "impacts": {
               "social": -20,
               "state": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "lb6",
+        "prompt_en": "Should intellectual property (patents & copyrights) exist in a free society?",
+        "prompt_it": "La proprietà intellettuale (brevetti e copyright) dovrebbe esistere in una società libera?",
+        "context_en": "Splits mutualists/left-libertarians from strict propertarian views.",
+        "context_it": "Divide mutualismo/libertari di sinistra e proprietarismo classico.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Abolish IP — non-scarce ideas cannot be owned",
+            "label_it": "Abolire i brevetti — le idee non sono scarse",
+            "reasoning_en": "IP creates state-backed monopoly rents.",
+            "reasoning_it": "I brevetti sono monopoli creati dallo Stato.",
+            "impacts": {
+              "property": -25,
+              "state": -20
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Protect creators’ copyright strictly by contract/law",
+            "label_it": "Tutelare pienamente gli autori tramite diritto e contratto",
+            "reasoning_en": "Creators deserve fruits of their mental labor.",
+            "reasoning_it": "Chi crea merita i frutti del proprio ingegno.",
+            "impacts": {
+              "property": 25,
+              "state": 10
+            }
+          }
+        ]
+      },
+      {
+        "id": "lb7",
+        "prompt_en": "Should money be issued by competing private gold/crypto standards or interest-free mutual banks?",
+        "prompt_it": "La moneta deve nascere da standard privati competitivi o banche mutualistiche al costo?",
+        "context_en": "Key distinction between Tuckerite mutualism and Rothbardian anarcho-capitalism.",
+        "context_it": "Differenza chiave tra mutualismo di Tucker e anarco-capitalismo.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Interest-free mutual credit unions (Proudhon/Tucker)",
+            "label_it": "Credito mutualistico al costo senza interesse",
+            "reasoning_en": "Ends banking monopoly without central control.",
+            "reasoning_it": "Spezza il monopolio bancario senza Stato.",
+            "impacts": {
+              "money": -5,
+              "property": -15,
+              "state": -15
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Hard competing currencies (gold/crypto)",
+            "label_it": "Monete solide private in libera concorrenza",
+            "reasoning_en": "Sound money protects savers from inflation.",
+            "reasoning_it": "Protegge il risparmio dall’inflazione politica.",
+            "impacts": {
+              "money": 35,
+              "property": 25
+            }
+          }
+        ]
+      },
+      {
+        "id": "lb8",
+        "prompt_en": "Should disputes be resolved by competing arbitration firms or neighborhood assemblies?",
+        "prompt_it": "Le controversie vanno risolte da arbitri in concorrenza o assemblee di quartiere?",
+        "context_en": "Polycentric market law vs. communalism.",
+        "context_it": "Diritto policentrico di mercato contro comunalismo.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Competing private arbiters & insurance networks",
+            "label_it": "Arbitri privati e reti di assicurazione in concorrenza",
+            "reasoning_en": "Reputation keeps private judges honest and swift.",
+            "reasoning_it": "La reputazione rende gli arbitri rapidi e imparziali.",
+            "impacts": {
+              "property": 30,
+              "social": 20,
+              "money": 20
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Consensus circles & rotating neighbor juries",
+            "label_it": "Circoli di consenso e giurie di quartiere a rotazione",
+            "reasoning_en": "Justice must never depend on who pays more.",
+            "reasoning_it": "La giustizia non deve mai essere in vendita.",
+            "impacts": {
+              "property": -30,
+              "social": -30,
+              "money": -20
+            }
+          }
+        ]
+      },
+      {
+        "id": "lb9",
+        "prompt_en": "Is wage employment acceptable if both parties sign freely, or inherently hierarchical?",
+        "prompt_it": "Il lavoro salariato volontario è legittimo o contiene sempre una gerarchia ingiusta?",
+        "context_en": "Separates market libertarians from left-libertarians and communalists.",
+        "context_it": "Separa libertari di mercato e libertari socialisti/mutualisti.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Fully legitimate between consenting adults",
+            "label_it": "Pienamente legittimo tra adulti consenzienti",
+            "reasoning_en": "Free trade lets people sell labor without capital risk.",
+            "reasoning_it": "Consente accordi liberi senza rischiare capitale proprio.",
+            "impacts": {
+              "property": 35,
+              "money": 25
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Unfair when backed by land & banking monopolies",
+            "label_it": "Ingiusto finché poggia su monopoli di terra e credito",
+            "reasoning_en": "Real freedom multiplies self-employment and co-ops.",
+            "reasoning_it": "Senza monopoli fioriscono autonomia e cooperative.",
+            "impacts": {
+              "property": -25,
+              "social": -10
+            }
+          }
+        ]
+      },
+      {
+        "id": "lb10",
+        "prompt_en": "How should anti-authoritarians respond to ecological damage caused by industry?",
+        "prompt_it": "Come affrontare i danni ambientali senza creare uno Stato gigantesco?",
+        "context_en": "Bioregional commons vs. private tort property liability.",
+        "context_it": "Comuni bioregionali contro responsabilità civile privata.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Strict property-rights lawsuits against polluters",
+            "label_it": "Azioni legali dirette di chi subisce il danno",
+            "reasoning_en": "Hold emitters 100% liable for trespass.",
+            "reasoning_it": "Chi inquina risarcisce interamente il danno causato.",
+            "impacts": {
+              "property": 25,
+              "state": 10
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Bioregional assemblies banning toxic extraction",
+            "label_it": "Assemblee bioregionali a tutela dei beni comuni",
+            "reasoning_en": "Air and rivers cannot be chopped into private plots.",
+            "reasoning_it": "Aria e fiumi non sono recintabili come lotti privati.",
+            "impacts": {
+              "property": -30,
+              "social": -25
+            }
+          }
+        ]
+      },
+      {
+        "id": "lb11",
+        "prompt_en": "Are moral obligations to strangers real duties or optional personal preferences?",
+        "prompt_it": "I doveri morali verso gli estranei sono obblighi reali o scelte personali libere?",
+        "context_en": "Tests Stirnerite egoism against altruistic solidarity.",
+        "context_it": "Egoismo stirneriano contro solidarietà comunitaria.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Optional — choose only the bonds that enrich you",
+            "label_it": "Scelte libere — conta solo l’unione volontaria",
+            "reasoning_en": "Duty rhetoric too often hides someone else’s command.",
+            "reasoning_it": "Il linguaggio del dovere nasconde spesso comandi altrui.",
+            "impacts": {
+              "social": 35,
+              "state": -15
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Real — mutual aid sustains everyone’s freedom",
+            "label_it": "Reali — il mutuo aiuto sostiene la libertà di tutti",
+            "reasoning_en": "Nobody survives truly isolated from neighbors.",
+            "reasoning_it": "Nessuno resta davvero libero isolandosi dagli altri.",
+            "impacts": {
+              "social": -30
+            }
+          }
+        ]
+      },
+      {
+        "id": "lb12",
+        "prompt_en": "Should we abolish police completely or keep strictly limited courts protecting basic rights?",
+        "prompt_it": "Meglio superare del tutto la polizia o mantenere corti minime a garanzia dei diritti?",
+        "context_en": "Distinguishes civil libertarianism/minarchism from full anarchism.",
+        "context_it": "Liberismo civile/minarchismo contro anarchia integrale.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Full abolition — local voluntary defense & mediation",
+            "label_it": "Superamento totale — difesa locale e mediazione",
+            "reasoning_en": "Monopoly force inevitably grows corrupt.",
+            "reasoning_it": "Ogni monopolio armato tende inevitabilmente ad abusare.",
+            "impacts": {
+              "state": -35
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Minimal impartial courts & rights charter",
+            "label_it": "Corti minime imparziali e carta dei diritti",
+            "reasoning_en": "Checks prevent bullies from imposing private rule.",
+            "reasoning_it": "Frena i soprusi dei più forti.",
+            "impacts": {
+              "state": 35
             }
           }
         ]
@@ -4167,6 +6453,222 @@
             }
           }
         ]
+      },
+      {
+        "id": "dd6",
+        "prompt_en": "Should citizens hold liquid proxy voting — delegating each topic independently with instant recall?",
+        "prompt_it": "I cittadini dovrebbero poter delegare il voto per singolo tema con revoca immediata?",
+        "context_en": "Digital liquid democracy vs. traditional representation.",
+        "context_it": "Democrazia liquida contro rappresentanza fissa.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Yes — liquid delegation blends focus & control",
+            "label_it": "Sì — unisce competenza e controllo diretto",
+            "reasoning_en": "Trust specialists only while they stay accountable.",
+            "reasoning_it": "Fiducia mirata ma sempre revocabile.",
+            "impacts": {
+              "mode": 30,
+              "select": 20
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Keep simple periodic ballots everyone understands",
+            "label_it": "Tenere elezioni periodiche semplici e chiare",
+            "reasoning_en": "Transparent simplicity resists digital capture.",
+            "reasoning_it": "La semplicità protegge la fiducia nel voto.",
+            "impacts": {
+              "mode": -20,
+              "select": -15
+            }
+          }
+        ]
+      },
+      {
+        "id": "dd7",
+        "prompt_en": "Should municipalities run direct participatory budgets for at least 15% of city funds?",
+        "prompt_it": "I comuni dovrebbero destinare almeno il 15% del bilancio al voto diretto partecipato?",
+        "context_en": "Local fiscal participation vs. representative budgeting.",
+        "context_it": "Bilancio partecipato contro programmazione rappresentativa.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Yes — residents decide neighborhood investments directly",
+            "label_it": "Sì — i residenti scelgono direttamente le opere locali",
+            "reasoning_en": "Real budget choices teach civic ownership.",
+            "reasoning_it": "Decidere spese concrete avvicina alla politica.",
+            "impacts": {
+              "mode": 25,
+              "scale": 25
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "No — unified professional budgets plan maintenance better",
+            "label_it": "No — il bilancio unitario gestisce meglio le priorità",
+            "reasoning_en": "Avoids fragmented populist spending.",
+            "reasoning_it": "Evita spese frammentate trascurando la manutenzione.",
+            "impacts": {
+              "mode": -20,
+              "scale": -20
+            }
+          }
+        ]
+      },
+      {
+        "id": "dd8",
+        "prompt_en": "Should constitutional judges be picked by independent peer councils or elected directly?",
+        "prompt_it": "I giudici costituzionali vanno scelti da consigli indipendenti o eletti direttamente?",
+        "context_en": "Counter-majoritarian independence vs. popular mandate.",
+        "context_it": "Indipendenza tecnica contro mandato popolare.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Independent peer councils shielded from voters",
+            "label_it": "Consigli indipendenti separati dalla politica",
+            "reasoning_en": "Minority rights cannot ride election waves.",
+            "reasoning_it": "I diritti non devono seguire gli umori elettorali.",
+            "impacts": {
+              "limits": 30,
+              "select": 10
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Direct citizen vote with strict term limits",
+            "label_it": "Elezione diretta con limiti chiari di mandato",
+            "reasoning_en": "Final guardians must answer to the people.",
+            "reasoning_it": "Anche i garanti rispondono alla volontà civica.",
+            "impacts": {
+              "limits": -25,
+              "mode": 20
+            }
+          }
+        ]
+      },
+      {
+        "id": "dd9",
+        "prompt_en": "Should provinces hold a veto over shared national constitutional amendments?",
+        "prompt_it": "Le regioni dovrebbero avere diritto di veto sulle modifiche costituzionali nazionali?",
+        "context_en": "Hard federalism vs. unified popular majority.",
+        "context_it": "Federalismo forte contro sovranità maggioritaria.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Yes — require wide territorial supermajority",
+            "label_it": "Sì — serve ampia maggioranza tra i territori",
+            "reasoning_en": "Prevents dense capitals from rewriting rules alone.",
+            "reasoning_it": "Evita che i grandi centri decidano da soli.",
+            "impacts": {
+              "scale": 30,
+              "limits": 20
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "No — one person, one vote nationwide",
+            "label_it": "No — una testa, un voto su scala nazionale",
+            "reasoning_en": "Citizens weigh equally regardless of geography.",
+            "reasoning_it": "Ogni cittadino deve contare allo stesso modo.",
+            "impacts": {
+              "scale": -30,
+              "limits": -15
+            }
+          }
+        ]
+      },
+      {
+        "id": "dd10",
+        "prompt_en": "Should strict term limits apply to every legislator, capping careers at 8–10 years?",
+        "prompt_it": "Vanno introdotti limiti rigidi di mandato (8–10 anni) per tutti i parlamentari?",
+        "context_en": "Rotation/sortition anti-careerism vs. institutional memory.",
+        "context_it": "Ricambio civico contro esperienza parlamentare.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Yes — politics should be civic service, not a career",
+            "label_it": "Sì — la politica è servizio temporaneo, non carriera",
+            "reasoning_en": "Prevents entrenched insider networks.",
+            "reasoning_it": "Riduce incrostazioni e gruppi di potere.",
+            "impacts": {
+              "select": 25,
+              "mode": 10
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "No — voters keep experienced leaders if they wish",
+            "label_it": "No — decide l’elettore se riconfermare chi sa lavorare",
+            "reasoning_en": "Term limits quietly shift power to unelected lobbyists.",
+            "reasoning_it": "Senza esperienza cresce il peso di lobby e tecnici.",
+            "impacts": {
+              "select": -25
+            }
+          }
+        ]
+      },
+      {
+        "id": "dd11",
+        "prompt_en": "Should compulsory voting apply to ensure representative turnouts?",
+        "prompt_it": "Il voto andrebbe reso obbligatorio per garantire rappresentatività piena?",
+        "context_en": "Civic duty mandate vs. voluntary abstention.",
+        "context_it": "Dovere civico contro libertà di astensione.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Yes — full turnout forces parties toward the center",
+            "label_it": "Sì — l’alta affluenza premia il consenso ampio",
+            "reasoning_en": "Small motivated extremes stop hijacking polls.",
+            "reasoning_it": "Evita che minoranze rumorose decidano per tutti.",
+            "impacts": {
+              "limits": 15,
+              "select": -15
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "No — refusing to vote is itself free expression",
+            "label_it": "No — anche astenersi è libertà di espressione",
+            "reasoning_en": "Forced consent undermines honest democracy.",
+            "reasoning_it": "Obbligare al voto svuota il consenso autentico.",
+            "impacts": {
+              "mode": 15,
+              "limits": -15
+            }
+          }
+        ]
+      },
+      {
+        "id": "dd12",
+        "prompt_en": "Should organic chambers of professions & guilds advise or replace party parliaments?",
+        "prompt_it": "Camere di professioni e gilde dovrebbero affiancare o sostituire il parlamento partitico?",
+        "context_en": "Tests corporate/syndical representation vs. territorial democracy.",
+        "context_it": "Rappresentanza organica/sindacale contro parlamento partitico.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Include productive guild chambers in lawmaking",
+            "label_it": "Includere camere delle categorie produttive",
+            "reasoning_en": "Brings real workplace competence into policy.",
+            "reasoning_it": "Porta competenze reali del lavoro nelle leggi.",
+            "impacts": {
+              "select": 20,
+              "scale": 15
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Keep general equal citizen representation only",
+            "label_it": "Solo rappresentanza generale di tutti i cittadini",
+            "reasoning_en": "Sector chambers entrench narrow guild privileges.",
+            "reasoning_it": "Le camere di categoria cristallizzano privilegi.",
+            "impacts": {
+              "limits": 15,
+              "select": -15
+            }
+          }
+        ]
       }
     ],
     "archetypes": [
@@ -4472,6 +6974,220 @@
             "impacts": {
               "econ": 30,
               "integ": -10
+            }
+          }
+        ]
+      },
+      {
+        "id": "eu6",
+        "prompt_en": "Should Europe grant historic regions (Catalonia, Bavaria, Lombardy) direct federal representation?",
+        "prompt_it": "L’Europa federale dovrebbe dare rappresentanza diretta alle regioni storiche?",
+        "context_en": "Connects Spinellian federalism with regional polycentrism (Cattaneo).",
+        "context_it": "Collega federalismo europeo e policentrismo regionale.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Yes — a Europe of free regions & cities",
+            "label_it": "Sì — un’Europa federale delle regioni e città",
+            "reasoning_en": "Shrinks distant capitals while keeping union strong.",
+            "reasoning_it": "Riduce il peso delle capitali avvicinando le scelte.",
+            "impacts": {
+              "demos": 25,
+              "integ": 20
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "No — represent member nation-states only",
+            "label_it": "No — solo gli Stati nazionali membri",
+            "reasoning_en": "Region fragmentation weakens treaty coherence.",
+            "reasoning_it": "Frammentare indebolisce la coerenza dell’Unione.",
+            "impacts": {
+              "demos": -20,
+              "integ": -10
+            }
+          }
+        ]
+      },
+      {
+        "id": "eu7",
+        "prompt_en": "Should Europe issue permanent common Eurobonds for green energy and strategic chips?",
+        "prompt_it": "L’UE dovrebbe emettere Eurobond comuni permanenti per energia verde e filiere chiave?",
+        "context_en": "Hamiltonian fiscal union vs. ordoliberal national discipline.",
+        "context_it": "Unione fiscale hamiltoniana contro rigore ordoliberale.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Yes — shared investment union builds resilience",
+            "label_it": "Sì — debito comune per investimenti strategici",
+            "reasoning_en": "Single currency needs common fiscal power.",
+            "reasoning_it": "Una moneta unica richiede investimenti comuni.",
+            "impacts": {
+              "econ": -30,
+              "integ": 25
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "No — each nation funds and bears its own debt",
+            "label_it": "No — ogni Stato risponde del proprio bilancio",
+            "reasoning_en": "Prevents moral hazard and careless borrowing.",
+            "reasoning_it": "Evita l’azzardo morale e il debito eccessivo.",
+            "impacts": {
+              "econ": 30,
+              "integ": -15
+            }
+          }
+        ]
+      },
+      {
+        "id": "eu8",
+        "prompt_en": "Should English remain Europe’s neutral working bridge or promote multilingual rotation?",
+        "prompt_it": "Conviene una lingua franca comune o valorizzare pienamente il multilinguismo?",
+        "context_en": "Practical civic demos vs. cultural heritage diversity.",
+        "context_it": "Sfera pubblica unica contro pluralità linguistica.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Strong multilingualism preserving every culture",
+            "label_it": "Forte multilinguismo a tutela di ogni identità",
+            "reasoning_en": "No nation should become second-class in speech.",
+            "reasoning_it": "Nessuna cultura deve sentirsi marginale.",
+            "impacts": {
+              "integ": -10,
+              "demos": -5
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "One shared bridge language for fast EU democracy",
+            "label_it": "Una lingua ponte comune per un vero dibattito europeo",
+            "reasoning_en": "Common debate requires speaking across borders.",
+            "reasoning_it": "Un dibattito comune richiede comprensione immediata.",
+            "impacts": {
+              "integ": 20,
+              "demos": 20
+            }
+          }
+        ]
+      },
+      {
+        "id": "eu9",
+        "prompt_en": "Should EU trade treaties favor strict tariffs protecting European industry & farms?",
+        "prompt_it": "Il commercio europeo deve privilegiare dazi protettivi per industria e agricoltura?",
+        "context_en": "Strategic autonomy vs. open global trade.",
+        "context_it": "Autonomia strategica contro libero scambio globale.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Yes — strong external carbon & industrial shield",
+            "label_it": "Sì — scudo esterno ambientale e industriale",
+            "reasoning_en": "Protects wages and climate standards together.",
+            "reasoning_it": "Tutela salari e regole ecologiche interne.",
+            "impacts": {
+              "econ": -20,
+              "defense": 15
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Open free trade alliances worldwide",
+            "label_it": "Accordi di libero scambio aperti nel mondo",
+            "reasoning_en": "Lowers consumer prices and grows exports.",
+            "reasoning_it": "Abbassa i prezzi e sostiene le esportazioni.",
+            "impacts": {
+              "econ": 25,
+              "defense": -10
+            }
+          }
+        ]
+      },
+      {
+        "id": "eu10",
+        "prompt_en": "Should the European Central Bank remain strictly focused on inflation alone?",
+        "prompt_it": "La BCE dovrebbe occuparsi esclusivamente di inflazione o avere doppio mandato su occupazione?",
+        "context_en": "Ordoliberal price rule vs. social-democratic dual mandate.",
+        "context_it": "Regola ordoliberale contro doppio mandato sociale.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Inflation only — strict monetary discipline",
+            "label_it": "Solo stabilità dei prezzi — rigore monetario",
+            "reasoning_en": "Protects purchasing power and shields independence.",
+            "reasoning_it": "Difende il potere d’acquisto da pressioni politiche.",
+            "impacts": {
+              "econ": 30
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Dual mandate adding employment & climate stability",
+            "label_it": "Doppio mandato con lavoro e transizione ecologica",
+            "reasoning_en": "Monetary policy must serve living citizens too.",
+            "reasoning_it": "La moneta deve sostenere anche l’economia reale.",
+            "impacts": {
+              "econ": -30
+            }
+          }
+        ]
+      },
+      {
+        "id": "eu11",
+        "prompt_en": "Should Europe build an independent nuclear & satellite umbrella?",
+        "prompt_it": "L’Europa dovrebbe sviluppare una propria autonomia difensiva e satellitare indipendente?",
+        "context_en": "Full strategic autonomy vs. transatlantic neutrality.",
+        "context_it": "Autonomia strategica piena contro dipendenza o neutralità.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Yes — Europe cannot outsource survival forever",
+            "label_it": "Sì — non si può delegare per sempre la sicurezza",
+            "reasoning_en": "Autonomy guarantees real diplomatic weight.",
+            "reasoning_it": "L’autonomia garantisce vera credibilità diplomatica.",
+            "impacts": {
+              "defense": 35,
+              "integ": 20
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Prioritize peaceful diplomacy & non-aligned treaties",
+            "label_it": "Priorità a diplomazia pacifica e neutralità",
+            "reasoning_en": "Avoid escalating continental arms races.",
+            "reasoning_it": "Evita nuove corse agli armamenti.",
+            "impacts": {
+              "defense": -35
+            }
+          }
+        ]
+      },
+      {
+        "id": "eu12",
+        "prompt_en": "Should enlargement include neighbors rapidly or deepen federal integration first?",
+        "prompt_it": "Meglio allargare subito l’UE a nuovi membri o approfondire prima l’integrazione federale?",
+        "context_en": "Widening vs. deepening.",
+        "context_it": "Allargamento contro approfondimento federale.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Deepen federal core first (multi-speed Europe)",
+            "label_it": "Rafforzare prima il nucleo federale (Europa a più velocità)",
+            "reasoning_en": "Adding vetoes before reform paralyzes the union.",
+            "reasoning_it": "Allargare senza riforme rischia la paralisi.",
+            "impacts": {
+              "integ": 25,
+              "demos": 20
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Keep it a wide flexible free-trade neighborhood",
+            "label_it": "Preferire un’area ampia e flessibile di libero scambio",
+            "reasoning_en": "Includes more nations without forcing federal rule.",
+            "reasoning_it": "Include più paesi senza imporre cessioni sovrane.",
+            "impacts": {
+              "integ": -25,
+              "econ": 15
             }
           }
         ]
@@ -4790,6 +7506,223 @@
             }
           }
         ]
+      },
+      {
+        "id": "cs6",
+        "prompt_en": "Should end-to-end encryption stay free from police backdoors?",
+        "prompt_it": "La crittografia end-to-end deve restare libera da backdoor investigative?",
+        "context_en": "Digital civil libertarianism vs. state security.",
+        "context_it": "Liberismo civile digitale contro sicurezza statale.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Yes — weak math endangers every citizen",
+            "label_it": "Sì — indebolire la crittografia espone tutti",
+            "reasoning_en": "Privacy safeguards dissidents and democracy.",
+            "reasoning_it": "La privacy difende la libertà democratica.",
+            "impacts": {
+              "civlib": 35
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Lawful access for severe criminal warrants",
+            "label_it": "Accesso tecnico consentito per reati gravissimi",
+            "reasoning_en": "Total blind spots shield dangerous networks.",
+            "reasoning_it": "Zone cieche totali favoriscono il crimine grave.",
+            "impacts": {
+              "civlib": -30,
+              "human": -15
+            }
+          }
+        ]
+      },
+      {
+        "id": "cs7",
+        "prompt_en": "Should citizenship be tied to civic residency (jus soli) or historic ancestry (jus sanguinis)?",
+        "prompt_it": "La cittadinanza deve privilegiare residenza e scuola o discendenza familiare?",
+        "context_en": "Civic pluralism vs. inherited identity.",
+        "context_it": "Cittadinanza civica contro continuità ereditaria.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Residency & shared school life",
+            "label_it": "Residenza e percorso scolastico condiviso",
+            "reasoning_en": "Living together creates real belonging.",
+            "reasoning_it": "Crescere nella comunità crea appartenenza reale.",
+            "impacts": {
+              "plural": 30,
+              "human": 10
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Ancestry & strict integration criteria",
+            "label_it": "Discendenza e criteri rigorosi di integrazione",
+            "reasoning_en": "Preserves durable historic cohesion.",
+            "reasoning_it": "Preserva coesione storica e continuità.",
+            "impacts": {
+              "plural": -30,
+              "human": -10
+            }
+          }
+        ]
+      },
+      {
+        "id": "cs8",
+        "prompt_en": "Should regional minority languages enjoy official equality in schools and offices?",
+        "prompt_it": "Le lingue regionali minoritarie meritano pari dignità ufficiale in scuole e uffici?",
+        "context_en": "Plural federalism vs. unitary nationhood.",
+        "context_it": "Pluralismo locale contro uniformità nazionale.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Yes — protect living linguistic diversity",
+            "label_it": "Sì — tutelare le lingue locali vive",
+            "reasoning_en": "Every tongue carries irreplaceable memory.",
+            "reasoning_it": "Ogni lingua custodisce memoria preziosa.",
+            "impacts": {
+              "plural": 25,
+              "civlib": 10
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Keep one shared national language for clarity",
+            "label_it": "Una lingua nazionale unica per chiarezza",
+            "reasoning_en": "Unifies civic debate across regions.",
+            "reasoning_it": "Rende più unito il dibattito pubblico.",
+            "impacts": {
+              "plural": -20
+            }
+          }
+        ]
+      },
+      {
+        "id": "cs9",
+        "prompt_en": "Should controversial historical monuments stay intact, gain plaques, or come down?",
+        "prompt_it": "I monumenti storici controversi vanno lasciati, contestualizzati o rimossi?",
+        "context_en": "Cultural continuity vs. emancipatory revision.",
+        "context_it": "Custodia storica contro rilettura critica.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Remove monuments celebrating grave injustice",
+            "label_it": "Rimuovere quelli legati a gravi ingiustizie",
+            "reasoning_en": "Public squares reflect present shared values.",
+            "reasoning_it": "Le piazze esprimono i valori attuali della comunità.",
+            "impacts": {
+              "plural": 20,
+              "secular": 15
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Keep intact with clear historical context",
+            "label_it": "Mantenere con targhe e contesto storico",
+            "reasoning_en": "Remember history honestly without erasing it.",
+            "reasoning_it": "Conserva la memoria senza cancellarla.",
+            "impacts": {
+              "plural": -15,
+              "human": 5
+            }
+          }
+        ]
+      },
+      {
+        "id": "cs10",
+        "prompt_en": "Should art & public media stay totally free of public funding and moral guidance?",
+        "prompt_it": "Arte e media devono restare privi di sussidi pubblici e linee guida etiche?",
+        "context_en": "Civil-libertarian neutrality vs. public cultural stewardship.",
+        "context_it": "Neutralità liberale contro sostegno culturale pubblico.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Yes — zero subsidies keep culture fearless",
+            "label_it": "Sì — zero sussidi mantengono la cultura libera",
+            "reasoning_en": "State funding subtly encourages safe conformity.",
+            "reasoning_it": "I fondi pubblici favoriscono il conformismo.",
+            "impacts": {
+              "civlib": 25,
+              "secular": 10
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Fund plural arts & heritage as public goods",
+            "label_it": "Finanziare arti e patrimonio come beni comuni",
+            "reasoning_en": "Markets neglect deep non-commercial culture.",
+            "reasoning_it": "Il mercato trascura opere di valore duraturo.",
+            "impacts": {
+              "plural": 10,
+              "civlib": -10
+            }
+          }
+        ]
+      },
+      {
+        "id": "cs11",
+        "prompt_en": "Should individuals reject abstract sacred duties (State, Nation, Orthodoxy) for free association?",
+        "prompt_it": "L’individuo deve mettere la propria coscienza sopra doveri sacri astratti (Stato, Nazione, Dogma)?",
+        "context_en": "Anti-organicist autonomy vs. organic duty.",
+        "context_it": "Anti-organicismo contro dovere organico.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Yes — voluntary consent outranks sacred abstractions",
+            "label_it": "Sì — il consenso libero viene prima dei dogmi",
+            "reasoning_en": "Communities exist to serve living persons.",
+            "reasoning_it": "Le comunità esistono per servire le persone reali.",
+            "impacts": {
+              "civlib": 30,
+              "secular": 20,
+              "human": 10
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "No — higher duties anchor meaning and endurance",
+            "label_it": "No — doveri più alti danno senso e continuità",
+            "reasoning_en": "Pure individualism dissolves lasting trust.",
+            "reasoning_it": "L’individualismo assoluto dissolve la fiducia.",
+            "impacts": {
+              "civlib": -25,
+              "secular": -25,
+              "human": -15
+            }
+          }
+        ]
+      },
+      {
+        "id": "cs12",
+        "prompt_en": "Are prisons better run as humane rehab campuses or tough deterrents?",
+        "prompt_it": "Le carceri funzionano meglio come centri di recupero umano o come forte deterrente?",
+        "context_en": "Connects anthropological optimism/pessimism to justice.",
+        "context_it": "Collega visione della natura umana e giustizia penale.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Humane rehab cuts recidivism far better",
+            "label_it": "Il recupero umano riduce molto la recidiva",
+            "reasoning_en": "People change when given dignity and skills.",
+            "reasoning_it": "Dignità e formazione aiutano a cambiare davvero.",
+            "impacts": {
+              "human": 30,
+              "civlib": 10
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Firm deterrent hardship preserves public order",
+            "label_it": "La fermezza dissuasiva tutela l’ordine pubblico",
+            "reasoning_en": "Clear consequences curb repeat predation.",
+            "reasoning_it": "Conseguenze severe frenano i reati gravi.",
+            "impacts": {
+              "human": -30,
+              "civlib": -15
+            }
+          }
+        ]
       }
     ],
     "archetypes": [
@@ -5094,6 +8027,226 @@
               "order": 30,
               "pace": 30,
               "arena": 15
+            }
+          }
+        ]
+      },
+      {
+        "id": "rv6",
+        "prompt_en": "Should activists participate in elections even when they consider the system deeply flawed?",
+        "prompt_it": "Conviene partecipare alle elezioni anche quando si giudica il sistema profondamente difettoso?",
+        "context_en": "Electoral pragmatism vs. anti-parliamentary abstention.",
+        "context_it": "Pragmatismo elettorale contro astensione strategica.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Yes — elections protect vulnerable people right now",
+            "label_it": "Sì — le elezioni difendono subito chi è più esposto",
+            "reasoning_en": "Even imperfect laws alter daily reality hugely.",
+            "reasoning_it": "Anche leggi imperfette cambiano vite concrete.",
+            "impacts": {
+              "arena": -35,
+              "pace": -15
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "No — build real power outside the ballot box",
+            "label_it": "No — costruire forza reale fuori dalle urne",
+            "reasoning_en": "Parliament absorbs dissent and slows real rupture.",
+            "reasoning_it": "Le istituzioni assorbono e spengono il dissenso.",
+            "impacts": {
+              "arena": 35,
+              "pace": 20
+            }
+          }
+        ]
+      },
+      {
+        "id": "rv7",
+        "prompt_en": "Is a coordinated peaceful general strike legitimate to force constitutional reform?",
+        "prompt_it": "Lo sciopero generale pacifico è legittimo per ottenere una riforma costituzionale?",
+        "context_en": "Sorelian direct pressure vs. strict parliamentary rule.",
+        "context_it": "Pressione sindacale diretta contro procedura parlamentare.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Yes — economic withdrawal breaks elite deadlock",
+            "label_it": "Sì — fermare il lavoro sblocca le resistenze",
+            "reasoning_en": "Historically won eight-hour days and suffrage.",
+            "reasoning_it": "Molti diritti nacquero da mobilitazioni decisive.",
+            "impacts": {
+              "method": 30,
+              "arena": 25,
+              "pace": 15
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "No — major laws must come strictly through votes",
+            "label_it": "No — le leggi nascono solo dal voto elettorale",
+            "reasoning_en": "Disrupting daily life coerces unwilling majorities.",
+            "reasoning_it": "Paralizzare il Paese forza la volontà democratica.",
+            "impacts": {
+              "method": -30,
+              "arena": -20
+            }
+          }
+        ]
+      },
+      {
+        "id": "rv8",
+        "prompt_en": "Do rapid technological & cooperative build-outs change society faster than political fights?",
+        "prompt_it": "Innovazione e reti cooperative cambiano la società più in fretta delle battaglie politiche?",
+        "context_en": "Prefigurative/tech exit vs. state contestation.",
+        "context_it": "Alternativa concreta dal basso contro scontro politico.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Yes — make old monopolies obsolete by building better",
+            "label_it": "Sì — superare i vecchi sistemi costruendone di migliori",
+            "reasoning_en": "Positive creation outlasts exhausting protests.",
+            "reasoning_it": "Costruire alternative dura più della sola protesta.",
+            "impacts": {
+              "method": -20,
+              "pace": -10,
+              "order": -10
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "No — entrenched rules block alternatives until confronted",
+            "label_it": "No — le regole attuali vanno prima sfidate politicamente",
+            "reasoning_en": "Power rarely steps aside without direct struggle.",
+            "reasoning_it": "Il potere raramente cede spazio senza conflitto.",
+            "impacts": {
+              "method": 25,
+              "pace": 20
+            }
+          }
+        ]
+      },
+      {
+        "id": "rv9",
+        "prompt_en": "Can non-violent civil disobedience break unjust laws openly?",
+        "prompt_it": "La disobbedienza civile non violenta è legittima contro leggi ingiuste?",
+        "context_en": "Thoreauvian conscience vs. strict legal obedience.",
+        "context_it": "Obiezione di coscienza (Thoreau) contro obbedienza legale.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Yes — conscience outranks unjust statutes",
+            "label_it": "Sì — la coscienza prevale su leggi ingiuste",
+            "reasoning_en": "Open refusal exposes hidden injustice clearly.",
+            "reasoning_it": "Il rifiuto pubblico rende visibile l’ingiustizia.",
+            "impacts": {
+              "arena": 25,
+              "method": 15,
+              "order": 15
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "No — challenge bad laws strictly inside courts",
+            "label_it": "No — contestare le leggi solo in tribunale e parlamento",
+            "reasoning_en": "Selective disobedience erodes equal rule of law.",
+            "reasoning_it": "Scegliere quali leggi seguire indebolisce lo Stato di diritto.",
+            "impacts": {
+              "arena": -25,
+              "order": -25
+            }
+          }
+        ]
+      },
+      {
+        "id": "rv10",
+        "prompt_en": "If a crisis breaks existing trust, is a clean break better than patching failing institutions?",
+        "prompt_it": "Se la fiducia crolla, conviene una rifondazione netta o riparare lentamente le istituzioni?",
+        "context_en": "Punctuated institutional leap vs. conservative incrementalism.",
+        "context_it": "Rifondazione netta contro manutenzione graduale.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Clean reset — patching rotted structures fails",
+            "label_it": "Rifondazione chiara — rammendare strutture logore fallisce",
+            "reasoning_en": "Historic crises open rare windows for renewal.",
+            "reasoning_it": "Le crisi aprono finestre rare di rinnovamento.",
+            "impacts": {
+              "pace": 35,
+              "order": 30
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Patient reform — keep what still protects people",
+            "label_it": "Riforma paziente — salvare ciò che protegge ancora",
+            "reasoning_en": "Starting from zero risks losing vital safeguards.",
+            "reasoning_it": "Azzerare tutto rischia di perdere tutele preziose.",
+            "impacts": {
+              "pace": -35,
+              "order": -30
+            }
+          }
+        ]
+      },
+      {
+        "id": "rv11",
+        "prompt_en": "Should movements stay informal and leaderless or build disciplined hierarchy?",
+        "prompt_it": "I movimenti funzionano meglio senza leader o con una struttura gerarchica disciplinata?",
+        "context_en": "Post-left horizontality vs. disciplined vanguard.",
+        "context_it": "Orizzontalità post-left contro disciplina organizzativa.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Horizontal affinity networks — avoid new bosses",
+            "label_it": "Reti orizzontali — evitare nuovi capi interni",
+            "reasoning_en": "Hierarchical movements recreate what they fight.",
+            "reasoning_it": "La gerarchia riproduce ciò che si vuole superare.",
+            "impacts": {
+              "arena": 25,
+              "order": 15
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Clear leadership & strategy win sustained fights",
+            "label_it": "Guida chiara e strategia vincono scontri lunghi",
+            "reasoning_en": "Leaderless waves often burn out without results.",
+            "reasoning_it": "Senza struttura si perde forza dopo l’entusiasmo.",
+            "impacts": {
+              "arena": -20,
+              "method": 15
+            }
+          }
+        ]
+      },
+      {
+        "id": "rv12",
+        "prompt_en": "Is achieving a 70% durable consensus worth waiting an extra decade?",
+        "prompt_it": "Vale la pena attendere dieci anni in più per ottenere un consenso solido al 70%?",
+        "context_en": "Patient civic legitimacy vs. urgent rupture.",
+        "context_it": "Legittimità duratura contro urgenza trasformativa.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Yes — deep consent prevents backlash & repeal",
+            "label_it": "Sì — un consenso ampio impedisce controriforme",
+            "reasoning_en": "Imposed leaps get reversed as soon as winds shift.",
+            "reasoning_it": "Ciò che è imposto viene cancellato al primo cambio.",
+            "impacts": {
+              "pace": -35,
+              "method": -25
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "No — delay costs real harm that demands speed now",
+            "label_it": "No — il ritardo produce danni che non possono attendere",
+            "reasoning_en": "Waiting too long deepens urgent harms that cannot wait.",
+            "reasoning_it": "Aspettare troppo aggrava problemi già urgenti.",
+            "impacts": {
+              "pace": 35,
+              "method": 25
             }
           }
         ]
@@ -5427,6 +8580,225 @@
               "coord": 40,
               "scale": 35,
               "land": 20
+            }
+          }
+        ]
+      },
+      {
+        "id": "ue6",
+        "prompt_en": "Round 6 — Replace income tax with a small fee on financial speculation + carbon emissions.",
+        "prompt_it": "Round 6 — Tagliare tasse sul lavoro introducendo prelievi su speculazione ed emissioni.",
+        "context_en": "Pigouvian & anti-financialization shift.",
+        "context_it": "Spostamento fiscale da lavoro a speculazione e inquinamento.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Yes — tax bads, never honest work",
+            "label_it": "Sì — tassare i danni, non il lavoro onesto",
+            "reasoning_en": "Aligns private profit with ecological and social health.",
+            "reasoning_it": "Allinea convenienza privata e salute collettiva.",
+            "impacts": {
+              "land": 25,
+              "coord": 10
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Prefer flat minimal sales tax & zero sector fees",
+            "label_it": "Meglio aliquota minima neutrale senza tasse mirate",
+            "reasoning_en": "Simpler rules stop lobbying over tax lists.",
+            "reasoning_it": "Regole semplici riducono eccezioni e lobby.",
+            "impacts": {
+              "coord": -30,
+              "money": -15
+            }
+          }
+        ]
+      },
+      {
+        "id": "ue7",
+        "prompt_en": "Round 7 — Convert vacant corporate buildings into community land trusts.",
+        "prompt_it": "Round 7 — Trasformare immobili vuoti speculativi in trust comunitari non vendibili.",
+        "context_en": "Commons de-commodification vs. private real estate.",
+        "context_it": "De-mercificazione fondiaria contro proprietà privata piena.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Yes — lock housing forever out of speculation",
+            "label_it": "Sì — sottrarre per sempre le case alla speculazione",
+            "reasoning_en": "Keeps towns affordable for workers across generations.",
+            "reasoning_it": "Mantiene le città accessibili nel tempo.",
+            "impacts": {
+              "land": 35,
+              "scale": -15
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Auction them back to private builders fast",
+            "label_it": "Rivenderli subito a costruttori privati",
+            "reasoning_en": "Market redevelopment puts empty space to work quickest.",
+            "reasoning_it": "Il mercato rimette in moto gli spazi rapidamente.",
+            "impacts": {
+              "land": -35,
+              "coord": -20
+            }
+          }
+        ]
+      },
+      {
+        "id": "ue8",
+        "prompt_en": "Round 8 — Replace bank loans with zero-interest credit issued by city mutuals.",
+        "prompt_it": "Round 8 — Sostituire i prestiti bancari con credito a tasso zero di casse mutue cittadine.",
+        "context_en": "Proudhonian Bank of the People experiment.",
+        "context_it": "Esperimento della Banca del Popolo mutualistica.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Yes — end interest tribute on small makers",
+            "label_it": "Sì — eliminare la rendita degli interessi sui piccoli produttori",
+            "reasoning_en": "Artisans borrow at administrative cost only.",
+            "reasoning_it": "Chi lavora paga solo i costi reali di gestione.",
+            "impacts": {
+              "money": 35,
+              "scale": -25
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "No — positive interest filters out bad projects",
+            "label_it": "No — l’interesse filtra gli investimenti improduttivi",
+            "reasoning_en": "Free credit fuels runaway bubbles and waste.",
+            "reasoning_it": "Il credito gratuito gonfia bolle speculative.",
+            "impacts": {
+              "money": -35,
+              "coord": -15
+            }
+          }
+        ]
+      },
+      {
+        "id": "ue9",
+        "prompt_en": "Round 9 — Organize industry into state-guided vertical syndicates uniting labor & owners.",
+        "prompt_it": "Round 9 — Organizzare l’industria in sindacati verticali nazionali tra lavoro e impresa.",
+        "context_en": "National-syndicalist corporate model vs. free markets & co-ops.",
+        "context_it": "Modello corporativo nazional-sindacalista contro mercati e cooperative.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Try vertical national syndicates for cohesion",
+            "label_it": "Provare sindacati verticali per unità nazionale",
+            "reasoning_en": "Aligns sector growth with national duty.",
+            "reasoning_it": "Allinea i settori all’interesse nazionale.",
+            "impacts": {
+              "coord": 25,
+              "scale": 20,
+              "money": 5
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Prefer independent free guilds & open markets",
+            "label_it": "Meglio gilde libere autonome e scambi aperti",
+            "reasoning_en": "Avoids rigid state command over enterprises.",
+            "reasoning_it": "Evita il controllo rigido dello Stato sull’impresa.",
+            "impacts": {
+              "scale": -25,
+              "coord": -20
+            }
+          }
+        ]
+      },
+      {
+        "id": "ue10",
+        "prompt_en": "Round 10 — Issue a universal basic dividend funded purely by land rent & natural resources.",
+        "prompt_it": "Round 10 — Erogare un dividendo civico finanziato solo da rendita fondiaria e risorse naturali.",
+        "context_en": "Pairs Georgism with Alaska/Norway sovereign funds.",
+        "context_it": "Unisce georgismo e modello dividendo sulle risorse.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Yes — every resident owns an equal share of nature",
+            "label_it": "Sì — ogni residente possiede una quota uguale delle risorse",
+            "reasoning_en": "Simple, anti-bureaucratic floor with zero income tax.",
+            "reasoning_it": "Senza burocrazia e senza tassare i salari.",
+            "impacts": {
+              "land": 35,
+              "money": 15
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "Spend resource wealth strictly on shared infrastructure",
+            "label_it": "Investire tutto in infrastrutture e servizi condivisi",
+            "reasoning_en": "Public trains and clinics compound more than checks.",
+            "reasoning_it": "Servizi duraturi rendono più di piccoli assegni.",
+            "impacts": {
+              "coord": 20,
+              "land": 15
+            }
+          }
+        ]
+      },
+      {
+        "id": "ue11",
+        "prompt_en": "Round 11 — Run neighborhood logistics as open-source labor-hour timebanks.",
+        "prompt_it": "Round 11 — Gestire i servizi di quartiere con banche del tempo basate sulle ore di lavoro.",
+        "context_en": "Non-monetary reciprocity & mutualism.",
+        "context_it": "Reciprocità diretta fuori dalla moneta ufficiale.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Yes — one hour of care equals one hour of repair",
+            "label_it": "Sì — un’ora di cura vale un’ora di lavoro tecnico",
+            "reasoning_en": "Values neglected care work equally.",
+            "reasoning_it": "Dà pari valore ai lavori di cura trascurati.",
+            "impacts": {
+              "money": 30,
+              "scale": -30,
+              "coord": 20
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "No — skill differences need flexible price signals",
+            "label_it": "No — competenze diverse richiedono prezzi flessibili",
+            "reasoning_en": "Flat hour trades starve rare difficult skills.",
+            "reasoning_it": "Paga uguale scoraggia le competenze più complesse.",
+            "impacts": {
+              "coord": -30,
+              "money": -20
+            }
+          }
+        ]
+      },
+      {
+        "id": "ue12",
+        "prompt_en": "Round 12 — Keep competing private currencies legal alongside local mutual scrips.",
+        "prompt_it": "Round 12 — Legalizzare sia monete private competitive sia crediti mutualistici locali.",
+        "context_en": "Hayek meets Proudhon — full monetary denationalization.",
+        "context_it": "Denazionalizzazione monetaria completa.",
+        "choices": [
+          {
+            "id": "A",
+            "label_en": "Yes — end the central currency monopoly altogether",
+            "label_it": "Sì — superare il monopolio monetario centrale",
+            "reasoning_en": "Let honest communities pick what preserves real trust.",
+            "reasoning_it": "Permette di scegliere gli strumenti più affidabili.",
+            "impacts": {
+              "money": 30,
+              "coord": -25
+            }
+          },
+          {
+            "id": "B",
+            "label_en": "No — one public legal tender prevents chaos",
+            "label_it": "No — serve un’unica moneta pubblica stabile",
+            "reasoning_en": "Unified money simplifies taxes, contracts, and solidarity.",
+            "reasoning_it": "Semplifica contratti, conti e solidarietà nazionale.",
+            "impacts": {
+              "money": -25,
+              "coord": 25
             }
           }
         ]

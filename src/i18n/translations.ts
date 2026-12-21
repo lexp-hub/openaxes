@@ -166,7 +166,7 @@ export const UI_COPY: Record<
         },
         {
           q: 'How long does each mode take?',
-          a: 'Bodhi takes 3, 4 minutes. It has 18 nodes. Irminsul is around 6, 8 minutes with 30 nodes. Yggdrasil, with 48 nodes, takes about 12 minutes.',
+          a: 'Bodhi takes 5–6 minutes with 30 nodes. Irminsul takes around 12–15 minutes with 72 nodes. Yggdrasil is the full 135-node deep diagnostic (~25 minutes).',
         },
         {
           q: 'What is a revision graft?',
@@ -294,7 +294,7 @@ export const UI_COPY: Record<
         },
         {
           q: 'Quanto tempo richiede ogni modalità?',
-          a: 'Bodhi takes 3, 4 minutes. It\'s got 18 nodes. Irminsul needs 6, 8 minutes with 30 nodes. Yggdrasil is the longest at 12 minutes and 48 nodes.',
+          a: 'Bodhi richiede 5–6 minuti con 30 nodi. Irminsul circa 12–15 minuti con 72 nodi. Yggdrasil è la diagnosi completa da 135 nodi (circa 25 minuti).',
         },
         {
           q: 'Cos’è un innesto di revisione?',
@@ -420,22 +420,42 @@ export const RECAL_IT: Record<string, string> = {
     'Giustizia si sposta verso Deterrenza Retributiva. La retorica riparativa ammette la detenzione preventiva a tempo indeterminato.',
   GRAFT_CUL_SOV_05:
     'La tutela culturale richiede a volte l\'assimilazione imposta dallo Stato. Sovranità si sposta verso Autorità Centralizzata.',
+  GRAFT_CORP_SOV_06:
+    'Sovranità si ricalibra verso Autorità Centralizzata quando i sindacati verticali sostituiscono lo sciopero autonomo con tribunali statali del lavoro.',
+  GRAFT_PARTY_CUL_07:
+    'Cultura si sposta verso Tradizione Ereditata e Sovranità verso il centro quando le camere organiche corporative sostituiscono il pluralismo dei partiti.',
+  GRAFT_MUT_ECON_08:
+    'Economia si affina verso la reciprocità mista quando il possesso per uso diretto poggia su consigli arbitrali di quartiere.',
+  GRAFT_GEO_TAX_09:
+    'Giustizia si avvicina alla Riparazione Riparativa quando la rendita fondiaria georgista finanzia un dividendo civico incondizionato.',
+  GRAFT_GESELL_SOV_10:
+    'Aumenta il dubbio su Economia quando la moneta a deprezzamento programmato viene imposta fuori da comunità locali volontarie.',
+  GRAFT_ECOCOM_PROG_11:
+    'Progresso si sposta verso Principio di Precauzione quando i tetti ecologici ai consumi di lusso superano la libera scelta individuale.',
+  GRAFT_ECOMOD_SOV_12:
+    'Sovranità si sposta leggermente verso il centro quando l\'ecomodernismo nucleare ad alta densità richiede grandi infrastrutture centralizzate.',
+  GRAFT_EXC_JUS_13:
+    'Giustizia si ricalibra nettamente verso Deterrenza Retributiva quando lo stato d\'eccezione esecutivo scavalca il controllo giudiziario.',
+  GRAFT_EXIT_SOV_14:
+    'Rafforza l\'Autonomia Distribuita quando il diritto incondizionato di uscita fonda la legittimità politica.',
+  GRAFT_EGO_CUL_15:
+    'Cultura si sposta verso Pluralismo Emancipatorio quando libere unioni volontarie di individui sostituiscono doveri morali astratti.',
 };
 
 export const MODE_IT: Record<TestMode, { description: string; epistemicTarget: string }> = {
   bodhi: {
     description:
-      'Albero mirato con 18 nodi, mappa i tuoi assiomi di base, verifica subito le tensioni principali.',
+      'Albero mirato da 30 nodi: mappa i tuoi assiomi di base e verifica subito le tensioni principali.',
     epistemicTarget: 'Radici fondamentali e primi innesti',
   },
   irminsul: {
     description:
-      'Esplorazione bilanciata da 30 nodi, che segue le premesse scelte lungo rami tematici più profondi.',
+      'Esplorazione bilanciata da 72 nodi che segue le premesse scelte lungo rami tematici approfonditi.',
     epistemicTarget: 'Rami tematici e coerenza',
   },
   yggdrasil: {
     description:
-      'Completa diagnosi da 48 nodi. Casi limite di terzo livello e innesti retroattivi sono continui.',
+      'Diagnosi completa da 135 nodi con casi limite di terzo livello e innesti retroattivi continui.',
     epistemicTarget: 'Chioma completa e innesti profondi',
   },
 };

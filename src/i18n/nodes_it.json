@@ -886,5 +886,1603 @@
         "reasoning": "Curare strade sicure tramite mediatori comunali non punitivi invece di verbali."
       }
     }
+  },
+  "EX_T2_051": {
+    "prompt": "Imprenditori e lavoratori andrebbero uniti in sindacati verticali per superare il conflitto di classe?",
+    "epistemic_context": "Distingue il sindacalismo nazionale/corporativo dalla lotta di classe e dal libero mercato del lavoro.",
+    "choices": {
+      "A": {
+        "label": "Sì, sindacati verticali riconosciuti dallo Stato",
+        "reasoning": "Lavoro e capitale devono convergere verso un’unica economia nazionale."
+      },
+      "B": {
+        "label": "Sindacati autonomi dei soli lavoratori",
+        "reasoning": "I consigli misti diluiscono la tutela reale dei lavoratori."
+      },
+      "C": {
+        "label": "Codeterminazione paritetica (50/50)",
+        "reasoning": "Rappresentanza equilibrata tra impresa e lavoro nei consigli."
+      },
+      "D": {
+        "label": "Contratti individuali volontari",
+        "reasoning": "I cartelli collettivi frenano mobilità, salari e dinamismo."
+      }
+    }
+  },
+  "EX_T2_052": {
+    "prompt": "Il parlamento dovrebbe rappresentare partiti territoriali o categorie produttive e gilde?",
+    "epistemic_context": "Contrappone corporativismo organico e rappresentanza sindacale alla democrazia partitica.",
+    "choices": {
+      "A": {
+        "label": "Camere organiche di professioni e sindacati",
+        "reasoning": "Si rappresenta meglio ciò che si conosce tramite il proprio lavoro."
+      },
+      "B": {
+        "label": "Consigli federati di lavoro e comune",
+        "reasoning": "Delegati diretti superano i partiti senza controllo statale."
+      },
+      "C": {
+        "label": "Parlamento multipartitico competitivo",
+        "reasoning": "Le scelte politiche vanno oltre il singolo mestiere."
+      },
+      "D": {
+        "label": "Senato tecnico + voto locale",
+        "reasoning": "Separare competenza tecnica e consenso territoriale."
+      }
+    }
+  },
+  "EX_T2_053": {
+    "prompt": "Una nazione è soprattutto un patto civico di leggi o una comunità storica organica?",
+    "epistemic_context": "Snodo tra repubblicanesimo civico, organicismo tradizionale/nazional-sindacalista e anti-organicismo.",
+    "choices": {
+      "A": {
+        "label": "Una comunità storica, spirituale e organica",
+        "reasoning": "Destino comune e dovere precedono il contratto individuale astratto."
+      },
+      "B": {
+        "label": "Una nazione civica fondata sulla Costituzione",
+        "reasoning": "Chi rispetta leggi e diritti comuni appartiene alla stessa comunità."
+      },
+      "C": {
+        "label": "Una federazione di comunità locali",
+        "reasoning": "L’identità nasce nei quartieri e nelle regioni concrete."
+      },
+      "D": {
+        "label": "Una rete fluida priva di essenza organica",
+        "reasoning": "Le essenze collettive sono finzioni: conta la libera unione."
+      }
+    }
+  },
+  "EX_T2_054": {
+    "prompt": "Conviene limitare la dimensione delle imprese favorendo botteghe familiari e artigiane?",
+    "epistemic_context": "Premessa centrale del distributismo contro la concentrazione privata e statale.",
+    "choices": {
+      "A": {
+        "label": "Sì — proprietà diffusa sopra la grande scala",
+        "reasoning": "Chi possiede i propri mezzi non è ricattabile da monopoli o Stato."
+      },
+      "B": {
+        "label": "Antitrust mirato solo sui monopoli reali",
+        "reasoning": "Difende la concorrenza senza penalizzare imprese efficienti."
+      },
+      "C": {
+        "label": "Mantenere le grandi fabbriche ma in cooperativa",
+        "reasoning": "Tenere i vantaggi di scala condividendo proprietà e decisioni."
+      },
+      "D": {
+        "label": "Lasciare al mercato globale la scala ottimale",
+        "reasoning": "I tetti dimensionali alzano i prezzi e frenano la ricerca."
+      }
+    }
+  },
+  "EX_T2_055": {
+    "prompt": "Le gilde artigiane locali dovrebbero stabilire standard di qualità, apprendistati e prezzi equi?",
+    "epistemic_context": "Distingue socialismo di gilda e distributismo dalla deregolamentazione liberista.",
+    "choices": {
+      "A": {
+        "label": "Sì, gilde democratiche dei mestieri",
+        "reasoning": "Standard condivisi difendono qualità del lavoro e dignità."
+      },
+      "B": {
+        "label": "Solo per mestieri strategici e servizi pubblici",
+        "reasoning": "Unisce garanzie professionali e servizi flessibili."
+      },
+      "C": {
+        "label": "Sostituire le licenze con reputazione aperta",
+        "reasoning": "Le corporazioni chiuse rischiano di bloccare chi entra nel mercato."
+      },
+      "D": {
+        "label": "Licenze e minimi fissati dallo Stato",
+        "reasoning": "Regole nazionali uniformi evitano disparità locali."
+      }
+    }
+  },
+  "EX_T2_056": {
+    "prompt": "Il diritto di successione dovrebbe frazionare i grandi patrimoni in piccole quote diffuse?",
+    "epistemic_context": "Esplora la politica successoria distributista e social-liberale contro il lascito illimitato.",
+    "choices": {
+      "A": {
+        "label": "Frazionare i grandi patrimoni tra molti piccoli proprietari",
+        "reasoning": "Mantiene la proprietà diffusa di generazione in generazione."
+      },
+      "B": {
+        "label": "Imposta progressiva per un fondo giovani universale",
+        "reasoning": "Offre a ogni giovane un capitale iniziale per studio o impresa."
+      },
+      "C": {
+        "label": "Esentare casa e terreni familiari, tassare la finanza",
+        "reasoning": "Tutela le famiglie radicate frenando la rendita dinastica."
+      },
+      "D": {
+        "label": "Zero tasse di successione per continuità familiare",
+        "reasoning": "I beni già tassati spettano integralmente agli eredi."
+      }
+    }
+  },
+  "EX_T2_057": {
+    "prompt": "La proprietà di terre e laboratori dovrebbe basarsi sull’uso diretto anziché su titoli assenteisti?",
+    "epistemic_context": "Premessa distintiva del mutualismo (Proudhon, Tucker) contro la rendita passiva.",
+    "choices": {
+      "A": {
+        "label": "Sì — solo possesso legato all’uso diretto",
+        "reasoning": "Togliere la rendita assenteista libera il lavoro vero."
+      },
+      "B": {
+        "label": "Mantenere il titolo ma tassare la rendita fondiaria",
+        "reasoning": "Il georgismo colpisce la rendita senza espropri diretti."
+      },
+      "C": {
+        "label": "Pieni beni comuni senza lotti privati",
+        "reasoning": "La terra è di tutti e va gestita in comune."
+      },
+      "D": {
+        "label": "Proprietà privata piena inclusa la locazione",
+        "reasoning": "Gli affitti offrono flessibilità e incentivano nuove case."
+      }
+    }
+  },
+  "EX_T2_058": {
+    "prompt": "L’interesse sul denaro andrebbe sostituito da moneta a scadenza o credito mutualistico al costo?",
+    "epistemic_context": "Distingue la Freiwirtschaft di Silvio Gesell e il credito mutualistico dalla moneta ortodossa.",
+    "choices": {
+      "A": {
+        "label": "Moneta circolante a leggero deprezzamento (Gesell)",
+        "reasoning": "La moneta deve circolare come un servizio, senza ristagnare."
+      },
+      "B": {
+        "label": "Banche mutualistiche libere al solo costo",
+        "reasoning": "Il credito reciproco elimina il monopolio bancario sull’interesse."
+      },
+      "C": {
+        "label": "Banca centrale pubblica per il credito sociale",
+        "reasoning": "Il credito pubblico finanzia casa, welfare e transizione."
+      },
+      "D": {
+        "label": "Moneta solida e tassi liberi di mercato",
+        "reasoning": "L’interesse segnala il risparmio reale disponibile."
+      }
+    }
+  },
+  "EX_T2_059": {
+    "prompt": "I prezzi dovrebbero tendere al costo reale del lavoro o alla domanda soggettiva di mercato?",
+    "epistemic_context": "Distingue il mutualismo classico dal marginalismo austriaco e neoclassico.",
+    "choices": {
+      "A": {
+        "label": "Verso il costo del lavoro tramite scambio libero",
+        "reasoning": "Tolti i monopoli legali spariscono i profitti parassitari."
+      },
+      "B": {
+        "label": "Distribuzione diretta secondo i bisogni, senza prezzi",
+        "reasoning": "I beni essenziali vanno garantiti fuori dal mercato."
+      },
+      "C": {
+        "label": "Prezzi soggettivi liberi in concorrenza aperta",
+        "reasoning": "Solo la domanda libera rivela il valore reale delle risorse."
+      }
+    }
+  },
+  "EX_T2_060": {
+    "prompt": "La politica ideologica di massa è alienante e va sostituita da gruppi informali e autonomia quotidiana?",
+    "epistemic_context": "Coglie la critica situazionista e post-left allo spettacolo, ai partiti e al moralismo.",
+    "choices": {
+      "A": {
+        "label": "Sì — abbandonare i dogmi e agire per affinità",
+        "reasoning": "Le strutture rigide trasformano le persone in ingranaggi."
+      },
+      "B": {
+        "label": "Unire autonomia quotidiana e sindacati orizzontali",
+        "reasoning": "Per incidere serve comunque coordinamento duraturo."
+      },
+      "C": {
+        "label": "I partiti di massa restano indispensabili",
+        "reasoning": "Solo organizzazioni stabili reggono su scala nazionale."
+      }
+    }
+  },
+  "EX_T2_061": {
+    "prompt": "L’individuo dovrebbe rifiutare doveri sacri astratti (Stato, Nazione, Dovere) per la libera unione?",
+    "epistemic_context": "Esplora l’egoismo di Max Stirner contro dovere civico e altruismo obbligatorio.",
+    "choices": {
+      "A": {
+        "label": "Sì — solo libere unioni tra individui sovrani",
+        "reasoning": "La cooperazione regge se libera, non imposta da sensi di colpa."
+      },
+      "B": {
+        "label": "Cura reciproca volontaria senza Stato coercitivo",
+        "reasoning": "La solidarietà è parte autentica della natura umana."
+      },
+      "C": {
+        "label": "Il dovere civico sostiene diritti e fiducia",
+        "reasoning": "Senza obblighi condivisi la società si sgretola."
+      }
+    }
+  },
+  "EX_T2_062": {
+    "prompt": "L’obiettivo dovrebbe essere superare il lavoro salariato o nobilitare il lavoro produttivo?",
+    "epistemic_context": "Distingue il post-work/anti-lavoro da sindacalismo, distributismo e produttivismo.",
+    "choices": {
+      "A": {
+        "label": "Ridurre drasticamente il lavoro con automazione e comuni",
+        "reasoning": "La creatività fiorisce fuori dal lavoro obbligatorio."
+      },
+      "B": {
+        "label": "Rallentare i ritmi e riscoprire il lavoro conviviale",
+        "reasoning": "Il lavoro artigianale a misura d’uomo dà senso e autonomia."
+      },
+      "C": {
+        "label": "Valorizzare il lavoro produttivo come virtù civica",
+        "reasoning": "Chi produce valore concreto sostiene l’intera comunità."
+      }
+    }
+  },
+  "EX_T2_063": {
+    "prompt": "Il capitalismo è intrinsecamente incompatibile con il rispetto dei limiti ecologici?",
+    "epistemic_context": "Distingue l’eco-comunismo della decrescita (Saito) da mercati verdi ed ecomodernismo.",
+    "choices": {
+      "A": {
+        "label": "Sì — sostituire il profitto con eco-comuni",
+        "reasoning": "L’accumulazione infinita consuma ecosistemi finiti."
+      },
+      "B": {
+        "label": "No — tecnologia pulita e nucleare disaccoppiano la crescita",
+        "reasoning": "L’innovazione può aumentare il benessere riducendo le emissioni."
+      },
+      "C": {
+        "label": "Riformare i mercati con limiti CO₂ e riuso",
+        "reasoning": "Regole chiare orientano le imprese verso la sostenibilità."
+      }
+    }
+  },
+  "EX_T2_064": {
+    "prompt": "La tutela ambientale deve passare da piani statali centrali o da consigli bioregionali locali?",
+    "epistemic_context": "Distingue pianificazione climatica centrale ed ecologia sociale municipalista.",
+    "choices": {
+      "A": {
+        "label": "Assemblee bioregionali sui bacini naturali",
+        "reasoning": "Chi vive sul territorio ne tutela meglio l’equilibrio."
+      },
+      "B": {
+        "label": "Agenzie climatiche nazionali e globali vincolanti",
+        "reasoning": "Atmosfera e oceani richiedono trattati unici vincolanti."
+      },
+      "C": {
+        "label": "Diritti di proprietà e risarcimento dei danni",
+        "reasoning": "Chi subisce inquinamento ottiene giustizia diretta."
+      }
+    }
+  },
+  "EX_T2_065": {
+    "prompt": "Gli Stati europei dovrebbero cedere parte della sovranità a una Repubblica Federale Europea?",
+    "epistemic_context": "Distingue federalismo europeo (Spinelli) da confederazione di Stati nazionali.",
+    "choices": {
+      "A": {
+        "label": "Sì — costituzione e parlamento federale sovrano",
+        "reasoning": "Una federazione supera i nazionalismi e dà peso nel mondo."
+      },
+      "B": {
+        "label": "Confederazione leggera con veti nazionali",
+        "reasoning": "Cooperare mantenendo il controllo nei parlamenti nazionali."
+      },
+      "C": {
+        "label": "Superare i blocchi verso comuni federati",
+        "reasoning": "La democrazia reale vive in piccole comunità federate."
+      }
+    }
+  },
+  "EX_T2_066": {
+    "prompt": "Il conflitto civico e il dinamismo d’impresa sono più sani del paternalismo protettivo?",
+    "epistemic_context": "Coglie il liberalismo radicale di Piero Gobetti contro il paternalismo statale.",
+    "choices": {
+      "A": {
+        "label": "Sì — il conflitto libero forgia cittadini autonomi",
+        "reasoning": "Assistenzialismo e monopoli spengono il coraggio civico."
+      },
+      "B": {
+        "label": "Unire iniziativa libera e solida rete sociale",
+        "reasoning": "La sicurezza di base permette di rischiare e innovare."
+      },
+      "C": {
+        "label": "Armonia stabile e tutela contano di più",
+        "reasoning": "Lo scontro continuo logora la fiducia sociale."
+      }
+    }
+  },
+  "EX_T2_067": {
+    "prompt": "Il pareggio di bilancio costituzionale dovrebbe vincolare i governi anche in rallentamento?",
+    "epistemic_context": "Distingue liberal-conservatorismo (Einaudi) e ordoliberalismo dal keynesismo.",
+    "choices": {
+      "A": {
+        "label": "Sì — limiti rigidi al debito tutelano le nuove generazioni",
+        "reasoning": "Il debito facile alimenta inflazione e spesa clientelare."
+      },
+      "B": {
+        "label": "Flessibilità vincolata solo per investimenti produttivi",
+        "reasoning": "Debito solo per infrastrutture durature, spesa corrente in pari."
+      },
+      "C": {
+        "label": "Deficit attivo anticiclico per sostenere l’occupazione",
+        "reasoning": "Tagliare in recessione aggrava crisi e disoccupazione."
+      }
+    }
+  },
+  "EX_T2_068": {
+    "prompt": "La libertà è solo assenza di divieti oppure anche accesso ai mezzi materiali per realizzarsi?",
+    "epistemic_context": "Divario tra liberalismo classico e social-liberalismo (Hobhouse, Rawls, Sen).",
+    "choices": {
+      "A": {
+        "label": "Capacità reali: sanità, istruzione e casa garantite",
+        "reasoning": "I diritti formali restano vuoti senza mezzi concreti."
+      },
+      "B": {
+        "label": "Ibrido: libertà negativa più rete minima",
+        "reasoning": "Evita la miseria senza espandere troppo lo Stato."
+      },
+      "C": {
+        "label": "Solo libertà negativa dalla coercizione",
+        "reasoning": "I diritti positivi finiscono per imporre obblighi ad altri."
+      }
+    }
+  },
+  "EX_T2_069": {
+    "prompt": "I sindacati dovrebbero restare rigorosamente indipendenti da partiti e Stato?",
+    "epistemic_context": "Distingue sindacalismo autonomo da cinghie di trasmissione partitiche o statali.",
+    "choices": {
+      "A": {
+        "label": "Sì — solo sindacati autonomi di base",
+        "reasoning": "I partiti trasformano le lotte in compromessi elettorali."
+      },
+      "B": {
+        "label": "Integrare i sindacati nell’ordine statale nazionale",
+        "reasoning": "Il riconoscimento pubblico garantisce stabilità contrattuale."
+      },
+      "C": {
+        "label": "Collaborare con partiti riformisti in parlamento",
+        "reasoning": "Le conquiste sindacali durano se diventano leggi."
+      }
+    }
+  },
+  "EX_T2_070": {
+    "prompt": "Conviene proteggere le filiere interne con dazi strategici contro gli shock globali?",
+    "epistemic_context": "Contrappone sovranismo economico e libero scambio globale.",
+    "choices": {
+      "A": {
+        "label": "Dazi protettivi forti e filiere interne",
+        "reasoning": "La sicurezza produttiva vale più di prezzi leggermente minori."
+      },
+      "B": {
+        "label": "Solo adeguamenti ambientali e sociali alla frontiera",
+        "reasoning": "Scambio aperto senza premiare inquinamento o sfruttamento."
+      },
+      "C": {
+        "label": "Zero dazi e libero scambio aperto",
+        "reasoning": "Il libero scambio aumenta il potere d’acquisto di tutti."
+      }
+    }
+  },
+  "EX_T2_071": {
+    "prompt": "I cittadini dovrebbero poter delegare il voto per singolo tema e revocare la delega in ogni momento?",
+    "epistemic_context": "Esplora la democrazia liquida rispetto a mandati fissi e sorteggio.",
+    "choices": {
+      "A": {
+        "label": "Sì — delega liquida revocabile",
+        "reasoning": "Unisce competenza tematica e controllo diretto immediato."
+      },
+      "B": {
+        "label": "Meglio assemblee fisiche di quartiere",
+        "reasoning": "Il dialogo dal vivo crea comprensione che il clic non dà."
+      },
+      "C": {
+        "label": "Mandati parlamentari fissi per stabilità",
+        "reasoning": "Troppi voti continui impediscono scelte di lungo periodo."
+      }
+    }
+  },
+  "EX_T2_072": {
+    "prompt": "In emergenze estreme l’esecutivo può sospendere temporaneamente il controllo giudiziario?",
+    "epistemic_context": "Esplora il decisionismo (Schmitt) contro la separazione dei poteri (Montesquieu).",
+    "choices": {
+      "A": {
+        "label": "Sì — lo stato d’eccezione salva la continuità",
+        "reasoning": "Le regole valgono se prima si garantisce la sopravvivenza comune."
+      },
+      "B": {
+        "label": "Solo con scadenza automatica e supermaggioranza",
+        "reasoning": "Limita la flessibilità dentro argini legali rigidi."
+      },
+      "C": {
+        "label": "Mai — corti e consigli restano intoccabili",
+        "reasoning": "Molti abusi storici iniziano con emergenze temporanee."
+      }
+    }
+  },
+  "EX_T2_073": {
+    "prompt": "Lo spazio pubblico deve restare strettamente laico o riconoscere l’eredità religiosa storica?",
+    "epistemic_context": "Distingue laicità rigorosa, pluralismo aperto e continuità tradizionale.",
+    "choices": {
+      "A": {
+        "label": "Laicità netta e separazione totale",
+        "reasoning": "La neutralità tutela credenti e non credenti allo stesso modo."
+      },
+      "B": {
+        "label": "Pluralismo aperto a ogni espressione di fede",
+        "reasoning": "La libertà di coscienza vive anche nello spazio pubblico."
+      },
+      "C": {
+        "label": "Onorare la tradizione religiosa come radice comune",
+        "reasoning": "I simboli ereditati rafforzano memoria e coesione civica."
+      }
+    }
+  },
+  "EX_T2_074": {
+    "prompt": "Gli adulti consenzienti devono essere liberi da tutele morali dello Stato su scelte private e parola?",
+    "epistemic_context": "Verifica la posizione sul liberismo civile sia a destra sia a sinistra.",
+    "choices": {
+      "A": {
+        "label": "Sì — limitare solo il danno diretto verso terzi",
+        "reasoning": "L’autodeterminazione è la base della dignità personale."
+      },
+      "B": {
+        "label": "Orientare tramite educazione e sanità pubblica",
+        "reasoning": "Informare e prevenire senza criminalizzare."
+      },
+      "C": {
+        "label": "La legge deve promuovere virtù civiche e familiari",
+        "reasoning": "Il degrado privato indebolisce anche il tessuto comune."
+      }
+    }
+  },
+  "EX_T2_075": {
+    "prompt": "Software, farmaci e ricerca scientifica dovrebbero essere aperti senza monopoli di brevetto?",
+    "epistemic_context": "Mette a confronto conoscenza comune e incentivi proprietari.",
+    "choices": {
+      "A": {
+        "label": "Abolire gran parte dei brevetti come monopoli artificiali",
+        "reasoning": "Le idee non sono scarse e non vanno recintate."
+      },
+      "B": {
+        "label": "Premi pubblici al posto di esclusive lunghe",
+        "reasoning": "Premiare la scoperta aprendo subito l’accesso a tutti."
+      },
+      "C": {
+        "label": "Brevetti forti premiano chi rischia capitale",
+        "reasoning": "Senza tutela economica calano gli investimenti ad alto rischio."
+      }
+    }
+  },
+  "EX_T2_076": {
+    "prompt": "La società dovrebbe favorire longevità estrema e potenziamento genetico se dimostrati sicuri?",
+    "epistemic_context": "Distingue accelerazione transumanista e prudenza bioconservatrice o conviviale.",
+    "choices": {
+      "A": {
+        "label": "Sì — estendere salute e capacità umane",
+        "reasoning": "Battere invecchiamento e malattie prolunga la missione medica."
+      },
+      "B": {
+        "label": "Solo cure per malattie, divieto di potenziamento",
+        "reasoning": "Curare senza creare nuove caste biologiche."
+      },
+      "C": {
+        "label": "Fermare l’editing ereditario per rispettare i limiti umani",
+        "reasoning": "Trattare la natura umana come ingegneria mina la dignità."
+      }
+    }
+  },
+  "EX_T2_077": {
+    "prompt": "Fiumi, foreste ed ecosistemi dovrebbero avere personalità giuridica propria in tribunale?",
+    "epistemic_context": "Distingue diritti della natura e gestione antropocentrica delle risorse.",
+    "choices": {
+      "A": {
+        "label": "Sì — diritti giuridici vincolanti della natura",
+        "reasoning": "Gli ecosistemi meritano tutela pari alle persone giuridiche."
+      },
+      "B": {
+        "label": "Leggi di tutela pubblica senza personalità giuridica",
+        "reasoning": "Tutelare l’ambiente mantenendo chiara responsabilità umana."
+      },
+      "C": {
+        "label": "No — il diritto tutela solo esseri umani",
+        "reasoning": "Troppi ricorsi ambientali bloccano opere e sviluppo."
+      }
+    }
+  },
+  "EX_T2_078": {
+    "prompt": "L’energia nucleare è essenziale contro le emissioni o un rischio centralizzato da evitare?",
+    "epistemic_context": "Spaccatura interna all’ecologismo tra ecomodernismo e localismo rinnovabile.",
+    "choices": {
+      "A": {
+        "label": "Essenziale per energia pulita e continua",
+        "reasoning": "Garantisce continuità elettrica con minimo uso di suolo."
+      },
+      "B": {
+        "label": "Solo rinnovabili e microreti locali",
+        "reasoning": "Le microreti locali distribuiscono potere e sicurezza."
+      },
+      "C": {
+        "label": "Usare tutte le fonti accessibili nella transizione",
+        "reasoning": "Chiusure brusche colpiscono famiglie e manifattura."
+      }
+    }
+  },
+  "EX_T2_079": {
+    "prompt": "La natura umana è soprattutto cooperativa se cala la scarsità o incline al conflitto senza freni?",
+    "epistemic_context": "Ottimismo antropologico (Kropotkin, Rousseau) contro pessimismo realista (Hobbes, Pareto).",
+    "choices": {
+      "A": {
+        "label": "Prevalentemente cooperativa se cala la paura",
+        "reasoning": "La solidarietà emerge quando diminuisce il bisogno estremo."
+      },
+      "B": {
+        "label": "Mista — incentivare il bene con argini prudenti",
+        "reasoning": "Istituzioni equilibrate premiano comportamenti leali."
+      },
+      "C": {
+        "label": "Incline al potere — serve ordine saldo",
+        "reasoning": "L’ingenuità apre la strada a soprusi e disordine."
+      }
+    }
+  },
+  "EX_T2_080": {
+    "prompt": "Le frodi finanziarie sistemiche andrebbero punite più duramente dei reati predatori minori?",
+    "epistemic_context": "Misura il peso del danno collettivo rispetto alla simmetria formale.",
+    "choices": {
+      "A": {
+        "label": "Sì — il danno sistemico colpisce migliaia di persone",
+        "reasoning": "Chi abusa di potere fiduciario causa danni molto più ampi."
+      },
+      "B": {
+        "label": "Puntare su pieno risarcimento e interdizione",
+        "reasoning": "Riparare le vittime conta più della reclusione lunga."
+      },
+      "C": {
+        "label": "Stessa misura rigorosa secondo il danno materiale",
+        "reasoning": "La legge giudica il fatto senza distinzioni sociali."
+      }
+    }
+  },
+  "EX_T3_081": {
+    "prompt": "Se un sindacato nazionale fissa i salari di settore, lo sciopero dovrebbe restare legale fuori dal suo arbitrato?",
+    "epistemic_context": "Distingue il corporativismo autoritario dalla concertazione sociale pluralista.",
+    "choices": {
+      "A": {
+        "label": "No — il tribunale del lavoro sostituisce lo sciopero",
+        "reasoning": "Gli scioperi danneggiano l’interesse produttivo unitario."
+      },
+      "B": {
+        "label": "Sciopero ammesso dopo tentativo di mediazione",
+        "reasoning": "Concilia continuità produttiva e tutela ultima del lavoro."
+      },
+      "C": {
+        "label": "Lo sciopero è un diritto incondizionato",
+        "reasoning": "Senza diritto di sciopero la rappresentanza resta formale."
+      }
+    }
+  },
+  "EX_T3_082": {
+    "prompt": "I sindacati federati dovrebbero arrivare a sostituire interamente i ministeri statali?",
+    "epistemic_context": "Distingue l’anarco-sindacalismo puro dal sindacalismo riformista.",
+    "choices": {
+      "A": {
+        "label": "Sì — federazione produttiva senza Stato",
+        "reasoning": "Chi produce sa coordinare le filiere meglio della burocrazia."
+      },
+      "B": {
+        "label": "Tenere corti e diritti fuori dai sindacati",
+        "reasoning": "Anche chi non lavora in fabbrica merita piena voce civica."
+      },
+      "C": {
+        "label": "Tenere i sindacati solo consultivi nel mercato",
+        "reasoning": "Le leggi spettano ai cittadini eletti, non ai settori."
+      }
+    }
+  },
+  "EX_T3_083": {
+    "prompt": "Conviene superare i partiti politici facendo decidere solo comuni, famiglie e sindacati?",
+    "epistemic_context": "Snodo chiave tra democrazia organica/corporativa e pluralismo partitico.",
+    "choices": {
+      "A": {
+        "label": "Sì — sostituire i partiti con corpi organici",
+        "reasoning": "I partiti spaccano la comunità in fazioni permanenti."
+      },
+      "B": {
+        "label": "Affiancare assemblee civiche e partiti liberi",
+        "reasoning": "Riduce il peso partitico senza vietare il dissenso."
+      },
+      "C": {
+        "label": "Vietare i partiti apre sempre all’autoritarismo",
+        "reasoning": "La concorrenza politica garantisce il ricambio pacifico."
+      }
+    }
+  },
+  "EX_T3_084": {
+    "prompt": "I delegati dei consigli federati devono avere mandato imperativo e revoca immediata?",
+    "epistemic_context": "Democrazia consiliare diretta contro mandato rappresentativo libero.",
+    "choices": {
+      "A": {
+        "label": "Sì — mandato vincolato e revoca istantanea",
+        "reasoning": "Il delegato esegue la decisione dell’assemblea, non comanda."
+      },
+      "B": {
+        "label": "Libera coscienza tra un’elezione e l’altra",
+        "reasoning": "Per negoziare compromessi serve libertà di scelta."
+      },
+      "C": {
+        "label": "Revoca solo con soglia elevata di firme",
+        "reasoning": "Frena tradimenti senza paralizzare l’azione quotidiana."
+      }
+    }
+  },
+  "EX_T3_085": {
+    "prompt": "L’economia dovrebbe subordinarsi a coesione nazionale e valori spirituali anziché al profitto?",
+    "epistemic_context": "Distingue il produttivismo etico-nazionale dal liberalismo commerciale.",
+    "choices": {
+      "A": {
+        "label": "Sì — comunità e dovere sopra la finanza",
+        "reasoning": "La ricchezza è uno strumento della comunità, non il fine."
+      },
+      "B": {
+        "label": "Subordinare la finanza a ecologia e cura",
+        "reasoning": "Limiti naturali e bisogni umani contano più del profitto."
+      },
+      "C": {
+        "label": "Tenere i mercati liberi da comandi ideologici",
+        "reasoning": "Prezzi neutrali allocano meglio di qualunque missione statale."
+      }
+    }
+  },
+  "EX_T3_086": {
+    "prompt": "Se una norma tradizionale entra in attrito con la libertà individuale di reinventarsi, chi prevale?",
+    "epistemic_context": "Distingue pluralismo individuale anti-organico e tutela della tradizione.",
+    "choices": {
+      "A": {
+        "label": "Sempre l’autodeterminazione individuale",
+        "reasoning": "Nessuno è obbligato a seguire copioni non scelti."
+      },
+      "B": {
+        "label": "Rispettare la tradizione garantendo diritto d’uscita",
+        "reasoning": "La comunità custodisce norme, il singolo può andarsene."
+      },
+      "C": {
+        "label": "Preservare le norme comuni per la fiducia sociale",
+        "reasoning": "La frammentazione continua indebolisce il legame comune."
+      }
+    }
+  },
+  "EX_T3_087": {
+    "prompt": "L’urbanistica dovrebbe favorire quartieri misti con botteghe di proprietà dei residenti?",
+    "epistemic_context": "Collega urbanistica distributista e sostenibilità locale.",
+    "choices": {
+      "A": {
+        "label": "Sì — quartieri vivi a misura d’uomo",
+        "reasoning": "Spazi vicini e proprietà diffusa rafforzano la comunità."
+      },
+      "B": {
+        "label": "Togliere i vincoli e lasciare costruire liberamente",
+        "reasoning": "Piu offerta libera riduce subito i prezzi delle case."
+      },
+      "C": {
+        "label": "Edilizia pubblica densa lungo i trasporti rapidi",
+        "reasoning": "La pianificazione pubblica garantisce case accessibili."
+      }
+    }
+  },
+  "EX_T3_088": {
+    "prompt": "Le aziende agricole familiari e cooperative meritano priorità sull’agroindustria intensiva?",
+    "epistemic_context": "Esplora sovranità alimentare e distributismo rurale.",
+    "choices": {
+      "A": {
+        "label": "Sì — tutelare famiglie rurali e fertilità del suolo",
+        "reasoning": "Il cibo locale resiste meglio alle crisi globali."
+      },
+      "B": {
+        "label": "No — l’agritech sfama di più a costi minori",
+        "reasoning": "Rese alte risparmiano spazio alla natura selvaggia."
+      },
+      "C": {
+        "label": "Via i sussidi e mercati agricoli aperti",
+        "reasoning": "Rimuovere rendite e sussidi distorce meno i prezzi."
+      }
+    }
+  },
+  "EX_T3_089": {
+    "prompt": "I lavoratori dovrebbero avere diritto a rilevare una fabbrica in chiusura con credito agevolato?",
+    "epistemic_context": "Esplora modelli cooperativi (es. legge Marcora) per salvare imprese e radici locali.",
+    "choices": {
+      "A": {
+        "label": "Sì — prelazione operaia e credito cooperativo",
+        "reasoning": "Salva competenze e ricchezza sul territorio."
+      },
+      "B": {
+        "label": "Solo con acquisti privati volontari",
+        "reasoning": "Sussidiare imprese decotte blocca risorse altrove."
+      },
+      "C": {
+        "label": "Nazionalizzare direttamente le fabbriche strategiche",
+        "reasoning": "Lo Stato garantisce la tenuta industriale chiave."
+      }
+    }
+  },
+  "EX_T3_090": {
+    "prompt": "Nel mutualismo d’uso diretto, chi stabilisce quando una casa vuota torna disponibile?",
+    "epistemic_context": "Verifica pratica del possesso per uso diretto.",
+    "choices": {
+      "A": {
+        "label": "Consigli arbitrali di quartiere",
+        "reasoning": "Chi vive sul posto distingue assenze vere da abusi."
+      },
+      "B": {
+        "label": "Tassa sulle case sfitte, niente espropri",
+        "reasoning": "Incentiva l’uso senza violare il possesso formale."
+      },
+      "C": {
+        "label": "Nessuno — il titolo resta inviolabile",
+        "reasoning": "La certezza giuridica richiede rispetto pieno del titolo."
+      }
+    }
+  },
+  "EX_T3_091": {
+    "prompt": "Una tassa unica sulla rendita fondiaria dovrebbe finanziare un dividendo universale ai cittadini?",
+    "epistemic_context": "Unisce georgismo e dividendo civico universale sulle risorse comuni.",
+    "choices": {
+      "A": {
+        "label": "Sì — distribuire a tutti la rendita delle risorse comuni",
+        "reasoning": "Nessuno ha creato la terra: la rendita spetta a tutti."
+      },
+      "B": {
+        "label": "Usare la rendita solo per infrastrutture e trasporti",
+        "reasoning": "Reinvestire nella qualità condivisa delle città."
+      },
+      "C": {
+        "label": "No a tasse sulla terra — meglio aliquota piatta bassa",
+        "reasoning": "Le stime catastali aprono spazio ad abusi fiscali."
+      }
+    }
+  },
+  "EX_T3_092": {
+    "prompt": "Un piccolo costo sulla liquidità ferma farebbe girare l’economia reale o distruggerebbe il risparmio?",
+    "epistemic_context": "Test pratico della riforma monetaria Freiwirtschaft di Silvio Gesell.",
+    "choices": {
+      "A": {
+        "label": "Aiuta il lavoro reale — si risparmia in beni produttivi",
+        "reasoning": "Colpisce solo il ristagno sterile, non l’investimento reale."
+      },
+      "B": {
+        "label": "Provarla solo come moneta locale volontaria",
+        "reasoning": "Sperimentare localmente senza rischi sistemici."
+      },
+      "C": {
+        "label": "Punisce il risparmio e fa fuggire i capitali",
+        "reasoning": "Il risparmio liquido protegge le famiglie negli imprevisti."
+      }
+    }
+  },
+  "EX_T3_093": {
+    "prompt": "Le comunità dovrebbero poter emettere monete locali o mutualistiche senza permesso centrale?",
+    "epistemic_context": "Unisce banking libero e credito mutualistico locale.",
+    "choices": {
+      "A": {
+        "label": "Sì — pieno pluralismo monetario dal basso",
+        "reasoning": "Il monopolio monetario tassa indirettamente chi lavora."
+      },
+      "B": {
+        "label": "Permettere crediti locali ancorati alla moneta pubblica",
+        "reasoning": "Aiuta il commercio locale senza frammentare gli scambi."
+      },
+      "C": {
+        "label": "Solo una moneta legale pubblica unica",
+        "reasoning": "Un’unica moneta protegge salari, conti e coesione."
+      }
+    }
+  },
+  "EX_T3_094": {
+    "prompt": "Pubblicità algoritmica e spettacolo mediatico fabbricano bisogni artificiali da contrastare attivamente?",
+    "epistemic_context": "Domanda chiave della critica situazionista di Guy Debord.",
+    "choices": {
+      "A": {
+        "label": "Sì — liberare lo spazio pubblico dalla pubblicità invasiva",
+        "reasoning": "La persuasione continua trasforma i cittadini in spettatori."
+      },
+      "B": {
+        "label": "Vietare la profilazione invasiva ma lasciare spazi trasparenti",
+        "reasoning": "Ferma la sorveglianza lasciando autonomia ai media."
+      },
+      "C": {
+        "label": "La pubblicità finanzia servizi gratuiti: lasciarla libera",
+        "reasoning": "I cittadini sanno scegliere senza tutori culturali."
+      }
+    }
+  },
+  "EX_T3_095": {
+    "prompt": "Se un patto volontario smette di giovare a un membro, uscire subito è sempre legittimo?",
+    "epistemic_context": "Distingue volontarismo egoista e vincoli comunitari stabili.",
+    "choices": {
+      "A": {
+        "label": "Sì — il diritto d’uscita garantisce consenso vero",
+        "reasoning": "I vincoli rigidi creano risentimento invece di vera unione."
+      },
+      "B": {
+        "label": "Rispettare preavvisi e saldare gli impegni comuni",
+        "reasoning": "Uscire in modo equo tutela chi ha investito nel patto."
+      },
+      "C": {
+        "label": "Gli impegni comuni valgono più dell’umore del momento",
+        "reasoning": "La fiducia regge solo se si resta leali anche nelle difficoltà."
+      }
+    }
+  },
+  "EX_T3_096": {
+    "prompt": "I consumi di lusso altamente inquinanti (jet privati, mega-yacht, fast fashion) vanno vietati o razionati?",
+    "epistemic_context": "Test di sufficienza eco-comunista contro tasse progressive o libero consumo.",
+    "choices": {
+      "A": {
+        "label": "Vietare gli sprechi estremi e potenziare i servizi comuni",
+        "reasoning": "Il budget ecologico serve a vivere, non a ostentare."
+      },
+      "B": {
+        "label": "Alte tasse ecologiche sul lusso per finanziare trasporti",
+        "reasoning": "Colpisce l’impatto economico senza divieti assoluti."
+      },
+      "C": {
+        "label": "Nessun divieto — puntare su carburanti puliti",
+        "reasoning": "I divieti sui consumi aprono a controlli moralistici."
+      }
+    }
+  },
+  "EX_T3_097": {
+    "prompt": "Le città dovrebbero crescere dense e verticali lungo l’alta velocità per lasciare più natura selvaggia?",
+    "epistemic_context": "Strategia ecomodernista di risparmio di suolo (land-sparing).",
+    "choices": {
+      "A": {
+        "label": "Sì — città compatte e tecnologiche liberano la natura",
+        "reasoning": "La densità riduce consumi e restituisce spazio ai boschi."
+      },
+      "B": {
+        "label": "Cittadine medie integrate a cinture agricole locali",
+        "reasoning": "Bilancia calore comunitario e sostenibilità locale."
+      },
+      "C": {
+        "label": "Comunità rurali diffuse e lavoro da remoto",
+        "reasoning": "La vita rurale rafforza autonomia e proprietà familiare."
+      }
+    }
+  },
+  "EX_T3_098": {
+    "prompt": "In un’Europa federale, le regioni storiche dovrebbero avere voce pari agli Stati nazionali?",
+    "epistemic_context": "Collega federalismo europeo (Spinelli) e policentrismo regionale (Cattaneo).",
+    "choices": {
+      "A": {
+        "label": "Sì — un’Europa federale delle regioni e città",
+        "reasoning": "Riduce il peso delle capitali avvicinando le scelte ai cittadini."
+      },
+      "B": {
+        "label": "Due camere: cittadini + Stati nazionali",
+        "reasoning": "Bilancia rappresentanza diretta e identità storiche."
+      },
+      "C": {
+        "label": "Tenere la piena autorità negli Stati nazionali",
+        "reasoning": "Frammentare lo Stato indebolisce welfare e difesa."
+      }
+    }
+  },
+  "EX_T3_099": {
+    "prompt": "Editoria indipendente e stampa civica devono restare totalmente libere da sussidi e controlli statali?",
+    "epistemic_context": "Verifica di autonomia liberale radicale (Gobetti, Mill).",
+    "choices": {
+      "A": {
+        "label": "Sì — i sussidi comprano silenziosamente consenso",
+        "reasoning": "Una stampa libera risponde solo a chi la legge."
+      },
+      "B": {
+        "label": "Buoni neutrali ai lettori senza controllo sui contenuti",
+        "reasoning": "Sostiene il pluralismo senza dare potere ai governi."
+      },
+      "C": {
+        "label": "Forte servizio pubblico per informazione verificata",
+        "reasoning": "Il mercato puro premia lo scandalo più dell’analisi."
+      }
+    }
+  },
+  "EX_T3_100": {
+    "prompt": "La banca centrale dovrebbe restare rigorosamente indipendente dai governi per difendere i prezzi?",
+    "epistemic_context": "Regola chiave ordoliberale/einaudiana contro sovranità monetaria politica.",
+    "choices": {
+      "A": {
+        "label": "Sì — proteggere la moneta dalle promesse elettorali",
+        "reasoning": "I governi tendono a spendere troppo vicino al voto."
+      },
+      "B": {
+        "label": "Autonoma ma con doppio mandato su prezzi e lavoro",
+        "reasoning": "Bilancia stabilità dei prezzi e piena occupazione."
+      },
+      "C": {
+        "label": "Sotto controllo diretto democratico del tesoro",
+        "reasoning": "Una leva tanto potente richiede mandato democratico."
+      }
+    }
+  },
+  "EX_T3_101": {
+    "prompt": "I quartieri dovrebbero usare circoli di mediazione volontaria al posto della polizia per liti non violente?",
+    "epistemic_context": "Distingue giustizia riparativa locale e monopolio formale della forza.",
+    "choices": {
+      "A": {
+        "label": "Sì — risolvere i conflitti nella comunità",
+        "reasoning": "La mediazione ricuce rapporti che la forza spezza."
+      },
+      "B": {
+        "label": "Mediazione facoltativa con garanzia giudiziaria",
+        "reasoning": "Unisce rapidità conciliativa e tutela legale neutrale."
+      },
+      "C": {
+        "label": "Forze pubbliche e giudici garantiscono imparzialità",
+        "reasoning": "La pressione locale rischia di colpire chi è isolato."
+      }
+    }
+  },
+  "EX_T3_102": {
+    "prompt": "I condannati dovrebbero perdere il diritto di voto durante o dopo la pena?",
+    "epistemic_context": "Verifica il confine tra cittadinanza inclusiva e sanzione civica.",
+    "choices": {
+      "A": {
+        "label": "Mai — il voto resta un diritto universale",
+        "reasoning": "Togliere il voto ostacola il ritorno nella società."
+      },
+      "B": {
+        "label": "Sospenderlo solo in detenzione, poi restituirlo",
+        "reasoning": "Ricollega la piena partecipazione alla fine della pena."
+      },
+      "C": {
+        "label": "Revoca permanente per reati molto gravi",
+        "reasoning": "Chi viola gravemente il patto perde il diritto di legiferare."
+      }
+    }
+  },
+  "EX_T3_103": {
+    "prompt": "La difesa dovrebbe basarsi su milizia civica, esercito professionale o assenza di esercito permanente?",
+    "epistemic_context": "Confronta repubblicanesimo svizzero, realismo professionale e pacifismo.",
+    "choices": {
+      "A": {
+        "label": "Milizia civica decentralizzata (modello svizzero)",
+        "reasoning": "Deterrenza diffusa senza casta militare separata."
+      },
+      "B": {
+        "label": "Forza professionale snella di volontari",
+        "reasoning": "La difesa moderna richiede addestramento specialistico."
+      },
+      "C": {
+        "label": "Superare eserciti permanenti puntando su diplomazia",
+        "reasoning": "Gli eserciti permanenti incentivano avventure belliche."
+      }
+    }
+  },
+  "EX_T3_104": {
+    "prompt": "Rete in fibra, internet comunale e cloud dovrebbero essere gestiti come beni comuni o cooperative?",
+    "epistemic_context": "Distingue infrastrutture digitali pubbliche/cooperative e mercato privato.",
+    "choices": {
+      "A": {
+        "label": "Sì — fibra comunale e cloud aperti federati",
+        "reasoning": "Una rete vitale deve servire i cittadini senza rendite."
+      },
+      "B": {
+        "label": "Rete fisica aperta e operatori privati in concorrenza",
+        "reasoning": "Evita duplicazioni lasciando concorrenza sui servizi."
+      },
+      "C": {
+        "label": "Reti interamente private in competizione",
+        "reasoning": "I capitali privati innovano più in fretta."
+      }
+    }
+  },
+  "EX_T3_105": {
+    "prompt": "Le lingue regionali minoritarie devono avere pari status ufficiale in scuole e uffici locali?",
+    "epistemic_context": "Federalismo plurale contro assimilazione linguistica unitaria.",
+    "choices": {
+      "A": {
+        "label": "Sì — piena parità e scuole bilingue",
+        "reasoning": "Ogni lingua custodisce memoria e dignità uniche."
+      },
+      "B": {
+        "label": "Tutelare culturalmente ma unica lingua legale",
+        "reasoning": "Una lingua giuridica unica facilita mobilità e giustizia."
+      },
+      "C": {
+        "label": "Una sola lingua nazionale ovunque",
+        "reasoning": "La lingua comune unisce oltre le divisioni locali."
+      }
+    }
+  },
+  "EX_T3_106": {
+    "prompt": "L’obsolescenza programmata va vietata imponendo diritto alla riparazione e ricambi per 15 anni?",
+    "epistemic_context": "Economia circolare contro ricambio accelerato dei prodotti.",
+    "choices": {
+      "A": {
+        "label": "Sì — riparabilità obbligatoria e manuali aperti",
+        "reasoning": "Prodotti durevoli tagliano rifiuti e ridanno autonomia."
+      },
+      "B": {
+        "label": "Obbligo di etichetta durata, scelta libera al cliente",
+        "reasoning": "Informa senza irrigidire la progettazione industriale."
+      },
+      "C": {
+        "label": "No — i vincoli alzano i costi e frenano i modelli nuovi",
+        "reasoning": "Il ricambio veloce porta prodotti più efficienti."
+      }
+    }
+  },
+  "EX_T3_107": {
+    "prompt": "I proventi delle risorse naturali (acqua, litio, energia) dovrebbero confluire in un fondo sovrano pubblico?",
+    "epistemic_context": "Distingue modello sovrano condiviso, gestione locale e privatizzazione.",
+    "choices": {
+      "A": {
+        "label": "Sì — fondo permanente condiviso tra generazioni",
+        "reasoning": "La ricchezza naturale non deve finire a pochi privilegiati."
+      },
+      "B": {
+        "label": "Trust locali gestiti dalle regioni coinvolte",
+        "reasoning": "Chi subisce l’impatto deve gestire i proventi."
+      },
+      "C": {
+        "label": "Estrazione privata con semplici concessioni",
+        "reasoning": "I privati sviluppano giacimenti con maggiore efficienza."
+      }
+    }
+  },
+  "EX_T3_108": {
+    "prompt": "La scuola dovrebbe privilegiare logica, digitale e spirito critico rispetto allo studio mnemonico classico?",
+    "epistemic_context": "Pedagogia sperimentale contro canone umanistico tradizionale.",
+    "choices": {
+      "A": {
+        "label": "Sì — pensiero critico, logica e competenze digitali",
+        "reasoning": "Allena a orientarsi nel cambiamento continuo."
+      },
+      "B": {
+        "label": "Unire classici, lavoro manuale e tecnologia",
+        "reasoning": "Radici solide affinano anche il senso critico digitale."
+      },
+      "C": {
+        "label": "Restare saldi su classici, storia e disciplina",
+        "reasoning": "I grandi testi proteggono dalle mode effimere."
+      }
+    }
+  },
+  "EX_T3_109": {
+    "prompt": "I trattati globali su pandemie e sicurezza IA dovrebbero prevedere sanzioni vincolanti?",
+    "epistemic_context": "Governance globale vincolante contro sovranità nazionale.",
+    "choices": {
+      "A": {
+        "label": "Sì — i rischi esistenziali non conoscono confini",
+        "reasoning": "Un singolo attore rischioso mette a repentaglio tutti."
+      },
+      "B": {
+        "label": "Trasparenza e ispezioni aperte senza sanzioni",
+        "reasoning": "La cooperazione regge meglio dell’imposizione."
+      },
+      "C": {
+        "label": "Mai cedere potere sanzionatorio fuori dallo Stato",
+        "reasoning": "Enti globali non eletti possono abusare del potere."
+      }
+    }
+  },
+  "EX_T3_110": {
+    "prompt": "Chi rivela programmi di sorveglianza illegali dello Stato deve godere di piena immunità legale?",
+    "epistemic_context": "Tutela dei whistleblower e trasparenza contro segreto di Stato.",
+    "choices": {
+      "A": {
+        "label": "Sì — immunità totale per interesse pubblico",
+        "reasoning": "Uno Stato non dovrebbe punire chi smaschera abusi."
+      },
+      "B": {
+        "label": "Tutela solo dopo aver provato gli organi interni",
+        "reasoning": "Bilancia trasparenza e sicurezza degli operatori."
+      },
+      "C": {
+        "label": "No — la violazione del segreto va comunque punita",
+        "reasoning": "Le fughe incontrollate espongono la sicurezza nazionale."
+      }
+    }
+  },
+  "EX_T3_111": {
+    "prompt": "Acqua ed energia di base dovrebbero essere gratuite fino a soglia minima, con tariffe crescenti oltre?",
+    "epistemic_context": "Servizi universali di base contro tariffazione marginale unica.",
+    "choices": {
+      "A": {
+        "label": "Sì — quota vitale gratuita e forti ricarichi sullo spreco",
+        "reasoning": "Tutela i bisogni primari scoraggiando lo spreco."
+      },
+      "B": {
+        "label": "Prezzo al costo con bonus mirati per reddito",
+        "reasoning": "Mantiene il segnale reale di costo aiutando chi ha meno."
+      },
+      "C": {
+        "label": "Tariffe private libere senza sussidi incrociati",
+        "reasoning": "Evita distorsioni politiche e sprechi strutturali."
+      }
+    }
+  },
+  "EX_T3_112": {
+    "prompt": "I consigli aziendali dovrebbero includere delegati di comunità e ambiente oltre ai proprietari?",
+    "epistemic_context": "Governance stakeholder contro primato degli azionisti.",
+    "choices": {
+      "A": {
+        "label": "Sì — seggi vincolanti per comunità e ambiente",
+        "reasoning": "Le grandi imprese incidono sul territorio e ne rispondono."
+      },
+      "B": {
+        "label": "Bilanci trasparenti ma niente seggi esterni",
+        "reasoning": "Responsabilità trasparente senza paralizzare il comando."
+      },
+      "C": {
+        "label": "No — il consiglio risponde solo agli azionisti",
+        "reasoning": "Troppi obiettivi confondono la responsabilità economica."
+      }
+    }
+  },
+  "EX_T3_113": {
+    "prompt": "Le transazioni valutarie speculative dovrebbero pagare una piccola tassa per scambio?",
+    "epistemic_context": "Contrasta la finanziarizzazione speculativa rispetto ai mercati liquidi.",
+    "choices": {
+      "A": {
+        "label": "Sì — frenare la speculazione rapida e finanziare beni pubblici",
+        "reasoning": "Il commercio reale regge, la speculazione istantanea frena."
+      },
+      "B": {
+        "label": "Solo con accordo globale contro fughe di capitali",
+        "reasoning": "Da sola sposta solo le operazioni all’estero."
+      },
+      "C": {
+        "label": "No — la liquidità riduce gli spread commerciali",
+        "reasoning": "Tassare gli scambi costa anche alle imprese reali."
+      }
+    }
+  },
+  "EX_T3_114": {
+    "prompt": "I cittadini dovrebbero poter uscire dalla pensione pubblica verso fondi mutualistici o privati?",
+    "epistemic_context": "Contrappone solidarietà intergenerazionale pubblica e scelta individuale.",
+    "choices": {
+      "A": {
+        "label": "No — la solidarietà universale protegge chi guadagna meno",
+        "reasoning": "Uscire svuota il patto comune esponendo ai crolli di borsa."
+      },
+      "B": {
+        "label": "Base pubblica minima + fondi mutualistici liberi",
+        "reasoning": "Garantisce dignità minima lasciando libertà integrativa."
+      },
+      "C": {
+        "label": "Piena uscita verso conti personali capitalizzati",
+        "reasoning": "La proprietà individuale protegge da promesse politiche."
+      }
+    }
+  },
+  "EX_T3_115": {
+    "prompt": "In una crisi bancaria lo Stato deve salvare le grandi banche o lasciarle fallire tutelando i correntisti?",
+    "epistemic_context": "Contrappone disciplina anti-salvataggi, mutualismo e stabilizzazione statale.",
+    "choices": {
+      "A": {
+        "label": "Mai salvare gli azionisti — tutelare solo i depositi",
+        "reasoning": "I salvataggi premiano gli errori scaricandoli sui cittadini."
+      },
+      "B": {
+        "label": "Convertirle in banche pubbliche o casse mutue",
+        "reasoning": "Se paga il pubblico, la banca diventa bene comune."
+      },
+      "C": {
+        "label": "Salvataggi mirati per evitare il collasso sistemico",
+        "reasoning": "Il blocco del credito colpisce prima famiglie e imprese."
+      }
+    }
+  },
+  "EX_T3_116": {
+    "prompt": "Le piattaforme cooperative aperte dovrebbero sostituire i monopoli digitali della gig economy?",
+    "epistemic_context": "Cooperativismo di piattaforma contro monopolio venture capital.",
+    "choices": {
+      "A": {
+        "label": "Sì — app interoperabili gestite dai lavoratori",
+        "reasoning": "Il valore resta a chi lavora e usa il servizio."
+      },
+      "B": {
+        "label": "Obbligare API aperte per favorire la concorrenza",
+        "reasoning": "Rompe i monopoli lasciando libertà di impresa."
+      },
+      "C": {
+        "label": "Lasciare le piattaforme completamente libere",
+        "reasoning": "Le reti evolvono più in fretta senza vincoli."
+      }
+    }
+  },
+  "EX_T3_117": {
+    "prompt": "Le città dovrebbero poter adottare carte locali su casa, accoglienza e salario minimo oltre la legge nazionale?",
+    "epistemic_context": "Autonomia municipalista contro uniformità nazionale.",
+    "choices": {
+      "A": {
+        "label": "Sì — le città sono il cuore dell’autogoverno",
+        "reasoning": "I comuni colgono meglio i bisogni concreti quotidiani."
+      },
+      "B": {
+        "label": "Solo su casa e salari, non su confini e asilo",
+        "reasoning": "I confini restano competenza unitaria dello Stato."
+      },
+      "C": {
+        "label": "No — la legge deve essere uniforme ovunque",
+        "reasoning": "Regole troppo diverse frammentano la cittadinanza."
+      }
+    }
+  },
+  "EX_T3_118": {
+    "prompt": "In una confederazione ogni regione dovrebbe avere diritto di veto sulle tasse comuni?",
+    "epistemic_context": "Confederalismo puro contro federalismo a maggioranza.",
+    "choices": {
+      "A": {
+        "label": "Sì — ogni tributo comune richiede consenso unanime",
+        "reasoning": "Evita che la maggioranza imponga prelievi forzosi."
+      },
+      "B": {
+        "label": "Maggioranza qualificata (2/3) per evitare blocchi",
+        "reasoning": "Tutela le minoranze evitando paralisi totale."
+      },
+      "C": {
+        "label": "Maggioranza federale semplice per equità comune",
+        "reasoning": "La redistribuzione comune non regge con troppi veti."
+      }
+    }
+  },
+  "EX_T3_119": {
+    "prompt": "Almeno il 15% del bilancio comunale dovrebbe essere deciso tramite voto diretto partecipato?",
+    "epistemic_context": "Bilancio partecipato diretto contro programmazione rappresentativa.",
+    "choices": {
+      "A": {
+        "label": "Sì — estendere il bilancio partecipato a tutta la città",
+        "reasoning": "Decidere spese concrete educa alla cittadinanza attiva."
+      },
+      "B": {
+        "label": "Solo piccoli fondi per progetti di quartiere",
+        "reasoning": "Ideale per i parchi lasciando le grandi opere ai tecnici."
+      },
+      "C": {
+        "label": "No — il bilancio unitario spetta agli eletti",
+        "reasoning": "La spesa frammentata trascura la manutenzione essenziale."
+      }
+    }
+  },
+  "EX_T3_120": {
+    "prompt": "I giudici andrebbero selezionati da collegi autonomi della magistratura, eletti o nominati dal governo?",
+    "epistemic_context": "Test di equilibrio tra indipendenza tecnica e mandato popolare.",
+    "choices": {
+      "A": {
+        "label": "Consigli autonomi indipendenti dalla politica",
+        "reasoning": "La legge neutrale va schermata da pressioni di parte."
+      },
+      "B": {
+        "label": "Elezione diretta locale con limiti di mandato",
+        "reasoning": "Rende la giustizia più vicina alla comunità."
+      },
+      "C": {
+        "label": "Nomina esecutiva con conferma parlamentare",
+        "reasoning": "Bilancia legittimità democratica e controllo costituzionale."
+      }
+    }
+  },
+  "EX_T3_121": {
+    "prompt": "Una corte penale internazionale dovrebbe prevalere sulla sovranità nazionale per gravi crimini?",
+    "epistemic_context": "Cosmopolitismo giuridico contro sovranità assoluta degli Stati.",
+    "choices": {
+      "A": {
+        "label": "Sì — i diritti umani vincolano ogni governante",
+        "reasoning": "Nessun potere merita impunità dietro un confine."
+      },
+      "B": {
+        "label": "Solo quando i tribunali nazionali non funzionano",
+        "reasoning": "Priorità alle corti interne con garanzia esterna estrema."
+      },
+      "C": {
+        "label": "No — le corti estere diventano armi politiche",
+        "reasoning": "La giustizia dura solo se legittimata dal proprio popolo."
+      }
+    }
+  },
+  "EX_T3_122": {
+    "prompt": "I monumenti legati ad epoche controverse andrebbero mantenuti, contestualizzati o rimossi?",
+    "epistemic_context": "Custodia storica contro revisione critica emancipativa.",
+    "choices": {
+      "A": {
+        "label": "Rimuovere e ripensare gli spazi pubblici",
+        "reasoning": "Le piazze celebrano i valori comuni di oggi."
+      },
+      "B": {
+        "label": "Mantenere con targhe e contesto storico chiaro",
+        "reasoning": "Conserva la memoria senza cancellare la storia."
+      },
+      "C": {
+        "label": "Lasciare intatti come patrimonio storico condiviso",
+        "reasoning": "La memoria non va riscritta dalle mode del momento."
+      }
+    }
+  },
+  "EX_T3_123": {
+    "prompt": "Lo Stato o i comuni dovrebbero finanziare arti popolari, feste locali e artigianato tradizionale?",
+    "epistemic_context": "Tutela comunitaria del patrimonio contro neutralità fiscale.",
+    "choices": {
+      "A": {
+        "label": "Sì — la cultura radicata merita sostegno pubblico",
+        "reasoning": "Tradizioni e mestieri tengono unite le comunità."
+      },
+      "B": {
+        "label": "Sostenere in pari misura arti classiche e nuove",
+        "reasoning": "La cultura viva unisce memoria e innovazione."
+      },
+      "C": {
+        "label": "Zero sussidi — si finanzia ciò che la gente ama",
+        "reasoning": "Il sostegno volontario evita burocrazie culturali."
+      }
+    }
+  },
+  "EX_T3_124": {
+    "prompt": "La cittadinanza dovrebbe privilegiare nascita e residenza (jus soli) o discendenza familiare (jus sanguinis)?",
+    "epistemic_context": "Cittadinanza civica inclusiva contro continuità ereditaria.",
+    "choices": {
+      "A": {
+        "label": "Residenza, scuola e appartenenza civica",
+        "reasoning": "Chi cresce in una comunità ne fa già parte."
+      },
+      "B": {
+        "label": "Percorso misto con integrazione e anni di residenza",
+        "reasoning": "Accoglie chi dimostra reale radicamento civico."
+      },
+      "C": {
+        "label": "Forte continuità storica e di discendenza",
+        "reasoning": "La cittadinanza custodisce legami storici profondi."
+      }
+    }
+  },
+  "EX_T3_125": {
+    "prompt": "Le famiglie con figli dovrebbero ricevere forti assegni stabili per favorire cura e radicamento?",
+    "epistemic_context": "Sostegno familiare distributista/comunitario contro neutralità fiscale.",
+    "choices": {
+      "A": {
+        "label": "Sì — la cura familiare è ricchezza fondamentale",
+        "reasoning": "Crescere nuove generazioni conta più della finanza."
+      },
+      "B": {
+        "label": "Puntare su nidi pubblici gratuiti e servizi condivisi",
+        "reasoning": "Aiuta genitori e parità senza vincolare i ruoli."
+      },
+      "C": {
+        "label": "Tasse più basse per tutti senza bonus mirati",
+        "reasoning": "Il fisco neutrale rispetta ogni scelta di vita."
+      }
+    }
+  },
+  "EX_T3_126": {
+    "prompt": "Privacy e crittografia end-to-end devono restare intoccabili anche rispetto a backdoor investigative?",
+    "epistemic_context": "Distingue liberismo civile digitale e sicurezza statale.",
+    "choices": {
+      "A": {
+        "label": "Sì — una backdoor indebolisce tutti, mai solo i colpevoli",
+        "reasoning": "La crittografia forte protegge tutti i cittadini."
+      },
+      "B": {
+        "label": "Mandati mirati sul dispositivo, mai sulla crittografia",
+        "reasoning": "Indagini mirate senza bucare l’intera rete."
+      },
+      "C": {
+        "label": "Accesso tecnico obbligatorio per minacce gravi",
+        "reasoning": "Zone d’ombra totali favoriscono il crimine grave."
+      }
+    }
+  },
+  "EX_T3_127": {
+    "prompt": "Conviene finanziare grandi programmi spaziali e fusione nucleare prima di risolvere i bisogni ordinari?",
+    "epistemic_context": "Accelerazione di frontiera contro priorità terrestri concrete.",
+    "choices": {
+      "A": {
+        "label": "Sì — le grandi frontiere creano abbondanza futura",
+        "reasoning": "Le svolte scientifiche fanno fare salti storici."
+      },
+      "B": {
+        "label": "Priorità alla fusione e energia pulita, dopo lo spazio",
+        "reasoning": "Risolviamo prima l’energia sulla Terra."
+      },
+      "C": {
+        "label": "Prima bisogni terrestri ed ecosistemi locali",
+        "reasoning": "Non si fugge dai limiti della Terra spendendo altrove."
+      }
+    }
+  },
+  "EX_T3_128": {
+    "prompt": "Gli algoritmi che filtrano lavoro e informazione devono essere ispezionabili da enti indipendenti?",
+    "epistemic_context": "Trasparenza algoritmica civica contro segreto industriale.",
+    "choices": {
+      "A": {
+        "label": "Sì — verifiche aperte obbligatorie sui grandi modelli",
+        "reasoning": "Chi decide opportunità e visibilità va controllato."
+      },
+      "B": {
+        "label": "Pubblicare metriche senza svelare il codice privato",
+        "reasoning": "Controlla i bias tutelando la proprietà intellettuale."
+      },
+      "C": {
+        "label": "Lasciare tutto alla libera scelta tra piattaforme",
+        "reasoning": "La concorrenza corregge meglio degli ispettori."
+      }
+    }
+  },
+  "EX_T3_129": {
+    "prompt": "Veicoli e droni autonomi dovrebbero sostituire la guida umana appena superano la sicurezza media?",
+    "epistemic_context": "Utilitarismo tecnologico contro tutela occupazionale e prudenza.",
+    "choices": {
+      "A": {
+        "label": "Sì — adottarli subito per ridurre incidenti e costi",
+        "reasoning": "Ritardare sistemi più sicuri costa vite reali."
+      },
+      "B": {
+        "label": "Introduzione graduale con fondi di riqualificazione",
+        "reasoning": "Sicurezza stradale unita a protezione del lavoro."
+      },
+      "C": {
+        "label": "Privilegiare trasporto pubblico e controllo umano",
+        "reasoning": "Meglio treni e bus pubblici che traffico automatizzato."
+      }
+    }
+  },
+  "EX_T3_130": {
+    "prompt": "I fondi alla ricerca vanno concentrati su laboratori di frontiera o tecnologie semplici locali?",
+    "epistemic_context": "Mega-scienza di frontiera contro tecnologie conviviali alla portata di tutti.",
+    "choices": {
+      "A": {
+        "label": "Strumenti semplici, riparabili e alla portata di tutti",
+        "reasoning": "Dà autonomia reale senza dipendenza da grandi laboratori."
+      },
+      "B": {
+        "label": "Quota bilanciata tra frontiera e applicazioni locali",
+        "reasoning": "Servono sia ricerca avanzata sia soluzioni quotidiane."
+      },
+      "C": {
+        "label": "Concentrare su laboratori di frontiera ad alto impatto",
+        "reasoning": "Le grandi scoperte trainano tutto il resto."
+      }
+    }
+  },
+  "EX_T3_131": {
+    "prompt": "La produzione di carne e latticini intensiva andrebbe ridotta con tasse, alternative o lasciata libera?",
+    "epistemic_context": "Intervento ecologico alimentare contro libertà culturale e rurale.",
+    "choices": {
+      "A": {
+        "label": "Superare gli allevamenti intensivi favorendo filiere vegetali",
+        "reasoning": "Libera terreni, acqua ed evita sofferenze inutili."
+      },
+      "B": {
+        "label": "Premiare pascoli locali e ricerca su alternative",
+        "reasoning": "Difende il pascolo reale riducendo l’impatto industriale."
+      },
+      "C": {
+        "label": "Non tassare né condizionare le scelte alimentari",
+        "reasoning": "Cosa si mangia riguarda famiglia e libertà privata."
+      }
+    }
+  },
+  "EX_T3_132": {
+    "prompt": "Le auto private nei centri urbani andrebbero sostituite da trasporto pubblico gratuito e piste ciclabili?",
+    "epistemic_context": "Mobilità comune ecologica contro libertà automobilistica privata.",
+    "choices": {
+      "A": {
+        "label": "Sì — centri senza auto e mezzi pubblici gratuiti",
+        "reasoning": "Restituisce strade pulite, silenzio e spazio alle persone."
+      },
+      "B": {
+        "label": "Trasporti forti più auto elettriche per i pendolari",
+        "reasoning": "Riduce emissioni senza penalizzare chi vive fuori città."
+      },
+      "C": {
+        "label": "Difendere libertà d’uso dell’auto e scorrevolezza",
+        "reasoning": "La mobilità individuale tutela tempo e libertà di lavoro."
+      }
+    }
+  },
+  "EX_T3_133": {
+    "prompt": "I paesi più ricchi dovrebbero versare fondi diretti ai paesi più colpiti dalla crisi climatica?",
+    "epistemic_context": "Giustizia climatica internazionale contro responsabilità fiscale nazionale.",
+    "choices": {
+      "A": {
+        "label": "Sì — trasferimenti vincolanti e cancellazione debiti",
+        "reasoning": "Chi ha emesso di più risponde verso chi subisce prima."
+      },
+      "B": {
+        "label": "Condividere brevetti puliti invece di trasferire denaro",
+        "reasoning": "Crea autonomia tecnologica duratura senza sprechi."
+      },
+      "C": {
+        "label": "Concentrare le risorse sulla protezione interna",
+        "reasoning": "Ogni governo risponde anzitutto ai propri cittadini."
+      }
+    }
+  },
+  "EX_T3_134": {
+    "prompt": "Le vittime dovrebbero poter bloccare patteggiamenti chiedendo pene più severe?",
+    "epistemic_context": "Diritto vendicativo/retributivo contro imparzialità pubblica o riparazione.",
+    "choices": {
+      "A": {
+        "label": "Sì — rispettare la richiesta di giustizia delle vittime",
+        "reasoning": "Chi subisce il danno merita peso decisivo."
+      },
+      "B": {
+        "label": "Ascoltare la vittima, ma decisione finale imparziale",
+        "reasoning": "Evita pene diseguali legate all’emozione del momento."
+      },
+      "C": {
+        "label": "Puntare solo su riparazione e reinserimento",
+        "reasoning": "Pene più dure guariscono raramente il dolore reale."
+      }
+    }
+  },
+  "EX_T3_135": {
+    "prompt": "Gli istituti di pena andrebbero progettati come centri di recupero umano anche per reati gravi?",
+    "epistemic_context": "Modello nordico riabilitativo contro carcere punitivo di deterrenza.",
+    "choices": {
+      "A": {
+        "label": "Sì — la dignità umana abbatte la recidiva",
+        "reasoning": "Chi esce meglio di come è entrato rende tutti più sicuri."
+      },
+      "B": {
+        "label": "Recupero per reati lievi, rigore per reati violenti",
+        "reasoning": "Adatta il regime alla pericolosità effettiva."
+      },
+      "C": {
+        "label": "No — la pena deve mantenere peso dissuasivo reale",
+        "reasoning": "Pene troppo morbide perdono efficacia dissuasiva."
+      }
+    }
+  },
+  "EX_T3_136": {
+    "prompt": "Sanzioni su velocità, emissioni e tasse dovrebbero essere applicate automaticamente da sensori continui?",
+    "epistemic_context": "Efficienza tecnocratica di controllo contro libertà civile.",
+    "choices": {
+      "A": {
+        "label": "Sì — automatizzare elimina favoritismi e abusi",
+        "reasoning": "Regole applicate a tutti riducono furbizie e rischi."
+      },
+      "B": {
+        "label": "Solo su tratti stradali pericolosi, mai tracciamento personale",
+        "reasoning": "Limitare i sensori solo ai pericoli reali."
+      },
+      "C": {
+        "label": "No — il controllo continuo soffoca la libertà",
+        "reasoning": "La tolleranza umana batte la sorveglianza totale."
+      }
+    }
+  },
+  "EX_T3_137": {
+    "prompt": "In una società ideale ogni cittadino deve avere diritto d’uscita verso micro-comunità autonome?",
+    "epistemic_context": "Sintesi policentrica: diritto di uscita (exit) contro dovere comune.",
+    "choices": {
+      "A": {
+        "label": "Sì — poter uscire tiene onesta ogni autorità",
+        "reasoning": "Nessun potere abusa se le persone possono spostarsi."
+      },
+      "B": {
+        "label": "Autonomia regionale dentro diritti comuni condivisi",
+        "reasoning": "Sperimentazione locale senza perdere tutele minime."
+      },
+      "C": {
+        "label": "No — troppe secessioni spezzano la solidarietà comune",
+        "reasoning": "I problemi comuni si risolvono restando insieme."
+      }
+    }
   }
 }

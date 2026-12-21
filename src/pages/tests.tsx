@@ -84,11 +84,11 @@ const FLAGSHIP_ENTRIES: ArchiveEntry[] = [
     title_it: 'OpenValues',
     subtitle_en: 'Quick branching flowchart',
     subtitle_it: 'Percorso rapido a bivio',
-    desc_en: 'Short decision tree mapping 22 ideological outcomes, 8 emblems, and your closest institutional form.',
-    desc_it: 'Albero decisionale rapido con 22 esiti, 8 emblemi e forma di governo più affine.',
+    desc_en: 'Short decision tree mapping 36 ideological outcomes, 8 emblems, and your closest institutional form.',
+    desc_it: 'Albero decisionale rapido con 36 esiti, 8 emblemi e forma di governo più affine.',
     tags: ['politics', 'flowchart', 'quick', 'values', 'emblems', 'democracy'],
-    chipLabels_en: ['22 Outcomes', '8 Emblems'],
-    chipLabels_it: ['22 Esiti', '8 Emblemi'],
+    chipLabels_en: ['36 Outcomes', '8 Emblems'],
+    chipLabels_it: ['36 Esiti', '8 Emblemi'],
     kind: 'values',
   },
 ];
@@ -115,9 +115,9 @@ const ALL_ENTRIES: ArchiveEntry[] = [
 ];
 
 const LENGTH_INFO: Record<CatalogLengthMode, { label: string; en: string; it: string; oaCount: number }> = {
-  bodhi: { label: 'Bodhi', en: 'Short', it: 'Breve', oaCount: 18 },
-  irminsul: { label: 'Irminsul', en: 'Standard', it: 'Standard', oaCount: 30 },
-  yggdrasil: { label: 'Yggdrasil', en: 'Deep', it: 'Lungo', oaCount: 48 },
+  bodhi: { label: 'Bodhi', en: 'Short', it: 'Breve', oaCount: 30 },
+  irminsul: { label: 'Irminsul', en: 'Standard', it: 'Standard', oaCount: 72 },
+  yggdrasil: { label: 'Yggdrasil', en: 'Deep', it: 'Lungo', oaCount: 135 },
 };
 
 const LENGTH_MODES: CatalogLengthMode[] = ['bodhi', 'irminsul', 'yggdrasil'];

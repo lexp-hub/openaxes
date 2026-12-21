@@ -11,7 +11,11 @@ import coreValuesData from '../src/data/values/core_values.json';
 import decisionTreeData from '../src/data/values/decision_tree.json';
 import policyIssuesData from '../src/data/values/policy_issues.json';
 import subAxesData from '../src/data/values/sub_axes.json';
-import type { TheoreticalAnchor } from '../src/engine/dag/types';
+import { rankTheoreticalAnchors } from '../src/engine/math/projection';
+import {
+  CORE_AXES_ORDER,
+  type TheoreticalAnchor,
+} from '../src/engine/dag/types';
 import { buildPrintablePdfReportHtml } from '../src/engine/exportPdfReport';
 import { getQuestionsForLengthMode, scoreCatalogTest } from '../src/engine/catalog/runner';
 import type { CatalogLengthMode, CatalogTestDef } from '../src/engine/catalog/types';
@@ -210,25 +214,26 @@ describe('OpenValues decision tree integrity', () => {
     dfs(tree.root_id);
     expect(visited.size).toBe(Object.keys(tree.nodes).length);
     const leafCount = Object.values(tree.nodes).filter((n) => n.type === 'leaf').length;
-    expect(leafCount).toBeGreaterThanOrEqual(22);
+    expect(leafCount).toBeGreaterThanOrEqual(36);
   });
 });
 
 describe('OpenAxes Archive catalog & universal length modes', () => {
-  it('validates all 16 standalone tests across Bodhi, Irminsul, and Yggdrasil modes', () => {
+  it('validates all 16 standalone tests across Bodhi (6), Irminsul (12), and Yggdrasil (18) modes', () => {
     expect(CATALOG_TESTS.length).toBeGreaterThanOrEqual(16);
     const modes: CatalogLengthMode[] = ['bodhi', 'irminsul', 'yggdrasil'];
 
     for (const test of CATALOG_TESTS) {
-      expect(test.questions.length, `${test.id} needs >=5 questions`).toBeGreaterThanOrEqual(5);
+      expect(test.questions.length, `${test.id} needs >=12 questions`).toBeGreaterThanOrEqual(12);
       expect(test.archetypes.length, `${test.id} needs >=4 archetypes`).toBeGreaterThanOrEqual(4);
       const axisIds = new Set(test.axes.map((a) => a.id));
 
       const bodhiQs = getQuestionsForLengthMode(test, 'bodhi');
       const irminsulQs = getQuestionsForLengthMode(test, 'irminsul');
       const yggQs = getQuestionsForLengthMode(test, 'yggdrasil');
-      expect(bodhiQs.length).toBeLessThan(irminsulQs.length);
-      expect(irminsulQs.length).toBeLessThan(yggQs.length);
+      expect(bodhiQs.length).toBe(6);
+      expect(irminsulQs.length).toBe(12);
+      expect(yggQs.length).toBe(18);
 
       for (const m of modes) {
         const qs = getQuestionsForLengthMode(test, m);
@@ -335,5 +340,28 @@ describe('Vector SVG PDF report builder', () => {
     expect(html).toContain('Economia Sociale Georgista');
     expect(html).toContain('30 Valori Fondamentali');
     expect(html).not.toMatch(/neoaxes|neovalues|12axes|12 axes/i);
+  });
+
+  it('matches heterodox & exotic ideological anchors #1 when queried with their target vector', () => {
+    const targets = [
+      'PRIMO_NATSYND',
+      'MUTUALISM',
+      'TUCKER_INDANARCH',
+      'CHESTERTON_DIST',
+      'GESELL_FREIWIRT',
+      'DEBORD_POSTLEFT',
+      'SAITO_ECOCOM',
+    ];
+    const zeroDoubt = new Float64Array([10, 10, 10, 10, 10, 10]);
+
+    for (const id of targets) {
+      const anchor = ANCHORS.find((a) => a.anchor_id === id);
+      expect(anchor, `Missing anchor ${id}`).toBeDefined();
+      const vec = new Float64Array(
+        CORE_AXES_ORDER.map((ax) => anchor!.target_vector[ax] ?? 0)
+      );
+      const ranked = rankTheoreticalAnchors(vec, zeroDoubt, ANCHORS);
+      expect(ranked[0]?.anchor.anchor_id, `${id} should rank #1 at its exact vector`).toBe(id);
+    }
   });
 });

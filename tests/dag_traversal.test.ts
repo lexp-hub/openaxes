@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import bodhiNodes from '@/data/nodes/bodhi.json';
 import irminsulNodes from '@/data/nodes/irminsul.json';
 import yggdrasilNodes from '@/data/nodes/yggdrasil.json';
+import recalibrationsData from '@/data/rules/recalibrations.json';
+import nodesItData from '@/i18n/nodes_it.json';
 import {
   MODE_CONFIGS,
   buildDagIndex,
@@ -11,17 +13,20 @@ import {
 import type { QuestionNode } from '@/engine/dag/types';
 
 describe('DAG Traversal & Premise Dataset Integrity', () => {
-  it('validates 18 / 30 / 48 node counts, unique IDs, and 3-4 premise choices per node', () => {
+  it('validates 30 / 72 / 135 node counts, unique IDs, and 3-4 premise choices per node', () => {
     const bodhi = bodhiNodes as QuestionNode[];
     const irminsul = irminsulNodes as QuestionNode[];
     const yggdrasil = yggdrasilNodes as QuestionNode[];
 
-    expect(bodhi.length).toBe(18);
-    expect(irminsul.length).toBe(30);
-    expect(yggdrasil.length).toBe(48);
+    expect(bodhi.length).toBe(30);
+    expect(irminsul.length).toBe(72);
+    expect(yggdrasil.length).toBe(135);
+    expect(MODE_CONFIGS.bodhi.targetNodes).toBe(30);
+    expect(MODE_CONFIGS.irminsul.targetNodes).toBe(72);
+    expect(MODE_CONFIGS.yggdrasil.targetNodes).toBe(135);
 
     const ids = new Set(yggdrasil.map((n) => n.node_id));
-    expect(ids.size).toBe(48);
+    expect(ids.size).toBe(135);
 
     for (const node of yggdrasil) {
       expect(node.choices.length).toBeGreaterThanOrEqual(3);
@@ -31,6 +36,50 @@ describe('DAG Traversal & Premise Dataset Integrity', () => {
           expect(ids.has(choice.next_node_id)).toBe(true);
           expect(choice.next_node_id).not.toBe(node.node_id);
         }
+      }
+    }
+  });
+
+  it('has complete Italian translations for all 135 Yggdrasil nodes', () => {
+    const yggdrasil = yggdrasilNodes as QuestionNode[];
+    const nodesIt = nodesItData as Record<
+      string,
+      { prompt?: string; epistemic_context?: string; choices?: Record<string, { label?: string; reasoning?: string }> }
+    >;
+
+    for (const node of yggdrasil) {
+      const tr = nodesIt[node.node_id];
+      expect(tr, `Missing IT translation for ${node.node_id}`).toBeDefined();
+      expect(tr!.prompt?.trim().length, `Empty IT prompt for ${node.node_id}`).toBeGreaterThan(0);
+      expect(tr!.epistemic_context?.trim().length, `Empty IT epistemic_context for ${node.node_id}`).toBeGreaterThan(0);
+      for (const choice of node.choices) {
+        const cTr = tr!.choices?.[choice.choice_id];
+        expect(cTr, `Missing IT choice ${choice.choice_id} for ${node.node_id}`).toBeDefined();
+        expect(cTr!.label?.trim().length, `Empty IT label ${node.node_id}.${choice.choice_id}`).toBeGreaterThan(0);
+        expect(cTr!.reasoning?.trim().length, `Empty IT reasoning ${node.node_id}.${choice.choice_id}`).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it('validates all 15 recalibration graft rules reference existing node & choice IDs', () => {
+    const yggdrasil = yggdrasilNodes as QuestionNode[];
+    const byId = new Map(yggdrasil.map((n) => [n.node_id, n]));
+    const rules = recalibrationsData as {
+      rule_id: string;
+      antecedent_conditions: { node_id: string; choice_ids: string[] };
+    }[];
+
+    expect(rules.length).toBeGreaterThanOrEqual(15);
+    for (const rule of rules) {
+      const { node_id, choice_ids } = rule.antecedent_conditions;
+      const node = byId.get(node_id);
+      expect(node, `Rule ${rule.rule_id} references unknown node ${node_id}`).toBeDefined();
+      expect(choice_ids.length, `Rule ${rule.rule_id} has empty choice_ids`).toBeGreaterThan(0);
+      for (const cid of choice_ids) {
+        expect(
+          node!.choices.some((c) => c.choice_id === cid),
+          `Rule ${rule.rule_id} references unknown choice ${cid} on ${node_id}`
+        ).toBe(true);
       }
     }
   });

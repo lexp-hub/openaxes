@@ -53,6 +53,13 @@
           "desc_en": "Reject top-down hierarchy; coordinate production through voluntary syndicates, communes, and networks.",
           "desc_it": "Rifiutare la gerarchia dall'alto; coordinare la produzione tramite sindacati volontari, comuni e reti.",
           "next_id": "Q_COM_FOCUS"
+        },
+        {
+          "label_en": "Organic National Syndicates (Anti-Party)",
+          "label_it": "Sindacati Nazionali Organici (Contro i Partiti)",
+          "desc_en": "Unite labor and capital vertically under sovereign national solidarity beyond class war.",
+          "desc_it": "Unire lavoro e capitale in sindacati verticali nazionali oltre la lotta di classe.",
+          "next_id": "Q_COM_CORP"
         }
       ]
     },
@@ -84,6 +91,13 @@
           "desc_en": "Use public AI and energy infrastructure to slash working hours and unlock universal leisure.",
           "desc_it": "Usare IA e infrastrutture energetiche pubbliche per ridurre l'orario di lavoro e liberare tempo comune.",
           "next_id": "LEAF_LEFT_ACCEL"
+        },
+        {
+          "label_en": "Reject Parties, Work & Spectacle (Post-Left)",
+          "label_it": "Rifiutare Partiti e Spettacolo (Post-Left)",
+          "desc_en": "Replace rigid ideological organizations with informal affinity and sovereign individuality.",
+          "desc_it": "Superare partiti e dogmi con affinità informale e sovranità individuale.",
+          "next_id": "Q_COM_AUTON"
         }
       ]
     },
@@ -139,6 +153,13 @@
           "desc_en": "Build confederations of empowered eco-cities integrating technology with nature.",
           "desc_it": "Costruire confederazioni di eco-città che integrano tecnologia conviviale e natura.",
           "next_id": "LEAF_SOC_ECO"
+        },
+        {
+          "label_en": "Degrowth Eco-Communism & Shared Commons",
+          "label_it": "Eco-Comunismo della Decrescita",
+          "desc_en": "End compound profit accumulation by expanding free public ecological commons.",
+          "desc_it": "Superare l’accumulazione del profitto ampliando i beni comuni ecologici.",
+          "next_id": "LEAF_SAITO_ECOCOM"
         }
       ]
     },
@@ -194,6 +215,13 @@
           "desc_en": "Design basic rights and rules as if choosing behind a 'veil of ignorance'.",
           "desc_it": "Disegnare diritti fondamentali e regole come se si scegliesse dietro un 'velo d'ignoranza'.",
           "next_id": "LEAF_RAWLS_SOC_LIB"
+        },
+        {
+          "label_en": "Supranational European Federalism",
+          "label_it": "Federalismo Europeo Sovranazionale",
+          "desc_en": "Build a continental federal republic overcoming national vetoes and rivalries.",
+          "desc_it": "Costruire una repubblica federale europea superando i veti nazionali.",
+          "next_id": "LEAF_SPINELLI_EURO"
         }
       ]
     },
@@ -232,6 +260,13 @@
           "desc_en": "Pair humane innovation and enterprise with territorial federalism and shared civic beauty.",
           "desc_it": "Unire impresa innovativa a misura d'uomo, federalismo territoriale e responsabilità civica.",
           "next_id": "LEAF_OLIVETTI_COM"
+        },
+        {
+          "label_en": "Conflictual Radical Liberalism & Free Money",
+          "label_it": "Liberalismo Radicale e Riforme Eterodosse",
+          "desc_en": "Challenge both state patronage and passive rent through civic autonomy or demurrage.",
+          "desc_it": "Sfidare sia assistenzialismo sia rendite passive con autonomia civica o moneta circolante.",
+          "next_id": "Q_MIX_HETERO"
         }
       ]
     },
@@ -277,6 +312,13 @@
           "desc_en": "Prioritize resilient institutions, strategic realism, and balanced power over utopian blueprints.",
           "desc_it": "Privilegiare istituzioni resilienti, realismo strategico ed equilibrio di potenza.",
           "next_id": "LEAF_MACHIAVELLI_REAL"
+        },
+        {
+          "label_en": "Liberal Conservatism & Balanced Budgets",
+          "label_it": "Liberal-Conservatorismo e Bilanci in Pari",
+          "desc_en": "Pair competitive anti-monopoly markets with fiscal restraint and institutional prudence.",
+          "desc_it": "Unire mercati competitivi senza monopoli a rigore fiscale e prudenza istituzionale.",
+          "next_id": "LEAF_EINAUDI_LIBCON"
         }
       ]
     },
@@ -308,6 +350,13 @@
           "desc_en": "Restrict government strictly to rights protection, impartial courts, and essential defense.",
           "desc_it": "Limitare lo Stato alla tutela dei diritti individuali, tribunali e difesa essenziale.",
           "next_id": "LEAF_NOZICK_MIN"
+        },
+        {
+          "label_en": "Strong Sovereign State & Strategic Order",
+          "label_it": "Stato Sovrano Forte e Ordine Strategico",
+          "desc_en": "Long-horizon developmental leadership or decisive sovereign exception over gridlock.",
+          "desc_it": "Guida sviluppista di lungo periodo o autorità sovrana decisa contro la paralisi.",
+          "next_id": "Q_MKT_ORDER"
         }
       ]
     },
@@ -332,6 +381,13 @@
           "desc_en": "Unleash founder-led deep tech, energy, AI, and biotech to escape stagnation and scarcity.",
           "desc_it": "Liberare deep-tech, energia, IA e biotecnologie per uscire da stagnazione e scarsità.",
           "next_id": "LEAF_TECHNO_CAP"
+        },
+        {
+          "label_en": "Convivial Human-Scale Tools",
+          "label_it": "Strumenti Conviviali a Misura d’Uomo",
+          "desc_en": "Keep technology simple, repairable, and subordinate to personal community autonomy.",
+          "desc_it": "Tecnologia semplice, riparabile e al servizio dell’autonomia comunitaria.",
+          "next_id": "LEAF_ILLICH_CONVIV"
         }
       ]
     },
@@ -949,6 +1005,515 @@
         32,
         36,
         32
+      ]
+    },
+    "Q_COM_CORP": {
+      "id": "Q_COM_CORP",
+      "type": "question",
+      "prompt_en": "Inside a strong sovereign order, should vertical syndicates anchor a spiritual nation or pragmatic technocracy?",
+      "prompt_it": "In uno Stato sovrano forte, i sindacati nazionali poggiano su una comunità spirituale o su efficienza tecnica?",
+      "context_en": "Separates Falangism/National-Syndicalism from developmental state technocracy.",
+      "context_it": "Distingue falangismo/nazional-sindacalismo da tecnocrazia sviluppista.",
+      "options": [
+        {
+          "label_en": "Organic National-Syndicalism (Falangist Model)",
+          "label_it": "Nazional-Sindacalismo Organico (Modello Falangista)",
+          "desc_en": "Abolish parties and finance rent; unite producers in national vertical syndicates.",
+          "desc_it": "Superare partiti e rendita finanziaria unendo i produttori in sindacati nazionali.",
+          "next_id": "LEAF_PRIMO_NATSYND"
+        },
+        {
+          "label_en": "Sovereign Emergency Decisionism",
+          "label_it": "Sovranismo Decisionista",
+          "desc_en": "Prioritize indivisible executive authority capable of acting in existential crises.",
+          "desc_it": "Priorità a un esecutivo sovrano capace di decidere nelle crisi estreme.",
+          "next_id": "LEAF_SCHMITT_DEC"
+        }
+      ]
+    },
+    "Q_COM_AUTON": {
+      "id": "Q_COM_AUTON",
+      "type": "question",
+      "prompt_en": "What drives your anti-authoritarian autonomy most deeply?",
+      "prompt_it": "Cosa guida più profondamente la tua autonomia anti-autoritaria?",
+      "context_en": "Separates Situationist anti-spectacle critique from Stirnerite egoism.",
+      "context_it": "Distingue critica situazionista allo spettacolo ed egoismo stirneriano.",
+      "options": [
+        {
+          "label_en": "Subverting Consumer Spectacle & Wage Work",
+          "label_it": "Superare Spettacolo Mediatico e Lavoro Salariato",
+          "desc_en": "Reclaim lived daily experience from alienation and bureaucratic activism.",
+          "desc_it": "Riprendersi la vita quotidiana da alienazione e burocrazia ideologica.",
+          "next_id": "LEAF_DEBORD_POSTLEFT"
+        },
+        {
+          "label_en": "Sovereign Self & Voluntary Unions of Egoists",
+          "label_it": "Io Sovrano e Libere Unioni di Egoisti",
+          "desc_en": "Reject fixed moral duties; associate strictly while freedom and benefit align.",
+          "desc_it": "Rifiutare doveri morali astratti per unioni libere e revocabili.",
+          "next_id": "LEAF_STIRNER_EGO"
+        }
+      ]
+    },
+    "Q_MIX_HETERO": {
+      "id": "Q_MIX_HETERO",
+      "type": "question",
+      "prompt_en": "Which reform or heterodox economic lever appeals most to you?",
+      "prompt_it": "Quale leva di riforma o teoria eterodossa ti convince di più?",
+      "context_en": "Distinguishes Individualist Mutualism, Freiwirtschaft, Radical Liberalism, Social Liberalism, and Evolutionary Social Democracy.",
+      "context_it": "Distingue mutualismo individualista, Freiwirtschaft, liberalismo radicale, social-liberalismo e socialdemocrazia evolutiva.",
+      "options": [
+        {
+          "label_en": "Stateless Individualist Mutualism",
+          "label_it": "Mutualismo Individualista",
+          "desc_en": "Abolish legal monopolies (banking, land, tariffs, patents) for cost-price exchange.",
+          "desc_it": "Eliminare i monopoli legali (banca, terra, dazi, brevetti) per uno scambio equo.",
+          "next_id": "LEAF_TUCKER_INDANARCH"
+        },
+        {
+          "label_en": "Freiwirtschaft & Circulating Free Money",
+          "label_it": "Freiwirtschaft e Moneta Circolante",
+          "desc_en": "Use demurrage currency and public land rent to eliminate hoarding and usury.",
+          "desc_it": "Moneta a leggero deprezzamento e rendita pubblica contro usura e ristagno.",
+          "next_id": "LEAF_GESELL_FREIWIRT"
+        },
+        {
+          "label_en": "Conflictual Radical Liberalism",
+          "label_it": "Liberalismo Radicale",
+          "desc_en": "Energize free civic conflict and independent enterprise against patronage.",
+          "desc_it": "Ravvivare autonomia civica e libera impresa contro ogni paternalismo.",
+          "next_id": "LEAF_GOBETTI_RADLIB"
+        },
+        {
+          "label_en": "New Social Liberalism & Capabilities",
+          "label_it": "Social-Liberalismo dei Diritti Reali",
+          "desc_en": "Guarantee health, schooling, and opportunity so formal liberty becomes real.",
+          "desc_it": "Garantire sanità, scuola e mezzi concreti affinché la libertà sia effettiva.",
+          "next_id": "LEAF_HOBHOUSE_SOCLIB"
+        },
+        {
+          "label_en": "Evolutionary Reformist Social Democracy",
+          "label_it": "Socialdemocrazia Riformista Evolutiva",
+          "desc_en": "Build durable egalitarian gains step by step through parliamentary democracy.",
+          "desc_it": "Costruire uguaglianza duratura passo dopo passo per via parlamentare.",
+          "next_id": "LEAF_BERNSTEIN_SOCDEM"
+        }
+      ]
+    },
+    "Q_MKT_ORDER": {
+      "id": "Q_MKT_ORDER",
+      "type": "question",
+      "prompt_en": "What is the main justification for strong executive authority inside a market order?",
+      "prompt_it": "Cosa giustifica maggiormente un’autorità esecutiva forte dentro un’economia di mercato?",
+      "context_en": "Separates developmental technocracy from decisionist realism.",
+      "context_it": "Distingue tecnocrazia sviluppista e decisionismo realista.",
+      "options": [
+        {
+          "label_en": "Long-Term Meritocratic Growth & Stability",
+          "label_it": "Crescita Meritocratica e Stabilità",
+          "desc_en": "Disciplined planning, clean courts, and world-class infrastructure.",
+          "desc_it": "Pianificazione disciplinata, efficienza pubblica e infrastrutture solide.",
+          "next_id": "LEAF_LKY_DEV"
+        },
+        {
+          "label_en": "Indivisible Sovereign Crisis Command",
+          "label_it": "Comando Sovrano nelle Crisi",
+          "desc_en": "Ability to suspend procedural deadlock when survival is at stake.",
+          "desc_it": "Capacità di superare la paralisi quando è in gioco la tenuta dello Stato.",
+          "next_id": "LEAF_SCHMITT_DEC"
+        }
+      ]
+    },
+    "LEAF_PRIMO_NATSYND": {
+      "type": "leaf",
+      "id": "LEAF_PRIMO_NATSYND",
+      "title_en": "National-Syndicalism (Falangism)",
+      "title_it": "Nazional-Sindacalismo (Falangismo)",
+      "tagline_en": "Organic Nation · Vertical Syndicates",
+      "tagline_it": "Nazione Organica · Sindacati Verticali",
+      "summary_en": "Replaces party factions and speculative finance with state-recognized vertical syndicates uniting workers and producers under national solidarity.",
+      "summary_it": "Sostituisce partiti e finanza speculativa con sindacati verticali che uniscono lavoratori e produttori nella solidarietà nazionale.",
+      "anchor_id": "PRIMO_NATSYND",
+      "government_id": "unitary_dirigiste",
+      "positions": [
+        -72,
+        -30,
+        -78,
+        10,
+        -10,
+        -65
+      ],
+      "doubt": [
+        18,
+        22,
+        18,
+        26,
+        26,
+        20
+      ]
+    },
+    "LEAF_TUCKER_INDANARCH": {
+      "type": "leaf",
+      "id": "LEAF_TUCKER_INDANARCH",
+      "title_en": "Individualist Mutualism",
+      "title_it": "Mutualismo Individualista",
+      "tagline_en": "Free Exchange · Zero Monopolies",
+      "tagline_it": "Scambio Libero · Zero Monopoli",
+      "summary_en": "Aims to abolish the four great state monopolies—banking, land, tariffs, and patents—so voluntary markets converge toward fair labor cost.",
+      "summary_it": "Punta ad abolire i monopoli legali su banca, terra, dazi e brevetti così che lo scambio libero tenda al costo reale del lavoro.",
+      "anchor_id": "TUCKER_INDANARCH",
+      "government_id": "agorist_polycentric",
+      "positions": [
+        92,
+        15,
+        65,
+        30,
+        25,
+        58
+      ],
+      "doubt": [
+        16,
+        20,
+        20,
+        24,
+        24,
+        20
+      ]
+    },
+    "LEAF_GESELL_FREIWIRT": {
+      "type": "leaf",
+      "id": "LEAF_GESELL_FREIWIRT",
+      "title_en": "Freiwirtschaft (Free Economy)",
+      "title_it": "Freiwirtschaft (Economia Libera)",
+      "tagline_en": "Demurrage Money · Land Reform",
+      "tagline_it": "Moneta Circolante · Riforma Fondiaria",
+      "summary_en": "Combines vibrant competitive enterprise with circulating demurrage money and public land rent to end hoarding and unearned interest.",
+      "summary_it": "Unisce iniziativa libera con moneta circolante a leggero deprezzamento e rendita fondiaria pubblica contro usura e ristagno.",
+      "anchor_id": "GESELL_FREIWIRT",
+      "government_id": "distributist_subsidiary",
+      "positions": [
+        52,
+        12,
+        35,
+        20,
+        45,
+        45
+      ],
+      "doubt": [
+        20,
+        18,
+        24,
+        24,
+        20,
+        22
+      ]
+    },
+    "LEAF_SAITO_ECOCOM": {
+      "type": "leaf",
+      "id": "LEAF_SAITO_ECOCOM",
+      "title_en": "Degrowth Eco-Communism",
+      "title_it": "Eco-Comunismo della Decrescita",
+      "tagline_en": "Ecological Commons · Post-Growth",
+      "tagline_it": "Eco-Comuni · Post-Crescita",
+      "summary_en": "Confronts climate overshoot by expanding shared public commons, slashing waste, and moving production beyond profit accumulation.",
+      "summary_it": "Affronta i limiti planetari ampliando i beni comuni, riducendo gli sprechi e superando la logica dell’accumulazione.",
+      "anchor_id": "SAITO_ECOCOM",
+      "government_id": "bioregional_commune",
+      "positions": [
+        35,
+        -85,
+        68,
+        -45,
+        95,
+        65
+      ],
+      "doubt": [
+        20,
+        16,
+        20,
+        20,
+        14,
+        20
+      ]
+    },
+    "LEAF_DEBORD_POSTLEFT": {
+      "type": "leaf",
+      "id": "LEAF_DEBORD_POSTLEFT",
+      "title_en": "Situationist & Post-Left Autonomy",
+      "title_it": "Autonomia Situazionista e Post-Left",
+      "tagline_en": "Anti-Spectacle · Informal Affinity",
+      "tagline_it": "Anti-Spettacolo · Libera Affinità",
+      "summary_en": "Rejects vanguard parties, bureaucracy, and consumer spectacle in favor of lived autonomy, playful critique, and horizontal affinity.",
+      "summary_it": "Rifiuta partiti d’avanguardia, burocrazia e spettacolo mediatico in favore di autonomia vissuta e gruppi informali.",
+      "anchor_id": "DEBORD_POSTLEFT",
+      "government_id": "ancom_federation",
+      "positions": [
+        86,
+        -78,
+        82,
+        -25,
+        55,
+        72
+      ],
+      "doubt": [
+        18,
+        18,
+        18,
+        26,
+        22,
+        20
+      ]
+    },
+    "LEAF_STIRNER_EGO": {
+      "type": "leaf",
+      "id": "LEAF_STIRNER_EGO",
+      "title_en": "Egoist Voluntarism",
+      "title_it": "Volontarismo Egoista",
+      "tagline_en": "Sovereign Self · Voluntary Unions",
+      "tagline_it": "Individuo Sovrano · Libere Unioni",
+      "summary_en": "Strips away coercive moral abstractions—State, Duty, Dogma—anchoring cooperation solely in honest voluntary unions.",
+      "summary_it": "Smonta doveri morali coercitivi (Stato, Dogma, Dovere) fondando la cooperazione solo su unioni volontarie revocabili.",
+      "anchor_id": "STIRNER_EGO",
+      "government_id": "polycentric_voluntary",
+      "positions": [
+        95,
+        18,
+        86,
+        15,
+        22,
+        42
+      ],
+      "doubt": [
+        16,
+        24,
+        18,
+        26,
+        26,
+        24
+      ]
+    },
+    "LEAF_GOBETTI_RADLIB": {
+      "type": "leaf",
+      "id": "LEAF_GOBETTI_RADLIB",
+      "title_en": "Radical Liberalism",
+      "title_it": "Liberalismo Radicale",
+      "tagline_en": "Civic Conflict · Anti-Patronage",
+      "tagline_it": "Conflitto Civico · Anti-Paternalismo",
+      "summary_en": "Champions self-reliant citizenship, independent enterprise, and open cultural conflict against both authoritarianism and passive welfare.",
+      "summary_it": "Difende cittadinanza autonoma, impresa indipendente e conflitto aperto contro autoritarismo e paternalismo passivo.",
+      "anchor_id": "GOBETTI_RADLIB",
+      "government_id": "civic_republican",
+      "positions": [
+        42,
+        18,
+        74,
+        40,
+        20,
+        64
+      ],
+      "doubt": [
+        20,
+        22,
+        18,
+        22,
+        24,
+        20
+      ]
+    },
+    "LEAF_EINAUDI_LIBCON": {
+      "type": "leaf",
+      "id": "LEAF_EINAUDI_LIBCON",
+      "title_en": "Liberal Conservatism",
+      "title_it": "Liberal-Conservatorismo",
+      "tagline_en": "Fiscal Discipline · Open Markets",
+      "tagline_it": "Rigore Fiscale · Mercati Aperti",
+      "summary_en": "Combines competitive anti-monopoly markets, constitutional balanced budgets, and prudent respect for proven social institutions.",
+      "summary_it": "Unisce mercati competitivi senza monopoli, rigore di bilancio costituzionale e rispetto prudente delle istituzioni.",
+      "anchor_id": "EINAUDI_LIBCON",
+      "government_id": "ordoliberal_social_market",
+      "positions": [
+        25,
+        72,
+        -22,
+        15,
+        5,
+        -15
+      ],
+      "doubt": [
+        20,
+        16,
+        22,
+        24,
+        26,
+        22
+      ]
+    },
+    "LEAF_HOBHOUSE_SOCLIB": {
+      "type": "leaf",
+      "id": "LEAF_HOBHOUSE_SOCLIB",
+      "title_en": "New Social Liberalism",
+      "title_it": "Social-Liberalismo",
+      "tagline_en": "Equal Liberty · Capabilities",
+      "tagline_it": "Pari Libertà · Capacità Reali",
+      "summary_en": "Expands classical rights with universal education, healthcare, and economic opportunity so freedom belongs to everyone in practice.",
+      "summary_it": "Amplia i diritti classici con scuola, sanità e opportunità universali affinché la libertà sia concreta per tutti.",
+      "anchor_id": "HOBHOUSE_SOCLIB",
+      "government_id": "parliamentary_welfare",
+      "positions": [
+        -15,
+        -20,
+        65,
+        30,
+        25,
+        60
+      ],
+      "doubt": [
+        20,
+        20,
+        18,
+        22,
+        22,
+        18
+      ]
+    },
+    "LEAF_SPINELLI_EURO": {
+      "type": "leaf",
+      "id": "LEAF_SPINELLI_EURO",
+      "title_en": "European Federalism",
+      "title_it": "Federalismo Europeo",
+      "tagline_en": "Ventotene · Continental Union",
+      "tagline_it": "Ventotene · Unione Federale",
+      "summary_en": "Overcomes warring nation-states through a constitutional European Federation with a sovereign parliament, common rights, and shared fiscal power.",
+      "summary_it": "Supera i nazionalismi tramite una Federazione Europea costituzionale con parlamento sovrano e capacità fiscale comune.",
+      "anchor_id": "SPINELLI_EURO",
+      "government_id": "federal_consensus",
+      "positions": [
+        -25,
+        -28,
+        72,
+        45,
+        40,
+        62
+      ],
+      "doubt": [
+        20,
+        22,
+        18,
+        20,
+        22,
+        20
+      ]
+    },
+    "LEAF_BERNSTEIN_SOCDEM": {
+      "type": "leaf",
+      "id": "LEAF_BERNSTEIN_SOCDEM",
+      "title_en": "Evolutionary Social Democracy",
+      "title_it": "Socialdemocrazia Evolutiva",
+      "tagline_en": "Gradual Reform · Universal Welfare",
+      "tagline_it": "Riformismo · Welfare Universale",
+      "summary_en": "Pursues durable egalitarian progress incrementally through parliamentary coalitions, progressive taxation, and strong labor unions.",
+      "summary_it": "Costruisce progresso egualitario graduale tramite coalizioni parlamentari, fisco progressivo e sindacati forti.",
+      "anchor_id": "BERNSTEIN_SOCDEM",
+      "government_id": "parliamentary_welfare",
+      "positions": [
+        -10,
+        -45,
+        55,
+        35,
+        30,
+        52
+      ],
+      "doubt": [
+        20,
+        18,
+        20,
+        22,
+        22,
+        20
+      ]
+    },
+    "LEAF_ILLICH_CONVIV": {
+      "type": "leaf",
+      "id": "LEAF_ILLICH_CONVIV",
+      "title_en": "Convivial Post-Industrialism",
+      "title_it": "Convivialità Post-Industriale",
+      "tagline_en": "Human-Scale Tools · Autonomy",
+      "tagline_it": "Strumenti Conviviali · Autonomia",
+      "summary_en": "Limits giant institutional monopolies in schooling, medicine, and transport to restore simple, repairable tools controlled by neighbors.",
+      "summary_it": "Limita i monopoli istituzionali in scuola, sanità e trasporti per restituire strumenti semplici controllati dalle comunità.",
+      "anchor_id": "ILLICH_CONVIV",
+      "government_id": "bioregional_commune",
+      "positions": [
+        68,
+        -32,
+        34,
+        -55,
+        76,
+        48
+      ],
+      "doubt": [
+        18,
+        22,
+        24,
+        18,
+        18,
+        22
+      ]
+    },
+    "LEAF_SCHMITT_DEC": {
+      "type": "leaf",
+      "id": "LEAF_SCHMITT_DEC",
+      "title_en": "Decisionist Sovereignism",
+      "title_it": "Sovranismo Decisionista",
+      "tagline_en": "Executive Unity · Order First",
+      "tagline_it": "Unità Esecutiva · Ordine",
+      "summary_en": "Argues that legal rules endure only when backed by an indivisible sovereign authority capable of decisive action in acute crises.",
+      "summary_it": "Sostiene che la legge regga solo se sostenuta da un’autorità sovrana indivisibile capace di decidere nelle crisi.",
+      "anchor_id": "SCHMITT_DEC",
+      "government_id": "sovereign_realist",
+      "positions": [
+        -84,
+        12,
+        -55,
+        -10,
+        -25,
+        -76
+      ],
+      "doubt": [
+        16,
+        26,
+        20,
+        26,
+        26,
+        18
+      ]
+    },
+    "LEAF_LKY_DEV": {
+      "type": "leaf",
+      "id": "LEAF_LKY_DEV",
+      "title_en": "Developmental Technocracy",
+      "title_it": "Tecnocrazia Sviluppista",
+      "tagline_en": "Meritocracy · State Capacity",
+      "tagline_it": "Meritocrazia · Efficienza Statale",
+      "summary_en": "Combines open global markets, rule-of-law discipline, and long-horizon executive planning to deliver rapid material prosperity.",
+      "summary_it": "Unisce mercati aperti, rigore legale e pianificazione esecutiva di lungo periodo per creare rapida prosperità.",
+      "anchor_id": "LKY_DEV",
+      "government_id": "developmental_technocracy",
+      "positions": [
+        -78,
+        36,
+        -15,
+        76,
+        -15,
+        -58
+      ],
+      "doubt": [
+        18,
+        20,
+        24,
+        16,
+        24,
+        20
       ]
     }
   }

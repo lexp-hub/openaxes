@@ -25,35 +25,35 @@ export const MODE_CONFIGS: Record<TestMode, ModeConfig> = {
   bodhi: {
     mode: 'bodhi',
     label: 'Bodhi',
-    targetNodes: 18,
+    targetNodes: 30,
     maxDepth: 2,
     recalibrationMode: 'axiomatic',
     recalibrationLabel: 'Active (Axiomatic Check)',
     epistemicTarget: 'Foundational Roots & Early Grafts',
     description:
-      'Focused 18-node tree that maps your core axioms and immediately tests key tensions.',
+      'Focused 30-node tree that maps your core axioms and immediately tests key tensions.',
   },
   irminsul: {
     mode: 'irminsul',
     label: 'Irminsul',
-    targetNodes: 30,
-    maxDepth: 2,
+    targetNodes: 72,
+    maxDepth: 3,
     recalibrationMode: 'single-tier',
     recalibrationLabel: 'Active (Branch Pass)',
     epistemicTarget: 'Thematic Branches & Coherence',
     description:
-      'Balanced 30-node exploration following your chosen premises into deeper thematic branches.',
+      'Balanced 72-node exploration following your chosen premises into deeper thematic branches.',
   },
   yggdrasil: {
     mode: 'yggdrasil',
     label: 'Yggdrasil',
-    targetNodes: 48,
+    targetNodes: 135,
     maxDepth: 3,
     recalibrationMode: 'continuous',
     recalibrationLabel: 'Active (Continuous Grafts)',
     epistemicTarget: 'Full Canopy & Deep Revision Grafts',
     description:
-      'Complete 48-node diagnostic with third-tier edge cases and continuous retroactive grafts.',
+      'Complete 135-node diagnostic covering heterodox schools, third-tier edge cases, and continuous retroactive grafts.',
   },
 };
 

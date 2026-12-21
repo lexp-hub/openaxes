@@ -52,13 +52,13 @@ export default function EvaluatePage() {
           <p className="oa-muted">{t.startSubtitle}</p>
           <div style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap', marginTop: '1.25rem' }}>
             <button type="button" className="oa-btn oa-btn-primary" onClick={() => startSession('bodhi')}>
-              Bodhi (18)
+              Bodhi (30)
             </button>
             <button type="button" className="oa-btn oa-btn-secondary" onClick={() => startSession('irminsul')}>
-              Irminsul (30)
+              Irminsul (72)
             </button>
             <button type="button" className="oa-btn oa-btn-secondary" onClick={() => startSession('yggdrasil')}>
-              Yggdrasil (48)
+              Yggdrasil (135)
             </button>
           </div>
         </div>
