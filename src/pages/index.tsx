@@ -7,7 +7,6 @@ import { CardStackShowcase } from '@/components/home/CardStackShowcase';
 import {
   HomeHowItWorksBand,
   HomePortraitSection,
-  HomeResultPreviewSection,
   HomeSpectrumSection,
 } from '@/components/home/HomeSections';
 import { AXIS_COLORS, AxisIcon } from '@/components/icons/AxisIcon';
@@ -262,7 +261,7 @@ export default function HomePage() {
         >
           <div style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
             <span className="oa-mono" style={{ fontSize: '11px', fontWeight: 700, color: '#4B5563' }}>
-              {isIt ? '● ANTEPRIMA POSTER COMPATTO' : '● COMPACT POSTER PREVIEW'}
+              {isIt ? '● ANTEPRIMA DOSSIER COMPLETO' : '● FULL DOSSIER PREVIEW'}
             </span>
             <Link
               href="/results?demo=1"
@@ -283,7 +282,7 @@ export default function HomePage() {
               doubt={SAMPLE_DOUBT}
               rankedAnchors={SAMPLE_ANCHORS}
               graftCount={1}
-              defaultFormat="compact"
+              defaultFormat="horizontal"
               previewOnly
             />
           </Link>
@@ -293,10 +292,7 @@ export default function HomePage() {
       {/* 2. What Your Result Includes (6 Features) */}
       <HomePortraitSection />
 
-      {/* 3. Live Sample Result Breakdown */}
-      <HomeResultPreviewSection />
-
-      {/* 4. Dark Pine 3-Step "How It Works" Band */}
+      {/* 3. Dark Pine 3-Step "How It Works" Band */}
       <HomeHowItWorksBand />
 
       {/* 5. The 6 Core Axes + 12 Analytical Sub-Axes Overview */}
@@ -362,8 +358,8 @@ export default function HomePage() {
         {/* 12 Analytical Sub-Axes Compact 4-Domain Card */}
         <div
           style={{
-            background: '#FFFFFF',
-            border: '1px solid #DCDFD9',
+            background: '#E4E7E2',
+            border: '1px solid var(--hair)',
             borderRadius: '20px',
             padding: '20px 22px',
           }}
