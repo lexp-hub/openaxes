@@ -368,6 +368,14 @@ describe('Vector SVG PDF report builder', () => {
 
     expect(html).toContain('#D3D8D1');
     expect(html).toContain('aria-label="Political Compass"');
+    expect(html).toContain('rgb(235,92,118)');
+    expect(html).toContain('rgb(245,208,92)');
+    expect(html).toContain('TRAD');
+    expect(html).toContain('COLL');
+    expect(html).toContain('IND');
+    expect(html).toContain('POLITICA');
+    expect(html).toContain('ECONOMIA');
+    expect(html).toContain('SOCIETÀ');
     expect(html).toContain('aria-label="6-Axis Polar Radar"');
     expect(html).not.toContain('aria-label="Full Expanded Reasoning Tree"');
     expect(html).not.toContain('Albero del Ragionamento');

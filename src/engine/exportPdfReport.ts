@@ -33,7 +33,9 @@ import {
   TestMode,
   TheoreticalAnchor,
 } from '@/engine/dag/types';
+import { computeAggregateMeanDoubt } from '@/engine/math/doubt';
 import { StructuralTrait, projectToCompass } from '@/engine/math/projection';
+import { AXIS_INDEX_MAP, createPositionVector } from '@/engine/math/vector';
 import {
   ConflictCategory,
   ConflictDef,
@@ -211,58 +213,108 @@ function emblemSvg(em: IdeologyEmblem, size = 48): string {
   </svg>`;
 }
 
-/** 2D Orthogonal Political Compass SVG (Authority TOP / Liberty BOTTOM). */
+/**
+ * 2D Orthogonal Political Compass SVG matching `CompassProjection.tsx` 1:1:
+ * - 18×18 bilinear 4-corner gradient (Authority TOP / Liberty BOTTOM)
+ * - Subtle ±50 gridlines & center cross axes
+ * - Top-5 anchors projected with `projectToCompass` + rounded white pill labels
+ * - Doubt halo driven by `computeAggregateMeanDoubt`
+ */
 function buildCompassSvg(
   positions: Float64Array,
   doubt: Float64Array,
   rankedAnchors: AnchorMatch[],
   isIt: boolean
 ): string {
-  const S = 280;
-  const pad = 26;
+  const S = 400;
+  const pad = 34;
   const inner = S - pad * 2;
-  const cx = S / 2;
-  const cy = S / 2;
-  const compass = projectToCompass(positions);
-  const toX = (econ: number) => pad + ((econ + 100) / 200) * inner;
-  const toY = (sov: number) => pad + ((sov + 100) / 200) * inner;
+  const toX = (val: number) => pad + ((val + 100) / 200) * inner;
+  const toY = (val: number) => pad + ((val + 100) / 200) * inner;
 
+  const steps = 18;
+  const cw = inner / steps;
+  const tl: [number, number, number] = [235, 92, 118]; // Auth-Left
+  const tr: [number, number, number] = [88, 152, 235]; // Auth-Right
+  const bl: [number, number, number] = [104, 206, 134]; // Lib-Left
+  const br: [number, number, number] = [245, 208, 92]; // Lib-Right
+
+  const gradRects: string[] = [];
+  for (let iy = 0; iy < steps; iy++) {
+    const ty = iy / (steps - 1);
+    for (let ix = 0; ix < steps; ix++) {
+      const tx = ix / (steps - 1);
+      const r = Math.round(
+        (1 - tx) * (1 - ty) * tl[0] +
+          tx * (1 - ty) * tr[0] +
+          (1 - tx) * ty * bl[0] +
+          tx * ty * br[0]
+      );
+      const g = Math.round(
+        (1 - tx) * (1 - ty) * tl[1] +
+          tx * (1 - ty) * tr[1] +
+          (1 - tx) * ty * bl[1] +
+          tx * ty * br[1]
+      );
+      const b = Math.round(
+        (1 - tx) * (1 - ty) * tl[2] +
+          tx * (1 - ty) * tr[2] +
+          (1 - tx) * ty * bl[2] +
+          tx * ty * br[2]
+      );
+      gradRects.push(
+        `<rect x="${(pad + ix * cw).toFixed(1)}" y="${(pad + iy * cw).toFixed(1)}" width="${(cw + 0.9).toFixed(1)}" height="${(cw + 0.9).toFixed(1)}" fill="rgb(${r},${g},${b})"/>`
+      );
+    }
+  }
+
+  const compass = projectToCompass(positions);
+  const meanDoubt = computeAggregateMeanDoubt(doubt);
   const userX = toX(compass.x);
   const userY = toY(compass.y);
-  const avgDoubt = ((doubt[0] ?? 40) + (doubt[1] ?? 40)) / 2;
-  const haloR = Math.max(10, (avgDoubt / 100) * 36);
+  const haloR = Math.max(10, (meanDoubt / 100) * 44);
 
-  const q = inner / 2;
   const anchorDots = rankedAnchors
     .slice(0, 5)
     .map((m) => {
-      const ae = m.anchor.target_vector.Economy ?? 0;
-      const as = m.anchor.target_vector.Sovereignty ?? 0;
-      const ax = toX(ae);
-      const ay = toY(as);
-      const lastName = m.anchor.thinker_name.split(' ').slice(-1)[0] ?? '';
+      const anchorVec = createPositionVector();
+      for (const [axis, val] of Object.entries(m.anchor.target_vector)) {
+        const idx = AXIS_INDEX_MAP[axis as keyof typeof AXIS_INDEX_MAP];
+        if (idx !== undefined && typeof val === 'number') {
+          anchorVec[idx] = val;
+        }
+      }
+      const ap = projectToCompass(anchorVec);
+      const ax = toX(ap.x);
+      const ay = toY(ap.y);
+      const shortLbl = m.anchor.thinker_name.split(' ').slice(-1)[0] ?? m.anchor.label.slice(0, 12);
+      const estW = Math.max(24, shortLbl.length * 6.0);
+      const lx = ax + estW + 16 > pad + inner ? ax - estW - 12 : ax + 7;
       return `<g>
-        <circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="3.4" fill="#FFFFFF" stroke="#111827" stroke-width="1.3"/>
-        <text x="${(ax + 5).toFixed(1)}" y="${(ay + 3).toFixed(1)}" font-size="7.8" font-weight="600" fill="#1F2937">${esc(lastName)}</text>
+        <circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="4" fill="#FFFFFF" stroke="rgba(17,24,39,0.55)" stroke-width="1.2"/>
+        <rect x="${(lx - 3).toFixed(1)}" y="${(ay - 7.2).toFixed(1)}" width="${(estW + 6).toFixed(1)}" height="14.4" rx="4" fill="rgba(255,255,255,0.86)"/>
+        <text x="${lx.toFixed(1)}" y="${(ay + 3.2).toFixed(1)}" font-size="9.5" font-weight="600" fill="#111827">${esc(shortLbl)}</text>
       </g>`;
     })
     .join('');
 
-  return `<svg viewBox="0 0 ${S} ${S}" width="100%" style="max-width:265px;display:block;margin:0 auto" role="img" aria-label="Political Compass">
-    <rect x="${pad}" y="${pad}" width="${q}" height="${q}" fill="#E6B8BE" rx="2"/>
-    <rect x="${pad + q}" y="${pad}" width="${q}" height="${q}" fill="#BDD2EB"/>
-    <rect x="${pad}" y="${pad + q}" width="${q}" height="${q}" fill="#C7E3CE"/>
-    <rect x="${pad + q}" y="${pad + q}" width="${q}" height="${q}" fill="#E8E1F0"/>
-    <line x1="${cx}" y1="${pad}" x2="${cx}" y2="${pad + inner}" stroke="#334155" stroke-width="1"/>
-    <line x1="${pad}" y1="${cy}" x2="${pad + inner}" y2="${cy}" stroke="#334155" stroke-width="1"/>
-    <rect x="${pad}" y="${pad}" width="${inner}" height="${inner}" fill="none" stroke="#334155" stroke-width="1.15"/>
-    <text x="${cx}" y="16" text-anchor="middle" font-size="9" font-weight="700" fill="#111827">${isIt ? 'AUTORITÀ · CENTRALISMO' : 'AUTHORITY · CENTRALIZED'}</text>
-    <text x="${cx}" y="${S - 8}" text-anchor="middle" font-size="9" font-weight="700" fill="#111827">${isIt ? 'LIBERTÀ · AUTONOMIA' : 'LIBERTY · DISTRIBUTED'}</text>
-    <text x="11" y="${cy}" text-anchor="middle" font-size="8.6" font-weight="700" fill="#111827" transform="rotate(-90 11 ${cy})">${isIt ? 'BENI COMUNI' : 'COMMONS'}</text>
-    <text x="${S - 11}" y="${cy}" text-anchor="middle" font-size="8.6" font-weight="700" fill="#111827" transform="rotate(90 ${S - 11} ${cy})">${isIt ? 'MERCATI' : 'MARKETS'}</text>
+  return `<svg viewBox="0 0 ${S} ${S}" width="100%" style="max-width:248px;display:block;flex:1 1 auto;min-width:0" role="img" aria-label="Political Compass">
+    <defs><clipPath id="pdf-compass-clip"><rect x="${pad}" y="${pad}" width="${inner}" height="${inner}" rx="10"/></clipPath></defs>
+    <g clip-path="url(#pdf-compass-clip)">${gradRects.join('')}</g>
+    <line x1="${toX(-50).toFixed(1)}" y1="${pad}" x2="${toX(-50).toFixed(1)}" y2="${pad + inner}" stroke="rgba(255,255,255,0.36)" stroke-width="1"/>
+    <line x1="${toX(50).toFixed(1)}" y1="${pad}" x2="${toX(50).toFixed(1)}" y2="${pad + inner}" stroke="rgba(255,255,255,0.36)" stroke-width="1"/>
+    <line x1="${pad}" y1="${toY(-50).toFixed(1)}" x2="${pad + inner}" y2="${toY(-50).toFixed(1)}" stroke="rgba(255,255,255,0.36)" stroke-width="1"/>
+    <line x1="${pad}" y1="${toY(50).toFixed(1)}" x2="${pad + inner}" y2="${toY(50).toFixed(1)}" stroke="rgba(255,255,255,0.36)" stroke-width="1"/>
+    <line x1="${toX(0).toFixed(1)}" y1="${pad}" x2="${toX(0).toFixed(1)}" y2="${pad + inner}" stroke="rgba(17,24,39,0.42)" stroke-width="1.4"/>
+    <line x1="${pad}" y1="${toY(0).toFixed(1)}" x2="${pad + inner}" y2="${toY(0).toFixed(1)}" stroke="rgba(17,24,39,0.42)" stroke-width="1.4"/>
+    <rect x="${pad}" y="${pad}" width="${inner}" height="${inner}" rx="10" fill="none" stroke="rgba(17,24,39,0.25)" stroke-width="1.25"/>
     ${anchorDots}
-    <circle cx="${userX.toFixed(1)}" cy="${userY.toFixed(1)}" r="${haloR.toFixed(1)}" fill="rgba(29,75,59,0.16)" stroke="#1D4B3B" stroke-width="1.2" stroke-dasharray="3 2.5"/>
-    <circle cx="${userX.toFixed(1)}" cy="${userY.toFixed(1)}" r="5.6" fill="#1D4B3B" stroke="#FFFFFF" stroke-width="2"/>
+    <circle cx="${userX.toFixed(1)}" cy="${userY.toFixed(1)}" r="${haloR.toFixed(1)}" fill="rgba(255,255,255,0.36)" stroke="rgba(17,24,39,0.55)" stroke-width="1.3"/>
+    <circle cx="${userX.toFixed(1)}" cy="${userY.toFixed(1)}" r="7.5" fill="#111827" stroke="#FFFFFF" stroke-width="2.4"/>
+    <text x="${S / 2}" y="18" text-anchor="middle" font-size="10.5" font-weight="700" fill="#374151">${isIt ? 'CENTRALIZZATO / AUTORITÀ' : 'AUTHORITY / CENTRALIZED'}</text>
+    <text x="${S / 2}" y="${S - 11}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#374151">${isIt ? 'DISTRIBUITO / LIBERTÀ' : 'LIBERTY / DISTRIBUTED'}</text>
+    <text x="15" y="${S / 2}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#374151" transform="rotate(-90 15 ${S / 2})">${isIt ? 'COMUNI (-X)' : 'COMMONS (-X)'}</text>
+    <text x="${S - 12}" y="${S / 2}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#374151" transform="rotate(-90 ${S - 12} ${S / 2})">${isIt ? 'MERCATI (+X)' : 'MARKETS (+X)'}</text>
   </svg>`;
 }
 
@@ -409,6 +461,42 @@ export function buildPrintablePdfReportHtml(input: PdfReportInput): string {
   const compassSvg = buildCompassSvg(positions, doubt, rankedAnchors, isIt);
   const radarSvg = buildRadarSvg(positions, doubt, isIt);
   const dualBarsHtml = buildDualStateBarsHtml(positions, doubt, isIt);
+
+  const compassVBars = [
+    { val: positions[2] ?? 0, topLbl: 'TRAD', botLbl: 'PROG', topC: '#3B82F6', botC: '#10B981' },
+    { val: positions[1] ?? 0, topLbl: 'COLL', botLbl: 'MKT', topC: '#EF4444', botC: '#0EA5E9' },
+    { val: positions[4] ?? 0, topLbl: 'IND', botLbl: 'ECO', topC: '#6B7280', botC: '#22C55E' },
+  ];
+  const compassVBarsHtml = compassVBars
+    .map((vb) => {
+      const pct = ((vb.val + 100) / 200) * 100;
+      const tickY = Math.max(2, Math.min(132, (pct / 100) * 134));
+      return `<div style="display:flex;flex-direction:column;align-items:center;gap:3px">
+        <span style="font-size:6.6px;font-weight:700;color:#4B5563">${vb.topLbl}</span>
+        <svg width="16" height="134" viewBox="0 0 16 134" style="display:block">
+          <defs><linearGradient id="pdf-vb-${vb.topLbl}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${vb.topC}"/><stop offset="100%" stop-color="${vb.botC}"/></linearGradient></defs>
+          <rect x="3" y="0" width="10" height="134" rx="5" fill="url(#pdf-vb-${vb.topLbl})"/>
+          <rect x="0.8" y="${(tickY - 2).toFixed(1)}" width="14.4" height="4" rx="1.5" fill="#111827" stroke="#FFFFFF" stroke-width="1"/>
+        </svg>
+        <span style="font-size:6.6px;font-weight:700;color:#4B5563">${vb.botLbl}</span>
+      </div>`;
+    })
+    .join('');
+
+  const econVal = positions[1] ?? 0;
+  const cultVal = positions[2] ?? 0;
+  const compassFamily =
+    compass.x < 0 && compass.y >= 0
+      ? isIt ? 'Comuni Distribuiti' : 'Distributed Commons'
+      : compass.x < 0 && compass.y < 0
+      ? isIt ? 'Sinistra Central.' : 'Centralized Left'
+      : compass.x >= 0 && compass.y >= 0
+      ? isIt ? 'Mercato Libero' : 'Distributed Markets'
+      : isIt ? 'Ordine Mercato' : 'Centralized Markets';
+  const compassEconPill =
+    econVal < -25 ? (isIt ? 'Collettivo' : 'Collective') : econVal > 25 ? (isIt ? 'Mercato' : 'Market') : isIt ? 'Misto' : 'Mixed';
+  const compassSocPill =
+    cultVal > 20 ? (isIt ? 'Pluralista' : 'Pluralist') : cultVal < -20 ? (isIt ? 'Tradizione' : 'Traditional') : isIt ? 'Equilibrato' : 'Balanced';
 
   const leafMarkSvg = `<svg width="22" height="22" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;display:block">
     <defs><mask id="pdf-leaf-mask"><rect width="32" height="32" fill="#FFFFFF"/><path d="M7.5 24.5L21 11" stroke="#000000" stroke-width="2.2" stroke-linecap="round"/><path d="M13.8 18.2L13.5 13.5M13.8 18.2L18.5 18.5" stroke="#000000" stroke-width="1.6" stroke-linecap="round"/></mask></defs>
@@ -767,11 +855,35 @@ export function buildPrintablePdfReportHtml(input: PdfReportInput): string {
 
   <!-- 1. COMPASS + DUAL-STATE COORDINATES -->
   <div class="grid-2" style="margin-bottom:10px;align-items:stretch">
-    <section class="oa-card" style="margin-bottom:0">
-      <div class="kicker">— ${isIt ? 'PROIEZIONE 2D' : '2D PROJECTION'}</div>
-      <h2 class="sec-h2" style="font-size:14.5px;margin-bottom:5px">${isIt ? 'Compasso Ortogonale 2D' : '2D Orthogonal Compass'}</h2>
-      ${compassSvg}
-      <div style="font-size:7.3px;color:#6B7280;text-align:center;margin-top:4px">
+    <section class="oa-card" style="margin-bottom:0;display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+        <div>
+          <div class="kicker">— ${isIt ? 'PROIEZIONE 2D' : '2D PROJECTION'}</div>
+          <h2 class="sec-h2" style="font-size:13.8px;margin-bottom:0">${isIt ? 'Compasso Ortogonale 2D' : '2D Orthogonal Compass'}</h2>
+        </div>
+        <span style="font-size:7.6px;font-weight:700;padding:3px 8px;border-radius:999px;background:#F3F4F6;color:#111827;font-variant-numeric:tabular-nums;white-space:nowrap">
+          (${compass.x.toFixed(0)}, ${compass.y.toFixed(0)})
+        </span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;justify-content:center">
+        ${compassSvg}
+        <div style="display:flex;gap:6px;align-items:center;flex-shrink:0">${compassVBarsHtml}</div>
+      </div>
+      <div class="grid-3" style="gap:5px">
+        <div style="padding:5px 7px;border-radius:8px;background:#F3F4F6">
+          <div style="font-size:6.2px;color:#6B7280;font-weight:700">${isIt ? 'POLITICA' : 'POLITICALLY'}</div>
+          <div style="font-size:8px;font-weight:700;color:#111827">${esc(compassFamily)}</div>
+        </div>
+        <div style="padding:5px 7px;border-radius:8px;background:#FEE2E2">
+          <div style="font-size:6.2px;color:#991B1B;font-weight:700">${isIt ? 'ECONOMIA' : 'ECONOMICALLY'}</div>
+          <div style="font-size:8px;font-weight:700;color:#111827">${esc(compassEconPill)}</div>
+        </div>
+        <div style="padding:5px 7px;border-radius:8px;background:#E0F2FE">
+          <div style="font-size:6.2px;color:#0369A1;font-weight:700">${isIt ? 'SOCIETÀ' : 'SOCIALLY'}</div>
+          <div style="font-size:8px;font-weight:700;color:#111827">${esc(compassSocPill)}</div>
+        </div>
+      </div>
+      <div style="font-size:7.1px;color:#6B7280">
         ${isIt ? 'Il raggio dell’alone scala con il dubbio epistemico medio' : 'Halo radius scales with aggregate epistemic doubt'}
       </div>
     </section>
