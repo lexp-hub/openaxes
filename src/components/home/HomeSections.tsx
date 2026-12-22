@@ -387,7 +387,7 @@ export function HomeAccuracySection() {
         <div
           className="oa-card"
           style={{
-            background: '#FFFFFF',
+            background: 'rgba(255, 255, 255, 0.72)',
             border: '1px solid var(--hair-strong)',
             padding: '16px 18px',
           }}
@@ -406,7 +406,7 @@ export function HomeAccuracySection() {
         <div
           className="oa-card"
           style={{
-            background: '#FFFFFF',
+            background: 'rgba(255, 255, 255, 0.72)',
             border: '1px solid var(--hair-strong)',
             padding: '16px 18px',
           }}
@@ -425,7 +425,7 @@ export function HomeAccuracySection() {
         <div
           className="oa-card"
           style={{
-            background: '#FFFFFF',
+            background: 'rgba(255, 255, 255, 0.72)',
             border: '1px solid var(--hair-strong)',
             padding: '16px 18px',
           }}

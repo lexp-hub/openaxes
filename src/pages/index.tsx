@@ -328,7 +328,11 @@ export default function HomePage() {
               <div
                 key={axis.id}
                 className="oa-card oa-card-hover"
-                style={{ padding: '20px', background: '#FFFFFF', border: '1px solid var(--hair-strong)' }}
+                style={{
+                  padding: '20px',
+                  background: 'rgba(255, 255, 255, 0.72)',
+                  border: '1px solid var(--hair-strong)',
+                }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '6px' }}>
                   <span
@@ -366,7 +370,7 @@ export default function HomePage() {
         {/* 12 Analytical Sub-Axes Compact 4-Domain Card */}
         <div
           style={{
-            background: '#FFFFFF',
+            background: 'rgba(255, 255, 255, 0.72)',
             border: '1px solid var(--hair-strong)',
             borderRadius: '20px',
             padding: '20px 22px',
