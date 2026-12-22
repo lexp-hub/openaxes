@@ -444,44 +444,8 @@ export default function HomePage() {
         <CardStackShowcase />
       </section>
 
-      {/* 8. Expanded FAQ (10 items) */}
-      <section className="oa-home-sec" style={{ padding: '44px 0 48px', borderTop: '1px solid var(--hair)' }}>
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
-            gap: '24px 40px',
-            alignItems: 'start',
-          }}
-        >
-          <div>
-            <h2 className="oa-serif" style={{ fontSize: 'clamp(28px, 3.6vw, 40px)', margin: '0 0 10px' }}>
-              {t.faqSection.titleStart}
-              <em>{t.faqSection.titleEm}</em>.
-            </h2>
-            <p className="oa-muted" style={{ margin: 0, fontSize: '15px', maxWidth: '340px' }}>
-              {t.faqSection.subtitle}
-            </p>
-          </div>
-
-          <div>
-            {t.faqSection.items.map((item) => (
-              <details key={item.q} className="oa-faq-item">
-                <summary>
-                  <span>{item.q}</span>
-                  <span className="oa-mono" style={{ color: 'var(--quiet)' }}>+</span>
-                </summary>
-                <p className="oa-muted" style={{ margin: '10px 0 0', fontSize: '14.5px', lineHeight: 1.55 }}>
-                  {item.a}
-                </p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 9. Final Dark Depth Selector Band (Irminsul highlighted) */}
-      <section style={{ padding: '12px 0 24px' }}>
+      {/* 8. Dark Depth Selector Band (Irminsul highlighted) */}
+      <section style={{ padding: '12px 0 44px' }}>
         <div className="oa-band-dark">
           <h2 className="oa-serif" style={{ fontSize: 'clamp(28px, 3.5vw, 40px)', margin: '0 0 8px' }}>
             {t.depthSection.titleStart}
@@ -583,6 +547,42 @@ export default function HomePage() {
                 </div>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* 9. Expanded FAQ (10 items) at the very bottom above footer */}
+      <section className="oa-home-sec" style={{ padding: '44px 0 36px', borderTop: '1px solid var(--hair)' }}>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
+            gap: '24px 40px',
+            alignItems: 'start',
+          }}
+        >
+          <div>
+            <h2 className="oa-serif" style={{ fontSize: 'clamp(28px, 3.6vw, 40px)', margin: '0 0 10px' }}>
+              {t.faqSection.titleStart}
+              <em>{t.faqSection.titleEm}</em>.
+            </h2>
+            <p className="oa-muted" style={{ margin: 0, fontSize: '15px', maxWidth: '340px' }}>
+              {t.faqSection.subtitle}
+            </p>
+          </div>
+
+          <div>
+            {t.faqSection.items.map((item) => (
+              <details key={item.q} className="oa-faq-item">
+                <summary>
+                  <span>{item.q}</span>
+                  <span className="oa-mono" style={{ color: 'var(--quiet)' }}>+</span>
+                </summary>
+                <p className="oa-muted" style={{ margin: '10px 0 0', fontSize: '14.5px', lineHeight: 1.55 }}>
+                  {item.a}
+                </p>
+              </details>
+            ))}
           </div>
         </div>
       </section>
