@@ -19,9 +19,9 @@
       "Ecology": 20,
       "Justice": 15
     },
-    "alignment_en": "Cantonal decentralization is strong. Binding citizen referendums exist.",
+    "alignment_en": "Strong cantonal decentralization and binding citizen referendums.",
     "alignment_it": "Forte decentralizzazione cantonale e referendum vincolanti.",
-    "friction_en": "Economies are open. They have strong private property protections.",
+    "friction_en": "Open market economy with strong private property protections.",
     "friction_it": "Economia di mercato aperta, con forte tutela della proprietà privata."
   },
   {
@@ -44,9 +44,9 @@
       "Ecology": 55,
       "Justice": 68
     },
-    "alignment_en": "Restorative justice. Pluralist civil rights and ecological stewardship too.",
+    "alignment_en": "Restorative justice, pluralist civil rights, and ecological stewardship.",
     "alignment_it": "Giustizia riparativa, diritti civili pluralisti e tutela ambientale.",
-    "friction_en": "A fiscally robust central state exists. It has high regulatory coordination.",
+    "friction_en": "Fiscally robust central state and high regulatory coordination.",
     "friction_it": "Stato centrale fiscalmente robusto e forte coordinamento regolatorio."
   },
   {
@@ -69,7 +69,7 @@
       "Ecology": 62,
       "Justice": 58
     },
-    "alignment_en": "High labor mobility exists. It's paired with generous collective safety nets and wind energy.",
+    "alignment_en": "High labor mobility paired with generous collective safety nets and wind energy.",
     "alignment_it": "Forte sicurezza sociale. Abbinata a flessibilità lavorativa e energia eolica.",
     "friction_en": "Tighter civic assimilation and border rules than neighboring Nordic peers.",
     "friction_it": "Norme di integrazione civica e controllo delle frontiere più restrittivi rispetto ai vicini nordici."
@@ -94,9 +94,9 @@
       "Ecology": 42,
       "Justice": 82
     },
-    "alignment_en": "Public ownership of resource rent exists. World-leading rehabilitative prisons are also a feature.",
+    "alignment_en": "Public ownership of resource rent and world-leading rehabilitative prisons.",
     "alignment_it": "La proprietà pubblica della rendita delle risorse. Le carceri sono orientate al recupero.",
-    "friction_en": "Economy remains tied to offshore oil and gas exports.",
+    "friction_en": "Economy still partly anchored in offshore oil and gas exports.",
     "friction_it": "L'economia è ancora legata all'export di idrocarburi. Idrocarburi sono una parte di essa."
   },
   {
@@ -119,9 +119,9 @@
       "Ecology": 60,
       "Justice": 66
     },
-    "alignment_en": "Equal public schooling. Housing-first policy and low corruption exist too.",
+    "alignment_en": "Equal public schooling, housing-first policy, and low corruption.",
     "alignment_it": "Istruzione pubblica paritaria d'eccellenza, politiche housing-first e bassa corruzione.",
-    "friction_en": "Civic defense obligations are strong. The administrative structure is unitary.",
+    "friction_en": "Strong civic defense obligations and unitary administrative structure.",
     "friction_it": "Forti doveri di difesa civica e struttura amministrativa unitaria."
   },
   {
@@ -144,9 +144,9 @@
       "Ecology": 68,
       "Justice": 70
     },
-    "alignment_en": "Civic accountability matters. Direct accountability is key, along with gender parity and nearly 100% renewable energy.",
+    "alignment_en": "Direct civic accountability, gender parity, and nearly 100% renewable energy.",
     "alignment_it": "Civica responsabilità diretta. Parità di genere e energia quasi al 100% rinnovabile.",
-    "friction_en": "Geographic isolation matters. Countries have a narrow export base.",
+    "friction_en": "Geographic isolation and narrow export base.",
     "friction_it": "Isolamento geografico e base produttiva ed esportatrice ristretta."
   },
   {
@@ -169,9 +169,9 @@
       "Ecology": 18,
       "Justice": 8
     },
-    "alignment_en": "E-governance is transparent. Low bureaucracy and high entrepreneurial openness exist too.",
+    "alignment_en": "Transparent e-governance, low bureaucracy, and high entrepreneurial openness.",
     "alignment_it": "Amministrazione digitale trasparente, poca burocrazia e forte spirito imprenditoriale.",
-    "friction_en": "Redistribution is limited. Western European welfare states do more.",
+    "friction_en": "Limited redistribution compared with Western European welfare states.",
     "friction_it": "Redistribuzione più limitata rispetto ai modelli socialdemocratici dell'Europa occidentale."
   },
   {
@@ -194,9 +194,9 @@
       "Ecology": 32,
       "Justice": 42
     },
-    "alignment_en": "Institutional compromise matters. Civil liberties and urban cycling are pragmatic transit options too.",
+    "alignment_en": "Institutional compromise, civil liberties, and pragmatic urban cycling/transit.",
     "alignment_it": "Compromesso istituzionale, libertà civili e mobilità urbana sostenibile.",
-    "friction_en": "Intensive agro-industry exists. Corporate tax competition creates tensions.",
+    "friction_en": "Intensive agro-industry and corporate tax competition tensions.",
     "friction_it": "Tensioni sull'agricoltura intensiva e concorrenza fiscale."
   },
   {
@@ -219,9 +219,9 @@
       "Ecology": 38,
       "Justice": 30
     },
-    "alignment_en": "Federal Länder have autonomy. They also have worker co-determination and antitrust discipline.",
+    "alignment_en": "Federal Länder autonomy, worker co-determination, and antitrust discipline.",
     "alignment_it": "Autonomia dei Länder, codeterminazione operaia, disciplina antitrust.",
-    "friction_en": "Consensus takes time. Bureaucracy is slow and digital infrastructure modernization is cautious.",
+    "friction_en": "Slow consensus bureaucracy and cautious digital/infrastructure modernization.",
     "friction_it": "La burocrazia procede a rilento. La modernizzazione infrastrutturale avanza con cautela."
   },
   {
@@ -246,7 +246,7 @@
     },
     "alignment_en": "Civic universalism (laïcité), public nuclear/rail scale, and strong labor law.",
     "alignment_it": "Universalismo civico, laïcité, infrastrutture pubbliche strategiche e tutele del lavoro.",
-    "friction_en": "Paris has a centralized bureaucracy. Tension exists with regional autonomy.",
+    "friction_en": "Centralized Parisian bureaucracy and tension with regional autonomy.",
     "friction_it": "Burocrazia centralizzata. Frizioni con le autonomie regionali."
   },
   {
@@ -269,9 +269,9 @@
       "Ecology": 12,
       "Justice": 10
     },
-    "alignment_en": "Constitutional social rights exist. There's also universal healthcare and cooperative heritage.",
+    "alignment_en": "Constitutional social rights, universal healthcare, and cooperative heritage.",
     "alignment_it": "Diritti sociali sanciti dalla Costituzione, sanità universale e forte tradizione cooperativa.",
-    "friction_en": "Administrative sluggishness happens. High public debt and north-south divides are also issues.",
+    "friction_en": "Administrative sluggishness, high public debt, and north-south divides.",
     "friction_it": "Lentezza amministrativa, alto debito pubblico e persistente divario territoriale."
   },
   {
@@ -294,9 +294,9 @@
       "Ecology": -15,
       "Justice": -80
     },
-    "alignment_en": "Public housing mastery matters. Anti-corruption discipline and long-term urban planning are also key.",
+    "alignment_en": "Public housing mastery, anti-corruption discipline, and long-term urban planning.",
     "alignment_it": "Edilizia pubblica efficace, rigorosa disciplina anticorruzione e pianificazione urbana di lungo periodo.",
-    "friction_en": "Strict political limits exist. Punitive criminal law and curtailed civil dissent are also in place.",
+    "friction_en": "Strict political limits, punitive criminal law, and curtailed civil dissent.",
     "friction_it": "Forti limiti al dissenso politico. Il codice penale è molto severo."
   },
   {
@@ -319,9 +319,9 @@
       "Ecology": 10,
       "Justice": -45
     },
-    "alignment_en": "Cities have high civic order. Long-term industrial coordination and transit excellence are also present.",
+    "alignment_en": "High civic order, long-term industrial coordination, and transit excellence.",
     "alignment_it": "Civico ordine ad alta fiducia. Coordinamento industriale e trasporti sono eccellenti.",
-    "friction_en": "Conformity pressure is high. Low immigration openness and punitive conviction rates exist too.",
+    "friction_en": "Conformity pressure, low immigration openness, and punitive conviction rates.",
     "friction_it": "Pressione al conformismo. Sistema penale è severo e apertura bassa."
   },
   {
@@ -344,9 +344,9 @@
       "Ecology": -25,
       "Justice": -32
     },
-    "alignment_en": "Extraordinary R&D velocity. Digital infrastructure and universal healthcare are key too.",
+    "alignment_en": "Extraordinary R&D velocity, digital infrastructure, and universal healthcare.",
     "alignment_it": "Straordinaria rapidità in ricerca e sviluppo, infrastrutture digitali e sanità universale.",
-    "friction_en": "Chaebol dominate the market. Concentration is high and pressure's intense, both in education and the workplace.",
+    "friction_en": "Chaebol market concentration and intense educational/workplace pressure.",
     "friction_it": "La concentrazione economica si addensa nei chaebol. La pressione lavorativa è forte."
   },
   {
@@ -369,9 +369,9 @@
       "Ecology": -42,
       "Justice": -58
     },
-    "alignment_en": "Strong free-speech protections exist. Federal experimentation and frontier innovation happen too.",
+    "alignment_en": "Strong free-speech protections, federal experimentation, and frontier innovation.",
     "alignment_it": "Tutela della libertà di parola, federalismo, innovazione di frontiera.",
-    "friction_en": "Wealth inequality is high. Costly healthcare and high incarceration rates are also issues.",
+    "friction_en": "High wealth inequality, costly healthcare, and high incarceration rates.",
     "friction_it": "Disuguaglianza è alta. Sanità costa molto e il tasso di carcerazione è alto."
   },
   {
@@ -394,9 +394,9 @@
       "Ecology": 25,
       "Justice": 42
     },
-    "alignment_en": "Provincial federalism exists. There's also universal healthcare and official pluralism.",
+    "alignment_en": "Provincial federalism, universal healthcare, and official pluralism.",
     "alignment_it": "Federalismo provinciale, sanità pubblica universale e pluralismo istituzionale.",
-    "friction_en": "Natural-resource extraction creates tensions. Urban areas face housing affordability crises.",
+    "friction_en": "Natural-resource extraction tensions and urban housing affordability crises.",
     "friction_it": "Tensioni estrattive. Crisi dell'accessibilità abitativa."
   },
   {
@@ -419,9 +419,9 @@
       "Ecology": 54,
       "Justice": 52
     },
-    "alignment_en": "Clean governance. Rivers get legal personhood. Open trade policy is also part of this.",
+    "alignment_en": "Clean governance, legal personhood for rivers, and open trade policy.",
     "alignment_it": "Amministrazione trasparente, personalità giuridica riconosciuta ai fiumi e politica commerciale aperta.",
-    "friction_en": "Agricultural emissions are a problem. Small markets rely heavily on imports.",
+    "friction_en": "Agricultural emissions and small-market import dependency.",
     "friction_it": "Alte emissioni agricole e forte dipendenza dai mercati esteri."
   },
   {
@@ -444,9 +444,9 @@
       "Ecology": 66,
       "Justice": 58
     },
-    "alignment_en": "Renewable grid is nearly 98%. We also have drug decriminalization and stable civil norms.",
+    "alignment_en": "Nearly 98% renewable grid, drug decriminalization, and stable civil norms.",
     "alignment_it": "Rete quasi al 98% rinnovabile. Decriminalizzazione e stabilità civica sono anche obiettivi.",
-    "friction_en": "Industrial scale is limited. Regional economies are volatile.",
+    "friction_en": "Limited industrial scale and regional economic volatility.",
     "friction_it": "Scala industriale contenuta. Volatilità varia a livello regionale."
   },
   {
@@ -469,9 +469,9 @@
       "Ecology": 86,
       "Justice": 54
     },
-    "alignment_en": "Abolished its standing army in 1948. They invested heavily in education and forests.",
+    "alignment_en": "Abolished standing army in 1948, investing heavily in education and forests.",
     "alignment_it": "Nel 1948 l'esercito viene abolito. I fondi vanno alla scuola pubblica e alla riforestazione.",
-    "friction_en": "Fiscal deficits persist. Rural areas have infrastructure gaps.",
+    "friction_en": "Persistent fiscal deficits and rural infrastructure gaps.",
     "friction_it": "Deficit fiscale persistente. Lacune nelle infrastrutture rurali."
   },
   {
@@ -494,9 +494,9 @@
       "Ecology": 42,
       "Justice": -35
     },
-    "alignment_en": "Universal public healthcare and literacy exist. The ecological footprint per capita is low.",
+    "alignment_en": "Universal public healthcare/literacy and low ecological footprint per capita.",
     "alignment_it": "Sanità pubblica e alfabetizzazione universali, con una bassa impronta ecologica pro capite.",
-    "friction_en": "One-party rule brings centralization. Shortages and restricted civil dissent follow.",
+    "friction_en": "One-party political centralization, shortages, and restricted civil dissent.",
     "friction_it": "Centralizzazione monopartitica. Scarsità di materiali e dissenso limitato."
   },
   {
@@ -519,9 +519,9 @@
       "Ecology": -40,
       "Justice": -80
     },
-    "alignment_en": "Mobilizing infrastructure takes time. Long-horizon plans involve industrial policy and tech scale.",
+    "alignment_en": "Long-horizon infrastructure mobilization, industrial policy, and tech scale.",
     "alignment_it": "Mobilitazione infrastrutturale di lungo periodo, politica industriale coordinata e grande scala tecnologica.",
-    "friction_en": "Strict political centralization happens. Surveillance is rampant and civil dissent gets suppressed.",
+    "friction_en": "Strict political centralization, surveillance, and suppressed civil dissent.",
     "friction_it": "Forte centralizzazione politica. Controllo è limitato e dissenso è scarso."
   },
   {
@@ -544,9 +544,9 @@
       "Ecology": 94,
       "Justice": 28
     },
-    "alignment_en": "Constitution requires 60%+ forest cover. It also mandates a carbon-negative economy.",
+    "alignment_en": "Constitutional mandate for 60%+ forest cover and carbon-negative economy.",
     "alignment_it": "Vincolo costituzionale alla copertura forestale ed economia a emissioni negative.",
-    "friction_en": "Heritage preservation is a norm. Small economies are sensitive to youth emigration.",
+    "friction_en": "Heritage preservation norms and small economy sensitive to youth emigration.",
     "friction_it": "Norme culturali conservatrici e piccola economia fragile, esposta all'emigrazione giovanile."
   },
   {
@@ -569,9 +569,9 @@
       "Ecology": 78,
       "Justice": 78
     },
-    "alignment_en": "Bottom-up assemblies happen. Restorative justice and cooperative economics are part of this too.",
+    "alignment_en": "Bottom-up assemblies, restorative justice, and cooperative economics.",
     "alignment_it": "Assemblee dal basso, giustizia riparativa ed economia cooperativa.",
-    "friction_en": "It's under severe geopolitical siege and wartime constraints.",
+    "friction_en": "Exists under severe geopolitical siege and wartime constraints.",
     "friction_it": "Opera sotto forti pressioni. Geopolitiche e di sicurezza sono un peso."
   },
   {
@@ -594,9 +594,9 @@
       "Ecology": -10,
       "Justice": 5
     },
-    "alignment_en": "Direct deliberation happens. Public officials face sortition and rapid accountability.",
+    "alignment_en": "Direct deliberation, sortition, and rapid accountability of public officials.",
     "alignment_it": "Deliberazione diretta, sorteggio delle cariche e controllo costante sui magistrati.",
-    "friction_en": "Women, metics, and enslaved workers were excluded. Citizenship wasn't for them.",
+    "friction_en": "Excluded women, metics, and enslaved workers from citizenship.",
     "friction_it": "Cittadinanza ristretta che escludeva donne, meteci e schiavi."
   },
   {
@@ -619,9 +619,9 @@
       "Ecology": -35,
       "Justice": -68
     },
-    "alignment_en": "Codified civil law exists. Collegial magistracies and veto checks limit kingship.",
+    "alignment_en": "Codified civil law, collegial magistracies, and veto checks against kingship.",
     "alignment_it": "Il diritto civile è codificato. C'è collegialità, e veti contro la tirannide.",
-    "friction_en": "Imperial militarism exists. Patrician dominance and a slave-based estate economy are also present.",
+    "friction_en": "Imperial militarism, patrician dominance, and slave-based estate economy.",
     "friction_it": "Militarismo imperiale, predominio patrizio ed economia basata sulla schiavitù."
   },
   {
@@ -644,9 +644,9 @@
       "Ecology": -15,
       "Justice": -50
     },
-    "alignment_en": "Complex anti-tyranny checks exist. Maritime trade law and civic continuity are also part of this.",
+    "alignment_en": "Complex anti-tyranny checks, maritime trade law, and civic continuity.",
     "alignment_it": "Contrappesi contro la tirannia. Il diritto marittimo e la continuità civica.",
-    "friction_en": "Oligarchic franchise restriction exists. Rigid class stratification is also present.",
+    "friction_en": "Oligarchic franchise restriction and rigid class stratification.",
     "friction_it": "Accesso oligarchico alle cariche pubbliche e rigida stratificazione sociale."
   },
   {
@@ -669,9 +669,9 @@
       "Ecology": 25,
       "Justice": 10
     },
-    "alignment_en": "Six months is the term for dual regency. It ensures direct local accountability and neutrality.",
+    "alignment_en": "Six-month rotating dual-regency, direct local accountability, and neutrality.",
     "alignment_it": "Reggenza bicefala semestrale, responsabilità locale diretta e neutralità storica.",
-    "friction_en": "Small-scale economy is dependent. It relies on surrounding customs frameworks.",
+    "friction_en": "Small-scale economy dependent on surrounding customs frameworks.",
     "friction_it": "Scala economica ridotta e dipendenza dai regimi doganali circostanti."
   },
   {
@@ -694,9 +694,9 @@
       "Ecology": 15,
       "Justice": 5
     },
-    "alignment_en": "Voluntary chieftain affiliation exists. Restitution law and annual Althing assembly are also part of this.",
+    "alignment_en": "Voluntary chieftain affiliation, restitution law, and annual Althing assembly.",
     "alignment_it": "Adesione volontaria ai capi locali, giustizia risarcitoria e assemblea annuale dell'Althing.",
-    "friction_en": "It collapsed under concentrated clan power.",
+    "friction_en": "Eventually collapsed under concentrated clan power.",
     "friction_it": "Collassò a causa della concentrazione di potere in pochi clan."
   },
   {
@@ -719,9 +719,9 @@
       "Ecology": 15,
       "Justice": 65
     },
-    "alignment_en": "Imperative mandates matter. Worker cooperatives and secular public education are part of this too.",
+    "alignment_en": "Imperative mandates, worker cooperatives, and secular public education.",
     "alignment_it": "Mandato imperativo revocabile, cooperative operaie e scuola pubblica laica.",
-    "friction_en": "Wartime municipalism was short-lived. It got crushed in 72 days.",
+    "friction_en": "Short-lived wartime municipalism crushed in 72 days.",
     "friction_it": "Breve esperienza di 72 giorni. Fu interrotta da un assedio."
   },
   {
@@ -744,9 +744,9 @@
       "Ecology": 25,
       "Justice": 62
     },
-    "alignment_en": "Self-managed industry matters. Federated councils and radical egalitarianism are part of this too.",
+    "alignment_en": "Self-managed industry, federated councils, and radical egalitarianism.",
     "alignment_it": "Industria autogestita, consigli federati ed egualitarismo radicale.",
-    "friction_en": "Severe civil-war supply pressures hit. They also had internal sectarian rifts.",
+    "friction_en": "Faced severe civil-war supply pressures and internal sectarian rifts.",
     "friction_it": "La guerra civile porta forti difficoltà belliche e profonde divisioni interne."
   },
   {
@@ -769,9 +769,9 @@
       "Ecology": 18,
       "Justice": 55
     },
-    "alignment_en": "Free secret-ballot councils. Press freedom and anti-bureaucratic equality are key too.",
+    "alignment_en": "Free secret-ballot councils, press freedom, and anti-bureaucratic equality.",
     "alignment_it": "Consigli eletti a scrutinio segreto, libertà di stampa ed egualitarismo antiburocratico.",
-    "friction_en": "Militarily suppressed fast. By centralized state forces.",
+    "friction_en": "Rapidly suppressed militarily by centralized state forces.",
     "friction_it": "Repressa militarmente in fretta dallo Stato centrale."
   },
   {
@@ -794,9 +794,9 @@
       "Ecology": 35,
       "Justice": 56
     },
-    "alignment_en": "Gemeindebauten social housing is iconic. There are also progressive luxury taxes and clinics.",
+    "alignment_en": "Iconic Gemeindebauten social housing, progressive luxury taxes, and clinics.",
     "alignment_it": "Straordinaria edilizia popolare (Gemeindebauten), imposte progressive sui beni di lusso e cliniche pubbliche.",
-    "friction_en": "Vulnerable to backlash. National reaction set in by the 1930s.",
+    "friction_en": "Vulnerable to national reactionary backlash in the 1930s.",
     "friction_it": "Esposta alla reazione autoritaria nazionale degli anni Trenta."
   },
   {
@@ -819,9 +819,9 @@
       "Ecology": 82,
       "Justice": 74
     },
-    "alignment_en": "Rotating juntas focus on good government. They also cover agroecology and community health plus schools.",
+    "alignment_en": "Rotating good-government juntas, agroecology, and community health/schools.",
     "alignment_it": "Consigli di buon governo a rotazione, agroecologia, sanità e scuole comunitarie.",
-    "friction_en": "Low material resources. Ongoing state paramilitary pressure too.",
+    "friction_en": "Low material resources and ongoing state paramilitary pressure.",
     "friction_it": "Risorse materiali limitate e pressioni esterne costanti."
   },
   {
@@ -844,9 +844,9 @@
       "Ecology": 5,
       "Justice": 28
     },
-    "alignment_en": "Early social-welfare rights. Women's suffrage and artistic modernism emerged too.",
+    "alignment_en": "Early social-welfare rights, women's suffrage, and artistic modernism.",
     "alignment_it": "Diritti sociali pionieristici, suffragio femminile e vivace modernismo culturale.",
-    "friction_en": "Hyperinflation hits. Emergency decrees and institutional fragility follow.",
+    "friction_en": "Hyperinflation, emergency decrees, and institutional fragility.",
     "friction_it": "Iperinflazione, ricorso ai decreti d'emergenza e forte fragilità istituzionale."
   },
   {
@@ -869,9 +869,9 @@
       "Ecology": 74,
       "Justice": 25
     },
-    "alignment_en": "They're doing mass reforestation - 10M trees. Also vaccination drives and women's empowerment.",
+    "alignment_en": "Mass reforestation (10M trees), vaccination drives, and women's empowerment.",
     "alignment_it": "Riforestazione di massa, campagne vaccinali ed emancipazione femminile.",
-    "friction_en": "Revolutionary tribunals shut down opposition. They ended in a coup.",
+    "friction_en": "Revolutionary tribunals curtailed opposition and ended in a coup.",
     "friction_it": "Tribunali rivoluzionari contro l'opposizione e brusca fine con un colpo di Stato."
   },
   {
@@ -894,9 +894,9 @@
       "Ecology": -15,
       "Justice": -10
     },
-    "alignment_en": "Provincial confederation was key. Early publishing freedom and religious sanctuary also played a role.",
+    "alignment_en": "Early publishing freedom, religious sanctuary, and provincial confederation.",
     "alignment_it": "Confederazione provinciale, precoce libertà di stampa e tolleranza religiosa.",
-    "friction_en": "Wealthy regent merchants and overseas colonial trade dominate.",
+    "friction_en": "Dominated by wealthy regent merchants and overseas colonial trade.",
     "friction_it": "Predominio dei mercanti reggenti e commercio coloniale d'oltremare."
   },
   {
@@ -919,9 +919,9 @@
       "Ecology": -12,
       "Justice": -18
     },
-    "alignment_en": "Polycentric urban autonomy exists. Shared maritime rules are in place and there's no unitary monarch.",
+    "alignment_en": "Polycentric urban autonomy, shared maritime rules, and no unitary monarch.",
     "alignment_it": "Autonomia urbana policentrica, norme marittime comuni e assenza di un monarca unitario.",
-    "friction_en": "Guilds protected their own. Merchant councils were oligarchic too.",
+    "friction_en": "Guild protectionism and oligarchic merchant councils.",
     "friction_it": "Protezionismo corporativo delle gilde e consigli mercantili oligarchici."
   },
   {
@@ -944,9 +944,9 @@
       "Ecology": 0,
       "Justice": -18
     },
-    "alignment_en": "Royal absolutism got strict limits. Early pact on religious tolerance came in 1573.",
+    "alignment_en": "Early religious tolerance pact (1573) and strict limits on royal absolutism.",
     "alignment_it": "Precoce tolleranza religiosa (1573) e forti limiti all'assolutismo regio.",
-    "friction_en": "Liberum veto paralyzed governance. It excluded the peasantry.",
+    "friction_en": "Liberum veto paralyzed governance and excluded peasantry.",
     "friction_it": "Il liberum veto paralizzò lo Stato. I contadini ne furono esclusi."
   },
   {
@@ -969,9 +969,9 @@
       "Ecology": 35,
       "Justice": 55
     },
-    "alignment_en": "Democratic workplace governance exists. Capped pay ratios and mutual credit are also part of this.",
+    "alignment_en": "Democratic workplace governance, capped pay ratios, and mutual credit.",
     "alignment_it": "Gestione democratica dei luoghi di lavoro, divario salariale contenuto e credito mutualistico.",
-    "friction_en": "Global capitalist supply chains have competitive pressure.",
+    "friction_en": "Competitive pressure within global capitalist supply chains.",
     "friction_it": "La pressione competitiva si fa sentire nelle catene globali di mercato."
   }
 ]

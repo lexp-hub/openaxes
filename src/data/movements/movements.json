@@ -8,7 +8,7 @@
     ],
     "name_en": "European Green-Left Municipalism",
     "name_it": "Ecosocialismo & Municipalismo Verde (UE / Italia)",
-    "summary_en": "Combines decarbonization and public commons. It also includes civil pluralism.",
+    "summary_en": "Combines decarbonization, public commons, and civil pluralism.",
     "summary_it": "Unisce decarbonizzazione, beni comuni pubblici e pluralismo civile.",
     "vector": {
       "Sovereignty": 25,
@@ -28,7 +28,7 @@
     ],
     "name_en": "European Civil-Libertarian Liberalism",
     "name_it": "Liberalismo Civile & Antiproibizionista (UE / Italia)",
-    "summary_en": "Pro-market competition pairs with radical civil liberties. Justice reform is part of this mix too.",
+    "summary_en": "Pro-market competition paired with radical civil liberties and justice reform.",
     "summary_it": "Concorrenza di mercato e riforma della giustizia si intrecciano con i diritti civili.",
     "vector": {
       "Sovereignty": 30,
@@ -48,7 +48,7 @@
     ],
     "name_en": "Continental Christian-Ordoliberalism",
     "name_it": "Ordoliberalismo & Popolarismo Europeo",
-    "summary_en": "Social market economy with rules. It has traditional civic institutions.",
+    "summary_en": "Rule-bound social market economy with traditional civic institutions.",
     "summary_it": "Economia sociale di mercato regolata, affiancata da istituzioni civiche tradizionali.",
     "vector": {
       "Sovereignty": -25,
@@ -68,7 +68,7 @@
     ],
     "name_en": "European Pirate / Digital Commons",
     "name_it": "Partito Pirata Europeo (Beni Comuni Digitali)",
-    "summary_en": "Open-source governance matters. Privacy rights and liquid democracy are key too.",
+    "summary_en": "Open-source governance, privacy rights, and liquid democracy.",
     "summary_it": "Governance open-source, tutela della privacy e democrazia liquida.",
     "vector": {
       "Sovereignty": 60,
@@ -88,7 +88,7 @@
     ],
     "name_en": "European Christian Democracy",
     "name_it": "Democrazia Cristiana Europea",
-    "summary_en": "Subsidiarity matters. Family and community institutions are key. We also need a social market economy.",
+    "summary_en": "Subsidiarity, family/community institutions, and a social market economy.",
     "summary_it": "Sussidiarietà, corpi intermedi, famiglia, comunità locali ed economia sociale di mercato.",
     "vector": {
       "Sovereignty": -15,
@@ -108,7 +108,7 @@
     ],
     "name_en": "Italian Neo-Municipalism & Civic Commons",
     "name_it": "Neo-Municipalismo Italiano & Beni Comuni",
-    "summary_en": "Public water matters. Urban civic spaces and participatory municipal budgets are also key.",
+    "summary_en": "Public water, urban civic spaces, and participatory municipal budgets.",
     "summary_it": "Acqua pubblica, spazi civici urbani e bilanci comunali partecipativi.",
     "vector": {
       "Sovereignty": 65,
@@ -128,7 +128,7 @@
     ],
     "name_en": "Liberal Socialism (Giustizia e Libertà)",
     "name_it": "Socialismo Liberale (Giustizia e Libertà)",
-    "summary_en": "Italian antifascists unite civil liberties and social justice.",
+    "summary_en": "Italian antifascist tradition uniting civil liberties with social justice.",
     "summary_it": "Unisce libertà individuali e giustizia sociale la tradizione azionista.",
     "vector": {
       "Sovereignty": 20,
@@ -148,7 +148,7 @@
     ],
     "name_en": "Olivettian Communitarian Movement",
     "name_it": "Movimento Comunità (Adriano Olivetti)",
-    "summary_en": "Territorial federalism matters. Humane industrial design and workplace community are key too.",
+    "summary_en": "Territorial federalism, humane industrial design, and workplace community.",
     "summary_it": "Federalismo territoriale, industria a misura d'uomo e comunità lavorativa locale.",
     "vector": {
       "Sovereignty": 55,
@@ -168,7 +168,7 @@
     ],
     "name_en": "European Federalist Movement (Ventotene)",
     "name_it": "Movimento Federalista Europeo (Ventotene)",
-    "summary_en": "Supranational federal democracy replaces nationalisms that compete.",
+    "summary_en": "Supranational federal democracy replacing competing nationalisms.",
     "summary_it": "Democrazia federale sovranazionale per superare i nazionalismi.",
     "vector": {
       "Sovereignty": -32,
@@ -188,7 +188,7 @@
     ],
     "name_en": "Nordic Red-Green Alliance",
     "name_it": "Alleanza Rosso-Verde Nordica",
-    "summary_en": "Combines universal welfare and workers' rights. It also includes a rapid fossil phase-out.",
+    "summary_en": "Combines universal welfare, workers' rights, and rapid fossil phase-out.",
     "summary_it": "Unisce welfare universale, diritti del lavoro e transizione ecologica.",
     "vector": {
       "Sovereignty": 5,
@@ -208,7 +208,7 @@
     ],
     "name_en": "European Rural Subsidiarity & Agrarianism",
     "name_it": "Sussidiarietà Rurale & Agraria Europea",
-    "summary_en": "Protects family farms. It also safeguards food sovereignty and local heritage from central mandates.",
+    "summary_en": "Protects family farms, food sovereignty, and local heritage against central mandates.",
     "summary_it": "Tutela l'agricoltura locale. Sovranità alimentare e comunità rurali sono protette.",
     "vector": {
       "Sovereignty": 42,
@@ -228,7 +228,7 @@
     ],
     "name_en": "Sovereign Welfare Communitarianism",
     "name_it": "Welfare Sovranista & Comunitario",
-    "summary_en": "Public industry and welfare are strong. National sovereignty and tradition pair with them.",
+    "summary_en": "Strong public industry and welfare paired with national sovereignty and tradition.",
     "summary_it": "Impresa pubblica e welfare robusto uniti a sovranità nazionale e tradizione.",
     "vector": {
       "Sovereignty": -58,
@@ -248,7 +248,7 @@
     ],
     "name_en": "Effective Accelerationism (e/acc)",
     "name_it": "Accelerazionismo Efficace (e/acc)",
-    "summary_en": "Unrestricted AI. Energy abundance and market-driven civilizational scaling happen too.",
+    "summary_en": "Unrestricted AI, energy abundance, and market-driven civilizational scaling.",
     "summary_it": "IA senza vincoli. Abbondanza energetica e progresso guidato dal mercato caratterizzano questo scenario.",
     "vector": {
       "Sovereignty": 42,
@@ -268,7 +268,7 @@
     ],
     "name_en": "Open-Source & Digital Commons Movement",
     "name_it": "Movimento Open-Source & Conoscenza Libera",
-    "summary_en": "Collaborative software is non-proprietary. It involves science and peer-to-peer networks.",
+    "summary_en": "Collaborative non-proprietary software, science, and peer-to-peer networks.",
     "summary_it": "Software libero non proprietario, scienza aperta e reti collaborative peer-to-peer.",
     "vector": {
       "Sovereignty": 72,
@@ -308,7 +308,7 @@
     ],
     "name_en": "Austrian / Voluntaryist Caucus",
     "name_it": "Corrente Austriaca / Volontarista",
-    "summary_en": "Hard money. Zero state monopolies. And a voluntary contractual order.",
+    "summary_en": "Hard money, zero state monopolies, and voluntary contractual order.",
     "summary_it": "Moneta sana, fine dei monopoli statali e ordine contrattuale volontario.",
     "vector": {
       "Sovereignty": 94,
@@ -328,7 +328,7 @@
     ],
     "name_en": "Bioregionalist Movement (Cascadia)",
     "name_it": "Movimento Bioregionalista (Cascadia)",
-    "summary_en": "Watershed-based local governance unites ecological and civic autonomy.",
+    "summary_en": "Watershed-based local governance uniting ecological and civic autonomy.",
     "summary_it": "Autogoverno locale organizzato intorno a ecosistemi e bacini idrografici.",
     "vector": {
       "Sovereignty": 76,
@@ -348,7 +348,7 @@
     ],
     "name_en": "Pragmatic Progressive Reformism",
     "name_it": "Riformismo Progressista Pragmatico",
-    "summary_en": "Evidence-based public investment matters. Zoning reform and clean energy abundance are key too.",
+    "summary_en": "Evidence-based public investment, zoning reform, and clean energy abundance.",
     "summary_it": "Investimenti pubblici basati sui dati, riforma urbanistica, innovazione e abbondanza di energia pulita.",
     "vector": {
       "Sovereignty": -15,
@@ -368,7 +368,7 @@
     ],
     "name_en": "Neozapatismo & Autonomy Networks",
     "name_it": "Neozapatismo & Reti di Autonomia",
-    "summary_en": "Indigenous autonomy resists extractivism. It also pushes back against state centralization horizontally.",
+    "summary_en": "Horizontal indigenous autonomy resisting extractivism and state centralization.",
     "summary_it": "Autonomia orizzontale e indigena contro l'estrattivismo e la centralizzazione statale.",
     "vector": {
       "Sovereignty": 88,
@@ -388,7 +388,7 @@
     ],
     "name_en": "Civic Nationalist Reformism",
     "name_it": "Nazionalismo Civico Riformista",
-    "summary_en": "Citizenship is shared. There are sovereign borders and open domestic markets.",
+    "summary_en": "Shared constitutional citizenship, sovereign borders, and open domestic markets.",
     "summary_it": "Cittadinanza costituzionale condivisa, confini sovrani e mercato interno aperto.",
     "vector": {
       "Sovereignty": -28,
@@ -408,7 +408,7 @@
     ],
     "name_en": "Modern Georgist / Land-Tax Network",
     "name_it": "Rete Georgista Moderna (Tassa sulla Terra)",
-    "summary_en": "Urban density matters. Land-value capture and citizen dividends work with free enterprise.",
+    "summary_en": "Urban density, land-value capture, and citizen dividends with free enterprise.",
     "summary_it": "Cattura della rendita fondiaria, dividendo civico, impresa libera.",
     "vector": {
       "Sovereignty": 28,
@@ -448,7 +448,7 @@
     ],
     "name_en": "The Diggers / Agrarian Commons (1649)",
     "name_it": "I Diggers / Beni Comuni Agrari (1649)",
-    "summary_en": "Reclaiming enclosed common land is non-violent. It's for shared subsistence.",
+    "summary_en": "Non-violent reclamation of enclosed common land for shared subsistence.",
     "summary_it": "Riappropriazione pacifica delle terre comuni recintate.",
     "vector": {
       "Sovereignty": 68,
@@ -468,7 +468,7 @@
     ],
     "name_en": "Georgist Single-Tax Movement (1879)",
     "name_it": "Movimento Georgista (Imposta Unica, 1879)",
-    "summary_en": "Free markets for labor and enterprise come with 100% land-value capture.",
+    "summary_en": "Free markets for labor and enterprise paired with 100% land-value capture.",
     "summary_it": "Mercato libero per lavoro e impresa, più la cattura della rendita fondiaria.",
     "vector": {
       "Sovereignty": 25,
@@ -488,7 +488,7 @@
     ],
     "name_en": "Proudhonian Mutualism (1840s)",
     "name_it": "Mutualismo Proudhoniano (1840)",
-    "summary_en": "Freed markets have no capitalist rent. They're built on worker credit unions.",
+    "summary_en": "Freed markets without capitalist rent or state monopoly, built on worker credit unions.",
     "summary_it": "Mercati liberi da rendita e monopolio statale, si fondano su banche del popolo.",
     "vector": {
       "Sovereignty": 82,
@@ -508,7 +508,7 @@
     ],
     "name_en": "Solidarity (Solidarność, 1980)",
     "name_it": "Solidarność (Polonia, 1980)",
-    "summary_en": "Workers unite against party-state rule in independent self-managed trade unions.",
+    "summary_en": "Independent self-managed trade unionism uniting workers against party-state rule.",
     "summary_it": "Sindacalismo indipendente, autogestito contro il monopolio statale.",
     "vector": {
       "Sovereignty": 45,
@@ -528,7 +528,7 @@
     ],
     "name_en": "Distributist Guild Movement (1910s)",
     "name_it": "Movimento Distributista delle Gilde",
-    "summary_en": "Family ownership is widespread. Local guilds oppose monopoly and state control too.",
+    "summary_en": "Widespread family ownership, local guilds, and opposition to both monopoly & state.",
     "summary_it": "Proprietà diffusa, gilde locali. Opposizione ai monopoli e allo Stato totale.",
     "vector": {
       "Sovereignty": 52,
@@ -548,7 +548,7 @@
     ],
     "name_en": "Fabian Society (1884)",
     "name_it": "Società Fabiana (1884)",
-    "summary_en": "Gradual reform happens. It advances universal welfare and public ownership.",
+    "summary_en": "Gradual, democratic reform advancing universal welfare and public ownership.",
     "summary_it": "Riforma democratica graduale per ampliare welfare universale e proprietà pubblica.",
     "vector": {
       "Sovereignty": -28,
@@ -568,7 +568,7 @@
     ],
     "name_en": "Chartist Movement (1838–1857)",
     "name_it": "Movimento Cartista (1838–1857)",
-    "summary_en": "Working-class people pushed for universal suffrage. They also wanted secret ballots and equal districts.",
+    "summary_en": "Working-class campaign for universal suffrage, secret ballots, and equal districts.",
     "summary_it": "Lotta operaia per suffragio universale. Voto segreto e parlamento annuale sono obiettivi chiave.",
     "vector": {
       "Sovereignty": 38,
@@ -588,7 +588,7 @@
     ],
     "name_en": "Industrial Workers / Syndicalism (1905)",
     "name_it": "Sindacalismo Rivoluzionario (IWW, 1905)",
-    "summary_en": "Workers unite in one big union. This union manages industrial democracy directly.",
+    "summary_en": "One big union uniting workers directly to manage industrial democracy.",
     "summary_it": "Unico grande sindacato orizzontale per la democrazia industriale.",
     "vector": {
       "Sovereignty": 80,
@@ -608,7 +608,7 @@
     ],
     "name_en": "Cooperative Commonwealth Federation",
     "name_it": "Federazione del Commonwealth Cooperativo",
-    "summary_en": "Agrarian-labor alliance sets up universal healthcare. It also establishes public utilities.",
+    "summary_en": "Agrarian-labor alliance establishing universal healthcare and public utilities.",
     "summary_it": "Fondò la sanità pubblica e i servizi comuni un'alleanza tra agrari e operai.",
     "vector": {
       "Sovereignty": 15,
@@ -628,7 +628,7 @@
     ],
     "name_en": "The Levellers (1647)",
     "name_it": "I Levellers (1647)",
-    "summary_en": "Constitutional movement started early. It was for popular sovereignty, religious freedom, and trade.",
+    "summary_en": "Early constitutional movement for popular sovereignty, religious freedom, and trade.",
     "summary_it": "Pionieri costituzionali della sovranità popolare, della libertà religiosa e dei diritti naturali.",
     "vector": {
       "Sovereignty": 70,

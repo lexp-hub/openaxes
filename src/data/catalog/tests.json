@@ -9,7 +9,7 @@
     "title_it": "Architettura Economica",
     "subtitle_en": "Property, credit, pricing & workplace power",
     "subtitle_it": "Proprietà, credito, prezzi e governo d'impresa",
-    "desc_en": "Maps how you think wealth, enterprise, labor, taxation, and trade should be organized. It covers four independent economic axes.",
+    "desc_en": "Maps how you think wealth, enterprise, labor, taxation, and trade should be organized across four independent economic axes.",
     "desc_it": "Mappa come organizzare ricchezza, impresa, lavoro, fisco e commercio lungo quattro assi economici indipendenti.",
     "minutes": 4,
     "tags": [
@@ -593,7 +593,7 @@
         "id": "ec_synd",
         "title_en": "Federated Mutualist / Syndicalist",
         "title_it": "Mutualismo / Sindacalismo Federato",
-        "summary_en": "Worker-owned production happens. Reciprocal credit and small scale are key. No monopolies are involved in this decentralized setup.",
+        "summary_en": "Worker-owned production, reciprocal credit, and small decentralized scale free from monopoly.",
         "summary_it": "Imprese dei lavoratori, credito reciproco, scala locale libera da monopoli.",
         "target": {
           "ownership": -60,
@@ -606,7 +606,7 @@
         "id": "ec_plan",
         "title_en": "Democratic Planned Socialism",
         "title_it": "Socialismo Democratico Pianificato",
-        "summary_en": "Public ownership matters. Strategic planning and strong redistribution guarantee universal needs.",
+        "summary_en": "Public ownership, strategic planning, and strong redistribution to guarantee universal needs.",
         "summary_it": "Proprietà pubblica, pianificazione strategica e forte redistribuzione per garantire a tutti i bisogni fondamentali.",
         "target": {
           "ownership": -80,
@@ -619,7 +619,7 @@
         "id": "ec_dist",
         "title_en": "Distributist Localism",
         "title_it": "Localismo Distributista",
-        "summary_en": "Small properties are common. Family enterprises thrive where global corporate scale can't dominate.",
+        "summary_en": "Widespread small property, family enterprise, and protection from global corporate scale.",
         "summary_it": "Proprietà diffusa e piccole imprese familiari per difendere l'economia dalla concentrazione globale.",
         "target": {
           "ownership": 15,
@@ -632,7 +632,7 @@
         "id": "ec_geo",
         "title_en": "Georgist Social Market",
         "title_it": "Economia Sociale Georgista",
-        "summary_en": "Free exchange fuels productivity. Public capture of land and monopoly rent happens too.",
+        "summary_en": "Free productive exchange paired with public capture of land and monopoly rent.",
         "summary_it": "La cattura della rendita fondiaria si abbina a uno scambio produttivo libero.",
         "target": {
           "ownership": 20,
@@ -645,7 +645,7 @@
         "id": "ec_hayek",
         "title_en": "Classical Free-Market Liberalism",
         "title_it": "Liberalismo Classico di Mercato",
-        "summary_en": "Private property matters. Free price signals and open global trade work together. Minimal state intervention is also key.",
+        "summary_en": "Private property, free price signals, open global trade, and minimal state intervention.",
         "summary_it": "Proprietà privata, prezzi liberi, commercio aperto e intervento statale ridotto al minimo.",
         "target": {
           "ownership": 80,
@@ -658,7 +658,7 @@
         "id": "ec_keynes",
         "title_en": "Managed Mixed Economy",
         "title_it": "Economia Mista Regolata",
-        "summary_en": "Enterprise innovation gets balanced. It's matched with active public investment, co-determination, and fair trade.",
+        "summary_en": "Balances enterprise innovation with active public investment, co-determination, and fair trade.",
         "summary_it": "Equilibra l'innovazione d'impresa con investimenti pubblici attivi, codeterminazione e scambio equo.",
         "target": {
           "ownership": -20,
@@ -679,7 +679,7 @@
     "title_it": "Fondamenti Morali ed Etica",
     "subtitle_en": "Duty, outcomes, virtue & community loyalty",
     "subtitle_it": "Dovere, conseguenze, virtù e lealtà comunitaria",
-    "desc_en": "Identifies the ethical system behind your judgments. It's based on consequentialist welfare, universal duties, civic virtue, and binding loyalty.",
+    "desc_en": "Identifies the ethical operating system behind your judgments: consequentialist welfare, universal duties, civic virtue, and binding loyalty.",
     "desc_it": "Individua il sistema etico che guida i tuoi giudizi: utilitarismo, deontologia, etica della virtù o legami comunitari.",
     "minutes": 4,
     "tags": [
@@ -1202,7 +1202,7 @@
         "id": "me_util",
         "title_en": "Cosmopolitan Consequentialist",
         "title_it": "Utilitarismo Cosmopolita",
-        "summary_en": "Optimizes welfare for all sentients. It does this impartially, using evidence-based outcomes, across borders.",
+        "summary_en": "Optimizes total sentient welfare impartially across borders using evidence-based outcomes.",
         "summary_it": "Massimizza il benessere complessivo, imparziale, oltre ogni confine.",
         "target": {
           "conseq": 75,
@@ -1215,7 +1215,7 @@
         "id": "me_kant",
         "title_en": "Principled Deontologist",
         "title_it": "Deontologia Principiata",
-        "summary_en": "Ethics is grounded in rules that apply everywhere. It's about honesty, autonomy, and rights that can't be taken away.",
+        "summary_en": "Grounds ethics in universalizable rules, honesty, autonomy, and inviolable rights.",
         "summary_it": "Fonda l'etica su doveri universali. Sincerità, autonomia e diritti inviolabili sono alla base.",
         "target": {
           "conseq": -75,
@@ -1228,7 +1228,7 @@
         "id": "me_virtue",
         "title_en": "Communitarian Virtue Ethics",
         "title_it": "Etica Comunitaria della Virtù",
-        "summary_en": "Emphasizes character. It's about thick local obligations and practical wisdom, plus shared traditions.",
+        "summary_en": "Emphasizes character, thick local obligations, practical wisdom, and shared traditions.",
         "summary_it": "Valorizza il carattere. Legami locali e saggezza pratica contano, insieme alle tradizioni condivise.",
         "target": {
           "conseq": -20,
@@ -1241,7 +1241,7 @@
         "id": "me_care",
         "title_en": "Universal Ethics of Care",
         "title_it": "Etica Universale della Cura",
-        "summary_en": "Centers are about vulnerability and compassion. They also focus on restorative protection and moral inclusion.",
+        "summary_en": "Centers vulnerability, compassion, restorative protection, and moral inclusion.",
         "summary_it": "Mette al centro la vulnerabilità, la compassione e la protezione dei più deboli.",
         "target": {
           "conseq": 20,
@@ -1254,7 +1254,7 @@
         "id": "me_merit",
         "title_en": "Civic Merit & Duty Realism",
         "title_it": "Realismo Civico del Merito",
-        "summary_en": "Pairs proportional accountability with rule-of-law predictability. This also brings community order.",
+        "summary_en": "Pairs proportional accountability with rule-of-law predictability and community order.",
         "summary_it": "Unisce responsabilità proporzionale, certezza del diritto e ordine comunitario.",
         "target": {
           "conseq": 15,
@@ -1275,7 +1275,7 @@
     "title_it": "Carrello e Dilemmi Etici",
     "subtitle_en": "6 rapid high-stakes ethical trade-offs",
     "subtitle_it": "6 scelte rapide ad alta tensione morale",
-    "desc_en": "You're tested fast. This scenario explores whether you pull the lever, protect absolute boundaries, or take collective bets under pressure.",
+    "desc_en": "A fast scenario test exploring whether you pull the lever, protect absolute boundaries, or take collective bets under pressure.",
     "desc_it": "Un test rapido basato su scenari limite scopre come reagisci sotto pressione: premi la leva, difendi limiti assoluti o agisci d'istinto.",
     "minutes": 2,
     "tags": [
@@ -1710,7 +1710,7 @@
         "id": "tm_calc",
         "title_en": "Cold Utilitarian Strategist",
         "title_it": "Stratega Utilitarista",
-        "summary_en": "You pull levers fast. Decisive moves minimize total loss, even if that means accepting uncomfortable trade-offs.",
+        "summary_en": "You pull levers decisively to minimize total loss, accepting uncomfortable trade-offs.",
         "summary_it": "Agisci con decisione. Riduci le perdite totali accettando scambi difficili.",
         "target": {
           "lever": 75,
@@ -1722,7 +1722,7 @@
         "id": "tm_guard",
         "title_en": "Inviolable Rights Guardian",
         "title_it": "Custode dei Diritti Assoluti",
-        "summary_en": "Moral boundaries don't bend. They stay firm, no matter the arithmetic or panic, even in extreme pressure.",
+        "summary_en": "Firm moral boundaries never bend to arithmetic or panic, even under extreme pressure.",
         "summary_it": "I confini morali non si piegano ai numeri né al panico, neppure sotto pressione estrema.",
         "target": {
           "lever": -60,
@@ -1734,7 +1734,7 @@
         "id": "tm_caut",
         "title_en": "Precautionary Steward",
         "title_it": "Custode Precauzionale",
-        "summary_en": "Baseline safety is protected. It rejects catastrophic gambles with irreversible stakes.",
+        "summary_en": "Protects baseline safety and rejects catastrophic gambles when stakes are irreversible.",
         "summary_it": "Protegge la sicurezza di base rifiutando scommesse irreversibili.",
         "target": {
           "lever": -15,
@@ -1746,7 +1746,7 @@
         "id": "tm_bold",
         "title_en": "High-Agency Pragmatist",
         "title_it": "Pragmatico d'Azione",
-        "summary_en": "Takes calculated risks. Rescues the many, retains pragmatic judgment on rights.",
+        "summary_en": "Takes calculated risks to rescue the many while retaining pragmatic judgment on rights.",
         "summary_it": "Si assumono rischi calcolati per salvare il più possibile, restando pragmatici.",
         "target": {
           "lever": 60,
@@ -1766,7 +1766,7 @@
     "title_it": "Geopolitica e Ordine Mondiale",
     "subtitle_en": "Sovereignty, alliances, borders & diplomacy",
     "subtitle_it": "Sovranità, alleanze, confini e diplomazia",
-    "desc_en": "Evaluates how nations balance strategic autonomy and multilateral treaties. They also consider military deterrence and global integration.",
+    "desc_en": "Evaluates how nations should balance strategic autonomy, multilateral treaties, military deterrence, and global integration.",
     "desc_it": "Valuta come gli Stati bilancino autonomia strategica e trattati multilaterali. La deterrenza e l'integrazione globale sono in gioco.",
     "minutes": 4,
     "tags": [
@@ -2282,7 +2282,7 @@
         "id": "gp_real",
         "title_en": "Sovereign Realist",
         "title_it": "Realista Sovrano",
-        "summary_en": "National interest is key. Centers also prioritize credible deterrence and border control, with cautious skepticism of global agencies.",
+        "summary_en": "Centers national interest, credible deterrence, border control, and cautious skepticism of global agencies.",
         "summary_it": "Mette al centro l'interesse nazionale, la deterrenza e il controllo dei confini.",
         "target": {
           "global": -75,
@@ -2295,7 +2295,7 @@
         "id": "gp_fed",
         "title_en": "Cosmopolitan Federalist",
         "title_it": "Federalista Cosmopolita",
-        "summary_en": "Champions bind supranational democracy. They also support open mobility and enforceable global rights.",
+        "summary_en": "Champions binding supranational democracy, open mobility, and enforceable global rights.",
         "summary_it": "Promuove democrazia sovranazionale. Libera mobilità e diritti globali sono anche suoi obiettivi.",
         "target": {
           "global": 80,
@@ -2308,7 +2308,7 @@
         "id": "gp_pac",
         "title_en": "Non-Aligned Peacemaker",
         "title_it": "Diplomatico Neutrale",
-        "summary_en": "Prioritizes active neutrality. It also emphasizes disarmament, mediation, and anti-interventionist restraint.",
+        "summary_en": "Prioritizes active neutrality, disarmament, mediation, and anti-interventionist restraint.",
         "summary_it": "Privilegia neutralità attiva, disarmo, mediazione diplomatica e prudenza anti-interventista.",
         "target": {
           "global": 15,
@@ -2321,7 +2321,7 @@
         "id": "gp_intl",
         "title_en": "Liberal Institutionalist",
         "title_it": "Istituzionalista Liberale",
-        "summary_en": "Combines treaty alliances and trade integration. It also includes orderly migration and pragmatic rights defense.",
+        "summary_en": "Combines treaty alliances, orderly migration, trade integration, and pragmatic rights defense.",
         "summary_it": "Unisce alleanze multilaterali. Ordina la migrazione e favorisce scambi aperti.",
         "target": {
           "global": 45,
@@ -2334,7 +2334,7 @@
         "id": "gp_civ",
         "title_en": "Civic Non-Interventionist",
         "title_it": "Sovranista Costituzionale",
-        "summary_en": "Protects local democratic consent. Resists foreign wars and unchecked supranational power too.",
+        "summary_en": "Protects local democratic consent and resists both foreign wars and unchecked supranational power.",
         "summary_it": "Tutela il consenso democratico interno evitando guerre e burocrazie globali.",
         "target": {
           "global": -60,
@@ -2355,7 +2355,7 @@
     "title_it": "IA, Tecnologia e Futuro",
     "subtitle_en": "Acceleration, open-source, privacy & automation",
     "subtitle_it": "Accelerazione, open-source, privacy e automazione",
-    "desc_en": "Maps your philosophy on frontier AI. It covers open weights vs corporate labs, digital privacy, biotech, and the future of human work.",
+    "desc_en": "Maps your philosophy on frontier AI, open weights vs. corporate labs, digital privacy, biotech, and the future of human work.",
     "desc_it": "Mappa la tua visione sull'IA di frontiera: modelli open-source contro laboratori chiusi, privacy digitale, biotecnologie e futuro del lavoro.",
     "minutes": 4,
     "tags": [
@@ -2868,7 +2868,7 @@
         "id": "tf_foss",
         "title_en": "Open-Source Accelerationist",
         "title_it": "Accelerazionista Open-Source",
-        "summary_en": "Rapid progress happens here. It's powered by transparent code, strong privacy, and zero closed monopolies.",
+        "summary_en": "Pushes rapid frontier progress powered by transparent code, strong privacy, and zero closed monopolies.",
         "summary_it": "Spinge l'innovazione con codice aperto, forte privacy e senza monopoli.",
         "target": {
           "speed": 75,
@@ -2881,7 +2881,7 @@
         "id": "tf_safe",
         "title_en": "Precautionary AI Steward",
         "title_it": "Custode della Sicurezza IA",
-        "summary_en": "Prioritizes verifiable alignment and careful audits. It also values public oversight over raw speed.",
+        "summary_en": "Prioritizes verifiable alignment, careful audits, and public oversight ahead of raw speed.",
         "summary_it": "Prioritizza sicurezza verificabile. Audit e controllo pubblico sono fondamentali.",
         "target": {
           "speed": -75,
@@ -2894,7 +2894,7 @@
         "id": "tf_post",
         "title_en": "Post-Work Commons Futurist",
         "title_it": "Futurista dei Beni Comuni",
-        "summary_en": "Harnesses automation. It funds shared dividends and universal leisure through open science.",
+        "summary_en": "Harnesses automation and open science to fund shared dividends and universal leisure.",
         "summary_it": "Usa automazione e scienza aperta per finanziare dividendi comuni.",
         "target": {
           "speed": 45,
@@ -2907,7 +2907,7 @@
         "id": "tf_mkt",
         "title_en": "Market Innovationist",
         "title_it": "Innovatore di Mercato",
-        "summary_en": "Champions founder-led biotech and energy. AI scaling is driven by private capital with minimal delay.",
+        "summary_en": "Champions founder-led biotech, energy, and AI scaling driven by private capital and minimal delay.",
         "summary_it": "Sostiene biotech, energia e IA guidate da impresa. Capitale privato le sostiene.",
         "target": {
           "speed": 80,
@@ -2920,7 +2920,7 @@
         "id": "tf_gov",
         "title_en": "Civic Digital Constitutionalist",
         "title_it": "Costituzionalista Digitale",
-        "summary_en": "Balances privacy guarantees and creator rights. It also considers evidence-based safety laws.",
+        "summary_en": "Balances privacy guarantees, creator rights, and evidence-based safety laws.",
         "summary_it": "Bilancia la privacy con i diritti degli autori e le regole devono essere proporzionate.",
         "target": {
           "speed": -15,
@@ -2941,7 +2941,7 @@
     "title_it": "Filosofia ed Epistemologia",
     "subtitle_en": "Reason, empiricism, determinism & truth",
     "subtitle_it": "Ragione, empirismo, determinismo e verità",
-    "desc_en": "Maps the deeper philosophical assumptions beneath your political thinking. It gets into how we know truth and whether free will holds, plus what makes human nature tick.",
+    "desc_en": "Maps the deeper philosophical assumptions beneath your political thinking: how we know truth, whether free will holds, and human nature.",
     "desc_it": "Mappa le premesse filosofiche profonde sotto le tue idee politiche: la conoscenza, il libero arbitrio, la natura umana.",
     "minutes": 3,
     "tags": [
@@ -3379,7 +3379,7 @@
         "id": "ph_prag",
         "title_en": "Pragmatic Empiricist",
         "title_it": "Empirista Pragmatico",
-        "summary_en": "Treats truth and institutions as tools. They get tested continuously against lived outcomes.",
+        "summary_en": "Treats truth and institutions as revisable tools tested continuously against lived outcomes.",
         "summary_it": "Verità e istituzioni sono ipotesi che vengono verificate continuamente nei fatti.",
         "target": {
           "know": 75,
@@ -3392,7 +3392,7 @@
         "id": "ph_rat",
         "title_en": "Principled Rationalist",
         "title_it": "Razionalista Principiato",
-        "summary_en": "Judgments are grounded in first principles. They're based on objective truth and autonomous reason.",
+        "summary_en": "Grounds judgments in coherent first principles, objective truth, and autonomous reason.",
         "summary_it": "Fonda il giudizio su principi primi coerenti e verità oggettiva, poi ragiona.",
         "target": {
           "know": -75,
@@ -3405,7 +3405,7 @@
         "id": "ph_mat",
         "title_en": "Structural Materialist",
         "title_it": "Materialista Strutturale",
-        "summary_en": "Traces human behavior to material conditions. Class and incentives are key too.",
+        "summary_en": "Traces human behavior and history primarily to material conditions, class, and incentives.",
         "summary_it": "Storia e società si leggono attraverso condizioni materiali e incentivi.",
         "target": {
           "know": 60,
@@ -3418,7 +3418,7 @@
         "id": "ph_coop",
         "title_en": "Cooperative Humanist",
         "title_it": "Umanista Cooperativo",
-        "summary_en": "Trusts mutual aid. It also relies on pluralistic dialogue and human capacity for shared self-governance.",
+        "summary_en": "Trusts mutual aid, pluralistic dialogue, and human capacity for shared self-governance.",
         "summary_it": "Ha fiducia nel mutuo appoggio e nel dialogo plurale. Crede anche nell'autogoverno.",
         "target": {
           "know": 20,
@@ -3431,7 +3431,7 @@
         "id": "ph_real",
         "title_en": "Classical Realist",
         "title_it": "Realista Classico",
-        "summary_en": "Balances sober awareness of human rivalry. It sets durable objective standards and demands personal responsibility.",
+        "summary_en": "Balances sober awareness of human rivalry with durable objective standards and personal responsibility.",
         "summary_it": "Unisce realismo sui conflitti umani, criteri oggettivi solidi e responsabilità personale.",
         "target": {
           "know": -20,
@@ -3452,7 +3452,7 @@
     "title_it": "Ecologia e Futuro Planetario",
     "subtitle_en": "Ecomodernism, degrowth, conservation & energy",
     "subtitle_it": "Ecomodernismo, decrescita, tutela ed energia",
-    "desc_en": "Separates post-growth sufficiency from bioregional conservation. It also distinguishes high-energy ecomodernist decarbonization across three axes.",
+    "desc_en": "Separates post-growth sufficiency, bioregional conservation, and high-energy ecomodernist decarbonization across three crisp axes.",
     "desc_it": "Distingue sobrietà post-crescita. Tutela bioregionale ed ecomodernismo si differenziano lungo tre assi chiari ad alta energia.",
     "minutes": 2,
     "tags": [
@@ -3879,7 +3879,7 @@
         "id": "ep_ecomo",
         "title_en": "High-Energy Ecomodernist",
         "title_it": "Ecomodernista ad Alta Energia",
-        "summary_en": "Spares nature. Dense cities, nuclear power, and biotech food lead to zero-carbon abundance.",
+        "summary_en": "Spares nature through dense cities, nuclear power, biotech food, and zero-carbon abundance.",
         "summary_it": "Protegge la natura con città dense, energia nucleare e abbondanza di risorse pulite.",
         "target": {
           "growth": 80,
@@ -3891,7 +3891,7 @@
         "id": "ep_degr",
         "title_en": "Convivial Degrowth Steward",
         "title_it": "Custode della Decrescita",
-        "summary_en": "Lowers material throughput. Restores local soils and defends enforceable rights of nature.",
+        "summary_en": "Lowers material throughput, restores local soils, and defends enforceable rights of nature.",
         "summary_it": "Riduce i consumi materiali. Cura il suolo e difende i diritti della natura.",
         "target": {
           "growth": -80,
@@ -3903,7 +3903,7 @@
         "id": "ep_prag",
         "title_en": "Green Pragmatist",
         "title_it": "Pragmatico Verde",
-        "summary_en": "Blends renewable buildout and sensible nuclear backup. It also includes strong habitat protection.",
+        "summary_en": "Blends renewable buildout, sensible nuclear backup, and strong habitat protection.",
         "summary_it": "Combina rinnovabili, nucleare di supporto e tutela degli habitat.",
         "target": {
           "growth": 20,
@@ -3915,7 +3915,7 @@
         "id": "ep_bio",
         "title_en": "Bioregional Commoner",
         "title_it": "Comunitarista Bioregionale",
-        "summary_en": "Centers focus on watershed autonomy. They also promote regenerative farming and small decentralized communities.",
+        "summary_en": "Centers watershed autonomy, regenerative farming, and small decentralized communities.",
         "summary_it": "Mette al centro bacini idrografici. Agroecologia e piccole comunità sono centrali.",
         "target": {
           "growth": -45,
@@ -3935,7 +3935,7 @@
     "title_it": "Costruisci la Tua Repubblica",
     "subtitle_en": "Interactive 5-turn statecraft scenario",
     "subtitle_it": "Test di governo in 5 crisi",
-    "desc_en": "Lead a newly founded republic. It faces five rapid crises. Your choices shape Stability, Liberty, Prosperity, and Solidarity.",
+    "desc_en": "Lead a newly founded republic through five rapid crises and watch how your choices shape Stability, Liberty, Prosperity, and Solidarity.",
     "desc_it": "Guida una giovane repubblica. Attraversa cinque crisi rapide e scopri come le tue scelte modellano Stabilità, Libertà, Prosperità e Solidarietà.",
     "minutes": 2,
     "tags": [
@@ -4438,7 +4438,7 @@
         "id": "sc_nordic",
         "title_en": "Resilient Social Republic",
         "title_it": "Repubblica Sociale Resiliente",
-        "summary_en": "Citizens trust the system. There are universal guarantees and consensus, even in crises.",
+        "summary_en": "High citizen trust, universal guarantees, and constructive consensus across crises.",
         "summary_it": "Alta fiducia civica, garanzie universali e consenso costruttivo anche nei momenti di crisi.",
         "target": {
           "stability": 25,
@@ -4451,7 +4451,7 @@
         "id": "sc_swiss",
         "title_en": "Confederal Free Commonwealth",
         "title_it": "Commonwealth Confederale Libero",
-        "summary_en": "Decentralized democracy matters. Open markets and fiscal discipline are key. Strong local autonomy is also crucial.",
+        "summary_en": "Decentralized democracy, open markets, fiscal discipline, and strong local autonomy.",
         "summary_it": "Democrazia decentralizzata, mercati aperti, rigore fiscale e forte autonomia locale.",
         "target": {
           "stability": 20,
@@ -4464,7 +4464,7 @@
         "id": "sc_iron",
         "title_en": "Developmental Strong State",
         "title_it": "Stato Sviluppista Forte",
-        "summary_en": "Order matters. Long-horizon industrial discipline is key. Decisive crisis command also plays a role.",
+        "summary_en": "Order, long-horizon industrial discipline, and decisive crisis command.",
         "summary_it": "Ordine istituzionale, disciplina industriale di lungo periodo e comando rapido nelle crisi.",
         "target": {
           "stability": 85,
@@ -4477,7 +4477,7 @@
         "id": "sc_commune",
         "title_en": "Bottom-Up Ecological Commune",
         "title_it": "Comune Ecologica dal Basso",
-        "summary_en": "Direct solidarity matters. Local assemblies and restraint are key. There's deep skepticism of central command.",
+        "summary_en": "Direct solidarity, local assemblies, restraint, and deep skepticism of central command.",
         "summary_it": "Solidarietà diretta, assemblee locali. Sobrietà e rifiuto del potere centrale.",
         "target": {
           "stability": -40,
@@ -4490,7 +4490,7 @@
         "id": "sc_dyn",
         "title_en": "Dynamic Frontier Republic",
         "title_it": "Repubblica Dinamica di Frontiera",
-        "summary_en": "Unleashes bold enterprise. Low friction and individual liberty come ahead of safety nets.",
+        "summary_en": "Unleashes bold enterprise, low friction, and individual liberty ahead of safety nets.",
         "summary_it": "Libera iniziativa audace, burocrazia minima e libertà individuale prima delle reti di protezione.",
         "target": {
           "stability": -10,
@@ -4511,7 +4511,7 @@
     "title_it": "Correnti di Sinistra e Socialismo",
     "subtitle_en": "Reform vs. revolution, party vs. councils, eco-communism",
     "subtitle_it": "Riforma vs. rivoluzione, partito vs. consigli, eco-comunismo",
-    "desc_en": "Distinguishes evolutionary social democracy. It also covers council communism, anarcho-syndicalism, eco-communism, and post-left autonomy.",
+    "desc_en": "Distinguishes evolutionary social democracy, council communism, anarcho-syndicalism, eco-communism, and post-left autonomy.",
     "desc_it": "Distingue tra socialdemocrazia riformista, comunismo consiliare, anarco-sindacalismo, eco-comunismo e autonomia post-left.",
     "minutes": 4,
     "tags": [
@@ -5012,7 +5012,7 @@
         "id": "ls_socdem",
         "title_en": "Evolutionary Social Democracy",
         "title_it": "Socialdemocrazia Riformista",
-        "summary_en": "Parliamentary reforms happened gradually. Progressives also backed taxation and universal public welfare.",
+        "summary_en": "Gradual parliamentary reforms, progressive taxation, and universal public welfare.",
         "summary_it": "Riforme parlamentari graduali, tassazione progressiva e stato sociale universale.",
         "target": {
           "strategy": -75,
@@ -5025,7 +5025,7 @@
         "id": "ls_ecocom",
         "title_en": "Degrowth Eco-Communism",
         "title_it": "Eco-Comunismo della Decrescita",
-        "summary_en": "Expands shared commons. Reduces material waste and prioritizes planetary repair.",
+        "summary_en": "Expands shared commons, reduces material waste, and prioritizes planetary repair.",
         "summary_it": "Amplia i beni comuni. Riduce gli sprechi. Mette il pianeta al centro.",
         "target": {
           "strategy": 60,
@@ -5038,7 +5038,7 @@
         "id": "ls_synd",
         "title_en": "Anarcho-Syndicalism",
         "title_it": "Anarco-Sindacalismo",
-        "summary_en": "Federated worker unions happen. They involve direct action and self-managed workplaces - no bosses or party.",
+        "summary_en": "Federated worker unions, direct action, and self-managed workplaces without bosses or party.",
         "summary_it": "Sindacati federati, azione diretta e luoghi di lavoro autogestiti, senza padroni né partito guida.",
         "target": {
           "strategy": 60,
@@ -5051,7 +5051,7 @@
         "id": "ls_postleft",
         "title_en": "Post-Left & Situationist Autonomy",
         "title_it": "Autonomia Post-Left",
-        "summary_en": "Critiques party bureaucracy and ideology. It also targets consumer spectacle through free affinity.",
+        "summary_en": "Critiques party bureaucracy, ideology, and consumer spectacle through free affinity.",
         "summary_it": "Critica le burocrazie di partito e lo spettacolo mediatico per favorire la libera affinità.",
         "target": {
           "strategy": 70,
@@ -5064,7 +5064,7 @@
         "id": "ls_accel",
         "title_en": "Techno-Socialist Modernization",
         "title_it": "Socialismo Tecnologico Modernizzatore",
-        "summary_en": "Combines public coordination with clean automation. It brings high-output abundance.",
+        "summary_en": "Combines public coordination with clean automation and high-output abundance.",
         "summary_it": "Unisce coordinamento pubblico e automazione pulita. Con abbondanza condivisa.",
         "target": {
           "strategy": 15,
@@ -5085,7 +5085,7 @@
     "title_it": "Correnti di Destra e Conservatorismo",
     "subtitle_en": "Liberal-conservatism, national-syndicalism, distributism",
     "subtitle_it": "Liberal-conservatorismo, nazional-sindacalismo, distributismo",
-    "desc_en": "Maps distinctions across liberal-conservatism and classical traditionalism. It also covers distributism, national-syndicalism, and market deregulation.",
+    "desc_en": "Maps distinctions across liberal-conservatism, classical traditionalism, distributism, national-syndicalism, and market deregulation.",
     "desc_it": "Mappa le differenze tra liberal-conservatorismo, tradizionalismo, distributismo, nazional-sindacalismo e libero mercato.",
     "minutes": 4,
     "tags": [
@@ -5581,7 +5581,7 @@
         "id": "rs_libcon",
         "title_en": "Liberal Conservatism",
         "title_it": "Liberal-Conservatorismo",
-        "summary_en": "Fiscal discipline matters. Open markets and rule of law are key. Pragmatic respect for proven institutions is also crucial.",
+        "summary_en": "Fiscal discipline, open markets, rule of law, and pragmatic respect for proven institutions.",
         "summary_it": "Rigore fiscale, mercati aperti, Stato di diritto e rispetto pragmatico per le istituzioni consolidate.",
         "target": {
           "econ": 70,
@@ -5594,7 +5594,7 @@
         "id": "rs_dist",
         "title_en": "Traditionalist Distributism",
         "title_it": "Distributismo Tradizionalista",
-        "summary_en": "Family property is widespread. Local guilds and cultural continuity stand against a giant scale.",
+        "summary_en": "Widespread family property, local guilds, and cultural continuity against giant scale.",
         "summary_it": "Proprietà familiare molto diffusa. Ci sono anche gilde locali e radici culturali che contrastano la concentrazione.",
         "target": {
           "econ": -25,
@@ -5607,7 +5607,7 @@
         "id": "rs_natsynd",
         "title_en": "National-Syndicalism",
         "title_it": "Nazional-Sindacalismo",
-        "summary_en": "Rejects laissez-faire finance. Also rejects class division through state-guided productive syndicates.",
+        "summary_en": "Rejects both laissez-faire finance and class division via state-guided productive syndicates.",
         "summary_it": "Superare l'alta finanza e la lotta di classe. Si fa attraverso sindacati produttivi nazionali.",
         "target": {
           "econ": -70,
@@ -5620,7 +5620,7 @@
         "id": "rs_natcon",
         "title_en": "National Conservatism",
         "title_it": "Conservatorismo Nazionale",
-        "summary_en": "It pairs democratic sovereignty and cultural heritage with mixed market pragmatism.",
+        "summary_en": "Pairs democratic sovereignty and cultural heritage with mixed market pragmatism.",
         "summary_it": "Unisce sovranità nazionale e identità storica. L'economia è pragmatica.",
         "target": {
           "econ": 15,
@@ -5633,7 +5633,7 @@
         "id": "rs_market",
         "title_en": "Fiscal Market Right",
         "title_it": "Destra Liberista di Mercato",
-        "summary_en": "Low flat taxes. Deregulation and open commerce happen alongside a lean constitutional government.",
+        "summary_en": "Low flat taxes, deregulation, open commerce, and lean constitutional government.",
         "summary_it": "Bassa tasse. Deregolamentazione e commercio aperto. Lo Stato è essenziale.",
         "target": {
           "econ": 90,
@@ -5654,7 +5654,7 @@
     "title_it": "Correnti Libertarie e Anarchiche",
     "subtitle_en": "Mutualism, egoism, communalism, civil libertarianism",
     "subtitle_it": "Mutualismo, egoismo, comunalismo, liberismo civile",
-    "desc_en": "Explores a diverse landscape. It includes individualist mutualism, post-left egoism, social communalism, civil libertarianism, and anarcho-capitalism.",
+    "desc_en": "Explores the diverse anti-authoritarian landscape: individualist mutualism, post-left egoism, social communalism, civil libertarianism, and anarcho-capitalism.",
     "desc_it": "Esplora le correnti anti-autoritarie come mutualismo individualista, egoismo post-left, comunalismo, liberismo civile e anarco-capitalismo.",
     "minutes": 4,
     "tags": [
@@ -6124,7 +6124,7 @@
         "id": "lb_mut",
         "title_en": "Individualist Mutualism",
         "title_it": "Mutualismo Individualista",
-        "summary_en": "Free exchange and reciprocal credit aren't controlled by state monopolies. They're also free from absentee rent.",
+        "summary_en": "Free exchange and reciprocal credit freed from state monopolies and absentee rent.",
         "summary_it": "Libero scambio e credito reciproco, senza monopoli statali né rendite parassitarie.",
         "target": {
           "property": -15,
@@ -6137,7 +6137,7 @@
         "id": "lb_comm",
         "title_en": "Libertarian Communalism",
         "title_it": "Comunalismo Libertario",
-        "summary_en": "Neighborhood assemblies exist. They're based on ecological commons and direct solidarity - no hierarchy.",
+        "summary_en": "Neighborhood assemblies, ecological commons, and direct solidarity without hierarchy.",
         "summary_it": "Assemblee di quartiere, beni comuni ecologici e solidarietà diretta senza gerarchie.",
         "target": {
           "property": -85,
@@ -6150,7 +6150,7 @@
         "id": "lb_ego",
         "title_en": "Egoist & Post-Left Autonomy",
         "title_it": "Egoismo & Autonomia Post-Left",
-        "summary_en": "Radical self-ownership happens. People form voluntary unions, ditching fixed moral rules and states.",
+        "summary_en": "Radical self-ownership and voluntary unions rejecting fixed moral spooks and states.",
         "summary_it": "Sovranità assoluta del singolo. Libere unioni contro dogmi morali e Stati.",
         "target": {
           "property": 15,
@@ -6163,7 +6163,7 @@
         "id": "lb_ancap",
         "title_en": "Polycentric Anarcho-Capitalism",
         "title_it": "Anarco-Capitalismo Policentrico",
-        "summary_en": "Full private property exists. Voluntary contracts happen and competing defense and law services are available.",
+        "summary_en": "Full private property, voluntary contracts, and competing defense/law services.",
         "summary_it": "Privata proprietà piena. Contratti sono volontari e servizi giuridici concorrenziali.",
         "target": {
           "property": 90,
@@ -6176,7 +6176,7 @@
         "id": "lb_civ",
         "title_en": "Civil Libertarianism / Minarchism",
         "title_it": "Liberismo Civile / Minarchismo",
-        "summary_en": "Strictly minimal states guard strong rights charters and privacy. They also protect free markets.",
+        "summary_en": "Strong rights charters, privacy, and free markets guarded by a strictly minimal state.",
         "summary_it": "Forti diritti civili, privacy e mercati liberi tutelati da uno Stato strettamente minimo.",
         "target": {
           "property": 45,
@@ -6197,7 +6197,7 @@
     "title_it": "Democrazia e Architettura Costituzionale",
     "subtitle_en": "Direct vs. indirect, sortition, federalism & judicial review",
     "subtitle_it": "Diretta vs. indiretta, sorteggio, federalismo e garanzie",
-    "desc_en": "Designs dictate collective laws. They include binding referenda, elected parliaments, citizen juries by sortition, and federal autonomy.",
+    "desc_en": "Designs how collective laws should be written: binding referenda, elected parliaments, citizen juries by sortition, and federal autonomy.",
     "desc_it": "Progetta come si scrivono le leggi. Ci sono referendum vincolanti, parlamenti eletti, giurie sorteggiate, autonomie federali.",
     "minutes": 4,
     "tags": [
@@ -6676,7 +6676,7 @@
         "id": "dd_swiss",
         "title_en": "Direct Federal Democracy",
         "title_it": "Democrazia Diretta Federale",
-        "summary_en": "Citizens can push binding initiatives. Strong local autonomy and broad consensus coalitions are also key.",
+        "summary_en": "Binding citizen initiatives, strong local autonomy, and broad consensus coalitions.",
         "summary_it": "Referendum vincolanti promossi dai cittadini, forte autonomia locale e coalizioni di ampio consenso.",
         "target": {
           "mode": 80,
@@ -6689,7 +6689,7 @@
         "id": "dd_delib",
         "title_en": "Deliberative Sortition Republic",
         "title_it": "Repubblica Deliberativa a Sorteggio",
-        "summary_en": "Replaces partisan deadlock. Randomly selected citizen assemblies and rights guardrails take over.",
+        "summary_en": "Replaces partisan deadlock with randomly selected citizen assemblies and rights guardrails.",
         "summary_it": "Sostituisce la paralisi partitica con giurie civiche sorteggiate, offrendo garanzie.",
         "target": {
           "mode": 35,
@@ -6702,7 +6702,7 @@
         "id": "dd_const",
         "title_en": "Constitutional Parliamentary Democracy",
         "title_it": "Democrazia Parlamentare Costituzionale",
-        "summary_en": "Balances come from elected reps. Strong independent courts and minority protections are also in place.",
+        "summary_en": "Balances elected representatives with strong independent courts and minority protections.",
         "summary_it": "Equilibra rappresentanza eletta, corti indipendenti e tutela dei diritti delle minoranze.",
         "target": {
           "mode": -70,
@@ -6715,7 +6715,7 @@
         "id": "dd_maj",
         "title_en": "Unitary Majoritarian Republic",
         "title_it": "Repubblica Unitaria Maggioritaria",
-        "summary_en": "A single national sovereign mandate prioritizes rapid action. It demands uniform laws.",
+        "summary_en": "Single national sovereign mandate prioritizing rapid action and uniform laws.",
         "summary_it": "Un unico mandato sovrano nazionale per garantire decisioni rapide e leggi uniformi.",
         "target": {
           "mode": -45,
@@ -6736,7 +6736,7 @@
     "title_it": "Europa, Federalismo e Sovranità",
     "subtitle_en": "European federalism, confederal nations & social treaties",
     "subtitle_it": "Federalismo europeo, Europa delle nazioni e trattati sociali",
-    "desc_en": "Evaluates whether Europe should become a constitutional federation. It could also be a loose confederation of sovereign nations or a social union.",
+    "desc_en": "Evaluates whether Europe should become a constitutional federation, a loose confederation of sovereign nations, or a social union.",
     "desc_it": "Valuta se l'Europa debba diventare una federazione. Deve essere una confederazione di Stati o un'unione sociale.",
     "minutes": 3,
     "tags": [
@@ -7198,7 +7198,7 @@
         "id": "eu_fed",
         "title_en": "Federal Europe (Ventotene Model)",
         "title_it": "Europa Federale (Modello Ventotene)",
-        "summary_en": "Supranational constitution. Elected EU executive and common defense are part of it. There's also shared investment.",
+        "summary_en": "Supranational constitution, elected EU executive, common defense, and shared investment.",
         "summary_it": "Costituzione europea, esecutivo eletto, difesa comune e investimenti condivisi.",
         "target": {
           "integ": 85,
@@ -7211,7 +7211,7 @@
         "id": "eu_ordo",
         "title_en": "Ordoliberal Single Market",
         "title_it": "Mercato Unico Ordoliberale",
-        "summary_en": "Deep free trade relies on strict fiscal stability rules. It's anchored by rule-of-law discipline.",
+        "summary_en": "Deep free trade anchored by strict fiscal stability rules and rule-of-law discipline.",
         "summary_it": "Libero scambio si basa su stabilità fiscale rigorosa. Regole trasparenti lo guidano.",
         "target": {
           "integ": 40,
@@ -7224,7 +7224,7 @@
         "id": "eu_conf",
         "title_en": "Confederal Europe of Nations",
         "title_it": "Europa Confederale delle Nazioni",
-        "summary_en": "Sovereign parliaments cooperate voluntarily. They preserve vetoes and national identity.",
+        "summary_en": "Voluntary cooperation among sovereign parliaments preserving vetoes and national identity.",
         "summary_it": "Parlamenti sovrani cooperano volontariamente, mantenendo il loro diritto di veto.",
         "target": {
           "integ": -50,
@@ -7237,7 +7237,7 @@
         "id": "eu_soc",
         "title_en": "Neutral Social Europe",
         "title_it": "Europa Sociale e Pacifista",
-        "summary_en": "Prioritizes worker floors. It also focuses on tax justice, climate investment, and non-aligned diplomacy.",
+        "summary_en": "Prioritizes worker floors, tax justice, climate investment, and non-aligned diplomacy.",
         "summary_it": "Priorità ai diritti sociali, alla giustizia fiscale, agli investimenti climatici e a una diplomazia di pace.",
         "target": {
           "integ": 35,
@@ -7258,7 +7258,7 @@
     "title_it": "Cultura, Identità e Libertà Civili",
     "subtitle_en": "Civil libertarianism, secularism, humanism & pluralism",
     "subtitle_it": "Liberismo civile, laicità, natura umana e pluralismo",
-    "desc_en": "Measures your instincts. It covers free speech, personal autonomy, secularism, cultural continuity, and whether you're an anthropological optimist or pessimist.",
+    "desc_en": "Measures your instincts on free speech, personal autonomy, secularism, cultural continuity, and anthropological optimism vs. pessimism.",
     "desc_it": "Misura le tue convinzioni. Libertà di parola, autodeterminazione, laicità, continuità culturale e visione della natura umana: queste sono le aree da valutare.",
     "minutes": 3,
     "tags": [
@@ -7730,7 +7730,7 @@
         "id": "cs_civlib",
         "title_en": "Secular Civil Libertarian",
         "title_it": "Liberismo Civile Laico",
-        "summary_en": "Champions free speech. They also support bodily autonomy, neutral law, and trust in open debate.",
+        "summary_en": "Champions free speech, bodily autonomy, neutral law, and trust in open debate.",
         "summary_it": "Difende la libertà di parola. Sostiene anche autodeterminazione, laicità e dibattito aperto.",
         "target": {
           "civlib": 85,
@@ -7743,7 +7743,7 @@
         "id": "cs_plur",
         "title_en": "Optimistic Cultural Pluralism",
         "title_it": "Pluralismo Culturale Ottimista",
-        "summary_en": "Views human diversity as a source of strength. It's grounded in mutual care and inclusion.",
+        "summary_en": "Views human diversity as a source of strength grounded in mutual care and inclusion.",
         "summary_it": "La diversità è una forza che poggia sull'inclusione e sulla fiducia tra le persone.",
         "target": {
           "civlib": 30,
@@ -7756,7 +7756,7 @@
         "id": "cs_real",
         "title_en": "Realist Civic Traditionalism",
         "title_it": "Tradizionalismo Civico Realista",
-        "summary_en": "Cautious about human fragility. It relies on shared customs and moral continuity, also assimilation.",
+        "summary_en": "Cautious about human fragility; relies on shared customs, assimilation, and moral continuity.",
         "summary_it": "Cauto sui limiti umani. Valorizza tradizioni comuni e coesione, anche la continuità.",
         "target": {
           "civlib": -55,
@@ -7769,7 +7769,7 @@
         "id": "cs_civic",
         "title_en": "Enlightenment Civic Republican",
         "title_it": "Repubblicanesimo Civico Laico",
-        "summary_en": "Shared language matters. Secular law and active citizenship protect equal private freedom.",
+        "summary_en": "Shared language, secular law, and active citizenship protecting equal private freedom.",
         "summary_it": "Lingua comune. La legge laica garantisce la libertà con una cittadinanza attiva.",
         "target": {
           "civlib": 35,
@@ -7790,7 +7790,7 @@
     "title_it": "Strategia del Cambiamento Politico",
     "subtitle_en": "Reform, dual power, general strike or institutional order",
     "subtitle_it": "Riforma, doppio potere, sciopero generale o continuità",
-    "desc_en": "A fast diagnostic on HOW change happens. It's parliamentary reform, prefigurative counter-institutions, civic protest, or rapid rupture.",
+    "desc_en": "A fast diagnostic on HOW change happens: parliamentary reform, prefigurative counter-institutions, civic protest, or rapid rupture.",
     "desc_it": "Diagnosi rapida: il cambiamento avviene attraverso riforme parlamentari, contro-istituzioni dal basso, protesta o rottura.",
     "minutes": 3,
     "tags": [
@@ -8257,7 +8257,7 @@
         "id": "rv_ref",
         "title_en": "Institutional Reformism",
         "title_it": "Riformismo Istituzionale",
-        "summary_en": "Progress is patient, lawful. It's built on coalition efforts to protect constitutional stability.",
+        "summary_en": "Patient, lawful, coalition-built progress protecting constitutional stability.",
         "summary_it": "Progresso paziente, legale, fondato su coalizioni che tutelano la stabilità.",
         "target": {
           "pace": -80,
@@ -8270,7 +8270,7 @@
         "id": "rv_dual",
         "title_en": "Prefigurative Dual Power",
         "title_it": "Doppio Potere Prefigurativo",
-        "summary_en": "Grows resilient cooperatives. It also forms assemblies and mutual networks outside the state.",
+        "summary_en": "Grows resilient cooperatives, assemblies, and mutual networks outside the state.",
         "summary_it": "Sviluppa cooperative e mutue resilienti. Assembla queste fuori dalle burocrazie.",
         "target": {
           "pace": 20,
@@ -8283,7 +8283,7 @@
         "id": "rv_strike",
         "title_en": "Militant Syndicalist Pressure",
         "title_it": "Pressione Sindacale Conflittuale",
-        "summary_en": "Combines street mobilization and economic disruption. This extracts real concessions.",
+        "summary_en": "Combines street mobilization and economic disruption to extract real concessions.",
         "summary_it": "Unisce mobilitazione e sciopero economico. Ottenere conquiste concrete è l'obiettivo.",
         "target": {
           "pace": 55,
@@ -8296,7 +8296,7 @@
         "id": "rv_rupt",
         "title_en": "Systemic Revolutionary Rupture",
         "title_it": "Rottura Rivoluzionaria Sistemica",
-        "summary_en": "Believes power blocks reform. Entrenched interests accept deep upheaval to the constitution.",
+        "summary_en": "Believes entrenched power blocks reform and accepts deep constitutional upheaval.",
         "summary_it": "Ritiene bloccato il riformismo. Accetta una profonda rifondazione sistemica.",
         "target": {
           "pace": 90,
@@ -8317,7 +8317,7 @@
     "title_it": "Arena delle Economie Non Ortodosse",
     "subtitle_en": "Georgism, Freiwirtschaft, distributism, mutualism & cyber-planning",
     "subtitle_it": "Georgismo, Freiwirtschaft, distributismo, mutualismo e cibernetica",
-    "desc_en": "Test runs fast, comparing unorthodox alternatives. It looks at standard capitalism and socialism.",
+    "desc_en": "A rapid-fire test comparing unorthodox alternatives to standard capitalism and socialism.",
     "desc_it": "Tra le alternative economiche più originali, ci sono opzioni al di fuori del capitalismo e del socialismo classici.",
     "minutes": 2,
     "tags": [
@@ -8809,7 +8809,7 @@
         "id": "ue_gesell",
         "title_en": "Freiwirtschaft (Gesellian Free Economy)",
         "title_it": "Freiwirtschaft (Economia Libera di Gesell)",
-        "summary_en": "Combines circulating demurrage currency with public land rent. It also has vibrant free exchange.",
+        "summary_en": "Combines circulating demurrage currency with public land rent and vibrant free exchange.",
         "summary_it": "Moneta senza usura, rendita pubblica e scambio libero si uniscono.",
         "target": {
           "money": 85,
@@ -8822,7 +8822,7 @@
         "id": "ue_geo",
         "title_en": "Georgist Single-Tax Liberal",
         "title_it": "Georgismo (Imposta Unica sulla Terra)",
-        "summary_en": "Frees human labor. Enterprise also benefits. Returns unearned land scarcity rent to all.",
+        "summary_en": "Frees human labor and enterprise while returning unearned land scarcity rent to all.",
         "summary_it": "Restituisci a tutti la rendita fondiaria non guadagnata, libera lavoro e impresa.",
         "target": {
           "money": -20,
@@ -8835,7 +8835,7 @@
         "id": "ue_dist",
         "title_en": "Distributist Mutualism",
         "title_it": "Mutualismo Distributista",
-        "summary_en": "Small family workshops replace giants. Local guilds and interest-free credit unions take their place too, ousting giant trusts.",
+        "summary_en": "Small family workshops, local guilds, and interest-free credit unions replacing giant trusts.",
         "summary_it": "Piccole botteghe familiari, gilde locali e casse mutue senza interessi al posto dei grandi monopoli.",
         "target": {
           "money": 35,
@@ -8848,7 +8848,7 @@
         "id": "ue_cyber",
         "title_en": "Cybernetic Participatory Commons",
         "title_it": "Comuni Cibernetici Partecipati",
-        "summary_en": "Uses real-time open data networks. They coordinate essentials cleanly, no markets or elites needed.",
+        "summary_en": "Uses real-time open data networks to coordinate essentials cleanly without markets or elites.",
         "summary_it": "Usa reti dati aperte in tempo reale. Coordinano i beni essenziali.",
         "target": {
           "money": 15,
