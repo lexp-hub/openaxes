@@ -104,11 +104,8 @@ export function FullDossierPanel({
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
       {/* 1. Circular Identity Emblems */}
-      <section className="oa-card" style={{ background: 'rgba(255, 255, 255, 0.78)', border: '1px solid var(--hair-strong)' }}>
-        <span className="oa-mono" style={{ fontSize: '0.72rem', letterSpacing: '0.08em', color: '#1D4B3B', fontWeight: 700 }}>
-          {isIt ? '— EMBLEMI IDENTITARI' : '— IDENTITY EMBLEMS'}
-        </span>
-        <h2 className="oa-serif" style={{ margin: '2px 0 1.1rem', fontSize: '28px', color: '#111827' }}>
+      <section className="oa-card" style={{ background: '#FFFFFF', border: '1px solid rgba(23, 34, 29, 0.12)' }}>
+        <h2 className="oa-serif" style={{ margin: '0 0 1.1rem', fontSize: '26px', color: '#17221D' }}>
           {isIt ? `I Tuoi ${emblems.length} Emblemi` : `Your ${emblems.length} Identity Emblems`}
         </h2>
         <div
@@ -127,7 +124,7 @@ export function FullDossierPanel({
       </section>
 
       {/* 2. Interactive Conflicts & Personal Stances (Pro A / Neutral / Pro B) */}
-      <section className="oa-card" style={{ background: 'rgba(255, 255, 255, 0.78)', border: '1px solid var(--hair-strong)' }}>
+      <section className="oa-card" style={{ background: '#FFFFFF', border: '1px solid rgba(23, 34, 29, 0.12)' }}>
         <div
           style={{
             display: 'flex',
@@ -138,14 +135,9 @@ export function FullDossierPanel({
             marginBottom: '1rem',
           }}
         >
-          <div>
-            <span className="oa-mono" style={{ fontSize: '0.72rem', letterSpacing: '0.08em', color: '#1D4B3B', fontWeight: 700 }}>
-              {isIt ? '— CONFLITTI & DILEMMI' : '— CONFLICTS & DILEMMAS'}
-            </span>
-            <h2 className="oa-serif" style={{ margin: '2px 0 0', fontSize: '28px', color: '#111827' }}>
-              {isIt ? 'Conflitti e Posizioni Personali' : 'Conflicts & Personal Stances'}
-            </h2>
-          </div>
+          <h2 className="oa-serif" style={{ margin: 0, fontSize: '26px', color: '#17221D' }}>
+            {isIt ? 'Conflitti e Posizioni Personali' : 'Conflicts & Personal Stances'}
+          </h2>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
             {(
@@ -293,19 +285,14 @@ export function FullDossierPanel({
 
       {/* 3. Modern & Historical States + 5 Leaders & Movements */}
       <div className="oa-grid-2" style={{ gap: '1.25rem', alignItems: 'start' }}>
-        <section className="oa-card" style={{ background: 'rgba(255, 255, 255, 0.78)', border: '1px solid var(--hair-strong)', display: 'flex', flexDirection: 'column', gap: '14px' }}>
-          <div>
-            <span className="oa-mono" style={{ fontSize: '0.72rem', letterSpacing: '0.08em', color: '#1D4B3B', fontWeight: 700 }}>
-              {isIt ? '— CONFRONTO STORICO & ATTUALE' : '— MODERN & HISTORICAL STATES'}
-            </span>
-            <h3 className="oa-serif" style={{ margin: '2px 0 0', fontSize: '24px', color: '#111827' }}>
-              {isIt ? 'Stati Più Affini per Dimensione' : 'Closest States by Dimension'}
-            </h3>
-          </div>
+        <section className="oa-card" style={{ background: '#FFFFFF', border: '1px solid rgba(23, 34, 29, 0.12)', display: 'flex', flexDirection: 'column', gap: '14px' }}>
+          <h3 className="oa-serif" style={{ margin: 0, fontSize: '23px', color: '#17221D' }}>
+            {isIt ? 'Stati Più Affini per Dimensione' : 'Closest States by Dimension'}
+          </h3>
 
           <div>
-            <div className="oa-mono" style={{ fontSize: '0.7rem', color: '#6B7280', marginBottom: '6px' }}>
-              {isIt ? '— STATI MODERNI' : '— MODERN STATES'}
+            <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#5A625C', marginBottom: '6px' }}>
+              {isIt ? 'Stati moderni' : 'Modern states'}
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               {dimStates.modern.map((dm) => (
@@ -322,8 +309,8 @@ export function FullDossierPanel({
           </div>
 
           <div>
-            <div className="oa-mono" style={{ fontSize: '0.7rem', color: '#6B7280', marginBottom: '6px' }}>
-              {isIt ? '— STATI STORICI' : '— HISTORICAL STATES'}
+            <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#5A625C', marginBottom: '6px' }}>
+              {isIt ? 'Stati storici' : 'Historical states'}
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               {dimStates.historical.map((dm) => (
@@ -340,12 +327,9 @@ export function FullDossierPanel({
           </div>
         </section>
 
-        <section className="oa-card" style={{ background: 'rgba(255, 255, 255, 0.78)', border: '1px solid var(--hair-strong)', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+        <section className="oa-card" style={{ background: '#FFFFFF', border: '1px solid rgba(23, 34, 29, 0.12)', display: 'flex', flexDirection: 'column', gap: '12px' }}>
           <div>
-            <span className="oa-mono" style={{ fontSize: '0.72rem', letterSpacing: '0.08em', color: '#1D4B3B', fontWeight: 700 }}>
-              {isIt ? '— LEADER & MOVIMENTI' : '— LEADERS & MOVEMENTS'}
-            </span>
-            <h3 className="oa-serif" style={{ margin: '2px 0 0', fontSize: '24px', color: '#111827' }}>
+            <h3 className="oa-serif" style={{ margin: 0, fontSize: '23px', color: '#17221D' }}>
               {isIt ? '5 Pensatori per Ruolo' : '5 Thinkers by Role'}
             </h3>
             <p className="oa-muted" style={{ margin: '4px 0 0', fontSize: '0.8rem', lineHeight: 1.4 }}>
@@ -381,8 +365,8 @@ export function FullDossierPanel({
             );
           })}
 
-          <div className="oa-mono" style={{ fontSize: '0.7rem', color: '#6B7280', marginTop: '4px' }}>
-            {isIt ? '— MOVIMENTI AFFINI' : '— CLOSEST MOVEMENTS'}
+          <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#5A625C', marginTop: '4px' }}>
+            {isIt ? 'Movimenti affini' : 'Closest movements'}
           </div>
           {dimMovs.map((dm) => (
             <div key={`mov-${dm.role}`} style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '7px 10px', borderRadius: '10px', background: '#F6F7F5' }}>
@@ -398,11 +382,8 @@ export function FullDossierPanel({
       </div>
 
       {/* 4. All 16 Solid Colorful Core Values Tiles */}
-      <section className="oa-card" style={{ background: 'rgba(255, 255, 255, 0.78)', border: '1px solid var(--hair-strong)' }}>
-        <span className="oa-mono" style={{ fontSize: '0.72rem', letterSpacing: '0.08em', color: '#1D4B3B', fontWeight: 700 }}>
-          {isIt ? '— PROIEZIONE VALORICA' : '— VALUE PROJECTION'}
-        </span>
-        <h2 className="oa-serif" style={{ margin: '2px 0 1rem', fontSize: '28px', color: '#111827' }}>
+      <section className="oa-card" style={{ background: '#FFFFFF', border: '1px solid rgba(23, 34, 29, 0.12)' }}>
+        <h2 className="oa-serif" style={{ margin: '0 0 1rem', fontSize: '26px', color: '#17221D' }}>
           {isIt ? `I Tuoi ${coreValues.length} Valori Fondamentali` : `Your ${coreValues.length} Core Values`}
         </h2>
         <div
@@ -452,11 +433,8 @@ export function FullDossierPanel({
       </section>
 
       {/* 5. 8 Policy Issues Grid */}
-      <section className="oa-card" style={{ background: 'rgba(255, 255, 255, 0.78)', border: '1px solid var(--hair-strong)' }}>
-        <span className="oa-mono" style={{ fontSize: '0.72rem', letterSpacing: '0.08em', color: '#1D4B3B', fontWeight: 700 }}>
-          {isIt ? '— POSIZIONI CONCRETE' : '— CONCRETE STANCES'}
-        </span>
-        <h2 className="oa-serif" style={{ margin: '2px 0 1rem', fontSize: '28px', color: '#111827' }}>
+      <section className="oa-card" style={{ background: '#FFFFFF', border: '1px solid rgba(23, 34, 29, 0.12)' }}>
+        <h2 className="oa-serif" style={{ margin: '0 0 1rem', fontSize: '26px', color: '#17221D' }}>
           {isIt ? '8 Temi di Policy' : '8 Policy Issues'}
         </h2>
         <div
@@ -492,16 +470,11 @@ export function FullDossierPanel({
 
       {/* 6. Ideal Form of Government */}
       {topGov && (
-        <section className="oa-card" style={{ background: 'rgba(255, 255, 255, 0.78)', border: '1px solid var(--hair-strong)' }}>
-          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px', marginBottom: '1rem' }}>
-            <div>
-              <span className="oa-mono" style={{ fontSize: '0.72rem', letterSpacing: '0.08em', color: '#1D4B3B', fontWeight: 700 }}>
-                {isIt ? '— ARCHITETTURA ISTITUZIONALE' : '— INSTITUTIONAL ARCHITECTURE'}
-              </span>
-              <h2 className="oa-serif" style={{ margin: '2px 0 0', fontSize: '28px', color: '#111827' }}>
-                {isIt ? 'Forma di Governo Ideale' : 'Ideal Form of Government'}
-              </h2>
-            </div>
+        <section className="oa-card" style={{ background: '#FFFFFF', border: '1px solid rgba(23, 34, 29, 0.12)' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '12px', marginBottom: '1rem' }}>
+            <h2 className="oa-serif" style={{ margin: 0, fontSize: '26px', color: '#17221D' }}>
+              {isIt ? 'Forma di Governo Ideale' : 'Ideal Form of Government'}
+            </h2>
             <span className="oa-pill" style={{ fontWeight: 700, color: '#111827', background: '#F3F4F6' }}>
               {isIt ? topGov.government.category_it : topGov.government.category_en} · {Math.round(topGov.fitPct)}%
             </span>
@@ -547,11 +520,8 @@ export function FullDossierPanel({
       )}
 
       {/* 7. 12 Analytical Sub-Axes */}
-      <section className="oa-card" style={{ background: 'rgba(255, 255, 255, 0.78)', border: '1px solid var(--hair-strong)' }}>
-        <span className="oa-mono" style={{ fontSize: '0.72rem', letterSpacing: '0.08em', color: '#1D4B3B', fontWeight: 700 }}>
-          {isIt ? '— SOTTOCATEGORIE ANALITICHE' : '— ANALYTICAL SUBCATEGORIES'}
-        </span>
-        <h2 className="oa-serif" style={{ margin: '2px 0 1rem', fontSize: '28px', color: '#111827' }}>
+      <section className="oa-card" style={{ background: '#FFFFFF', border: '1px solid rgba(23, 34, 29, 0.12)' }}>
+        <h2 className="oa-serif" style={{ margin: '0 0 1rem', fontSize: '26px', color: '#17221D' }}>
           {isIt ? '12 Sottocategorie per Dominio' : '12 Domain Sub-Axes'}
         </h2>
         <div className="oa-grid-2" style={{ gap: '16px' }}>
@@ -587,11 +557,8 @@ export function FullDossierPanel({
       </section>
 
       {/* 8. Ideal Cabinet + Opposites */}
-      <section className="oa-card" style={{ background: 'rgba(255, 255, 255, 0.78)', border: '1px solid var(--hair-strong)' }}>
-        <span className="oa-mono" style={{ fontSize: '0.72rem', letterSpacing: '0.08em', color: '#1D4B3B', fontWeight: 700 }}>
-          {isIt ? '— GOVERNO IDEALE' : '— IDEAL CABINET'}
-        </span>
-        <h2 className="oa-serif" style={{ margin: '2px 0 1rem', fontSize: '28px', color: '#111827' }}>
+      <section className="oa-card" style={{ background: '#FFFFFF', border: '1px solid rgba(23, 34, 29, 0.12)' }}>
+        <h2 className="oa-serif" style={{ margin: '0 0 1rem', fontSize: '26px', color: '#17221D' }}>
           {isIt ? 'I 5 Ministeri del Tuo Gabinetto' : 'Your 5-Seat Ideal Cabinet'}
         </h2>
         <div className="oa-mobile-2col" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 190px), 1fr))', gap: '12px' }}>
@@ -619,12 +586,9 @@ export function FullDossierPanel({
         </div>
       </section>
 
-      <section className="oa-card" style={{ background: 'rgba(255, 255, 255, 0.78)', border: '1px solid var(--hair-strong)' }}>
-        <span className="oa-mono" style={{ fontSize: '0.72rem', letterSpacing: '0.08em', color: '#1D4B3B', fontWeight: 700 }}>
-          {isIt ? '— CONTRASTO EPISTEMICO' : '— EPISTEMIC CONTRAST'}
-        </span>
-        <h2 className="oa-serif" style={{ margin: '2px 0 1rem', fontSize: '28px', color: '#111827' }}>
-          {isIt ? 'I Tuoi Poli Opposti' : 'Ideological Opposites'}
+      <section className="oa-card" style={{ background: '#FFFFFF', border: '1px solid rgba(23, 34, 29, 0.12)' }}>
+        <h2 className="oa-serif" style={{ margin: '0 0 1rem', fontSize: '26px', color: '#17221D' }}>
+          {isIt ? 'Posizioni più distanti' : 'Farthest Opposites'}
         </h2>
         <div className="oa-grid-2" style={{ gap: '14px' }}>
           {opposites.anchor && (

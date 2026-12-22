@@ -228,12 +228,12 @@ export function CompassProjection({
               height: '100%',
               padding: '1rem 1.1rem',
               borderRadius: '16px',
-              background: 'rgba(255, 255, 255, 0.78)',
-              border: '1px solid var(--hair-strong)',
+              background: '#FFFFFF',
+              border: '1px solid rgba(23, 34, 29, 0.12)',
             }
           : {
-              background: 'rgba(255, 255, 255, 0.78)',
-              border: '1px solid var(--hair-strong)',
+              background: '#FFFFFF',
+              border: '1px solid rgba(23, 34, 29, 0.12)',
               display: 'flex',
               flexDirection: 'column',
               gap: '12px',
@@ -248,12 +248,7 @@ export function CompassProjection({
           gap: '0.5rem',
         }}
       >
-        <div>
-          <div className="oa-mono" style={{ fontSize: '0.68rem', color: '#6B7280', letterSpacing: '0.07em' }}>
-            {isIt ? '— PROIEZIONE 2D' : '— 2D PROJECTION'}
-          </div>
-          <h3 style={{ margin: '2px 0 0', fontSize: '1.08rem', color: '#111827' }}>{t.compassTitle}</h3>
-        </div>
+        <h3 style={{ margin: 0, fontSize: '1.08rem', color: '#17221D' }}>{t.compassTitle}</h3>
         <span
           className="oa-mono"
           style={{
@@ -261,8 +256,8 @@ export function CompassProjection({
             fontWeight: 700,
             padding: '4px 10px',
             borderRadius: '999px',
-            background: '#F3F4F6',
-            color: '#111827',
+            background: '#F4F6F3',
+            color: '#17221D',
           }}
         >
           ({point.x.toFixed(0)}, {point.y.toFixed(0)})

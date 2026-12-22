@@ -113,7 +113,16 @@ export function ExploreAffinities({
   ];
 
   return (
-    <section className="oa-card" style={{ display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
+    <section
+      className="oa-card"
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '1.15rem',
+        background: '#FFFFFF',
+        border: '1px solid rgba(23, 34, 29, 0.12)',
+      }}
+    >
       <div
         style={{
           display: 'flex',
@@ -124,13 +133,7 @@ export function ExploreAffinities({
         }}
       >
         <div>
-          <span
-            className="oa-mono"
-            style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.08em', color: '#1D4B3B' }}
-          >
-            {isIt ? '— AFFINITÀ & CONFRONTI' : '— AFFINITIES & COMPARISONS'}
-          </span>
-          <h3 className="oa-serif" style={{ margin: '2px 0 0', fontSize: '26px' }}>
+          <h3 className="oa-serif" style={{ margin: 0, fontSize: '24px' }}>
             {isIt ? 'Esplora Affinità' : 'Explore Affinities'}
           </h3>
           <p className="oa-muted" style={{ margin: '4px 0 0', fontSize: '0.82rem' }}>
@@ -152,9 +155,9 @@ export function ExploreAffinities({
                 style={{
                   padding: '6px 14px',
                   fontSize: '13px',
-                  background: active ? '#1D4B3B' : 'rgba(255, 255, 255, 0.65)',
-                  color: active ? '#FFFFFF' : '#1F2937',
-                  borderColor: active ? '#1D4B3B' : 'var(--hair-strong)',
+                  background: active ? '#1D4B3B' : '#F4F6F3',
+                  color: active ? '#FFFFFF' : '#17221D',
+                  borderColor: active ? '#1D4B3B' : 'rgba(23, 34, 29, 0.14)',
                 }}
               >
                 {item.label}
@@ -173,8 +176,8 @@ export function ExploreAffinities({
               style={{
                 padding: '0.85rem',
                 borderRadius: '14px',
-                background: 'var(--bg-elevated)',
-                border: idx === 0 ? '1.5px solid var(--ink)' : '1px solid var(--hair)',
+                background: '#F6F8F5',
+                border: idx === 0 ? '1.5px solid #1D4B3B' : '1px solid rgba(23, 34, 29, 0.1)',
                 display: 'flex',
                 gap: '0.9rem',
                 alignItems: 'center',
@@ -224,8 +227,8 @@ export function ExploreAffinities({
               style={{
                 padding: '0.95rem 1.05rem',
                 borderRadius: '14px',
-                background: 'var(--bg-elevated)',
-                border: idx === 0 ? '1.5px solid var(--ink)' : '1px solid var(--hair)',
+                background: '#F6F8F5',
+                border: idx === 0 ? '1.5px solid #1D4B3B' : '1px solid rgba(23, 34, 29, 0.1)',
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
@@ -292,8 +295,8 @@ export function ExploreAffinities({
                 style={{
                   padding: '0.95rem 1.05rem',
                   borderRadius: '14px',
-                  background: 'var(--bg-elevated)',
-                  border: idx === 0 ? '1.5px solid var(--ink)' : '1px solid var(--hair)',
+                  background: '#F6F8F5',
+                  border: idx === 0 ? '1.5px solid #1D4B3B' : '1px solid rgba(23, 34, 29, 0.1)',
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>

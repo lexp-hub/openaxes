@@ -185,17 +185,21 @@ export default function ResultsPage() {
     URL.revokeObjectURL(url);
   };
 
+  const topAnchor = rankedAnchors[0];
+  const topThinkerPct = topAnchor ? Math.round(topAnchor.confidenceScore) : 0;
+
   return (
-    <Shell>
+    <Shell flushBottom>
       {isDemo && (
         <div
           className="oa-card"
           style={{
-            marginBottom: '1rem',
-            padding: '12px 18px',
-            background: '#1D4B3B',
+            marginBottom: '1.25rem',
+            padding: '13px 18px',
+            background: '#15251e',
             color: '#FFFFFF',
             border: 'none',
+            borderRadius: '14px',
             display: 'flex',
             flexWrap: 'wrap',
             justifyContent: 'space-between',
@@ -204,17 +208,17 @@ export default function ResultsPage() {
           }}
         >
           <span style={{ fontSize: '0.9rem' }}>
-            <strong>{locale === 'it' ? 'Anteprima Dossier di Esempio' : 'Sample Dossier Preview'}</strong>{' '}
-            — {locale === 'it'
-              ? 'Questo è un risultato dimostrativo per mostrare la scheda completa senza dover rifare il test.'
-              : 'Viewing a sample profile so you can inspect the full dossier without retaking the test.'}
+            <strong>{locale === 'it' ? 'Anteprima di esempio.' : 'Sample preview.'}</strong>{' '}
+            {locale === 'it'
+              ? 'Profilo dimostrativo per esplorare la pagina completa senza rifare il test.'
+              : 'Showing a sample profile so you can inspect the full results page without retaking the test.'}
           </span>
           <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
             {!queryDemo && storeResponses.length > 0 && (
               <button
                 type="button"
                 className="oa-btn"
-                style={{ padding: '6px 14px', fontSize: '12.5px', background: 'rgba(255,255,255,0.16)', color: '#FFFFFF' }}
+                style={{ padding: '6px 14px', fontSize: '12.5px', background: 'rgba(255,255,255,0.14)', color: '#FFFFFF' }}
                 onClick={() => setManualDemo(false)}
               >
                 {locale === 'it' ? 'Torna al mio risultato' : 'Back to my result'}
@@ -223,7 +227,7 @@ export default function ResultsPage() {
             <Link
               href="/evaluate"
               className="oa-btn"
-              style={{ padding: '6px 14px', fontSize: '12.5px', background: '#FFFFFF', color: '#1D4B3B', fontWeight: 700 }}
+              style={{ padding: '6px 15px', fontSize: '12.5px', background: '#FFFFFF', color: '#15251e', fontWeight: 700 }}
             >
               {locale === 'it' ? 'Fai il tuo test →' : 'Take your own test →'}
             </Link>
@@ -236,7 +240,7 @@ export default function ResultsPage() {
           display: 'flex',
           flexWrap: 'wrap',
           justifyContent: 'space-between',
-          alignItems: 'center',
+          alignItems: 'flex-end',
           gap: '1rem',
           marginBottom: '1.25rem',
         }}
@@ -244,18 +248,23 @@ export default function ResultsPage() {
         <div>
           <h1
             className="oa-serif"
-            style={{ margin: '0 0 0.25rem', fontSize: 'clamp(30px, 4vw, 42px)' }}
+            style={{ margin: '0 0 0.35rem', fontSize: 'clamp(32px, 4.2vw, 46px)', lineHeight: 1.05 }}
           >
             {t.titleStart}
             <em>{t.titleEm}</em>.
           </h1>
-          <div className="oa-mono" style={{ fontSize: '0.82rem', color: 'var(--quiet)' }}>
+          {topAnchor && (
+            <div style={{ fontSize: '0.96rem', fontWeight: 600, color: '#17221D', marginBottom: '0.2rem' }}>
+              {topAnchor.anchor.label} · {topAnchor.anchor.thinker_name} ({topThinkerPct}%)
+            </div>
+          )}
+          <div style={{ fontSize: '0.84rem', color: 'var(--quiet)' }}>
             {modeCfg.label} · {responses.length} {t.nodes} · {t.coherence}: {coherence.toFixed(0)}% ·{' '}
             {t.grafts}: {recalibrationEvents.length}
           </div>
         </div>
 
-        <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', gap: '0.55rem', flexWrap: 'wrap' }}>
           <button
             type="button"
             className="oa-btn oa-btn-primary"
@@ -268,40 +277,32 @@ export default function ResultsPage() {
               ? locale === 'it' ? 'Preparazione PDF…' : 'Preparing PDF…'
               : t.exportReport}
           </button>
-          <button type="button" className="oa-btn oa-btn-secondary" onClick={handleExportReport}>
+          <button
+            type="button"
+            className="oa-btn oa-btn-secondary"
+            style={{ background: '#FFFFFF', borderColor: 'rgba(23, 34, 29, 0.14)' }}
+            onClick={handleExportReport}
+          >
             {t.exportMarkdown}
           </button>
-          <button type="button" className="oa-btn oa-btn-secondary" onClick={handleExportJson}>
+          <button
+            type="button"
+            className="oa-btn oa-btn-secondary"
+            style={{ background: '#FFFFFF', borderColor: 'rgba(23, 34, 29, 0.14)' }}
+            onClick={handleExportJson}
+          >
             {t.exportJson}
           </button>
-          <Link href="/" className="oa-btn oa-btn-secondary" onClick={() => resetSession()}>
+          <Link
+            href="/"
+            className="oa-btn oa-btn-secondary"
+            style={{ background: '#FFFFFF', borderColor: 'rgba(23, 34, 29, 0.14)' }}
+            onClick={() => resetSession()}
+          >
             {t.newEval}
           </Link>
         </div>
       </div>
-
-      {/* Structural Reasoning Traits */}
-      {traits.length > 0 && (
-        <div
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: '8px',
-            marginBottom: '1.5rem',
-          }}
-        >
-          {traits.map((tr) => (
-            <span
-              key={tr.id}
-              className="oa-pill"
-              title={locale === 'it' ? tr.desc_it : tr.desc_en}
-              style={{ color: 'var(--ink)', fontWeight: 600 }}
-            >
-              ◆ {locale === 'it' ? tr.label_it : tr.label_en}
-            </span>
-          ))}
-        </div>
-      )}
 
       {/* Quick-Jump Section Bar */}
       <nav
@@ -310,16 +311,16 @@ export default function ResultsPage() {
           display: 'flex',
           flexWrap: 'wrap',
           gap: '8px',
-          marginBottom: '1.5rem',
+          marginBottom: '1.75rem',
         }}
       >
         {(
           [
-            ['#posters', locale === 'it' ? '01 · Poster & Export' : '01 · Posters & Export'],
-            ['#compass', locale === 'it' ? '02 · Bussola & 6 Assi' : '02 · Compass & 6 Axes'],
-            ['#dossier', locale === 'it' ? '03 · Dossier Completo' : '03 · Full Dossier'],
-            ['#affinities', locale === 'it' ? '04 · Affinità & Confronto' : '04 · Affinities & Compare'],
-            ['#reasoning-tree', locale === 'it' ? '05 · Albero & Diagnostica' : '05 · Tree & Diagnostics'],
+            ['#posters', locale === 'it' ? 'Poster & Export' : 'Posters & Export'],
+            ['#compass', locale === 'it' ? 'Bussola & Assi' : 'Compass & Axes'],
+            ['#dossier', locale === 'it' ? 'Profilo Completo' : 'Full Profile'],
+            ['#affinities', locale === 'it' ? 'Affinità & Confronto' : 'Affinities & Compare'],
+            ['#reasoning-tree', locale === 'it' ? 'Albero del Ragionamento' : 'Reasoning Tree'],
           ] as [string, string][]
         ).map(([href, label], idx) => (
           <a
@@ -327,11 +328,12 @@ export default function ResultsPage() {
             href={href}
             className="oa-pill"
             style={{
-              background: idx === 0 ? '#1D4B3B' : 'rgba(255, 255, 255, 0.72)',
-              color: idx === 0 ? '#FFFFFF' : '#1F2937',
-              borderColor: idx === 0 ? '#1D4B3B' : 'var(--hair-strong)',
+              background: idx === 0 ? '#1D4B3B' : '#FFFFFF',
+              color: idx === 0 ? '#FFFFFF' : '#17221D',
+              borderColor: idx === 0 ? '#1D4B3B' : 'rgba(23, 34, 29, 0.14)',
               fontWeight: 600,
-              fontSize: '0.76rem',
+              fontSize: '0.78rem',
+              padding: '6px 14px',
             }}
           >
             {label}
@@ -340,7 +342,7 @@ export default function ResultsPage() {
       </nav>
 
       {/* 1. Primary Export Hub: Shareable Posters right beneath the top export bar */}
-      <section id="posters" style={{ marginBottom: '2rem', scrollMarginTop: '92px' }}>
+      <section id="posters" style={{ marginBottom: '2.5rem', scrollMarginTop: '92px' }}>
         <ShareResultCard
           modeLabel={modeCfg.label}
           positions={positions}
@@ -355,37 +357,37 @@ export default function ResultsPage() {
       </section>
 
       {/* 2. Core Quantitative Snapshot: Compass + 6 Axes */}
-      <section id="compass" style={{ marginBottom: '2rem', scrollMarginTop: '92px' }}>
-        <div style={{ marginBottom: '0.85rem' }}>
-          <span
-            className="oa-mono"
-            style={{ fontSize: '0.72rem', letterSpacing: '0.08em', color: '#1D4B3B', fontWeight: 700 }}
-          >
-            {locale === 'it' ? '— 02 · SINTESI QUANTITATIVA' : '— 02 · QUANTITATIVE SNAPSHOT'}
-          </span>
-          <h2 className="oa-serif" style={{ margin: '2px 0 0', fontSize: '28px' }}>
-            {locale === 'it' ? 'Bussola & 6 Assi Principali' : 'Compass & 6 Core Axes'}
-          </h2>
-        </div>
+      <section
+        id="compass"
+        style={{
+          paddingTop: '36px',
+          borderTop: '1px solid var(--hair)',
+          marginBottom: '2.5rem',
+          scrollMarginTop: '92px',
+        }}
+      >
+        <h2 className="oa-serif" style={{ margin: '0 0 18px', fontSize: 'clamp(24px, 3vw, 32px)' }}>
+          {locale === 'it' ? 'Bussola e assi principali' : 'Compass and core axes'}
+        </h2>
         <div className="oa-grid-2">
           <CompassProjection positions={positions} doubt={doubt} topAnchors={rankedAnchors} />
           <UncertaintyBoundary positions={positions} doubt={doubt} />
         </div>
       </section>
 
-      {/* 3. Full Dossier Panel (Emblems, Interactive Conflicts, States, Leaders, Values, Gov, Sub-Axes, Cabinet, Opposites) */}
-      <section id="dossier" style={{ marginBottom: '2rem', scrollMarginTop: '92px' }}>
-        <div style={{ marginBottom: '0.85rem' }}>
-          <span
-            className="oa-mono"
-            style={{ fontSize: '0.72rem', letterSpacing: '0.08em', color: '#1D4B3B', fontWeight: 700 }}
-          >
-            {locale === 'it' ? '— 03 · APPROFONDIMENTO' : '— 03 · DEEP DOSSIER'}
-          </span>
-          <h2 className="oa-serif" style={{ margin: '2px 0 0', fontSize: '28px' }}>
-            {locale === 'it' ? 'Dossier Completo' : 'Complete Profile Dossier'}
-          </h2>
-        </div>
+      {/* 3. Full Dossier Panel */}
+      <section
+        id="dossier"
+        style={{
+          paddingTop: '36px',
+          borderTop: '1px solid var(--hair)',
+          marginBottom: '2.5rem',
+          scrollMarginTop: '92px',
+        }}
+      >
+        <h2 className="oa-serif" style={{ margin: '0 0 18px', fontSize: 'clamp(24px, 3vw, 32px)' }}>
+          {locale === 'it' ? 'Profilo completo' : 'Full profile'}
+        </h2>
         <FullDossierPanel
           positions={positions}
           doubt={doubt}
@@ -396,19 +398,19 @@ export default function ResultsPage() {
         />
       </section>
 
-      {/* 4. Tabbed Affinities & Comparisons (Thinkers, Countries, Movements, Compare) */}
-      <section id="affinities" style={{ marginBottom: '2rem', scrollMarginTop: '92px' }}>
-        <div style={{ marginBottom: '0.85rem' }}>
-          <span
-            className="oa-mono"
-            style={{ fontSize: '0.72rem', letterSpacing: '0.08em', color: '#1D4B3B', fontWeight: 700 }}
-          >
-            {locale === 'it' ? '— 04 · CONFRONTI' : '— 04 · COMPARISONS'}
-          </span>
-          <h2 className="oa-serif" style={{ margin: '2px 0 0', fontSize: '28px' }}>
-            {locale === 'it' ? 'Affinità & Confronto con un amico' : 'Affinities & Friend Compare'}
-          </h2>
-        </div>
+      {/* 4. Tabbed Affinities & Comparisons */}
+      <section
+        id="affinities"
+        style={{
+          paddingTop: '36px',
+          borderTop: '1px solid var(--hair)',
+          marginBottom: '2.5rem',
+          scrollMarginTop: '92px',
+        }}
+      >
+        <h2 className="oa-serif" style={{ margin: '0 0 18px', fontSize: 'clamp(24px, 3vw, 32px)' }}>
+          {locale === 'it' ? 'Affinità e confronto' : 'Affinities and compare'}
+        </h2>
         <ExploreAffinities
           mode={modeCfg.label}
           positions={positions}
@@ -417,51 +419,48 @@ export default function ResultsPage() {
         />
       </section>
 
-      {/* 5. Reasoning Process & Diagnostics (Tree, Polar Radar, Revision Grafts) */}
-      <section id="reasoning-tree" style={{ scrollMarginTop: '92px' }}>
-        <div style={{ marginBottom: '0.85rem' }}>
-          <span
-            className="oa-mono"
-            style={{ fontSize: '0.72rem', letterSpacing: '0.08em', color: '#1D4B3B', fontWeight: 700 }}
-          >
-            {locale === 'it' ? '— 05 · PROCESSO & DIAGNOSTICA' : '— 05 · PROCESS & DIAGNOSTICS'}
-          </span>
-          <h2 className="oa-serif" style={{ margin: '2px 0 0', fontSize: '28px' }}>
-            {locale === 'it' ? 'Albero del Ragionamento & Innesti' : 'Reasoning Tree & Diagnostics'}
-          </h2>
-        </div>
+      {/* 5. Reasoning Tree & Revisions */}
+      <section
+        id="reasoning-tree"
+        style={{
+          paddingTop: '36px',
+          borderTop: '1px solid var(--hair)',
+          scrollMarginTop: '92px',
+        }}
+      >
+        <h2 className="oa-serif" style={{ margin: '0 0 18px', fontSize: 'clamp(24px, 3vw, 32px)' }}>
+          {locale === 'it' ? 'Albero del ragionamento e revisioni' : 'Reasoning tree and revisions'}
+        </h2>
 
-        <article className="oa-card" style={{ marginBottom: '1.5rem' }}>
+        <article
+          className="oa-card"
+          style={{
+            marginBottom: '1.5rem',
+            background: '#FFFFFF',
+            border: '1px solid rgba(23, 34, 29, 0.12)',
+          }}
+        >
           <header
             style={{
               display: 'flex',
               flexWrap: 'wrap',
               justifyContent: 'space-between',
-              alignItems: 'flex-end',
+              alignItems: 'center',
               gap: '12px',
               marginBottom: '1rem',
             }}
           >
-            <div>
-              <span
-                className="oa-mono"
-                style={{ fontSize: '0.72rem', letterSpacing: '0.08em', color: 'var(--quiet)' }}
-              >
-                {t.processTag}
-              </span>
-              <h3 className="oa-serif" style={{ margin: '2px 0 0', fontSize: '24px' }}>
-                {t.treeTitleStart}
-                <em>{t.treeTitleEm}</em>
-              </h3>
-            </div>
+            <h3 className="oa-serif" style={{ margin: 0, fontSize: '22px' }}>
+              {t.treeTitleStart}
+              <em>{t.treeTitleEm}</em>
+            </h3>
 
             <div
-              className="oa-mono"
               style={{
                 display: 'flex',
                 flexWrap: 'wrap',
-                gap: '12px',
-                fontSize: '0.74rem',
+                gap: '14px',
+                fontSize: '0.8rem',
                 color: 'var(--quiet)',
               }}
             >
@@ -482,7 +481,13 @@ export default function ResultsPage() {
         <div className="oa-grid-2" style={{ alignItems: 'start' }}>
           <SpiderTopology positions={positions} doubt={doubt} />
 
-          <div className="oa-card">
+          <div
+            className="oa-card"
+            style={{
+              background: '#FFFFFF',
+              border: '1px solid rgba(23, 34, 29, 0.12)',
+            }}
+          >
             <h3 className="oa-serif" style={{ margin: '0 0 0.75rem', fontSize: '22px' }}>
               {t.grafts}
             </h3>
@@ -498,7 +503,7 @@ export default function ResultsPage() {
                     style={{
                       padding: '0.85rem 1rem',
                       borderRadius: '12px',
-                      background: 'var(--bg-elevated)',
+                      background: '#F6F8F5',
                       borderLeft: '3px solid var(--accent-crimson)',
                     }}
                   >
@@ -526,6 +531,47 @@ export default function ResultsPage() {
                 ))}
               </div>
             )}
+          </div>
+        </div>
+      </section>
+
+      {/* Bottom Full-Bleed Dark Forest Band (flush above dark footer) */}
+      <section className="oa-band-full-dark" style={{ marginTop: '56px' }}>
+        <div className="oa-band-full-inner">
+          <h2 className="oa-serif" style={{ margin: '0 0 10px', fontSize: 'clamp(28px, 3.6vw, 40px)', color: '#FFFFFF' }}>
+            {locale === 'it' ? (
+              <>
+                Continua a <em>esplorare</em>.
+              </>
+            ) : (
+              <>
+                Continue <em>exploring</em>.
+              </>
+            )}
+          </h2>
+          <p className="oa-muted" style={{ margin: '0 0 26px', maxWidth: '540px', fontSize: '15.5px', lineHeight: 1.55 }}>
+            {locale === 'it'
+              ? 'Avvia una nuova valutazione, prova un test tematico nell’Archivio oppure ispeziona tutti i pensatori nell’Atlante.'
+              : 'Start a fresh evaluation, try a focused test in the Archive, or inspect every theorist in the Atlas.'}
+          </p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center' }}>
+            <button
+              type="button"
+              className="oa-btn"
+              style={{ background: '#FFFFFF', color: '#15251E', fontWeight: 700 }}
+              onClick={() => {
+                resetSession();
+                void router.push('/evaluate');
+              }}
+            >
+              {locale === 'it' ? 'Nuova valutazione →' : 'New Evaluation →'}
+            </button>
+            <Link href="/tests" className="oa-footer-pill">
+              {locale === 'it' ? 'Esplora l’Archivio' : 'Browse Archive'}
+            </Link>
+            <Link href="/atlas" className="oa-footer-pill">
+              {locale === 'it' ? 'Apri Atlante' : 'Inspect Atlas'}
+            </Link>
           </div>
         </div>
       </section>

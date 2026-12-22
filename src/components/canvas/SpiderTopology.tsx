@@ -45,8 +45,8 @@ export function SpiderTopology({ positions, doubt }: SpiderTopologyProps) {
     <div
       className="oa-card"
       style={{
-        background: 'rgba(255, 255, 255, 0.78)',
-        border: '1px solid var(--hair-strong)',
+        background: '#FFFFFF',
+        border: '1px solid rgba(23, 34, 29, 0.12)',
       }}
     >
       <div
@@ -58,12 +58,7 @@ export function SpiderTopology({ positions, doubt }: SpiderTopologyProps) {
           marginBottom: '0.75rem',
         }}
       >
-        <div>
-          <div className="oa-mono" style={{ fontSize: '0.68rem', color: '#1D4B3B', fontWeight: 700, letterSpacing: '0.07em' }}>
-            {isIt ? '— PROFILO RADAR' : '— RADAR PROFILE'}
-          </div>
-          <h3 style={{ margin: '2px 0 0', fontSize: '1.08rem', color: '#111827' }}>{t.polarTitle}</h3>
-        </div>
+        <h3 style={{ margin: 0, fontSize: '1.08rem', color: '#17221D' }}>{t.polarTitle}</h3>
         <span
           className="oa-mono"
           style={{
