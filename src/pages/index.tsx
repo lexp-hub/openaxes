@@ -8,6 +8,8 @@ import {
   HomeAccuracySection,
   HomeHowItWorksBand,
   HomePortraitSection,
+  HomeResultAnatomySection,
+  HomeSpectrumSection,
 } from '@/components/home/HomeSections';
 import { AXIS_COLORS, AxisIcon } from '@/components/icons/AxisIcon';
 import { Shell } from '@/components/layout/Shell';
@@ -33,11 +35,16 @@ const MODE_TIME: Record<TestMode, string> = {
   yggdrasil: '~25 min',
 };
 
-const DOMAIN_ORDER: SubAxisDomain[] = ['governance', 'economy', 'society', 'future_planet'];
+const MODE_PRECISION: Record<TestMode, number> = {
+  bodhi: 2,
+  irminsul: 3,
+  yggdrasil: 3,
+};
+
 const DOMAIN_LABELS: Record<SubAxisDomain, { en: string; it: string }> = {
-  governance: { en: 'Governance & Power', it: 'Governance e Potere' },
-  economy: { en: 'Economy & Property', it: 'Economia e Proprietà' },
-  society: { en: 'Society & Justice', it: 'Società e Giustizia' },
+  governance: { en: 'Governance', it: 'Governance' },
+  economy: { en: 'Economy', it: 'Economia' },
+  society: { en: 'Society', it: 'Società' },
   future_planet: { en: 'Future & Planet', it: 'Futuro e Pianeta' },
 };
 
@@ -73,15 +80,15 @@ export default function HomePage() {
     : ['Free', 'Anonymous', '100% local', 'Open source'];
 
   return (
-    <Shell>
-      {/* 1. Hero: Mode Launcher Cards (left) + Compact Dark Poster Showcase (right) */}
-      <section className="oa-hero-grid" style={{ paddingBottom: 'clamp(36px, 5vh, 58px)' }}>
+    <Shell flushBottom>
+      {/* Band 1 — Hero: Mode Launcher Cards (left) + Full Dossier Preview Stage (right) */}
+      <section className="oa-hero-grid" style={{ paddingBottom: 'clamp(44px, 6vw, 72px)' }}>
         <div>
           <h1
             className="oa-serif"
             style={{
               margin: '0 0 14px',
-              fontSize: 'clamp(36px, 4.8vw, 56px)',
+              fontSize: 'clamp(36px, 4.6vw, 54px)',
               lineHeight: 1.05,
             }}
           >
@@ -92,7 +99,7 @@ export default function HomePage() {
           <p
             className="oa-muted"
             style={{
-              fontSize: '16.5px',
+              fontSize: '16px',
               margin: '0 0 22px',
               maxWidth: '460px',
               lineHeight: 1.54,
@@ -102,7 +109,7 @@ export default function HomePage() {
           </p>
 
           {hasInterruptedTest && (
-            <div style={{ marginBottom: '14px' }}>
+            <div style={{ marginBottom: '12px' }}>
               <Link
                 href="/evaluate"
                 className="oa-btn oa-btn-primary"
@@ -122,11 +129,12 @@ export default function HomePage() {
             </div>
           )}
 
-          {/* 3 Stacked Mode Launch Cards */}
+          {/* 3 Stacked Pure White Mode Launch Cards */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '16px' }}>
             {MODES.map((modeKey) => {
               const cfg = MODE_CONFIGS[modeKey];
               const recommended = modeKey === 'irminsul';
+              const dots = MODE_PRECISION[modeKey];
               return (
                 <button
                   key={modeKey}
@@ -140,24 +148,27 @@ export default function HomePage() {
                     gap: '14px',
                     padding: '13px 16px',
                     borderRadius: '14px',
-                    background: recommended ? '#FFFFFF' : 'rgba(255, 255, 255, 0.72)',
-                    border: recommended ? '1.5px solid #1D4B3B' : '1px solid var(--hair-strong)',
+                    background: '#FFFFFF',
+                    border: recommended ? '1.5px solid #1D4B3B' : '1px solid rgba(23, 34, 29, 0.14)',
                     textAlign: 'left',
-                    transition: 'transform 0.15s ease, background-color 0.15s ease',
+                    boxShadow: recommended
+                      ? '0 4px 14px rgba(29, 75, 59, 0.08)'
+                      : '0 1px 2px rgba(23, 34, 29, 0.03)',
+                    transition: 'transform 0.15s ease, border-color 0.15s ease',
                   }}
                 >
                   <div style={{ minWidth: 0 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                       <span
                         className="oa-mono"
-                        style={{ fontSize: '11px', fontWeight: 700, color: '#1D4B3B', letterSpacing: '0.05em' }}
+                        style={{ fontSize: '10.5px', fontWeight: 700, color: '#1D4B3B', letterSpacing: '0.06em' }}
                       >
                         {cfg.label.toUpperCase()}
                       </span>
                       {recommended && (
                         <span
                           style={{
-                            fontSize: '10px',
+                            fontSize: '9.5px',
                             fontWeight: 700,
                             padding: '2px 7px',
                             borderRadius: '999px',
@@ -170,35 +181,54 @@ export default function HomePage() {
                         </span>
                       )}
                     </div>
-                    <div style={{ fontSize: '20px', fontWeight: 700, color: '#111827', lineHeight: 1.2 }}>
+                    <div style={{ fontSize: '21px', fontWeight: 800, color: '#17221D', lineHeight: 1.2 }}>
                       {cfg.targetNodes}{' '}
-                      <span style={{ fontSize: '13.5px', fontWeight: 500, color: '#6B7280' }}>
+                      <span style={{ fontSize: '13.5px', fontWeight: 500, color: '#5A625C' }}>
                         {t.depthSection.nodes}
                       </span>
                     </div>
                   </div>
 
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexShrink: 0 }}>
-                    <span
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '4px',
-                        fontSize: '12.5px',
-                        fontWeight: 600,
-                        color: '#4B5563',
-                      }}
-                    >
-                      <Clock size={13} aria-hidden="true" />
-                      {MODE_TIME[modeKey]}
-                    </span>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexShrink: 0 }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '3px' }}>
+                      <span
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '4px',
+                          fontSize: '12px',
+                          fontWeight: 600,
+                          color: '#4B5563',
+                        }}
+                      >
+                        <Clock size={12} aria-hidden="true" />
+                        {MODE_TIME[modeKey]}
+                      </span>
+                      <span
+                        style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}
+                        aria-label={isIt ? `Precisione ${dots} su 3` : `Precision ${dots} of 3`}
+                      >
+                        {[1, 2, 3].map((d) => (
+                          <span
+                            key={d}
+                            style={{
+                              width: '6px',
+                              height: '6px',
+                              borderRadius: '999px',
+                              background: d <= dots ? '#1D4B3B' : 'rgba(29, 75, 59, 0.2)',
+                            }}
+                          />
+                        ))}
+                      </span>
+                    </div>
+
                     <span
                       style={{
                         width: '32px',
                         height: '32px',
                         borderRadius: '9px',
-                        background: recommended ? '#1D4B3B' : 'rgba(29, 75, 59, 0.12)',
-                        color: recommended ? '#FFFFFF' : '#1D4B3B',
+                        background: '#1D4B3B',
+                        color: '#FFFFFF',
                         display: 'inline-flex',
                         alignItems: 'center',
                         justifyContent: 'center',
@@ -220,7 +250,7 @@ export default function HomePage() {
               gap: '12px',
               fontSize: '12.5px',
               color: 'var(--quiet)',
-              marginBottom: '10px',
+              marginBottom: '12px',
             }}
           >
             {trustItems.map((item) => (
@@ -242,15 +272,15 @@ export default function HomePage() {
               color: '#1D4B3B',
             }}
           >
-            {isIt ? 'Esplora tutti i 18 test nell’Archivio →' : 'Browse all 18 tests in the Archive →'}
+            {isIt ? 'Esplora i 18 test nell’Archivio →' : 'Browse all 18 tests in the Archive →'}
           </Link>
         </div>
 
         {/* Right Showcase Stage */}
         <div
           style={{
-            background: 'rgba(255, 255, 255, 0.72)',
-            border: '1px solid var(--hair-strong)',
+            background: 'rgba(255, 255, 255, 0.56)',
+            border: '1px solid rgba(23, 34, 29, 0.12)',
             borderRadius: '24px',
             padding: '18px 20px 22px',
             display: 'flex',
@@ -268,7 +298,7 @@ export default function HomePage() {
               className="oa-btn oa-btn-primary"
               style={{ padding: '7px 14px', fontSize: '12.5px', background: '#1D4B3B', borderColor: '#1D4B3B' }}
             >
-              {isIt ? 'Vedi esempio →' : 'View sample →'}
+              {isIt ? 'Vedi risultato →' : 'View sample →'}
             </Link>
           </div>
           <Link
@@ -289,71 +319,70 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. What Your Result Includes (6 Features) */}
+      {/* Band 2 — What Your Result Includes (Borderless 3×2 Editorial Grid) */}
       <HomePortraitSection />
 
-      {/* 3. Dark Pine 3-Step "How It Works" Band */}
+      {/* Band 3 — Result Anatomy (2-Column 3-Card Real Data Showcase) */}
+      <HomeResultAnatomySection
+        positions={SAMPLE_POSITIONS}
+        doubt={SAMPLE_DOUBT}
+        rankedAnchors={SAMPLE_ANCHORS}
+      />
+
+      {/* Band 4 — Full-Bleed Dark Forest 3-Step "How It Works" Band */}
       <HomeHowItWorksBand />
 
-      {/* 4. Empirical Scientific Accuracy Benchmark Chart */}
-      <HomeAccuracySection />
-
-      {/* 5. The 6 Core Axes + 12 Analytical Sub-Axes Overview */}
-      <section id="axes" className="oa-home-sec" style={{ padding: '48px 0 54px', borderTop: '1px solid var(--hair)' }}>
+      {/* Band 5 — What Does Each Axis Mean? (6 Core Axes 3×2 + 12 Sub-Axes 4×3 Pure White Grids) */}
+      <section id="axes" className="oa-home-sec" style={{ padding: '56px 0 60px' }}>
         <div
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
-            gap: '14px 36px',
+            gap: '14px 40px',
             alignItems: 'end',
-            marginBottom: '26px',
+            marginBottom: '28px',
           }}
         >
-          <div>
-            <span
-              className="oa-mono"
-              style={{
-                display: 'inline-block',
-                fontSize: '11px',
-                fontWeight: 700,
-                letterSpacing: '0.08em',
-                color: '#1D4B3B',
-                marginBottom: '6px',
-              }}
-            >
-              {isIt ? '— I SEI ASSI' : '— THE SIX AXES'}
-            </span>
-            <h2 className="oa-serif" style={{ fontSize: 'clamp(28px, 3.6vw, 40px)', margin: 0 }}>
-              {t.axesSection.titleStart}
-              <em>{t.axesSection.titleEm}</em>.
-            </h2>
-          </div>
-          <p className="oa-muted" style={{ margin: 0, fontSize: '15px', lineHeight: 1.55 }}>
+          <h2 className="oa-serif" style={{ fontSize: 'clamp(28px, 3.6vw, 40px)', margin: 0, lineHeight: 1.08 }}>
+            {isIt ? (
+              <>
+                Che cosa significa ogni <em>asse</em>?
+              </>
+            ) : (
+              <>
+                What does each <em>axis</em> mean?
+              </>
+            )}
+          </h2>
+          <p className="oa-muted" style={{ margin: 0, fontSize: '15px', lineHeight: 1.56 }}>
             {isIt
-              ? 'Sei assi indipendenti con posizione firmata e dubbio epistemico, raffinati da dodici sotto-assi analitici su quattro domini.'
-              : 'Six independent axes tracking signed position and epistemic doubt, refined by twelve analytical sub-axes across four domains.'}
+              ? 'Sei assi indipendenti con posizione e dubbio epistemico, dettagliati da dodici sotto-assi analitici su quattro domini.'
+              : 'Six independent axes tracking signed position and epistemic doubt, detailed by twelve analytical sub-axes across four domains.'}
           </p>
         </div>
 
-        <div className="oa-grid-2" style={{ marginBottom: '20px' }}>
+        {/* 6 Core Axes (3×2) */}
+        <div className="oa-grid-3" style={{ gap: '14px', marginBottom: '26px' }}>
           {AXES.map((axis, idx) => {
             const it = isIt ? AXIS_IT[axis.name] : null;
             return (
               <div
                 key={axis.id}
-                className="oa-card oa-card-hover"
+                className="oa-card-hover"
                 style={{
                   padding: '20px',
-                  background: 'rgba(255, 255, 255, 0.72)',
-                  border: '1px solid var(--hair-strong)',
+                  borderRadius: '16px',
+                  background: '#FFFFFF',
+                  border: '1px solid rgba(23, 34, 29, 0.12)',
+                  minWidth: 0,
                 }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '6px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
                   <span
                     style={{
-                      width: '32px',
-                      height: '32px',
-                      borderRadius: '9px',
+                      width: '30px',
+                      height: '30px',
+                      borderRadius: '8px',
                       background: AXIS_COLORS[axis.name],
                       display: 'inline-flex',
                       alignItems: 'center',
@@ -361,19 +390,19 @@ export default function HomePage() {
                       flexShrink: 0,
                     }}
                   >
-                    <AxisIcon axis={axis.name} size={17} color="#FFFFFF" strokeWidth={2.1} />
+                    <AxisIcon axis={axis.name} size={16} color="#FFFFFF" strokeWidth={2.1} />
                   </span>
-                  <span className="oa-mono" style={{ fontSize: '12px', color: 'var(--quiet)' }}>
+                  <span className="oa-mono" style={{ fontSize: '11.5px', fontWeight: 700, color: '#5A625C' }}>
                     {String(idx + 1).padStart(2, '0')}
                   </span>
-                  <h3 className="oa-serif" style={{ margin: 0, fontSize: '23px' }}>
+                  <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 700, color: '#17221D' }}>
                     {it ? it.name : axis.name}
                   </h3>
                 </div>
-                <div style={{ fontSize: '13.5px', fontWeight: 600, marginBottom: '6px' }}>
+                <div style={{ fontSize: '12.8px', fontWeight: 600, color: '#1D4B3B', marginBottom: '6px' }}>
                   {it ? it.negative_pole : axis.negative_pole} ↔ {it ? it.positive_pole : axis.positive_pole}
                 </div>
-                <p className="oa-muted" style={{ margin: 0, fontSize: '14.5px' }}>
+                <p className="oa-muted" style={{ margin: 0, fontSize: '13.8px', lineHeight: 1.5 }}>
                   {it ? it.description : axis.description}
                 </p>
               </div>
@@ -381,197 +410,83 @@ export default function HomePage() {
           })}
         </div>
 
-        {/* 12 Analytical Sub-Axes Compact 4-Domain Card */}
-        <div
-          style={{
-            background: 'rgba(255, 255, 255, 0.72)',
-            border: '1px solid var(--hair-strong)',
-            borderRadius: '20px',
-            padding: '20px 22px',
-          }}
-        >
-          <div style={{ marginBottom: '14px' }}>
-            <span className="oa-mono" style={{ fontSize: '11px', fontWeight: 700, color: '#1D4B3B' }}>
-              {isIt ? '— 12 SOTTO-ASSI ANALITICI' : '— 12 ANALYTICAL SUB-AXES'}
-            </span>
-          </div>
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 210px), 1fr))',
-              gap: '16px',
-            }}
+        {/* 12 Analytical Sub-Axes (4×3 Pure White Grid) */}
+        <div style={{ marginBottom: '12px' }}>
+          <span
+            className="oa-mono"
+            style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', color: '#1D4B3B' }}
           >
-            {DOMAIN_ORDER.map((dom) => {
-              const items = SUB_AXES.filter((s) => s.domain === dom);
-              return (
-                <div key={dom}>
-                  <div
-                    style={{
-                      fontSize: '11.5px',
-                      fontWeight: 700,
-                      color: '#374151',
-                      textTransform: 'uppercase',
-                      letterSpacing: '0.05em',
-                      marginBottom: '8px',
-                    }}
-                  >
-                    {isIt ? DOMAIN_LABELS[dom].it : DOMAIN_LABELS[dom].en}
-                  </div>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                    {items.map((sa) => (
-                      <div key={sa.id} style={{ display: 'flex', alignItems: 'flex-start', gap: '7px' }}>
-                        <span
-                          style={{
-                            width: '7px',
-                            height: '7px',
-                            borderRadius: '999px',
-                            background: sa.color,
-                            marginTop: '6px',
-                            flexShrink: 0,
-                          }}
-                          aria-hidden="true"
-                        />
-                        <div style={{ fontSize: '12.8px', lineHeight: 1.35 }}>
-                          <strong style={{ color: '#111827', display: 'block' }}>
-                            {isIt ? sa.name_it : sa.name_en}
-                          </strong>
-                          <span style={{ color: '#6B7280', fontSize: '11.5px' }}>
-                            {isIt ? sa.neg_pole_it : sa.neg_pole_en} ↔ {isIt ? sa.pos_pole_it : sa.pos_pole_en}
-                          </span>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+            {isIt ? '— 12 SOTTO-ASSI ANALITICI' : '— 12 ANALYTICAL SUB-AXES'}
+          </span>
+        </div>
+        <div className="oa-grid-4">
+          {SUB_AXES.map((sa, idx) => (
+            <div
+              key={sa.id}
+              style={{
+                padding: '15px 16px',
+                borderRadius: '14px',
+                background: '#FFFFFF',
+                border: '1px solid rgba(23, 34, 29, 0.12)',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '6px',
+                minWidth: 0,
+              }}
+            >
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+                <span className="oa-mono" style={{ fontSize: '11px', fontWeight: 700, color: '#5A625C' }}>
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+                <span
+                  style={{
+                    fontSize: '10px',
+                    fontWeight: 600,
+                    color: '#5A625C',
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.04em',
+                  }}
+                >
+                  {isIt ? DOMAIN_LABELS[sa.domain].it : DOMAIN_LABELS[sa.domain].en}
+                </span>
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '7px' }}>
+                <span
+                  style={{
+                    width: '8px',
+                    height: '8px',
+                    borderRadius: '999px',
+                    background: sa.color,
+                    flexShrink: 0,
+                  }}
+                  aria-hidden="true"
+                />
+                <strong style={{ fontSize: '14px', color: '#17221D', lineHeight: 1.25 }}>
+                  {isIt ? sa.name_it : sa.name_en}
+                </strong>
+              </div>
+              <span style={{ fontSize: '12px', color: '#5A625C', lineHeight: 1.4 }}>
+                {isIt ? sa.neg_pole_it : sa.neg_pole_en} ↔ {isIt ? sa.pos_pole_it : sa.pos_pole_en}
+              </span>
+            </div>
+          ))}
         </div>
       </section>
 
-      {/* 6. Interactive Archive Card-Stack Showcase Carousel */}
-      <section className="oa-home-sec" style={{ padding: '48px 0 56px', borderTop: '1px solid var(--hair)' }}>
+      {/* Band 6A — Political Spectrum (8 Muted Botanical Tiles) */}
+      <HomeSpectrumSection />
+
+      {/* Band 6B — Verified Scientific Accuracy Benchmark Chart */}
+      <HomeAccuracySection />
+
+      {/* Band 6C — Interactive Archive Card-Stack Showcase Carousel */}
+      <section className="oa-home-sec" style={{ padding: '56px 0 60px', borderTop: '1px solid var(--hair)' }}>
         <CardStackShowcase />
       </section>
 
-      {/* 8. Dark Depth Selector Band (Irminsul highlighted) */}
-      <section style={{ padding: '12px 0 44px' }}>
-        <div className="oa-band-dark">
-          <h2 className="oa-serif" style={{ fontSize: 'clamp(28px, 3.5vw, 40px)', margin: '0 0 8px' }}>
-            {t.depthSection.titleStart}
-            <em>{t.depthSection.titleEm}</em>.
-          </h2>
-          <p className="oa-muted" style={{ margin: '0 0 26px', maxWidth: '520px', fontSize: '15px' }}>
-            {isIt
-              ? 'Le stesse tre lunghezze valgono per OpenAxes e per ogni test dell’Archivio.'
-              : 'The same three lengths apply to OpenAxes and every test in the Archive.'}
-          </p>
-
-          <div className="oa-grid-3">
-            {MODES.map((modeKey) => {
-              const cfg = MODE_CONFIGS[modeKey];
-              const itDesc = isIt ? MODE_IT[modeKey].description : cfg.description;
-              const isRec = modeKey === 'irminsul';
-              return (
-                <div
-                  key={cfg.mode}
-                  style={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'space-between',
-                    gap: '18px',
-                    padding: '22px',
-                    borderRadius: '18px',
-                    background: isRec ? '#FFFFFF' : 'rgba(255, 255, 255, 0.06)',
-                    color: isRec ? '#111827' : 'inherit',
-                    border: isRec ? '1px solid #FFFFFF' : '1px solid rgba(232, 236, 230, 0.14)',
-                  }}
-                >
-                  <div>
-                    <div
-                      style={{
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        alignItems: 'center',
-                        gap: '8px',
-                        marginBottom: '8px',
-                      }}
-                    >
-                      <h3 className="oa-serif" style={{ margin: 0, fontSize: '26px', color: isRec ? '#111827' : '#FFFFFF' }}>
-                        {cfg.label}
-                      </h3>
-                      {isRec ? (
-                        <span
-                          style={{
-                            fontSize: '10px',
-                            fontWeight: 700,
-                            padding: '3px 8px',
-                            borderRadius: '999px',
-                            background: '#1D4B3B',
-                            color: '#FFFFFF',
-                            letterSpacing: '0.04em',
-                          }}
-                        >
-                          {isIt ? 'CONSIGLIATO' : 'RECOMMENDED'}
-                        </span>
-                      ) : (
-                        <span className="oa-mono" style={{ fontSize: '12px', color: 'var(--dark-quiet)' }}>
-                          {MODE_TIME[modeKey]}
-                        </span>
-                      )}
-                    </div>
-                    <div
-                      style={{
-                        fontSize: '14px',
-                        fontWeight: 700,
-                        marginBottom: '8px',
-                        color: isRec ? '#1D4B3B' : '#A7F3D0',
-                      }}
-                    >
-                      {cfg.targetNodes} {t.depthSection.nodes} · {MODE_TIME[modeKey]}
-                    </div>
-                    <p
-                      style={{
-                        fontSize: '14px',
-                        margin: 0,
-                        lineHeight: 1.5,
-                        color: isRec ? '#4B5563' : 'var(--dark-quiet)',
-                      }}
-                    >
-                      {itDesc}
-                    </p>
-                  </div>
-
-                  <button
-                    type="button"
-                    className="oa-btn"
-                    style={{
-                      background: isRec ? '#1D4B3B' : '#ECEEEB',
-                      color: isRec ? '#FFFFFF' : '#172820',
-                      fontWeight: 700,
-                    }}
-                    onClick={() => handleLaunch(cfg.mode)}
-                  >
-                    {t.depthSection.begin} {cfg.label} →
-                  </button>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* 9. Expanded FAQ (10 items) at the very bottom above footer */}
-      <section className="oa-home-sec" style={{ padding: '48px 0 40px', borderTop: '1px solid var(--hair)' }}>
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
-            gap: '24px 40px',
-            alignItems: 'start',
-          }}
-        >
+      {/* Band 7 — FAQ (2-Column Editorial Split) */}
+      <section className="oa-home-sec" style={{ padding: '56px 0 68px', borderTop: '1px solid var(--hair)' }}>
+        <div className="oa-faq-grid">
           <div>
             <span
               className="oa-mono"
@@ -586,20 +501,20 @@ export default function HomePage() {
             >
               {isIt ? '— DOMANDE FREQUENTI' : '— FAQ'}
             </span>
-            <h2 className="oa-serif" style={{ fontSize: 'clamp(28px, 3.6vw, 40px)', margin: '0 0 10px' }}>
+            <h2 className="oa-serif" style={{ fontSize: 'clamp(28px, 3.6vw, 40px)', margin: '0 0 10px', lineHeight: 1.08 }}>
               {t.faqSection.titleStart}
               <em>{t.faqSection.titleEm}</em>.
             </h2>
-            <p className="oa-muted" style={{ margin: 0, fontSize: '15px', maxWidth: '340px' }}>
+            <p className="oa-muted" style={{ margin: 0, fontSize: '15px', maxWidth: '320px', lineHeight: 1.55 }}>
               {t.faqSection.subtitle}
             </p>
           </div>
 
           <div
             style={{
-              background: 'rgba(255, 255, 255, 0.72)',
-              border: '1px solid var(--hair-strong)',
-              borderRadius: '20px',
+              background: '#FFFFFF',
+              border: '1px solid rgba(23, 34, 29, 0.12)',
+              borderRadius: '18px',
               padding: '4px 22px',
             }}
           >
@@ -618,6 +533,113 @@ export default function HomePage() {
                 </p>
               </details>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Band 8 — Full-Bleed Dark Forest Depth Selector (flush against dark footer) */}
+      <section className="oa-band-full-dark">
+        <div className="oa-band-full-inner">
+          <h2 className="oa-serif" style={{ fontSize: 'clamp(28px, 3.8vw, 42px)', margin: '0 0 10px', color: '#FFFFFF' }}>
+            {t.depthSection.titleStart}
+            <em>{t.depthSection.titleEm}</em>.
+          </h2>
+          <p className="oa-muted" style={{ margin: '0 0 32px', maxWidth: '520px', fontSize: '15.5px' }}>
+            {isIt
+              ? 'Le stesse tre lunghezze valgono per OpenAxes e per ogni test dell’Archivio.'
+              : 'The same three lengths apply to OpenAxes and every test in the Archive.'}
+          </p>
+
+          <div className="oa-grid-3">
+            {MODES.map((modeKey) => {
+              const cfg = MODE_CONFIGS[modeKey];
+              const itDesc = isIt ? MODE_IT[modeKey].description : cfg.description;
+              const isRec = modeKey === 'irminsul';
+              return (
+                <div
+                  key={cfg.mode}
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'space-between',
+                    gap: '20px',
+                    padding: '24px',
+                    borderRadius: '18px',
+                    background: isRec ? '#FFFFFF' : 'rgba(255, 255, 255, 0.06)',
+                    color: isRec ? '#17221D' : 'inherit',
+                    border: isRec ? '1px solid #FFFFFF' : '1px solid rgba(232, 236, 230, 0.14)',
+                  }}
+                >
+                  <div>
+                    <div
+                      style={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        gap: '8px',
+                        marginBottom: '10px',
+                      }}
+                    >
+                      <h3 className="oa-serif" style={{ margin: 0, fontSize: '26px', color: isRec ? '#17221D' : '#FFFFFF' }}>
+                        {cfg.label}
+                      </h3>
+                      {isRec ? (
+                        <span
+                          style={{
+                            fontSize: '10px',
+                            fontWeight: 700,
+                            padding: '3px 9px',
+                            borderRadius: '999px',
+                            background: '#1D4B3B',
+                            color: '#FFFFFF',
+                            letterSpacing: '0.04em',
+                          }}
+                        >
+                          {isIt ? 'CONSIGLIATO' : 'RECOMMENDED'}
+                        </span>
+                      ) : (
+                        <span className="oa-mono" style={{ fontSize: '12px', color: 'var(--dark-quiet)' }}>
+                          {MODE_TIME[modeKey]}
+                        </span>
+                      )}
+                    </div>
+                    <div
+                      style={{
+                        fontSize: '14.5px',
+                        fontWeight: 700,
+                        marginBottom: '8px',
+                        color: isRec ? '#1D4B3B' : '#A7F3D0',
+                      }}
+                    >
+                      {cfg.targetNodes} {t.depthSection.nodes} · {MODE_TIME[modeKey]}
+                    </div>
+                    <p
+                      style={{
+                        fontSize: '14px',
+                        margin: 0,
+                        lineHeight: 1.52,
+                        color: isRec ? '#4B5563' : 'var(--dark-quiet)',
+                      }}
+                    >
+                      {itDesc}
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    className="oa-btn"
+                    style={{
+                      background: isRec ? '#1D4B3B' : '#FFFFFF',
+                      color: isRec ? '#FFFFFF' : '#15251E',
+                      fontWeight: 700,
+                    }}
+                    onClick={() => handleLaunch(cfg.mode)}
+                  >
+                    {t.depthSection.begin} {cfg.label} →
+                  </button>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
