@@ -49,7 +49,7 @@
     "name_en": "Continental Christian-Ordoliberalism",
     "name_it": "Ordoliberalismo & Popolarismo Europeo",
     "summary_en": "Social market economy with rules. It has traditional civic institutions.",
-    "summary_it": "Economia sociale di mercato gets regulated. It has traditional civiche institutions.",
+    "summary_it": "Economia sociale di mercato regolata, affiancata da istituzioni civiche tradizionali.",
     "vector": {
       "Sovereignty": -25,
       "Economy": 42,
@@ -89,7 +89,7 @@
     "name_en": "European Christian Democracy",
     "name_it": "Democrazia Cristiana Europea",
     "summary_en": "Subsidiarity matters. Family and community institutions are key. We also need a social market economy.",
-    "summary_it": "Sussidiarietà, corpi intermedi, and economia sociale di mercato. They're connected.",
+    "summary_it": "Sussidiarietà, corpi intermedi, famiglia, comunità locali ed economia sociale di mercato.",
     "vector": {
       "Sovereignty": -15,
       "Economy": 25,
@@ -109,7 +109,7 @@
     "name_en": "Italian Neo-Municipalism & Civic Commons",
     "name_it": "Neo-Municipalismo Italiano & Beni Comuni",
     "summary_en": "Public water matters. Urban civic spaces and participatory municipal budgets are also key.",
-    "summary_it": "Acqua pubblica. Urban civic spaces and participatory municipal budgets too.",
+    "summary_it": "Acqua pubblica, spazi civici urbani e bilanci comunali partecipativi.",
     "vector": {
       "Sovereignty": 65,
       "Economy": -55,
@@ -149,7 +149,7 @@
     "name_en": "Olivettian Communitarian Movement",
     "name_it": "Movimento Comunità (Adriano Olivetti)",
     "summary_en": "Territorial federalism matters. Humane industrial design and workplace community are key too.",
-    "summary_it": "Territorial federalism. Industry on a human scale and local community.",
+    "summary_it": "Federalismo territoriale, industria a misura d'uomo e comunità lavorativa locale.",
     "vector": {
       "Sovereignty": 55,
       "Economy": -18,
@@ -229,7 +229,7 @@
     "name_en": "Sovereign Welfare Communitarianism",
     "name_it": "Welfare Sovranista & Comunitario",
     "summary_en": "Public industry and welfare are strong. National sovereignty and tradition pair with them.",
-    "summary_it": "Public enterprise and strong welfare go together with national sovereignty and tradition.",
+    "summary_it": "Impresa pubblica e welfare robusto uniti a sovranità nazionale e tradizione.",
     "vector": {
       "Sovereignty": -58,
       "Economy": -36,
@@ -269,7 +269,7 @@
     "name_en": "Open-Source & Digital Commons Movement",
     "name_it": "Movimento Open-Source & Conoscenza Libera",
     "summary_en": "Collaborative software is non-proprietary. It involves science and peer-to-peer networks.",
-    "summary_it": "Software is libre. Open science and peer-to-peer collaborative networks exist too.",
+    "summary_it": "Software libero non proprietario, scienza aperta e reti collaborative peer-to-peer.",
     "vector": {
       "Sovereignty": 72,
       "Economy": -35,
@@ -309,7 +309,7 @@
     "name_en": "Austrian / Voluntaryist Caucus",
     "name_it": "Corrente Austriaca / Volontarista",
     "summary_en": "Hard money. Zero state monopolies. And a voluntary contractual order.",
-    "summary_it": "Moneta sana, fine dei monopoli statali. E un ordine contrattuale volontario.",
+    "summary_it": "Moneta sana, fine dei monopoli statali e ordine contrattuale volontario.",
     "vector": {
       "Sovereignty": 94,
       "Economy": 95,
@@ -329,7 +329,7 @@
     "name_en": "Bioregionalist Movement (Cascadia)",
     "name_it": "Movimento Bioregionalista (Cascadia)",
     "summary_en": "Watershed-based local governance unites ecological and civic autonomy.",
-    "summary_it": "Local self-government is based on ecosystems and watersheds.",
+    "summary_it": "Autogoverno locale organizzato intorno a ecosistemi e bacini idrografici.",
     "vector": {
       "Sovereignty": 76,
       "Economy": -52,
@@ -349,7 +349,7 @@
     "name_en": "Pragmatic Progressive Reformism",
     "name_it": "Riformismo Progressista Pragmatico",
     "summary_en": "Evidence-based public investment matters. Zoning reform and clean energy abundance are key too.",
-    "summary_it": "Data-driven public investments. Innovation and clean energy too.",
+    "summary_it": "Investimenti pubblici basati sui dati, riforma urbanistica, innovazione e abbondanza di energia pulita.",
     "vector": {
       "Sovereignty": -15,
       "Economy": -18,
@@ -369,7 +369,7 @@
     "name_en": "Neozapatismo & Autonomy Networks",
     "name_it": "Neozapatismo & Reti di Autonomia",
     "summary_en": "Indigenous autonomy resists extractivism. It also pushes back against state centralization horizontally.",
-    "summary_it": "Autonomia orizzontale counters estrattivismo and state centralization.",
+    "summary_it": "Autonomia orizzontale e indigena contro l'estrattivismo e la centralizzazione statale.",
     "vector": {
       "Sovereignty": 88,
       "Economy": -76,
@@ -389,7 +389,7 @@
     "name_en": "Civic Nationalist Reformism",
     "name_it": "Nazionalismo Civico Riformista",
     "summary_en": "Citizenship is shared. There are sovereign borders and open domestic markets.",
-    "summary_it": "Shared constitutional citizenship exists. Sovereignty and an open internal market are also present.",
+    "summary_it": "Cittadinanza costituzionale condivisa, confini sovrani e mercato interno aperto.",
     "vector": {
       "Sovereignty": -28,
       "Economy": 32,
@@ -429,7 +429,7 @@
     "name_en": "Techno-Developmental Statism",
     "name_it": "Statalismo Tecno-Sviluppista",
     "summary_en": "State-directed AI, semiconductors, high-speed rail, and energy sovereignty.",
-    "summary_it": "Industria gets policies for IA, energy, and rail. Also technological sovereignty.",
+    "summary_it": "Politica industriale strategica per IA, semiconduttori, alta velocità ferroviaria e sovranità energetica e tecnologica.",
     "vector": {
       "Sovereignty": -76,
       "Economy": -12,
@@ -549,7 +549,7 @@
     "name_en": "Fabian Society (1884)",
     "name_it": "Società Fabiana (1884)",
     "summary_en": "Gradual reform happens. It advances universal welfare and public ownership.",
-    "summary_it": "Gradual democratic reform for welfare and public property.",
+    "summary_it": "Riforma democratica graduale per ampliare welfare universale e proprietà pubblica.",
     "vector": {
       "Sovereignty": -28,
       "Economy": -58,
@@ -629,7 +629,7 @@
     "name_en": "The Levellers (1647)",
     "name_it": "I Levellers (1647)",
     "summary_en": "Constitutional movement started early. It was for popular sovereignty, religious freedom, and trade.",
-    "summary_it": "Pionieri di sovranità popolare. Libertà religiosa e diritti naturali were their focus too.",
+    "summary_it": "Pionieri costituzionali della sovranità popolare, della libertà religiosa e dei diritti naturali.",
     "vector": {
       "Sovereignty": 70,
       "Economy": 32,

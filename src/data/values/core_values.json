@@ -137,7 +137,7 @@
     "pos_label_en": "Market Meritocracy",
     "pos_label_it": "Meritocrazia di Mercato",
     "desc_en": "Examines social outcomes. Does baseline material equality matter more or differential market rewards?",
-    "desc_it": "Esamina se gli esiti sociali debbano privilegiare l'uguaglianza di base. O il premio differenziato di mercato.",
+    "desc_it": "Esamina se gli esiti sociali debbano privilegiare l'uguaglianza materiale di base oppure le ricompense differenziate del mercato.",
     "color": "#FB923C",
     "weights": {
       "Economy": 0.7,
@@ -170,7 +170,7 @@
     "pos_label_en": "Shareholder Primacy",
     "pos_label_it": "Primato Azionisti",
     "desc_en": "Does a corporation pursue social and environmental missions? Or focus strictly on fiduciary returns.",
-    "desc_it": "Valuta se le imprese debbano assumere missioni sociali e ambientali. Oppure se debbano concentrarsi sul solo rendimento per gli azionisti.",
+    "desc_it": "Valuta se le imprese debbano assumere missioni sociali e ambientali oppure concentrarsi solo sul rendimento per gli azionisti.",
     "color": "#EC4899",
     "weights": {
       "Economy": 0.45,
@@ -187,7 +187,7 @@
     "pos_label_en": "Mutualist Reciprocity",
     "pos_label_it": "Reciprocità Mutualista",
     "desc_en": "Favors voluntary peer credit. It prefers cooperative exchange and cost-price services to centralized monopolies.",
-    "desc_it": "Privilegia credito reciproco e scambio cooperativo. Servizi al costo count more than state or private monopolies.",
+    "desc_it": "Privilegia credito reciproco, scambio cooperativo e servizi al costo rispetto ai monopoli statali o privati.",
     "color": "#14B8A6",
     "weights": {
       "Sovereignty": 0.65,
@@ -286,7 +286,7 @@
     "pos_label_en": "Direct Assemblies & Referenda",
     "pos_label_it": "Democrazia Diretta",
     "desc_en": "Decides if citizens vote directly on major laws. They use assemblies and referenda or delegate to elected bodies.",
-    "desc_it": "I cittadini possono votare direttamente le leggi tramite assemblee e referendum. Oppure delegare a rappresentanti.",
+    "desc_it": "Valuta se i cittadini debbano votare direttamente le leggi tramite assemblee e referendum oppure delegare a rappresentanti eletti.",
     "color": "#2563EB",
     "weights": {
       "Sovereignty": 0.75,
@@ -302,7 +302,7 @@
     "pos_label_en": "Civil Libertarianism",
     "pos_label_it": "Liberismo Civile",
     "desc_en": "Protects privacy. Also safeguards free speech, bodily autonomy, and consenting choices from state moral policing.",
-    "desc_it": "Tutela privacy, libertà di espressione, autodeterminazione personale e scelte private. Lo Stato etico non deve interferire con queste.",
+    "desc_it": "Tutela privacy, libertà di espressione, autodeterminazione personale e scelte private consenzienti da ogni ingerenza morale dello Stato.",
     "color": "#0EA5E9",
     "weights": {
       "Culture": 0.55,
@@ -319,7 +319,7 @@
     "pos_label_en": "Self-Owned Egoism",
     "pos_label_it": "Egoismo Individuale",
     "desc_en": "It weighs radical individual self-interest. Voluntary union is set against moral obligations toward the wider collective.",
-    "desc_it": "Bilancia l'interesse individuale sovrano con la libera unione. E bilancia entrambi rispetto al dovere morale verso la collettività.",
+    "desc_it": "Bilancia l'interesse individuale sovrano e la libera associazione rispetto al dovere morale verso la collettività.",
     "color": "#7C2D12",
     "weights": {
       "Sovereignty": 0.45,
