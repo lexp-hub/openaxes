@@ -198,8 +198,8 @@ export default function HomePage() {
                         width: '32px',
                         height: '32px',
                         borderRadius: '9px',
-                        background: recommended ? '#1D4B3B' : '#2F322F',
-                        color: '#FFFFFF',
+                        background: recommended ? '#1D4B3B' : 'rgba(29, 75, 59, 0.12)',
+                        color: recommended ? '#FFFFFF' : '#1D4B3B',
                         display: 'inline-flex',
                         alignItems: 'center',
                         justifyContent: 'center',
@@ -247,13 +247,13 @@ export default function HomePage() {
           </Link>
         </div>
 
-        {/* Right Showcase Stage with Compact Dark Poster */}
+        {/* Right Showcase Stage */}
         <div
           style={{
-            background: 'rgba(255, 255, 255, 0.48)',
-            border: '1px solid var(--hair)',
+            background: 'rgba(255, 255, 255, 0.72)',
+            border: '1px solid var(--hair-strong)',
             borderRadius: '24px',
-            padding: '18px 20px 24px',
+            padding: '18px 20px 22px',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
@@ -300,7 +300,7 @@ export default function HomePage() {
       <HomeAccuracySection />
 
       {/* 5. The 6 Core Axes + 12 Analytical Sub-Axes Overview */}
-      <section id="axes" className="oa-home-sec" style={{ padding: '52px 0', borderTop: '1px solid var(--hair)' }}>
+      <section id="axes" className="oa-home-sec" style={{ padding: '48px 0 54px', borderTop: '1px solid var(--hair)' }}>
         <div
           style={{
             display: 'grid',
@@ -310,10 +310,25 @@ export default function HomePage() {
             marginBottom: '26px',
           }}
         >
-          <h2 className="oa-serif" style={{ fontSize: 'clamp(28px, 3.6vw, 40px)', margin: 0 }}>
-            {t.axesSection.titleStart}
-            <em>{t.axesSection.titleEm}</em>.
-          </h2>
+          <div>
+            <span
+              className="oa-mono"
+              style={{
+                display: 'inline-block',
+                fontSize: '11px',
+                fontWeight: 700,
+                letterSpacing: '0.08em',
+                color: '#1D4B3B',
+                marginBottom: '6px',
+              }}
+            >
+              {isIt ? '— I SEI ASSI' : '— THE SIX AXES'}
+            </span>
+            <h2 className="oa-serif" style={{ fontSize: 'clamp(28px, 3.6vw, 40px)', margin: 0 }}>
+              {t.axesSection.titleStart}
+              <em>{t.axesSection.titleEm}</em>.
+            </h2>
+          </div>
           <p className="oa-muted" style={{ margin: 0, fontSize: '15px', lineHeight: 1.55 }}>
             {isIt
               ? 'Sei assi indipendenti con posizione firmata e dubbio epistemico, raffinati da dodici sotto-assi analitici su quattro domini.'
@@ -552,7 +567,7 @@ export default function HomePage() {
       </section>
 
       {/* 9. Expanded FAQ (10 items) at the very bottom above footer */}
-      <section className="oa-home-sec" style={{ padding: '44px 0 36px', borderTop: '1px solid var(--hair)' }}>
+      <section className="oa-home-sec" style={{ padding: '48px 0 40px', borderTop: '1px solid var(--hair)' }}>
         <div
           style={{
             display: 'grid',
@@ -562,6 +577,19 @@ export default function HomePage() {
           }}
         >
           <div>
+            <span
+              className="oa-mono"
+              style={{
+                display: 'inline-block',
+                fontSize: '11px',
+                fontWeight: 700,
+                letterSpacing: '0.08em',
+                color: '#1D4B3B',
+                marginBottom: '6px',
+              }}
+            >
+              {isIt ? '— DOMANDE FREQUENTI' : '— FAQ'}
+            </span>
             <h2 className="oa-serif" style={{ fontSize: 'clamp(28px, 3.6vw, 40px)', margin: '0 0 10px' }}>
               {t.faqSection.titleStart}
               <em>{t.faqSection.titleEm}</em>.
@@ -571,12 +599,23 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div>
-            {t.faqSection.items.map((item) => (
-              <details key={item.q} className="oa-faq-item">
+          <div
+            style={{
+              background: 'rgba(255, 255, 255, 0.72)',
+              border: '1px solid var(--hair-strong)',
+              borderRadius: '20px',
+              padding: '4px 22px',
+            }}
+          >
+            {t.faqSection.items.map((item, idx) => (
+              <details
+                key={item.q}
+                className="oa-faq-item"
+                style={idx === 0 ? { borderTop: 'none' } : undefined}
+              >
                 <summary>
                   <span>{item.q}</span>
-                  <span className="oa-mono" style={{ color: 'var(--quiet)' }}>+</span>
+                  <span className="oa-mono" style={{ color: '#1D4B3B', fontWeight: 700 }}>+</span>
                 </summary>
                 <p className="oa-muted" style={{ margin: '10px 0 0', fontSize: '14.5px', lineHeight: 1.55 }}>
                   {item.a}

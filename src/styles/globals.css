@@ -7,9 +7,11 @@
   --quiet: #6e726d;
   --hair: rgba(47, 50, 47, 0.14);
   --hair-strong: rgba(47, 50, 47, 0.28);
-  --dark-band: #232d28;
+  --dark-band: #192922;
   --dark-ink: #e8ece6;
   --dark-quiet: #a7b0a9;
+  --brand: #1d4b3b;
+  --brand-soft: rgba(29, 75, 59, 0.1);
   --bg-primary: #d3d8d1;
   --bg-surface: rgba(255, 255, 255, 0.42);
   --bg-elevated: rgba(47, 50, 47, 0.05);
@@ -125,13 +127,15 @@ button {
   z-index: 1;
 }
 
-/* Solid isolated sticky navigation bar — content never overlaps the logo or links */
+/* Airy frosted sticky navigation bar — clean 3-zone Swiss layout */
 .oa-header {
   position: sticky;
   top: 0;
   z-index: 40;
   width: 100%;
-  background: var(--site);
+  background: rgba(211, 216, 209, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--hair);
 }
 
@@ -142,7 +146,7 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 16px;
 }
 
 .oa-brand {
@@ -150,43 +154,76 @@ button {
   align-items: center;
   gap: 9px;
   font-family: var(--sans);
-  font-weight: 600;
+  font-weight: 700;
   font-size: 20px;
   letter-spacing: -0.025em;
-  color: var(--ink);
+  color: #17221d;
   flex-shrink: 0;
 }
 
-.oa-nav-pill {
+.oa-nav-links {
   display: flex;
   align-items: center;
   gap: 4px;
-  padding: 5px 6px 5px 14px;
-  border-radius: 999px;
-  background: #dfe4dd;
-  border: 1px solid var(--hair-strong);
+}
+
+.oa-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
 }
 
 .oa-nav-link {
-  font-size: 13.5px;
-  color: var(--quiet);
-  padding: 6px 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #464c46;
+  padding: 7px 14px;
   border-radius: 999px;
-  transition: color 0.15s ease;
+  transition: color 0.15s ease, background-color 0.15s ease;
 }
 
-.oa-nav-link:hover,
+.oa-nav-link:hover {
+  color: #17221d;
+  background: rgba(255, 255, 255, 0.55);
+}
+
 .oa-nav-link[data-active='true'] {
-  color: var(--ink);
+  color: var(--brand);
+  background: var(--brand-soft);
   font-weight: 600;
 }
 
+.oa-lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid var(--hair);
+}
+
+.oa-lang-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 4px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  background: transparent;
+  color: #555b55;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.oa-lang-btn[data-active='true'] {
+  background: var(--brand);
+  color: #ffffff;
+}
+
 @media (max-width: 820px) {
-  .oa-nav-link {
+  .oa-nav-links {
     display: none;
-  }
-  .oa-nav-pill {
-    padding: 4px;
   }
 }
 
@@ -329,22 +366,22 @@ button {
 }
 
 .oa-btn-primary {
-  background: var(--ink);
-  color: var(--site);
+  background: var(--brand);
+  color: #ffffff;
 }
 
 .oa-btn-primary:hover {
-  opacity: 0.88;
+  background: #173d30;
 }
 
 .oa-btn-secondary {
-  background: transparent;
-  color: var(--ink);
+  background: rgba(255, 255, 255, 0.55);
+  color: #17221d;
   border-color: var(--hair-strong);
 }
 
 .oa-btn-secondary:hover {
-  background: var(--surface);
+  background: rgba(255, 255, 255, 0.85);
 }
 
 .oa-pill {
@@ -452,18 +489,19 @@ button {
   }
   .oa-mobile-nav a {
     font-size: 12.5px;
-    font-weight: 600;
-    color: var(--quiet);
+    font-weight: 500;
+    color: #464c46;
     padding: 5px 12px;
     border-radius: 999px;
-    border: 1px solid var(--hair);
-    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid transparent;
+    background: rgba(255, 255, 255, 0.45);
     white-space: nowrap;
   }
   .oa-mobile-nav a[data-active='true'] {
-    color: #FFFFFF;
-    background: #1D4B3B;
-    border-color: #1D4B3B;
+    color: var(--brand);
+    background: var(--brand-soft);
+    border-color: rgba(29, 75, 59, 0.22);
+    font-weight: 700;
   }
 }
 

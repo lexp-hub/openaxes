@@ -42,7 +42,7 @@ export function Header() {
           <span>OpenAxes</span>
         </Link>
 
-        <nav className="oa-nav-pill" aria-label="Primary Navigation">
+        <nav className="oa-nav-links" aria-label="Primary Navigation">
           <Link
             href="/tests"
             className="oa-nav-link"
@@ -64,45 +64,23 @@ export function Header() {
           >
             {t.results}
           </Link>
+        </nav>
 
-          <div
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '2px',
-              marginRight: '4px',
-              padding: '2px',
-              borderRadius: '999px',
-              border: '1px solid var(--hair)',
-            }}
-          >
+        <div className="oa-header-actions">
+          <div className="oa-lang-switch" role="group" aria-label="Language selector">
             <button
               type="button"
+              className="oa-lang-btn"
+              data-active={locale === 'en'}
               onClick={() => setLocale('en')}
-              style={{
-                border: 'none',
-                borderRadius: '999px',
-                padding: '3px 8px',
-                fontSize: '11px',
-                fontWeight: 600,
-                background: locale === 'en' ? 'var(--ink)' : 'transparent',
-                color: locale === 'en' ? 'var(--site)' : 'var(--quiet)',
-              }}
             >
               EN
             </button>
             <button
               type="button"
+              className="oa-lang-btn"
+              data-active={locale === 'it'}
               onClick={() => setLocale('it')}
-              style={{
-                border: 'none',
-                borderRadius: '999px',
-                padding: '3px 8px',
-                fontSize: '11px',
-                fontWeight: 600,
-                background: locale === 'it' ? 'var(--ink)' : 'transparent',
-                color: locale === 'it' ? 'var(--site)' : 'var(--quiet)',
-              }}
             >
               IT
             </button>
@@ -111,11 +89,11 @@ export function Header() {
           <Link
             href="/evaluate"
             className="oa-btn oa-btn-primary"
-            style={{ padding: '7px 15px', fontSize: '12px', letterSpacing: '0.04em' }}
+            style={{ padding: '7px 16px', fontSize: '13px', fontWeight: 600 }}
           >
-            {t.start}
+            {locale === 'it' ? 'Inizia →' : 'Start →'}
           </Link>
-        </nav>
+        </div>
       </div>
 
       <nav className="oa-mobile-nav" aria-label="Mobile Navigation">

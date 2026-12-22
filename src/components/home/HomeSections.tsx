@@ -14,6 +14,7 @@ const FEATURE_ICONS = [Compass, Globe, Users, BookOpen, GitBranch, Share2];
 
 export function HomePortraitSection() {
   const locale = useLocaleStore((s) => s.locale);
+  const isIt = locale === 'it';
   const t = UI_COPY[locale].portrait;
 
   return (
@@ -24,18 +25,32 @@ export function HomePortraitSection() {
           gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
           gap: '18px 36px',
           alignItems: 'end',
-          paddingBottom: '26px',
-          borderBottom: '1px solid var(--hair)',
+          paddingBottom: '24px',
         }}
       >
-        <h2
-          className="oa-serif"
-          style={{ margin: 0, fontSize: 'clamp(28px, 3.6vw, 40px)', lineHeight: 1.08 }}
-        >
-          {t.titleStart}
-          <em>{t.titleEm}</em>.
-        </h2>
-        <p className="oa-muted" style={{ margin: 0, fontSize: '15.5px', lineHeight: 1.55 }}>
+        <div>
+          <span
+            className="oa-mono"
+            style={{
+              display: 'inline-block',
+              fontSize: '11px',
+              fontWeight: 700,
+              letterSpacing: '0.08em',
+              color: '#1D4B3B',
+              marginBottom: '6px',
+            }}
+          >
+            {isIt ? '— COSA INCLUDE' : '— WHAT YOU GET'}
+          </span>
+          <h2
+            className="oa-serif"
+            style={{ margin: 0, fontSize: 'clamp(28px, 3.6vw, 40px)', lineHeight: 1.08 }}
+          >
+            {t.titleStart}
+            <em>{t.titleEm}</em>.
+          </h2>
+        </div>
+        <p className="oa-muted" style={{ margin: 0, fontSize: '15px', lineHeight: 1.55 }}>
           {t.subtitle}
         </p>
       </div>
@@ -43,15 +58,25 @@ export function HomePortraitSection() {
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
-          gap: '26px 32px',
-          paddingTop: '28px',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 270px), 1fr))',
+          gap: '14px',
         }}
       >
         {t.features.map((feat, idx) => {
           const Icon = FEATURE_ICONS[idx % FEATURE_ICONS.length]!;
           return (
-            <div key={feat.title} style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
+            <div
+              key={feat.title}
+              style={{
+                display: 'flex',
+                gap: '12px',
+                alignItems: 'flex-start',
+                padding: '16px 18px',
+                borderRadius: '16px',
+                background: 'rgba(255, 255, 255, 0.72)',
+                border: '1px solid var(--hair)',
+              }}
+            >
               <span
                 style={{
                   width: '32px',
@@ -63,16 +88,16 @@ export function HomePortraitSection() {
                   alignItems: 'center',
                   justifyContent: 'center',
                   flexShrink: 0,
-                  marginTop: '2px',
+                  marginTop: '1px',
                 }}
               >
                 <Icon size={17} strokeWidth={2} aria-hidden="true" />
               </span>
               <div>
-                <h3 style={{ margin: '0 0 4px', fontSize: '15.5px', fontWeight: 700, color: 'var(--ink)' }}>
+                <h3 style={{ margin: '0 0 4px', fontSize: '15px', fontWeight: 700, color: '#17221D' }}>
                   {feat.title}
                 </h3>
-                <p className="oa-muted" style={{ margin: 0, fontSize: '13.8px', lineHeight: 1.5 }}>
+                <p className="oa-muted" style={{ margin: 0, fontSize: '13.5px', lineHeight: 1.48 }}>
                   {feat.desc}
                 </p>
               </div>
@@ -86,11 +111,25 @@ export function HomePortraitSection() {
 
 export function HomeHowItWorksBand() {
   const locale = useLocaleStore((s) => s.locale);
+  const isIt = locale === 'it';
   const t = UI_COPY[locale].how;
 
   return (
-    <section style={{ padding: '12px 0 44px' }}>
+    <section style={{ padding: '12px 0 48px' }}>
       <div className="oa-band-dark">
+        <span
+          className="oa-mono"
+          style={{
+            display: 'inline-block',
+            fontSize: '11px',
+            fontWeight: 700,
+            letterSpacing: '0.08em',
+            color: '#A7F3D0',
+            marginBottom: '8px',
+          }}
+        >
+          {isIt ? '— COME FUNZIONA' : '— HOW IT WORKS'}
+        </span>
         <h2
           className="oa-serif"
           style={{ margin: '0 0 10px', fontSize: 'clamp(28px, 3.6vw, 42px)', lineHeight: 1.08 }}
@@ -224,6 +263,19 @@ export function HomeSpectrumSection() {
         }}
       >
         <div>
+          <span
+            className="oa-mono"
+            style={{
+              display: 'inline-block',
+              fontSize: '11px',
+              fontWeight: 700,
+              letterSpacing: '0.08em',
+              color: '#1D4B3B',
+              marginBottom: '6px',
+            }}
+          >
+            {isIt ? '— SPETTRO POLITICO' : '— POLITICAL SPECTRUM'}
+          </span>
           <h2
             className="oa-serif"
             style={{ margin: '0 0 8px', fontSize: 'clamp(28px, 3.6vw, 40px)', lineHeight: 1.08 }}
@@ -254,10 +306,10 @@ export function HomeSpectrumSection() {
         style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(8, 1fr)',
-          height: '8px',
+          height: '6px',
           borderRadius: '999px',
           overflow: 'hidden',
-          marginBottom: '20px',
+          marginBottom: '18px',
         }}
         aria-hidden="true"
       >
@@ -278,8 +330,8 @@ export function HomeSpectrumSection() {
           <div
             key={card.title_en}
             style={{
-              background: card.bg,
-              border: '1px solid rgba(47, 50, 47, 0.08)',
+              background: 'rgba(255, 255, 255, 0.72)',
+              border: '1px solid var(--hair-strong)',
               borderRadius: '16px',
               padding: '16px 18px',
               display: 'flex',
@@ -287,20 +339,23 @@ export function HomeSpectrumSection() {
               gap: '7px',
             }}
           >
-            <span
-              style={{
-                width: '10px',
-                height: '10px',
-                borderRadius: '3px',
-                background: card.color,
-                display: 'inline-block',
-              }}
-              aria-hidden="true"
-            />
-            <strong style={{ fontSize: '15px', color: card.color, lineHeight: 1.25 }}>
-              {isIt ? card.title_it : card.title_en}
-            </strong>
-            <p style={{ margin: 0, fontSize: '13.2px', color: '#374151', lineHeight: 1.48 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <span
+                style={{
+                  width: '9px',
+                  height: '9px',
+                  borderRadius: '999px',
+                  background: card.color,
+                  display: 'inline-block',
+                  flexShrink: 0,
+                }}
+                aria-hidden="true"
+              />
+              <strong style={{ fontSize: '14.5px', color: '#17221D', lineHeight: 1.25 }}>
+                {isIt ? card.title_it : card.title_en}
+              </strong>
+            </div>
+            <p className="oa-muted" style={{ margin: 0, fontSize: '13.2px', lineHeight: 1.48 }}>
               {isIt ? card.desc_it : card.desc_en}
             </p>
           </div>
