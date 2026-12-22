@@ -8,7 +8,6 @@ import {
   HomeAccuracySection,
   HomeHowItWorksBand,
   HomePortraitSection,
-  HomeResultAnatomySection,
   HomeSpectrumSection,
 } from '@/components/home/HomeSections';
 import { AXIS_COLORS, AxisIcon } from '@/components/icons/AxisIcon';
@@ -322,14 +321,7 @@ export default function HomePage() {
       {/* Band 2 — What Your Result Includes (Borderless 3×2 Editorial Grid) */}
       <HomePortraitSection />
 
-      {/* Band 3 — Result Anatomy (2-Column 3-Card Real Data Showcase) */}
-      <HomeResultAnatomySection
-        positions={SAMPLE_POSITIONS}
-        doubt={SAMPLE_DOUBT}
-        rankedAnchors={SAMPLE_ANCHORS}
-      />
-
-      {/* Band 4 — Full-Bleed Dark Forest 3-Step "How It Works" Band */}
+      {/* Band 3 — Full-Bleed Dark Forest 3-Step "How It Works" Band */}
       <HomeHowItWorksBand />
 
       {/* Band 5 — What Does Each Axis Mean? (6 Core Axes 3×2 + 12 Sub-Axes 4×3 Pure White Grids) */}
