@@ -48,7 +48,7 @@ body {
   color: var(--ink);
   font: 16.5px/1.55 var(--sans);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 a {
@@ -349,6 +349,39 @@ button {
   color: var(--dark-quiet);
 }
 
+/* Full-bleed edge-to-edge section bands matching modern wide editorial rhythm */
+.oa-fullbleed {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+}
+
+.oa-fullbleed-inner {
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+  padding: clamp(46px, 6vw, 72px) var(--gutter);
+}
+
+.oa-fullbleed-dark {
+  background: var(--dark-band);
+  color: var(--dark-ink);
+}
+
+.oa-fullbleed-dark .oa-muted {
+  color: var(--dark-quiet);
+}
+
+.oa-fullbleed-dark .oa-serif em {
+  color: #a7f3d0;
+}
+
+.oa-fullbleed-mist {
+  background: rgba(244, 246, 243, 0.72);
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+}
+
 .oa-btn {
   display: inline-flex;
   align-items: center;
@@ -566,6 +599,9 @@ button {
   .oa-band-dark {
     padding: 20px 15px;
     border-radius: 18px;
+  }
+  .oa-fullbleed-inner {
+    padding: 32px 14px;
   }
   .oa-hero-grid {
     padding: 8px 0 26px;

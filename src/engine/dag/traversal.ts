@@ -62,6 +62,56 @@ export interface DagIndex {
   baseQueue: string[];
 }
 
+/**
+ * Unbiased Fisher-Yates shuffle executed independently within each DAG tier
+ * so every fresh run deals a new card order while keeping foundational Tier-1
+ * questions ahead of Tier-2 follow-ups and Tier-3 edge trade-offs.
+ */
+export function shuffleNodesWithinTiers(
+  nodes: readonly QuestionNode[],
+  rng: () => number = Math.random
+): QuestionNode[] {
+  const byTier: [QuestionNode[], QuestionNode[], QuestionNode[]] = [[], [], []];
+  for (const node of nodes) {
+    byTier[node.tier - 1]!.push(node);
+  }
+  for (const bucket of byTier) {
+    for (let i = bucket.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      const tmp = bucket[i]!;
+      bucket[i] = bucket[j]!;
+      bucket[j] = tmp;
+    }
+  }
+  return [...byTier[0], ...byTier[1], ...byTier[2]];
+}
+
+/**
+ * Restores a previously saved deck order when resuming an active checkpoint,
+ * appending any nodes not listed in `orderedIds` at the end cleanly.
+ */
+export function reorderNodesByIds(
+  nodes: readonly QuestionNode[],
+  orderedIds: readonly string[]
+): QuestionNode[] {
+  const byId = new Map(nodes.map((n) => [n.node_id, n]));
+  const result: QuestionNode[] = [];
+  const seen = new Set<string>();
+  for (const id of orderedIds) {
+    const node = byId.get(id);
+    if (node && !seen.has(id)) {
+      result.push(node);
+      seen.add(id);
+    }
+  }
+  for (const node of nodes) {
+    if (!seen.has(node.node_id)) {
+      result.push(node);
+    }
+  }
+  return result;
+}
+
 export function buildDagIndex(
   nodes: readonly QuestionNode[],
   maxDepth: 1 | 2 | 3

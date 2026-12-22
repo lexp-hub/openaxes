@@ -115,8 +115,8 @@ export function HomeHowItWorksBand() {
   const t = UI_COPY[locale].how;
 
   return (
-    <section style={{ padding: '12px 0 48px' }}>
-      <div className="oa-band-dark">
+    <section className="oa-fullbleed oa-fullbleed-dark">
+      <div className="oa-fullbleed-inner">
         <span
           className="oa-mono"
           style={{
@@ -251,17 +251,18 @@ export function HomeSpectrumSection() {
   const isIt = locale === 'it';
 
   return (
-    <section className="oa-home-sec" style={{ padding: '48px 0 54px', borderTop: '1px solid var(--hair)' }}>
-      <div
-        style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          justifyContent: 'space-between',
-          alignItems: 'flex-end',
-          gap: '12px',
-          marginBottom: '20px',
-        }}
-      >
+    <section className="oa-fullbleed oa-fullbleed-mist">
+      <div className="oa-fullbleed-inner">
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            justifyContent: 'space-between',
+            alignItems: 'flex-end',
+            gap: '12px',
+            marginBottom: '20px',
+          }}
+        >
         <div>
           <span
             className="oa-mono"
@@ -360,6 +361,7 @@ export function HomeSpectrumSection() {
             </p>
           </div>
         ))}
+        </div>
       </div>
     </section>
   );
@@ -384,15 +386,12 @@ export function HomeAccuracySection() {
   const groupW = plotW / BENCHMARK_ROWS.length;
 
   return (
-    <section
-      id="accuracy"
-      className="oa-home-sec"
-      style={{ padding: '48px 0 54px', borderTop: '1px solid var(--hair)' }}
-    >
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
+    <section id="accuracy" className="oa-fullbleed oa-fullbleed-mist">
+      <div className="oa-fullbleed-inner">
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
           gap: '16px 36px',
           alignItems: 'end',
           marginBottom: '22px',
@@ -661,6 +660,7 @@ export function HomeAccuracySection() {
             {isIt ? 'Ispeziona i 64 vettori nell’Atlante →' : 'Inspect all 64 vectors in Atlas →'}
           </Link>
         </div>
+      </div>
       </div>
     </section>
   );

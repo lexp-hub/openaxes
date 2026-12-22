@@ -32,6 +32,7 @@ export default function EvaluatePage() {
     historyStack,
     recalibrationEvents,
     startSession,
+    reshuffleIfUnstarted,
     submitChoice,
     deferCurrentNode,
     undoLastChoice,
@@ -42,10 +43,11 @@ export default function EvaluatePage() {
 
   useEffect(() => {
     hydrateCheckpoint();
+    reshuffleIfUnstarted();
     if (typeof window !== 'undefined' && window.innerWidth <= 860) {
       setAsideOpen(false);
     }
-  }, [hydrateCheckpoint]);
+  }, [hydrateCheckpoint, reshuffleIfUnstarted]);
 
   useEffect(() => {
     if (status === 'completed') {
@@ -126,7 +128,7 @@ export default function EvaluatePage() {
             </span>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
               <Check size={14} color="#16A34A" aria-hidden="true" />
-              {isIt ? 'Salvataggio automatico' : 'Auto-saved progress'}
+              {isIt ? 'Mazzo mescolato e salvato in automatico' : 'Shuffled deck & auto-saved progress'}
             </span>
           </div>
 

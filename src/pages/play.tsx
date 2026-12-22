@@ -48,6 +48,17 @@ const LENGTH_META: Record<CatalogLengthMode, { label: string; en: string; it: st
 
 const LENGTH_MODES: CatalogLengthMode[] = ['bodhi', 'irminsul', 'yggdrasil'];
 
+function shuffleIds(ids: readonly string[]): string[] {
+  const arr = [...ids];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = arr[i]!;
+    arr[i] = arr[j]!;
+    arr[j] = tmp;
+  }
+  return arr;
+}
+
 export default function PlayCatalogTestPage() {
   const router = useRouter();
   const locale = useLocaleStore((s) => s.locale);
@@ -88,9 +99,9 @@ export default function PlayCatalogTestPage() {
     setLengthMode(queryMode);
   }, [testId, queryMode]);
 
-  // Reset the card deck cleanly whenever test or lengthMode changes
+  // Reset and shuffle the card deck cleanly whenever test or lengthMode changes
   useEffect(() => {
-    setDeckQueue(activeQuestions.map((q) => q.id));
+    setDeckQueue(shuffleIds(activeQuestions.map((q) => q.id)));
     setDeferredIds([]);
     setAnsweredOrder([]);
     setAnswers({});
@@ -213,7 +224,7 @@ export default function PlayCatalogTestPage() {
   };
 
   const handleRestart = () => {
-    setDeckQueue(activeQuestions.map((q) => q.id));
+    setDeckQueue(shuffleIds(activeQuestions.map((q) => q.id)));
     setDeferredIds([]);
     setAnsweredOrder([]);
     setAnswers({});

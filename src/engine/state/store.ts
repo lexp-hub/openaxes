@@ -9,7 +9,9 @@ import {
   buildDagIndex,
   evaluateRecalibrations,
   findMatchingChoice,
+  reorderNodesByIds,
   selectNextNodeId,
+  shuffleNodesWithinTiers,
 } from '@/engine/dag/traversal';
 import {
   QuestionNode,
@@ -49,6 +51,7 @@ interface SerializedCheckpoint {
   visitedNodeIds: string[];
   branchQueue: string[];
   deferredNodeIds?: string[];
+  deckOrder?: string[];
   responses: ResponseRecord[];
   recalibrationEvents: RecalibrationEvent[];
   appliedRuleIds: string[];
@@ -136,8 +139,10 @@ export interface OpenAxesState {
   lastTransitionMs: number;
   hasHydratedCheckpoint: boolean;
 
-  /** Starts a fresh session for `mode`, overwriting any previous checkpoint. */
+  /** Starts a fresh session for `mode`, shuffling the deck and overwriting any previous checkpoint. */
   startSession: (mode: TestMode) => void;
+  /** Reshuffles the active deck ONLY if no answers have been submitted yet. */
+  reshuffleIfUnstarted: () => void;
   /** Records a choice, updates dual-state vectors, advances the DAG, and saves a checkpoint. */
   submitChoice: (choiceId: string) => void;
   /** Sends the current card to the back of the deck to be revisited after all other cards. */
@@ -180,7 +185,8 @@ export const useOpenAxesStore = create<OpenAxesState>((set, get) => ({
 
   startSession: (mode) => {
     const config = MODE_CONFIGS[mode];
-    const dag = buildDagIndex(NODE_DATASETS[mode], config.maxDepth);
+    const shuffled = shuffleNodesWithinTiers(NODE_DATASETS[mode]);
+    const dag = buildDagIndex(shuffled, config.maxDepth);
     const { nextNodeId } = selectNextNodeId(
       dag,
       new Set<string>(),
@@ -205,6 +211,7 @@ export const useOpenAxesStore = create<OpenAxesState>((set, get) => ({
       visitedNodeIds: [],
       branchQueue: [],
       deferredNodeIds: [],
+      deckOrder: dag.baseQueue,
       responses: [],
       recalibrationEvents: [],
       appliedRuleIds: [],
@@ -230,6 +237,12 @@ export const useOpenAxesStore = create<OpenAxesState>((set, get) => ({
       lastTransitionMs: 0,
       hasHydratedCheckpoint: true,
     });
+  },
+
+  reshuffleIfUnstarted: () => {
+    const state = get();
+    if (state.status !== 'in_progress' || state.responses.length > 0) return;
+    get().startSession(state.mode);
   },
 
   submitChoice: (choiceId) => {
@@ -358,6 +371,7 @@ export const useOpenAxesStore = create<OpenAxesState>((set, get) => ({
       visitedNodeIds: nextVisitedArr,
       branchQueue: remainingBranchQueue,
       deferredNodeIds: nextDeferred,
+      deckOrder: state.dag.baseQueue,
       responses: nextResponses,
       recalibrationEvents: nextRecalEvents,
       appliedRuleIds: nextAppliedArr,
@@ -424,6 +438,7 @@ export const useOpenAxesStore = create<OpenAxesState>((set, get) => ({
       visitedNodeIds: state.visitedNodeIds,
       branchQueue: remainingBranchQueue,
       deferredNodeIds: nextDeferred,
+      deckOrder: state.dag.baseQueue,
       responses: state.responses,
       recalibrationEvents: state.recalibrationEvents,
       appliedRuleIds: state.appliedRuleIds,
@@ -455,6 +470,7 @@ export const useOpenAxesStore = create<OpenAxesState>((set, get) => ({
       visitedNodeIds: prev.visitedNodeIds,
       branchQueue: prev.branchQueue,
       deferredNodeIds: prev.deferredNodeIds,
+      deckOrder: state.dag.baseQueue,
       responses: prev.responses,
       recalibrationEvents: prev.recalibrationEvents,
       appliedRuleIds: prev.appliedRuleIds,
@@ -571,7 +587,17 @@ export const useOpenAxesStore = create<OpenAxesState>((set, get) => ({
       return false;
     }
 
-    const dag = getInitialDag(saved.mode);
+    // If the user hasn't answered any question yet, deal a fresh shuffled deck.
+    if (saved.status === 'in_progress' && saved.responses.length === 0) {
+      get().startSession(saved.mode);
+      return true;
+    }
+
+    const orderedNodes =
+      saved.deckOrder && saved.deckOrder.length > 0
+        ? reorderNodesByIds(NODE_DATASETS[saved.mode], saved.deckOrder)
+        : NODE_DATASETS[saved.mode];
+    const dag = buildDagIndex(orderedNodes, MODE_CONFIGS[saved.mode].maxDepth);
     set({
       mode: saved.mode,
       status: saved.status,

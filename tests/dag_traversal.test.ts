@@ -10,7 +10,9 @@ import {
   MODE_CONFIGS,
   buildDagIndex,
   findMatchingChoice,
+  reorderNodesByIds,
   selectNextNodeId,
+  shuffleNodesWithinTiers,
 } from '@/engine/dag/traversal';
 import type { QuestionNode } from '@/engine/dag/types';
 
@@ -237,5 +239,45 @@ describe('DAG Traversal & Premise Dataset Integrity', () => {
       'en'
     );
     expect(enMatches.map((m) => m.entry.id)).toEqual(['sortition', 'federalism']);
+  });
+
+  it('shuffles cards within tiers cleanly and preserves active session decks', () => {
+    const bodhi = bodhiNodes as QuestionNode[];
+    let seed = 42;
+    const rng = () => {
+      seed = (seed * 1664525 + 1013904223) % 4294967296;
+      return seed / 4294967296;
+    };
+
+    const shuffled = shuffleNodesWithinTiers(bodhi, rng);
+    expect(shuffled.length).toBe(bodhi.length);
+    expect(new Set(shuffled.map((n) => n.node_id)).size).toBe(bodhi.length);
+
+    // Tier ordering stays non-decreasing (all Tier 1 before Tier 2)
+    for (let i = 1; i < shuffled.length; i++) {
+      expect(shuffled[i]!.tier).toBeGreaterThanOrEqual(shuffled[i - 1]!.tier);
+    }
+
+    // Order actually changed compared to original
+    const origIds = bodhi.map((n) => n.node_id);
+    const shufIds = shuffled.map((n) => n.node_id);
+    expect(shufIds).not.toEqual(origIds);
+
+    // reorderNodesByIds restores the exact saved order
+    const restored = reorderNodesByIds(bodhi, shufIds);
+    expect(restored.map((n) => n.node_id)).toEqual(shufIds);
+
+    // reshuffleIfUnstarted must NOT alter a deck once at least one answer exists
+    const st = useOpenAxesStore.getState();
+    st.startSession('bodhi');
+    const firstId = useOpenAxesStore.getState().currentNodeId!;
+    const firstNode = useOpenAxesStore.getState().dag.nodeMap.get(firstId)!;
+    useOpenAxesStore.getState().submitChoice(firstNode.choices[0]!.choice_id);
+    const savedQueue = [...useOpenAxesStore.getState().dag.baseQueue];
+    const savedVisited = [...useOpenAxesStore.getState().visitedNodeIds];
+
+    useOpenAxesStore.getState().reshuffleIfUnstarted();
+    expect(useOpenAxesStore.getState().dag.baseQueue).toEqual(savedQueue);
+    expect(useOpenAxesStore.getState().visitedNodeIds).toEqual(savedVisited);
   });
 });
