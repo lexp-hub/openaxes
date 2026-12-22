@@ -193,11 +193,11 @@ function emblemIconPaths(icon: EmblemIcon, color: string): string {
 
 function emblemSvg(em: IdeologyEmblem, size = 48): string {
   if (em.icon === 'yin') {
-    return `<svg width="${size}" height="${size}" viewBox="0 0 48 48" style="display:block;border-radius:999px;border:1.5px solid rgba(17,24,39,0.2)">
-      <path d="M24 0a24 24 0 0 1 0 48 12 12 0 0 1 0-24 12 12 0 0 0 0-24Z" fill="#FFFFFF"/>
-      <path d="M24 0a24 24 0 0 0 0 48 12 12 0 0 0 0-24 12 12 0 0 1 0-24Z" fill="#111827"/>
-      <circle cx="24" cy="12" r="3.4" fill="#FFFFFF"/>
-      <circle cx="24" cy="36" r="3.4" fill="#111827"/>
+    return `<svg width="${size}" height="${size}" viewBox="0 0 48 48" style="display:block;border-radius:999px;border:1.5px solid rgba(0,0,0,0.22)">
+      <circle cx="24" cy="24" r="24" fill="#000000"/>
+      <path d="M24 0 A24 24 0 0 1 24 48 A12 12 0 0 1 24 24 A12 12 0 0 0 24 0 Z" fill="#FFFFFF"/>
+      <circle cx="24" cy="12" r="4" fill="#FFFFFF"/>
+      <circle cx="24" cy="36" r="4" fill="#000000"/>
     </svg>`;
   }
   const splitBg = em.secondaryBg

@@ -713,8 +713,8 @@ export function computeIdentityEmblems(positions: Float64Array): IdeologyEmblem[
     just >= 40
       ? { id: 'em_just', slot_en: 'Justice & Doctrine', slot_it: 'Giustizia e Dottrina', label_en: 'Restorative Repair', label_it: 'Giustizia Riparativa', bg: '#0D9488', accent: '#FFFFFF', icon: 'scales' }
       : just <= -35
-      ? { id: 'em_just', slot_en: 'Justice & Doctrine', slot_it: 'Giustizia e Dottrina', label_en: 'Realpolitik', label_it: 'Realpolitik', bg: '#111827', secondaryBg: '#FFFFFF', accent: '#111827', icon: 'yin' }
-      : { id: 'em_just', slot_en: 'Justice & Doctrine', slot_it: 'Giustizia e Dottrina', label_en: 'Rule-of-Law Balance', label_it: 'Equilibrio di Diritto', bg: '#27272A', secondaryBg: '#F4F4F5', accent: '#27272A', icon: 'yin' };
+      ? { id: 'em_just', slot_en: 'Justice & Doctrine', slot_it: 'Giustizia e Dottrina', label_en: 'Realpolitik', label_it: 'Realpolitik', bg: '#000000', secondaryBg: '#FFFFFF', accent: '#000000', icon: 'yin' }
+      : { id: 'em_just', slot_en: 'Justice & Doctrine', slot_it: 'Giustizia e Dottrina', label_en: 'Rule-of-Law Balance', label_it: 'Equilibrio di Diritto', bg: '#000000', secondaryBg: '#FFFFFF', accent: '#000000', icon: 'yin' };
 
   // 7. Change Strategy Archetype (Post-Left, Revolution, Reform, Continuity)
   const changeEmblem: IdeologyEmblem =

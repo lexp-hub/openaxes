@@ -158,11 +158,11 @@ export function IdentityEmblemBadge({
           </svg>
         )}
         {emblem.icon === 'yin' ? (
-          <svg width={size} height={size} viewBox="0 0 48 48" style={{ position: 'relative' }} aria-hidden="true">
-            <path d="M24 0a24 24 0 0 1 0 48 12 12 0 0 1 0-24 12 12 0 0 0 0-24Z" fill="#FFFFFF" />
-            <path d="M24 0a24 24 0 0 0 0 48 12 12 0 0 0 0-24 12 12 0 0 1 0-24Z" fill="#111827" />
-            <circle cx="24" cy="12" r="3.4" fill="#FFFFFF" />
-            <circle cx="24" cy="36" r="3.4" fill="#111827" />
+          <svg width={size} height={size} viewBox="0 0 48 48" style={{ position: 'relative', display: 'block' }} aria-hidden="true">
+            <circle cx="24" cy="24" r="24" fill="#000000" />
+            <path d="M24 0 A24 24 0 0 1 24 48 A12 12 0 0 1 24 24 A12 12 0 0 0 24 0 Z" fill="#FFFFFF" />
+            <circle cx="24" cy="12" r="4" fill="#FFFFFF" />
+            <circle cx="24" cy="36" r="4" fill="#000000" />
           </svg>
         ) : (
           <span style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
