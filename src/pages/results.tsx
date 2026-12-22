@@ -68,7 +68,6 @@ export default function ResultsPage() {
 
   const {
     mode: storeMode,
-    status,
     positions: storePositions,
     doubt: storeDoubt,
     responses: storeResponses,
@@ -85,7 +84,7 @@ export default function ResultsPage() {
   }, [hydrateCheckpoint]);
 
   const queryDemo = router.isReady && router.query.demo === '1';
-  const isDemo = queryDemo || manualDemo || (status === 'idle' && storeResponses.length === 0);
+  const isDemo = queryDemo || manualDemo || storeResponses.length === 0;
 
   const mode = isDemo ? 'yggdrasil' : storeMode;
   const positions = isDemo ? DEMO_POSITIONS : storePositions;
@@ -317,10 +316,10 @@ export default function ResultsPage() {
         {(
           [
             ['#posters', locale === 'it' ? 'Poster & Export' : 'Posters & Export'],
+            ['#reasoning-tree', locale === 'it' ? 'Albero del Ragionamento' : 'Reasoning Tree'],
             ['#compass', locale === 'it' ? 'Bussola & Assi' : 'Compass & Axes'],
             ['#dossier', locale === 'it' ? 'Profilo Completo' : 'Full Profile'],
             ['#affinities', locale === 'it' ? 'Affinità & Confronto' : 'Affinities & Compare'],
-            ['#reasoning-tree', locale === 'it' ? 'Albero del Ragionamento' : 'Reasoning Tree'],
           ] as [string, string][]
         ).map(([href, label], idx) => (
           <a
@@ -352,79 +351,17 @@ export default function ResultsPage() {
           responses={responses}
           recalibrationEvents={recalibrationEvents}
           conflictOverrides={conflictOverrides}
-          defaultFormat="compact"
+          defaultFormat="horizontal"
         />
       </section>
 
-      {/* 2. Core Quantitative Snapshot: Compass + 6 Axes */}
-      <section
-        id="compass"
-        style={{
-          paddingTop: '36px',
-          borderTop: '1px solid var(--hair)',
-          marginBottom: '2.5rem',
-          scrollMarginTop: '92px',
-        }}
-      >
-        <h2 className="oa-serif" style={{ margin: '0 0 18px', fontSize: 'clamp(24px, 3vw, 32px)' }}>
-          {locale === 'it' ? 'Bussola e assi principali' : 'Compass and core axes'}
-        </h2>
-        <div className="oa-grid-2">
-          <CompassProjection positions={positions} doubt={doubt} topAnchors={rankedAnchors} />
-          <UncertaintyBoundary positions={positions} doubt={doubt} />
-        </div>
-      </section>
-
-      {/* 3. Full Dossier Panel */}
-      <section
-        id="dossier"
-        style={{
-          paddingTop: '36px',
-          borderTop: '1px solid var(--hair)',
-          marginBottom: '2.5rem',
-          scrollMarginTop: '92px',
-        }}
-      >
-        <h2 className="oa-serif" style={{ margin: '0 0 18px', fontSize: 'clamp(24px, 3vw, 32px)' }}>
-          {locale === 'it' ? 'Profilo completo' : 'Full profile'}
-        </h2>
-        <FullDossierPanel
-          positions={positions}
-          doubt={doubt}
-          responses={responses}
-          rankedAnchors={rankedAnchors}
-          conflictOverrides={conflictOverrides}
-          onSetConflictOverride={setConflictOverride}
-        />
-      </section>
-
-      {/* 4. Tabbed Affinities & Comparisons */}
-      <section
-        id="affinities"
-        style={{
-          paddingTop: '36px',
-          borderTop: '1px solid var(--hair)',
-          marginBottom: '2.5rem',
-          scrollMarginTop: '92px',
-        }}
-      >
-        <h2 className="oa-serif" style={{ margin: '0 0 18px', fontSize: 'clamp(24px, 3vw, 32px)' }}>
-          {locale === 'it' ? 'Affinità e confronto' : 'Affinities and compare'}
-        </h2>
-        <ExploreAffinities
-          mode={modeCfg.label}
-          positions={positions}
-          doubt={doubt}
-          rankedAnchors={rankedAnchors}
-        />
-      </section>
-
-      {/* 5. Reasoning Tree & Revisions */}
+      {/* 2. Reasoning Tree & Revisions (top of analytical hierarchy) */}
       <section
         id="reasoning-tree"
         style={{
           paddingTop: '36px',
           borderTop: '1px solid var(--hair)',
+          marginBottom: '2.5rem',
           scrollMarginTop: '92px',
         }}
       >
@@ -533,6 +470,68 @@ export default function ResultsPage() {
             )}
           </div>
         </div>
+      </section>
+
+      {/* 3. Core Quantitative Snapshot: Compass + 6 Axes */}
+      <section
+        id="compass"
+        style={{
+          paddingTop: '36px',
+          borderTop: '1px solid var(--hair)',
+          marginBottom: '2.5rem',
+          scrollMarginTop: '92px',
+        }}
+      >
+        <h2 className="oa-serif" style={{ margin: '0 0 18px', fontSize: 'clamp(24px, 3vw, 32px)' }}>
+          {locale === 'it' ? 'Bussola e assi principali' : 'Compass and core axes'}
+        </h2>
+        <div className="oa-grid-2">
+          <CompassProjection positions={positions} doubt={doubt} topAnchors={rankedAnchors} />
+          <UncertaintyBoundary positions={positions} doubt={doubt} />
+        </div>
+      </section>
+
+      {/* 4. Full Dossier Panel */}
+      <section
+        id="dossier"
+        style={{
+          paddingTop: '36px',
+          borderTop: '1px solid var(--hair)',
+          marginBottom: '2.5rem',
+          scrollMarginTop: '92px',
+        }}
+      >
+        <h2 className="oa-serif" style={{ margin: '0 0 18px', fontSize: 'clamp(24px, 3vw, 32px)' }}>
+          {locale === 'it' ? 'Profilo completo' : 'Full profile'}
+        </h2>
+        <FullDossierPanel
+          positions={positions}
+          doubt={doubt}
+          responses={responses}
+          rankedAnchors={rankedAnchors}
+          conflictOverrides={conflictOverrides}
+          onSetConflictOverride={setConflictOverride}
+        />
+      </section>
+
+      {/* 5. Tabbed Affinities & Comparisons */}
+      <section
+        id="affinities"
+        style={{
+          paddingTop: '36px',
+          borderTop: '1px solid var(--hair)',
+          scrollMarginTop: '92px',
+        }}
+      >
+        <h2 className="oa-serif" style={{ margin: '0 0 18px', fontSize: 'clamp(24px, 3vw, 32px)' }}>
+          {locale === 'it' ? 'Affinità e confronto' : 'Affinities and compare'}
+        </h2>
+        <ExploreAffinities
+          mode={modeCfg.label}
+          positions={positions}
+          doubt={doubt}
+          rankedAnchors={rankedAnchors}
+        />
       </section>
 
       {/* Bottom Full-Bleed Dark Forest Band (flush above dark footer) */}

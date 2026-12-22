@@ -1732,105 +1732,115 @@ export function ShareResultCard({
   }
 
   return (
-    <div className="oa-card" style={{ display: 'flex', flexDirection: 'column', gap: '16px', background: '#FFFFFF', border: '1px solid #DCDFD9' }}>
+    <div
+      className="oa-card"
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '18px',
+        background: '#FFFFFF',
+        border: '1px solid rgba(23, 34, 29, 0.12)',
+        borderRadius: '20px',
+        padding: 'clamp(18px, 2.8vw, 26px)',
+      }}
+    >
       <div
         style={{
           display: 'flex',
           flexWrap: 'wrap',
           justifyContent: 'space-between',
           alignItems: 'center',
-          gap: '12px',
+          gap: '14px',
         }}
       >
-        <div>
-          <h3 className="oa-serif" style={{ margin: 0, fontSize: '26px' }}>
+        <div style={{ minWidth: 0 }}>
+          <h3 className="oa-serif" style={{ margin: 0, fontSize: '22px', color: '#17221D' }}>
             {t.shareTitle}
           </h3>
-          <span className="oa-muted" style={{ fontSize: '14px', display: 'block' }}>
+          <span className="oa-muted" style={{ fontSize: '13.5px', display: 'block', marginTop: '2px' }}>
             {t.shareDesc}
-          </span>
-          <span
-            style={{
-              display: 'inline-block',
-              marginTop: '6px',
-              fontSize: '12px',
-              color: '#1D4B3B',
-              background: '#ECFDF5',
-              border: '1px solid #A7F3D0',
-              borderRadius: '8px',
-              padding: '4px 10px',
-              fontWeight: 500,
-            }}
-          >
-            {locale === 'it'
-              ? 'Come leggo le %: vicinanza media sui 6 assi da 0% (opposto) a 100% (identico), ordinati sempre dal più vicino al più lontano.'
-              : 'How to read %: 6-axis average proximity from 0% (opposite) to 100% (identical), always sorted closest first.'}
           </span>
         </div>
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
-          <button
-            type="button"
-            className="oa-btn"
-            onClick={() => setFormat('horizontal')}
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center' }}>
+          <div
+            role="tablist"
+            aria-label={locale === 'it' ? 'Formato poster' : 'Poster format'}
             style={{
-              padding: '7px 14px',
-              fontSize: '12.5px',
-              background: format === 'horizontal' ? '#1D4B3B' : 'transparent',
-              color: format === 'horizontal' ? '#FFFFFF' : '#1F2937',
-              borderColor: format === 'horizontal' ? '#1D4B3B' : 'var(--hair-strong)',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '2px',
+              padding: '4px',
+              borderRadius: '999px',
+              background: '#EEF1EC',
+              border: '1px solid rgba(23, 34, 29, 0.08)',
             }}
           >
-            {locale === 'it' ? 'Poster Orizzontale (1600×1280)' : 'Horizontal Poster (1600×1280)'}
-          </button>
-          <button
-            type="button"
-            className="oa-btn"
-            onClick={() => setFormat('vertical')}
-            style={{
-              padding: '7px 14px',
-              fontSize: '12.5px',
-              background: format === 'vertical' ? '#1D4B3B' : 'transparent',
-              color: format === 'vertical' ? '#FFFFFF' : '#1F2937',
-              borderColor: format === 'vertical' ? '#1D4B3B' : 'var(--hair-strong)',
-            }}
-          >
-            {locale === 'it' ? 'Poster Verticale (1080×1980)' : 'Vertical Poster (1080×1980)'}
-          </button>
-          <button
-            type="button"
-            className="oa-btn"
-            onClick={() => setFormat('compact')}
-            style={{
-              padding: '7px 14px',
-              fontSize: '12.5px',
-              background: format === 'compact' ? '#1D4B3B' : 'transparent',
-              color: format === 'compact' ? '#FFFFFF' : '#1F2937',
-              borderColor: format === 'compact' ? '#1D4B3B' : 'var(--hair-strong)',
-            }}
-          >
-            {locale === 'it' ? 'Poster Compatto (900×1350)' : 'Compact Card (900×1350)'}
-          </button>
+            {(
+              [
+                ['horizontal', locale === 'it' ? 'Orizzontale' : 'Horizontal'],
+                ['vertical', locale === 'it' ? 'Verticale' : 'Vertical'],
+                ['compact', locale === 'it' ? 'Compatto' : 'Compact'],
+              ] as const
+            ).map(([key, label]) => {
+              const active = format === key;
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setFormat(key)}
+                  style={{
+                    border: 'none',
+                    borderRadius: '999px',
+                    padding: '6px 14px',
+                    fontSize: '12.5px',
+                    fontWeight: active ? 700 : 500,
+                    background: active ? '#FFFFFF' : 'transparent',
+                    color: active ? '#17221D' : '#5A625C',
+                    boxShadow: active ? '0 1px 3px rgba(23, 34, 29, 0.12)' : 'none',
+                    cursor: 'pointer',
+                    transition: 'background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease',
+                  }}
+                >
+                  {label}
+                </button>
+              );
+            })}
+          </div>
+
           <button
             type="button"
             className="oa-btn oa-btn-primary"
             disabled={!ready}
             onClick={handleDownloadPng}
+            style={{ padding: '8px 18px', fontSize: '13px', fontWeight: 600 }}
           >
             {t.exportPng}
           </button>
         </div>
       </div>
 
-      <div style={{ display: 'flex', justifyContent: 'center' }}>
+      <div
+        style={{
+          background: '#EEF1EC',
+          borderRadius: '16px',
+          padding: 'clamp(14px, 2.5vw, 24px)',
+          border: '1px solid rgba(23, 34, 29, 0.08)',
+          display: 'flex',
+          justifyContent: 'center',
+        }}
+      >
         <canvas
           ref={canvasRef}
           style={{
             width: '100%',
-            maxWidth: format === 'compact' ? '480px' : format === 'vertical' ? '640px' : '100%',
+            maxWidth: format === 'compact' ? '440px' : format === 'vertical' ? '560px' : '100%',
             height: 'auto',
-            borderRadius: '14px',
-            boxShadow: '0 20px 44px rgba(47, 50, 47, 0.16)',
+            borderRadius: '12px',
+            boxShadow: '0 14px 36px rgba(23, 34, 29, 0.14)',
+            display: 'block',
           }}
         />
       </div>
