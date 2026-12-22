@@ -133,6 +133,11 @@ export function ExploreAffinities({
           <h3 className="oa-serif" style={{ margin: '2px 0 0', fontSize: '26px' }}>
             {isIt ? 'Esplora Affinità' : 'Explore Affinities'}
           </h3>
+          <p className="oa-muted" style={{ margin: '4px 0 0', fontSize: '0.82rem' }}>
+            {isIt
+              ? 'Scala 0–100%: vicinanza media sui 6 assi (100% = identico, 50% = metà strada, 0% = opposto), ordinata sempre in modo decrescente.'
+              : '0–100% scale: 6-axis average proximity (100% = identical, 50% = halfway, 0% = opposite), always sorted highest first.'}
+          </p>
         </div>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>

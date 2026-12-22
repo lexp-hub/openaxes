@@ -132,6 +132,54 @@ export function computeAnchorDistance(
   return Math.sqrt(squaredSum) * (1 + dBar / 100);
 }
 
+/**
+ * Computes an intuitive, linear-normalized 0–100% proximity score between the
+ * respondent's 6-axis vector and a target vector in [-100, +100]^6:
+ *   - 0 avg point gap   -> 100% (identical)
+ *   - 20 avg point gap  ->  90% (very close)
+ *   - 100 avg point gap ->  50% (halfway / neutral vs pole)
+ *   - 200 avg point gap ->   0% (exact opposite on every axis)
+ *
+ * A gentle certainty factor (`1 - 0.15 * doubt/100`) slightly tempers scores
+ * when remaining epistemic doubt is high without collapsing genuine matches.
+ */
+export function computeSimilarityPct(
+  positions: Float64Array,
+  doubt: Float64Array,
+  targetVector: Partial<Record<(typeof CORE_AXES_ORDER)[number], number>>,
+  axisWeights?: Float64Array
+): number {
+  const entries = Object.entries(targetVector) as [
+    (typeof CORE_AXES_ORDER)[number],
+    number,
+  ][];
+  if (entries.length === 0) return 0;
+
+  let weightSum = 0;
+  for (const [axis] of entries) {
+    const idx = AXIS_INDEX_MAP[axis];
+    if (idx === undefined) continue;
+    weightSum += axisWeights ? Math.max(0, axisWeights[idx] ?? 0) : 1;
+  }
+  if (weightSum === 0) return 0;
+
+  let squaredSum = 0;
+  let weightedDoubt = 0;
+  for (const [axis, targetVal] of entries) {
+    const idx = AXIS_INDEX_MAP[axis];
+    if (idx === undefined) continue;
+    const w = (axisWeights ? Math.max(0, axisWeights[idx] ?? 0) : 1) / weightSum;
+    const diff = (positions[idx] ?? 0) - targetVal;
+    squaredSum += w * diff * diff;
+    weightedDoubt += w * (doubt[idx] ?? 100);
+  }
+
+  const rms = Math.sqrt(squaredSum);
+  const rawSim = clamp(100 * (1 - rms / 200), 0, 100);
+  const certainty = 1 - 0.15 * clamp(weightedDoubt / 100, 0, 1);
+  return clamp(rawSim * certainty, 0, 100);
+}
+
 export function rankTheoreticalAnchors(
   positions: Float64Array,
   doubt: Float64Array,
@@ -142,10 +190,11 @@ export function rankTheoreticalAnchors(
     .map((anchor) => {
       const distance = computeAnchorDistance(positions, doubt, anchor, axisWeights);
       const withinThreshold = distance <= anchor.euclidean_threshold;
-      const confidenceScore = clamp(
-        100 * Math.exp(-distance / 65),
-        0,
-        100
+      const confidenceScore = computeSimilarityPct(
+        positions,
+        doubt,
+        anchor.target_vector,
+        axisWeights
       );
       return {
         anchor,
@@ -178,7 +227,7 @@ export function computeVectorMatchPct(
 
   const dBar = computeAggregateMeanDoubt(doubt);
   const distance = Math.sqrt(squaredSum) * (1 + dBar / 100);
-  const fitPct = clamp(100 * Math.exp(-distance / 65), 0, 100);
+  const fitPct = computeSimilarityPct(positions, doubt, targetVector);
   return { distance, fitPct };
 }
 

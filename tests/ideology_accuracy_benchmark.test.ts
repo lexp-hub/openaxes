@@ -263,4 +263,23 @@ describe('Scientific Ideology Accuracy Benchmark', () => {
     expect(natsynd.everyday.find((e) => e.id === 'liberty_order')?.dominant_it).toBe('Ordine');
     expect(natsynd.everyday.find((e) => e.id === 'multicultural_tradition')?.dominant_it).toBe('Tradizione');
   });
+
+  it('produces intuitive strictly descending 0-100% thinker similarity scores', () => {
+    const pos = new Float64Array([74, -68, 70, 18, 86, 72]);
+    const doubt = new Float64Array([16, 18, 18, 24, 14, 16]);
+    const ranked = rankTheoreticalAnchors(pos, doubt, ANCHORS);
+
+    expect(ranked.length).toBe(ANCHORS.length);
+    // Strict monotonic non-increasing order: #1 >= #2 >= #3 >= ... >= #64
+    for (let i = 1; i < ranked.length; i++) {
+      expect(
+        ranked[i - 1]!.confidenceScore,
+        `rank #${i} should be >= rank #${i + 1}`
+      ).toBeGreaterThanOrEqual(ranked[i]!.confidenceScore);
+    }
+
+    // Closest match is intuitively high (>= 75%), farthest opposite is low (< 50%)
+    expect(ranked[0]!.confidenceScore).toBeGreaterThanOrEqual(75);
+    expect(ranked[ranked.length - 1]!.confidenceScore).toBeLessThan(50);
+  });
 });

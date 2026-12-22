@@ -390,10 +390,26 @@ export function ShareResultCard({
     const dimMovs = computeDimensionalMovements(positions, doubt, MOVEMENTS);
     const cabinet = buildIdealCabinet(positions, doubt, ANCHORS);
     const opposites = computeFarthestOpposites(positions, doubt, ANCHORS, SYSTEMS);
-    const top3ModernCountries = SYSTEMS.filter((s) => (s.era ?? 'modern') === 'modern')
+    const rankedModernOverall = SYSTEMS.filter((s) => (s.era ?? 'modern') === 'modern')
       .map((item) => ({ item, ...computeVectorMatchPct(positions, doubt, item.vector) }))
-      .sort((a, b) => a.distance - b.distance)
-      .slice(0, 3);
+      .sort((a, b) => a.distance - b.distance);
+    const top3ModernCountries = rankedModernOverall.slice(0, 3);
+    const topModernOverall = rankedModernOverall[0];
+    const topHistOverall = SYSTEMS.filter((s) => s.era === 'historical')
+      .map((item) => ({ item, ...computeVectorMatchPct(positions, doubt, item.vector) }))
+      .sort((a, b) => a.distance - b.distance)[0];
+    const topMovOverall = MOVEMENTS
+      .map((item) => ({ item, ...computeVectorMatchPct(positions, doubt, item.vector) }))
+      .sort((a, b) => a.distance - b.distance)[0];
+    const roleTag = (role: string) => {
+      if (role === 'politically') return isIt ? 'SOLO POLITICA' : 'POLITICAL FIT';
+      if (role === 'economically') return isIt ? 'SOLO ECONOMIA' : 'ECONOMIC FIT';
+      if (role === 'socially') return isIt ? 'SOLO SOCIETÀ' : 'SOCIAL FIT';
+      return isIt ? 'GLOBALE · 6 ASSI' : 'OVERALL · 6 AXES';
+    };
+    const scaleNote = isIt
+      ? '% = vicinanza media sui 6 assi (100% identico · 0% opposto)'
+      : '% = 6-axis average proximity (100% identical · 0% opposite)';
 
     const axisPalette = ['#2563EB', '#DC2626', '#059669', '#7C3AED', '#D97706', '#0D9488'];
     const combinedAxes = [
@@ -619,10 +635,10 @@ export function ShareResultCard({
       const qw = (colW - 10) / 2;
       const qh = 58;
       const quickItems = [
-        { id: dimStates.modern[0]?.item.id, lbl: isIt ? 'STATO MODERNO' : 'MODERN STATE', name: dimStates.modern[0] ? (isIt ? dimStates.modern[0].item.name_it : dimStates.modern[0].item.name_en) : '—', pct: dimStates.modern[0]?.fitPct ?? 0, colors: dimStates.modern[0]?.item.flag_colors },
-        { id: dimStates.historical[0]?.item.id, lbl: isIt ? 'STATO STORICO' : 'HISTORICAL STATE', name: dimStates.historical[0] ? (isIt ? dimStates.historical[0].item.name_it : dimStates.historical[0].item.name_en) : '—', pct: dimStates.historical[0]?.fitPct ?? 0, colors: dimStates.historical[0]?.item.flag_colors },
+        { id: topModernOverall?.item.id, lbl: isIt ? 'STATO MODERNO (6 ASSI)' : 'MODERN STATE (6 AXES)', name: topModernOverall ? (isIt ? topModernOverall.item.name_it : topModernOverall.item.name_en) : '—', pct: topModernOverall?.fitPct ?? 0, colors: topModernOverall?.item.flag_colors },
+        { id: topHistOverall?.item.id, lbl: isIt ? 'STATO STORICO (6 ASSI)' : 'HISTORICAL STATE (6 AXES)', name: topHistOverall ? (isIt ? topHistOverall.item.name_it : topHistOverall.item.name_en) : '—', pct: topHistOverall?.fitPct ?? 0, colors: topHistOverall?.item.flag_colors },
         { id: undefined, lbl: isIt ? 'FORMA DI GOVERNO' : 'GOVERNMENT', name: topGov ? (isIt ? topGov.government.name_it : topGov.government.name_en) : '—', pct: topGov?.fitPct ?? 0, colors: [bannerHex, '#F3F4F6'] },
-        { id: dimMovs[0]?.item.id, lbl: isIt ? 'MOVIMENTO' : 'MOVEMENT', name: dimMovs[0] ? (isIt ? dimMovs[0].item.name_it : dimMovs[0].item.name_en) : '—', pct: dimMovs[0]?.fitPct ?? 0, colors: dimMovs[0]?.item.flag_colors },
+        { id: topMovOverall?.item.id, lbl: isIt ? 'MOVIMENTO (6 ASSI)' : 'MOVEMENT (6 AXES)', name: topMovOverall ? (isIt ? topMovOverall.item.name_it : topMovOverall.item.name_en) : '—', pct: topMovOverall?.fitPct ?? 0, colors: topMovOverall?.item.flag_colors },
       ];
       quickItems.forEach((qi, i) => {
         const qx = c1 + (i % 2) * (qw + 10);
@@ -642,22 +658,22 @@ export function ShareResultCard({
         ctx.fillText(trunc(qi.name, 22), qx + 48, qyy + 42);
       });
 
-      // Leaders
+      // Closest Thinkers (#2–#6, same 6-axis scale as Hero #1 — strictly descending!)
       const ldy = qy + 138;
       drawWhiteCard(ctx, c1, ldy, colW, 284);
-      drawSectionHeader(ctx, isIt ? 'PENSATORI & LEADER' : 'LEADERS & THINKERS', c1 + 16, ldy + 22);
-      leaders.slice(0, 5).forEach((ld, i) => {
+      drawSectionHeader(ctx, isIt ? 'ALTRI PENSATORI PIÙ AFFINI (6 ASSI)' : 'CLOSEST THINKERS (ALL 6 AXES)', c1 + 16, ldy + 22);
+      rankedAnchors.slice(1, 6).forEach((m, i) => {
         const ry = ldy + 38 + i * 48;
-        drawPortraitCover(ctx, portraitMap.get(ld.anchor.anchor_id) ?? null, c1 + 16, ry, 36, 36, 18);
+        drawPortraitCover(ctx, portraitMap.get(m.anchor.anchor_id) ?? null, c1 + 16, ry, 36, 36, 18);
         ctx.fillStyle = '#6B7280';
         ctx.font = `700 8.5px ${SOFT_SANS}`;
-        ctx.fillText(ld.role.toUpperCase(), c1 + 62, ry + 13);
+        ctx.fillText(trunc(`#${i + 2} · ${m.anchor.school_of_thought.toUpperCase()}`, 34), c1 + 62, ry + 13);
         ctx.fillStyle = '#111827';
         ctx.font = `700 13.5px ${SOFT_SANS}`;
-        ctx.fillText(trunc(ld.anchor.thinker_name, 28), c1 + 62, ry + 30);
+        ctx.fillText(trunc(m.anchor.thinker_name, 28), c1 + 62, ry + 30);
         ctx.textAlign = 'right';
         ctx.font = `700 14px ${SOFT_SANS}`;
-        ctx.fillText(`${Math.round(ld.confidenceScore)}%`, c1 + colW - 18, ry + 24);
+        ctx.fillText(`${Math.round(m.confidenceScore)}%`, c1 + colW - 18, ry + 24);
         ctx.textAlign = 'left';
         if (i < 4) {
           ctx.fillStyle = '#ECEEEB';
@@ -668,13 +684,13 @@ export function ShareResultCard({
       // Movements
       const movY = ldy + 296;
       drawWhiteCard(ctx, c1, movY, colW, 190);
-      drawSectionHeader(ctx, isIt ? 'MOVIMENTI' : 'MOVEMENTS', c1 + 16, movY + 22);
+      drawSectionHeader(ctx, isIt ? 'MOVIMENTI PER AREA' : 'MOVEMENTS BY AREA', c1 + 16, movY + 22);
       dimMovs.slice(0, 3).forEach((dm, i) => {
         const ry = movY + 40 + i * 48;
         drawMiniFlagCanvas(ctx, dm.item.id, dm.item.flag_colors, c1 + 16, ry + 4, 30, 20);
         ctx.fillStyle = '#6B7280';
         ctx.font = `700 8.5px ${SOFT_SANS}`;
-        ctx.fillText(dm.role.toUpperCase(), c1 + 56, ry + 11);
+        ctx.fillText(roleTag(dm.role), c1 + 56, ry + 11);
         ctx.fillStyle = '#111827';
         ctx.font = `700 12.5px ${SOFT_SANS}`;
         ctx.fillText(trunc(isIt ? dm.item.name_it : dm.item.name_en, 36), c1 + 56, ry + 28);
@@ -790,13 +806,13 @@ export function ShareResultCard({
 
       // COL 3
       drawWhiteCard(ctx, c3, topY, colW, 158);
-      drawSectionHeader(ctx, isIt ? 'STATI MODERNI' : 'MODERN STATES', c3 + 16, topY + 22);
+      drawSectionHeader(ctx, isIt ? 'STATI MODERNI PER AREA' : 'MODERN STATES BY AREA', c3 + 16, topY + 22);
       dimStates.modern.slice(0, 3).forEach((dm, i) => {
         const ry = topY + 36 + i * 39;
         drawMiniFlagCanvas(ctx, dm.item.id, dm.item.flag_colors, c3 + 16, ry + 4, 28, 18);
         ctx.fillStyle = '#6B7280';
         ctx.font = `700 8px ${SOFT_SANS}`;
-        ctx.fillText(dm.role.toUpperCase(), c3 + 54, ry + 10);
+        ctx.fillText(roleTag(dm.role), c3 + 54, ry + 10);
         ctx.fillStyle = '#111827';
         ctx.font = `700 12.5px ${SOFT_SANS}`;
         ctx.fillText(trunc(isIt ? dm.item.name_it : dm.item.name_en, 28), c3 + 54, ry + 26);
@@ -808,13 +824,13 @@ export function ShareResultCard({
 
       const histY = topY + 170;
       drawWhiteCard(ctx, c3, histY, colW, 158);
-      drawSectionHeader(ctx, isIt ? 'STATI STORICI' : 'HISTORICAL STATES', c3 + 16, histY + 22);
+      drawSectionHeader(ctx, isIt ? 'STATI STORICI PER AREA' : 'HISTORICAL STATES BY AREA', c3 + 16, histY + 22);
       dimStates.historical.slice(0, 3).forEach((dm, i) => {
         const ry = histY + 36 + i * 39;
         drawMiniFlagCanvas(ctx, dm.item.id, dm.item.flag_colors, c3 + 16, ry + 4, 28, 18);
         ctx.fillStyle = '#6B7280';
         ctx.font = `700 8px ${SOFT_SANS}`;
-        ctx.fillText(dm.role.toUpperCase(), c3 + 54, ry + 10);
+        ctx.fillText(roleTag(dm.role), c3 + 54, ry + 10);
         ctx.fillStyle = '#111827';
         ctx.font = `700 12.5px ${SOFT_SANS}`;
         ctx.fillText(trunc(isIt ? dm.item.name_it : dm.item.name_en, 28), c3 + 54, ry + 26);
@@ -869,9 +885,12 @@ export function ShareResultCard({
       ctx.font = `700 13px ${SOFT_SANS}`;
       ctx.textAlign = 'left';
       ctx.fillText('lexp-hub.github.io/openaxes ↗', 36, H - 18);
+      ctx.textAlign = 'center';
+      ctx.font = `600 11px ${SOFT_SANS}`;
+      ctx.fillText(scaleNote, W / 2, H - 18);
       ctx.textAlign = 'right';
       ctx.font = `600 11px ${SOFT_SANS}`;
-      ctx.fillText('OPENAXES · OPEN SOURCE UNIVERSAL DIAGNOSTIC', W - 36, H - 18);
+      ctx.fillText('OPENAXES · OPEN SOURCE', W - 36, H - 18);
 
       setReady(true);
     };
@@ -918,10 +937,10 @@ export function ShareResultCard({
       const qw = (rw - 10) / 2;
       const qh = 83;
       const quickItems = [
-        { id: dimStates.modern[0]?.item.id, lbl: isIt ? 'STATO MODERNO' : 'MODERN STATE', name: dimStates.modern[0] ? (isIt ? dimStates.modern[0].item.name_it : dimStates.modern[0].item.name_en) : '—', pct: dimStates.modern[0]?.fitPct ?? 0, colors: dimStates.modern[0]?.item.flag_colors },
-        { id: dimStates.historical[0]?.item.id, lbl: isIt ? 'STATO STORICO' : 'HISTORICAL STATE', name: dimStates.historical[0] ? (isIt ? dimStates.historical[0].item.name_it : dimStates.historical[0].item.name_en) : '—', pct: dimStates.historical[0]?.fitPct ?? 0, colors: dimStates.historical[0]?.item.flag_colors },
+        { id: topModernOverall?.item.id, lbl: isIt ? 'STATO MODERNO (6 ASSI)' : 'MODERN STATE (6 AXES)', name: topModernOverall ? (isIt ? topModernOverall.item.name_it : topModernOverall.item.name_en) : '—', pct: topModernOverall?.fitPct ?? 0, colors: topModernOverall?.item.flag_colors },
+        { id: topHistOverall?.item.id, lbl: isIt ? 'STATO STORICO (6 ASSI)' : 'HISTORICAL STATE (6 AXES)', name: topHistOverall ? (isIt ? topHistOverall.item.name_it : topHistOverall.item.name_en) : '—', pct: topHistOverall?.fitPct ?? 0, colors: topHistOverall?.item.flag_colors },
         { id: undefined, lbl: isIt ? 'GOVERNO IDEALE' : 'GOVERNMENT', name: topGov ? (isIt ? topGov.government.name_it : topGov.government.name_en) : '—', pct: topGov?.fitPct ?? 0, colors: [bannerHex, '#E5E7EB'] },
-        { id: dimMovs[0]?.item.id, lbl: isIt ? 'MOVIMENTO' : 'MOVEMENT', name: dimMovs[0] ? (isIt ? dimMovs[0].item.name_it : dimMovs[0].item.name_en) : '—', pct: dimMovs[0]?.fitPct ?? 0, colors: dimMovs[0]?.item.flag_colors },
+        { id: topMovOverall?.item.id, lbl: isIt ? 'MOVIMENTO (6 ASSI)' : 'MOVEMENT (6 AXES)', name: topMovOverall ? (isIt ? topMovOverall.item.name_it : topMovOverall.item.name_en) : '—', pct: topMovOverall?.fitPct ?? 0, colors: topMovOverall?.item.flag_colors },
       ];
       quickItems.forEach((qi, i) => {
         const qx = rx + (i % 2) * (qw + 10);
@@ -952,33 +971,33 @@ export function ShareResultCard({
       // ROW 3: 12 Core Values full-width 3×4 grid (y=740..988)
       drawValueTiles(m, 740, fullW, 240, 3, 12);
 
-      // ROW 4: 5 Leaders (left) + Modern & Historical States (right) (y=996..1310)
+      // ROW 4: Closest Thinkers #2–#6 (left) + Modern & Historical States (right) (y=996..1310)
       const r4y = 996;
       drawWhiteCard(ctx, m, r4y, lw, 310);
-      drawSectionHeader(ctx, isIt ? 'PENSATORI & LEADER' : 'LEADERS & THINKERS', m + 16, r4y + 22);
-      leaders.slice(0, 5).forEach((ld, i) => {
+      drawSectionHeader(ctx, isIt ? 'ALTRI PENSATORI PIÙ AFFINI (6 ASSI)' : 'CLOSEST THINKERS (ALL 6 AXES)', m + 16, r4y + 22);
+      rankedAnchors.slice(1, 6).forEach((an, i) => {
         const ry = r4y + 42 + i * 52;
-        drawPortraitCover(ctx, portraitMap.get(ld.anchor.anchor_id) ?? null, m + 16, ry, 40, 40, 20);
+        drawPortraitCover(ctx, portraitMap.get(an.anchor.anchor_id) ?? null, m + 16, ry, 40, 40, 20);
         ctx.fillStyle = '#6B7280';
         ctx.font = `700 9px ${SOFT_SANS}`;
-        ctx.fillText(ld.role.toUpperCase(), m + 66, ry + 14);
+        ctx.fillText(trunc(`#${i + 2} · ${an.anchor.school_of_thought.toUpperCase()}`, 38), m + 66, ry + 14);
         ctx.fillStyle = '#111827';
         ctx.font = `700 14.5px ${SOFT_SANS}`;
-        ctx.fillText(trunc(ld.anchor.thinker_name, 30), m + 66, ry + 32);
+        ctx.fillText(trunc(an.anchor.thinker_name, 30), m + 66, ry + 32);
         ctx.textAlign = 'right';
         ctx.font = `700 15px ${SOFT_SANS}`;
-        ctx.fillText(`${Math.round(ld.confidenceScore)}%`, m + lw - 18, ry + 26);
+        ctx.fillText(`${Math.round(an.confidenceScore)}%`, m + lw - 18, ry + 26);
         ctx.textAlign = 'left';
       });
 
       drawWhiteCard(ctx, rx, r4y, rw, 150);
-      drawSectionHeader(ctx, isIt ? 'STATI MODERNI' : 'MODERN STATES', rx + 16, r4y + 20);
+      drawSectionHeader(ctx, isIt ? 'STATI MODERNI PER AREA' : 'MODERN STATES BY AREA', rx + 16, r4y + 20);
       dimStates.modern.slice(0, 3).forEach((dm, i) => {
         const ry = r4y + 34 + i * 37;
         drawMiniFlagCanvas(ctx, dm.item.id, dm.item.flag_colors, rx + 16, ry + 3, 28, 18);
         ctx.fillStyle = '#6B7280';
         ctx.font = `700 8px ${SOFT_SANS}`;
-        ctx.fillText(dm.role.toUpperCase(), rx + 54, ry + 9);
+        ctx.fillText(roleTag(dm.role), rx + 54, ry + 9);
         ctx.fillStyle = '#111827';
         ctx.font = `700 12.5px ${SOFT_SANS}`;
         ctx.fillText(trunc(isIt ? dm.item.name_it : dm.item.name_en, 28), rx + 54, ry + 24);
@@ -988,13 +1007,13 @@ export function ShareResultCard({
       });
 
       drawWhiteCard(ctx, rx, r4y + 160, rw, 150);
-      drawSectionHeader(ctx, isIt ? 'STATI STORICI' : 'HISTORICAL STATES', rx + 16, r4y + 180);
+      drawSectionHeader(ctx, isIt ? 'STATI STORICI PER AREA' : 'HISTORICAL STATES BY AREA', rx + 16, r4y + 180);
       dimStates.historical.slice(0, 3).forEach((dm, i) => {
         const ry = r4y + 194 + i * 37;
         drawMiniFlagCanvas(ctx, dm.item.id, dm.item.flag_colors, rx + 16, ry + 3, 28, 18);
         ctx.fillStyle = '#6B7280';
         ctx.font = `700 8px ${SOFT_SANS}`;
-        ctx.fillText(dm.role.toUpperCase(), rx + 54, ry + 9);
+        ctx.fillText(roleTag(dm.role), rx + 54, ry + 9);
         ctx.fillStyle = '#111827';
         ctx.font = `700 12.5px ${SOFT_SANS}`;
         ctx.fillText(trunc(isIt ? dm.item.name_it : dm.item.name_en, 28), rx + 54, ry + 24);
@@ -1037,13 +1056,13 @@ export function ShareResultCard({
       });
 
       drawWhiteCard(ctx, rx, r5y, rw, 150);
-      drawSectionHeader(ctx, isIt ? 'MOVIMENTI' : 'MOVEMENTS', rx + 16, r5y + 20);
+      drawSectionHeader(ctx, isIt ? 'MOVIMENTI PER AREA' : 'MOVEMENTS BY AREA', rx + 16, r5y + 20);
       dimMovs.slice(0, 3).forEach((dm, i) => {
         const ry = r5y + 34 + i * 37;
         drawMiniFlagCanvas(ctx, dm.item.id, dm.item.flag_colors, rx + 16, ry + 3, 28, 18);
         ctx.fillStyle = '#6B7280';
         ctx.font = `700 8px ${SOFT_SANS}`;
-        ctx.fillText(dm.role.toUpperCase(), rx + 54, ry + 9);
+        ctx.fillText(roleTag(dm.role), rx + 54, ry + 9);
         ctx.fillStyle = '#111827';
         ctx.font = `700 12px ${SOFT_SANS}`;
         ctx.fillText(trunc(isIt ? dm.item.name_it : dm.item.name_en, 34), rx + 54, ry + 24);
@@ -1124,9 +1143,12 @@ export function ShareResultCard({
       ctx.font = `700 13px ${SOFT_SANS}`;
       ctx.textAlign = 'left';
       ctx.fillText('lexp-hub.github.io/openaxes ↗', 36, H - 20);
+      ctx.textAlign = 'center';
+      ctx.font = `600 10.5px ${SOFT_SANS}`;
+      ctx.fillText(scaleNote, W / 2, H - 20);
       ctx.textAlign = 'right';
       ctx.font = `600 11px ${SOFT_SANS}`;
-      ctx.fillText('OPENAXES · OPEN SOURCE UNIVERSAL DIAGNOSTIC', W - 36, H - 20);
+      ctx.fillText('OPENAXES · OPEN SOURCE', W - 36, H - 20);
 
       setReady(true);
     };
@@ -1590,12 +1612,15 @@ export function ShareResultCard({
 
       // Footer (y=1234..1326) with real scannable QR code
       ctx.fillStyle = '#C5CCD4';
-      ctx.font = `600 13px ${SOFT_SANS}`;
+      ctx.font = `600 12.5px ${SOFT_SANS}`;
       ctx.textAlign = 'left';
-      ctx.fillText(isIt ? 'SCOPRI IL TUO PROFILO' : 'DISCOVER YOUR PROFILE', 46, 1274);
+      ctx.fillText(isIt ? 'SCOPRI IL TUO PROFILO' : 'DISCOVER YOUR PROFILE', 46, 1266);
       ctx.fillStyle = '#FFFFFF';
       ctx.font = `700 16px ${SOFT_SANS}`;
-      ctx.fillText('LEXP-HUB.GITHUB.IO/OPENAXES ↗', 46, 1300);
+      ctx.fillText('LEXP-HUB.GITHUB.IO/OPENAXES ↗', 46, 1292);
+      ctx.fillStyle = '#AAB2BC';
+      ctx.font = `500 11.5px ${SOFT_SANS}`;
+      ctx.fillText(scaleNote, 46, 1316);
 
       const qrBoxSize = 86;
       const qrX = W - 46 - qrBoxSize;
@@ -1627,7 +1652,7 @@ export function ShareResultCard({
     const ids = Array.from(
       new Set([
         top.anchor.anchor_id,
-        ...rankedAnchors.slice(1, 4).map((m) => m.anchor.anchor_id),
+        ...rankedAnchors.slice(1, 6).map((m) => m.anchor.anchor_id),
         ...leaders.map((l) => l.anchor.anchor_id),
         ...cabinet.map((c) => c.anchor.anchor_id),
         ...(opposites.anchor ? [opposites.anchor.anchor.anchor_id] : []),
@@ -1721,8 +1746,25 @@ export function ShareResultCard({
           <h3 className="oa-serif" style={{ margin: 0, fontSize: '26px' }}>
             {t.shareTitle}
           </h3>
-          <span className="oa-muted" style={{ fontSize: '14px' }}>
+          <span className="oa-muted" style={{ fontSize: '14px', display: 'block' }}>
             {t.shareDesc}
+          </span>
+          <span
+            style={{
+              display: 'inline-block',
+              marginTop: '6px',
+              fontSize: '12px',
+              color: '#1D4B3B',
+              background: '#ECFDF5',
+              border: '1px solid #A7F3D0',
+              borderRadius: '8px',
+              padding: '4px 10px',
+              fontWeight: 500,
+            }}
+          >
+            {locale === 'it'
+              ? 'Come leggo le %: vicinanza media sui 6 assi da 0% (opposto) a 100% (identico), ordinati sempre dal più vicino al più lontano.'
+              : 'How to read %: 6-axis average proximity from 0% (opposite) to 100% (identical), always sorted closest first.'}
           </span>
         </div>
 

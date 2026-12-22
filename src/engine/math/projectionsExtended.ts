@@ -28,6 +28,7 @@ import {
 } from '../dag/types';
 import {
   computeAnchorDistance,
+  computeSimilarityPct,
   computeVectorMatchPct,
 } from './projection';
 import { AXIS_INDEX_MAP, clamp } from './vector';
@@ -285,7 +286,7 @@ function computeWeightedVectorMatch(
   }
 
   const distance = Math.sqrt(squaredSum) * (1 + weightedDoubt / 200);
-  const fitPct = clamp(100 * Math.exp(-distance / 68), 0, 100);
+  const fitPct = computeSimilarityPct(positions, doubt, targetVector, weights);
   return { distance, fitPct };
 }
 
@@ -425,7 +426,12 @@ export function buildIdealCabinet(
     const ranked = anchors
       .map((anchor) => {
         const distance = computeAnchorDistance(positions, doubt, anchor, wVec);
-        const confidenceScore = clamp(100 * Math.exp(-distance / 65), 0, 100);
+        const confidenceScore = computeSimilarityPct(
+          positions,
+          doubt,
+          anchor.target_vector,
+          wVec
+        );
         return { anchor, distance, confidenceScore };
       })
       .sort((a, b) => a.distance - b.distance);
@@ -532,7 +538,11 @@ export function computeDimensionalLeaders(
   const overallRanked = anchors
     .map((anchor) => {
       const distance = computeAnchorDistance(positions, doubt, anchor);
-      return { anchor, distance, confidenceScore: clamp(100 * Math.exp(-distance / 65), 0, 100) };
+      return {
+        anchor,
+        distance,
+        confidenceScore: computeSimilarityPct(positions, doubt, anchor.target_vector),
+      };
     })
     .sort((a, b) => a.distance - b.distance);
 
@@ -763,7 +773,7 @@ export function computeFarthestOpposites(
   const rankedAnchors = anchors
     .map((anchor) => {
       const distance = computeAnchorDistance(positions, doubt, anchor);
-      const confidenceScore = clamp(100 * Math.exp(-distance / 65), 0, 100);
+      const confidenceScore = computeSimilarityPct(positions, doubt, anchor.target_vector);
       return {
         anchor,
         distance,

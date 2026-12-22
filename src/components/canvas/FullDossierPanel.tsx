@@ -348,23 +348,38 @@ export function FullDossierPanel({
             <h3 className="oa-serif" style={{ margin: '2px 0 0', fontSize: '24px', color: '#111827' }}>
               {isIt ? '5 Pensatori per Ruolo' : '5 Thinkers by Role'}
             </h3>
+            <p className="oa-muted" style={{ margin: '4px 0 0', fontSize: '0.8rem', lineHeight: 1.4 }}>
+              {isIt
+                ? 'Le righe "Solo Politica / Economia / Società" misurano solo quella singola area: per questo la % può essere diversa dalla media globale sui 6 assi.'
+                : '"Political / Economic / Social only" rows score that single area alone, so their % can differ from the overall 6-axis average.'}
+            </p>
           </div>
-          {leaders.map((ld, idx) => (
-            <div key={`${ld.role}-${ld.anchor.anchor_id}-${idx}`} style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '7px 10px', borderRadius: '10px', background: '#F6F7F5' }}>
-              <img
-                src={`${BASE_PATH}/portraits/${ld.anchor.anchor_id}.jpg`}
-                alt={ld.anchor.thinker_name}
-                width={38}
-                height={38}
-                style={{ width: '38px', height: '38px', borderRadius: '999px', objectFit: 'cover', objectPosition: 'top center', flexShrink: 0 }}
-              />
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <div className="oa-mono" style={{ fontSize: '0.64rem', color: '#6B7280' }}>{ld.role.toUpperCase()}</div>
-                <strong style={{ fontSize: '0.9rem', color: '#111827' }}>{ld.anchor.thinker_name}</strong>
+          {leaders.map((ld, idx) => {
+            const roleLabel =
+              ld.role === 'overall'
+                ? (isIt ? 'GLOBALE · 6 ASSI' : 'OVERALL · 6 AXES')
+                : ld.role === 'politically'
+                ? (isIt ? 'SOLO POLITICA' : 'POLITICAL ONLY')
+                : ld.role === 'economically'
+                ? (isIt ? 'SOLO ECONOMIA' : 'ECONOMIC ONLY')
+                : (isIt ? 'SOLO SOCIETÀ' : 'SOCIAL ONLY');
+            return (
+              <div key={`${ld.role}-${ld.anchor.anchor_id}-${idx}`} style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '7px 10px', borderRadius: '10px', background: '#F6F7F5' }}>
+                <img
+                  src={`${BASE_PATH}/portraits/${ld.anchor.anchor_id}.jpg`}
+                  alt={ld.anchor.thinker_name}
+                  width={38}
+                  height={38}
+                  style={{ width: '38px', height: '38px', borderRadius: '999px', objectFit: 'cover', objectPosition: 'top center', flexShrink: 0 }}
+                />
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div className="oa-mono" style={{ fontSize: '0.64rem', color: '#6B7280' }}>{roleLabel}</div>
+                  <strong style={{ fontSize: '0.9rem', color: '#111827' }}>{ld.anchor.thinker_name}</strong>
+                </div>
+                <span className="oa-mono" style={{ fontWeight: 700, fontSize: '0.88rem', color: '#111827' }}>{Math.round(ld.confidenceScore)}%</span>
               </div>
-              <span className="oa-mono" style={{ fontWeight: 700, fontSize: '0.88rem', color: '#111827' }}>{Math.round(ld.confidenceScore)}%</span>
-            </div>
-          ))}
+            );
+          })}
 
           <div className="oa-mono" style={{ fontSize: '0.7rem', color: '#6B7280', marginTop: '4px' }}>
             {isIt ? '— MOVIMENTI AFFINI' : '— CLOSEST MOVEMENTS'}
