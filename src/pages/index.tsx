@@ -8,7 +8,6 @@ import {
   HomeAccuracySection,
   HomeHowItWorksBand,
   HomePortraitSection,
-  HomeSpectrumSection,
 } from '@/components/home/HomeSections';
 import { AXIS_COLORS, AxisIcon } from '@/components/icons/AxisIcon';
 import { Shell } from '@/components/layout/Shell';
@@ -451,10 +450,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. Political Spectrum (8 Families) */}
-      <HomeSpectrumSection />
-
-      {/* 7. Interactive Archive Card-Stack Showcase Carousel */}
+      {/* 6. Interactive Archive Card-Stack Showcase Carousel */}
       <section className="oa-home-sec" style={{ padding: '48px 0 56px', borderTop: '1px solid var(--hair)' }}>
         <CardStackShowcase />
       </section>
