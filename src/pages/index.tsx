@@ -325,7 +325,11 @@ export default function HomePage() {
           {AXES.map((axis, idx) => {
             const it = isIt ? AXIS_IT[axis.name] : null;
             return (
-              <div key={axis.id} className="oa-card oa-card-hover" style={{ padding: '20px' }}>
+              <div
+                key={axis.id}
+                className="oa-card oa-card-hover"
+                style={{ padding: '20px', background: '#FFFFFF', border: '1px solid var(--hair-strong)' }}
+              >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '6px' }}>
                   <span
                     style={{
@@ -362,8 +366,8 @@ export default function HomePage() {
         {/* 12 Analytical Sub-Axes Compact 4-Domain Card */}
         <div
           style={{
-            background: '#E4E7E2',
-            border: '1px solid var(--hair)',
+            background: '#FFFFFF',
+            border: '1px solid var(--hair-strong)',
             borderRadius: '20px',
             padding: '20px 22px',
           }}
