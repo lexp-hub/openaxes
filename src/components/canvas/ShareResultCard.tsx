@@ -7,7 +7,6 @@ import movementsData from '@/data/movements/movements.json';
 import conflictsData from '@/data/values/conflicts.json';
 import coreValuesData from '@/data/values/core_values.json';
 import policyIssuesData from '@/data/values/policy_issues.json';
-import subAxesData from '@/data/values/sub_axes.json';
 import {
   AnchorMatch,
   AxisDefinition,
@@ -24,10 +23,10 @@ import {
   ConflictDef,
   ConflictSide,
   CoreValueDef,
+  EverydayAxisIcon,
   FormOfGovernment,
   MovementVectorRef,
   PolicyIssueDef,
-  SubAxisDef,
   SystemVectorRef,
   buildIdealCabinet,
   computeConflictStances,
@@ -35,9 +34,9 @@ import {
   computeDimensionalLeaders,
   computeDimensionalMovements,
   computeDimensionalStates,
+  computeEveryday12Axes,
   computeFarthestOpposites,
   computePolicyIssues,
-  computeSubAxes,
   rankFormsOfGovernment,
 } from '@/engine/math/projectionsExtended';
 import { AXIS_IT, UI_COPY } from '@/i18n/translations';
@@ -64,7 +63,6 @@ const SYSTEMS = systemsData as SystemVectorRef[];
 const MOVEMENTS = movementsData as MovementVectorRef[];
 const GOVERNMENTS = governmentsData as FormOfGovernment[];
 const CORE_VALUES = coreValuesData as CoreValueDef[];
-const SUB_AXES = subAxesData as SubAxisDef[];
 const POLICY_ISSUES = policyIssuesData as PolicyIssueDef[];
 const CONFLICTS = conflictsData as ConflictDef[];
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
@@ -384,7 +382,7 @@ export function ShareResultCard({
     const rankedGovs = rankFormsOfGovernment(positions, doubt, GOVERNMENTS);
     const topGov = rankedGovs[0];
     const coreValues = computeCoreValues(positions, doubt, CORE_VALUES);
-    const subAxes = computeSubAxes(positions, doubt, responses, SUB_AXES);
+    const everyday12 = computeEveryday12Axes(positions, doubt, responses);
     const issues = computePolicyIssues(positions, doubt, POLICY_ISSUES);
     const conflictResults = computeConflictStances(positions, doubt, CONFLICTS, conflictOverrides);
     const leaders = computeDimensionalLeaders(positions, doubt, ANCHORS);
@@ -399,6 +397,11 @@ export function ShareResultCard({
 
     const axisPalette = ['#2563EB', '#DC2626', '#059669', '#7C3AED', '#D97706', '#0D9488'];
     const combinedAxes = [
+      ...everyday12.map((ea) => ({
+        label: isIt ? ea.dominant_it : ea.dominant_en,
+        pct: ea.pct,
+        color: ea.color,
+      })),
       ...CORE_AXES_ORDER.map((axisName, idx) => {
         const val = positions[idx] ?? 0;
         const def = AXES_DEF.get(axisName);
@@ -413,13 +416,6 @@ export function ShareResultCard({
           color: axisPalette[idx % axisPalette.length]!,
         };
       }),
-      ...subAxes.map((sa) => ({
-        label: sa.score >= 0
-          ? (isIt ? sa.def.pos_pole_it : sa.def.pos_pole_en)
-          : (isIt ? sa.def.neg_pole_it : sa.def.neg_pole_en),
-        pct: sa.score >= 0 ? sa.pct : 100 - sa.pct,
-        color: sa.def.color,
-      })),
     ].slice(0, 18);
 
     const drawHeaderBanner = (W: number, bannerH: number) => {
@@ -470,7 +466,7 @@ export function ShareResultCard({
 
     const drawAxesGrid = (x: number, y: number, w: number, h: number) => {
       drawWhiteCard(ctx, x, y, w, h);
-      drawSectionHeader(ctx, isIt ? 'I TUOI 18 ASSI OPENAXES' : 'YOUR 18 OPENAXES', x + 16, y + 22);
+      drawSectionHeader(ctx, isIt ? 'I TUOI 12 ASSI + 6 PRINCIPALI' : 'YOUR 12 EVERYDAY + 6 CORE AXES', x + 16, y + 22);
       const axColW = (w - 44) / 2;
       combinedAxes.forEach((ax, i) => {
         const col = i < 9 ? 0 : 1;
@@ -1170,7 +1166,7 @@ export function ShareResultCard({
       ctx.restore();
     };
 
-    const drawMicroAxisGlyph = (cx: number, cy: number, idx: number) => {
+    const drawMicroAxisGlyph = (cx: number, cy: number, icon: EverydayAxisIcon) => {
       ctx.save();
       ctx.strokeStyle = '#FFFFFF';
       ctx.fillStyle = '#FFFFFF';
@@ -1178,8 +1174,8 @@ export function ShareResultCard({
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
       ctx.beginPath();
-      switch (idx % 6) {
-        case 0: // Column / Sovereignty
+      switch (icon) {
+        case 'federal': // Pillars / Federal
           ctx.moveTo(cx - 5, cy - 2);
           ctx.lineTo(cx, cy - 5.5);
           ctx.lineTo(cx + 5, cy - 2);
@@ -1191,7 +1187,46 @@ export function ShareResultCard({
           ctx.lineTo(cx + 5.5, cy + 5);
           ctx.stroke();
           break;
-        case 1: // Coin / Economy
+        case 'democracy': // Ballot check
+          ctx.rect(cx - 4.5, cy - 3.5, 9, 8);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(cx - 2.2, cy + 0.5);
+          ctx.lineTo(cx - 0.3, cy + 2.5);
+          ctx.lineTo(cx + 2.8, cy - 1.2);
+          ctx.stroke();
+          break;
+        case 'liberty': // Torch / Liberty flame
+          ctx.moveTo(cx, cy - 5);
+          ctx.lineTo(cx + 3, cy + 0.5);
+          ctx.lineTo(cx, cy + 2);
+          ctx.lineTo(cx - 3, cy + 0.5);
+          ctx.closePath();
+          ctx.fill();
+          ctx.beginPath();
+          ctx.moveTo(cx, cy + 2);
+          ctx.lineTo(cx, cy + 5.5);
+          ctx.stroke();
+          break;
+        case 'culture': // Two people
+          ctx.arc(cx - 2, cy - 2.2, 2, 0, Math.PI * 2);
+          ctx.arc(cx + 2.4, cy - 1.8, 1.7, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(cx - 2, cy + 5, 3.8, Math.PI * 1.15, Math.PI * 1.85);
+          ctx.stroke();
+          break;
+        case 'peace': // Peace circle
+          ctx.arc(cx, cy, 4.8, 0, Math.PI * 2);
+          ctx.moveTo(cx, cy - 4.8);
+          ctx.lineTo(cx, cy + 4.8);
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(cx - 3.4, cy + 3.4);
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(cx + 3.4, cy + 3.4);
+          ctx.stroke();
+          break;
+        case 'private': // Coin
           ctx.arc(cx, cy, 4.5, 0, Math.PI * 2);
           ctx.stroke();
           ctx.beginPath();
@@ -1199,14 +1234,33 @@ export function ShareResultCard({
           ctx.lineTo(cx, cy + 2.6);
           ctx.stroke();
           break;
-        case 2: // People / Culture
-          ctx.arc(cx, cy - 2.2, 2.3, 0, Math.PI * 2);
-          ctx.stroke();
-          ctx.beginPath();
-          ctx.arc(cx, cy + 5.2, 4.4, Math.PI * 1.15, Math.PI * 1.85);
+        case 'market': // Rising chart
+          ctx.moveTo(cx - 5, cy + 4);
+          ctx.lineTo(cx - 1.5, cy + 0.5);
+          ctx.lineTo(cx + 1.2, cy + 2.2);
+          ctx.lineTo(cx + 5, cy - 3.5);
           ctx.stroke();
           break;
-        case 3: // Bolt / Progress
+        case 'global': // Globe
+          ctx.arc(cx, cy, 4.6, 0, Math.PI * 2);
+          ctx.moveTo(cx - 4.6, cy);
+          ctx.lineTo(cx + 4.6, cy);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, 2.2, 4.6, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          break;
+        case 'secular': // Sun / rays
+          ctx.arc(cx, cy, 2.4, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.moveTo(cx, cy - 5.2); ctx.lineTo(cx, cy - 3.6);
+          ctx.moveTo(cx, cy + 3.6); ctx.lineTo(cx, cy + 5.2);
+          ctx.moveTo(cx - 5.2, cy); ctx.lineTo(cx - 3.6, cy);
+          ctx.moveTo(cx + 3.6, cy); ctx.lineTo(cx + 5.2, cy);
+          ctx.stroke();
+          break;
+        case 'progress': // Bolt / forward arrow
           ctx.moveTo(cx + 1, cy - 5.5);
           ctx.lineTo(cx - 3.5, cy + 0.5);
           ctx.lineTo(cx + 0.5, cy + 0.5);
@@ -1216,19 +1270,18 @@ export function ShareResultCard({
           ctx.closePath();
           ctx.fill();
           break;
-        case 4: // Leaf / Ecology
+        case 'ecology': // Leaf
           ctx.moveTo(cx - 4.5, cy + 4.5);
           ctx.quadraticCurveTo(cx - 4.5, cy - 4.5, cx + 4.5, cy - 4.5);
           ctx.quadraticCurveTo(cx + 4.5, cy + 4.5, cx - 4.5, cy + 4.5);
           ctx.stroke();
           break;
-        default: // Scales / Justice
-          ctx.moveTo(cx, cy - 5);
-          ctx.lineTo(cx, cy + 5);
-          ctx.moveTo(cx - 4.5, cy - 2.5);
-          ctx.lineTo(cx + 4.5, cy - 2.5);
-          ctx.moveTo(cx - 3.5, cy + 5);
-          ctx.lineTo(cx + 3.5, cy + 5);
+        case 'tech': // Chip
+          ctx.rect(cx - 3, cy - 3, 6, 6);
+          ctx.moveTo(cx - 5, cy - 1.2); ctx.lineTo(cx - 3, cy - 1.2);
+          ctx.moveTo(cx - 5, cy + 1.2); ctx.lineTo(cx - 3, cy + 1.2);
+          ctx.moveTo(cx + 3, cy - 1.2); ctx.lineTo(cx + 5, cy - 1.2);
+          ctx.moveTo(cx + 3, cy + 1.2); ctx.lineTo(cx + 5, cy + 1.2);
           ctx.stroke();
           break;
       }
@@ -1348,41 +1401,18 @@ export function ShareResultCard({
         midY + portH + (line2 ? 188 : 158)
       );
 
-      // Right Card: 6 Core OpenAxes + top 6 highest-conviction Sub-Axes
+      // Right Card: 12 Everyday Public Axes
       drawCompactPanel(rightX, midY, rightW, midH, 20);
       ctx.fillStyle = '#C5CCD4';
       ctx.font = `700 12px ${SOFT_SANS}`;
-      ctx.fillText(isIt ? 'ASSI PRINCIPALI (12)' : 'CORE & SUB-AXES (12)', rightX + 24, midY + 34);
+      ctx.fillText(isIt ? 'I TUOI 12 ASSI' : 'YOUR 12 AXES', rightX + 24, midY + 34);
 
-      const top6SubAxes = [...subAxes]
-        .sort((a, b) => Math.abs(b.score) - Math.abs(a.score))
-        .slice(0, 6);
-
-      const compact12 = [
-        ...CORE_AXES_ORDER.map((axisName, idx) => {
-          const val = positions[idx] ?? 0;
-          const def = AXES_DEF.get(axisName);
-          const itDef = isIt ? AXIS_IT[axisName] : null;
-          const domPos = val >= 0;
-          const pct = Math.round(((Math.abs(val) + 100) / 200) * 100);
-          return {
-            label: domPos
-              ? itDef?.positive_pole ?? def?.positive_pole ?? axisName
-              : itDef?.negative_pole ?? def?.negative_pole ?? axisName,
-            pct,
-            color: axisPalette[idx % axisPalette.length]!,
-            glyphIdx: idx,
-          };
-        }),
-        ...top6SubAxes.map((sa, idx) => ({
-          label: sa.score >= 0
-            ? (isIt ? sa.def.pos_pole_it : sa.def.pos_pole_en)
-            : (isIt ? sa.def.neg_pole_it : sa.def.neg_pole_en),
-          pct: sa.score >= 0 ? sa.pct : 100 - sa.pct,
-          color: sa.def.color,
-          glyphIdx: idx,
-        })),
-      ];
+      const compact12 = everyday12.map((ea) => ({
+        label: isIt ? ea.dominant_it : ea.dominant_en,
+        pct: ea.pct,
+        color: ea.color,
+        icon: ea.icon,
+      }));
 
       compact12.forEach((ax, i) => {
         const ry = midY + 56 + i * 45.5;
@@ -1390,7 +1420,7 @@ export function ShareResultCard({
         ctx.fillStyle = ax.color;
         drawRoundedRect(ctx, bx, ry, 24, 24, 6);
         ctx.fill();
-        drawMicroAxisGlyph(bx + 12, ry + 12, ax.glyphIdx);
+        drawMicroAxisGlyph(bx + 12, ry + 12, ax.icon);
 
         ctx.fillStyle = '#FFFFFF';
         ctx.font = `700 12.5px ${SOFT_SANS}`;

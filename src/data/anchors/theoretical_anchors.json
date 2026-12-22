@@ -10,12 +10,14 @@
       "Rocker, R. (1938). Anarcho-Syndicalism: Theory and Practice."
     ],
     "target_vector": {
-      "Sovereignty": 85.0,
-      "Economy": -80.0,
-      "Culture": 80.0,
-      "Justice": 75.0
+      "Sovereignty": 85,
+      "Economy": -80,
+      "Culture": 80,
+      "Progress": 25,
+      "Ecology": 55,
+      "Justice": 75
     },
-    "euclidean_threshold": 34.0
+    "euclidean_threshold": 34
   },
   {
     "anchor_id": "CLASS_LIB",
@@ -28,12 +30,14 @@
       "Hayek, F. A. (1960). The Constitution of Liberty."
     ],
     "target_vector": {
-      "Sovereignty": 40.0,
-      "Economy": 82.0,
-      "Culture": 35.0,
-      "Progress": 45.0
+      "Sovereignty": 40,
+      "Economy": 82,
+      "Culture": 35,
+      "Progress": 45,
+      "Ecology": -15,
+      "Justice": -10
     },
-    "euclidean_threshold": 32.0
+    "euclidean_threshold": 32
   },
   {
     "anchor_id": "ANARCHO_CAP",
@@ -46,12 +50,14 @@
       "Friedman, D. (1973). The Machinery of Freedom."
     ],
     "target_vector": {
-      "Sovereignty": 95.0,
-      "Economy": 95.0,
-      "Progress": 65.0,
-      "Justice": -20.0
+      "Sovereignty": 95,
+      "Economy": 95,
+      "Culture": 35,
+      "Progress": 65,
+      "Ecology": -45,
+      "Justice": -20
     },
-    "euclidean_threshold": 34.0
+    "euclidean_threshold": 34
   },
   {
     "anchor_id": "RAWLS_SOC_LIB",
@@ -64,12 +70,14 @@
       "Rawls, J. (1993). Political Liberalism."
     ],
     "target_vector": {
-      "Sovereignty": -25.0,
-      "Economy": -35.0,
-      "Culture": 60.0,
-      "Justice": 55.0
+      "Sovereignty": -25,
+      "Economy": -35,
+      "Culture": 60,
+      "Progress": 30,
+      "Ecology": 35,
+      "Justice": 55
     },
-    "euclidean_threshold": 32.0
+    "euclidean_threshold": 32
   },
   {
     "anchor_id": "STATE_SOC",
@@ -82,12 +90,14 @@
       "Lange, O. (1936). On the Economic Theory of Socialism."
     ],
     "target_vector": {
-      "Sovereignty": -85.0,
-      "Economy": -90.0,
-      "Progress": 35.0,
-      "Justice": -45.0
+      "Sovereignty": -85,
+      "Economy": -90,
+      "Culture": -15,
+      "Progress": 35,
+      "Ecology": -25,
+      "Justice": -45
     },
-    "euclidean_threshold": 35.0
+    "euclidean_threshold": 35
   },
   {
     "anchor_id": "TRAD_CON",
@@ -100,13 +110,14 @@
       "Scruton, R. (1980). The Meaning of Conservatism."
     ],
     "target_vector": {
-      "Sovereignty": -35.0,
-      "Economy": 25.0,
-      "Culture": -75.0,
-      "Progress": -60.0,
-      "Justice": -65.0
+      "Sovereignty": -35,
+      "Economy": 25,
+      "Culture": -75,
+      "Progress": -60,
+      "Ecology": 10,
+      "Justice": -65
     },
-    "euclidean_threshold": 32.0
+    "euclidean_threshold": 32
   },
   {
     "anchor_id": "SOC_ECO",
@@ -119,12 +130,14 @@
       "Naess, A. (1973). The Shallow and the Deep, Long-Range Ecology Movement."
     ],
     "target_vector": {
-      "Sovereignty": 75.0,
-      "Economy": -65.0,
-      "Ecology": 92.0,
-      "Culture": 70.0
+      "Sovereignty": 75,
+      "Economy": -65,
+      "Culture": 70,
+      "Progress": -15,
+      "Ecology": 92,
+      "Justice": 65
     },
-    "euclidean_threshold": 34.0
+    "euclidean_threshold": 34
   },
   {
     "anchor_id": "LEFT_ACCEL",
@@ -137,12 +150,14 @@
       "Bastani, A. (2019). Fully Automated Luxury Communism."
     ],
     "target_vector": {
-      "Economy": -65.0,
-      "Progress": 88.0,
-      "Culture": 75.0,
-      "Ecology": 20.0
+      "Sovereignty": 15,
+      "Economy": -65,
+      "Culture": 75,
+      "Progress": 88,
+      "Ecology": 20,
+      "Justice": 55
     },
-    "euclidean_threshold": 34.0
+    "euclidean_threshold": 34
   },
   {
     "anchor_id": "DEGROWTH",
@@ -155,12 +170,14 @@
       "Kallis, G. (2018). Degrowth."
     ],
     "target_vector": {
-      "Economy": -70.0,
-      "Ecology": 90.0,
-      "Progress": -55.0,
-      "Sovereignty": 45.0
+      "Sovereignty": 45,
+      "Economy": -70,
+      "Culture": 45,
+      "Progress": -55,
+      "Ecology": 90,
+      "Justice": 55
     },
-    "euclidean_threshold": 34.0
+    "euclidean_threshold": 34
   },
   {
     "anchor_id": "TECHNO_CAP",
@@ -173,12 +190,14 @@
       "Land, N. (2011). Fanged Noumena."
     ],
     "target_vector": {
-      "Economy": 85.0,
-      "Progress": 92.0,
-      "Ecology": -60.0,
-      "Sovereignty": 35.0
+      "Sovereignty": 35,
+      "Economy": 85,
+      "Culture": 20,
+      "Progress": 92,
+      "Ecology": -60,
+      "Justice": -35
     },
-    "euclidean_threshold": 34.0
+    "euclidean_threshold": 34
   },
   {
     "anchor_id": "ORDOLIB",
@@ -191,13 +210,14 @@
       "Röpke, W. (1942). The Social Crisis of Our Time."
     ],
     "target_vector": {
-      "Sovereignty": -35.0,
-      "Economy": 55.0,
-      "Culture": -20.0,
-      "Progress": -15.0,
-      "Justice": -35.0
+      "Sovereignty": -35,
+      "Economy": 55,
+      "Culture": -20,
+      "Progress": -15,
+      "Ecology": 15,
+      "Justice": -35
     },
-    "euclidean_threshold": 30.0
+    "euclidean_threshold": 30
   },
   {
     "anchor_id": "REST_ABOL",
@@ -210,12 +230,14 @@
       "Braithwaite, J. (1989). Crime, Shame and Reintegration."
     ],
     "target_vector": {
-      "Sovereignty": 50.0,
-      "Culture": 85.0,
-      "Justice": 95.0,
-      "Economy": -60.0
+      "Sovereignty": 50,
+      "Economy": -60,
+      "Culture": 85,
+      "Progress": 15,
+      "Ecology": 45,
+      "Justice": 95
     },
-    "euclidean_threshold": 34.0
+    "euclidean_threshold": 34
   },
   {
     "anchor_id": "MUTUALISM",
@@ -228,12 +250,14 @@
       "Carson, K. (2007). Studies in Mutualist Political Economy."
     ],
     "target_vector": {
-      "Sovereignty": 85.0,
-      "Economy": -25.0,
-      "Culture": 45.0,
-      "Justice": 65.0
+      "Sovereignty": 85,
+      "Economy": -25,
+      "Culture": 45,
+      "Progress": 15,
+      "Ecology": 35,
+      "Justice": 65
     },
-    "euclidean_threshold": 32.0
+    "euclidean_threshold": 32
   },
   {
     "anchor_id": "GEOLIB",
@@ -246,12 +270,14 @@
       "Tideman, N. (2006). Collective Decisions and Voting."
     ],
     "target_vector": {
-      "Sovereignty": 35.0,
-      "Economy": 22.0,
-      "Ecology": 45.0,
-      "Progress": 35.0
+      "Sovereignty": 35,
+      "Economy": 22,
+      "Culture": 35,
+      "Progress": 35,
+      "Ecology": 45,
+      "Justice": 25
     },
-    "euclidean_threshold": 32.0
+    "euclidean_threshold": 32
   },
   {
     "anchor_id": "SOC_DEM",
@@ -264,13 +290,14 @@
       "Palme, O. (1982). Democratic Socialism."
     ],
     "target_vector": {
-      "Sovereignty": -35.0,
-      "Economy": -42.0,
-      "Culture": 60.0,
-      "Ecology": 45.0,
-      "Justice": 40.0
+      "Sovereignty": -35,
+      "Economy": -42,
+      "Culture": 60,
+      "Progress": 30,
+      "Ecology": 45,
+      "Justice": 40
     },
-    "euclidean_threshold": 30.0
+    "euclidean_threshold": 30
   },
   {
     "anchor_id": "PRAG_DEM",
@@ -283,13 +310,14 @@
       "Unger, R. M. (1998). Democracy Realized."
     ],
     "target_vector": {
-      "Sovereignty": 30.0,
-      "Economy": -20.0,
-      "Culture": 55.0,
-      "Progress": 45.0,
-      "Justice": 45.0
+      "Sovereignty": 30,
+      "Economy": -20,
+      "Culture": 55,
+      "Progress": 45,
+      "Ecology": 30,
+      "Justice": 45
     },
-    "euclidean_threshold": 30.0
+    "euclidean_threshold": 30
   },
   {
     "anchor_id": "MARXISM",
@@ -302,14 +330,14 @@
       "Marx, K. & Engels, F. (1848). The Communist Manifesto."
     ],
     "target_vector": {
-      "Sovereignty": -35.0,
-      "Economy": -95.0,
-      "Culture": 50.0,
-      "Progress": 60.0,
-      "Ecology": 20.0,
-      "Justice": 20.0
+      "Sovereignty": -35,
+      "Economy": -95,
+      "Culture": 50,
+      "Progress": 60,
+      "Ecology": 20,
+      "Justice": 20
     },
-    "euclidean_threshold": 34.0
+    "euclidean_threshold": 34
   },
   {
     "anchor_id": "GRAMSCI_HEG",
@@ -322,14 +350,14 @@
       "Gramsci, A. (1920). L'Ordine Nuovo."
     ],
     "target_vector": {
-      "Sovereignty": -20.0,
-      "Economy": -82.0,
-      "Culture": 65.0,
-      "Progress": 35.0,
-      "Ecology": 30.0,
-      "Justice": 45.0
+      "Sovereignty": -20,
+      "Economy": -82,
+      "Culture": 65,
+      "Progress": 35,
+      "Ecology": 30,
+      "Justice": 45
     },
-    "euclidean_threshold": 32.0
+    "euclidean_threshold": 32
   },
   {
     "anchor_id": "LUXEMBURG_COUNCIL",
@@ -342,14 +370,14 @@
       "Luxemburg, R. (1918). The Russian Revolution."
     ],
     "target_vector": {
-      "Sovereignty": 45.0,
-      "Economy": -90.0,
-      "Culture": 72.0,
-      "Progress": 40.0,
-      "Ecology": 35.0,
-      "Justice": 60.0
+      "Sovereignty": 45,
+      "Economy": -90,
+      "Culture": 72,
+      "Progress": 40,
+      "Ecology": 35,
+      "Justice": 60
     },
-    "euclidean_threshold": 34.0
+    "euclidean_threshold": 34
   },
   {
     "anchor_id": "CABRAL_LIB",
@@ -362,14 +390,14 @@
       "Cabral, A. (1979). Unity and Struggle."
     ],
     "target_vector": {
-      "Sovereignty": 20.0,
-      "Economy": -76.0,
-      "Culture": 55.0,
-      "Progress": 30.0,
-      "Ecology": 55.0,
-      "Justice": 55.0
+      "Sovereignty": 20,
+      "Economy": -76,
+      "Culture": 55,
+      "Progress": 30,
+      "Ecology": 55,
+      "Justice": 55
     },
-    "euclidean_threshold": 32.0
+    "euclidean_threshold": 32
   },
   {
     "anchor_id": "OSTROM_COMMONS",
@@ -382,14 +410,14 @@
       "Ostrom, E. (2005). Understanding Institutional Diversity."
     ],
     "target_vector": {
-      "Sovereignty": 62.0,
-      "Economy": -32.0,
-      "Culture": 25.0,
-      "Progress": 20.0,
-      "Ecology": 72.0,
-      "Justice": 42.0
+      "Sovereignty": 62,
+      "Economy": -32,
+      "Culture": 25,
+      "Progress": 20,
+      "Ecology": 72,
+      "Justice": 42
     },
-    "euclidean_threshold": 30.0
+    "euclidean_threshold": 30
   },
   {
     "anchor_id": "ARENDT_CIVIC",
@@ -402,14 +430,14 @@
       "Arendt, H. (1963). On Revolution."
     ],
     "target_vector": {
-      "Sovereignty": 55.0,
-      "Economy": -15.0,
-      "Culture": 48.0,
-      "Progress": -15.0,
-      "Ecology": 30.0,
-      "Justice": 50.0
+      "Sovereignty": 55,
+      "Economy": -15,
+      "Culture": 48,
+      "Progress": -15,
+      "Ecology": 30,
+      "Justice": 50
     },
-    "euclidean_threshold": 30.0
+    "euclidean_threshold": 30
   },
   {
     "anchor_id": "BAKUNIN_ANARCH",
@@ -422,14 +450,14 @@
       "Bakunin, M. (1882). God and the State."
     ],
     "target_vector": {
-      "Sovereignty": 94.0,
-      "Economy": -88.0,
-      "Culture": 65.0,
-      "Progress": 20.0,
-      "Ecology": 35.0,
-      "Justice": 58.0
+      "Sovereignty": 94,
+      "Economy": -88,
+      "Culture": 65,
+      "Progress": 20,
+      "Ecology": 35,
+      "Justice": 58
     },
-    "euclidean_threshold": 35.0
+    "euclidean_threshold": 35
   },
   {
     "anchor_id": "SMITH_MORAL",
@@ -442,14 +470,14 @@
       "Smith, A. (1776). The Wealth of Nations."
     ],
     "target_vector": {
-      "Sovereignty": 28.0,
-      "Economy": 64.0,
-      "Culture": 10.0,
-      "Progress": 35.0,
-      "Ecology": -10.0,
-      "Justice": 12.0
+      "Sovereignty": 28,
+      "Economy": 64,
+      "Culture": 10,
+      "Progress": 35,
+      "Ecology": -10,
+      "Justice": 12
     },
-    "euclidean_threshold": 30.0
+    "euclidean_threshold": 30
   },
   {
     "anchor_id": "MILL_LIB",
@@ -462,14 +490,14 @@
       "Mill, J. S. (1869). The Subjection of Women."
     ],
     "target_vector": {
-      "Sovereignty": 35.0,
-      "Economy": 18.0,
-      "Culture": 72.0,
-      "Progress": 52.0,
-      "Ecology": 25.0,
-      "Justice": 48.0
+      "Sovereignty": 35,
+      "Economy": 18,
+      "Culture": 72,
+      "Progress": 52,
+      "Ecology": 25,
+      "Justice": 48
     },
-    "euclidean_threshold": 30.0
+    "euclidean_threshold": 30
   },
   {
     "anchor_id": "FRIEDMAN_MON",
@@ -482,14 +510,14 @@
       "Friedman, M. (1980). Free to Choose."
     ],
     "target_vector": {
-      "Sovereignty": 52.0,
-      "Economy": 88.0,
-      "Culture": 22.0,
-      "Progress": 55.0,
-      "Ecology": -48.0,
-      "Justice": -18.0
+      "Sovereignty": 52,
+      "Economy": 88,
+      "Culture": 22,
+      "Progress": 55,
+      "Ecology": -48,
+      "Justice": -18
     },
-    "euclidean_threshold": 32.0
+    "euclidean_threshold": 32
   },
   {
     "anchor_id": "NOZICK_MIN",
@@ -501,14 +529,14 @@
       "Nozick, R. (1974). Anarchy, State, and Utopia."
     ],
     "target_vector": {
-      "Sovereignty": 76.0,
-      "Economy": 86.0,
-      "Culture": 28.0,
-      "Progress": 48.0,
-      "Ecology": -35.0,
-      "Justice": -24.0
+      "Sovereignty": 76,
+      "Economy": 86,
+      "Culture": 28,
+      "Progress": 48,
+      "Ecology": -35,
+      "Justice": -24
     },
-    "euclidean_threshold": 32.0
+    "euclidean_threshold": 32
   },
   {
     "anchor_id": "HOBBES_SOV",
@@ -520,14 +548,14 @@
       "Hobbes, T. (1651). Leviathan."
     ],
     "target_vector": {
-      "Sovereignty": -92.0,
-      "Economy": 20.0,
-      "Culture": -58.0,
-      "Progress": -10.0,
-      "Ecology": -25.0,
-      "Justice": -88.0
+      "Sovereignty": -92,
+      "Economy": 20,
+      "Culture": -58,
+      "Progress": -10,
+      "Ecology": -25,
+      "Justice": -88
     },
-    "euclidean_threshold": 34.0
+    "euclidean_threshold": 34
   },
   {
     "anchor_id": "MACHIAVELLI_REAL",
@@ -540,14 +568,14 @@
       "Machiavelli, N. (1531). Discourses on Livy."
     ],
     "target_vector": {
-      "Sovereignty": -52.0,
-      "Economy": 15.0,
-      "Culture": -28.0,
-      "Progress": 12.0,
-      "Ecology": -30.0,
-      "Justice": -62.0
+      "Sovereignty": -52,
+      "Economy": 15,
+      "Culture": -28,
+      "Progress": 12,
+      "Ecology": -30,
+      "Justice": -62
     },
-    "euclidean_threshold": 32.0
+    "euclidean_threshold": 32
   },
   {
     "anchor_id": "LKY_DEV",
@@ -559,14 +587,14 @@
       "Lee, K. Y. (2000). From Third World to First."
     ],
     "target_vector": {
-      "Sovereignty": -76.0,
-      "Economy": 42.0,
-      "Culture": -35.0,
-      "Progress": 76.0,
-      "Ecology": -22.0,
-      "Justice": -78.0
+      "Sovereignty": -76,
+      "Economy": 42,
+      "Culture": -35,
+      "Progress": 76,
+      "Ecology": -22,
+      "Justice": -78
     },
-    "euclidean_threshold": 33.0
+    "euclidean_threshold": 33
   },
   {
     "anchor_id": "DEGAULLE_SOV",
@@ -578,14 +606,14 @@
       "de Gaulle, C. (1954). War Memoirs."
     ],
     "target_vector": {
-      "Sovereignty": -72.0,
-      "Economy": -18.0,
-      "Culture": -45.0,
-      "Progress": 40.0,
-      "Ecology": -10.0,
-      "Justice": -42.0
+      "Sovereignty": -72,
+      "Economy": -18,
+      "Culture": -45,
+      "Progress": 40,
+      "Ecology": -10,
+      "Justice": -42
     },
-    "euclidean_threshold": 32.0
+    "euclidean_threshold": 32
   },
   {
     "anchor_id": "CHESTERTON_DIST",
@@ -598,14 +626,14 @@
       "Belloc, H. (1912). The Servile State."
     ],
     "target_vector": {
-      "Sovereignty": 52.0,
-      "Economy": -8.0,
-      "Culture": -68.0,
-      "Progress": -48.0,
-      "Ecology": 42.0,
-      "Justice": -15.0
+      "Sovereignty": 52,
+      "Economy": -8,
+      "Culture": -68,
+      "Progress": -48,
+      "Ecology": 42,
+      "Justice": -15
     },
-    "euclidean_threshold": 31.0
+    "euclidean_threshold": 31
   },
   {
     "anchor_id": "WEIL_ROOTS",
@@ -618,14 +646,14 @@
       "Weil, S. (1934). Oppression and Liberty."
     ],
     "target_vector": {
-      "Sovereignty": 48.0,
-      "Economy": -58.0,
-      "Culture": -15.0,
-      "Progress": -38.0,
-      "Ecology": 62.0,
-      "Justice": 58.0
+      "Sovereignty": 48,
+      "Economy": -58,
+      "Culture": -15,
+      "Progress": -38,
+      "Ecology": 62,
+      "Justice": 58
     },
-    "euclidean_threshold": 32.0
+    "euclidean_threshold": 32
   },
   {
     "anchor_id": "SEN_CAPAB",
@@ -638,14 +666,14 @@
       "Sen, A. (2009). The Idea of Justice."
     ],
     "target_vector": {
-      "Sovereignty": 5.0,
-      "Economy": -28.0,
-      "Culture": 66.0,
-      "Progress": 48.0,
-      "Ecology": 46.0,
-      "Justice": 62.0
+      "Sovereignty": 5,
+      "Economy": -28,
+      "Culture": 66,
+      "Progress": 48,
+      "Ecology": 46,
+      "Justice": 62
     },
-    "euclidean_threshold": 30.0
+    "euclidean_threshold": 30
   },
   {
     "anchor_id": "HABERMAS_DELIB",
@@ -658,14 +686,14 @@
       "Habermas, J. (1992). Between Facts and Norms."
     ],
     "target_vector": {
-      "Sovereignty": -12.0,
-      "Economy": -25.0,
-      "Culture": 70.0,
-      "Progress": 35.0,
-      "Ecology": 42.0,
-      "Justice": 60.0
+      "Sovereignty": -12,
+      "Economy": -25,
+      "Culture": 70,
+      "Progress": 35,
+      "Ecology": 42,
+      "Justice": 60
     },
-    "euclidean_threshold": 30.0
+    "euclidean_threshold": 30
   },
   {
     "anchor_id": "SANKARA_ECO",
@@ -677,14 +705,14 @@
       "Sankara, T. (1988). Thomas Sankara Speaks."
     ],
     "target_vector": {
-      "Sovereignty": -45.0,
-      "Economy": -82.0,
-      "Culture": 58.0,
-      "Progress": 28.0,
-      "Ecology": 72.0,
-      "Justice": 30.0
+      "Sovereignty": -45,
+      "Economy": -82,
+      "Culture": 58,
+      "Progress": 28,
+      "Ecology": 72,
+      "Justice": 30
     },
-    "euclidean_threshold": 34.0
+    "euclidean_threshold": 34
   },
   {
     "anchor_id": "SOREL_SYND",
@@ -696,14 +724,14 @@
       "Sorel, G. (1908). Reflections on Violence."
     ],
     "target_vector": {
-      "Sovereignty": 68.0,
-      "Economy": -84.0,
-      "Culture": -10.0,
-      "Progress": 25.0,
-      "Ecology": 15.0,
-      "Justice": 28.0
+      "Sovereignty": 68,
+      "Economy": -84,
+      "Culture": -10,
+      "Progress": 25,
+      "Ecology": 15,
+      "Justice": 28
     },
-    "euclidean_threshold": 34.0
+    "euclidean_threshold": 34
   },
   {
     "anchor_id": "BELLOC_DIST",
@@ -716,14 +744,14 @@
       "Belloc, H. (1936). The Restoration of Property."
     ],
     "target_vector": {
-      "Sovereignty": 54.0,
-      "Economy": -10.0,
-      "Culture": -65.0,
-      "Progress": -42.0,
-      "Ecology": 40.0,
-      "Justice": -12.0
+      "Sovereignty": 54,
+      "Economy": -10,
+      "Culture": -65,
+      "Progress": -42,
+      "Ecology": 40,
+      "Justice": -12
     },
-    "euclidean_threshold": 32.0
+    "euclidean_threshold": 32
   },
   {
     "anchor_id": "SCHUMACHER_SMALL",
@@ -735,14 +763,14 @@
       "Schumacher, E. F. (1973). Small Is Beautiful."
     ],
     "target_vector": {
-      "Sovereignty": 58.0,
-      "Economy": -36.0,
-      "Culture": 12.0,
-      "Progress": -46.0,
-      "Ecology": 86.0,
-      "Justice": 45.0
+      "Sovereignty": 58,
+      "Economy": -36,
+      "Culture": 12,
+      "Progress": -46,
+      "Ecology": 86,
+      "Justice": 45
     },
-    "euclidean_threshold": 32.0
+    "euclidean_threshold": 32
   },
   {
     "anchor_id": "OLIVETTI_COM",
@@ -755,14 +783,14 @@
       "Olivetti, A. (1952). Society, State, Community."
     ],
     "target_vector": {
-      "Sovereignty": 56.0,
-      "Economy": -22.0,
-      "Culture": 26.0,
-      "Progress": 40.0,
-      "Ecology": 52.0,
-      "Justice": 48.0
+      "Sovereignty": 56,
+      "Economy": -22,
+      "Culture": 26,
+      "Progress": 40,
+      "Ecology": 52,
+      "Justice": 48
     },
-    "euclidean_threshold": 31.0
+    "euclidean_threshold": 31
   },
   {
     "anchor_id": "POLANYI_EMB",
@@ -774,14 +802,14 @@
       "Polanyi, K. (1944). The Great Transformation."
     ],
     "target_vector": {
-      "Sovereignty": -15.0,
-      "Economy": -66.0,
-      "Culture": 24.0,
-      "Progress": -12.0,
-      "Ecology": 54.0,
-      "Justice": 46.0
+      "Sovereignty": -15,
+      "Economy": -66,
+      "Culture": 24,
+      "Progress": -12,
+      "Ecology": 54,
+      "Justice": 46
     },
-    "euclidean_threshold": 32.0
+    "euclidean_threshold": 32
   },
   {
     "anchor_id": "RAND_OBJ",
@@ -794,14 +822,14 @@
       "Rand, A. (1964). The Virtue of Selfishness."
     ],
     "target_vector": {
-      "Sovereignty": 72.0,
-      "Economy": 96.0,
-      "Culture": 25.0,
-      "Progress": 82.0,
-      "Ecology": -78.0,
-      "Justice": -42.0
+      "Sovereignty": 72,
+      "Economy": 96,
+      "Culture": 25,
+      "Progress": 82,
+      "Ecology": -78,
+      "Justice": -42
     },
-    "euclidean_threshold": 34.0
+    "euclidean_threshold": 34
   },
   {
     "anchor_id": "KROPOTKIN_ANCOM",
@@ -814,14 +842,14 @@
       "Kropotkin, P. (1902). Mutual Aid: A Factor of Evolution."
     ],
     "target_vector": {
-      "Sovereignty": 94.0,
-      "Economy": -94.0,
-      "Culture": 70.0,
-      "Progress": 15.0,
-      "Ecology": 65.0,
-      "Justice": 76.0
+      "Sovereignty": 94,
+      "Economy": -94,
+      "Culture": 70,
+      "Progress": 15,
+      "Ecology": 65,
+      "Justice": 76
     },
-    "euclidean_threshold": 34.0
+    "euclidean_threshold": 34
   },
   {
     "anchor_id": "STIRNER_EGO",
@@ -833,14 +861,14 @@
       "Stirner, M. (1844). The Ego and Its Own."
     ],
     "target_vector": {
-      "Sovereignty": 98.0,
-      "Economy": 10.0,
-      "Culture": 55.0,
-      "Progress": 35.0,
-      "Ecology": -15.0,
-      "Justice": 15.0
+      "Sovereignty": 98,
+      "Economy": 10,
+      "Culture": 55,
+      "Progress": 35,
+      "Ecology": -15,
+      "Justice": 15
     },
-    "euclidean_threshold": 36.0
+    "euclidean_threshold": 36
   },
   {
     "anchor_id": "THOREAU_CIVIL",
@@ -853,14 +881,14 @@
       "Thoreau, H. D. (1854). Walden."
     ],
     "target_vector": {
-      "Sovereignty": 86.0,
-      "Economy": 12.0,
-      "Culture": 42.0,
-      "Progress": -38.0,
-      "Ecology": 82.0,
-      "Justice": 58.0
+      "Sovereignty": 86,
+      "Economy": 12,
+      "Culture": 42,
+      "Progress": -38,
+      "Ecology": 82,
+      "Justice": 58
     },
-    "euclidean_threshold": 33.0
+    "euclidean_threshold": 33
   },
   {
     "anchor_id": "CATTANEO_FED",
@@ -872,14 +900,14 @@
       "Cattaneo, C. (1858). The City as Ideal Principle."
     ],
     "target_vector": {
-      "Sovereignty": 72.0,
-      "Economy": 32.0,
-      "Culture": 38.0,
-      "Progress": 48.0,
-      "Ecology": 15.0,
-      "Justice": 32.0
+      "Sovereignty": 72,
+      "Economy": 32,
+      "Culture": 38,
+      "Progress": 48,
+      "Ecology": 15,
+      "Justice": 32
     },
-    "euclidean_threshold": 31.0
+    "euclidean_threshold": 31
   },
   {
     "anchor_id": "PARETO_ELITE",
@@ -892,14 +920,14 @@
       "Pareto, V. (1916). The Mind and Society."
     ],
     "target_vector": {
-      "Sovereignty": -42.0,
-      "Economy": 66.0,
-      "Culture": -38.0,
-      "Progress": 22.0,
-      "Ecology": -35.0,
-      "Justice": -54.0
+      "Sovereignty": -42,
+      "Economy": 66,
+      "Culture": -38,
+      "Progress": 22,
+      "Ecology": -35,
+      "Justice": -54
     },
-    "euclidean_threshold": 32.0
+    "euclidean_threshold": 32
   },
   {
     "anchor_id": "SCHUMPETER_DYN",
@@ -911,14 +939,14 @@
       "Schumpeter, J. (1942). Capitalism, Socialism and Democracy."
     ],
     "target_vector": {
-      "Sovereignty": -18.0,
-      "Economy": 58.0,
-      "Culture": -10.0,
-      "Progress": 68.0,
-      "Ecology": -32.0,
-      "Justice": -22.0
+      "Sovereignty": -18,
+      "Economy": 58,
+      "Culture": -10,
+      "Progress": 68,
+      "Ecology": -32,
+      "Justice": -22
     },
-    "euclidean_threshold": 31.0
+    "euclidean_threshold": 31
   },
   {
     "anchor_id": "KEYNES_MIXED",
@@ -930,14 +958,14 @@
       "Keynes, J. M. (1936). The General Theory of Employment, Interest and Money."
     ],
     "target_vector": {
-      "Sovereignty": -34.0,
-      "Economy": -24.0,
-      "Culture": 38.0,
-      "Progress": 35.0,
-      "Ecology": 12.0,
-      "Justice": 28.0
+      "Sovereignty": -34,
+      "Economy": -24,
+      "Culture": 38,
+      "Progress": 35,
+      "Ecology": 12,
+      "Justice": 28
     },
-    "euclidean_threshold": 30.0
+    "euclidean_threshold": 30
   },
   {
     "anchor_id": "ILLICH_CONVIV",
@@ -950,14 +978,14 @@
       "Illich, I. (1973). Tools for Conviviality."
     ],
     "target_vector": {
-      "Sovereignty": 82.0,
-      "Economy": -56.0,
-      "Culture": 22.0,
-      "Progress": -74.0,
-      "Ecology": 86.0,
-      "Justice": 62.0
+      "Sovereignty": 82,
+      "Economy": -56,
+      "Culture": 22,
+      "Progress": -74,
+      "Ecology": 86,
+      "Justice": 62
     },
-    "euclidean_threshold": 34.0
+    "euclidean_threshold": 34
   },
   {
     "anchor_id": "SHIVA_ECOFEM",
@@ -970,14 +998,14 @@
       "Shiva, V. (2005). Earth Democracy."
     ],
     "target_vector": {
-      "Sovereignty": 58.0,
-      "Economy": -74.0,
-      "Culture": 66.0,
-      "Progress": -62.0,
-      "Ecology": 96.0,
-      "Justice": 68.0
+      "Sovereignty": 58,
+      "Economy": -74,
+      "Culture": 66,
+      "Progress": -62,
+      "Ecology": 96,
+      "Justice": 68
     },
-    "euclidean_threshold": 34.0
+    "euclidean_threshold": 34
   },
   {
     "anchor_id": "SCHMITT_DEC",
@@ -990,14 +1018,14 @@
       "Schmitt, C. (1932). The Concept of the Political."
     ],
     "target_vector": {
-      "Sovereignty": -94.0,
-      "Economy": -10.0,
-      "Culture": -74.0,
-      "Progress": -25.0,
-      "Ecology": -15.0,
-      "Justice": -86.0
+      "Sovereignty": -94,
+      "Economy": -10,
+      "Culture": -74,
+      "Progress": -25,
+      "Ecology": -15,
+      "Justice": -86
     },
-    "euclidean_threshold": 34.0
+    "euclidean_threshold": 34
   },
   {
     "anchor_id": "ROUSSEAU_WILL",
@@ -1010,14 +1038,14 @@
       "Rousseau, J.-J. (1755). Discourse on Inequality."
     ],
     "target_vector": {
-      "Sovereignty": 15.0,
-      "Economy": -58.0,
-      "Culture": 10.0,
-      "Progress": -30.0,
-      "Ecology": 56.0,
-      "Justice": 18.0
+      "Sovereignty": 15,
+      "Economy": -58,
+      "Culture": 10,
+      "Progress": -30,
+      "Ecology": 56,
+      "Justice": 18
     },
-    "euclidean_threshold": 31.0
+    "euclidean_threshold": 31
   },
   {
     "anchor_id": "MONTESQUIEU_BAL",
@@ -1029,14 +1057,14 @@
       "Montesquieu (1748). The Spirit of the Laws."
     ],
     "target_vector": {
-      "Sovereignty": 34.0,
-      "Economy": 32.0,
-      "Culture": -10.0,
-      "Progress": 15.0,
-      "Ecology": 10.0,
-      "Justice": 24.0
+      "Sovereignty": 34,
+      "Economy": 32,
+      "Culture": -10,
+      "Progress": 15,
+      "Ecology": 10,
+      "Justice": 24
     },
-    "euclidean_threshold": 30.0
+    "euclidean_threshold": 30
   },
   {
     "anchor_id": "PRIMO_NATSYND",
@@ -1048,14 +1076,14 @@
       "Primo de Rivera, J. A. (1933). Discurso de Fundación de la Falange."
     ],
     "target_vector": {
-      "Sovereignty": -72.0,
-      "Economy": -30.0,
-      "Culture": -78.0,
-      "Progress": 10.0,
-      "Ecology": -10.0,
-      "Justice": -65.0
+      "Sovereignty": -72,
+      "Economy": -30,
+      "Culture": -78,
+      "Progress": 10,
+      "Ecology": -10,
+      "Justice": -65
     },
-    "euclidean_threshold": 33.0
+    "euclidean_threshold": 33
   },
   {
     "anchor_id": "DEBORD_POSTLEFT",
@@ -1067,14 +1095,14 @@
       "Debord, G. (1967). The Society of the Spectacle."
     ],
     "target_vector": {
-      "Sovereignty": 86.0,
-      "Economy": -78.0,
-      "Culture": 82.0,
-      "Progress": -25.0,
-      "Ecology": 55.0,
-      "Justice": 72.0
+      "Sovereignty": 86,
+      "Economy": -78,
+      "Culture": 82,
+      "Progress": -25,
+      "Ecology": 55,
+      "Justice": 72
     },
-    "euclidean_threshold": 34.0
+    "euclidean_threshold": 34
   },
   {
     "anchor_id": "SAITO_ECOCOM",
@@ -1086,14 +1114,14 @@
       "Saito, K. (2022). Slow Down: The Degrowth Manifesto."
     ],
     "target_vector": {
-      "Sovereignty": 35.0,
-      "Economy": -85.0,
-      "Culture": 68.0,
-      "Progress": -45.0,
-      "Ecology": 95.0,
-      "Justice": 65.0
+      "Sovereignty": 35,
+      "Economy": -85,
+      "Culture": 68,
+      "Progress": -45,
+      "Ecology": 95,
+      "Justice": 65
     },
-    "euclidean_threshold": 34.0
+    "euclidean_threshold": 34
   },
   {
     "anchor_id": "BERNSTEIN_SOCDEM",
@@ -1105,14 +1133,14 @@
       "Bernstein, E. (1899). Evolutionary Socialism."
     ],
     "target_vector": {
-      "Sovereignty": -10.0,
-      "Economy": -45.0,
-      "Culture": 55.0,
-      "Progress": 35.0,
-      "Ecology": 30.0,
-      "Justice": 52.0
+      "Sovereignty": -10,
+      "Economy": -45,
+      "Culture": 55,
+      "Progress": 35,
+      "Ecology": 30,
+      "Justice": 52
     },
-    "euclidean_threshold": 30.0
+    "euclidean_threshold": 30
   },
   {
     "anchor_id": "GOBETTI_RADLIB",
@@ -1124,14 +1152,14 @@
       "Gobetti, P. (1924). La Rivoluzione Liberale."
     ],
     "target_vector": {
-      "Sovereignty": 42.0,
-      "Economy": 18.0,
-      "Culture": 74.0,
-      "Progress": 40.0,
-      "Ecology": 20.0,
-      "Justice": 64.0
+      "Sovereignty": 42,
+      "Economy": 18,
+      "Culture": 74,
+      "Progress": 40,
+      "Ecology": 20,
+      "Justice": 64
     },
-    "euclidean_threshold": 31.0
+    "euclidean_threshold": 31
   },
   {
     "anchor_id": "EINAUDI_LIBCON",
@@ -1143,14 +1171,14 @@
       "Einaudi, L. (1949). Lezioni di politica sociale."
     ],
     "target_vector": {
-      "Sovereignty": 25.0,
-      "Economy": 72.0,
-      "Culture": -22.0,
-      "Progress": 15.0,
-      "Ecology": 5.0,
-      "Justice": -15.0
+      "Sovereignty": 25,
+      "Economy": 72,
+      "Culture": -22,
+      "Progress": 15,
+      "Ecology": 5,
+      "Justice": -15
     },
-    "euclidean_threshold": 30.0
+    "euclidean_threshold": 30
   },
   {
     "anchor_id": "HOBHOUSE_SOCLIB",
@@ -1162,14 +1190,14 @@
       "Hobhouse, L. T. (1911). Liberalism."
     ],
     "target_vector": {
-      "Sovereignty": -15.0,
-      "Economy": -20.0,
-      "Culture": 65.0,
-      "Progress": 30.0,
-      "Ecology": 25.0,
-      "Justice": 60.0
+      "Sovereignty": -15,
+      "Economy": -20,
+      "Culture": 65,
+      "Progress": 30,
+      "Ecology": 25,
+      "Justice": 60
     },
-    "euclidean_threshold": 30.0
+    "euclidean_threshold": 30
   },
   {
     "anchor_id": "SPINELLI_EURO",
@@ -1181,14 +1209,14 @@
       "Spinelli, A. & Rossi, E. (1941). The Ventotene Manifesto."
     ],
     "target_vector": {
-      "Sovereignty": -25.0,
-      "Economy": -28.0,
-      "Culture": 72.0,
-      "Progress": 45.0,
-      "Ecology": 40.0,
-      "Justice": 62.0
+      "Sovereignty": -25,
+      "Economy": -28,
+      "Culture": 72,
+      "Progress": 45,
+      "Ecology": 40,
+      "Justice": 62
     },
-    "euclidean_threshold": 31.0
+    "euclidean_threshold": 31
   },
   {
     "anchor_id": "TUCKER_INDANARCH",
@@ -1200,14 +1228,14 @@
       "Tucker, B. (1893). Instead of a Book."
     ],
     "target_vector": {
-      "Sovereignty": 92.0,
-      "Economy": 15.0,
-      "Culture": 65.0,
-      "Progress": 30.0,
-      "Ecology": 25.0,
-      "Justice": 58.0
+      "Sovereignty": 92,
+      "Economy": 15,
+      "Culture": 65,
+      "Progress": 30,
+      "Ecology": 25,
+      "Justice": 58
     },
-    "euclidean_threshold": 32.0
+    "euclidean_threshold": 32
   },
   {
     "anchor_id": "GESELL_FREIWIRT",
@@ -1219,13 +1247,13 @@
       "Gesell, S. (1916). The Natural Economic Order."
     ],
     "target_vector": {
-      "Sovereignty": 52.0,
-      "Economy": 12.0,
-      "Culture": 35.0,
-      "Progress": 20.0,
-      "Ecology": 45.0,
-      "Justice": 45.0
+      "Sovereignty": 52,
+      "Economy": 12,
+      "Culture": 35,
+      "Progress": 20,
+      "Ecology": 45,
+      "Justice": 45
     },
-    "euclidean_threshold": 31.0
+    "euclidean_threshold": 31
   }
 ]

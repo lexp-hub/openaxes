@@ -17,7 +17,10 @@
 import {
   AxisName,
   CORE_AXES_ORDER,
+  QuestionNode,
+  RecalibrationEvent,
   RecalibrationTargetUpdate,
+  ResponseRecord,
   VectorImpact,
 } from '../dag/types';
 
@@ -103,4 +106,72 @@ export function vectorToRecord(vector: Float64Array): Record<AxisName, number> {
     record[axis] = vector[i] ?? 0;
   }
   return record;
+}
+
+/**
+ * Computes the normalized 6-dimensional position vector across all answered
+ * nodes using directional exposure normalization.
+ *
+ * Raw additive clamping clips moderate views to ±100 as session length grows
+ * (Bodhi 30, Irminsul 72, Yggdrasil 135). Here each axis's accumulated weighted
+ * delta is divided by the maximum weighted delta reachable in that direction
+ * across the answered nodes (with a floor of 55 to avoid wild swings early on),
+ * scaled by 104 so consistent strong choices still reach ±95..±100 while
+ * moderate choices stay faithfully centered. Retroactive recalibration grafts
+ * are applied on top.
+ */
+export function computeNormalizedPositionVector(
+  responses: readonly ResponseRecord[],
+  nodeMap: ReadonlyMap<string, QuestionNode>,
+  recalibrationEvents: readonly RecalibrationEvent[] = []
+): Float64Array {
+  const sum = new Float64Array(AXIS_COUNT);
+  const posCap = new Float64Array(AXIS_COUNT);
+  const negCap = new Float64Array(AXIS_COUNT);
+
+  for (const r of responses) {
+    const node = nodeMap.get(r.node_id);
+    if (!node) continue;
+    const choice = node.choices.find((c) => c.choice_id === r.choice_id);
+    if (!choice) continue;
+
+    const w = getDepthWeight(node.tier);
+    const nPos = new Float64Array(AXIS_COUNT);
+    const nNeg = new Float64Array(AXIS_COUNT);
+
+    for (const c of node.choices) {
+      for (const imp of c.vector_impacts) {
+        const idx = AXIS_INDEX_MAP[imp.axis];
+        if (idx === undefined) continue;
+        const val = imp.delta * w;
+        if (val > nPos[idx]!) nPos[idx] = val;
+        if (val < nNeg[idx]!) nNeg[idx] = val;
+      }
+    }
+
+    for (let i = 0; i < AXIS_COUNT; i++) {
+      posCap[i] = (posCap[i] ?? 0) + (nPos[i] ?? 0);
+      negCap[i] = (negCap[i] ?? 0) + Math.abs(nNeg[i] ?? 0);
+    }
+
+    for (const imp of choice.vector_impacts) {
+      const idx = AXIS_INDEX_MAP[imp.axis];
+      if (idx === undefined) continue;
+      sum[idx] = (sum[idx] ?? 0) + imp.delta * w;
+    }
+  }
+
+  let base: Float64Array = new Float64Array(AXIS_COUNT);
+  for (let i = 0; i < AXIS_COUNT; i++) {
+    const s = sum[i] ?? 0;
+    const cap = s >= 0 ? (posCap[i] ?? 0) : (negCap[i] ?? 0);
+    const denom = Math.max(55, cap);
+    base[i] = clamp((s / denom) * 104, -100, 100);
+  }
+
+  for (const ev of recalibrationEvents) {
+    base = applyRecalibrationToVector(base, ev.applied_updates);
+  }
+
+  return base;
 }

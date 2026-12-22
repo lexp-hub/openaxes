@@ -375,8 +375,8 @@
         "id": "ec8",
         "prompt_en": "Should employers and workers form state-guided vertical syndicates to replace class conflict?",
         "prompt_it": "Imprenditori e lavoratori dovrebbero unirsi in sindacati verticali guidati dallo Stato?",
-        "context_en": "Probes national-syndicalist corporatism vs. autonomous unions and markets.",
-        "context_it": "Esplora il nazional-sindacalismo corporativo contro sindacati liberi e mercati.",
+        "context_en": "Compares joint national councils of bosses and workers against independent unions and free contracts.",
+        "context_it": "Confronta consigli nazionali uniti tra imprese e lavoratori con sindacati indipendenti e libero mercato.",
         "choices": [
           {
             "id": "A",
@@ -462,8 +462,8 @@
         "id": "ec10",
         "prompt_en": "Should firms above 50 staff be split into networks of family shops and artisanal guilds?",
         "prompt_it": "Le imprese sopra i 50 addetti dovrebbero frazionarsi in botteghe familiari e gilde locali?",
-        "context_en": "Tests Chestertonian distributism against corporate and public scale.",
-        "context_it": "Contrappone il distributismo alla grande scala privata o statale.",
+        "context_en": "Asks whether widespread small family businesses beat giant corporations and state monopolies.",
+        "context_it": "Chiede se tante piccole imprese familiari funzionino meglio di grandi gruppi privati o statali.",
         "choices": [
           {
             "id": "A",
@@ -737,8 +737,8 @@
         "id": "me1",
         "prompt_en": "When a truthful report would spark panic and harm hundreds, should it be published immediately?",
         "prompt_it": "Se una notizia vera può scatenare panico e danni immediati, va pubblicata subito?",
-        "context_en": "Classic clash between Kantian honesty duties and consequentialist harm minimization.",
-        "context_it": "Conflitto classico tra dovere di verità e riduzione del danno.",
+        "context_en": "Tests whether telling the truth matters more than preventing immediate harm to others.",
+        "context_it": "Mette a confronto il dovere di dire sempre la verità con la necessità di evitare danni immediati.",
         "choices": [
           {
             "id": "A",
@@ -1139,8 +1139,8 @@
         "id": "me11",
         "prompt_en": "Is intent or measurable outcome more decisive when judging a failed public policy?",
         "prompt_it": "Nel giudicare una politica pubblica fallita, conta di più la buona intenzione o il risultato reale?",
-        "context_en": "Pure consequentialism vs. deontological intention.",
-        "context_it": "Consequenzialismo pratico contro etica dell’intenzione.",
+        "context_en": "Asks whether we should judge choices mainly by good intentions or by real-world results.",
+        "context_it": "Chiede se valutare una scelta soprattutto dalle buone intenzioni o dai risultati concreti.",
         "choices": [
           {
             "id": "A",
@@ -3150,8 +3150,8 @@
         "id": "ph6",
         "prompt_en": "What attitude should a thinker hold toward deeply held beliefs?",
         "prompt_it": "Quale atteggiamento deve tenere un pensatore verso le proprie convinzioni?",
-        "context_en": "Tests epistemic humility vs. resolute conviction.",
-        "context_it": "Verifica umiltà epistemica rispetto a fermezza dottrinale.",
+        "context_en": "Explores whether staying open to doubt is wiser than holding firm convictions.",
+        "context_it": "Esplora se sia più saggio restare aperti al dubbio o mantenere convinzioni ferme.",
         "choices": [
           {
             "id": "A",
@@ -5143,8 +5143,8 @@
         "id": "rs1",
         "prompt_en": "What is the proper role of the state in organizing labor and industry?",
         "prompt_it": "Che ruolo deve avere lo Stato nell'organizzazione di lavoro e impresa?",
-        "context_en": "Separates Einaudian market discipline from Chestertonian distributism and national-syndicalist corporatism.",
-        "context_it": "Distingue liberal-conservatorismo di mercato, distributismo e corporativismo nazional-sindacalista.",
+        "context_en": "Compares hands-off free markets, support for small family firms, and state-guided industry councils.",
+        "context_it": "Confronta libero mercato, sostegno alle piccole imprese familiari e coordinamento statale dell’industria.",
         "choices": [
           {
             "id": "A",
@@ -5968,8 +5968,8 @@
         "id": "lb8",
         "prompt_en": "Should disputes be resolved by competing arbitration firms or neighborhood assemblies?",
         "prompt_it": "Le controversie vanno risolte da arbitri in concorrenza o assemblee di quartiere?",
-        "context_en": "Polycentric market law vs. communalism.",
-        "context_it": "Diritto policentrico di mercato contro comunalismo.",
+        "context_en": "Compares private competing mediators and courts against local neighborhood councils.",
+        "context_it": "Confronta arbitri e tribunali privati in concorrenza con assemblee di quartiere.",
         "choices": [
           {
             "id": "A",
@@ -6643,8 +6643,8 @@
         "id": "dd12",
         "prompt_en": "Should organic chambers of professions & guilds advise or replace party parliaments?",
         "prompt_it": "Camere di professioni e gilde dovrebbero affiancare o sostituire il parlamento partitico?",
-        "context_en": "Tests corporate/syndical representation vs. territorial democracy.",
-        "context_it": "Rappresentanza organica/sindacale contro parlamento partitico.",
+        "context_en": "Asks whether workers and professions should have their own chamber alongside party parliaments.",
+        "context_it": "Chiede se mestieri e categorie produttive debbano avere una camera dedicata accanto al parlamento.",
         "choices": [
           {
             "id": "A",
@@ -8502,8 +8502,8 @@
         "id": "ue4",
         "prompt_en": "Round 4 — Break every corporation over 25 employees into linked worker/family shops.",
         "prompt_it": "Round 4 — Scomporre le grandi multinazionali in reti di piccole botteghe e cooperative.",
-        "context_en": "Pure Chestertonian distributism meets Schumacher's 'Small is Beautiful'.",
-        "context_it": "Il distributismo di Chesterton incontra 'Piccolo è bello' di Schumacher.",
+        "context_en": "Asks whether keeping companies small makes communities fairer and stronger.",
+        "context_it": "Valuta se tenere piccole le aziende renda le comunità più eque e autonome.",
         "choices": [
           {
             "id": "A",
@@ -8619,8 +8619,8 @@
         "id": "ue7",
         "prompt_en": "Round 7 — Convert vacant corporate buildings into community land trusts.",
         "prompt_it": "Round 7 — Trasformare immobili vuoti speculativi in trust comunitari non vendibili.",
-        "context_en": "Commons de-commodification vs. private real estate.",
-        "context_it": "De-mercificazione fondiaria contro proprietà privata piena.",
+        "context_en": "Compares turning empty buildings into shared neighborhood trusts against private sale.",
+        "context_it": "Confronta trasformare gli edifici vuoti in spazi di quartiere condivisi con la vendita privata.",
         "choices": [
           {
             "id": "A",
@@ -8681,8 +8681,8 @@
         "id": "ue9",
         "prompt_en": "Round 9 — Organize industry into state-guided vertical syndicates uniting labor & owners.",
         "prompt_it": "Round 9 — Organizzare l’industria in sindacati verticali nazionali tra lavoro e impresa.",
-        "context_en": "National-syndicalist corporate model vs. free markets & co-ops.",
-        "context_it": "Modello corporativo nazional-sindacalista contro mercati e cooperative.",
+        "context_en": "Compares unified labor-and-owner councils against free markets or independent co-ops.",
+        "context_it": "Confronta consigli uniti tra imprese e lavoratori con liberi mercati o cooperative autonome.",
         "choices": [
           {
             "id": "A",

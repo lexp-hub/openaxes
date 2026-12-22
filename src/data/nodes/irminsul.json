@@ -4,7 +4,7 @@
     "tier": 1,
     "category": "Sovereignty",
     "prompt": "When a major public dispute divides neighborhoods or regions, who should hold final authority?",
-    "epistemic_context": "Tests whether legitimacy rests in a unified state, federated assemblies, or voluntary polycentric agreements.",
+    "epistemic_context": "Explores whether final decisions belong to a national government, regional councils, or voluntary local agreements.",
     "choices": [
       {
         "choice_id": "A",
@@ -301,7 +301,7 @@
     "tier": 1,
     "category": "Ecology",
     "prompt": "When industrial growth collides with fragile ecosystems, which principle should guide policy?",
-    "epistemic_context": "Measures anthropocentric utility against biocentric limits.",
+    "epistemic_context": "Weighs putting everyday human prosperity first against setting strict limits to protect nature.",
     "choices": [
       {
         "choice_id": "A",
@@ -504,7 +504,7 @@
     "tier": 1,
     "category": "Economy",
     "prompt": "What justifies extreme differences in wealth between individuals?",
-    "epistemic_context": "Tests Lockean/Nozickian entitlement against egalitarian and commons principles.",
+    "epistemic_context": "Asks when big differences in wealth feel earned and fair, and when society should step in.",
     "choices": [
       {
         "choice_id": "A",
@@ -838,7 +838,7 @@
     "tier": 2,
     "category": "Economy",
     "prompt": "When private property claims are challenged by strikes or housing occupations, how should title be enforced?",
-    "epistemic_context": "Axiomatic check: reveals whether market-oriented respondents rely on centralized state coercion (triggers GRAFT_PROP_SOV_01).",
+    "epistemic_context": "Looks at how property disputes should be handled when workers or tenants challenge an owner’s claim.",
     "choices": [
       {
         "choice_id": "A",
@@ -1172,7 +1172,7 @@
     "tier": 2,
     "category": "Economy",
     "prompt": "If decentralized worker cooperatives fail to meet national housing or energy targets, what comes next?",
-    "epistemic_context": "Axiomatic check: tests whether egalitarians pivot to centralized quotas (triggers GRAFT_PLAN_SOV_02).",
+    "epistemic_context": "Tests what should happen if local cooperatives fall short on urgent goals like housing or power.",
     "choices": [
       {
         "choice_id": "A",
@@ -1282,7 +1282,7 @@
     "tier": 2,
     "category": "Progress",
     "prompt": "If global warming accelerates past critical tipping points, should nations deploy stratospheric geoengineering?",
-    "epistemic_context": "Triggers GRAFT_GEO_ECL_03 when endorsed unilaterally.",
+    "epistemic_context": "Asks whether countries should test risky large-scale climate fixes without waiting for global agreement.",
     "choices": [
       {
         "choice_id": "A",
@@ -1498,7 +1498,7 @@
     "tier": 2,
     "category": "Economy",
     "prompt": "Should employers and workers be organized into unified vertical syndicates to replace class conflict?",
-    "epistemic_context": "Separates national-syndicalist/corporate unity from class struggle and laissez-faire labor markets.",
+    "epistemic_context": "Explores whether workers and bosses should negotiate inside one shared national union or separately.",
     "choices": [
       {
         "choice_id": "A",
@@ -1577,7 +1577,7 @@
     "tier": 2,
     "category": "Culture",
     "prompt": "Should full civic inclusion require linguistic and cultural assimilation?",
-    "epistemic_context": "Triggers GRAFT_CUL_SOV_05 when state-enforced assimilation is chosen.",
+    "epistemic_context": "Explores whether newcomers should adopt the majority language and culture or keep their own traditions.",
     "choices": [
       {
         "choice_id": "A",
@@ -1687,7 +1687,7 @@
     "tier": 2,
     "category": "Ecology",
     "prompt": "Is capitalism inherently incompatible with halting ecological breakdown?",
-    "epistemic_context": "Separates degrowth eco-communism (Saito) from green markets and ecomodernism.",
+    "epistemic_context": "Explores whether a market economy can solve climate change or needs deeper limits on profit and growth.",
     "choices": [
       {
         "choice_id": "A",
@@ -1804,7 +1804,7 @@
     "tier": 2,
     "category": "Sovereignty",
     "prompt": "Should parliaments represent territorial parties or organized productive professions and guilds?",
-    "epistemic_context": "Contrasts organic corporatism/syndical representation with liberal party democracy.",
+    "epistemic_context": "Asks whether parliaments should represent geographic regions and parties or trades and professions.",
     "choices": [
       {
         "choice_id": "A",
@@ -1883,7 +1883,7 @@
     "tier": 2,
     "category": "Economy",
     "prompt": "Should society cap corporate size and actively break big firms into family and artisanal shops?",
-    "epistemic_context": "Core distributist premise (Chesterton / Belloc) opposing both corporate and state concentration.",
+    "epistemic_context": "Tests whether spreading ownership across small family firms beats having large corporations or state firms.",
     "choices": [
       {
         "choice_id": "A",
@@ -2040,7 +2040,7 @@
     "tier": 2,
     "category": "Progress",
     "prompt": "Should we aim to abolish wage work altogether or dignify skilled productive labor?",
-    "epistemic_context": "Separates post-work/anti-work currents from syndicalism, distributism, and national-syndicalism.",
+    "epistemic_context": "Asks whether society should shrink paid work through machines or protect the dignity of skilled trades.",
     "choices": [
       {
         "choice_id": "A",
@@ -2106,7 +2106,7 @@
     "tier": 2,
     "category": "Ecology",
     "prompt": "Should ecological protection rely on centralized climate mandates or bioregional citizen councils?",
-    "epistemic_context": "Distinguishes eco-authoritarian/state planning from Bookchin’s social ecology.",
+    "epistemic_context": "Compares national environmental laws with decisions made by local watershed and community assemblies.",
     "choices": [
       {
         "choice_id": "A",
@@ -2168,7 +2168,7 @@
     "tier": 2,
     "category": "Justice",
     "prompt": "Does liberty mean merely absence of interference, or guaranteed material means to flourish?",
-    "epistemic_context": "Core split between classical liberalism and Hobhouse/Rawls/Sen social liberalism.",
+    "epistemic_context": "Contrasts freedom from government interference with having the real income and health needed to act.",
     "choices": [
       {
         "choice_id": "A",
@@ -2234,7 +2234,7 @@
     "tier": 2,
     "category": "Sovereignty",
     "prompt": "Should European nations transfer core sovereignty to a federal European Republic?",
-    "epistemic_context": "Tests Spinellian Ventotene federalism against Europe of nations and regionalism.",
+    "epistemic_context": "Asks how much lawmaking power European countries should share in a single federation.",
     "choices": [
       {
         "choice_id": "A",
@@ -2293,7 +2293,7 @@
     "tier": 2,
     "category": "Economy",
     "prompt": "Should property in land and workshops rest on occupancy-and-use rather than absentee paper title?",
-    "epistemic_context": "Signature premise of Proudhonian and Tuckerite mutualism.",
+    "epistemic_context": "Asks whether owning land or a workshop should require actually using it, not just holding a deed.",
     "choices": [
       {
         "choice_id": "A",
@@ -2435,7 +2435,7 @@
     "tier": 2,
     "category": "Progress",
     "prompt": "Should open-source software, medicines, and science bypass private patent monopolies?",
-    "epistemic_context": "Tests intellectual property skepticism (mutualist/left) against patent incentives.",
+    "epistemic_context": "Weighs keeping patents to reward inventors against opening science and medicine for everyone to copy.",
     "choices": [
       {
         "choice_id": "A",
@@ -2497,7 +2497,7 @@
     "tier": 2,
     "category": "Ecology",
     "prompt": "Should rivers, forests, and ecosystems hold legal personhood and court representation?",
-    "epistemic_context": "Deep ecology & bioregional rights vs. anthropocentric resource management.",
+    "epistemic_context": "Asks whether rivers and forests should have their own legal rights defended directly in court.",
     "choices": [
       {
         "choice_id": "A",
@@ -2559,7 +2559,7 @@
     "tier": 2,
     "category": "Justice",
     "prompt": "Is human nature mostly cooperative when scarcity eases, or power-seeking without firm restraint?",
-    "epistemic_context": "Anthropological optimism (Kropotkin/Rousseau) vs. realism/pessimism (Hobbes/Pareto).",
+    "epistemic_context": "Explores whether people naturally cooperate when needs are met, or need firm rules to avoid conflict.",
     "choices": [
       {
         "choice_id": "A",
@@ -2754,7 +2754,7 @@
     "tier": 2,
     "category": "Culture",
     "prompt": "Should individuals reject sacred moral duties (State, Nation, Duty) in favor of voluntary self-interest?",
-    "epistemic_context": "Tests Stirnerite egoism and anti-moralism against civic duty and altruism.",
+    "epistemic_context": "Weighs personal freedom from abstract duties against loyalty to shared civic or moral ideals.",
     "choices": [
       {
         "choice_id": "A",
@@ -2821,7 +2821,7 @@
     "tier": 2,
     "category": "Progress",
     "prompt": "Should society pursue radical life extension and genetic enhancement if safe?",
-    "epistemic_context": "Probes transhumanist acceleration vs. bioconservative/convivial restraint.",
+    "epistemic_context": "Asks whether labor unions should stay completely independent from political parties and the government.",
     "choices": [
       {
         "choice_id": "A",
@@ -2949,7 +2949,7 @@
     "tier": 2,
     "category": "Justice",
     "prompt": "Should white-collar corporate fraud be punished more severely than street theft?",
-    "epistemic_context": "Measures structural harm accountability vs. formal offense parity.",
+    "epistemic_context": "Compares punishing major financial fraud harshly with treating it like smaller individual crimes.",
     "choices": [
       {
         "choice_id": "A",
@@ -3231,7 +3231,7 @@
     "tier": 3,
     "category": "Economy",
     "prompt": "If a national syndicate sets sector wages, should strikes remain legal outside its mediation court?",
-    "epistemic_context": "Deep probe distinguishing authoritarian corporatism from pluralist social partnership.",
+    "epistemic_context": "Tests whether workers should keep the right to strike even when a national board mediates wages.",
     "choices": [
       {
         "choice_id": "A",
@@ -3293,7 +3293,7 @@
     "tier": 3,
     "category": "Culture",
     "prompt": "Should the economy be subordinated to national solidarity and spiritual cohesion rather than profit?",
-    "epistemic_context": "Tests anti-materialist national-syndicalism & communitarianism vs. commercial liberalism.",
+    "epistemic_context": "Asks whether national unity and shared values should outrank profit when setting economic policy.",
     "choices": [
       {
         "choice_id": "A",
@@ -3474,7 +3474,7 @@
     "tier": 3,
     "category": "Justice",
     "prompt": "Should individuals flagged as high-risk repeat offenders face indefinite preventive detention?",
-    "epistemic_context": "Triggers GRAFT_REST_JUS_04 when endorsed.",
+    "epistemic_context": "Weighs public safety against the right not to be held in prison after finishing a sentence.",
     "choices": [
       {
         "choice_id": "A",
@@ -3883,7 +3883,7 @@
     "tier": 3,
     "category": "Sovereignty",
     "prompt": "In an ideal society, should citizens keep an unconditional right to exit into autonomous micro-communities?",
-    "epistemic_context": "Polycentric/libertarian/municipalist synthesis test (exit vs. voice).",
+    "epistemic_context": "Tests whether people should always be free to leave and build smaller communities under their own rules.",
     "choices": [
       {
         "choice_id": "A",
@@ -4177,7 +4177,7 @@
     "tier": 3,
     "category": "Economy",
     "prompt": "Would a small holding fee on hoarded bank balances accelerate real jobs or destroy saving?",
-    "epistemic_context": "Practical test of Silvio Gesell’s Freiwirtschaft monetary reform.",
+    "epistemic_context": "Tests whether a small fee on idle cash would keep money circulating or discourage saving.",
     "choices": [
       {
         "choice_id": "A",

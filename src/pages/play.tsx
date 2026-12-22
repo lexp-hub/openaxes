@@ -4,14 +4,41 @@ import { useRouter } from 'next/router';
 import { ArrowLeft, Clock, RotateCcw } from 'lucide-react';
 import { Shell } from '@/components/layout/Shell';
 import { GlossaryText, GlossaryTooltip } from '@/components/questionnaire/GlossaryText';
+import theoreticalAnchors from '@/data/anchors/theoretical_anchors.json';
 import catalogData from '@/data/catalog/tests.json';
 import type { GlossaryEntry } from '@/data/glossary/terms';
 import { saveArchiveTestResult } from '@/engine/catalog/history';
-import { getQuestionsForLengthMode, scoreCatalogTest } from '@/engine/catalog/runner';
+import {
+  getAxisPlainInsight,
+  getQuestionsForLengthMode,
+  scoreCatalogTest,
+} from '@/engine/catalog/runner';
 import type { CatalogLengthMode, CatalogTestDef } from '@/engine/catalog/types';
+import type { TheoreticalAnchor } from '@/engine/dag/types';
 import { useLocaleStore } from '@/i18n/useLocale';
 
 const STANDALONE_TESTS = catalogData as CatalogTestDef[];
+const ANCHORS = theoreticalAnchors as TheoreticalAnchor[];
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
+
+const TEST_THINKER_MAP: Record<string, string[]> = {
+  econ_architecture: ['CLASS_LIB', 'ORDOLIB', 'MUTUALISM', 'MARXISM', 'CHESTERTON_DIST', 'SOC_DEM'],
+  moral_ethics: ['SMITH_MORAL', 'RAWLS_SOC_LIB', 'REST_ABOL', 'TRAD_CON', 'STIRNER_EGO'],
+  trolley_minigame: ['RAWLS_SOC_LIB', 'SEN_CAPAB', 'MACHIAVELLI_REAL', 'NOZICK_MIN'],
+  geopolitics_order: ['DEGAULLE_SOV', 'HABERMAS_DELIB', 'SCHMITT_DEC', 'SPINELLI_EURO'],
+  tech_future: ['LEFT_ACCEL', 'TECHNO_CAP', 'SCHUMACHER_SMALL', 'DEGROWTH'],
+  philosophy_worldview: ['GRAMSCI_HEG', 'CLASS_LIB', 'PRAG_DEM', 'PARETO_ELITE'],
+  ecology_planet: ['SAITO_ECOCOM', 'SOC_ECO', 'DEGROWTH', 'SHIVA_ECOFEM'],
+  statecraft_minigame: ['MACHIAVELLI_REAL', 'LKY_DEV', 'OLIVETTI_COM', 'BERNSTEIN_SOCDEM'],
+  left_spectrum: ['BERNSTEIN_SOCDEM', 'LUXEMBURG_COUNCIL', 'LIB_SOC', 'SAITO_ECOCOM', 'KROPOTKIN_ANCOM'],
+  right_spectrum: ['EINAUDI_LIBCON', 'ORDOLIB', 'CHESTERTON_DIST', 'PRIMO_NATSYND', 'TRAD_CON'],
+  liberty_spectrum: ['MUTUALISM', 'TUCKER_INDANARCH', 'ANARCHO_CAP', 'STIRNER_EGO', 'LIB_SOC'],
+  democracy_design: ['HABERMAS_DELIB', 'OSTROM_COMMONS', 'LUXEMBURG_COUNCIL', 'PRAG_DEM'],
+  europe_identity: ['EINAUDI_LIBCON', 'HABERMAS_DELIB', 'DEGAULLE_SOV', 'ORDOLIB'],
+  cultural_spectrum: ['TRAD_CON', 'RAWLS_SOC_LIB', 'GRAMSCI_HEG', 'WEIL_ROOTS'],
+  reform_vs_revolution: ['BERNSTEIN_SOCDEM', 'LUXEMBURG_COUNCIL', 'GRAMSCI_HEG', 'LIB_SOC'],
+  unorthodox_econ_minigame: ['GEOLIB', 'MUTUALISM', 'CHESTERTON_DIST', 'PRIMO_NATSYND'],
+};
 
 const LENGTH_META: Record<CatalogLengthMode, { label: string; en: string; it: string }> = {
   bodhi: { label: 'Bodhi', en: 'Short', it: 'Breve' },
@@ -198,6 +225,38 @@ export default function PlayCatalogTestPage() {
   const result = completed ? scoreCatalogTest(test, answers, activeQuestions) : null;
   const topArchetype = result?.rankedArchetypes[0];
 
+  const sortedByStrength = result
+    ? [...result.axisScores].sort((a, b) => Math.abs(b.score) - Math.abs(a.score))
+    : [];
+  const strongestAxis = sortedByStrength[0];
+  const secondStrongestAxis = sortedByStrength[1];
+  const mostBalancedAxis = sortedByStrength[sortedByStrength.length - 1];
+
+  const relatedThinkers = useMemo(() => {
+    const preferredIds = TEST_THINKER_MAP[test.id] ?? [];
+    const found: TheoreticalAnchor[] = [];
+    for (const id of preferredIds) {
+      const a = ANCHORS.find((item) => item.anchor_id === id);
+      if (a && !found.some((x) => x.anchor_id === a.anchor_id)) found.push(a);
+      if (found.length === 3) break;
+    }
+    if (found.length < 3) {
+      for (const a of ANCHORS) {
+        if (!found.some((x) => x.anchor_id === a.anchor_id)) found.push(a);
+        if (found.length === 3) break;
+      }
+    }
+    return found;
+  }, [test.id]);
+
+  const relatedTests = useMemo(
+    () =>
+      STANDALONE_TESTS.filter((t) => t.id !== test.id && t.category === test.category)
+        .concat(STANDALONE_TESTS.filter((t) => t.id !== test.id && t.category !== test.category))
+        .slice(0, 2),
+    [test.id, test.category]
+  );
+
   const handleExportJson = () => {
     if (!result) return;
     const payload = {
@@ -214,6 +273,11 @@ export default function PlayCatalogTestPage() {
         score: Number(s.score.toFixed(1)),
         pct: s.pct,
       })),
+      rankedArchetypes: result.rankedArchetypes.map((m) => ({
+        id: m.archetype.id,
+        title: m.archetype.title_en,
+        fitPct: Math.round(m.fitPct),
+      })),
       answers,
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
@@ -229,65 +293,134 @@ export default function PlayCatalogTestPage() {
     if (!result || !topArchetype) return;
     const canvas = canvasRef.current ?? document.createElement('canvas');
     const W = 960;
-    const H = 680;
+    const H = 780;
     canvas.width = W;
     canvas.height = H;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
     const sans = '-apple-system, BlinkMacSystemFont, "Helvetica Neue", "SF Pro Text", "Segoe UI", Roboto, sans-serif';
-    ctx.fillStyle = '#ECEEEB';
-    ctx.fillRect(0, 0, W, H);
+    const round = (x: number, y: number, w: number, h: number, r: number) => {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    };
 
+    // Dark matte slate card
+    ctx.fillStyle = '#2F353E';
+    round(0, 0, W, H, 28);
+    ctx.fill();
+
+    // Accent top stripe
+    ctx.save();
+    round(0, 0, W, 178, 28);
+    ctx.clip();
     ctx.fillStyle = test.accent;
-    ctx.fillRect(0, 0, W, 146);
+    ctx.fillRect(0, 0, W, 178);
+    ctx.fillStyle = 'rgba(0,0,0,0.16)';
+    ctx.fillRect(0, 146, W, 32);
+    ctx.restore();
 
-    ctx.fillStyle = '#FFFFFF';
-    ctx.font = `700 18px ${sans}`;
+    ctx.fillStyle = 'rgba(255,255,255,0.88)';
+    ctx.font = `700 14px ${sans}`;
+    ctx.textAlign = 'left';
     ctx.fillText(
-      `OpenAxes · ${isIt ? test.title_it : test.title_en} · ${LENGTH_META[lengthMode].label}`,
-      36,
-      42
+      `OPENAXES  ·  ${(isIt ? test.title_it : test.title_en).toUpperCase()}  ·  ${LENGTH_META[lengthMode].label.toUpperCase()}`,
+      40,
+      44
     );
+    ctx.fillStyle = '#FFFFFF';
     ctx.font = `800 38px ${sans}`;
-    ctx.fillText(isIt ? topArchetype.archetype.title_it : topArchetype.archetype.title_en, 36, 108);
+    ctx.fillText(isIt ? topArchetype.archetype.title_it : topArchetype.archetype.title_en, 40, 108);
     ctx.textAlign = 'right';
-    ctx.font = `800 34px ${sans}`;
-    ctx.fillText(`${Math.round(topArchetype.fitPct)}%`, W - 36, 106);
+    ctx.font = `800 42px ${sans}`;
+    ctx.fillText(`${Math.round(topArchetype.fitPct)}%`, W - 40, 108);
+    ctx.font = `700 11px ${sans}`;
+    ctx.fillStyle = 'rgba(255,255,255,0.85)';
+    ctx.fillText(isIt ? 'AFFINITÀ' : 'MATCH FIT', W - 40, 128);
     ctx.textAlign = 'left';
 
+    // Summary line inside bottom strip
     ctx.fillStyle = '#FFFFFF';
-    ctx.fillRect(36, 174, W - 72, 110);
-    ctx.fillStyle = '#374151';
-    ctx.font = `500 16px ${sans}`;
+    ctx.font = `500 14px ${sans}`;
     const summary = isIt ? topArchetype.archetype.summary_it : topArchetype.archetype.summary_en;
-    ctx.fillText(summary.slice(0, 86), 56, 220);
-    if (summary.length > 86) ctx.fillText(summary.slice(86, 172), 56, 246);
+    ctx.fillText(summary.length > 98 ? `${summary.slice(0, 97)}…` : summary, 40, 168);
 
-    ctx.fillStyle = '#FFFFFF';
-    ctx.fillRect(36, 304, W - 72, 316);
+    // Axis Breakdown card
+    ctx.fillStyle = '#3A414C';
+    round(40, 206, W - 80, 320, 18);
+    ctx.fill();
+    ctx.fillStyle = '#C5CCD4';
+    ctx.font = `700 12px ${sans}`;
+    ctx.fillText(isIt ? 'I TUOI ASSI' : 'YOUR AXES', 64, 238);
+
+    const axStep = Math.min(68, 250 / Math.max(1, result.axisScores.length));
     result.axisScores.forEach((s, i) => {
-      const y = 346 + i * 68;
+      const y = 276 + i * axStep;
       const domPos = s.score >= 0;
       const domPct = domPos ? s.pct : 100 - s.pct;
       const pole = domPos
         ? isIt ? s.axis.pos_it : s.axis.pos_en
         : isIt ? s.axis.neg_it : s.axis.neg_en;
-      ctx.fillStyle = '#111827';
+      ctx.fillStyle = '#FFFFFF';
       ctx.font = `700 15px ${sans}`;
-      ctx.fillText(`${isIt ? s.axis.name_it : s.axis.name_en} — ${pole}`, 56, y);
-      ctx.textAlign = 'right';
-      ctx.fillText(`${domPct}%`, W - 56, y);
       ctx.textAlign = 'left';
-      ctx.fillStyle = '#E5E7EB';
-      ctx.fillRect(56, y + 12, W - 112, 14);
+      ctx.fillText(`${isIt ? s.axis.name_it : s.axis.name_en} · ${pole}`, 64, y);
+      ctx.textAlign = 'right';
+      ctx.fillText(`${domPct}%`, W - 64, y);
+      ctx.textAlign = 'left';
+      ctx.fillStyle = 'rgba(255,255,255,0.14)';
+      round(64, y + 10, W - 128, 10, 5);
+      ctx.fill();
       ctx.fillStyle = s.axis.color;
-      ctx.fillRect(56, y + 12, Math.max(8, ((W - 112) * domPct) / 100), 14);
+      round(64, y + 10, Math.max(10, ((W - 128) * domPct) / 100), 10, 5);
+      ctx.fill();
     });
 
-    ctx.fillStyle = '#4B5563';
+    // Runner-up archetypes panel
+    ctx.fillStyle = '#3A414C';
+    round(40, 550, W - 80, 146, 18);
+    ctx.fill();
+    ctx.fillStyle = '#C5CCD4';
     ctx.font = `700 12px ${sans}`;
-    ctx.fillText('lexp-hub.github.io/openaxes', 36, H - 22);
+    ctx.fillText(isIt ? 'CLASSIFICA PROFILI' : 'ARCHETYPE RANKING', 64, 582);
+
+    const runnerCols = Math.min(3, Math.max(1, result.rankedArchetypes.length - 1));
+    const chipW = (W - 128 - 16 * (runnerCols - 1)) / runnerCols;
+    result.rankedArchetypes.slice(1, 1 + runnerCols).forEach((m, i) => {
+      const cx = 64 + i * (chipW + 16);
+      ctx.fillStyle = '#2F353E';
+      round(cx, 602, chipW, 70, 12);
+      ctx.fill();
+      ctx.fillStyle = '#C5CCD4';
+      ctx.font = `700 11px ${sans}`;
+      ctx.fillText(`#${i + 2}`, cx + 16, 628);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = `700 15px ${sans}`;
+      const lbl = isIt ? m.archetype.title_it : m.archetype.title_en;
+      ctx.fillText(lbl.length > 22 ? `${lbl.slice(0, 21)}…` : lbl, cx + 16, 652);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = test.accent;
+      ctx.font = `800 16px ${sans}`;
+      ctx.fillText(`${Math.round(m.fitPct)}%`, cx + chipW - 16, 632);
+      ctx.textAlign = 'left';
+    });
+
+    // Footer
+    ctx.fillStyle = '#C5CCD4';
+    ctx.font = `700 13px ${sans}`;
+    ctx.fillText('LEXP-HUB.GITHUB.IO/OPENAXES ↗', 40, H - 30);
+    ctx.textAlign = 'right';
+    ctx.font = `600 12px ${sans}`;
+    ctx.fillText(`${activeQuestions.length} ${isIt ? 'domande' : 'questions'} · Open Source`, W - 40, H - 30);
 
     const url = canvas.toDataURL('image/png');
     const a = document.createElement('a');
@@ -516,6 +649,7 @@ export default function PlayCatalogTestPage() {
 
         {completed && result && topArchetype && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+            {/* Hero Archetype Card */}
             <section
               style={{
                 background: test.accent,
@@ -524,23 +658,93 @@ export default function PlayCatalogTestPage() {
                 padding: 'clamp(22px, 4vw, 34px)',
                 display: 'flex',
                 flexDirection: 'column',
-                gap: '8px',
+                gap: '10px',
               }}
             >
-              <span className="oa-mono" style={{ fontSize: '0.72rem', letterSpacing: '0.08em', opacity: 0.85 }}>
-                {LENGTH_META[lengthMode].label.toUpperCase()} · {isIt ? 'PROFILO PIÙ AFFINE' : 'CLOSEST ARCHETYPE MATCH'} · {Math.round(topArchetype.fitPct)}%
+              <span className="oa-mono" style={{ fontSize: '0.72rem', letterSpacing: '0.08em', opacity: 0.88 }}>
+                {LENGTH_META[lengthMode].label.toUpperCase()} · {activeQuestions.length} {isIt ? 'DOMANDE' : 'QUESTIONS'} · {isIt ? 'PROFILO PIÙ AFFINE' : 'CLOSEST ARCHETYPE MATCH'} · {Math.round(topArchetype.fitPct)}%
               </span>
               <h2 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(28px, 4vw, 40px)', color: '#FFFFFF' }}>
                 {isIt ? topArchetype.archetype.title_it : topArchetype.archetype.title_en}
               </h2>
-              <p style={{ margin: 0, fontSize: '1rem', color: 'rgba(255,255,255,0.9)', lineHeight: 1.55 }}>
+              <p style={{ margin: 0, fontSize: '1rem', color: 'rgba(255,255,255,0.92)', lineHeight: 1.55 }}>
                 {isIt ? topArchetype.archetype.summary_it : topArchetype.archetype.summary_en}
               </p>
             </section>
 
-            <section className="oa-card" style={{ background: '#FFFFFF', border: '1px solid #D4DAD1', display: 'flex', flexDirection: 'column', gap: '14px' }}>
+            {/* In Practice / Key Tensions */}
+            {strongestAxis && mostBalancedAxis && (
+              <section className="oa-grid-2" style={{ gap: '12px' }}>
+                <div className="oa-card" style={{ background: '#FFFFFF', border: '1px solid #D4DAD1' }}>
+                  <span className="oa-mono" style={{ fontSize: '0.7rem', color: test.accent, fontWeight: 700 }}>
+                    {isIt ? '— COSA TI GUIDA DI PIÙ' : '— WHAT DRIVES YOUR PROFILE'}
+                  </span>
+                  <p style={{ margin: '8px 0 0', fontSize: '0.92rem', color: '#1F2937', lineHeight: 1.5 }}>
+                    {isIt ? (
+                      <>
+                        I tuoi pilastri più chiari sono{' '}
+                        <strong>
+                          {strongestAxis.score >= 0 ? strongestAxis.axis.pos_it : strongestAxis.axis.neg_it}
+                        </strong>
+                        {secondStrongestAxis && secondStrongestAxis.axis.id !== strongestAxis.axis.id && (
+                          <>
+                            {' '}e{' '}
+                            <strong>
+                              {secondStrongestAxis.score >= 0
+                                ? secondStrongestAxis.axis.pos_it
+                                : secondStrongestAxis.axis.neg_it}
+                            </strong>
+                          </>
+                        )}
+                        . Quando le scelte diventano difficili, tendi a difendere questi principi per primi.
+                      </>
+                    ) : (
+                      <>
+                        Your clearest anchors are{' '}
+                        <strong>
+                          {strongestAxis.score >= 0 ? strongestAxis.axis.pos_en : strongestAxis.axis.neg_en}
+                        </strong>
+                        {secondStrongestAxis && secondStrongestAxis.axis.id !== strongestAxis.axis.id && (
+                          <>
+                            {' '}and{' '}
+                            <strong>
+                              {secondStrongestAxis.score >= 0
+                                ? secondStrongestAxis.axis.pos_en
+                                : secondStrongestAxis.axis.neg_en}
+                            </strong>
+                          </>
+                        )}
+                        . Under pressure, you prioritize these commitments first.
+                      </>
+                    )}
+                  </p>
+                </div>
+
+                <div className="oa-card" style={{ background: '#FFFFFF', border: '1px solid #D4DAD1' }}>
+                  <span className="oa-mono" style={{ fontSize: '0.7rem', color: '#B45309', fontWeight: 700 }}>
+                    {isIt ? '— DOVE RESTI PIÙ APERTO' : '— WHERE YOU STAY FLEXIBLE'}
+                  </span>
+                  <p style={{ margin: '8px 0 0', fontSize: '0.92rem', color: '#1F2937', lineHeight: 1.5 }}>
+                    {isIt ? (
+                      <>
+                        Su <strong>{mostBalancedAxis.axis.name_it}</strong> mostri la posizione più aperta tra{' '}
+                        {mostBalancedAxis.axis.neg_it.toLowerCase()} e {mostBalancedAxis.axis.pos_it.toLowerCase()}: è il punto in cui valuti di più caso per caso.
+                      </>
+                    ) : (
+                      <>
+                        On <strong>{mostBalancedAxis.axis.name_en}</strong> you stay most open between{' '}
+                        {mostBalancedAxis.axis.neg_en.toLowerCase()} and {mostBalancedAxis.axis.pos_en.toLowerCase()}: this is where you weigh context most carefully.
+                      </>
+                    )}
+                  </p>
+                </div>
+              </section>
+            )}
+
+            {/* Plain-Language Axis Breakdown */}
+            <section className="oa-card" style={{ background: '#FFFFFF', border: '1px solid #D4DAD1', display: 'flex', flexDirection: 'column', gap: '18px' }}>
               <h3 style={{ margin: 0, fontSize: '1.1rem', color: '#111827' }}>
-                {isIt ? 'Scomposizione sugli Assi' : 'Axis Breakdown'}
+                {isIt ? 'I Tuoi Assi Spiegati in Breve' : 'Your Axes in Plain Language'}
               </h3>
               {result.axisScores.map((s) => {
                 const domPos = s.score >= 0;
@@ -550,7 +754,7 @@ export default function PlayCatalogTestPage() {
                   : isIt ? s.axis.neg_it : s.axis.neg_en;
                 return (
                   <div key={s.axis.id}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', fontSize: '0.9rem', marginBottom: '5px' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', fontSize: '0.92rem', marginBottom: '5px', gap: '8px' }}>
                       <strong style={{ color: '#111827' }}>{isIt ? s.axis.name_it : s.axis.name_en}</strong>
                       <span className="oa-mono" style={{ fontWeight: 700, color: s.axis.color }}>
                         {domPct}% {domLabel}
@@ -573,28 +777,124 @@ export default function PlayCatalogTestPage() {
                       <span>{isIt ? s.axis.neg_it : s.axis.neg_en}</span>
                       <span>{isIt ? s.axis.pos_it : s.axis.pos_en}</span>
                     </div>
+                    <p style={{ margin: '5px 0 0', fontSize: '0.84rem', color: '#4B5563', lineHeight: 1.45 }}>
+                      {getAxisPlainInsight(s, locale)}
+                    </p>
                   </div>
                 );
               })}
             </section>
 
+            {/* Full Archetype Ranking */}
+            <section className="oa-card" style={{ background: '#FFFFFF', border: '1px solid #D4DAD1', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              <h3 style={{ margin: 0, fontSize: '1.1rem', color: '#111827' }}>
+                {isIt ? 'Classifica Completa dei Profili' : 'Full Archetype Spectrum'}
+              </h3>
+              {result.rankedArchetypes.map((m, idx) => {
+                const pct = Math.round(m.fitPct);
+                const isWinner = idx === 0;
+                return (
+                  <div
+                    key={m.archetype.id}
+                    style={{
+                      padding: '12px 14px',
+                      borderRadius: '12px',
+                      background: isWinner ? '#F0FDF4' : '#F6F7F5',
+                      border: isWinner ? `1.5px solid ${test.accent}` : '1px solid #E5E7EB',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '6px',
+                    }}
+                  >
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '8px' }}>
+                      <strong style={{ fontSize: '0.94rem', color: '#111827' }}>
+                        #{idx + 1} · {isIt ? m.archetype.title_it : m.archetype.title_en}
+                      </strong>
+                      <span className="oa-mono" style={{ fontWeight: 700, color: isWinner ? test.accent : '#374151' }}>
+                        {pct}%
+                      </span>
+                    </div>
+                    <div style={{ height: '6px', borderRadius: '999px', background: '#E5E7EB', overflow: 'hidden' }}>
+                      <div style={{ width: `${pct}%`, height: '100%', background: isWinner ? test.accent : '#6B7280' }} />
+                    </div>
+                    <span style={{ fontSize: '0.82rem', color: '#4B5563', lineHeight: 1.4 }}>
+                      {isIt ? m.archetype.summary_it : m.archetype.summary_en}
+                    </span>
+                  </div>
+                );
+              })}
+            </section>
+
+            {/* Related Thinkers */}
             <section className="oa-card" style={{ background: '#FFFFFF', border: '1px solid #D4DAD1' }}>
-              <h3 style={{ margin: '0 0 10px', fontSize: '1rem', color: '#111827' }}>
-                {isIt ? 'Altri profili vicini' : 'Runner-up archetypes'}
+              <h3 style={{ margin: '0 0 12px', fontSize: '1.05rem', color: '#111827' }}>
+                {isIt ? 'Autori da approfondire su questo tema' : 'Thinkers to explore on this topic'}
+              </h3>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 210px), 1fr))', gap: '10px' }}>
+                {relatedThinkers.map((th) => (
+                  <div
+                    key={th.anchor_id}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '10px',
+                      padding: '10px',
+                      borderRadius: '12px',
+                      background: '#F6F7F5',
+                      border: '1px solid #E5E7EB',
+                    }}
+                  >
+                    <img
+                      src={`${BASE_PATH}/portraits/${th.anchor_id}.jpg`}
+                      alt={th.thinker_name}
+                      style={{ width: '42px', height: '42px', borderRadius: '50%', objectFit: 'cover', flexShrink: 0, background: '#E5E7EB' }}
+                    />
+                    <div style={{ minWidth: 0 }}>
+                      <div style={{ fontWeight: 700, fontSize: '0.88rem', color: '#111827', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                        {th.thinker_name}
+                      </div>
+                      <div style={{ fontSize: '0.76rem', color: '#4B5563', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                        {th.label}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* Next Recommended Tests */}
+            <section className="oa-card" style={{ background: '#FFFFFF', border: '1px solid #D4DAD1' }}>
+              <h3 style={{ margin: '0 0 10px', fontSize: '1.02rem', color: '#111827' }}>
+                {isIt ? 'Prossimi test consigliati' : 'Suggested next tests'}
               </h3>
               <div className="oa-grid-2" style={{ gap: '10px' }}>
-                {result.rankedArchetypes.slice(1, 3).map((m) => (
-                  <div key={m.archetype.id} style={{ padding: '10px 12px', borderRadius: '10px', background: '#F6F7F5', display: 'flex', justifyContent: 'space-between', gap: '8px' }}>
-                    <strong style={{ fontSize: '0.9rem' }}>{isIt ? m.archetype.title_it : m.archetype.title_en}</strong>
-                    <span className="oa-mono" style={{ fontWeight: 700 }}>{Math.round(m.fitPct)}%</span>
-                  </div>
+                {relatedTests.map((rt) => (
+                  <Link
+                    key={rt.id}
+                    href={`/play?id=${rt.id}&mode=${lengthMode}`}
+                    className="oa-card-hover"
+                    style={{
+                      display: 'block',
+                      padding: '12px 14px',
+                      borderRadius: '12px',
+                      background: '#F6F7F5',
+                      border: '1px solid #D4DAD1',
+                    }}
+                  >
+                    <strong style={{ display: 'block', fontSize: '0.92rem', color: '#111827' }}>
+                      {isIt ? rt.title_it : rt.title_en}
+                    </strong>
+                    <span style={{ fontSize: '0.8rem', color: '#4B5563' }}>
+                      {isIt ? rt.subtitle_it : rt.subtitle_en}
+                    </span>
+                  </Link>
                 ))}
               </div>
             </section>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
               <button type="button" className="oa-btn oa-btn-primary" onClick={handleDownloadPng}>
-                {isIt ? 'Scarica PNG ↓' : 'Download PNG ↓'}
+                {isIt ? 'Scarica Poster PNG ↓' : 'Download PNG Poster ↓'}
               </button>
               <button type="button" className="oa-btn oa-btn-secondary" onClick={handleExportJson}>
                 {isIt ? 'Esporta JSON' : 'Export JSON'}

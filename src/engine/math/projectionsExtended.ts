@@ -796,3 +796,232 @@ export function computeFarthestOpposites(
       : [],
   };
 }
+
+export type EverydayAxisIcon =
+  | 'federal'
+  | 'democracy'
+  | 'liberty'
+  | 'culture'
+  | 'peace'
+  | 'private'
+  | 'market'
+  | 'global'
+  | 'secular'
+  | 'progress'
+  | 'ecology'
+  | 'tech';
+
+export interface EverydayAxisScore {
+  id: string;
+  name_en: string;
+  name_it: string;
+  dominant_en: string;
+  dominant_it: string;
+  pos_en: string;
+  pos_it: string;
+  neg_en: string;
+  neg_it: string;
+  /** Signed score in [-100, +100] (positive = pos pole, negative = neg pole). */
+  score: number;
+  /** Dominant pole percentage in [50, 100]. */
+  pct: number;
+  /** Positive pole percentage in [0, 100]. */
+  posPct: number;
+  dominantPositive: boolean;
+  color: string;
+  icon: EverydayAxisIcon;
+}
+
+interface EverydayAxisDef {
+  id: string;
+  name_en: string;
+  name_it: string;
+  pos_en: string;
+  pos_it: string;
+  neg_en: string;
+  neg_it: string;
+  color: string;
+  icon: EverydayAxisIcon;
+  weights: Partial<Record<AxisName, number>>;
+}
+
+const EVERYDAY_12_DEFS: EverydayAxisDef[] = [
+  {
+    id: 'federal_unitary',
+    name_en: 'Federal / Unitary',
+    name_it: 'Federale / Unitario',
+    pos_en: 'Federal',
+    pos_it: 'Federale',
+    neg_en: 'Unitary',
+    neg_it: 'Unitario',
+    color: '#2563EB',
+    icon: 'federal',
+    weights: { Sovereignty: 0.85, Economy: 0.15 },
+  },
+  {
+    id: 'democracy_authority',
+    name_en: 'Democracy / Authority',
+    name_it: 'Democrazia / Autorità',
+    pos_en: 'Democracy',
+    pos_it: 'Democrazia',
+    neg_en: 'Authority',
+    neg_it: 'Autorità',
+    color: '#0D9488',
+    icon: 'democracy',
+    weights: { Sovereignty: 0.55, Justice: 0.25, Culture: 0.2 },
+  },
+  {
+    id: 'liberty_order',
+    name_en: 'Liberty / Order',
+    name_it: 'Libertà / Ordine',
+    pos_en: 'Liberty',
+    pos_it: 'Libertà',
+    neg_en: 'Order',
+    neg_it: 'Ordine',
+    color: '#D97706',
+    icon: 'liberty',
+    weights: { Sovereignty: 0.4, Justice: 0.35, Culture: 0.25 },
+  },
+  {
+    id: 'multicultural_tradition',
+    name_en: 'Multicultural / Traditional',
+    name_it: 'Multiculturalismo / Tradizione',
+    pos_en: 'Multicultural',
+    pos_it: 'Multiculturalismo',
+    neg_en: 'Traditional',
+    neg_it: 'Tradizione',
+    color: '#7C3AED',
+    icon: 'culture',
+    weights: { Culture: 0.85, Sovereignty: 0.15 },
+  },
+  {
+    id: 'pacifist_interventionist',
+    name_en: 'Pacifist / Interventionist',
+    name_it: 'Pacifista / Interventista',
+    pos_en: 'Pacifist',
+    pos_it: 'Pacifista',
+    neg_en: 'Interventionist',
+    neg_it: 'Interventista',
+    color: '#0891B2',
+    icon: 'peace',
+    weights: { Justice: 0.5, Sovereignty: 0.35, Ecology: 0.15 },
+  },
+  {
+    id: 'private_public',
+    name_en: 'Private / Public',
+    name_it: 'Privato / Pubblico',
+    pos_en: 'Private',
+    pos_it: 'Privato',
+    neg_en: 'Public',
+    neg_it: 'Pubblico',
+    color: '#64748B',
+    icon: 'private',
+    weights: { Economy: 0.9, Sovereignty: 0.1 },
+  },
+  {
+    id: 'market_planning',
+    name_en: 'Market / Planning',
+    name_it: 'Mercato / Pianificazione',
+    pos_en: 'Market',
+    pos_it: 'Mercato',
+    neg_en: 'Planning',
+    neg_it: 'Pianificazione',
+    color: '#E11D48',
+    icon: 'market',
+    weights: { Economy: 0.8, Progress: 0.2 },
+  },
+  {
+    id: 'globalism_sovereignism',
+    name_en: 'Globalism / Sovereignty',
+    name_it: 'Globalismo / Sovranismo',
+    pos_en: 'Globalism',
+    pos_it: 'Globalismo',
+    neg_en: 'Sovereignty',
+    neg_it: 'Sovranismo',
+    color: '#0284C7',
+    icon: 'global',
+    weights: { Culture: 0.5, Progress: 0.25, Economy: 0.25 },
+  },
+  {
+    id: 'secular_religious',
+    name_en: 'Secular / Religious',
+    name_it: 'Laico / Religioso',
+    pos_en: 'Secular',
+    pos_it: 'Laico',
+    neg_en: 'Religious',
+    neg_it: 'Religioso',
+    color: '#EA580C',
+    icon: 'secular',
+    weights: { Culture: 0.75, Progress: 0.25 },
+  },
+  {
+    id: 'progressive_conservative',
+    name_en: 'Progressive / Conservative',
+    name_it: 'Progressista / Conservatore',
+    pos_en: 'Progressive',
+    pos_it: 'Progressista',
+    neg_en: 'Conservative',
+    neg_it: 'Conservatore',
+    color: '#DB2777',
+    icon: 'progress',
+    weights: { Culture: 0.65, Progress: 0.35 },
+  },
+  {
+    id: 'ecology_growth',
+    name_en: 'Ecology / Growth',
+    name_it: 'Ecologia / Crescita',
+    pos_en: 'Ecology',
+    pos_it: 'Ecologia',
+    neg_en: 'Growth',
+    neg_it: 'Crescita',
+    color: '#16A34A',
+    icon: 'ecology',
+    weights: { Ecology: 0.9, Progress: -0.1 },
+  },
+  {
+    id: 'technology_caution',
+    name_en: 'Technology / Caution',
+    name_it: 'Tecnologia / Precauzione',
+    pos_en: 'Technology',
+    pos_it: 'Tecnologia',
+    neg_en: 'Caution',
+    neg_it: 'Precauzione',
+    color: '#4F46E5',
+    icon: 'tech',
+    weights: { Progress: 0.85, Ecology: -0.15 },
+  },
+];
+
+/**
+ * Projects the 6 core OpenAxes onto 12 everyday, intuitive political axes
+ * that ordinary readers immediately understand on posters and shareable cards.
+ */
+export function computeEveryday12Axes(
+  positions: Float64Array,
+  doubt: Float64Array,
+  _responses?: readonly ResponseRecord[]
+): EverydayAxisScore[] {
+  return EVERYDAY_12_DEFS.map((def) => {
+    const { score } = projectWeightedValue(positions, doubt, def.weights);
+    const dominantPositive = score >= 0;
+    const posPct = Math.round(((score + 100) / 200) * 100);
+    const pct = clamp(dominantPositive ? posPct : 100 - posPct, 50, 100);
+    return {
+      id: def.id,
+      name_en: def.name_en,
+      name_it: def.name_it,
+      dominant_en: dominantPositive ? def.pos_en : def.neg_en,
+      dominant_it: dominantPositive ? def.pos_it : def.neg_it,
+      pos_en: def.pos_en,
+      pos_it: def.pos_it,
+      neg_en: def.neg_en,
+      neg_it: def.neg_it,
+      score,
+      pct,
+      posPct,
+      dominantPositive,
+      color: def.color,
+      icon: def.icon,
+    };
+  });
+}

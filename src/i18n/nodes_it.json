@@ -1,7 +1,7 @@
 {
   "SOV_ROOT_001": {
     "prompt": "Quando una controversia pubblica divide quartieri o regioni, chi dovrebbe avere l’autorità finale?",
-    "epistemic_context": "Verifica se la legittimità risiede in uno Stato unitario, in assemblee federate o in accordi policentrici volontari.",
+    "epistemic_context": "Esplora se l’ultima parola spetti allo Stato centrale, a consigli regionali o ad accordi locali volontari.",
     "choices": {
       "A": {
         "label": "Legge nazionale unitaria",
@@ -89,7 +89,7 @@
   },
   "ECL_ROOT_005": {
     "prompt": "Quando la crescita industriale entra in conflitto con ecosistemi fragili, quale principio deve guidare le scelte?",
-    "epistemic_context": "Misura l’utilità antropocentrica rispetto ai limiti biocentrici.",
+    "epistemic_context": "Mette a confronto dare priorità al benessere umano immediato e porre limiti chiari per proteggere la natura.",
     "choices": {
       "A": {
         "label": "Prima il benessere umano",
@@ -151,7 +151,7 @@
   },
   "ECO_AX_008": {
     "prompt": "Cosa giustifica forti disuguaglianze di ricchezza tra individui?",
-    "epistemic_context": "Confronta il titolo proprietario liberale con i principi egualitari e dei beni comuni.",
+    "epistemic_context": "Chiede quando grandi differenze di ricchezza appaiono meritate e quando la società dovrebbe intervenire.",
     "choices": {
       "A": {
         "label": "Lo scambio volontario è giusto",
@@ -259,7 +259,7 @@
   },
   "ECO_PROP_014": {
     "prompt": "Quando i titoli di proprietà privata sono contestati da scioperi o occupazioni abitative, come va fatto rispettare il titolo?",
-    "epistemic_context": "Verifica assiomatica: rivela se i sostenitori del mercato si appoggiano alla coercizione statale.",
+    "epistemic_context": "Osserva come gestire i conflitti sulla proprietà quando lavoratori o inquilini contestano un titolo.",
     "choices": {
       "A": {
         "label": "Polizia statale e sgomberi d’urgenza",
@@ -277,7 +277,7 @@
   },
   "ECO_PLAN_015": {
     "prompt": "Se le cooperative decentralizzate non riescono a raggiungere gli obiettivi nazionali di casa o energia, cosa fare?",
-    "epistemic_context": "Verifica assiomatica: testa se gli egualitari ripiegano su quote centralizzate.",
+    "epistemic_context": "Verifica cosa fare se le cooperative locali non bastano per coprire bisogni urgenti come casa ed energia.",
     "choices": {
       "A": {
         "label": "Imporre quote statali vincolanti",
@@ -403,7 +403,7 @@
   },
   "PRG_GEO_022": {
     "prompt": "Se il riscaldamento globale superasse soglie critiche, le nazioni dovrebbero ricorrere alla geoingegneria stratosferica?",
-    "epistemic_context": "Verifica se i rispondenti accettano interventi tecnologici unilaterali sul clima.",
+    "epistemic_context": "Chiede se sia giusto provare interventi climatici su larga scala anche senza un accordo globale.",
     "choices": {
       "A": {
         "label": "Agire subito, anche unilateralmente",
@@ -493,7 +493,7 @@
   },
   "CUL_ASSIM_028": {
     "prompt": "La piena inclusione civica dovrebbe richiedere l’assimilazione linguistica e culturale?",
-    "epistemic_context": "Sonda l’assimilazionismo civico contro il pluralismo multiculturale.",
+    "epistemic_context": "Esplora se chi arriva dovrebbe adattarsi alla lingua e cultura locale o mantenere le proprie tradizioni.",
     "choices": {
       "A": {
         "label": "Sì, richiedere standard culturali condivisi",
@@ -655,7 +655,7 @@
   },
   "JUS_PREV_038": {
     "prompt": "Chi viene valutato ad alto rischio di recidiva dovrebbe poter subire una detenzione preventiva a tempo indeterminato?",
-    "epistemic_context": "Verifica i limiti dell’incapacitazione preventiva rispetto al giusto processo.",
+    "epistemic_context": "Bilancia la sicurezza pubblica con il diritto a non restare in carcere oltre la fine della pena.",
     "choices": {
       "A": {
         "label": "Sì, la sicurezza pubblica viene prima",
@@ -799,7 +799,7 @@
   },
   "YGG_ECO_046": {
     "prompt": "Le cooperative di lavoratori dovrebbero ricevere credito agevolato rispetto alle società per azioni?",
-    "epistemic_context": "Confronta neutralità del credito e sostegno alla democrazia economica.",
+    "epistemic_context": "Confronta regole di credito uguali per tutti con prestiti agevolati per le cooperative di lavoratori.",
     "choices": {
       "A": {
         "label": "Mantenere il credito neutrale tra imprese",
@@ -889,7 +889,7 @@
   },
   "EX_T2_051": {
     "prompt": "Imprenditori e lavoratori andrebbero uniti in sindacati verticali per superare il conflitto di classe?",
-    "epistemic_context": "Distingue il sindacalismo nazionale/corporativo dalla lotta di classe e dal libero mercato del lavoro.",
+    "epistemic_context": "Esplora se lavoratori e imprese dovrebbero organizzarsi insieme in un unico sindacato o restare divisi.",
     "choices": {
       "A": {
         "label": "Sì, sindacati verticali riconosciuti dallo Stato",
@@ -911,7 +911,7 @@
   },
   "EX_T2_052": {
     "prompt": "Il parlamento dovrebbe rappresentare partiti territoriali o categorie produttive e gilde?",
-    "epistemic_context": "Contrappone corporativismo organico e rappresentanza sindacale alla democrazia partitica.",
+    "epistemic_context": "Chiede se il parlamento debba rappresentare territori e partiti oppure mestieri e categorie produttive.",
     "choices": {
       "A": {
         "label": "Camere organiche di professioni e sindacati",
@@ -955,7 +955,7 @@
   },
   "EX_T2_054": {
     "prompt": "Conviene limitare la dimensione delle imprese favorendo botteghe familiari e artigiane?",
-    "epistemic_context": "Premessa centrale del distributismo contro la concentrazione privata e statale.",
+    "epistemic_context": "Valuta se sia meglio diffondere la proprietà tra piccole imprese familiari rispetto a grandi gruppi o allo Stato.",
     "choices": {
       "A": {
         "label": "Sì — proprietà diffusa sopra la grande scala",
@@ -1021,7 +1021,7 @@
   },
   "EX_T2_057": {
     "prompt": "La proprietà di terre e laboratori dovrebbe basarsi sull’uso diretto anziché su titoli assenteisti?",
-    "epistemic_context": "Premessa distintiva del mutualismo (Proudhon, Tucker) contro la rendita passiva.",
+    "epistemic_context": "Chiede se possedere terre o locali debba richiedere l’uso diretto anziché solo un titolo sulla carta.",
     "choices": {
       "A": {
         "label": "Sì — solo possesso legato all’uso diretto",
@@ -1101,7 +1101,7 @@
   },
   "EX_T2_061": {
     "prompt": "L’individuo dovrebbe rifiutare doveri sacri astratti (Stato, Nazione, Dovere) per la libera unione?",
-    "epistemic_context": "Esplora l’egoismo di Max Stirner contro dovere civico e altruismo obbligatorio.",
+    "epistemic_context": "Mette a confronto la libertà individuale da doveri astratti e la fedeltà a ideali civici condivisi.",
     "choices": {
       "A": {
         "label": "Sì — solo libere unioni tra individui sovrani",
@@ -1119,7 +1119,7 @@
   },
   "EX_T2_062": {
     "prompt": "L’obiettivo dovrebbe essere superare il lavoro salariato o nobilitare il lavoro produttivo?",
-    "epistemic_context": "Distingue il post-work/anti-lavoro da sindacalismo, distributismo e produttivismo.",
+    "epistemic_context": "Chiede se ridurre il lavoro salariato grazie alle macchine o valorizzare la dignità dei mestieri.",
     "choices": {
       "A": {
         "label": "Ridurre drasticamente il lavoro con automazione e comuni",
@@ -1137,7 +1137,7 @@
   },
   "EX_T2_063": {
     "prompt": "Il capitalismo è intrinsecamente incompatibile con il rispetto dei limiti ecologici?",
-    "epistemic_context": "Distingue l’eco-comunismo della decrescita (Saito) da mercati verdi ed ecomodernismo.",
+    "epistemic_context": "Esplora se l’economia di mercato possa frenare la crisi climatica o se servano limiti a profitto e crescita.",
     "choices": {
       "A": {
         "label": "Sì — sostituire il profitto con eco-comuni",
@@ -1155,7 +1155,7 @@
   },
   "EX_T2_064": {
     "prompt": "La tutela ambientale deve passare da piani statali centrali o da consigli bioregionali locali?",
-    "epistemic_context": "Distingue pianificazione climatica centrale ed ecologia sociale municipalista.",
+    "epistemic_context": "Confronta leggi ambientali nazionali con decisioni prese da assemblee locali del territorio.",
     "choices": {
       "A": {
         "label": "Assemblee bioregionali sui bacini naturali",
@@ -1173,7 +1173,7 @@
   },
   "EX_T2_065": {
     "prompt": "Gli Stati europei dovrebbero cedere parte della sovranità a una Repubblica Federale Europea?",
-    "epistemic_context": "Distingue federalismo europeo (Spinelli) da confederazione di Stati nazionali.",
+    "epistemic_context": "Chiede quanto potere legislativo gli Stati europei dovrebbero condividere in una vera federazione.",
     "choices": {
       "A": {
         "label": "Sì — costituzione e parlamento federale sovrano",
@@ -1227,7 +1227,7 @@
   },
   "EX_T2_068": {
     "prompt": "La libertà è solo assenza di divieti oppure anche accesso ai mezzi materiali per realizzarsi?",
-    "epistemic_context": "Divario tra liberalismo classico e social-liberalismo (Hobhouse, Rawls, Sen).",
+    "epistemic_context": "Contrappone la libertà dai divieti alla disponibilità concreta di risorse e salute per scegliere davvero.",
     "choices": {
       "A": {
         "label": "Capacità reali: sanità, istruzione e casa garantite",
@@ -1353,7 +1353,7 @@
   },
   "EX_T2_075": {
     "prompt": "Software, farmaci e ricerca scientifica dovrebbero essere aperti senza monopoli di brevetto?",
-    "epistemic_context": "Mette a confronto conoscenza comune e incentivi proprietari.",
+    "epistemic_context": "Bilancia i brevetti per premiare chi inventa con la condivisione libera di farmaci, software e ricerca.",
     "choices": {
       "A": {
         "label": "Abolire gran parte dei brevetti come monopoli artificiali",
@@ -1371,7 +1371,7 @@
   },
   "EX_T2_076": {
     "prompt": "La società dovrebbe favorire longevità estrema e potenziamento genetico se dimostrati sicuri?",
-    "epistemic_context": "Distingue accelerazione transumanista e prudenza bioconservatrice o conviviale.",
+    "epistemic_context": "Chiede se i sindacati dovrebbero restare totalmente indipendenti da partiti e governo.",
     "choices": {
       "A": {
         "label": "Sì — estendere salute e capacità umane",
@@ -1389,7 +1389,7 @@
   },
   "EX_T2_077": {
     "prompt": "Fiumi, foreste ed ecosistemi dovrebbero avere personalità giuridica propria in tribunale?",
-    "epistemic_context": "Distingue diritti della natura e gestione antropocentrica delle risorse.",
+    "epistemic_context": "Chiede se fiumi e foreste debbano avere diritti propri difendibili direttamente in tribunale.",
     "choices": {
       "A": {
         "label": "Sì — diritti giuridici vincolanti della natura",
@@ -1425,7 +1425,7 @@
   },
   "EX_T2_079": {
     "prompt": "La natura umana è soprattutto cooperativa se cala la scarsità o incline al conflitto senza freni?",
-    "epistemic_context": "Ottimismo antropologico (Kropotkin, Rousseau) contro pessimismo realista (Hobbes, Pareto).",
+    "epistemic_context": "Esplora se le persone collaborano spontaneamente quando non c’è scarsità o se servono regole ferme.",
     "choices": {
       "A": {
         "label": "Prevalentemente cooperativa se cala la paura",
@@ -1443,7 +1443,7 @@
   },
   "EX_T2_080": {
     "prompt": "Le frodi finanziarie sistemiche andrebbero punite più duramente dei reati predatori minori?",
-    "epistemic_context": "Misura il peso del danno collettivo rispetto alla simmetria formale.",
+    "epistemic_context": "Confronta pene più severe per le grandi frodi finanziarie con regole uguali per tutti i reati economici.",
     "choices": {
       "A": {
         "label": "Sì — il danno sistemico colpisce migliaia di persone",
@@ -1461,7 +1461,7 @@
   },
   "EX_T3_081": {
     "prompt": "Se un sindacato nazionale fissa i salari di settore, lo sciopero dovrebbe restare legale fuori dal suo arbitrato?",
-    "epistemic_context": "Distingue il corporativismo autoritario dalla concertazione sociale pluralista.",
+    "epistemic_context": "Verifica se i lavoratori debbano poter scioperare anche quando un ente nazionale media i salari.",
     "choices": {
       "A": {
         "label": "No — il tribunale del lavoro sostituisce lo sciopero",
@@ -1479,7 +1479,7 @@
   },
   "EX_T3_082": {
     "prompt": "I sindacati federati dovrebbero arrivare a sostituire interamente i ministeri statali?",
-    "epistemic_context": "Distingue l’anarco-sindacalismo puro dal sindacalismo riformista.",
+    "epistemic_context": "Chiede se consigli di lavoratori federati possano sostituire parte dei ministeri statali.",
     "choices": {
       "A": {
         "label": "Sì — federazione produttiva senza Stato",
@@ -1515,7 +1515,7 @@
   },
   "EX_T3_084": {
     "prompt": "I delegati dei consigli federati devono avere mandato imperativo e revoca immediata?",
-    "epistemic_context": "Democrazia consiliare diretta contro mandato rappresentativo libero.",
+    "epistemic_context": "Confronta delegati vincolati alle istruzioni degli elettori con rappresentanti liberi di decidere.",
     "choices": {
       "A": {
         "label": "Sì — mandato vincolato e revoca istantanea",
@@ -1533,7 +1533,7 @@
   },
   "EX_T3_085": {
     "prompt": "L’economia dovrebbe subordinarsi a coesione nazionale e valori spirituali anziché al profitto?",
-    "epistemic_context": "Distingue il produttivismo etico-nazionale dal liberalismo commerciale.",
+    "epistemic_context": "Chiede se unità nazionale e valori comuni debbano contare più del profitto nelle scelte economiche.",
     "choices": {
       "A": {
         "label": "Sì — comunità e dovere sopra la finanza",
@@ -1659,7 +1659,7 @@
   },
   "EX_T3_092": {
     "prompt": "Un piccolo costo sulla liquidità ferma farebbe girare l’economia reale o distruggerebbe il risparmio?",
-    "epistemic_context": "Test pratico della riforma monetaria Freiwirtschaft di Silvio Gesell.",
+    "epistemic_context": "Valuta se un piccolo costo sul denaro fermo farebbe circolare l’economia o frenerebbe il risparmio.",
     "choices": {
       "A": {
         "label": "Aiuta il lavoro reale — si risparmia in beni produttivi",
@@ -1677,7 +1677,7 @@
   },
   "EX_T3_093": {
     "prompt": "Le comunità dovrebbero poter emettere monete locali o mutualistiche senza permesso centrale?",
-    "epistemic_context": "Unisce banking libero e credito mutualistico locale.",
+    "epistemic_context": "Chiede se comuni e reti locali debbano poter usare monete proprie senza permesso centrale.",
     "choices": {
       "A": {
         "label": "Sì — pieno pluralismo monetario dal basso",
@@ -1767,7 +1767,7 @@
   },
   "EX_T3_098": {
     "prompt": "In un’Europa federale, le regioni storiche dovrebbero avere voce pari agli Stati nazionali?",
-    "epistemic_context": "Collega federalismo europeo (Spinelli) e policentrismo regionale (Cattaneo).",
+    "epistemic_context": "Chiede se le regioni storiche debbano avere voce pari agli Stati nazionali in un’Europa federale.",
     "choices": {
       "A": {
         "label": "Sì — un’Europa federale delle regioni e città",
@@ -2019,7 +2019,7 @@
   },
   "EX_T3_112": {
     "prompt": "I consigli aziendali dovrebbero includere delegati di comunità e ambiente oltre ai proprietari?",
-    "epistemic_context": "Governance stakeholder contro primato degli azionisti.",
+    "epistemic_context": "Bilancia consigli aziendali riservati ai proprietari e presenza di rappresentanti locali e ambientali.",
     "choices": {
       "A": {
         "label": "Sì — seggi vincolanti per comunità e ambiente",
@@ -2469,7 +2469,7 @@
   },
   "EX_T3_137": {
     "prompt": "In una società ideale ogni cittadino deve avere diritto d’uscita verso micro-comunità autonome?",
-    "epistemic_context": "Sintesi policentrica: diritto di uscita (exit) contro dovere comune.",
+    "epistemic_context": "Verifica se ciascuno debba sempre poter uscire e fondare comunità più piccole con regole proprie.",
     "choices": {
       "A": {
         "label": "Sì — poter uscire tiene onesta ogni autorità",

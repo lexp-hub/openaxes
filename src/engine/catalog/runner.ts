@@ -28,37 +28,39 @@ function buildDeepSynthesisQuestions(test: CatalogTestDef): CatalogQuestionDef[]
     num: number,
     axA: typeof a0,
     axB: typeof a0,
-    enTitle: string,
-    itTitle: string
+    enLead: string,
+    itLead: string,
+    enCtx: string,
+    itCtx: string
   ): CatalogQuestionDef => ({
     id: `${test.id}_ygg_${num}`,
-    prompt_en: `${enTitle}: when ${axA.name_en} collides with ${axB.name_en}, which takes priority?`,
-    prompt_it: `${itTitle}: se ${axA.name_it} entra in conflitto con ${axB.name_it}, cosa ha la priorità?`,
-    context_en: 'Yggdrasil synthesis testing explicit tradeoffs between two axes under real pressure.',
-    context_it: 'Verifica Yggdrasil delle priorità tra due assi del test sotto pressione.',
+    prompt_en: `${enLead} — if you can only protect one side, do you choose ${axA.pos_en} or ${axB.pos_en}?`,
+    prompt_it: `${itLead} — se puoi proteggere solo un lato, scegli ${axA.pos_it} o ${axB.pos_it}?`,
+    context_en: enCtx,
+    context_it: itCtx,
     choices: [
       {
         id: 'A',
-        label_en: `Protect ${axA.pos_en} ahead of ${axB.name_en}`,
-        label_it: `Tutelare ${axA.pos_it} prima di ${axB.name_it}`,
-        reasoning_en: `Places higher weight on ${axA.pos_en.toLowerCase()}.`,
-        reasoning_it: `Assegna peso maggiore a ${axA.pos_it.toLowerCase()}.`,
+        label_en: `Choose ${axA.pos_en}`,
+        label_it: `Scegliere ${axA.pos_it}`,
+        reasoning_en: `In a tight spot, you put ${axA.pos_en.toLowerCase()} first, even if ${axB.name_en.toLowerCase()} takes a hit.`,
+        reasoning_it: `Nei momenti difficili metti al primo posto ${axA.pos_it.toLowerCase()}, accettando un compromesso su ${axB.name_it.toLowerCase()}.`,
         impacts: { [axA.id]: 26, [axB.id]: -16 },
       },
       {
         id: 'B',
-        label_en: `Protect ${axB.pos_en} ahead of ${axA.name_en}`,
-        label_it: `Tutelare ${axB.pos_it} prima di ${axA.name_it}`,
-        reasoning_en: `Places higher weight on ${axB.pos_en.toLowerCase()}.`,
-        reasoning_it: `Assegna peso maggiore a ${axB.pos_it.toLowerCase()}.`,
+        label_en: `Choose ${axB.pos_en}`,
+        label_it: `Scegliere ${axB.pos_it}`,
+        reasoning_en: `You put ${axB.pos_en.toLowerCase()} first, even when it limits ${axA.name_en.toLowerCase()}.`,
+        reasoning_it: `Dai la precedenza a ${axB.pos_it.toLowerCase()}, anche se questo limita ${axA.name_it.toLowerCase()}.`,
         impacts: { [axB.id]: 26, [axA.id]: -16 },
       },
       {
         id: 'C',
-        label_en: `Hold ${axA.neg_en} & ${axB.neg_en} steady`,
-        label_it: `Mantenere saldi ${axA.neg_it} e ${axB.neg_it}`,
-        reasoning_en: 'Prioritizes defensive stability and restraint.',
-        reasoning_it: 'Privilegia stabilità prudente e limiti chiari.',
+        label_en: `Protect ${axA.neg_en} & ${axB.neg_en}`,
+        label_it: `Difendere ${axA.neg_it} e ${axB.neg_it}`,
+        reasoning_en: 'You prefer caution, clear limits, and avoiding big sudden swings.',
+        reasoning_it: 'Preferisci prudenza, limiti chiari ed evitare scossoni bruschi.',
         impacts: { [axA.id]: -20, [axB.id]: -20 },
       },
     ],
@@ -75,66 +77,66 @@ function buildDeepSynthesisQuestions(test: CatalogTestDef): CatalogQuestionDef[]
 
   const q6: CatalogQuestionDef = {
     id: `${test.id}_ygg_6`,
-    prompt_en: 'Final charter synthesis: if one enduring orientation defines this entire topic for you, which is it?',
-    prompt_it: 'Sintesi finale: quale orientamento di fondo riassume meglio la tua scelta su questo tema?',
-    context_en: 'Yggdrasil tie-breaker confirming cross-axis coherence.',
-    context_it: 'Domanda conclusiva Yggdrasil sulla coerenza complessiva.',
+    prompt_en: 'Big-picture check: if you had to write one rule for the next 20 years on this topic, which feels most honest?',
+    prompt_it: 'Sguardo d’insieme: se dovessi scrivere una sola regola per i prossimi 20 anni su questo tema, quale sceglieresti?',
+    context_en: 'Final check to confirm whether your overall leaning stays steady across the whole topic.',
+    context_it: 'Domanda finale per verificare se il tuo orientamento resta coerente su tutto il tema.',
     choices: [
       {
         id: 'A',
-        label_en: `Commit firmly to ${a0.pos_en} & ${a2.pos_en}`,
-        label_it: `Scegliere con decisione ${a0.pos_it} e ${a2.pos_it}`,
-        reasoning_en: 'Consistent orientation toward the positive poles.',
-        reasoning_it: 'Orientamento coerente verso i poli indicati.',
+        label_en: `Lean clearly toward ${a0.pos_en} & ${a2.pos_en}`,
+        label_it: `Puntare chiaramente su ${a0.pos_it} e ${a2.pos_it}`,
+        reasoning_en: 'You stay committed to bold, consistent direction across the board.',
+        reasoning_it: 'Mantieni una direzione netta e coerente su tutti gli aspetti principali.',
         impacts: posAll,
       },
       {
         id: 'B',
-        label_en: `Guard ${a0.neg_en} & ${a2.neg_en} first`,
-        label_it: `Proteggere prima ${a0.neg_it} e ${a2.neg_it}`,
-        reasoning_en: 'Consistent orientation toward protective boundaries.',
-        reasoning_it: 'Orientamento coerente verso stabilità e limiti.',
+        label_en: `Anchor on ${a0.neg_en} & ${a2.neg_en}`,
+        label_it: `Ancorarti a ${a0.neg_it} e ${a2.neg_it}`,
+        reasoning_en: 'You consistently favor stability, protection, and clear guardrails.',
+        reasoning_it: 'Privilegi con costanza stabilità, tutele e confini sicuri.',
         impacts: negAll,
       },
       {
         id: 'C',
-        label_en: 'Deliberate balance mixing both sides',
-        label_it: 'Equilibrio deliberato tra le due spinte',
-        reasoning_en: 'Combines counterweights instead of one pole.',
-        reasoning_it: 'Combina contrappesi evitando soluzioni unilaterali.',
+        label_en: 'Keep both sides in check',
+        label_it: 'Tenere entrambi i lati in equilibrio',
+        reasoning_en: 'You intentionally mix strengths from both sides to avoid blind spots.',
+        reasoning_it: 'Unire contrappesi dei due lati per ridurre i punti ciechi.',
         impacts: splitAll,
       },
     ],
   };
 
-  const pairSpecs: [typeof a0, typeof a0, string, string][] =
+  const pairSpecs: [typeof a0, typeof a0, string, string, string, string][] =
     axes.length >= 4
       ? [
-          [a0, a1, 'Crisis tradeoff', 'Scelta di crisi'],
-          [a2, a3, 'Long-horizon priority', 'Priorità a 25 anni'],
-          [a0, a2, 'Institutional tension', 'Tensione istituzionale'],
-          [a1, a3, 'Practical compromise', 'Compromesso pratico'],
-          [a0, a3, 'Constitutional anchor', 'Principio cardine'],
+          [a0, a1, 'During an unexpected crisis', 'Durante una crisi improvvisa', 'Urgent moments force real priorities rather than ideal wishes.', 'Le emergenze mostrano le priorità reali più delle intenzioni ideali.'],
+          [a2, a3, 'Looking 25 years ahead', 'Guardando a 25 anni da oggi', 'Weighs what matters most for the next generation.', 'Chiede cosa conta di più per la prossima generazione.'],
+          [a0, a2, 'When rules and budgets collide', 'Quando regole e budget si scontrano', 'Everyday public choices rarely let you maximize everything at once.', 'Nella realtà raramente si può ottenere tutto insieme.'],
+          [a1, a3, 'In a practical compromise', 'In un compromesso concreto', 'Tests which principle you hold onto when others push back.', 'Verifica quale principio mantieni quando gli altri spingono in senso opposto.'],
+          [a0, a3, 'As a founding principle', 'Come principio fondativo', 'Checks which value belongs at the very top of the charter.', 'Controlla quale valore metteresti in cima alle regole comuni.'],
         ]
       : axes.length === 3
       ? [
-          [a0, a1, 'Crisis tradeoff', 'Scelta di crisi'],
-          [a1, a2, 'Long-horizon priority', 'Priorità a 25 anni'],
-          [a2, a0, 'Institutional tension', 'Tensione istituzionale'],
-          [a0, a2, 'Practical compromise', 'Compromesso pratico'],
-          [a1, a0, 'Constitutional anchor', 'Principio cardine'],
+          [a0, a1, 'During an unexpected crisis', 'Durante una crisi improvvisa', 'Urgent moments force real priorities.', 'Le emergenze mostrano le priorità reali.'],
+          [a1, a2, 'Looking 25 years ahead', 'Guardando a 25 anni da oggi', 'Weighs what matters most for the future.', 'Chiede cosa conta di più per il futuro.'],
+          [a2, a0, 'When rules and budgets collide', 'Quando regole e budget si scontrano', 'Tests hard everyday trade-offs.', 'Verifica i compromessi quotidiani più difficili.'],
+          [a0, a2, 'In a practical compromise', 'In un compromesso concreto', 'Shows what you defend first.', 'Mostra cosa difendi per primo.'],
+          [a1, a0, 'As a founding principle', 'Come principio fondativo', 'Checks your top-priority value.', 'Controlla il valore che metti al primo posto.'],
         ]
       : [
-          [a0, a1, 'Crisis tradeoff', 'Scelta di crisi'],
-          [a1, a0, 'Long-horizon priority', 'Priorità a 25 anni'],
-          [a0, a1, 'Institutional tension', 'Tensione istituzionale'],
-          [a1, a0, 'Practical compromise', 'Compromesso pratico'],
-          [a0, a1, 'Constitutional anchor', 'Principio cardine'],
+          [a0, a1, 'During an unexpected crisis', 'Durante una crisi improvvisa', 'Urgent moments force real priorities.', 'Le emergenze mostrano le priorità reali.'],
+          [a1, a0, 'Looking 25 years ahead', 'Guardando a 25 anni da oggi', 'Weighs what matters most for the future.', 'Chiede cosa conta di più per il futuro.'],
+          [a0, a1, 'When rules and budgets collide', 'Quando regole e budget si scontrano', 'Tests hard everyday trade-offs.', 'Verifica i compromessi quotidiani.'],
+          [a1, a0, 'In a practical compromise', 'In un compromesso concreto', 'Shows what you defend first.', 'Mostra cosa difendi per primo.'],
+          [a0, a1, 'As a founding principle', 'Come principio fondativo', 'Checks your top-priority value.', 'Controlla il valore che metti al primo posto.'],
         ];
 
   return [
-    ...pairSpecs.map(([axA, axB, enTitle, itTitle], idx) =>
-      pairQuestion(idx + 1, axA, axB, enTitle, itTitle)
+    ...pairSpecs.map(([axA, axB, enLead, itLead, enCtx, itCtx], idx) =>
+      pairQuestion(idx + 1, axA, axB, enLead, itLead, enCtx, itCtx)
     ),
     q6,
   ];
@@ -320,4 +322,39 @@ export function scoreCatalogTest(
     .sort((a, b) => a.distance - b.distance);
 
   return { axisScores, rankedArchetypes };
+}
+
+/** Returns a short, everyday-language interpretation of one axis score. */
+export function getAxisPlainInsight(
+  axisScore: CatalogAxisScore,
+  locale: 'en' | 'it'
+): string {
+  const isIt = locale === 'it';
+  const mag = Math.abs(axisScore.score);
+  const pos = axisScore.score >= 0;
+  const dom = pos
+    ? (isIt ? axisScore.axis.pos_it : axisScore.axis.pos_en)
+    : (isIt ? axisScore.axis.neg_it : axisScore.axis.neg_en);
+  const other = pos
+    ? (isIt ? axisScore.axis.neg_it : axisScore.axis.neg_en)
+    : (isIt ? axisScore.axis.pos_it : axisScore.axis.pos_en);
+
+  if (mag < 16) {
+    return isIt
+      ? `Posizione molto equilibrata su ${axisScore.axis.name_it}: combini elementi di ${axisScore.axis.neg_it} e ${axisScore.axis.pos_it} secondo il caso.`
+      : `Very balanced on ${axisScore.axis.name_en}: you mix ${axisScore.axis.neg_en} and ${axisScore.axis.pos_en} depending on the situation.`;
+  }
+  if (mag < 45) {
+    return isIt
+      ? `Tendenza moderata verso ${dom}, ma mantieni spazio per elementi di ${other}.`
+      : `Moderate lean toward ${dom}, while still leaving room for ${other}.`;
+  }
+  if (mag < 72) {
+    return isIt
+      ? `Orientamento chiaro verso ${dom}: è un punto fermo nelle tue scelte su questo tema.`
+      : `Clear preference for ${dom}: this is a steady anchor across your answers.`;
+  }
+  return isIt
+    ? `Convizione molto forte per ${dom}: lo metti quasi sempre davanti a ${other}.`
+    : `Very strong conviction for ${dom}: you almost always place it ahead of ${other}.`;
 }

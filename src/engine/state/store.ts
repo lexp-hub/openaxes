@@ -24,9 +24,8 @@ import {
   updateDoubtVector,
 } from '@/engine/math/doubt';
 import {
-  applyRecalibrationToVector,
+  computeNormalizedPositionVector,
   createPositionVector,
-  updatePositionVector,
 } from '@/engine/math/vector';
 
 const NODE_DATASETS: Record<TestMode, QuestionNode[]> = {
@@ -259,12 +258,7 @@ export const useOpenAxesStore = create<OpenAxesState>((set, get) => ({
       appliedRuleIds: [...state.appliedRuleIds],
     };
 
-    // 1. Update dual-state vectors (position & epistemic doubt)
-    let nextPositions = updatePositionVector(
-      state.positions,
-      choice.vector_impacts,
-      currentNode.tier
-    );
+    // 1. Update epistemic doubt using the prior position snapshot
     let nextDoubt = updateDoubtVector(
       state.doubt,
       state.positions,
@@ -337,11 +331,17 @@ export const useOpenAxesStore = create<OpenAxesState>((set, get) => ({
       );
       for (const ev of newlyTriggered) {
         appliedSet.add(ev.rule_id);
-        nextPositions = applyRecalibrationToVector(nextPositions, ev.applied_updates);
         nextDoubt = applyRecalibrationToDoubt(nextDoubt, ev.applied_updates);
         nextRecalEvents.push(ev);
       }
     }
+
+    // Recompute normalized 6-axis position vector across all responses + grafts
+    const nextPositions = computeNormalizedPositionVector(
+      nextResponses,
+      state.dag.nodeMap,
+      nextRecalEvents
+    );
 
     const t1 = typeof performance !== 'undefined' ? performance.now() : Date.now();
     const nextVisitedArr = Array.from(nextVisited);
