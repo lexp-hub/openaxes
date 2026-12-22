@@ -221,9 +221,9 @@ export default function TestsArchivePage() {
         {/* Clean Solid Archive Header */}
         <section
           style={{
-            background: '#1D4B3B',
+            background: 'var(--dark-band)',
             color: '#FFFFFF',
-            borderRadius: '18px',
+            borderRadius: '20px',
             padding: 'clamp(22px, 4vw, 36px)',
             display: 'flex',
             flexDirection: 'column',
@@ -231,6 +231,19 @@ export default function TestsArchivePage() {
           }}
         >
           <div>
+            <span
+              className="oa-mono"
+              style={{
+                display: 'inline-block',
+                fontSize: '11px',
+                fontWeight: 700,
+                letterSpacing: '0.08em',
+                color: '#A7F3D0',
+                marginBottom: '6px',
+              }}
+            >
+              {isIt ? '— ARCHIVIO TEST' : '— TEST ARCHIVE'}
+            </span>
             <h1 className="oa-serif" style={{ margin: '0 0 6px', fontSize: 'clamp(30px, 4.5vw, 44px)', color: '#FFFFFF' }}>
               {isIt ? 'Archivio ' : 'Test '}
               <em style={{ color: '#A7F3D0' }}>{isIt ? 'Test' : 'Archive'}</em>
@@ -283,9 +296,9 @@ export default function TestsArchivePage() {
                   style={{
                     padding: '7px 13px',
                     fontSize: '13px',
-                    background: active ? '#1D4B3B' : '#FFFFFF',
+                    background: active ? '#1D4B3B' : 'rgba(255, 255, 255, 0.72)',
                     color: active ? '#FFFFFF' : '#1F2937',
-                    borderColor: active ? '#1D4B3B' : '#CFD5CC',
+                    borderColor: active ? '#1D4B3B' : 'var(--hair-strong)',
                   }}
                 >
                   {c.label}{' '}
@@ -311,9 +324,9 @@ export default function TestsArchivePage() {
                   onClick={() => setLengthMode(m)}
                   style={{
                     cursor: 'pointer',
-                    background: active ? '#2F322F' : '#FFFFFF',
+                    background: active ? '#1D4B3B' : 'rgba(255, 255, 255, 0.72)',
                     color: active ? '#FFFFFF' : '#4B5563',
-                    borderColor: active ? '#2F322F' : '#CFD5CC',
+                    borderColor: active ? '#1D4B3B' : 'var(--hair-strong)',
                     fontWeight: active ? 700 : 500,
                   }}
                 >
@@ -354,8 +367,8 @@ export default function TestsArchivePage() {
                 key={entry.id}
                 className="oa-card oa-card-hover"
                 style={{
-                  background: '#FFFFFF',
-                  border: entry.kind === 'openaxes' ? '2px solid #1D4B3B' : '1px solid #D4DAD1',
+                  background: entry.kind === 'openaxes' ? '#FFFFFF' : 'rgba(255, 255, 255, 0.78)',
+                  border: entry.kind === 'openaxes' ? '1.5px solid #1D4B3B' : '1px solid var(--hair-strong)',
                   display: 'flex',
                   flexDirection: 'column',
                   gap: '12px',

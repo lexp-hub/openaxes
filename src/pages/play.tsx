@@ -473,9 +473,9 @@ export default function PlayCatalogTestPage() {
                 className="oa-pill"
                 style={{
                   cursor: 'pointer',
-                  background: active ? test.accent : '#FFFFFF',
+                  background: active ? test.accent : 'rgba(255, 255, 255, 0.72)',
                   color: active ? '#FFFFFF' : '#374151',
-                  borderColor: active ? test.accent : '#CFD5CC',
+                  borderColor: active ? test.accent : 'var(--hair-strong)',
                   fontWeight: active ? 700 : 500,
                 }}
               >
@@ -500,7 +500,8 @@ export default function PlayCatalogTestPage() {
               className={`oa-card oa-deck-front${isDeferring ? ' oa-card-deferring' : ''}`}
               style={{
                 background: '#FFFFFF',
-                border: isCurrentDeferred ? '1.5px solid #D97706' : '1px solid #D4DAD1',
+                border: isCurrentDeferred ? '1.5px solid #D97706' : '1px solid var(--hair-strong)',
+                boxShadow: '0 10px 28px rgba(23, 34, 29, 0.06)',
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '0.95rem',
@@ -675,7 +676,7 @@ export default function PlayCatalogTestPage() {
             {/* In Practice / Key Tensions */}
             {strongestAxis && mostBalancedAxis && (
               <section className="oa-grid-2" style={{ gap: '12px' }}>
-                <div className="oa-card" style={{ background: '#FFFFFF', border: '1px solid #D4DAD1' }}>
+                <div className="oa-card" style={{ background: 'rgba(255, 255, 255, 0.78)', border: '1px solid var(--hair-strong)' }}>
                   <span className="oa-mono" style={{ fontSize: '0.7rem', color: test.accent, fontWeight: 700 }}>
                     {isIt ? '— COSA TI GUIDA DI PIÙ' : '— WHAT DRIVES YOUR PROFILE'}
                   </span>
@@ -720,7 +721,7 @@ export default function PlayCatalogTestPage() {
                   </p>
                 </div>
 
-                <div className="oa-card" style={{ background: '#FFFFFF', border: '1px solid #D4DAD1' }}>
+                <div className="oa-card" style={{ background: 'rgba(255, 255, 255, 0.78)', border: '1px solid var(--hair-strong)' }}>
                   <span className="oa-mono" style={{ fontSize: '0.7rem', color: '#B45309', fontWeight: 700 }}>
                     {isIt ? '— DOVE RESTI PIÙ APERTO' : '— WHERE YOU STAY FLEXIBLE'}
                   </span>
@@ -742,7 +743,7 @@ export default function PlayCatalogTestPage() {
             )}
 
             {/* Plain-Language Axis Breakdown */}
-            <section className="oa-card" style={{ background: '#FFFFFF', border: '1px solid #D4DAD1', display: 'flex', flexDirection: 'column', gap: '18px' }}>
+            <section className="oa-card" style={{ background: 'rgba(255, 255, 255, 0.78)', border: '1px solid var(--hair-strong)', display: 'flex', flexDirection: 'column', gap: '18px' }}>
               <h3 style={{ margin: 0, fontSize: '1.1rem', color: '#111827' }}>
                 {isIt ? 'I Tuoi Assi Spiegati in Breve' : 'Your Axes in Plain Language'}
               </h3>
@@ -786,7 +787,7 @@ export default function PlayCatalogTestPage() {
             </section>
 
             {/* Full Archetype Ranking */}
-            <section className="oa-card" style={{ background: '#FFFFFF', border: '1px solid #D4DAD1', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            <section className="oa-card" style={{ background: 'rgba(255, 255, 255, 0.78)', border: '1px solid var(--hair-strong)', display: 'flex', flexDirection: 'column', gap: '12px' }}>
               <h3 style={{ margin: 0, fontSize: '1.1rem', color: '#111827' }}>
                 {isIt ? 'Classifica Completa dei Profili' : 'Full Archetype Spectrum'}
               </h3>
@@ -826,7 +827,7 @@ export default function PlayCatalogTestPage() {
             </section>
 
             {/* Related Thinkers */}
-            <section className="oa-card" style={{ background: '#FFFFFF', border: '1px solid #D4DAD1' }}>
+            <section className="oa-card" style={{ background: 'rgba(255, 255, 255, 0.78)', border: '1px solid var(--hair-strong)' }}>
               <h3 style={{ margin: '0 0 12px', fontSize: '1.05rem', color: '#111827' }}>
                 {isIt ? 'Autori da approfondire su questo tema' : 'Thinkers to explore on this topic'}
               </h3>
@@ -863,7 +864,7 @@ export default function PlayCatalogTestPage() {
             </section>
 
             {/* Next Recommended Tests */}
-            <section className="oa-card" style={{ background: '#FFFFFF', border: '1px solid #D4DAD1' }}>
+            <section className="oa-card" style={{ background: 'rgba(255, 255, 255, 0.78)', border: '1px solid var(--hair-strong)' }}>
               <h3 style={{ margin: '0 0 10px', fontSize: '1.02rem', color: '#111827' }}>
                 {isIt ? 'Prossimi test consigliati' : 'Suggested next tests'}
               </h3>

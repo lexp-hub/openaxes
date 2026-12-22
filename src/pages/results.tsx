@@ -327,7 +327,7 @@ export default function ResultsPage() {
             href={href}
             className="oa-pill"
             style={{
-              background: idx === 0 ? '#1D4B3B' : '#FFFFFF',
+              background: idx === 0 ? '#1D4B3B' : 'rgba(255, 255, 255, 0.72)',
               color: idx === 0 ? '#FFFFFF' : '#1F2937',
               borderColor: idx === 0 ? '#1D4B3B' : 'var(--hair-strong)',
               fontWeight: 600,
@@ -422,7 +422,7 @@ export default function ResultsPage() {
         <div style={{ marginBottom: '0.85rem' }}>
           <span
             className="oa-mono"
-            style={{ fontSize: '0.72rem', letterSpacing: '0.08em', color: '#6B7280', fontWeight: 700 }}
+            style={{ fontSize: '0.72rem', letterSpacing: '0.08em', color: '#1D4B3B', fontWeight: 700 }}
           >
             {locale === 'it' ? '— 05 · PROCESSO & DIAGNOSTICA' : '— 05 · PROCESS & DIAGNOSTICS'}
           </span>

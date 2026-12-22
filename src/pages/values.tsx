@@ -109,8 +109,8 @@ export default function ValuesTreePage() {
       <div style={{ maxWidth: '820px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '12px' }}>
           <div>
-            <span className="oa-mono" style={{ fontSize: '0.72rem', letterSpacing: '0.08em', color: 'var(--quiet)' }}>
-              {isIt ? 'ALBERO DECISIONALE RAPIDO' : 'FAST DECISION TREE'}
+            <span className="oa-mono" style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.08em', color: '#1D4B3B' }}>
+              {isIt ? '— ALBERO DECISIONALE RAPIDO' : '— FAST DECISION TREE'}
             </span>
             <h1 className="oa-serif" style={{ margin: '4px 0 0', fontSize: 'clamp(28px, 4vw, 40px)' }}>
               Open<em>Values</em>
@@ -141,7 +141,17 @@ export default function ValuesTreePage() {
         )}
 
         {node && node.type === 'question' && (
-          <section className="oa-card" style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem' }}>
+          <section
+            className="oa-card"
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '1.1rem',
+              background: '#FFFFFF',
+              border: '1px solid var(--hair-strong)',
+              boxShadow: '0 10px 28px rgba(23, 34, 29, 0.06)',
+            }}
+          >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
               <span className="oa-mono" style={{ fontSize: '0.74rem', color: 'var(--quiet)' }}>
                 {isIt ? `PASSAGGIO ${history.length + 1}` : `STEP ${history.length + 1}`}
@@ -168,7 +178,7 @@ export default function ValuesTreePage() {
                     textAlign: 'left',
                     padding: '1rem 1.2rem',
                     borderRadius: '14px',
-                    background: 'var(--bg-elevated)',
+                    background: 'rgba(244, 246, 243, 0.85)',
                     border: '1px solid var(--hair-strong)',
                     color: 'var(--ink)',
                     display: 'flex',

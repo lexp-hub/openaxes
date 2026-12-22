@@ -86,7 +86,7 @@ export default function LegalPage() {
               key={title}
               className="oa-card"
               style={{
-                background: '#FFFFFF',
+                background: 'rgba(255, 255, 255, 0.72)',
                 border: '1px solid var(--hair-strong)',
                 padding: '14px 16px',
                 display: 'flex',
@@ -107,7 +107,7 @@ export default function LegalPage() {
         <section
           id="privacy"
           className="oa-card"
-          style={{ background: '#FFFFFF', border: '1px solid var(--hair-strong)', scrollMarginTop: '92px' }}
+          style={{ background: 'rgba(255, 255, 255, 0.78)', border: '1px solid var(--hair-strong)', scrollMarginTop: '92px' }}
         >
           <span className="oa-mono" style={{ fontSize: '0.72rem', color: '#1D4B3B', fontWeight: 700 }}>
             01 · {isIt ? 'PRIVACY & GARANZIA ZERO DATI' : 'PRIVACY & ZERO-DATA GUARANTEE'}
@@ -138,7 +138,7 @@ export default function LegalPage() {
         <section
           id="storage"
           className="oa-card"
-          style={{ background: '#FFFFFF', border: '1px solid var(--hair-strong)', scrollMarginTop: '92px' }}
+          style={{ background: 'rgba(255, 255, 255, 0.78)', border: '1px solid var(--hair-strong)', scrollMarginTop: '92px' }}
         >
           <span className="oa-mono" style={{ fontSize: '0.72rem', color: '#1D4B3B', fontWeight: 700 }}>
             02 · {isIt ? 'MEMORIA LOCALE DEL BROWSER' : 'LOCAL BROWSER STORAGE'}
@@ -178,7 +178,7 @@ export default function LegalPage() {
         <section
           id="terms"
           className="oa-card"
-          style={{ background: '#FFFFFF', border: '1px solid var(--hair-strong)', scrollMarginTop: '92px' }}
+          style={{ background: 'rgba(255, 255, 255, 0.78)', border: '1px solid var(--hair-strong)', scrollMarginTop: '92px' }}
         >
           <span className="oa-mono" style={{ fontSize: '0.72rem', color: '#1D4B3B', fontWeight: 700 }}>
             03 · {isIt ? 'TERMINI DI SERVIZIO' : 'TERMS OF SERVICE'}
@@ -209,7 +209,7 @@ export default function LegalPage() {
         <section
           id="opensource"
           className="oa-card"
-          style={{ background: '#FFFFFF', border: '1px solid var(--hair-strong)', scrollMarginTop: '92px' }}
+          style={{ background: 'rgba(255, 255, 255, 0.78)', border: '1px solid var(--hair-strong)', scrollMarginTop: '92px' }}
         >
           <span className="oa-mono" style={{ fontSize: '0.72rem', color: '#1D4B3B', fontWeight: 700 }}>
             04 · {isIt ? 'OPEN SOURCE & ATTRIBUZIONI' : 'OPEN SOURCE & ATTRIBUTIONS'}
@@ -236,7 +236,7 @@ export default function LegalPage() {
         <section
           id="hosting"
           className="oa-card"
-          style={{ background: '#FFFFFF', border: '1px solid var(--hair-strong)', scrollMarginTop: '92px' }}
+          style={{ background: 'rgba(255, 255, 255, 0.78)', border: '1px solid var(--hair-strong)', scrollMarginTop: '92px' }}
         >
           <span className="oa-mono" style={{ fontSize: '0.72rem', color: '#1D4B3B', fontWeight: 700 }}>
             05 · {isIt ? 'HOSTING STATICO' : 'STATIC HOSTING NOTICE'}

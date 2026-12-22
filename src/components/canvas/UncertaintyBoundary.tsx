@@ -27,15 +27,15 @@ export function UncertaintyBoundary({ positions, doubt }: UncertaintyBoundaryPro
     <div
       className="oa-card"
       style={{
-        background: '#FFFFFF',
-        border: '1px solid #DCDFD9',
+        background: 'rgba(255, 255, 255, 0.78)',
+        border: '1px solid var(--hair-strong)',
         display: 'flex',
         flexDirection: 'column',
         gap: '14px',
       }}
     >
       <div>
-        <div className="oa-mono" style={{ fontSize: '0.68rem', color: '#6B7280', letterSpacing: '0.07em' }}>
+        <div className="oa-mono" style={{ fontSize: '0.68rem', color: '#1D4B3B', fontWeight: 700, letterSpacing: '0.07em' }}>
           {isIt ? '— VETTORI DUAL-STATE' : '— DUAL-STATE VECTORS'}
         </div>
         <h3 style={{ margin: '2px 0 0', fontSize: '1.08rem', color: '#111827' }}>

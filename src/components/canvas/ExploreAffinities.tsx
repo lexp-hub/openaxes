@@ -126,9 +126,9 @@ export function ExploreAffinities({
         <div>
           <span
             className="oa-mono"
-            style={{ fontSize: '0.72rem', letterSpacing: '0.08em', color: 'var(--quiet)' }}
+            style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.08em', color: '#1D4B3B' }}
           >
-            {isIt ? 'AFFINITÀ & CONFRONTI' : 'AFFINITIES & COMPARISONS'}
+            {isIt ? '— AFFINITÀ & CONFRONTI' : '— AFFINITIES & COMPARISONS'}
           </span>
           <h3 className="oa-serif" style={{ margin: '2px 0 0', fontSize: '26px' }}>
             {isIt ? 'Esplora Affinità' : 'Explore Affinities'}
@@ -152,9 +152,9 @@ export function ExploreAffinities({
                 style={{
                   padding: '6px 14px',
                   fontSize: '13px',
-                  background: active ? 'var(--ink)' : 'transparent',
-                  color: active ? 'var(--site)' : 'var(--ink)',
-                  borderColor: active ? 'var(--ink)' : 'var(--hair-strong)',
+                  background: active ? '#1D4B3B' : 'rgba(255, 255, 255, 0.65)',
+                  color: active ? '#FFFFFF' : '#1F2937',
+                  borderColor: active ? '#1D4B3B' : 'var(--hair-strong)',
                 }}
               >
                 {item.label}

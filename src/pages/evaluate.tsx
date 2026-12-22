@@ -75,14 +75,28 @@ export default function EvaluatePage() {
             maxWidth: '680px',
             margin: '1.5rem auto',
             textAlign: 'center',
-            background: '#FFFFFF',
-            border: '1px solid #D4DAD1',
+            background: 'rgba(255, 255, 255, 0.86)',
+            border: '1px solid var(--hair-strong)',
+            boxShadow: '0 8px 24px rgba(23, 34, 29, 0.05)',
             display: 'flex',
             flexDirection: 'column',
             gap: '1.1rem',
           }}
         >
           <div>
+            <span
+              className="oa-mono"
+              style={{
+                display: 'inline-block',
+                fontSize: '0.72rem',
+                fontWeight: 700,
+                letterSpacing: '0.08em',
+                color: '#1D4B3B',
+                marginBottom: '6px',
+              }}
+            >
+              {isIt ? '— VALUTAZIONE RAMIFICATA' : '— BRANCHING EVALUATION'}
+            </span>
             <h1 className="oa-serif" style={{ margin: '0 0 8px', fontSize: 'clamp(26px, 4vw, 36px)' }}>
               {t.startTitle}
             </h1>
@@ -119,8 +133,8 @@ export default function EvaluatePage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '10px' }}>
             {(
               [
-                ['bodhi', 'Bodhi', 30, '~5 min', true],
-                ['irminsul', 'Irminsul', 72, '~12 min', false],
+                ['bodhi', 'Bodhi', 30, '~5 min', false],
+                ['irminsul', 'Irminsul', 72, '~12 min', true],
                 ['yggdrasil', 'Yggdrasil', 135, '~25 min', false],
               ] as const
             ).map(([mKey, lbl, count, time, primary]) => (

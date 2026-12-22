@@ -147,8 +147,8 @@ export default function AtlasPage() {
     <Shell>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
         <div>
-          <span className="oa-mono" style={{ fontSize: '0.72rem', letterSpacing: '0.08em', color: 'var(--quiet)' }}>
-            {isIt ? 'ENCICLOPEDIA UNIVERSALE' : 'UNIVERSAL ENCYCLOPEDIA'}
+          <span className="oa-mono" style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.08em', color: '#1D4B3B' }}>
+            {isIt ? '— ENCICLOPEDIA UNIVERSALE' : '— UNIVERSAL ENCYCLOPEDIA'}
           </span>
           <h1 className="oa-serif" style={{ margin: '4px 0 6px', fontSize: 'clamp(30px, 4vw, 44px)' }}>
             {isIt ? 'Atlante ' : 'Universal '}
@@ -178,9 +178,9 @@ export default function AtlasPage() {
                 style={{
                   padding: '8px 14px',
                   fontSize: '13px',
-                  background: active ? 'var(--ink)' : 'var(--surface)',
-                  color: active ? 'var(--site)' : 'var(--ink)',
-                  borderColor: active ? 'var(--ink)' : 'var(--hair-strong)',
+                  background: active ? '#1D4B3B' : 'rgba(255, 255, 255, 0.72)',
+                  color: active ? '#FFFFFF' : '#1F2937',
+                  borderColor: active ? '#1D4B3B' : 'var(--hair-strong)',
                 }}
               >
                 {item.label} <span className="oa-mono" style={{ opacity: 0.72, fontSize: '11px' }}>{item.count}</span>
@@ -224,9 +224,10 @@ export default function AtlasPage() {
                   onClick={() => setSortMode(modeKey)}
                   style={{
                     cursor: 'pointer',
-                    fontWeight: sortMode === modeKey ? 700 : 400,
-                    color: sortMode === modeKey ? 'var(--ink)' : 'var(--quiet)',
-                    borderColor: sortMode === modeKey ? 'var(--ink)' : 'var(--hair)',
+                    fontWeight: sortMode === modeKey ? 700 : 500,
+                    background: sortMode === modeKey ? '#1D4B3B' : 'rgba(255, 255, 255, 0.65)',
+                    color: sortMode === modeKey ? '#FFFFFF' : '#374151',
+                    borderColor: sortMode === modeKey ? '#1D4B3B' : 'var(--hair-strong)',
                   }}
                 >
                   {lbl}

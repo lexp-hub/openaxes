@@ -159,7 +159,8 @@ export function QuestionCard({
           flexDirection: 'column',
           gap: '1rem',
           background: '#FFFFFF',
-          border: isDeferredReview ? '1.5px solid #D97706' : '1px solid #D4DAD1',
+          border: isDeferredReview ? '1.5px solid #D97706' : '1px solid var(--hair-strong)',
+          boxShadow: '0 10px 28px rgba(23, 34, 29, 0.06)',
         }}
       >
         {/* Top Row: Category + Tier + Reading Comfort Controls */}

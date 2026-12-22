@@ -228,12 +228,12 @@ export function CompassProjection({
               height: '100%',
               padding: '1rem 1.1rem',
               borderRadius: '16px',
-              background: '#FFFFFF',
-              border: '1px solid #DCDFD9',
+              background: 'rgba(255, 255, 255, 0.78)',
+              border: '1px solid var(--hair-strong)',
             }
           : {
-              background: '#FFFFFF',
-              border: '1px solid #DCDFD9',
+              background: 'rgba(255, 255, 255, 0.78)',
+              border: '1px solid var(--hair-strong)',
               display: 'flex',
               flexDirection: 'column',
               gap: '12px',
