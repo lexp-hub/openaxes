@@ -300,7 +300,7 @@ export default function HomePage() {
       <HomeAccuracySection />
 
       {/* 5. The 6 Core Axes + 12 Analytical Sub-Axes Overview */}
-      <section id="axes" className="oa-home-sec" style={{ padding: '52px 0' }}>
+      <section id="axes" className="oa-home-sec" style={{ padding: '48px 0 54px', borderTop: '1px solid var(--hair)' }}>
         <div
           style={{
             display: 'grid',
@@ -455,13 +455,13 @@ export default function HomePage() {
       <HomeSpectrumSection />
 
       {/* 7. Interactive Archive Card-Stack Showcase Carousel */}
-      <section className="oa-home-sec" style={{ padding: '52px 0 60px' }}>
+      <section className="oa-home-sec" style={{ padding: '48px 0 56px', borderTop: '1px solid var(--hair)' }}>
         <CardStackShowcase />
       </section>
 
-      {/* 8. Full-Bleed Dark Depth Selector Band (Irminsul highlighted) */}
-      <section className="oa-fullbleed oa-fullbleed-dark">
-        <div className="oa-fullbleed-inner">
+      {/* 8. Dark Depth Selector Band (Irminsul highlighted) */}
+      <section style={{ padding: '12px 0 44px' }}>
+        <div className="oa-band-dark">
           <h2 className="oa-serif" style={{ fontSize: 'clamp(28px, 3.5vw, 40px)', margin: '0 0 8px' }}>
             {t.depthSection.titleStart}
             <em>{t.depthSection.titleEm}</em>.
@@ -567,7 +567,7 @@ export default function HomePage() {
       </section>
 
       {/* 9. Expanded FAQ (10 items) at the very bottom above footer */}
-      <section className="oa-home-sec" style={{ padding: '52px 0 40px' }}>
+      <section className="oa-home-sec" style={{ padding: '48px 0 40px', borderTop: '1px solid var(--hair)' }}>
         <div
           style={{
             display: 'grid',
