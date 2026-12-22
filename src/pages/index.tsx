@@ -5,6 +5,7 @@ import { ArrowRight, Check, Clock } from 'lucide-react';
 import { ShareResultCard } from '@/components/canvas/ShareResultCard';
 import { CardStackShowcase } from '@/components/home/CardStackShowcase';
 import {
+  HomeAccuracySection,
   HomeHowItWorksBand,
   HomePortraitSection,
   HomeSpectrumSection,
@@ -294,6 +295,9 @@ export default function HomePage() {
 
       {/* 3. Dark Pine 3-Step "How It Works" Band */}
       <HomeHowItWorksBand />
+
+      {/* 4. Empirical Scientific Accuracy Benchmark Chart */}
+      <HomeAccuracySection />
 
       {/* 5. The 6 Core Axes + 12 Analytical Sub-Axes Overview */}
       <section id="axes" className="oa-home-sec" style={{ padding: '52px 0', borderTop: '1px solid var(--hair)' }}>

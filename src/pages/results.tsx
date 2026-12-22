@@ -303,9 +303,135 @@ export default function ResultsPage() {
         </div>
       )}
 
-      {/* 1. Protagonist: Navigable Epistemic Tree (full width) */}
-      <section style={{ marginBottom: '1.5rem' }}>
-        <article className="oa-card">
+      {/* Quick-Jump Section Bar */}
+      <nav
+        aria-label={locale === 'it' ? 'Sezioni del risultato' : 'Result sections'}
+        style={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          gap: '8px',
+          marginBottom: '1.5rem',
+        }}
+      >
+        {(
+          [
+            ['#posters', locale === 'it' ? '01 · Poster & Export' : '01 · Posters & Export'],
+            ['#compass', locale === 'it' ? '02 · Bussola & 6 Assi' : '02 · Compass & 6 Axes'],
+            ['#dossier', locale === 'it' ? '03 · Dossier Completo' : '03 · Full Dossier'],
+            ['#affinities', locale === 'it' ? '04 · Affinità & Confronto' : '04 · Affinities & Compare'],
+            ['#reasoning-tree', locale === 'it' ? '05 · Albero & Diagnostica' : '05 · Tree & Diagnostics'],
+          ] as [string, string][]
+        ).map(([href, label], idx) => (
+          <a
+            key={href}
+            href={href}
+            className="oa-pill"
+            style={{
+              background: idx === 0 ? '#1D4B3B' : '#FFFFFF',
+              color: idx === 0 ? '#FFFFFF' : '#1F2937',
+              borderColor: idx === 0 ? '#1D4B3B' : 'var(--hair-strong)',
+              fontWeight: 600,
+              fontSize: '0.76rem',
+            }}
+          >
+            {label}
+          </a>
+        ))}
+      </nav>
+
+      {/* 1. Primary Export Hub: Shareable Posters right beneath the top export bar */}
+      <section id="posters" style={{ marginBottom: '2rem', scrollMarginTop: '92px' }}>
+        <ShareResultCard
+          modeLabel={modeCfg.label}
+          positions={positions}
+          doubt={doubt}
+          rankedAnchors={rankedAnchors}
+          graftCount={recalibrationEvents.length}
+          responses={responses}
+          recalibrationEvents={recalibrationEvents}
+          conflictOverrides={conflictOverrides}
+          defaultFormat="compact"
+        />
+      </section>
+
+      {/* 2. Core Quantitative Snapshot: Compass + 6 Axes */}
+      <section id="compass" style={{ marginBottom: '2rem', scrollMarginTop: '92px' }}>
+        <div style={{ marginBottom: '0.85rem' }}>
+          <span
+            className="oa-mono"
+            style={{ fontSize: '0.72rem', letterSpacing: '0.08em', color: '#1D4B3B', fontWeight: 700 }}
+          >
+            {locale === 'it' ? '— 02 · SINTESI QUANTITATIVA' : '— 02 · QUANTITATIVE SNAPSHOT'}
+          </span>
+          <h2 className="oa-serif" style={{ margin: '2px 0 0', fontSize: '28px' }}>
+            {locale === 'it' ? 'Bussola & 6 Assi Principali' : 'Compass & 6 Core Axes'}
+          </h2>
+        </div>
+        <div className="oa-grid-2">
+          <CompassProjection positions={positions} doubt={doubt} topAnchors={rankedAnchors} />
+          <UncertaintyBoundary positions={positions} doubt={doubt} />
+        </div>
+      </section>
+
+      {/* 3. Full Dossier Panel (Emblems, Interactive Conflicts, States, Leaders, Values, Gov, Sub-Axes, Cabinet, Opposites) */}
+      <section id="dossier" style={{ marginBottom: '2rem', scrollMarginTop: '92px' }}>
+        <div style={{ marginBottom: '0.85rem' }}>
+          <span
+            className="oa-mono"
+            style={{ fontSize: '0.72rem', letterSpacing: '0.08em', color: '#1D4B3B', fontWeight: 700 }}
+          >
+            {locale === 'it' ? '— 03 · APPROFONDIMENTO' : '— 03 · DEEP DOSSIER'}
+          </span>
+          <h2 className="oa-serif" style={{ margin: '2px 0 0', fontSize: '28px' }}>
+            {locale === 'it' ? 'Dossier Completo' : 'Complete Profile Dossier'}
+          </h2>
+        </div>
+        <FullDossierPanel
+          positions={positions}
+          doubt={doubt}
+          responses={responses}
+          rankedAnchors={rankedAnchors}
+          conflictOverrides={conflictOverrides}
+          onSetConflictOverride={setConflictOverride}
+        />
+      </section>
+
+      {/* 4. Tabbed Affinities & Comparisons (Thinkers, Countries, Movements, Compare) */}
+      <section id="affinities" style={{ marginBottom: '2rem', scrollMarginTop: '92px' }}>
+        <div style={{ marginBottom: '0.85rem' }}>
+          <span
+            className="oa-mono"
+            style={{ fontSize: '0.72rem', letterSpacing: '0.08em', color: '#1D4B3B', fontWeight: 700 }}
+          >
+            {locale === 'it' ? '— 04 · CONFRONTI' : '— 04 · COMPARISONS'}
+          </span>
+          <h2 className="oa-serif" style={{ margin: '2px 0 0', fontSize: '28px' }}>
+            {locale === 'it' ? 'Affinità & Confronto con un amico' : 'Affinities & Friend Compare'}
+          </h2>
+        </div>
+        <ExploreAffinities
+          mode={modeCfg.label}
+          positions={positions}
+          doubt={doubt}
+          rankedAnchors={rankedAnchors}
+        />
+      </section>
+
+      {/* 5. Reasoning Process & Diagnostics (Tree, Polar Radar, Revision Grafts) */}
+      <section id="reasoning-tree" style={{ scrollMarginTop: '92px' }}>
+        <div style={{ marginBottom: '0.85rem' }}>
+          <span
+            className="oa-mono"
+            style={{ fontSize: '0.72rem', letterSpacing: '0.08em', color: '#6B7280', fontWeight: 700 }}
+          >
+            {locale === 'it' ? '— 05 · PROCESSO & DIAGNOSTICA' : '— 05 · PROCESS & DIAGNOSTICS'}
+          </span>
+          <h2 className="oa-serif" style={{ margin: '2px 0 0', fontSize: '28px' }}>
+            {locale === 'it' ? 'Albero del Ragionamento & Innesti' : 'Reasoning Tree & Diagnostics'}
+          </h2>
+        </div>
+
+        <article className="oa-card" style={{ marginBottom: '1.5rem' }}>
           <header
             style={{
               display: 'flex',
@@ -323,10 +449,10 @@ export default function ResultsPage() {
               >
                 {t.processTag}
               </span>
-              <h2 className="oa-serif" style={{ margin: '2px 0 0', fontSize: '28px' }}>
+              <h3 className="oa-serif" style={{ margin: '2px 0 0', fontSize: '24px' }}>
                 {t.treeTitleStart}
                 <em>{t.treeTitleEm}</em>
-              </h2>
+              </h3>
             </div>
 
             <div
@@ -352,101 +478,57 @@ export default function ResultsPage() {
             doubt={doubt}
           />
         </article>
-      </section>
 
-      {/* 2. Compass + Dual-State Coordinates */}
-      <div className="oa-grid-2" style={{ marginBottom: '1.5rem' }}>
-        <CompassProjection positions={positions} doubt={doubt} topAnchors={rankedAnchors} />
-        <UncertaintyBoundary positions={positions} doubt={doubt} />
-      </div>
+        <div className="oa-grid-2" style={{ alignItems: 'start' }}>
+          <SpiderTopology positions={positions} doubt={doubt} />
 
-      {/* 3. Full Dossier Panel (Emblems, Interactive Conflicts, States, Leaders, Values, Gov, Sub-Axes, Cabinet, Opposites) */}
-      <div style={{ marginBottom: '1.5rem' }}>
-        <FullDossierPanel
-          positions={positions}
-          doubt={doubt}
-          responses={responses}
-          rankedAnchors={rankedAnchors}
-          conflictOverrides={conflictOverrides}
-          onSetConflictOverride={setConflictOverride}
-        />
-      </div>
-
-      {/* 4. Tabbed Affinities & Comparisons (Thinkers, Countries, Movements, Compare) */}
-      <div style={{ marginBottom: '1.5rem' }}>
-        <ExploreAffinities
-          mode={modeCfg.label}
-          positions={positions}
-          doubt={doubt}
-          rankedAnchors={rankedAnchors}
-        />
-      </div>
-
-      {/* 5. Exportable Full Dossier Posters (Horizontal & Vertical) */}
-      <div style={{ marginBottom: '1.5rem' }}>
-        <ShareResultCard
-          modeLabel={modeCfg.label}
-          positions={positions}
-          doubt={doubt}
-          rankedAnchors={rankedAnchors}
-          graftCount={recalibrationEvents.length}
-          responses={responses}
-          recalibrationEvents={recalibrationEvents}
-          conflictOverrides={conflictOverrides}
-          defaultFormat="horizontal"
-        />
-      </div>
-
-      {/* 6. Polar Profile + Revision Grafts */}
-      <div className="oa-grid-2" style={{ alignItems: 'start' }}>
-        <SpiderTopology positions={positions} doubt={doubt} />
-
-        <div className="oa-card">
-          <h3 className="oa-serif" style={{ margin: '0 0 0.75rem', fontSize: '22px' }}>
-            {t.grafts}
-          </h3>
-          {recalibrationEvents.length === 0 ? (
-            <p className="oa-muted" style={{ margin: 0, fontSize: '0.9rem' }}>
-              {t.noGrafts}
-            </p>
-          ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-              {recalibrationEvents.map((ev) => (
-                <div
-                  key={ev.rule_id}
-                  style={{
-                    padding: '0.85rem 1rem',
-                    borderRadius: '12px',
-                    background: 'var(--bg-elevated)',
-                    borderLeft: '3px solid var(--accent-crimson)',
-                  }}
-                >
+          <div className="oa-card">
+            <h3 className="oa-serif" style={{ margin: '0 0 0.75rem', fontSize: '22px' }}>
+              {t.grafts}
+            </h3>
+            {recalibrationEvents.length === 0 ? (
+              <p className="oa-muted" style={{ margin: 0, fontSize: '0.9rem' }}>
+                {t.noGrafts}
+              </p>
+            ) : (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                {recalibrationEvents.map((ev) => (
                   <div
+                    key={ev.rule_id}
                     style={{
-                      fontSize: '0.84rem',
-                      fontWeight: 700,
-                      color: 'var(--accent-crimson)',
+                      padding: '0.85rem 1rem',
+                      borderRadius: '12px',
+                      background: 'var(--bg-elevated)',
+                      borderLeft: '3px solid var(--accent-crimson)',
                     }}
                   >
-                    {t.triggeredBy} “{ev.triggered_by_choice}”
+                    <div
+                      style={{
+                        fontSize: '0.84rem',
+                        fontWeight: 700,
+                        color: 'var(--accent-crimson)',
+                      }}
+                    >
+                      {t.triggeredBy} “{ev.triggered_by_choice}”
+                    </div>
+                    <p style={{ margin: '0.25rem 0', fontSize: '0.88rem' }}>
+                      {locale === 'it' ? RECAL_IT[ev.rule_id] ?? ev.description : ev.description}
+                    </p>
+                    <div className="oa-mono" style={{ fontSize: '0.75rem', color: 'var(--quiet)' }}>
+                      {ev.applied_updates
+                        .map(
+                          (u) =>
+                            `${u.axis}: ${(u.recalibration_factor * 100).toFixed(0)}, +${u.uncertainty_penalty.toFixed(0)}% ${locale === 'it' ? 'dubbio' : 'doubt'}`
+                        )
+                        .join(' | ')}
+                    </div>
                   </div>
-                  <p style={{ margin: '0.25rem 0', fontSize: '0.88rem' }}>
-                    {locale === 'it' ? RECAL_IT[ev.rule_id] ?? ev.description : ev.description}
-                  </p>
-                  <div className="oa-mono" style={{ fontSize: '0.75rem', color: 'var(--quiet)' }}>
-                    {ev.applied_updates
-                      .map(
-                        (u) =>
-                          `${u.axis}: ${(u.recalibration_factor * 100).toFixed(0)}, +${u.uncertainty_penalty.toFixed(0)}% ${locale === 'it' ? 'dubbio' : 'doubt'}`
-                      )
-                      .join(' | ')}
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
+                ))}
+              </div>
+            )}
+          </div>
         </div>
-      </div>
+      </section>
     </Shell>
   );
 }

@@ -309,3 +309,304 @@ export function HomeSpectrumSection() {
     </section>
   );
 }
+
+const BENCHMARK_ROWS = [
+  { mode: 'Bodhi', nodes: 30, rawTop3: 60, normTop3: 100, familyTop1: 70, exactTop1: 50 },
+  { mode: 'Irminsul', nodes: 72, rawTop3: 50, normTop3: 100, familyTop1: 90, exactTop1: 60 },
+  { mode: 'Yggdrasil', nodes: 135, rawTop3: 40, normTop3: 100, familyTop1: 90, exactTop1: 80 },
+];
+
+export function HomeAccuracySection() {
+  const locale = useLocaleStore((s) => s.locale);
+  const isIt = locale === 'it';
+
+  // SVG chart geometry (viewBox 640×250)
+  const plotLeft = 56;
+  const plotTop = 26;
+  const plotW = 556;
+  const plotH = 172;
+  const yFor = (pct: number) => plotTop + plotH - (pct / 100) * plotH;
+  const groupW = plotW / BENCHMARK_ROWS.length;
+
+  return (
+    <section
+      id="accuracy"
+      className="oa-home-sec"
+      style={{ padding: '48px 0 54px', borderTop: '1px solid var(--hair)' }}
+    >
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
+          gap: '16px 36px',
+          alignItems: 'end',
+          marginBottom: '22px',
+        }}
+      >
+        <div>
+          <span
+            className="oa-mono"
+            style={{
+              display: 'inline-block',
+              fontSize: '11px',
+              fontWeight: 700,
+              letterSpacing: '0.08em',
+              color: '#1D4B3B',
+              marginBottom: '6px',
+            }}
+          >
+            {isIt ? '— BENCHMARK SCIENTIFICO VERIFICATO' : '— VERIFIED SCIENTIFIC BENCHMARK'}
+          </span>
+          <h2
+            className="oa-serif"
+            style={{ margin: 0, fontSize: 'clamp(28px, 3.6vw, 40px)', lineHeight: 1.08 }}
+          >
+            {isIt ? (
+              <>
+                Accuratezza verificata su <em>10 ideologie</em>.
+              </>
+            ) : (
+              <>
+                Verified accuracy across <em>10 ideologies</em>.
+              </>
+            )}
+          </h2>
+        </div>
+        <p className="oa-muted" style={{ margin: 0, fontSize: '14.5px', lineHeight: 1.55 }}>
+          {isIt
+            ? 'Test automatico eseguito con profili simulati tratti da letteratura accademica (Stanford Encyclopedia of Philosophy, Scuola di Friburgo, Modello Nordico, Rerum Novarum, Marx in the Anthropocene).'
+            : 'Automated test suite simulating profiles grounded in academic scholarship (Stanford Encyclopedia of Philosophy, Freiburg School, Nordic Model, Rerum Novarum, Marx in the Anthropocene).'}
+        </p>
+      </div>
+
+      {/* 3 KPI highlights */}
+      <div
+        className="oa-grid-3"
+        style={{ gap: '12px', marginBottom: '18px' }}
+      >
+        <div
+          className="oa-card"
+          style={{
+            background: '#FFFFFF',
+            border: '1px solid var(--hair-strong)',
+            padding: '16px 18px',
+          }}
+        >
+          <div style={{ fontSize: '30px', fontWeight: 800, color: '#1D4B3B', lineHeight: 1.1 }}>
+            100%
+          </div>
+          <div style={{ fontSize: '13.5px', fontWeight: 700, color: '#111827', marginTop: '4px' }}>
+            {isIt ? 'Famiglia corretta in Top-3' : 'Correct family in Top-3'}
+          </div>
+          <div className="oa-muted" style={{ fontSize: '12px', marginTop: '2px' }}>
+            {isIt ? '10/10 su Bodhi, Irminsul e Yggdrasil' : '10/10 on Bodhi, Irminsul & Yggdrasil'}
+          </div>
+        </div>
+
+        <div
+          className="oa-card"
+          style={{
+            background: '#FFFFFF',
+            border: '1px solid var(--hair-strong)',
+            padding: '16px 18px',
+          }}
+        >
+          <div style={{ fontSize: '30px', fontWeight: 800, color: '#1D4B3B', lineHeight: 1.1 }}>
+            90%
+          </div>
+          <div style={{ fontSize: '13.5px', fontWeight: 700, color: '#111827', marginTop: '4px' }}>
+            {isIt ? 'Match #1 nella stessa corrente' : '#1 match in same current'}
+          </div>
+          <div className="oa-muted" style={{ fontSize: '12px', marginTop: '2px' }}>
+            {isIt ? '9/10 su Irminsul (72) e Yggdrasil (135)' : '9/10 on Irminsul (72) & Yggdrasil (135)'}
+          </div>
+        </div>
+
+        <div
+          className="oa-card"
+          style={{
+            background: '#FFFFFF',
+            border: '1px solid var(--hair-strong)',
+            padding: '16px 18px',
+          }}
+        >
+          <div style={{ fontSize: '30px', fontWeight: 800, color: '#1D4B3B', lineHeight: 1.1 }}>
+            0%
+          </div>
+          <div style={{ fontSize: '13.5px', fontWeight: 700, color: '#111827', marginTop: '4px' }}>
+            {isIt ? 'Saturazione degli assi moderati' : 'Moderate-axis clipping'}
+          </div>
+          <div className="oa-muted" style={{ fontSize: '12px', marginTop: '2px' }}>
+            {isIt ? 'Normalizzazione direzionale su 6 assi' : 'Directional normalization across 6 axes'}
+          </div>
+        </div>
+      </div>
+
+      {/* Main Chart Card */}
+      <div
+        className="oa-card"
+        style={{
+          background: '#FFFFFF',
+          border: '1px solid var(--hair-strong)',
+          padding: '20px 22px',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '16px',
+        }}
+      >
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            gap: '10px',
+          }}
+        >
+          <strong style={{ fontSize: '15px', color: '#111827' }}>
+            {isIt
+              ? 'Accuratezza Top-3: somma grezza classica vs. motore OpenAxes calibrato'
+              : 'Top-3 Accuracy: flat additive scoring vs. calibrated OpenAxes engine'}
+          </strong>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', fontSize: '12px', color: '#374151' }}>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+              <span style={{ width: '10px', height: '10px', borderRadius: '3px', background: '#9CA3AF', display: 'inline-block' }} />
+              {isIt ? 'Somma grezza' : 'Flat additive'}
+            </span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+              <span style={{ width: '10px', height: '10px', borderRadius: '3px', background: '#1D4B3B', display: 'inline-block' }} />
+              {isIt ? 'OpenAxes calibrato' : 'Calibrated OpenAxes'}
+            </span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+              <span style={{ width: '10px', height: '10px', borderRadius: '3px', background: '#34D399', display: 'inline-block' }} />
+              {isIt ? 'Pensatore #1 esatto' : 'Exact #1 thinker'}
+            </span>
+          </div>
+        </div>
+
+        <svg
+          viewBox="0 0 640 242"
+          style={{ width: '100%', height: 'auto', display: 'block' }}
+          role="img"
+          aria-label={
+            isIt
+              ? 'Grafico di accuratezza del benchmark OpenAxes su Bodhi, Irminsul e Yggdrasil'
+              : 'OpenAxes benchmark accuracy chart across Bodhi, Irminsul, and Yggdrasil'
+          }
+        >
+          {[0, 25, 50, 75, 100].map((tick) => {
+            const y = yFor(tick);
+            return (
+              <g key={tick}>
+                <line
+                  x1={plotLeft}
+                  y1={y}
+                  x2={plotLeft + plotW}
+                  y2={y}
+                  stroke={tick === 0 ? '#6B7280' : '#E5E7EB'}
+                  strokeWidth={tick === 0 ? 1.2 : 1}
+                  strokeDasharray={tick === 0 ? undefined : '4 4'}
+                />
+                <text
+                  x={plotLeft - 10}
+                  y={y + 4}
+                  textAnchor="end"
+                  fontSize="11"
+                  fill="#6B7280"
+                  fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
+                >
+                  {tick}%
+                </text>
+              </g>
+            );
+          })}
+
+          {BENCHMARK_ROWS.map((row, idx) => {
+            const centerX = plotLeft + groupW * idx + groupW / 2;
+            const barW = 34;
+            const gap = 8;
+            const xRaw = centerX - (barW * 1.5 + gap);
+            const xNorm = centerX - barW / 2;
+            const xExact = centerX + (barW / 2 + gap);
+
+            const drawBar = (x: number, pct: number, fill: string, textColor: string) => {
+              const y = yFor(pct);
+              const h = Math.max(2, plotTop + plotH - y);
+              return (
+                <>
+                  <rect x={x} y={y} width={barW} height={h} rx={6} fill={fill} />
+                  <text
+                    x={x + barW / 2}
+                    y={y - 6}
+                    textAnchor="middle"
+                    fontSize="11"
+                    fontWeight="700"
+                    fill={textColor}
+                    fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
+                  >
+                    {pct}%
+                  </text>
+                </>
+              );
+            };
+
+            return (
+              <g key={row.mode}>
+                {drawBar(xRaw, row.rawTop3, '#9CA3AF', '#6B7280')}
+                {drawBar(xNorm, row.normTop3, '#1D4B3B', '#1D4B3B')}
+                {drawBar(xExact, row.exactTop1, '#34D399', '#047857')}
+                <text
+                  x={centerX}
+                  y={plotTop + plotH + 22}
+                  textAnchor="middle"
+                  fontSize="13"
+                  fontWeight="700"
+                  fill="#111827"
+                >
+                  {row.mode}
+                </text>
+                <text
+                  x={centerX}
+                  y={plotTop + plotH + 37}
+                  textAnchor="middle"
+                  fontSize="10.5"
+                  fill="#6B7280"
+                  fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
+                >
+                  {row.nodes} {isIt ? 'domande' : 'questions'}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
+
+        {/* Footer methodological note */}
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            gap: '10px',
+            paddingTop: '12px',
+            borderTop: '1px solid #E5E7EB',
+            fontSize: '12.5px',
+            color: '#4B5563',
+          }}
+        >
+          <span>
+            {isIt
+              ? 'Suite riproducibile open source: '
+              : 'Reproducible open-source test suite: '}
+            <code style={{ fontSize: '12px', color: '#1D4B3B', fontWeight: 600 }}>
+              tests/ideology_accuracy_benchmark.test.ts
+            </code>
+          </span>
+          <Link href="/atlas" style={{ color: '#1D4B3B', fontWeight: 700, fontSize: '12.5px' }}>
+            {isIt ? 'Ispeziona i 64 vettori nell’Atlante →' : 'Inspect all 64 vectors in Atlas →'}
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
