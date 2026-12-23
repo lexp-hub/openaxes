@@ -3,6 +3,7 @@ import { buildPdfFromJpegs } from '@/engine/export/pdfBuilder';
 import { buildZip, crc32 } from '@/engine/export/zipBuilder';
 import { buildPrintablePdfReportHtml } from '@/engine/exportPdfReport';
 import { projectToCompass } from '@/engine/math/projection';
+import { computeIdentityEmblems } from '@/engine/math/projectionsExtended';
 
 describe('Export Builders (ZIP & Binary PDF)', () => {
   it('computes accurate CRC-32 checksum', () => {
@@ -73,5 +74,22 @@ describe('Export Builders (ZIP & Binary PDF)', () => {
     expect(html).not.toContain('EPISTEMIC');
     expect(html).not.toContain('◆');
     expect(html).not.toMatch(/— [A-Z]{3,}/);
+  });
+
+  it('assigns 8 strictly unique icons across all 8 identity emblems', () => {
+    const profiles = [
+      [74, -68, 70, 18, 86, 72],    // Demo libertarian-left eco
+      [44, 94, 28, 71, -51, 4],     // Classical liberal
+      [-45, 62, -21, 27, 26, -88],  // Ordoliberal / realist
+      [45, 2, -67, -87, 86, 1],     // Distributist / traditional
+      [-96, -60, -80, 24, 12, -95], // Authoritarian state socialist
+      [0, 0, 0, 0, 0, 0],           // Exact center / neutral
+    ];
+    for (const vec of profiles) {
+      const emblems = computeIdentityEmblems(new Float64Array(vec));
+      expect(emblems).toHaveLength(8);
+      const uniqueIcons = new Set(emblems.map((e) => e.icon));
+      expect(uniqueIcons.size).toBe(8);
+    }
   });
 });

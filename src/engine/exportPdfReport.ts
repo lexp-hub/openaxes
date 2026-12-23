@@ -181,7 +181,13 @@ function emblemIconPaths(icon: EmblemIcon, color: string): string {
     case 'compass':
       return `<g fill="none" stroke="${color}" stroke-width="2"><circle cx="12" cy="12" r="9"/><polygon points="16 8 10 10 8 16 14 14 16 8"/></g>`;
     case 'users':
-      return `<g fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><path d="M3 19a6 6 0 0 1 12 0"/><circle cx="17" cy="9.5" r="2.2"/><path d="M17 19a4 4 0 0 0-1-3"/></g>`;
+      return `<g fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></g>`;
+    case 'coins':
+      return `<g fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.5" cy="10" r="5.5"/><path d="M18.1 10.3a5.5 5.5 0 0 1-5.1 9.5"/><path d="M9.5 7.2v5.6"/></g>`;
+    case 'trending':
+      return `<g fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></g>`;
+    case 'flame':
+      return `<path d="M12 2.5C17 8 19 12.5 17 17a5.5 5.5 0 0 1-10 0c-2-4.5 0-9 5-14.5Z" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
     case 'hexagon':
       return `<polygon points="12 3 20 7.5 20 16.5 12 21 4 16.5 4 7.5 12 3" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round"/>`;
     case 'sparkles':

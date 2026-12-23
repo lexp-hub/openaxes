@@ -1,8 +1,10 @@
 import {
   Cog,
+  Coins,
   Compass,
   Crown,
   Flag,
+  Flame,
   Globe,
   Handshake,
   Hexagon,
@@ -11,6 +13,7 @@ import {
   Shield,
   Sparkles,
   Sprout,
+  TrendingUp,
   Users,
   Zap,
 } from 'lucide-react';
@@ -108,6 +111,12 @@ function EmblemLucideIcon({ icon, color, size }: { icon: EmblemIcon; color: stri
       return <Hexagon {...props} />;
     case 'sparkles':
       return <Sparkles {...props} />;
+    case 'coins':
+      return <Coins {...props} />;
+    case 'trending':
+      return <TrendingUp {...props} />;
+    case 'flame':
+      return <Flame {...props} />;
     case 'yin':
       return null;
   }

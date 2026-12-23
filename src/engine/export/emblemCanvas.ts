@@ -161,17 +161,55 @@ function drawIconStrokes(
       ctx.stroke();
       break;
     case 'users':
+      // Front person (left-center, x in 3..15)
       ctx.beginPath();
-      ctx.arc(9.5, 8.2, 3.2, 0, Math.PI * 2);
+      ctx.arc(9, 7.5, 3.2, 0, Math.PI * 2);
       ctx.stroke();
       ctx.beginPath();
-      ctx.arc(9.5, 19.5, 5.8, Math.PI, 0);
+      ctx.moveTo(3, 20);
+      ctx.lineTo(3, 18.2);
+      ctx.arc(9, 18.2, 6, Math.PI, 0, false);
+      ctx.lineTo(15, 20);
+      ctx.stroke();
+      // Back person (strictly to the right of front person — zero overlap)
+      ctx.beginPath();
+      ctx.arc(16.2, 7.8, 2.5, -Math.PI * 0.48, Math.PI * 0.48, false);
       ctx.stroke();
       ctx.beginPath();
-      ctx.arc(17, 9.5, 2.3, 0, Math.PI * 2);
+      ctx.moveTo(17.5, 14.3);
+      ctx.quadraticCurveTo(21, 15.2, 21, 18.4);
+      ctx.lineTo(21, 20);
+      ctx.stroke();
+      break;
+    case 'coins':
+      ctx.beginPath();
+      ctx.arc(9.5, 10, 5.8, 0, Math.PI * 2);
       ctx.stroke();
       ctx.beginPath();
-      ctx.arc(17, 19, 3.8, Math.PI + 0.3, -0.3);
+      ctx.arc(15.2, 14.8, 5.2, -Math.PI * 0.52, Math.PI * 0.96, false);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(9.5, 7.2);
+      ctx.lineTo(9.5, 12.8);
+      ctx.stroke();
+      break;
+    case 'trending':
+      ctx.beginPath();
+      ctx.moveTo(3, 17);
+      ctx.lineTo(9.5, 10.5);
+      ctx.lineTo(13.5, 14.5);
+      ctx.lineTo(21, 7);
+      ctx.moveTo(15.5, 7);
+      ctx.lineTo(21, 7);
+      ctx.lineTo(21, 12.5);
+      ctx.stroke();
+      break;
+    case 'flame':
+      ctx.beginPath();
+      ctx.moveTo(12, 2.5);
+      ctx.bezierCurveTo(17.5, 8.2, 19.5, 12.8, 17.5, 17);
+      ctx.arc(12, 15.6, 5.6, 0.25, Math.PI - 0.25, false);
+      ctx.bezierCurveTo(4.5, 12.8, 6.5, 8.2, 12, 2.5);
       ctx.stroke();
       break;
     case 'hexagon':
