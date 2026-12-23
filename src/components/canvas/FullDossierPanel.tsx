@@ -109,11 +109,9 @@ export function FullDossierPanel({
           {isIt ? `I Tuoi ${emblems.length} Emblemi` : `Your ${emblems.length} Identity Emblems`}
         </h2>
         <div
-          className="oa-mobile-2col"
+          className="oa-grid-4 oa-mobile-2col"
           style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 140px), 1fr))',
-            gap: '20px',
+            gap: '20px 16px',
             justifyItems: 'center',
           }}
         >
@@ -284,7 +282,7 @@ export function FullDossierPanel({
       </section>
 
       {/* 3. Modern & Historical States + 5 Leaders & Movements */}
-      <div className="oa-grid-2" style={{ gap: '1.25rem', alignItems: 'start' }}>
+      <div className="oa-grid-2" style={{ gap: '1.25rem', alignItems: 'stretch' }}>
         <section className="oa-card" style={{ background: '#FFFFFF', border: '1px solid rgba(23, 34, 29, 0.12)', display: 'flex', flexDirection: 'column', gap: '14px' }}>
           <h3 className="oa-serif" style={{ margin: 0, fontSize: '23px', color: '#17221D' }}>
             {isIt ? 'Stati Più Affini per Dimensione' : 'Closest States by Dimension'}
@@ -387,10 +385,8 @@ export function FullDossierPanel({
           {isIt ? `I Tuoi ${coreValues.length} Valori Fondamentali` : `Your ${coreValues.length} Core Values`}
         </h2>
         <div
-          className="oa-mobile-2col"
+          className="oa-grid-3 oa-mobile-2col"
           style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 230px), 1fr))',
             gap: '10px',
           }}
         >
@@ -438,9 +434,8 @@ export function FullDossierPanel({
           {isIt ? '8 Temi di Policy' : '8 Policy Issues'}
         </h2>
         <div
+          className="oa-grid-4"
           style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))',
             gap: '12px',
           }}
         >
@@ -561,7 +556,7 @@ export function FullDossierPanel({
         <h2 className="oa-serif" style={{ margin: '0 0 1rem', fontSize: '26px', color: '#17221D' }}>
           {isIt ? 'I 5 Ministeri del Tuo Gabinetto' : 'Your 5-Seat Ideal Cabinet'}
         </h2>
-        <div className="oa-mobile-2col" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 190px), 1fr))', gap: '12px' }}>
+        <div className="oa-grid-5 oa-mobile-2col">
           {cabinet.map((seat) => (
             <div key={seat.seat_id} style={{ padding: '0.9rem', borderRadius: '14px', background: '#F6F7F5', border: '1px solid #E5E7EB', display: 'flex', flexDirection: 'column', gap: '8px' }}>
               <div className="oa-mono" style={{ fontSize: '0.66rem', color: '#6B7280' }}>

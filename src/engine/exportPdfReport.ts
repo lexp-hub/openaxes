@@ -372,7 +372,7 @@ function buildRadarSvg(positions: Float64Array, doubt: Float64Array, isIt: boole
   </svg>`;
 }
 
-/** 6 Dual-State Axis Bars rendered as crisp vector SVGs. */
+/** 6 Core Axis Bars rendered as crisp vector SVGs. */
 function buildDualStateBarsHtml(positions: Float64Array, doubt: Float64Array, isIt: boolean): string {
   const byName = new Map(AXES.map((a) => [a.name, a]));
   return CORE_AXES_ORDER.map((axisName, idx) => {
@@ -663,7 +663,7 @@ export function buildPrintablePdfReportHtml(input: PdfReportInput): string {
         })
         .join('');
       return `<div style="margin-bottom:8px">
-        <div style="font-size:7px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#6B7280;margin-bottom:5px">— ${esc(label)}</div>
+        <div style="font-size:7px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#6B7280;margin-bottom:5px">${esc(label)}</div>
         <div class="grid-2" style="gap:6px">${cards}</div>
       </div>`;
     })
@@ -671,7 +671,7 @@ export function buildPrintablePdfReportHtml(input: PdfReportInput): string {
 
   const graftsHtml =
     recalibrationEvents.length === 0
-      ? `<p style="margin:0;font-size:8.6px;color:#6B7280">${isIt ? 'Nessuna contraddizione assiomatica ha attivato un innesto di revisione in questa sessione.' : 'No axiomatic contradictions triggered a revision graft in this session.'}</p>`
+      ? `<p style="margin:0;font-size:8.6px;color:#6B7280">${isIt ? 'Nessuna risposta in tensione ha attivato revisioni in questa sessione.' : 'No conflicting answers triggered revisions in this session.'}</p>`
       : recalibrationEvents
           .map(
             (ev) => `<div style="padding:8px 10px;border-radius:10px;background:#F6F7F5;border-left:3px solid #B85D3B;margin-bottom:6px">
@@ -692,7 +692,6 @@ export function buildPrintablePdfReportHtml(input: PdfReportInput): string {
   const archiveSectionHtml =
     archiveResults.length > 0
       ? `<section class="oa-card">
-          <div class="kicker">— ${isIt ? 'TEST DELL’ARCHIVIO COMPLETATI' : 'COMPLETED ARCHIVE TESTS'}</div>
           <h2 class="sec-h2">${isIt ? `Altri Test Completati (${archiveResults.length})` : `Completed Archive Tests (${archiveResults.length})`}</h2>
           <div style="display:flex;flex-direction:column;gap:9px">
             ${archiveResults
@@ -825,12 +824,11 @@ export function buildPrintablePdfReportHtml(input: PdfReportInput): string {
 
   <div style="margin-bottom:10px">
     <h1 style="margin:0 0 2px;font-size:26px;font-weight:700;letter-spacing:-0.03em;color:#2F322F;line-height:1.1">
-      ${isIt ? 'Il tuo <em>Risultato</em>.' : 'Your Epistemic <em>Result</em>.'}
+      ${isIt ? 'Il tuo <em>Risultato</em>.' : 'Your <em>Result</em>.'}
     </h1>
-    <div style="font-size:8.6px;color:#6E726D;font-variant-numeric:tabular-nums;margin-bottom:${traits.length ? '7px' : '0'}">
-      ${MODE_LABELS[mode]} · ${responses.length} ${isIt ? 'Nodi' : 'Nodes'} · ${isIt ? 'Coerenza' : 'Coherence'}: ${Math.round(coherence)}% · ${isIt ? 'Innesti di revisione' : 'Revision Grafts'}: ${recalibrationEvents.length}
+    <div style="font-size:8.6px;color:#6E726D;font-variant-numeric:tabular-nums">
+      ${MODE_LABELS[mode]} · ${responses.length} ${isIt ? 'Domande' : 'Questions'} · ${isIt ? 'Coerenza' : 'Coherence'}: ${Math.round(coherence)}% · ${isIt ? 'Revisioni' : 'Revisions'}: ${recalibrationEvents.length}
     </div>
-    ${traits.length > 0 ? `<div style="display:flex;flex-wrap:wrap;gap:5px">${traitsHtml}</div>` : ''}
   </div>
 
   <!-- HERO SUMMARY CARD -->
@@ -853,14 +851,11 @@ export function buildPrintablePdfReportHtml(input: PdfReportInput): string {
     </div>
   </section>
 
-  <!-- 1. COMPASS + DUAL-STATE COORDINATES -->
+  <!-- 1. COMPASS + 6 CORE AXES -->
   <div class="grid-2" style="margin-bottom:10px;align-items:stretch">
     <section class="oa-card" style="margin-bottom:0;display:flex;flex-direction:column;gap:8px">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
-        <div>
-          <div class="kicker">— ${isIt ? 'PROIEZIONE 2D' : '2D PROJECTION'}</div>
-          <h2 class="sec-h2" style="font-size:13.8px;margin-bottom:0">${isIt ? 'Compasso Ortogonale 2D' : '2D Orthogonal Compass'}</h2>
-        </div>
+        <h2 class="sec-h2" style="font-size:13.8px;margin-bottom:0">${isIt ? 'Bussola Politica' : 'Political Compass'}</h2>
         <span style="font-size:7.6px;font-weight:700;padding:3px 8px;border-radius:999px;background:#F3F4F6;color:#111827;font-variant-numeric:tabular-nums;white-space:nowrap">
           (${compass.x.toFixed(0)}, ${compass.y.toFixed(0)})
         </span>
@@ -884,20 +879,18 @@ export function buildPrintablePdfReportHtml(input: PdfReportInput): string {
         </div>
       </div>
       <div style="font-size:7.1px;color:#6B7280">
-        ${isIt ? 'Il raggio dell’alone scala con il dubbio epistemico medio' : 'Halo radius scales with aggregate epistemic doubt'}
+        ${isIt ? 'L’ampiezza dell’alone indica il margine di incertezza del profilo' : 'Halo width reflects remaining uncertainty on your answers'}
       </div>
     </section>
 
     <section class="oa-card" style="margin-bottom:0;display:flex;flex-direction:column;gap:5.5px">
-      <div class="kicker">— ${isIt ? 'COORDINATE DUAL-STATE' : 'DUAL-STATE COORDINATES'}</div>
-      <h2 class="sec-h2" style="font-size:14.5px;margin-bottom:2px">${isIt ? 'Posizione Pᵢ & Dubbio Dᵢ' : 'Position Pᵢ & Doubt Dᵢ'}</h2>
+      <h2 class="sec-h2" style="font-size:14.5px;margin-bottom:2px">${isIt ? 'I 6 Assi Principali' : '6 Core Axes'}</h2>
       ${dualBarsHtml}
     </section>
   </div>
 
   <!-- 2. IDENTITY EMBLEMS -->
   <section class="oa-card">
-    <div class="kicker">— ${isIt ? 'EMBLEMI IDENTITARI' : 'IDENTITY EMBLEMS'}</div>
     <h2 class="sec-h2">${isIt ? `I Tuoi ${emblems.length} Emblemi` : `Your ${emblems.length} Identity Emblems`}</h2>
     <div class="grid-4">${emblemsHtml}</div>
   </section>
@@ -905,12 +898,9 @@ export function buildPrintablePdfReportHtml(input: PdfReportInput): string {
   <!-- 3. STATES + LEADERS & MOVEMENTS -->
   <div class="grid-2" style="margin-bottom:10px;align-items:start">
     <section class="oa-card" style="margin-bottom:0;display:flex;flex-direction:column;gap:10px">
+      <h2 class="sec-h2" style="font-size:14.5px;margin-bottom:0">${isIt ? 'Stati Più Affini per Dimensione' : 'Closest States by Dimension'}</h2>
       <div>
-        <div class="kicker">— ${isIt ? 'CONFRONTO STORICO & ATTUALE' : 'MODERN & HISTORICAL STATES'}</div>
-        <h2 class="sec-h2" style="font-size:14.5px;margin-bottom:0">${isIt ? 'Stati Più Affini per Dimensione' : 'Closest States by Dimension'}</h2>
-      </div>
-      <div>
-        <div class="kicker" style="margin-bottom:4px">— ${isIt ? 'STATI MODERNI' : 'MODERN STATES'}</div>
+        <div class="kicker" style="margin-bottom:4px">${isIt ? 'Stati moderni' : 'Modern states'}</div>
         <div style="display:flex;flex-direction:column;gap:5px">
           ${dimStates.modern
             .map(
@@ -927,7 +917,7 @@ export function buildPrintablePdfReportHtml(input: PdfReportInput): string {
         </div>
       </div>
       <div>
-        <div class="kicker" style="margin-bottom:4px">— ${isIt ? 'STATI STORICI' : 'HISTORICAL STATES'}</div>
+        <div class="kicker" style="margin-bottom:4px">${isIt ? 'Stati storici' : 'Historical states'}</div>
         <div style="display:flex;flex-direction:column;gap:5px">
           ${dimStates.historical
             .map(
@@ -946,10 +936,7 @@ export function buildPrintablePdfReportHtml(input: PdfReportInput): string {
     </section>
 
     <section class="oa-card" style="margin-bottom:0;display:flex;flex-direction:column;gap:6px">
-      <div>
-        <div class="kicker">— ${isIt ? 'LEADER & MOVIMENTI' : 'LEADERS & MOVEMENTS'}</div>
-        <h2 class="sec-h2" style="font-size:14.5px;margin-bottom:4px">${isIt ? '5 Pensatori per Ruolo' : '5 Thinkers by Role'}</h2>
-      </div>
+      <h2 class="sec-h2" style="font-size:14.5px;margin-bottom:4px">${isIt ? '5 Pensatori per Ruolo' : '5 Thinkers by Role'}</h2>
       ${leaders
         .map(
           (ld) => `<div style="display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:9px;background:#F6F7F5">
@@ -962,7 +949,7 @@ export function buildPrintablePdfReportHtml(input: PdfReportInput): string {
           </div>`
         )
         .join('')}
-      <div class="kicker" style="margin-top:4px">— ${isIt ? 'MOVIMENTI AFFINI' : 'CLOSEST MOVEMENTS'}</div>
+      <div class="kicker" style="margin-top:4px">${isIt ? 'Movimenti affini' : 'Closest movements'}</div>
       ${dimMovs
         .map(
           (dm) => `<div style="display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:9px;background:#F6F7F5">
@@ -980,14 +967,12 @@ export function buildPrintablePdfReportHtml(input: PdfReportInput): string {
 
   <!-- 4. ALL 30 CORE VALUES -->
   <section class="oa-card">
-    <div class="kicker">— ${isIt ? 'PROIEZIONE VALORICA' : 'VALUE PROJECTION'}</div>
     <h2 class="sec-h2">${isIt ? `I Tuoi ${coreValues.length} Valori Fondamentali` : `Your ${coreValues.length} Core Values`}</h2>
     <div class="grid-3">${valuesHtml}</div>
   </section>
 
   <!-- 5. 8 POLICY ISSUES -->
   <section class="oa-card">
-    <div class="kicker">— ${isIt ? 'POSIZIONI CONCRETE' : 'CONCRETE STANCES'}</div>
     <h2 class="sec-h2">${isIt ? '8 Temi di Policy' : '8 Policy Issues'}</h2>
     <div class="grid-2" style="gap:7px">${issuesHtml}</div>
   </section>
@@ -995,11 +980,8 @@ export function buildPrintablePdfReportHtml(input: PdfReportInput): string {
   <!-- 6. IDEAL FORM OF GOVERNMENT -->
   ${topGov ? `
   <section class="oa-card">
-    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px">
-      <div>
-        <div class="kicker">— ${isIt ? 'ARCHITETTURA ISTITUZIONALE' : 'INSTITUTIONAL ARCHITECTURE'}</div>
-        <h2 class="sec-h2" style="margin-bottom:0">${isIt ? 'Forma di Governo Ideale' : 'Ideal Form of Government'}</h2>
-      </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px">
+      <h2 class="sec-h2" style="margin-bottom:0">${isIt ? 'Forma di Governo Ideale' : 'Ideal Form of Government'}</h2>
       <span style="padding:3px 10px;border-radius:999px;background:#F3F4F6;font-size:8px;font-weight:700;color:#111827;white-space:nowrap">
         ${esc(isIt ? topGov.government.category_it : topGov.government.category_en)} · ${Math.round(topGov.fitPct)}%
       </span>
@@ -1031,14 +1013,12 @@ export function buildPrintablePdfReportHtml(input: PdfReportInput): string {
 
   <!-- 7. 12 DOMAIN SUB-AXES -->
   <section class="oa-card">
-    <div class="kicker">— ${isIt ? 'SOTTOCATEGORIE ANALITICHE' : 'ANALYTICAL SUBCATEGORIES'}</div>
     <h2 class="sec-h2">${isIt ? '12 Sottocategorie per Dominio' : '12 Domain Sub-Axes'}</h2>
     <div class="grid-2" style="gap:9px">${subAxesHtml}</div>
   </section>
 
   <!-- 8. 5-SEAT IDEAL CABINET & OPPOSITES -->
   <section class="oa-card">
-    <div class="kicker">— ${isIt ? 'GOVERNO IDEALE' : 'IDEAL CABINET'}</div>
     <h2 class="sec-h2">${isIt ? 'I 5 Ministeri del Tuo Gabinetto' : 'Your 5-Seat Ideal Cabinet'}</h2>
     <div class="grid-5" style="margin-bottom:10px">${cabinetHtml}</div>
     ${opposites.anchor && opposites.system ? `
@@ -1068,7 +1048,6 @@ export function buildPrintablePdfReportHtml(input: PdfReportInput): string {
 
   <!-- 9. 18 CONFLICTS & PERSONAL STANCES -->
   <section class="oa-card">
-    <div class="kicker">— ${isIt ? 'CONFLITTI & DILEMMI' : 'CONFLICTS & DILEMMAS'}</div>
     <h2 class="sec-h2" style="margin-bottom:6px">${isIt ? 'Conflitti e Posizioni Personali' : 'Conflicts & Personal Stances'}</h2>
     ${conflictsHtml}
   </section>
@@ -1076,17 +1055,15 @@ export function buildPrintablePdfReportHtml(input: PdfReportInput): string {
   <!-- 10. POLAR PROFILE + REVISION GRAFTS -->
   <div class="grid-2" style="margin-bottom:10px;align-items:start">
     <section class="oa-card" style="margin-bottom:0">
-      <div class="kicker">— ${isIt ? 'COERENZA & INCERTEZZA' : 'COHERENCE & UNCERTAINTY'}</div>
-      <h2 class="sec-h2" style="font-size:14.5px;margin-bottom:4px">${isIt ? 'Profilo Polare a 6 Assi' : '6-Axis Polar Profile'}</h2>
+      <h2 class="sec-h2" style="font-size:14.5px;margin-bottom:4px">${isIt ? 'Profilo Radar a 6 Assi' : '6-Axis Radar Profile'}</h2>
       ${radarSvg}
       <div style="font-size:7.2px;color:#6B7280;text-align:center;margin-top:4px">
-        ${isIt ? 'L’anello tratteggiato indica lo zero (0); le fasce esterne mostrano ±0.35·Dᵢ.' : 'Dashed ring marks neutral (0); envelopes show ±0.35·Dᵢ uncertainty.'}
+        ${isIt ? 'L’anello tratteggiato indica lo zero (0); le fasce esterne mostrano il margine di incertezza.' : 'Dashed ring marks neutral (0); outer band shows remaining uncertainty.'}
       </div>
     </section>
 
     <section class="oa-card" style="margin-bottom:0">
-      <div class="kicker">— ${isIt ? 'CORREZIONI RETROATTIVE' : 'RETROACTIVE REVISIONS'}</div>
-      <h2 class="sec-h2" style="font-size:14.5px;margin-bottom:6px">${isIt ? 'Innesti di revisione' : 'Revision Grafts'}</h2>
+      <h2 class="sec-h2" style="font-size:14.5px;margin-bottom:6px">${isIt ? 'Revisioni' : 'Revisions'}</h2>
       ${graftsHtml}
     </section>
   </div>

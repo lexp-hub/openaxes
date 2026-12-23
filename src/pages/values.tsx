@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import { IdentityEmblemBadge } from '@/components/canvas/IdentityEmblemBadge';
 import { Shell } from '@/components/layout/Shell';
@@ -6,6 +6,7 @@ import theoreticalAnchors from '@/data/anchors/theoretical_anchors.json';
 import governmentsData from '@/data/governments/forms_of_government.json';
 import coreValuesData from '@/data/values/core_values.json';
 import decisionTreeData from '@/data/values/decision_tree.json';
+import { saveArchiveTestResult } from '@/engine/catalog/history';
 import type { TheoreticalAnchor } from '@/engine/dag/types';
 import {
   CoreValueDef,
@@ -73,6 +74,48 @@ export default function ValuesTreePage() {
   const [history, setHistory] = useState<{ nodeId: string; choiceLabel: string }[]>([]);
 
   const node = TREE.nodes[currentId];
+
+  useEffect(() => {
+    if (!node || node.type !== 'leaf') return;
+    const axisLabels: Array<{
+      id: string;
+      name_en: string;
+      name_it: string;
+      neg_en: string;
+      neg_it: string;
+      pos_en: string;
+      pos_it: string;
+      color: string;
+    }> = [
+      { id: 'Sovereignty', name_en: 'Sovereignty', name_it: 'Sovranità', neg_en: 'Centralized', neg_it: 'Centralizzata', pos_en: 'Distributed', pos_it: 'Distribuita', color: '#2563EB' },
+      { id: 'Economy', name_en: 'Economy', name_it: 'Economia', neg_en: 'Commons', neg_it: 'Beni Comuni', pos_en: 'Markets', pos_it: 'Mercati', color: '#DC2626' },
+      { id: 'Culture', name_en: 'Culture', name_it: 'Cultura', neg_en: 'Tradition', neg_it: 'Tradizione', pos_en: 'Pluralism', pos_it: 'Pluralismo', color: '#059669' },
+      { id: 'Progress', name_en: 'Progress', name_it: 'Progresso', neg_en: 'Precaution', neg_it: 'Precauzione', pos_en: 'Acceleration', pos_it: 'Accelerazione', color: '#7C3AED' },
+      { id: 'Ecology', name_en: 'Ecology', name_it: 'Ecologia', neg_en: 'Utility', neg_it: 'Utilità', pos_en: 'Limits', pos_it: 'Limiti', color: '#16A34A' },
+      { id: 'Justice', name_en: 'Justice', name_it: 'Giustizia', neg_en: 'Deterrence', neg_it: 'Deterrenza', pos_en: 'Restorative', pos_it: 'Riparativa', color: '#D97706' },
+    ];
+    saveArchiveTestResult({
+      testId: 'openvalues_tree',
+      title_en: 'OpenValues',
+      title_it: 'OpenValues',
+      mode: 'bodhi',
+      accent: '#0F766E',
+      completedAt: new Date().toISOString(),
+      questionCount: Math.max(1, history.length),
+      topArchetype: {
+        title_en: node.title_en,
+        title_it: node.title_it,
+        summary_en: node.summary_en,
+        summary_it: node.summary_it,
+        fitPct: 100,
+      },
+      axes: axisLabels.map((a, idx) => {
+        const score = node.positions[idx] ?? 0;
+        const pct = Math.round(((score + 100) / 200) * 100);
+        return { ...a, score, pct };
+      }),
+    });
+  }, [node, history.length]);
 
   const handleChoose = (opt: TreeOption) => {
     setHistory((prev) => [

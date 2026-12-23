@@ -7,6 +7,7 @@ import movementsData from '@/data/movements/movements.json';
 import conflictsData from '@/data/values/conflicts.json';
 import coreValuesData from '@/data/values/core_values.json';
 import policyIssuesData from '@/data/values/policy_issues.json';
+import type { ArchivedTestResult } from '@/engine/catalog/history';
 import {
   AnchorMatch,
   AxisDefinition,
@@ -15,6 +16,12 @@ import {
   ResponseRecord,
   TheoreticalAnchor,
 } from '@/engine/dag/types';
+import { drawEmblemCanvas } from '@/engine/export/emblemCanvas';
+import {
+  DEFAULT_EXPORT_OPTIONS,
+  EXPORT_OPTION_LIST,
+  ExportOptions,
+} from '@/engine/export/types';
 import { drawFlagOnCanvas } from '@/engine/flags/flagRenderer';
 import { computeAggregateMeanDoubt } from '@/engine/math/doubt';
 import { computeVectorMatchPct, projectToCompass } from '@/engine/math/projection';
@@ -36,6 +43,7 @@ import {
   computeDimensionalStates,
   computeEveryday12Axes,
   computeFarthestOpposites,
+  computeIdentityEmblems,
   computePolicyIssues,
   rankFormsOfGovernment,
 } from '@/engine/math/projectionsExtended';
@@ -51,6 +59,11 @@ interface ShareResultCardProps {
   responses?: readonly ResponseRecord[];
   recalibrationEvents?: readonly RecalibrationEvent[];
   conflictOverrides?: Record<string, ConflictSide>;
+  archiveResults?: readonly ArchivedTestResult[];
+  exportOptions?: ExportOptions;
+  onToggleOption?: (key: keyof ExportOptions) => void;
+  onDownloadCarouselZip?: () => void;
+  zipBusy?: boolean;
   previewOnly?: boolean;
   defaultFormat?: 'horizontal' | 'vertical' | 'compact';
 }
@@ -338,6 +351,11 @@ export function ShareResultCard({
   responses = [],
   recalibrationEvents = [],
   conflictOverrides = {},
+  archiveResults = [],
+  exportOptions = DEFAULT_EXPORT_OPTIONS,
+  onToggleOption,
+  onDownloadCarouselZip,
+  zipBusy = false,
   previewOnly = false,
   defaultFormat = 'horizontal',
 }: ShareResultCardProps) {
@@ -383,6 +401,7 @@ export function ShareResultCard({
     const topGov = rankedGovs[0];
     const coreValues = computeCoreValues(positions, doubt, CORE_VALUES);
     const everyday12 = computeEveryday12Axes(positions, doubt, responses);
+    const identityEmblems = computeIdentityEmblems(positions);
     const issues = computePolicyIssues(positions, doubt, POLICY_ISSUES);
     const conflictResults = computeConflictStances(positions, doubt, CONFLICTS, conflictOverrides);
     const leaders = computeDimensionalLeaders(positions, doubt, ANCHORS);
@@ -1311,10 +1330,10 @@ export function ShareResultCard({
     };
 
     const drawCompactPanel = (x: number, y: number, w: number, h: number, r = 20) => {
-      ctx.fillStyle = '#2F353E';
+      ctx.fillStyle = '#24352D';
       drawRoundedRect(ctx, x, y, w, h, r);
       ctx.fill();
-      ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+      ctx.strokeStyle = 'rgba(232,236,230,0.1)';
       ctx.lineWidth = 1;
       drawRoundedRect(ctx, x, y, w, h, r);
       ctx.stroke();
@@ -1323,328 +1342,441 @@ export function ShareResultCard({
     const renderCompact = (portraitMap: Map<string, HTMLImageElement>) => {
       if (cancelled) return;
       const W = 900;
-      const H = 1350;
+      const hasAxes = exportOptions.showAxes;
+      const hasEmblems = exportOptions.showEmblems;
+      const hasThinkers = exportOptions.showThinkersStates;
+      const hasCompass = exportOptions.showCompass;
+      const hasLower = hasThinkers || hasCompass;
+      const activeArchive = exportOptions.showArchiveTests ? archiveResults.slice(0, 4) : [];
+      const hasArchive = activeArchive.length > 0;
+      const hasQr = exportOptions.showQr;
+
+      // Dynamic tight height so zero dead gaps appear when toggling sections
+      const midY = 178;
+      const midH = hasAxes ? 512 : 340;
+      const embGap = 16;
+      const embH = 148;
+      const lowerGap = 16;
+      const lowerH = hasThinkers && hasCompass ? 356 : hasCompass ? 344 : 228;
+      const archGap = 16;
+      const archRows = Math.ceil(activeArchive.length / 2);
+      const archH = hasArchive ? 48 + archRows * 68 : 0;
+      const footerH = hasQr ? 114 : 74;
+
+      let cursor = midY + midH;
+      const embY = hasEmblems ? cursor + embGap : cursor;
+      if (hasEmblems) cursor = embY + embH;
+      const lowY = hasLower ? cursor + lowerGap : cursor;
+      if (hasLower) cursor = lowY + lowerH;
+      const archY = hasArchive ? cursor + archGap : cursor;
+      if (hasArchive) cursor = archY + archH;
+      const footerY = cursor + 14;
+      const H = footerY + footerH;
+
       canvas.width = W;
       canvas.height = H;
 
-      // Matte charcoal-slate outer card
-      ctx.fillStyle = '#3D444D';
-      drawRoundedRect(ctx, 0, 0, W, H, 32);
+      // Signature OpenAxes pine-charcoal outer card
+      ctx.fillStyle = '#192720';
+      drawRoundedRect(ctx, 0, 0, W, H, 30);
       ctx.fill();
-      ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+      ctx.strokeStyle = 'rgba(167,243,208,0.16)';
       ctx.lineWidth = 1.5;
-      drawRoundedRect(ctx, 1, 1, W - 2, H - 2, 32);
+      drawRoundedRect(ctx, 1, 1, W - 2, H - 2, 30);
       ctx.stroke();
 
-      // Header (y=0..176)
-      drawCompactLeafMark(46, 30, 26);
+      // Compact Header
+      drawCompactLeafMark(44, 28, 25);
       ctx.fillStyle = '#FFFFFF';
-      ctx.font = `700 22px ${SOFT_SANS}`;
+      ctx.font = `700 21px ${SOFT_SANS}`;
       ctx.textAlign = 'left';
-      ctx.fillText('OpenAxes', 80, 50);
+      ctx.fillText('OpenAxes', 78, 48);
 
-      ctx.fillStyle = '#C5CCD4';
-      ctx.font = `600 13px ${SOFT_SANS}`;
+      ctx.fillStyle = '#A7F3D0';
+      ctx.font = `700 12px ${SOFT_SANS}`;
       ctx.textAlign = 'right';
-      ctx.fillText(isIt ? 'IL MIO RISULTATO' : 'MY RESULT', W - 46, 48);
+      ctx.fillText(isIt ? 'IL MIO RISULTATO' : 'MY RESULT', W - 44, 46);
       ctx.textAlign = 'left';
 
-      ctx.fillStyle = 'rgba(255,255,255,0.12)';
-      ctx.fillRect(46, 70, W - 92, 1);
+      ctx.fillStyle = 'rgba(232,236,230,0.12)';
+      ctx.fillRect(44, 66, W - 88, 1);
 
-      ctx.fillStyle = '#C5CCD4';
-      ctx.font = `700 13px ${SOFT_SANS}`;
-      ctx.fillText(familyLabel.toUpperCase(), 46, 102);
+      ctx.fillStyle = '#A7F3D0';
+      ctx.font = `700 12.5px ${SOFT_SANS}`;
+      ctx.fillText(familyLabel.toUpperCase(), 44, 96);
 
       const titleStr = trunc(top.anchor.label, 34);
       ctx.fillStyle = '#FFFFFF';
-      ctx.font = `800 ${titleStr.length > 26 ? 34 : 40}px ${SOFT_SANS}`;
-      ctx.fillText(titleStr, 46, 148);
+      ctx.font = `800 ${titleStr.length > 26 ? 33 : 38}px ${SOFT_SANS}`;
+      ctx.fillText(titleStr, 44, 140);
 
-      // Middle 2-column split (y=194..816)
-      const midY = 194;
-      const midH = 622;
-      const leftW = 320;
-      const rightX = 46 + leftW + 20;
-      const rightW = W - rightX - 46;
+      // Middle Section: Hero Card + Optional 12 Everyday Axes (tight balanced rhythm)
+      const leftW = hasAxes ? 314 : W - 88;
+      drawCompactPanel(44, midY, leftW, midH, 20);
+      if (hasAxes) {
+        const portH = 312;
+        ctx.save();
+        drawRoundedRect(ctx, 44, midY, leftW, portH, 20);
+        ctx.clip();
+        const heroImg = portraitMap.get(top.anchor.anchor_id) ?? null;
+        drawPortraitCover(ctx, heroImg, 44, midY, leftW, portH, 0);
+        const fadeGrad = ctx.createLinearGradient(0, midY + portH - 110, 0, midY + portH);
+        fadeGrad.addColorStop(0, 'rgba(36,53,45,0)');
+        fadeGrad.addColorStop(1, 'rgba(36,53,45,1)');
+        ctx.fillStyle = fadeGrad;
+        ctx.fillRect(44, midY + portH - 110, leftW, 110);
+        ctx.restore();
 
-      // Left Hero Card (Tall Portrait + Big % + Thinker)
-      drawCompactPanel(46, midY, leftW, midH, 20);
-      const portH = 382;
-      ctx.save();
-      drawRoundedRect(ctx, 46, midY, leftW, portH, 20);
-      ctx.clip();
-      const heroImg = portraitMap.get(top.anchor.anchor_id) ?? null;
-      drawPortraitCover(ctx, heroImg, 46, midY, leftW, portH, 0);
-      const fadeGrad = ctx.createLinearGradient(0, midY + portH - 130, 0, midY + portH);
-      fadeGrad.addColorStop(0, 'rgba(47,53,62,0)');
-      fadeGrad.addColorStop(1, 'rgba(47,53,62,1)');
-      ctx.fillStyle = fadeGrad;
-      ctx.fillRect(46, midY + portH - 130, leftW, 130);
-      ctx.restore();
+        ctx.fillStyle = '#A7F3D0';
+        ctx.font = `800 46px ${SOFT_SANS}`;
+        ctx.fillText(`${Math.round(top.confidenceScore)}%`, 64, midY + portH + 38);
 
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = `800 50px ${SOFT_SANS}`;
-      ctx.textAlign = 'left';
-      ctx.fillText(`${Math.round(top.confidenceScore)}%`, 68, midY + portH + 46);
+        ctx.fillStyle = '#B9C7BF';
+        ctx.font = `700 11px ${SOFT_SANS}`;
+        ctx.fillText(isIt ? 'PIÙ COMPATIBILE' : 'MOST COMPATIBLE', 64, midY + portH + 60);
 
-      ctx.fillStyle = '#C5CCD4';
-      ctx.font = `700 11.5px ${SOFT_SANS}`;
-      ctx.fillText(isIt ? 'PIÙ COMPATIBILE' : 'MOST COMPATIBLE', 68, midY + portH + 72);
-
-      // Wrap thinker name cleanly up to 2 lines
-      const nameParts = top.anchor.thinker_name.split(' ');
-      let line1 = '';
-      let line2 = '';
-      for (const word of nameParts) {
-        if ((line1 + ' ' + word).trim().length <= 15) {
-          line1 = (line1 + ' ' + word).trim();
-        } else {
-          line2 = (line2 + ' ' + word).trim();
+        const nameParts = top.anchor.thinker_name.split(' ');
+        let line1 = '';
+        let line2 = '';
+        for (const word of nameParts) {
+          if ((line1 + ' ' + word).trim().length <= 16) line1 = (line1 + ' ' + word).trim();
+          else line2 = (line2 + ' ' + word).trim();
         }
-      }
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = `700 26px ${SOFT_SANS}`;
-      ctx.fillText(line1, 68, midY + portH + 108);
-      if (line2) {
-        ctx.fillText(trunc(line2, 18), 68, midY + portH + 138);
-      }
-
-      ctx.fillStyle = '#AAB2BC';
-      ctx.font = `500 12.5px ${SOFT_SANS}`;
-      ctx.fillText(
-        trunc(top.anchor.thinker_role, 34),
-        68,
-        midY + portH + (line2 ? 168 : 138)
-      );
-      ctx.fillText(
-        `${Math.round(coherence)}% ${isIt ? 'coerenza' : 'coherence'} · ${modeLabel}`,
-        68,
-        midY + portH + (line2 ? 188 : 158)
-      );
-
-      // Right Card: 12 Everyday Public Axes
-      drawCompactPanel(rightX, midY, rightW, midH, 20);
-      ctx.fillStyle = '#C5CCD4';
-      ctx.font = `700 12px ${SOFT_SANS}`;
-      ctx.fillText(isIt ? 'I TUOI 12 ASSI' : 'YOUR 12 AXES', rightX + 24, midY + 34);
-
-      const compact12 = everyday12.map((ea) => ({
-        label: isIt ? ea.dominant_it : ea.dominant_en,
-        pct: ea.pct,
-        color: ea.color,
-        icon: ea.icon,
-      }));
-
-      compact12.forEach((ax, i) => {
-        const ry = midY + 56 + i * 45.5;
-        const bx = rightX + 22;
-        ctx.fillStyle = ax.color;
-        drawRoundedRect(ctx, bx, ry, 24, 24, 6);
-        ctx.fill();
-        drawMicroAxisGlyph(bx + 12, ry + 12, ax.icon);
-
         ctx.fillStyle = '#FFFFFF';
-        ctx.font = `700 12.5px ${SOFT_SANS}`;
-        ctx.textAlign = 'left';
-        ctx.fillText(trunc(ax.label, 21), bx + 34, ry + 16.5);
+        ctx.font = `700 24px ${SOFT_SANS}`;
+        ctx.fillText(line1, 64, midY + portH + 92);
+        if (line2) ctx.fillText(trunc(line2, 18), 64, midY + portH + 118);
 
-        const barX = rightX + 266;
-        const barW = 128;
-        ctx.fillStyle = 'rgba(255,255,255,0.14)';
-        drawRoundedRect(ctx, barX, ry + 8.5, barW, 7, 3.5);
-        ctx.fill();
-        ctx.fillStyle = ax.color;
-        drawRoundedRect(ctx, barX, ry + 8.5, Math.max(8, (barW * ax.pct) / 100), 7, 3.5);
-        ctx.fill();
+        ctx.fillStyle = '#B9C7BF';
+        ctx.font = `500 12.5px ${SOFT_SANS}`;
+        ctx.fillText(trunc(top.anchor.thinker_role, 34), 64, midY + portH + (line2 ? 144 : 118));
+        ctx.fillText(
+          `${Math.round(coherence)}% ${isIt ? 'coerenza' : 'coherence'} · ${modeLabel}`,
+          64,
+          midY + portH + (line2 ? 164 : 138)
+        );
 
-        ctx.fillStyle = '#FFFFFF';
+        // Right Card: 12 Everyday Axes — tight, balanced spacing
+        const rightX = 44 + leftW + 16;
+        const rightW = W - rightX - 44;
+        drawCompactPanel(rightX, midY, rightW, midH, 20);
+        ctx.fillStyle = '#A7F3D0';
+        ctx.font = `700 11.5px ${SOFT_SANS}`;
+        ctx.fillText(isIt ? 'I TUOI 12 ASSI' : 'YOUR 12 AXES', rightX + 20, midY + 29);
+
+        const compact12 = everyday12.map((ea) => ({
+          label: isIt ? ea.dominant_it : ea.dominant_en,
+          pct: ea.pct,
+          color: ea.color,
+          icon: ea.icon,
+        }));
+
+        compact12.forEach((ax, i) => {
+          const ry = midY + 46 + i * 38;
+          const bx = rightX + 20;
+          ctx.fillStyle = ax.color;
+          drawRoundedRect(ctx, bx, ry, 24, 24, 6);
+          ctx.fill();
+          drawMicroAxisGlyph(bx + 12, ry + 12, ax.icon);
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = `700 13.5px ${SOFT_SANS}`;
+          ctx.textAlign = 'left';
+          ctx.fillText(trunc(ax.label, 19), bx + 34, ry + 17);
+
+          const barX = rightX + 228;
+          const barW = 192;
+          ctx.fillStyle = 'rgba(255,255,255,0.14)';
+          drawRoundedRect(ctx, barX, ry + 7.5, barW, 9, 4.5);
+          ctx.fill();
+          ctx.fillStyle = ax.color;
+          drawRoundedRect(ctx, barX, ry + 7.5, Math.max(10, (barW * ax.pct) / 100), 9, 4.5);
+          ctx.fill();
+
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = `700 13.5px ${SOFT_SANS}`;
+          ctx.textAlign = 'right';
+          ctx.fillText(`${ax.pct}%`, rightX + rightW - 20, ry + 17);
+          ctx.textAlign = 'left';
+        });
+      } else {
+        // Expanded horizontal hero card when 12 Axes is toggled OFF
+        const heroImg = portraitMap.get(top.anchor.anchor_id) ?? null;
+        drawPortraitCover(ctx, heroImg, 64, midY + 24, 250, midH - 48, 18);
+        ctx.fillStyle = '#A7F3D0';
+        ctx.font = `800 68px ${SOFT_SANS}`;
+        ctx.fillText(`${Math.round(top.confidenceScore)}%`, 346, midY + 112);
+        ctx.fillStyle = '#B9C7BF';
         ctx.font = `700 13px ${SOFT_SANS}`;
-        ctx.textAlign = 'right';
-        ctx.fillText(`${ax.pct}%`, rightX + rightW - 22, ry + 16.5);
-        ctx.textAlign = 'left';
-      });
-
-      // Lower 2-column split (y=836..1218)
-      const lowY = 836;
-      const lowLeftW = 420;
-      const lowRightX = 46 + lowLeftW + 20;
-      const lowRightW = W - lowRightX - 46;
-
-      // Left Top: PERSONALITÀ / THINKERS
-      drawCompactPanel(46, lowY, lowLeftW, 184, 20);
-      ctx.fillStyle = '#C5CCD4';
-      ctx.font = `700 12px ${SOFT_SANS}`;
-      ctx.fillText(isIt ? 'PERSONALITÀ' : 'THINKERS', 68, lowY + 32);
-
-      rankedAnchors.slice(1, 4).forEach((m, i) => {
-        const ry = lowY + 50 + i * 42;
-        drawPortraitCover(ctx, portraitMap.get(m.anchor.anchor_id) ?? null, 68, ry, 34, 34, 17);
+        ctx.fillText(isIt ? 'PENSATORE PIÙ COMPATIBILE' : 'MOST COMPATIBLE THINKER', 346, midY + 144);
         ctx.fillStyle = '#FFFFFF';
-        ctx.font = `700 14px ${SOFT_SANS}`;
-        ctx.textAlign = 'left';
-        ctx.fillText(trunc(m.anchor.thinker_name, 26), 114, ry + 22);
-        ctx.fillStyle = '#FFFFFF';
-        ctx.font = `700 14px ${SOFT_SANS}`;
-        ctx.textAlign = 'right';
-        ctx.fillText(`${Math.round(m.confidenceScore)}%`, 46 + lowLeftW - 22, ry + 22);
-        ctx.textAlign = 'left';
-      });
+        ctx.font = `800 36px ${SOFT_SANS}`;
+        ctx.fillText(trunc(top.anchor.thinker_name, 22), 346, midY + 194);
+        ctx.fillStyle = '#CFD7D1';
+        ctx.font = `500 16px ${SOFT_SANS}`;
+        ctx.fillText(trunc(top.anchor.thinker_role, 42), 346, midY + 226);
+        ctx.fillText(`${Math.round(coherence)}% ${isIt ? 'coerenza' : 'coherence'} · ${modeLabel}`, 346, midY + 258);
+      }
 
-      // Left Bottom: PAESI / COUNTRIES (top 3 modern countries with accurate flags)
-      const countriesY = lowY + 198;
-      drawCompactPanel(46, countriesY, lowLeftW, 184, 20);
-      ctx.fillStyle = '#C5CCD4';
-      ctx.font = `700 12px ${SOFT_SANS}`;
-      ctx.fillText(isIt ? 'PAESI' : 'COUNTRIES', 68, countriesY + 32);
+      // 8 Identity Emblems Strip (includes exact 2-color Yin-Yang Taijitu!)
+      if (hasEmblems) {
+        drawCompactPanel(44, embY, W - 88, embH, 20);
+        ctx.fillStyle = '#A7F3D0';
+        ctx.font = `700 11.5px ${SOFT_SANS}`;
+        ctx.fillText(isIt ? 'I TUOI 8 EMBLEMI IDENTITARI' : 'YOUR 8 IDENTITY EMBLEMS', 64, embY + 28);
 
-      top3ModernCountries.forEach((entry, i) => {
-        const ry = countriesY + 54 + i * 41;
-        drawMiniFlagCanvas(ctx, entry.item.id, entry.item.flag_colors, 68, ry + 2, 34, 22);
-        ctx.fillStyle = '#FFFFFF';
-        ctx.font = `700 14px ${SOFT_SANS}`;
-        ctx.textAlign = 'left';
-        ctx.fillText(trunc(isIt ? entry.item.name_it : entry.item.name_en, 24), 114, ry + 18);
-        ctx.textAlign = 'right';
-        ctx.fillText(`${Math.round(entry.fitPct)}%`, 46 + lowLeftW - 22, ry + 18);
-        ctx.textAlign = 'left';
-      });
+        const slotW = (W - 88 - 32) / 8;
+        identityEmblems.slice(0, 8).forEach((em, i) => {
+          const cx = 60 + i * slotW + slotW / 2;
+          const cy = embY + 72;
+          drawEmblemCanvas(ctx, em, cx, cy, 27);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = `700 10.5px ${SOFT_SANS}`;
+          ctx.textAlign = 'center';
+          ctx.fillText(trunc(isIt ? em.label_it : em.label_en, 13), cx, embY + 116);
+          ctx.fillStyle = '#9FB0A6';
+          ctx.font = `500 9px ${SOFT_SANS}`;
+          ctx.fillText(trunc(isIt ? em.slot_it : em.slot_en, 13), cx, embY + 131);
+          ctx.textAlign = 'left';
+        });
+      }
 
-      // Right: BUSSOLA POLITICA / POLITICAL COMPASS
-      drawCompactPanel(lowRightX, lowY, lowRightW, 382, 20);
-      ctx.fillStyle = '#C5CCD4';
-      ctx.font = `700 12px ${SOFT_SANS}`;
-      ctx.fillText(isIt ? 'BUSSOLA POLITICA' : 'POLITICAL COMPASS', lowRightX + 24, lowY + 32);
+      // Lower Section: Thinkers/Countries + Compass (adapts cleanly to toggles!)
+      if (hasLower) {
+        const lowLeftW = hasCompass ? 422 : W - 88;
+        if (hasThinkers && hasCompass) {
+          // Left Top: Thinkers
+          drawCompactPanel(44, lowY, lowLeftW, 170, 20);
+          ctx.fillStyle = '#A7F3D0';
+          ctx.font = `700 11.5px ${SOFT_SANS}`;
+          ctx.fillText(isIt ? 'PERSONALITÀ' : 'THINKERS', 64, lowY + 29);
 
-      const cs = 258;
-      const cx0 = lowRightX + Math.round((lowRightW - cs) / 2);
-      const cy0 = lowY + 70;
-      const steps = 16;
-      const cw = cs / steps;
-      const tl: [number, number, number] = [235, 92, 118];
-      const tr: [number, number, number] = [88, 152, 235];
-      const bl: [number, number, number] = [104, 206, 134];
-      const br: [number, number, number] = [245, 208, 92];
+          rankedAnchors.slice(1, 4).forEach((m, i) => {
+            const ry = lowY + 46 + i * 39;
+            drawPortraitCover(ctx, portraitMap.get(m.anchor.anchor_id) ?? null, 64, ry, 32, 32, 16);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = `700 14px ${SOFT_SANS}`;
+            ctx.fillText(trunc(m.anchor.thinker_name, 26), 108, ry + 21);
+            ctx.textAlign = 'right';
+            ctx.fillStyle = '#A7F3D0';
+            ctx.fillText(`${Math.round(m.confidenceScore)}%`, 44 + lowLeftW - 20, ry + 21);
+            ctx.textAlign = 'left';
+          });
 
-      ctx.save();
-      drawRoundedRect(ctx, cx0, cy0, cs, cs, 10);
-      ctx.clip();
-      for (let iy = 0; iy < steps; iy++) {
-        const ty = iy / (steps - 1);
-        for (let ix = 0; ix < steps; ix++) {
-          const tx = ix / (steps - 1);
-          const rr = Math.round(
-            (1 - tx) * (1 - ty) * tl[0] + tx * (1 - ty) * tr[0] + (1 - tx) * ty * bl[0] + tx * ty * br[0]
-          );
-          const gg = Math.round(
-            (1 - tx) * (1 - ty) * tl[1] + tx * (1 - ty) * tr[1] + (1 - tx) * ty * bl[1] + tx * ty * br[1]
-          );
-          const bb = Math.round(
-            (1 - tx) * (1 - ty) * tl[2] + tx * (1 - ty) * tr[2] + (1 - tx) * ty * bl[2] + tx * ty * br[2]
-          );
-          ctx.fillStyle = `rgb(${rr},${gg},${bb})`;
-          ctx.fillRect(cx0 + ix * cw, cy0 + iy * cw, cw + 0.8, cw + 0.8);
+          // Left Bottom: Countries
+          const countriesY = lowY + 184;
+          drawCompactPanel(44, countriesY, lowLeftW, 172, 20);
+          ctx.fillStyle = '#A7F3D0';
+          ctx.font = `700 11.5px ${SOFT_SANS}`;
+          ctx.fillText(isIt ? 'PAESI PIÙ AFFINI' : 'CLOSEST COUNTRIES', 64, countriesY + 29);
+
+          top3ModernCountries.forEach((entry, i) => {
+            const ry = countriesY + 49 + i * 39;
+            drawMiniFlagCanvas(ctx, entry.item.id, entry.item.flag_colors, 64, ry + 2, 34, 22);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = `700 14px ${SOFT_SANS}`;
+            ctx.fillText(trunc(isIt ? entry.item.name_it : entry.item.name_en, 24), 110, ry + 18);
+            ctx.textAlign = 'right';
+            ctx.fillStyle = '#A7F3D0';
+            ctx.fillText(`${Math.round(entry.fitPct)}%`, 44 + lowLeftW - 20, ry + 18);
+            ctx.textAlign = 'left';
+          });
+        } else if (hasThinkers) {
+          drawCompactPanel(44, lowY, W - 88, lowerH, 20);
+          ctx.fillStyle = '#A7F3D0';
+          ctx.font = `700 12px ${SOFT_SANS}`;
+          ctx.fillText(isIt ? 'PENSATORI E PAESI PIÙ AFFINI' : 'CLOSEST THINKERS & COUNTRIES', 64, lowY + 32);
+          rankedAnchors.slice(1, 4).forEach((m, i) => {
+            const ry = lowY + 58 + i * 52;
+            drawPortraitCover(ctx, portraitMap.get(m.anchor.anchor_id) ?? null, 64, ry, 40, 40, 20);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = `700 15.5px ${SOFT_SANS}`;
+            ctx.fillText(trunc(m.anchor.thinker_name, 26), 118, ry + 26);
+            ctx.textAlign = 'right';
+            ctx.fillStyle = '#A7F3D0';
+            ctx.fillText(`${Math.round(m.confidenceScore)}%`, 430, ry + 26);
+            ctx.textAlign = 'left';
+          });
+          top3ModernCountries.forEach((entry, i) => {
+            const ry = lowY + 66 + i * 52;
+            drawMiniFlagCanvas(ctx, entry.item.id, entry.item.flag_colors, 470, ry, 38, 25);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = `700 15.5px ${SOFT_SANS}`;
+            ctx.fillText(trunc(isIt ? entry.item.name_it : entry.item.name_en, 22), 522, ry + 18);
+            ctx.textAlign = 'right';
+            ctx.fillStyle = '#A7F3D0';
+            ctx.fillText(`${Math.round(entry.fitPct)}%`, W - 64, ry + 18);
+            ctx.textAlign = 'left';
+          });
+        }
+
+        if (hasCompass) {
+          const lowRightX = hasThinkers ? 44 + lowLeftW + 16 : 44;
+          const lowRightW = W - lowRightX - 44;
+          drawCompactPanel(lowRightX, lowY, lowRightW, lowerH, 20);
+          ctx.fillStyle = '#A7F3D0';
+          ctx.font = `700 11.5px ${SOFT_SANS}`;
+          ctx.fillText(isIt ? 'BUSSOLA POLITICA' : 'POLITICAL COMPASS', lowRightX + 22, lowY + 29);
+
+          const cs = hasThinkers ? 242 : 232;
+          const cx0 = lowRightX + Math.round((lowRightW - cs) / 2);
+          const cy0 = lowY + 66;
+          const steps = 16;
+          const cw = cs / steps;
+          const tl: [number, number, number] = [235, 92, 118];
+          const tr: [number, number, number] = [88, 152, 235];
+          const bl: [number, number, number] = [104, 206, 134];
+          const br: [number, number, number] = [245, 208, 92];
+
+          ctx.save();
+          drawRoundedRect(ctx, cx0, cy0, cs, cs, 10);
+          ctx.clip();
+          for (let iy = 0; iy < steps; iy++) {
+            const ty = iy / (steps - 1);
+            for (let ix = 0; ix < steps; ix++) {
+              const tx = ix / (steps - 1);
+              const rr = Math.round((1 - tx) * (1 - ty) * tl[0] + tx * (1 - ty) * tr[0] + (1 - tx) * ty * bl[0] + tx * ty * br[0]);
+              const gg = Math.round((1 - tx) * (1 - ty) * tl[1] + tx * (1 - ty) * tr[1] + (1 - tx) * ty * bl[1] + tx * ty * br[1]);
+              const bb = Math.round((1 - tx) * (1 - ty) * tl[2] + tx * (1 - ty) * tr[2] + (1 - tx) * ty * bl[2] + tx * ty * br[2]);
+              ctx.fillStyle = `rgb(${rr},${gg},${bb})`;
+              ctx.fillRect(cx0 + ix * cw, cy0 + iy * cw, cw + 0.8, cw + 0.8);
+            }
+          }
+          ctx.strokeStyle = 'rgba(17,24,39,0.14)';
+          ctx.lineWidth = 0.8;
+          for (let i = 1; i < 10; i++) {
+            const p = (cs * i) / 10;
+            ctx.beginPath();
+            ctx.moveTo(cx0 + p, cy0);
+            ctx.lineTo(cx0 + p, cy0 + cs);
+            ctx.moveTo(cx0, cy0 + p);
+            ctx.lineTo(cx0 + cs, cy0 + p);
+            ctx.stroke();
+          }
+          ctx.restore();
+
+          ctx.strokeStyle = 'rgba(17,24,39,0.58)';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(cx0 + cs / 2, cy0);
+          ctx.lineTo(cx0 + cs / 2, cy0 + cs);
+          ctx.moveTo(cx0, cy0 + cs / 2);
+          ctx.lineTo(cx0 + cs, cy0 + cs / 2);
+          ctx.stroke();
+
+          ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+          ctx.lineWidth = 1.2;
+          drawRoundedRect(ctx, cx0, cy0, cs, cs, 10);
+          ctx.stroke();
+
+          ctx.fillStyle = '#E5EBE7';
+          ctx.font = `700 10.5px ${SOFT_SANS}`;
+          ctx.textAlign = 'center';
+          ctx.fillText(isIt ? 'AUTORITÀ' : 'AUTHORITY', cx0 + cs / 2, cy0 - 10);
+          ctx.fillText(isIt ? 'LIBERTÀ' : 'LIBERTY', cx0 + cs / 2, cy0 + cs + 18);
+          ctx.save();
+          ctx.translate(cx0 - 12, cy0 + cs / 2);
+          ctx.rotate(-Math.PI / 2);
+          ctx.fillText(isIt ? 'SINISTRA' : 'LEFT', 0, 0);
+          ctx.restore();
+          ctx.save();
+          ctx.translate(cx0 + cs + 14, cy0 + cs / 2);
+          ctx.rotate(Math.PI / 2);
+          ctx.fillText(isIt ? 'DESTRA' : 'RIGHT', 0, 0);
+          ctx.restore();
+          ctx.textAlign = 'left';
+
+          const mx = cx0 + ((compass.x + 100) / 200) * cs;
+          const my = cy0 + ((compass.y + 100) / 200) * cs;
+          ctx.fillStyle = '#111827';
+          drawRoundedRect(ctx, mx - 11, my - 11, 22, 22, 5);
+          ctx.fill();
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = 2;
+          drawRoundedRect(ctx, mx - 11, my - 11, 22, 22, 5);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(mx - 4.5, my - 4.5);
+          ctx.lineTo(mx + 4.5, my + 4.5);
+          ctx.moveTo(mx + 4.5, my - 4.5);
+          ctx.lineTo(mx - 4.5, my + 4.5);
+          ctx.stroke();
         }
       }
-      // Subtle 10×10 gridlines
-      ctx.strokeStyle = 'rgba(17,24,39,0.14)';
-      ctx.lineWidth = 0.8;
-      for (let i = 1; i < 10; i++) {
-        const p = (cs * i) / 10;
-        ctx.beginPath();
-        ctx.moveTo(cx0 + p, cy0);
-        ctx.lineTo(cx0 + p, cy0 + cs);
-        ctx.moveTo(cx0, cy0 + p);
-        ctx.lineTo(cx0 + cs, cy0 + p);
-        ctx.stroke();
+
+      // Optional Completed Archive Tests Strip
+      if (hasArchive) {
+        drawCompactPanel(44, archY, W - 88, archH, 20);
+        ctx.fillStyle = '#A7F3D0';
+        ctx.font = `700 11.5px ${SOFT_SANS}`;
+        ctx.fillText(
+          isIt ? `ALTRI TEST COMPLETATI (${activeArchive.length})` : `COMPLETED ARCHIVE TESTS (${activeArchive.length})`,
+          64,
+          archY + 28
+        );
+        const tw = (W - 88 - 40 - 12) / 2;
+        activeArchive.forEach((tr, i) => {
+          const col = i % 2;
+          const row = Math.floor(i / 2);
+          const tx = 64 + col * (tw + 12);
+          const ty = archY + 42 + row * 66;
+          ctx.fillStyle = 'rgba(255,255,255,0.06)';
+          drawRoundedRect(ctx, tx, ty, tw, 56, 12);
+          ctx.fill();
+          ctx.fillStyle = tr.accent || '#34D399';
+          drawRoundedRect(ctx, tx, ty, 6, 56, 3);
+          ctx.fill();
+          ctx.fillStyle = '#9FB0A6';
+          ctx.font = `700 10px ${SOFT_SANS}`;
+          ctx.fillText(trunc(isIt ? tr.title_it : tr.title_en, 34), tx + 16, ty + 20);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = `700 13.5px ${SOFT_SANS}`;
+          ctx.fillText(trunc(isIt ? tr.topArchetype.title_it : tr.topArchetype.title_en, 28), tx + 16, ty + 42);
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#A7F3D0';
+          ctx.font = `800 14px ${SOFT_SANS}`;
+          ctx.fillText(`${Math.round(tr.topArchetype.fitPct)}%`, tx + tw - 14, ty + 42);
+          ctx.textAlign = 'left';
+        });
       }
-      ctx.restore();
 
-      // Center axes + frame
-      ctx.strokeStyle = 'rgba(17,24,39,0.58)';
-      ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      ctx.moveTo(cx0 + cs / 2, cy0);
-      ctx.lineTo(cx0 + cs / 2, cy0 + cs);
-      ctx.moveTo(cx0, cy0 + cs / 2);
-      ctx.lineTo(cx0 + cs, cy0 + cs / 2);
-      ctx.stroke();
-
-      ctx.strokeStyle = 'rgba(255,255,255,0.22)';
-      ctx.lineWidth = 1.2;
-      drawRoundedRect(ctx, cx0, cy0, cs, cs, 10);
-      ctx.stroke();
-
-      // Crisp white outer labels
-      ctx.fillStyle = '#E5E7EB';
-      ctx.font = `700 10.5px ${SOFT_SANS}`;
-      ctx.textAlign = 'center';
-      ctx.fillText(isIt ? 'AUTORITÀ' : 'AUTHORITY', cx0 + cs / 2, cy0 - 10);
-      ctx.fillText(isIt ? 'LIBERTÀ' : 'LIBERTY', cx0 + cs / 2, cy0 + cs + 18);
-      ctx.save();
-      ctx.translate(cx0 - 12, cy0 + cs / 2);
-      ctx.rotate(-Math.PI / 2);
-      ctx.fillText(isIt ? 'SINISTRA' : 'LEFT', 0, 0);
-      ctx.restore();
-      ctx.save();
-      ctx.translate(cx0 + cs + 14, cy0 + cs / 2);
-      ctx.rotate(Math.PI / 2);
-      ctx.fillText(isIt ? 'DESTRA' : 'RIGHT', 0, 0);
-      ctx.restore();
+      // Clean Footer with optional scannable QR code
+      ctx.fillStyle = '#9FB0A6';
+      ctx.font = `600 12px ${SOFT_SANS}`;
       ctx.textAlign = 'left';
-
-      // Dark rounded square marker with white ×
-      const mx = cx0 + ((compass.x + 100) / 200) * cs;
-      const my = cy0 + ((compass.y + 100) / 200) * cs;
-      ctx.fillStyle = '#111827';
-      drawRoundedRect(ctx, mx - 11, my - 11, 22, 22, 5);
-      ctx.fill();
-      ctx.strokeStyle = '#FFFFFF';
-      ctx.lineWidth = 2;
-      drawRoundedRect(ctx, mx - 11, my - 11, 22, 22, 5);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(mx - 4.5, my - 4.5);
-      ctx.lineTo(mx + 4.5, my + 4.5);
-      ctx.moveTo(mx + 4.5, my - 4.5);
-      ctx.lineTo(mx - 4.5, my + 4.5);
-      ctx.stroke();
-
-      // Footer (y=1234..1326) with real scannable QR code
-      ctx.fillStyle = '#C5CCD4';
-      ctx.font = `600 12.5px ${SOFT_SANS}`;
-      ctx.textAlign = 'left';
-      ctx.fillText(isIt ? 'SCOPRI IL TUO PROFILO' : 'DISCOVER YOUR PROFILE', 46, 1266);
+      ctx.fillText(isIt ? 'SCOPRI IL TUO PROFILO' : 'DISCOVER YOUR PROFILE', 44, footerY + 30);
       ctx.fillStyle = '#FFFFFF';
       ctx.font = `700 16px ${SOFT_SANS}`;
-      ctx.fillText('LEXP-HUB.GITHUB.IO/OPENAXES ↗', 46, 1292);
-      ctx.fillStyle = '#AAB2BC';
-      ctx.font = `500 11.5px ${SOFT_SANS}`;
-      ctx.fillText(scaleNote, 46, 1316);
+      ctx.fillText('LEXP-HUB.GITHUB.IO/OPENAXES ↗', 44, footerY + 56);
+      ctx.fillStyle = '#9FB0A6';
+      ctx.font = `500 11px ${SOFT_SANS}`;
+      ctx.fillText(scaleNote, 44, footerY + 78);
 
-      const qrBoxSize = 86;
-      const qrX = W - 46 - qrBoxSize;
-      const qrY = 1236;
-      ctx.fillStyle = '#FFFFFF';
-      drawRoundedRect(ctx, qrX, qrY, qrBoxSize, qrBoxSize, 10);
-      ctx.fill();
+      if (hasQr) {
+        const qrBoxSize = 84;
+        const qrX = W - 44 - qrBoxSize;
+        const qrY = footerY + 8;
+        ctx.fillStyle = '#FFFFFF';
+        drawRoundedRect(ctx, qrX, qrY, qrBoxSize, qrBoxSize, 10);
+        ctx.fill();
 
-      const qrMatrix = encodeQrVersion3L('https://lexp-hub.github.io/openaxes');
-      const qrPad = 6;
-      const qrCell = (qrBoxSize - qrPad * 2) / qrMatrix.length;
-      ctx.fillStyle = '#111827';
-      qrMatrix.forEach((row, r) => {
-        row.forEach((dark, c) => {
-          if (dark) {
-            ctx.fillRect(
-              qrX + qrPad + c * qrCell,
-              qrY + qrPad + r * qrCell,
-              qrCell + 0.15,
-              qrCell + 0.15
-            );
-          }
+        const qrMatrix = encodeQrVersion3L('https://lexp-hub.github.io/openaxes');
+        const qrPad = 6;
+        const qrCell = (qrBoxSize - qrPad * 2) / qrMatrix.length;
+        ctx.fillStyle = '#111827';
+        qrMatrix.forEach((row, r) => {
+          row.forEach((dark, c) => {
+            if (dark) {
+              ctx.fillRect(
+                qrX + qrPad + c * qrCell,
+                qrY + qrPad + r * qrCell,
+                qrCell + 0.15,
+                qrCell + 0.15
+              );
+            }
+          });
         });
-      });
+      }
 
       setReady(true);
     };
@@ -1697,6 +1829,8 @@ export function ShareResultCard({
     responses,
     recalibrationEvents,
     conflictOverrides,
+    archiveResults,
+    exportOptions,
     coherence,
     compass.x,
     compass.y,
@@ -1819,8 +1953,77 @@ export function ShareResultCard({
           >
             {t.exportPng}
           </button>
+
+          {onDownloadCarouselZip && (
+            <button
+              type="button"
+              className="oa-btn oa-btn-secondary"
+              disabled={zipBusy}
+              onClick={onDownloadCarouselZip}
+              style={{
+                padding: '8px 16px',
+                fontSize: '13px',
+                fontWeight: 600,
+                background: '#FFFFFF',
+                borderColor: 'rgba(23, 34, 29, 0.16)',
+              }}
+            >
+              {zipBusy
+                ? locale === 'it' ? 'Creazione ZIP…' : 'Building ZIP…'
+                : locale === 'it' ? 'Carosello ZIP ↓' : 'Carousel ZIP ↓'}
+            </button>
+          )}
         </div>
       </div>
+
+      {/* Customize included data toggle pills */}
+      {onToggleOption && (
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            gap: '6px',
+            paddingTop: '12px',
+            borderTop: '1px solid rgba(23, 34, 29, 0.08)',
+          }}
+        >
+          <span style={{ fontSize: '12px', fontWeight: 600, color: '#5A625C', marginRight: '4px' }}>
+            {locale === 'it' ? 'Mostra:' : 'Include:'}
+          </span>
+          {EXPORT_OPTION_LIST.map((opt) => {
+            const on = exportOptions[opt.key];
+            const label =
+              opt.key === 'showArchiveTests'
+                ? `${locale === 'it' ? opt.label_it : opt.label_en} (${archiveResults.length})`
+                : locale === 'it'
+                ? opt.label_it
+                : opt.label_en;
+            return (
+              <button
+                key={opt.key}
+                type="button"
+                aria-pressed={on}
+                onClick={() => onToggleOption(opt.key)}
+                style={{
+                  border: on ? '1px solid #1D4B3B' : '1px solid rgba(23, 34, 29, 0.14)',
+                  borderRadius: '999px',
+                  padding: '4px 11px',
+                  fontSize: '12px',
+                  fontWeight: on ? 600 : 500,
+                  background: on ? 'rgba(29, 75, 59, 0.1)' : '#F6F8F5',
+                  color: on ? '#1D4B3B' : '#6B7280',
+                  cursor: 'pointer',
+                  transition: 'background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease',
+                }}
+              >
+                {on ? '✓ ' : '+ '}
+                {label}
+              </button>
+            );
+          })}
+        </div>
+      )}
 
       <div
         style={{

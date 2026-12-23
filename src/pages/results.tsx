@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { FileDown } from 'lucide-react';
+import { FileDown, FolderArchive } from 'lucide-react';
 import { CompassProjection } from '@/components/canvas/CompassProjection';
 import { ExploreAffinities } from '@/components/canvas/ExploreAffinities';
 import { FullDossierPanel } from '@/components/canvas/FullDossierPanel';
@@ -15,7 +15,6 @@ import { MODE_CONFIGS } from '@/engine/dag/traversal';
 import type { RecalibrationEvent, ResponseRecord, TheoreticalAnchor } from '@/engine/dag/types';
 import { computeAggregateMeanDoubt } from '@/engine/math/doubt';
 import {
-  computeStructuralTraits,
   projectToCompass,
   rankTheoreticalAnchors,
 } from '@/engine/math/projection';
@@ -24,11 +23,19 @@ import {
   ArchivedTestResult,
   loadArchiveTestResults,
 } from '@/engine/catalog/history';
+import { exportBinaryPdf, exportCarouselZip } from '@/engine/export/carouselRenderer';
+import { DEFAULT_EXPORT_OPTIONS, ExportOptions } from '@/engine/export/types';
 import { buildFullMarkdownReport } from '@/engine/exportReport';
-import { openAndPrintPdfReport } from '@/engine/exportPdfReport';
 import { useOpenAxesStore } from '@/engine/state/store';
 import { RECAL_IT, UI_COPY } from '@/i18n/translations';
 import { useLocaleStore } from '@/i18n/useLocale';
+
+const RECOMMENDED_ARCHIVE_TESTS = [
+  { id: 'openvalues_tree', href: '/values', title_en: 'OpenValues', title_it: 'OpenValues', desc_en: 'Fast branching value tree', desc_it: 'Albero decisionale rapido sui valori' },
+  { id: 'econ_architecture', href: '/play?test=econ_architecture', title_en: 'Economic Architecture', title_it: 'Architettura Economica', desc_en: 'Property, credit, labor & trade', desc_it: 'Proprietà, credito, lavoro e commercio' },
+  { id: 'moral_ethics', href: '/play?test=moral_ethics', title_en: 'Moral Foundations & Ethics', title_it: 'Etica e Fondamenti Morali', desc_en: 'Duty, outcomes & virtue', desc_it: 'Dovere, conseguenze e virtù' },
+  { id: 'democracy_design', href: '/play?test=democracy_design', title_en: 'Democracy & Constitutional Design', title_it: 'Democrazia e Costituzione', desc_en: 'Referenda, sortition & federalism', desc_it: 'Referendum, sorteggio e federalismo' },
+];
 
 const ANCHORS = theoreticalAnchors as TheoreticalAnchor[];
 
@@ -65,6 +72,13 @@ export default function ResultsPage() {
   const [manualDemo, setManualDemo] = useState(false);
   const [archiveResults, setArchiveResults] = useState<ArchivedTestResult[]>([]);
   const [pdfBusy, setPdfBusy] = useState(false);
+  const [zipBusy, setZipBusy] = useState(false);
+  const [activeSection, setActiveSection] = useState('#posters');
+  const [exportOptions, setExportOptions] = useState<ExportOptions>(DEFAULT_EXPORT_OPTIONS);
+
+  const toggleExportOption = (key: keyof ExportOptions) => {
+    setExportOptions((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
 
   const {
     mode: storeMode,
@@ -97,13 +111,6 @@ export default function ResultsPage() {
   const coherence = Math.max(0, 100 - meanDoubt);
   const compass = projectToCompass(positions);
   const modeCfg = MODE_CONFIGS[mode];
-  const deepCount = responses.filter((r) => r.tier >= 2).length;
-  const traits = computeStructuralTraits(
-    doubt,
-    responses.length,
-    deepCount,
-    recalibrationEvents.length
-  );
 
   const handleExportJson = () => {
     const payload = {
@@ -139,25 +146,40 @@ export default function ResultsPage() {
   const handleExportPdf = async () => {
     setPdfBusy(true);
     try {
-      await openAndPrintPdfReport(
-        {
-          locale,
-          mode,
-          positions,
-          doubt,
-          coherence,
-          compass,
-          rankedAnchors,
-          traits,
-          responses,
-          recalibrationEvents,
-          conflictOverrides,
-          archiveResults,
-        },
-        process.env.NEXT_PUBLIC_BASE_PATH || ''
-      );
+      await exportBinaryPdf({
+        locale,
+        modeLabel: modeCfg.label,
+        positions,
+        doubt,
+        rankedAnchors,
+        responses,
+        recalibrationEvents,
+        archiveResults,
+        options: exportOptions,
+        basePath: process.env.NEXT_PUBLIC_BASE_PATH || '',
+      });
     } finally {
       setPdfBusy(false);
+    }
+  };
+
+  const handleExportCarouselZip = async () => {
+    setZipBusy(true);
+    try {
+      await exportCarouselZip({
+        locale,
+        modeLabel: modeCfg.label,
+        positions,
+        doubt,
+        rankedAnchors,
+        responses,
+        recalibrationEvents,
+        archiveResults,
+        options: exportOptions,
+        basePath: process.env.NEXT_PUBLIC_BASE_PATH || '',
+      });
+    } finally {
+      setZipBusy(false);
     }
   };
 
@@ -170,7 +192,7 @@ export default function ResultsPage() {
       coherence,
       compass,
       rankedAnchors,
-      traits,
+      traits: [],
       responses,
       recalibrationEvents,
       conflictOverrides,
@@ -209,8 +231,8 @@ export default function ResultsPage() {
           <span style={{ fontSize: '0.9rem' }}>
             <strong>{locale === 'it' ? 'Anteprima di esempio.' : 'Sample preview.'}</strong>{' '}
             {locale === 'it'
-              ? 'Profilo dimostrativo per esplorare la pagina completa senza rifare il test.'
-              : 'Showing a sample profile so you can inspect the full results page without retaking the test.'}
+              ? 'Stai visualizzando un profilo di esempio per esplorare la pagina dei risultati prima di fare il test.'
+              : 'Showing a sample profile so you can explore the full results page before taking the test.'}
           </span>
           <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
             {!queryDemo && storeResponses.length > 0 && (
@@ -263,39 +285,69 @@ export default function ResultsPage() {
           </div>
         </div>
 
-        <div style={{ display: 'flex', gap: '0.55rem', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
           <button
             type="button"
             className="oa-btn oa-btn-primary"
-            style={{ background: '#1D4B3B', borderColor: '#1D4B3B', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+            style={{
+              background: '#1D4B3B',
+              borderColor: '#1D4B3B',
+              padding: '8px 14px',
+              fontSize: '13px',
+              fontWeight: 600,
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+            }}
             onClick={() => void handleExportPdf()}
             disabled={pdfBusy}
           >
-            <FileDown size={15} aria-hidden="true" />
+            <FileDown size={14} aria-hidden="true" />
             {pdfBusy
-              ? locale === 'it' ? 'Preparazione PDF…' : 'Preparing PDF…'
-              : t.exportReport}
+              ? locale === 'it' ? 'PDF…' : 'PDF…'
+              : 'PDF'}
           </button>
           <button
             type="button"
             className="oa-btn oa-btn-secondary"
-            style={{ background: '#FFFFFF', borderColor: 'rgba(23, 34, 29, 0.14)' }}
+            style={{
+              background: '#FFFFFF',
+              borderColor: 'rgba(23, 34, 29, 0.14)',
+              padding: '8px 14px',
+              fontSize: '13px',
+              fontWeight: 600,
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+            }}
+            onClick={() => void handleExportCarouselZip()}
+            disabled={zipBusy}
+          >
+            <FolderArchive size={14} aria-hidden="true" />
+            {zipBusy
+              ? locale === 'it' ? 'ZIP…' : 'ZIP…'
+              : locale === 'it' ? 'Carosello ZIP' : 'Carousel ZIP'}
+          </button>
+          <button
+            type="button"
+            className="oa-btn oa-btn-secondary"
+            style={{ background: '#FFFFFF', borderColor: 'rgba(23, 34, 29, 0.14)', padding: '8px 14px', fontSize: '13px' }}
             onClick={handleExportReport}
           >
-            {t.exportMarkdown}
+            {locale === 'it' ? 'Markdown' : 'Markdown'}
           </button>
           <button
             type="button"
             className="oa-btn oa-btn-secondary"
-            style={{ background: '#FFFFFF', borderColor: 'rgba(23, 34, 29, 0.14)' }}
+            style={{ background: '#FFFFFF', borderColor: 'rgba(23, 34, 29, 0.14)', padding: '8px 14px', fontSize: '13px' }}
             onClick={handleExportJson}
           >
-            {t.exportJson}
+            JSON
           </button>
           <Link
             href="/"
             className="oa-btn oa-btn-secondary"
-            style={{ background: '#FFFFFF', borderColor: 'rgba(23, 34, 29, 0.14)' }}
+            style={{ background: '#FFFFFF', borderColor: 'rgba(23, 34, 29, 0.14)', padding: '8px 14px', fontSize: '13px' }}
             onClick={() => resetSession()}
           >
             {t.newEval}
@@ -303,45 +355,58 @@ export default function ResultsPage() {
         </div>
       </div>
 
-      {/* Quick-Jump Section Bar */}
+      {/* Unified Quick-Jump Section Pill Tray */}
       <nav
         aria-label={locale === 'it' ? 'Sezioni del risultato' : 'Result sections'}
-        style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          gap: '8px',
-          marginBottom: '1.75rem',
-        }}
+        style={{ marginBottom: '1.5rem' }}
       >
-        {(
-          [
-            ['#posters', locale === 'it' ? 'Poster & Export' : 'Posters & Export'],
-            ['#reasoning-tree', locale === 'it' ? 'Albero del Ragionamento' : 'Reasoning Tree'],
-            ['#compass', locale === 'it' ? 'Bussola & Assi' : 'Compass & Axes'],
-            ['#dossier', locale === 'it' ? 'Profilo Completo' : 'Full Profile'],
-            ['#affinities', locale === 'it' ? 'Affinità & Confronto' : 'Affinities & Compare'],
-          ] as [string, string][]
-        ).map(([href, label], idx) => (
-          <a
-            key={href}
-            href={href}
-            className="oa-pill"
-            style={{
-              background: idx === 0 ? '#1D4B3B' : '#FFFFFF',
-              color: idx === 0 ? '#FFFFFF' : '#17221D',
-              borderColor: idx === 0 ? '#1D4B3B' : 'rgba(23, 34, 29, 0.14)',
-              fontWeight: 600,
-              fontSize: '0.78rem',
-              padding: '6px 14px',
-            }}
-          >
-            {label}
-          </a>
-        ))}
+        <div
+          style={{
+            display: 'inline-flex',
+            flexWrap: 'wrap',
+            gap: '4px',
+            padding: '5px',
+            borderRadius: '16px',
+            background: 'rgba(255, 255, 255, 0.58)',
+            border: '1px solid rgba(23, 34, 29, 0.1)',
+          }}
+        >
+          {(
+            [
+              ['#posters', locale === 'it' ? 'Poster & Export' : 'Posters & Export'],
+              ['#reasoning-tree', locale === 'it' ? 'Albero del Ragionamento' : 'Reasoning Tree'],
+              ['#compass', locale === 'it' ? 'Bussola & Assi' : 'Compass & Axes'],
+              ['#dossier', locale === 'it' ? 'Profilo Completo' : 'Full Profile'],
+              ['#affinities', locale === 'it' ? 'Affinità & Confronto' : 'Affinities & Compare'],
+            ] as [string, string][]
+          ).map(([href, label]) => {
+            const active = activeSection === href;
+            return (
+              <a
+                key={href}
+                href={href}
+                onClick={() => setActiveSection(href)}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  borderRadius: '11px',
+                  background: active ? '#1D4B3B' : 'transparent',
+                  color: active ? '#FFFFFF' : '#374151',
+                  fontWeight: active ? 600 : 500,
+                  fontSize: '0.8rem',
+                  padding: '6px 14px',
+                  transition: 'background-color 0.15s ease, color 0.15s ease',
+                }}
+              >
+                {label}
+              </a>
+            );
+          })}
+        </div>
       </nav>
 
       {/* 1. Primary Export Hub: Shareable Posters right beneath the top export bar */}
-      <section id="posters" style={{ marginBottom: '2.5rem', scrollMarginTop: '92px' }}>
+      <section id="posters" style={{ marginBottom: '1.5rem', scrollMarginTop: '92px' }}>
         <ShareResultCard
           modeLabel={modeCfg.label}
           positions={positions}
@@ -351,8 +416,94 @@ export default function ResultsPage() {
           responses={responses}
           recalibrationEvents={recalibrationEvents}
           conflictOverrides={conflictOverrides}
-          defaultFormat="horizontal"
+          archiveResults={archiveResults}
+          exportOptions={exportOptions}
+          onToggleOption={toggleExportOption}
+          onDownloadCarouselZip={() => void handleExportCarouselZip()}
+          zipBusy={zipBusy}
+          defaultFormat="compact"
         />
+      </section>
+
+      {/* Enrich posters with additional Archive & OpenValues tests */}
+      <section
+        className="oa-card"
+        style={{
+          marginBottom: '2.5rem',
+          background: '#FFFFFF',
+          border: '1px solid rgba(23, 34, 29, 0.12)',
+          borderRadius: '20px',
+          padding: 'clamp(16px, 2.5vw, 22px)',
+        }}
+      >
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            gap: '10px',
+            marginBottom: '14px',
+          }}
+        >
+          <div>
+            <h3 className="oa-serif" style={{ margin: 0, fontSize: '20px', color: '#17221D' }}>
+              {locale === 'it' ? 'Arricchisci i tuoi poster con altri test' : 'Add more tests to your exports'}
+            </h3>
+            <p className="oa-muted" style={{ margin: '2px 0 0', fontSize: '13.5px' }}>
+              {locale === 'it'
+                ? 'Ogni test completato viene salvato sul dispositivo e aggiunto automaticamente a poster, carosello ZIP e PDF.'
+                : 'Every completed test stays saved locally and is automatically added to your posters, Carousel ZIP, and PDF.'}
+            </p>
+          </div>
+          <Link href="/tests" className="oa-btn oa-btn-secondary" style={{ padding: '7px 14px', fontSize: '12.5px', background: '#F4F6F3' }}>
+            {locale === 'it' ? 'Apri Archivio →' : 'Open Archive →'}
+          </Link>
+        </div>
+
+        <div className="oa-grid-4" style={{ gap: '10px' }}>
+          {RECOMMENDED_ARCHIVE_TESTS.map((rec) => {
+            const done = archiveResults.find((a) => a.testId === rec.id);
+            return (
+              <Link
+                key={rec.id}
+                href={rec.href}
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'space-between',
+                  gap: '8px',
+                  padding: '13px 14px',
+                  borderRadius: '14px',
+                  background: done ? 'rgba(29, 75, 59, 0.08)' : '#F6F8F5',
+                  border: done ? '1px solid rgba(29, 75, 59, 0.3)' : '1px solid rgba(23, 34, 29, 0.1)',
+                }}
+              >
+                <div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px', marginBottom: '4px' }}>
+                    <strong style={{ fontSize: '13.5px', color: '#17221D', lineHeight: 1.25 }}>
+                      {locale === 'it' ? rec.title_it : rec.title_en}
+                    </strong>
+                  </div>
+                  <div style={{ fontSize: '12px', color: '#5A625C', lineHeight: 1.4 }}>
+                    {done
+                      ? locale === 'it'
+                        ? `Esito: ${done.topArchetype.title_it} (${Math.round(done.topArchetype.fitPct)}%)`
+                        : `Result: ${done.topArchetype.title_en} (${Math.round(done.topArchetype.fitPct)}%)`
+                      : locale === 'it'
+                      ? rec.desc_it
+                      : rec.desc_en}
+                  </div>
+                </div>
+                <span style={{ fontSize: '11.5px', fontWeight: 700, color: '#1D4B3B' }}>
+                  {done
+                    ? locale === 'it' ? '✓ Incluso nei poster' : '✓ Included in exports'
+                    : locale === 'it' ? 'Fai il test →' : 'Take test →'}
+                </span>
+              </Link>
+            );
+          })}
+        </div>
       </section>
 
       {/* 2. Reasoning Tree & Revisions (top of analytical hierarchy) */}
@@ -415,7 +566,7 @@ export default function ResultsPage() {
           />
         </article>
 
-        <div className="oa-grid-2" style={{ alignItems: 'start' }}>
+        <div className="oa-grid-2" style={{ alignItems: 'stretch' }}>
           <SpiderTopology positions={positions} doubt={doubt} />
 
           <div
@@ -423,6 +574,9 @@ export default function ResultsPage() {
             style={{
               background: '#FFFFFF',
               border: '1px solid rgba(23, 34, 29, 0.12)',
+              display: 'flex',
+              flexDirection: 'column',
+              height: '100%',
             }}
           >
             <h3 className="oa-serif" style={{ margin: '0 0 0.75rem', fontSize: '22px' }}>
@@ -485,7 +639,7 @@ export default function ResultsPage() {
         <h2 className="oa-serif" style={{ margin: '0 0 18px', fontSize: 'clamp(24px, 3vw, 32px)' }}>
           {locale === 'it' ? 'Bussola e assi principali' : 'Compass and core axes'}
         </h2>
-        <div className="oa-grid-2">
+        <div className="oa-grid-2" style={{ alignItems: 'stretch' }}>
           <CompassProjection positions={positions} doubt={doubt} topAnchors={rankedAnchors} />
           <UncertaintyBoundary positions={positions} doubt={doubt} />
         </div>
