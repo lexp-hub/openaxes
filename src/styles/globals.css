@@ -1319,21 +1319,30 @@ html[data-theme='dark'] .oa-deck-peek {
   }
 }
 
-/* Full-width sticky horizontal sub-navigation for Results (steals zero width from Tree/Charts) */
+/* Full-width sticky horizontal sub-navigation for Results (matches Atlas sticky pill bar) */
 .oa-results-subnav {
   position: sticky;
-  top: 61px;
+  top: 66px;
   z-index: 30;
   margin: 0 0 26px;
-  padding: 9px 0;
-  background: rgba(236, 239, 233, 0.92);
+  padding: 9px 12px;
+  border-radius: 16px;
+  background: rgba(236, 239, 233, 0.94);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--hair);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--shadow-card);
 }
 
 html[data-theme='dark'] .oa-results-subnav {
-  background: rgba(14, 21, 18, 0.92);
+  background: rgba(16, 26, 22, 0.94);
+}
+
+@media (max-width: 820px) {
+  .oa-results-subnav {
+    top: 96px;
+    padding: 8px 10px;
+  }
 }
 
 /* Sticky compact toolbar & balanced 3-column grid for Atlas */

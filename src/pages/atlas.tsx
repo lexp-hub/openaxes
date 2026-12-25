@@ -489,11 +489,11 @@ export default function AtlasPage() {
           style={{
             background: 'var(--dark-band)',
             color: '#FFFFFF',
-            borderRadius: '20px',
-            padding: 'clamp(20px, 3vw, 28px)',
+            borderRadius: '22px',
+            padding: 'clamp(28px, 4.5vw, 44px) clamp(24px, 4vw, 38px)',
             display: 'flex',
             flexDirection: 'column',
-            gap: '10px',
+            gap: '14px',
             position: 'relative',
             overflow: 'hidden',
           }}
@@ -515,48 +515,32 @@ export default function AtlasPage() {
             ))}
           </div>
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
-            <span
-              className="oa-mono"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-                fontSize: '11px',
-                letterSpacing: '0.05em',
-                textTransform: 'uppercase',
-                padding: '3px 10px',
-                borderRadius: '999px',
-                background: 'rgba(167, 243, 208, 0.14)',
-                color: '#A7F3D0',
-                border: '1px solid rgba(167, 243, 208, 0.25)',
-              }}
-            >
-              <Compass size={12} aria-hidden="true" />
-              {ANCHORS.length} {isIt ? 'pensatori' : 'thinkers'} · {GOVERNMENTS.length} {isIt ? 'governi' : 'governments'} · {SYSTEMS.length} {isIt ? 'stati' : 'states'} · {MOVEMENTS.length} {isIt ? 'movimenti' : 'movements'}
-            </span>
-            {hasProfile && (
-              <span
-                className="oa-mono"
-                style={{
-                  fontSize: '11px',
-                  padding: '3px 10px',
-                  borderRadius: '999px',
-                  background: 'rgba(22, 163, 74, 0.28)',
-                  color: '#DCFCE7',
-                  border: '1px solid rgba(134, 239, 172, 0.35)',
-                }}
-              >
-                {isIt ? 'Profilo attivo' : 'Profile linked'}
-              </span>
-            )}
-          </div>
+          <span
+            className="oa-mono"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              alignSelf: 'flex-start',
+              gap: '6px',
+              fontSize: '11px',
+              letterSpacing: '0.05em',
+              textTransform: 'uppercase',
+              padding: '4px 11px',
+              borderRadius: '999px',
+              background: 'rgba(167, 243, 208, 0.14)',
+              color: '#A7F3D0',
+              border: '1px solid rgba(167, 243, 208, 0.25)',
+            }}
+          >
+            <Compass size={12} aria-hidden="true" />
+            {ANCHORS.length} {isIt ? 'pensatori' : 'thinkers'} · {GOVERNMENTS.length} {isIt ? 'governi' : 'governments'} · {SYSTEMS.length} {isIt ? 'stati' : 'states'} · {MOVEMENTS.length} {isIt ? 'movimenti' : 'movements'}
+          </span>
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '8px 24px' }}>
-            <h1 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(28px, 4vw, 40px)', color: '#FFFFFF', lineHeight: 1.06 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            <h1 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(30px, 4.4vw, 44px)', color: '#FFFFFF', lineHeight: 1.06 }}>
               {isIt ? 'Atlante OpenAxes' : 'Universal Atlas'}
             </h1>
-            <p style={{ margin: 0, maxWidth: '520px', color: '#DCE7E0', fontSize: '0.92rem', lineHeight: 1.48 }}>
+            <p style={{ margin: 0, maxWidth: '660px', color: '#DCE7E0', fontSize: '0.98rem', lineHeight: 1.56 }}>
               {hasProfile
                 ? isIt
                   ? 'Ogni scheda mostra la compatibilità sul tuo profilo e apre il dettaglio completo al clic.'
