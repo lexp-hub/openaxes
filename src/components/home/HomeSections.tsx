@@ -8,6 +8,7 @@ import {
   Users,
 } from 'lucide-react';
 import { SpectrumBadge } from '@/components/icons/SubAxisIcon';
+import { staggerStyle, useInView } from '@/components/ui/ScrollReveal';
 import type { SpectrumFamilyId } from '@/engine/math/projectionsExtended';
 import { useThemeStore } from '@/engine/state/useTheme';
 import { UI_COPY } from '@/i18n/translations';
@@ -18,9 +19,15 @@ const FEATURE_ICONS = [Compass, Globe, Users, BookOpen, GitBranch, Share2];
 export function HomePortraitSection() {
   const locale = useLocaleStore((s) => s.locale);
   const t = UI_COPY[locale].portrait;
+  const { ref, state } = useInView<HTMLElement>();
 
   return (
-    <section className="oa-home-sec" style={{ padding: '56px 0 60px', borderTop: '1px solid var(--hair)' }}>
+    <section
+      ref={ref}
+      data-reveal-group={state}
+      className="oa-home-sec"
+      style={{ padding: '56px 0 60px', borderTop: '1px solid var(--hair)' }}
+    >
       <div
         style={{
           display: 'grid',
@@ -46,16 +53,17 @@ export function HomePortraitSection() {
         {t.features.map((feat, idx) => {
           const Icon = FEATURE_ICONS[idx % FEATURE_ICONS.length]!;
           return (
-            <div key={feat.title} style={{ minWidth: 0 }}>
+            <div key={feat.title} className="oa-stagger-item" style={staggerStyle(idx, { minWidth: 0 })}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '7px' }}>
                 <span
-                  style={{
+                  className="oa-icon-pop"
+                  style={staggerStyle(idx, {
                     color: 'var(--accent-em)',
                     display: 'inline-flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                     flexShrink: 0,
-                  }}
+                  })}
                 >
                   <Icon size={18} strokeWidth={2} aria-hidden="true" />
                 </span>
@@ -78,9 +86,10 @@ export function HomeHowItWorksBand() {
   const locale = useLocaleStore((s) => s.locale);
   const isIt = locale === 'it';
   const t = UI_COPY[locale].how;
+  const { ref, state } = useInView<HTMLElement>();
 
   return (
-    <section className="oa-band-full-dark">
+    <section ref={ref} data-reveal-group={state} className="oa-band-full-dark">
       <div className="oa-band-full-inner">
         <h2
           className="oa-serif"
@@ -101,14 +110,21 @@ export function HomeHowItWorksBand() {
         </p>
 
         <div className="oa-grid-3" style={{ gap: '28px' }}>
-          {t.steps.map((s) => (
+          {t.steps.map((s, idx) => (
             <div
               key={s.n}
-              style={{
-                borderTop: '1px solid rgba(232, 236, 230, 0.2)',
-                paddingTop: '18px',
-              }}
+              className="oa-stagger-item"
+              style={staggerStyle(idx)}
             >
+              <div
+                className="oa-line-draw"
+                style={staggerStyle(idx, {
+                  height: '1px',
+                  background: 'rgba(167, 243, 208, 0.35)',
+                  marginBottom: '18px',
+                })}
+                aria-hidden="true"
+              />
               <span
                 className="oa-mono"
                 style={{ fontSize: '12px', fontWeight: 700, color: '#A7F3D0', display: 'block', marginBottom: '10px' }}
@@ -214,12 +230,16 @@ const SPECTRUM_TILES: Array<{
 
 export function HomeSpectrumSection() {
   const locale = useLocaleStore((s) => s.locale);
-  const theme = useThemeStore((s) => s.theme);
-  const isDark = theme === 'dark';
   const isIt = locale === 'it';
+  const { ref, state } = useInView<HTMLElement>();
 
   return (
-    <section className="oa-home-sec" style={{ padding: '56px 0 60px', borderTop: '1px solid var(--hair)' }}>
+    <section
+      ref={ref}
+      data-reveal-group={state}
+      className="oa-home-sec"
+      style={{ padding: '56px 0 60px', borderTop: '1px solid var(--hair)' }}
+    >
       <div style={{ maxWidth: '640px', marginBottom: '22px' }}>
         <h2
           className="oa-serif"
@@ -254,18 +274,22 @@ export function HomeSpectrumSection() {
         }}
         aria-hidden="true"
       >
-        {SPECTRUM_TILES.map((tile) => (
-          <div key={tile.title_en} style={{ background: tile.color }} />
+        {SPECTRUM_TILES.map((tile, idx) => (
+          <div
+            key={tile.title_en}
+            className="oa-antenna-seg"
+            style={staggerStyle(idx, { background: tile.color })}
+          />
         ))}
       </div>
 
       <div className="oa-spectrum-grid">
-        {SPECTRUM_TILES.map((tile) => (
+        {SPECTRUM_TILES.map((tile, idx) => (
           <Link
             key={tile.title_en}
             href="/atlas"
-            className="oa-card-hover"
-            style={{
+            className="oa-card-hover oa-stagger-item"
+            style={staggerStyle(idx + 2, {
               display: 'flex',
               flexDirection: 'column',
               gap: '8px',
@@ -275,10 +299,12 @@ export function HomeSpectrumSection() {
               border: '1px solid var(--card-border)',
               borderLeft: `3.5px solid ${tile.color}`,
               minWidth: 0,
-            }}
+            })}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <SpectrumBadge id={tile.id} color={tile.color} size={26} iconSize={14} />
+              <span className="oa-icon-pop" style={staggerStyle(idx + 2, { display: 'inline-flex', flexShrink: 0 })}>
+                <SpectrumBadge id={tile.id} color={tile.color} size={26} iconSize={14} />
+              </span>
               <strong style={{ fontSize: '14.5px', color: 'var(--ink-strong)', lineHeight: 1.25 }}>
                 {isIt ? tile.title_it : tile.title_en}
               </strong>
@@ -324,8 +350,12 @@ export function HomeAccuracySection() {
   const yFor = (pct: number) => plotTop + plotH - (pct / 100) * plotH;
   const groupW = plotW / BENCHMARK_ROWS.length;
 
+  const { ref, state } = useInView<HTMLElement>();
+
   return (
     <section
+      ref={ref}
+      data-reveal-group={state}
       id="accuracy"
       className="oa-home-sec"
       style={{ padding: '56px 0 60px', borderTop: '1px solid var(--hair)' }}
@@ -364,7 +394,7 @@ export function HomeAccuracySection() {
 
       {/* 3 KPI highlights */}
       <div className="oa-grid-3" style={{ gap: '14px', marginBottom: '18px' }}>
-        <div className="oa-card" style={{ padding: '18px 20px' }}>
+        <div className="oa-card oa-stagger-item" style={staggerStyle(0, { padding: '18px 20px' })}>
           <div style={{ fontSize: '30px', fontWeight: 800, color: 'var(--accent-em)', lineHeight: 1.1 }}>
             100%
           </div>
@@ -376,7 +406,7 @@ export function HomeAccuracySection() {
           </div>
         </div>
 
-        <div className="oa-card" style={{ padding: '18px 20px' }}>
+        <div className="oa-card oa-stagger-item" style={staggerStyle(1, { padding: '18px 20px' })}>
           <div style={{ fontSize: '30px', fontWeight: 800, color: 'var(--accent-em)', lineHeight: 1.1 }}>
             90%
           </div>
@@ -388,7 +418,7 @@ export function HomeAccuracySection() {
           </div>
         </div>
 
-        <div className="oa-card" style={{ padding: '18px 20px' }}>
+        <div className="oa-card oa-stagger-item" style={staggerStyle(2, { padding: '18px 20px' })}>
           <div style={{ fontSize: '30px', fontWeight: 800, color: 'var(--accent-em)', lineHeight: 1.1 }}>
             0%
           </div>
@@ -486,12 +516,21 @@ export function HomeAccuracySection() {
             const xNorm = centerX - barW / 2;
             const xExact = centerX + (barW / 2 + gap);
 
-            const drawBar = (x: number, pct: number, fill: string, textColor: string) => {
+            const drawBar = (x: number, pct: number, fill: string, textColor: string, barIdx: number) => {
               const y = yFor(pct);
               const h = Math.max(2, plotTop + plotH - y);
               return (
                 <>
-                  <rect x={x} y={y} width={barW} height={h} rx={6} fill={fill} />
+                  <rect
+                    x={x}
+                    y={y}
+                    width={barW}
+                    height={h}
+                    rx={6}
+                    fill={fill}
+                    className="oa-bar-rise"
+                    style={staggerStyle(barIdx)}
+                  />
                   <text
                     x={x + barW / 2}
                     y={y - 6}
@@ -509,9 +548,9 @@ export function HomeAccuracySection() {
 
             return (
               <g key={row.mode}>
-                {drawBar(xRaw, row.rawTop3, cRaw, cRawText)}
-                {drawBar(xNorm, row.normTop3, cNorm, cNormText)}
-                {drawBar(xExact, row.exactTop1, cExact, cExactText)}
+                {drawBar(xRaw, row.rawTop3, cRaw, cRawText, idx * 3)}
+                {drawBar(xNorm, row.normTop3, cNorm, cNormText, idx * 3 + 1)}
+                {drawBar(xExact, row.exactTop1, cExact, cExactText, idx * 3 + 2)}
                 <text
                   x={centerX}
                   y={plotTop + plotH + 22}

@@ -608,6 +608,81 @@ a:focus-visible {
   filter: blur(0);
 }
 
+/* =====================================================================
+ * Kinetic Scroll Choreography (staggered cards, telescoping color bars,
+ * line draws, rising chart bars, and spring icon pops)
+ * ===================================================================== */
+[data-reveal-group='pending'] .oa-stagger-item {
+  opacity: 0;
+  transform: translateY(24px) scale(0.965);
+  filter: blur(4px);
+}
+
+[data-reveal-group='revealed'] .oa-stagger-item {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+  transition: opacity 0.56s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.56s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.52s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--oa-i, 0) * 60ms);
+}
+
+[data-reveal-group='pending'] .oa-antenna-seg {
+  transform: scaleX(0);
+  opacity: 0.25;
+  transform-origin: left center;
+}
+
+[data-reveal-group='revealed'] .oa-antenna-seg {
+  transform: scaleX(1);
+  opacity: 1;
+  transform-origin: left center;
+  transition: transform 0.54s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.36s ease;
+  transition-delay: calc(var(--oa-i, 0) * 75ms);
+}
+
+[data-reveal-group='pending'] .oa-line-draw {
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+[data-reveal-group='revealed'] .oa-line-draw {
+  transform: scaleX(1);
+  transform-origin: left center;
+  transition: transform 0.62s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--oa-i, 0) * 110ms);
+}
+
+.oa-bar-rise {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+}
+
+[data-reveal-group='pending'] .oa-bar-rise {
+  transform: scaleY(0);
+  opacity: 0.2;
+}
+
+[data-reveal-group='revealed'] .oa-bar-rise {
+  transform: scaleY(1);
+  opacity: 1;
+  transition: transform 0.68s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+  transition-delay: calc(var(--oa-i, 0) * 65ms);
+}
+
+[data-reveal-group='pending'] .oa-icon-pop {
+  transform: scale(0.55) rotate(-6deg);
+  opacity: 0;
+}
+
+[data-reveal-group='revealed'] .oa-icon-pop {
+  transform: scale(1) rotate(0deg);
+  opacity: 1;
+  transition: transform 0.52s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.36s ease;
+  transition-delay: calc(var(--oa-i, 0) * 60ms + 90ms);
+}
+
 .oa-band-dark {
   background: var(--dark-band);
   color: var(--dark-ink);
@@ -1184,6 +1259,16 @@ html[data-theme='dark'] .oa-deck-peek {
   }
   .oa-reveal {
     transition: none;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  .oa-stagger-item,
+  .oa-antenna-seg,
+  .oa-line-draw,
+  .oa-bar-rise,
+  .oa-icon-pop {
+    transition: none !important;
     opacity: 1 !important;
     transform: none !important;
     filter: none !important;

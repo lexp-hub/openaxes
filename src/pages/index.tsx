@@ -13,7 +13,7 @@ import {
 import { AXIS_COLORS, AxisIcon } from '@/components/icons/AxisIcon';
 import { DomainIcon, SubAxisBadge } from '@/components/icons/SubAxisIcon';
 import { Shell } from '@/components/layout/Shell';
-import { ScrollReveal } from '@/components/ui/ScrollReveal';
+import { ScrollReveal, staggerStyle, useInView } from '@/components/ui/ScrollReveal';
 import theoreticalAnchors from '@/data/anchors/theoretical_anchors.json';
 import coreAxes from '@/data/axes/core_axes.json';
 import subAxesData from '@/data/values/sub_axes.json';
@@ -87,6 +87,9 @@ export default function HomePage() {
   const isIt = locale === 'it';
   const t = UI_COPY[locale];
   const [sampleIdx, setSampleIdx] = useState(0);
+  const axesView = useInView<HTMLElement>();
+  const subAxesView = useInView<HTMLDivElement>();
+  const depthView = useInView<HTMLElement>();
 
   useEffect(() => {
     hydrateCheckpoint();
@@ -350,18 +353,19 @@ export default function HomePage() {
       </section>
 
       {/* Band 2 — What Your Result Includes (Borderless 3×2 Editorial Grid) */}
-      <ScrollReveal>
-        <HomePortraitSection />
-      </ScrollReveal>
+      <HomePortraitSection />
 
       {/* Band 3 — Full-Bleed Dark Forest 3-Step "How It Works" Band */}
-      <ScrollReveal>
-        <HomeHowItWorksBand />
-      </ScrollReveal>
+      <HomeHowItWorksBand />
 
       {/* Band 5 — What Does Each Axis Mean? (6 Core Axes 3×2 + 12 Sub-Axes 4×3 Pure White Grids) */}
-      <ScrollReveal>
-      <section id="axes" className="oa-home-sec" style={{ padding: '56px 0 60px' }}>
+      <section
+        ref={axesView.ref}
+        data-reveal-group={axesView.state}
+        id="axes"
+        className="oa-home-sec"
+        style={{ padding: '56px 0 60px' }}
+      >
         <div
           style={{
             display: 'grid',
@@ -389,23 +393,45 @@ export default function HomePage() {
           </p>
         </div>
 
+        {/* 6-segment telescoping colored axis bar */}
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(6, minmax(0, 1fr))',
+            height: '6px',
+            borderRadius: '999px',
+            overflow: 'hidden',
+            marginBottom: '18px',
+          }}
+          aria-hidden="true"
+        >
+          {AXES.map((axis, idx) => (
+            <div
+              key={axis.id}
+              className="oa-antenna-seg"
+              style={staggerStyle(idx, { background: AXIS_COLORS[axis.name] })}
+            />
+          ))}
+        </div>
+
         {/* 6 Core Axes (3×2) */}
-        <div className="oa-grid-3" style={{ gap: '14px', marginBottom: '26px' }}>
+        <div className="oa-grid-3" style={{ gap: '14px', marginBottom: '28px' }}>
           {AXES.map((axis, idx) => {
             const it = isIt ? AXIS_IT[axis.name] : null;
             return (
               <div
                 key={axis.id}
-                className="oa-card oa-card-hover"
-                style={{
+                className="oa-card oa-card-hover oa-stagger-item"
+                style={staggerStyle(idx + 1, {
                   padding: '20px',
                   borderRadius: 'var(--r-card)',
                   minWidth: 0,
-                }}
+                })}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
                   <span
-                    style={{
+                    className="oa-icon-pop"
+                    style={staggerStyle(idx + 1, {
                       width: '30px',
                       height: '30px',
                       borderRadius: '8px',
@@ -414,7 +440,7 @@ export default function HomePage() {
                       alignItems: 'center',
                       justifyContent: 'center',
                       flexShrink: 0,
-                    }}
+                    })}
                   >
                     <AxisIcon axis={axis.name} size={16} color="#FFFFFF" strokeWidth={2.1} />
                   </span>
@@ -445,23 +471,25 @@ export default function HomePage() {
             {isIt ? '12 sotto-assi analitici' : '12 analytical sub-axes'}
           </span>
         </div>
-        <div className="oa-grid-4">
+        <div ref={subAxesView.ref} data-reveal-group={subAxesView.state} className="oa-grid-4">
           {SUB_AXES.map((sa, idx) => (
             <div
               key={sa.id}
-              className="oa-card oa-card-hover"
-              style={{
+              className="oa-card oa-card-hover oa-stagger-item"
+              style={staggerStyle(idx, {
                 padding: '15px 16px',
                 borderRadius: '14px',
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '8px',
                 minWidth: 0,
-              }}
+              })}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
                 <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-                  <SubAxisBadge id={sa.id} color={sa.color} size={26} iconSize={14} />
+                  <span className="oa-icon-pop" style={staggerStyle(idx, { display: 'inline-flex', flexShrink: 0 })}>
+                    <SubAxisBadge id={sa.id} color={sa.color} size={26} iconSize={14} />
+                  </span>
                   <span className="oa-mono" style={{ fontSize: '11px', fontWeight: 700, color: 'var(--quiet)' }}>
                     {String(idx + 1).padStart(2, '0')}
                   </span>
@@ -492,17 +520,12 @@ export default function HomePage() {
           ))}
         </div>
       </section>
-      </ScrollReveal>
 
       {/* Band 6A — Political Spectrum (8 Muted Botanical Tiles) */}
-      <ScrollReveal>
-        <HomeSpectrumSection />
-      </ScrollReveal>
+      <HomeSpectrumSection />
 
       {/* Band 6B — Verified Scientific Accuracy Benchmark Chart */}
-      <ScrollReveal>
-        <HomeAccuracySection />
-      </ScrollReveal>
+      <HomeAccuracySection />
 
       {/* Band 6C — Interactive Archive Card-Stack Showcase Carousel */}
       <ScrollReveal>
@@ -552,7 +575,7 @@ export default function HomePage() {
       </ScrollReveal>
 
       {/* Band 8 — Full-Bleed Dark Forest Depth Selector (flush against dark footer) */}
-      <section className="oa-band-full-dark">
+      <section ref={depthView.ref} data-reveal-group={depthView.state} className="oa-band-full-dark">
         <div className="oa-band-full-inner">
           <h2 className="oa-serif" style={{ fontSize: 'clamp(28px, 3.8vw, 42px)', margin: '0 0 10px', color: '#FFFFFF' }}>
             {t.depthSection.titleStart}
@@ -565,14 +588,15 @@ export default function HomePage() {
           </p>
 
           <div className="oa-grid-3">
-            {MODES.map((modeKey) => {
+            {MODES.map((modeKey, idx) => {
               const cfg = MODE_CONFIGS[modeKey];
               const itDesc = isIt ? MODE_IT[modeKey].description : cfg.description;
               const isRec = modeKey === 'irminsul';
               return (
                 <div
                   key={cfg.mode}
-                  style={{
+                  className="oa-stagger-item"
+                  style={staggerStyle(idx, {
                     display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'space-between',
@@ -582,7 +606,7 @@ export default function HomePage() {
                     background: isRec ? '#FFFFFF' : 'rgba(255, 255, 255, 0.06)',
                     color: isRec ? '#17221D' : 'inherit',
                     border: isRec ? '1px solid #FFFFFF' : '1px solid rgba(232, 236, 230, 0.14)',
-                  }}
+                  })}
                 >
                   <div>
                     <div

@@ -1,21 +1,31 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 
-interface ScrollRevealProps {
-  children: ReactNode;
-  delayMs?: number;
-  className?: string;
-  style?: CSSProperties;
+export type RevealState = 'ready' | 'pending' | 'revealed';
+
+/**
+ * Helper for passing `--oa-i` stagger index as a typed React `CSSProperties`.
+ */
+export function staggerStyle(index: number, extra?: CSSProperties): CSSProperties {
+  return {
+    ['--oa-i' as string]: index,
+    ...extra,
+  } as CSSProperties;
 }
 
 /**
- * Lightweight GPU-composited scroll reveal with subtle blur-to-sharp entrance.
- * Content starts visible for SSR/initial paint and only animates elements that
- * begin below the initial viewport, guaranteeing zero stuck-invisible sections
- * and zero layout shift.
+ * Lightweight IntersectionObserver hook that powers coordinated scroll choreography
+ * (telescoping color bars, staggered card cascades, rising chart bars, icon pops).
+ * Elements already inside or above the viewport stay immediately crisp with zero
+ * flicker or stuck-invisible sections.
  */
-export function ScrollReveal({ children, delayMs = 0, className, style }: ScrollRevealProps) {
-  const ref = useRef<HTMLDivElement | null>(null);
-  const [state, setState] = useState<'ready' | 'pending' | 'revealed'>('ready');
+export function useInView<T extends HTMLElement = HTMLElement>(options?: {
+  threshold?: number;
+  rootMargin?: string;
+}): { ref: React.RefObject<T | null>; state: RevealState } {
+  const ref = useRef<T | null>(null);
+  const [state, setState] = useState<RevealState>('ready');
+  const threshold = options?.threshold ?? 0.12;
+  const rootMargin = options?.rootMargin ?? '0px 0px -64px 0px';
 
   useEffect(() => {
     const el = ref.current;
@@ -29,8 +39,9 @@ export function ScrollReveal({ children, delayMs = 0, className, style }: Scroll
       return;
     }
 
-    // Elements already in/above the viewport stay immediately crisp with zero flicker
-    if (el.getBoundingClientRect().top <= window.innerHeight * 0.96) {
+    const rect = el.getBoundingClientRect();
+    // Already visible on initial load or already scrolled past -> stay crisp immediately
+    if (rect.top <= window.innerHeight * 0.92 || rect.bottom < 0) {
       setState('revealed');
       return;
     }
@@ -46,11 +57,27 @@ export function ScrollReveal({ children, delayMs = 0, className, style }: Scroll
           }
         }
       },
-      { threshold: 0.04, rootMargin: '0px 0px -32px 0px' }
+      { threshold, rootMargin }
     );
     obs.observe(el);
     return () => obs.disconnect();
-  }, []);
+  }, [threshold, rootMargin]);
+
+  return { ref, state };
+}
+
+interface ScrollRevealProps {
+  children: ReactNode;
+  delayMs?: number;
+  className?: string;
+  style?: CSSProperties;
+}
+
+/**
+ * Single-block scroll reveal wrapper with subtle blur-to-sharp entrance.
+ */
+export function ScrollReveal({ children, delayMs = 0, className, style }: ScrollRevealProps) {
+  const { ref, state } = useInView<HTMLDivElement>();
 
   return (
     <div

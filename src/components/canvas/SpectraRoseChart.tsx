@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { Download } from 'lucide-react';
 import { SpectrumBadge } from '@/components/icons/SubAxisIcon';
+import { staggerStyle, useInView } from '@/components/ui/ScrollReveal';
 import theoreticalAnchors from '@/data/anchors/theoretical_anchors.json';
 import type { TheoreticalAnchor } from '@/engine/dag/types';
 import { computeSpectrumBreakdown } from '@/engine/math/projectionsExtended';
@@ -107,9 +108,12 @@ export function SpectraRoseChart({ positions, doubt }: SpectraRoseChartProps) {
   const maxR = 124;
   const step = 360 / breakdown.length;
   const gap = 3;
+  const { ref, state } = useInView<HTMLElement>();
 
   return (
     <article
+      ref={ref}
+      data-reveal-group={state}
       className="oa-card"
       style={{
         background: 'var(--card-bg)',
@@ -207,7 +211,7 @@ export function SpectraRoseChart({ positions, doubt }: SpectraRoseChartProps) {
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-          {breakdown.map((row) => (
+          {breakdown.map((row, idx) => (
             <div key={row.family.id} style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '8px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
@@ -233,13 +237,13 @@ export function SpectraRoseChart({ positions, doubt }: SpectraRoseChartProps) {
               </div>
               <div style={{ height: '5px', borderRadius: '999px', background: 'rgba(125, 139, 130, 0.18)', overflow: 'hidden' }}>
                 <div
-                  style={{
+                  className="oa-antenna-seg"
+                  style={staggerStyle(idx, {
                     width: `${row.scorePct}%`,
                     height: '100%',
                     borderRadius: '999px',
                     background: row.family.color,
-                    transition: 'width 0.3s ease',
-                  }}
+                  })}
                 />
               </div>
             </div>
