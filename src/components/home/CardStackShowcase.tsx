@@ -68,7 +68,7 @@ const LENGTH_MODES: { key: CatalogLengthMode; label: string; en: string; it: str
 ];
 
 function DeckIcon({ icon }: { icon: string }) {
-  const props = { size: 19, color: '#FFFFFF', strokeWidth: 2.1, 'aria-hidden': true as const };
+  const props = { size: 25, color: '#FFFFFF', strokeWidth: 2.1, 'aria-hidden': true as const };
   switch (icon) {
     case 'coins':
       return <Coins {...props} />;
@@ -252,8 +252,8 @@ export function CardStackShowcase() {
           onClick={goPrev}
           aria-label={isIt ? 'Scheda precedente' : 'Previous card'}
           style={{
-            width: '42px',
-            height: '42px',
+            width: '48px',
+            height: '48px',
             borderRadius: '999px',
             border: '1px solid var(--card-border)',
             background: 'var(--card-bg)',
@@ -263,19 +263,20 @@ export function CardStackShowcase() {
             justifyContent: 'center',
             cursor: 'pointer',
             flexShrink: 0,
+            boxShadow: 'var(--shadow-card)',
           }}
         >
-          <ChevronLeft size={20} />
+          <ChevronLeft size={22} />
         </button>
 
         <div
           style={{
             position: 'relative',
             width: '100%',
-            maxWidth: '360px',
+            maxWidth: '460px',
             minWidth: 0,
-            height: '256px',
-            marginRight: '20px',
+            height: '306px',
+            marginRight: '26px',
             touchAction: 'pan-y',
           }}
         >
@@ -288,8 +289,8 @@ export function CardStackShowcase() {
               const isFront = offset === 0;
               const translateX = isFront
                 ? dragOffset
-                : offset * 20;
-              const translateY = offset * 6;
+                : offset * 24;
+              const translateY = offset * 7;
               const scale = 1 - offset * 0.055;
               const rotate = isFront
                 ? dragOffset * 0.025
@@ -314,28 +315,28 @@ export function CardStackShowcase() {
                         ? 'none'
                         : 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease',
                     opacity,
-                    borderRadius: '18px',
+                    borderRadius: '22px',
                     background: 'var(--card-bg)',
                     border: isFront ? `2px solid ${card.accent}` : '1px solid var(--card-border)',
-                    padding: '16px 18px',
+                    padding: '22px 24px',
                     display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'flex-start',
-                    gap: '10px',
+                    gap: '14px',
                     overflow: 'hidden',
                     cursor: isFront ? 'grab' : 'pointer',
                     boxShadow: isFront
-                      ? '0 14px 32px rgba(20, 30, 22, 0.12)'
+                      ? '0 18px 40px rgba(20, 30, 22, 0.14)'
                       : '0 6px 14px rgba(20, 30, 22, 0.06)',
                   }}
                 >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '8px' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '13px', minWidth: 0 }}>
                       <span
                         style={{
-                          width: '36px',
-                          height: '36px',
-                          borderRadius: '10px',
+                          width: '48px',
+                          height: '48px',
+                          borderRadius: '14px',
                           background: card.accent,
                           display: 'inline-flex',
                           alignItems: 'center',
@@ -346,12 +347,12 @@ export function CardStackShowcase() {
                         <DeckIcon icon={card.icon} />
                       </span>
                       <div style={{ minWidth: 0 }}>
-                        <div className="oa-mono" style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '10px', fontWeight: 700, color: 'var(--quiet)', letterSpacing: '0.05em' }}>
+                        <div className="oa-mono" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '10.5px', fontWeight: 700, color: 'var(--quiet)', letterSpacing: '0.05em' }}>
                           <span
                             aria-hidden="true"
                             style={{
-                              width: '6px',
-                              height: '6px',
+                              width: '7px',
+                              height: '7px',
                               borderRadius: '999px',
                               background: card.accent,
                               display: 'inline-block',
@@ -360,13 +361,13 @@ export function CardStackShowcase() {
                           />
                           {(isIt ? card.tag_it : card.tag_en).toUpperCase()}
                         </div>
-                        <h3 style={{ margin: '1px 0 0', fontFamily: 'var(--sans)', fontWeight: 600, fontSize: '18.5px', lineHeight: 1.15, letterSpacing: '-0.02em', color: 'var(--ink-strong)' }}>
+                        <h3 style={{ margin: '2px 0 0', fontFamily: 'var(--sans)', fontWeight: 700, fontSize: '21.5px', lineHeight: 1.15, letterSpacing: '-0.02em', color: 'var(--ink-strong)' }}>
                           {isIt ? card.title_it : card.title_en}
                         </h3>
                       </div>
                     </div>
 
-                    <span className="oa-mono" style={{ fontSize: '10.5px', color: 'var(--quiet)', flexShrink: 0, paddingTop: '2px' }}>
+                    <span className="oa-mono" style={{ fontSize: '11.5px', color: 'var(--quiet)', flexShrink: 0, paddingTop: '2px' }}>
                       {cardIdx + 1}/{total}
                     </span>
                   </div>
@@ -374,9 +375,9 @@ export function CardStackShowcase() {
                   <p
                     style={{
                       margin: 0,
-                      fontSize: '13.8px',
+                      fontSize: '14.5px',
                       color: 'var(--quiet)',
-                      lineHeight: 1.45,
+                      lineHeight: 1.5,
                       display: '-webkit-box',
                       WebkitLineClamp: 3,
                       WebkitBoxOrient: 'vertical',
@@ -397,19 +398,21 @@ export function CardStackShowcase() {
                         background: card.accent,
                         color: '#FFFFFF',
                         fontWeight: 700,
+                        padding: '12px 18px',
+                        fontSize: '14.5px',
                       }}
                     >
                       {isIt ? 'Avvia OpenValues →' : 'Start OpenValues →'}
                     </button>
                   ) : (
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '7px', marginTop: 'auto' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '9px', marginTop: 'auto' }}>
                       {LENGTH_MODES.map((m, mIdx) => (
                         <button
                           key={m.key}
                           type="button"
                           onClick={() => handleLaunch(card, m.key)}
                           style={{
-                            padding: '8px 6px',
+                            padding: '10px 8px',
                             borderRadius: '12px',
                             border: mIdx === 1 ? `1.5px solid ${card.accent}` : '1px solid var(--card-border)',
                             background: mIdx === 1 ? card.accent : 'var(--card-soft)',
@@ -418,13 +421,13 @@ export function CardStackShowcase() {
                             display: 'flex',
                             flexDirection: 'column',
                             alignItems: 'center',
-                            lineHeight: 1.2,
+                            lineHeight: 1.25,
                             fontWeight: 700,
-                            fontSize: '12.5px',
+                            fontSize: '13px',
                           }}
                         >
                           <span>{m.label}</span>
-                          <span style={{ fontSize: '10.5px', fontWeight: 500, opacity: 0.82 }}>
+                          <span style={{ fontSize: '11px', fontWeight: 500, opacity: 0.84 }}>
                             {isIt ? m.it : m.en} · {card.counts[m.key]}
                           </span>
                         </button>
@@ -442,8 +445,8 @@ export function CardStackShowcase() {
           onClick={goNext}
           aria-label={isIt ? 'Scheda successiva' : 'Next card'}
           style={{
-            width: '42px',
-            height: '42px',
+            width: '48px',
+            height: '48px',
             borderRadius: '999px',
             border: '1px solid var(--card-border)',
             background: 'var(--card-bg)',
@@ -453,9 +456,10 @@ export function CardStackShowcase() {
             justifyContent: 'center',
             cursor: 'pointer',
             flexShrink: 0,
+            boxShadow: 'var(--shadow-card)',
           }}
         >
-          <ChevronRight size={20} />
+          <ChevronRight size={22} />
         </button>
       </div>
 

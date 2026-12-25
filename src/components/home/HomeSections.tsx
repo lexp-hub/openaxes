@@ -342,11 +342,11 @@ export function HomeAccuracySection() {
   const cExact = isDark ? '#34D399' : '#10B981';
   const cExactText = isDark ? '#6EE7B7' : '#047857';
 
-  // SVG chart geometry (viewBox 640×250)
+  // SVG chart geometry (viewBox 680×278)
   const plotLeft = 56;
-  const plotTop = 26;
-  const plotW = 556;
-  const plotH = 172;
+  const plotTop = 28;
+  const plotW = 592;
+  const plotH = 196;
   const yFor = (pct: number) => plotTop + plotH - (pct / 100) * plotH;
   const groupW = plotW / BENCHMARK_ROWS.length;
 
@@ -358,103 +358,82 @@ export function HomeAccuracySection() {
       data-reveal-group={state}
       id="accuracy"
       className="oa-home-sec"
-      style={{ padding: '56px 0 60px', borderTop: '1px solid var(--hair)' }}
+      style={{ padding: '56px 0 64px', borderTop: '1px solid var(--hair)' }}
     >
       <div
         style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
-          gap: '16px 36px',
-          alignItems: 'end',
+          display: 'flex',
+          flexWrap: 'wrap',
+          justifyContent: 'space-between',
+          alignItems: 'flex-end',
+          gap: '12px 32px',
           marginBottom: '22px',
         }}
       >
-        <div>
-          <h2
-            className="oa-serif"
-            style={{ margin: 0, fontSize: 'clamp(28px, 3.6vw, 40px)', lineHeight: 1.08 }}
-          >
-            {isIt ? (
-              <>
-                Accuratezza verificata su <em>10 ideologie</em>.
-              </>
-            ) : (
-              <>
-                Verified accuracy across <em>10 ideologies</em>.
-              </>
-            )}
-          </h2>
-        </div>
-        <p className="oa-muted" style={{ margin: 0, fontSize: '14.5px', lineHeight: 1.55 }}>
+        <h2
+          className="oa-serif"
+          style={{ margin: 0, fontSize: 'clamp(28px, 3.6vw, 42px)', lineHeight: 1.08 }}
+        >
+          {isIt ? (
+            <>
+              Accuratezza verificata su <em>10 ideologie</em>.
+            </>
+          ) : (
+            <>
+              Verified accuracy across <em>10 ideologies</em>.
+            </>
+          )}
+        </h2>
+        <p className="oa-muted" style={{ margin: 0, fontSize: '14.5px', lineHeight: 1.5, maxWidth: '420px' }}>
           {isIt
-            ? 'Test automatico eseguito con profili simulati tratti da letteratura accademica (Stanford Encyclopedia of Philosophy, Scuola di Friburgo, Modello Nordico, Rerum Novarum, Marx in the Anthropocene).'
-            : 'Automated test suite simulating profiles grounded in academic scholarship (Stanford Encyclopedia of Philosophy, Freiburg School, Nordic Model, Rerum Novarum, Marx in the Anthropocene).'}
+            ? 'Benchmark automatico su profili tratti da letteratura accademica.'
+            : 'Automated benchmark on profiles grounded in academic scholarship.'}
         </p>
       </div>
 
-      {/* 3 KPI highlights */}
-      <div className="oa-grid-3" style={{ gap: '14px', marginBottom: '18px' }}>
-        <div className="oa-card oa-stagger-item" style={staggerStyle(0, { padding: '18px 20px' })}>
-          <div style={{ fontSize: '30px', fontWeight: 800, color: 'var(--accent-em)', lineHeight: 1.1 }}>
-            100%
-          </div>
-          <div style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--ink-strong)', marginTop: '4px' }}>
-            {isIt ? 'Famiglia corretta in Top-3' : 'Correct family in Top-3'}
-          </div>
-          <div className="oa-muted" style={{ fontSize: '12px', marginTop: '2px' }}>
-            {isIt ? '10/10 su Bodhi, Irminsul e Yggdrasil' : '10/10 on Bodhi, Irminsul & Yggdrasil'}
-          </div>
-        </div>
-
-        <div className="oa-card oa-stagger-item" style={staggerStyle(1, { padding: '18px 20px' })}>
-          <div style={{ fontSize: '30px', fontWeight: 800, color: 'var(--accent-em)', lineHeight: 1.1 }}>
-            90%
-          </div>
-          <div style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--ink-strong)', marginTop: '4px' }}>
-            {isIt ? 'Match #1 nella stessa corrente' : '#1 match in same current'}
-          </div>
-          <div className="oa-muted" style={{ fontSize: '12px', marginTop: '2px' }}>
-            {isIt ? '9/10 su Irminsul (72) e Yggdrasil (135)' : '9/10 on Irminsul (72) & Yggdrasil (135)'}
-          </div>
-        </div>
-
-        <div className="oa-card oa-stagger-item" style={staggerStyle(2, { padding: '18px 20px' })}>
-          <div style={{ fontSize: '30px', fontWeight: 800, color: 'var(--accent-em)', lineHeight: 1.1 }}>
-            0%
-          </div>
-          <div style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--ink-strong)', marginTop: '4px' }}>
-            {isIt ? 'Saturazione degli assi moderati' : 'Moderate-axis clipping'}
-          </div>
-          <div className="oa-muted" style={{ fontSize: '12px', marginTop: '2px' }}>
-            {isIt ? 'Normalizzazione direzionale su 6 assi' : 'Directional normalization across 6 axes'}
-          </div>
-        </div>
-      </div>
-
-      {/* Main Chart Card */}
+      {/* Main Chart Card with compact inline KPI strip */}
       <div
         className="oa-card"
         style={{
-          padding: '20px 22px',
+          padding: '24px 26px',
           display: 'flex',
           flexDirection: 'column',
-          gap: '16px',
+          gap: '18px',
         }}
       >
+        {/* Compact inline KPI metric strip */}
         <div
           style={{
             display: 'flex',
             flexWrap: 'wrap',
-            justifyContent: 'space-between',
             alignItems: 'center',
-            gap: '10px',
+            justifyContent: 'space-between',
+            gap: '16px 24px',
+            paddingBottom: '16px',
+            borderBottom: '1px solid var(--hair)',
           }}
         >
-          <strong style={{ fontSize: '15px', color: 'var(--ink-strong)' }}>
-            {isIt
-              ? 'Accuratezza Top-3: somma grezza classica vs. motore OpenAxes calibrato'
-              : 'Top-3 Accuracy: flat additive scoring vs. calibrated OpenAxes engine'}
-          </strong>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px 32px', alignItems: 'baseline' }}>
+            <div className="oa-stagger-item" style={staggerStyle(0, { display: 'inline-flex', alignItems: 'baseline', gap: '8px' })}>
+              <span style={{ fontSize: '26px', fontWeight: 800, color: 'var(--accent-em)', lineHeight: 1 }}>100%</span>
+              <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--ink-strong)' }}>
+                {isIt ? 'Top-3 famiglia' : 'Top-3 family'}
+              </span>
+            </div>
+            <div className="oa-stagger-item" style={staggerStyle(1, { display: 'inline-flex', alignItems: 'baseline', gap: '8px' })}>
+              <span style={{ fontSize: '26px', fontWeight: 800, color: 'var(--accent-em)', lineHeight: 1 }}>90%</span>
+              <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--ink-strong)' }}>
+                {isIt ? '#1 stessa corrente' : '#1 same family'}
+              </span>
+            </div>
+            <div className="oa-stagger-item" style={staggerStyle(2, { display: 'inline-flex', alignItems: 'baseline', gap: '8px' })}>
+              <span style={{ fontSize: '26px', fontWeight: 800, color: 'var(--accent-em)', lineHeight: 1 }}>0%</span>
+              <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--ink-strong)' }}>
+                {isIt ? 'saturazione assi' : 'axis clipping'}
+              </span>
+            </div>
+          </div>
+
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', fontSize: '12px', color: 'var(--quiet)' }}>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
               <span style={{ width: '10px', height: '10px', borderRadius: '3px', background: cRaw, display: 'inline-block' }} />
@@ -472,7 +451,7 @@ export function HomeAccuracySection() {
         </div>
 
         <svg
-          viewBox="0 0 640 242"
+          viewBox="0 0 680 278"
           style={{ width: '100%', height: 'auto', display: 'block' }}
           role="img"
           aria-label={
@@ -498,7 +477,7 @@ export function HomeAccuracySection() {
                   x={plotLeft - 10}
                   y={y + 4}
                   textAnchor="end"
-                  fontSize="11"
+                  fontSize="11.5"
                   fill={cTick}
                   fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
                 >
@@ -510,8 +489,8 @@ export function HomeAccuracySection() {
 
           {BENCHMARK_ROWS.map((row, idx) => {
             const centerX = plotLeft + groupW * idx + groupW / 2;
-            const barW = 34;
-            const gap = 8;
+            const barW = 42;
+            const gap = 10;
             const xRaw = centerX - (barW * 1.5 + gap);
             const xNorm = centerX - barW / 2;
             const xExact = centerX + (barW / 2 + gap);
@@ -526,16 +505,16 @@ export function HomeAccuracySection() {
                     y={y}
                     width={barW}
                     height={h}
-                    rx={6}
+                    rx={7}
                     fill={fill}
                     className="oa-bar-rise"
                     style={staggerStyle(barIdx)}
                   />
                   <text
                     x={x + barW / 2}
-                    y={y - 6}
+                    y={y - 7}
                     textAnchor="middle"
-                    fontSize="11"
+                    fontSize="12.5"
                     fontWeight="700"
                     fill={textColor}
                     fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
@@ -553,9 +532,9 @@ export function HomeAccuracySection() {
                 {drawBar(xExact, row.exactTop1, cExact, cExactText, idx * 3 + 2)}
                 <text
                   x={centerX}
-                  y={plotTop + plotH + 22}
+                  y={plotTop + plotH + 26}
                   textAnchor="middle"
-                  fontSize="13"
+                  fontSize="14.5"
                   fontWeight="700"
                   fill={cTitle}
                 >
@@ -563,9 +542,9 @@ export function HomeAccuracySection() {
                 </text>
                 <text
                   x={centerX}
-                  y={plotTop + plotH + 37}
+                  y={plotTop + plotH + 43}
                   textAnchor="middle"
-                  fontSize="10.5"
+                  fontSize="11.5"
                   fill={cTick}
                   fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
                 >
@@ -591,15 +570,12 @@ export function HomeAccuracySection() {
           }}
         >
           <span>
-            {isIt
-              ? 'Suite riproducibile open source: '
-              : 'Reproducible open-source test suite: '}
             <code style={{ fontSize: '12px', color: 'var(--accent-em)', fontWeight: 600 }}>
               tests/ideology_accuracy_benchmark.test.ts
             </code>
           </span>
           <Link href="/atlas" style={{ color: 'var(--accent-em)', fontWeight: 700, fontSize: '12.5px' }}>
-            {isIt ? 'Ispeziona i 130 vettori nell’Atlante →' : 'Inspect all 130 vectors in Atlas →'}
+            {isIt ? 'Esplora i 130 vettori nell’Atlante →' : 'Inspect all 130 vectors in Atlas →'}
           </Link>
         </div>
       </div>
