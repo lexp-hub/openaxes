@@ -66,6 +66,7 @@ interface ShareResultCardProps {
   zipBusy?: boolean;
   previewOnly?: boolean;
   defaultFormat?: 'horizontal' | 'vertical' | 'compact';
+  headlineOverride?: string;
 }
 
 const AXES_DEF = new Map<string, AxisDefinition>(
@@ -358,6 +359,7 @@ export function ShareResultCard({
   zipBusy = false,
   previewOnly = false,
   defaultFormat = 'horizontal',
+  headlineOverride,
 }: ShareResultCardProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [ready, setReady] = useState(false);
@@ -491,7 +493,7 @@ export function ShareResultCard({
 
       ctx.fillStyle = '#FFFFFF';
       ctx.font = `800 ${W > 1200 ? 46 : 40}px ${SOFT_SANS}`;
-      ctx.fillText(trunc(top.anchor.label, W > 1200 ? 38 : 30), 36, 130);
+      ctx.fillText(trunc(headlineOverride || top.anchor.label, W > 1200 ? 38 : 30), 36, 130);
     };
 
     const drawAxesGrid = (x: number, y: number, w: number, h: number) => {
@@ -1400,7 +1402,7 @@ export function ShareResultCard({
       ctx.font = `700 12.5px ${SOFT_SANS}`;
       ctx.fillText(familyLabel.toUpperCase(), 44, 96);
 
-      const titleStr = trunc(top.anchor.label, 34);
+      const titleStr = trunc(headlineOverride || top.anchor.label, 34);
       ctx.fillStyle = '#FFFFFF';
       ctx.font = `800 ${titleStr.length > 26 ? 33 : 38}px ${SOFT_SANS}`;
       ctx.fillText(titleStr, 44, 140);
@@ -1832,6 +1834,7 @@ export function ShareResultCard({
     meanDoubt,
     locale,
     format,
+    headlineOverride,
   ]);
 
   const handleDownloadPng = () => {

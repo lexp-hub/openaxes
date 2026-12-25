@@ -19,6 +19,7 @@ import { MODE_CONFIGS } from '@/engine/dag/traversal';
 import type { RecalibrationEvent, ResponseRecord, TestMode, TheoreticalAnchor } from '@/engine/dag/types';
 import { computeAggregateMeanDoubt } from '@/engine/math/doubt';
 import {
+  computePodiumResolution,
   projectToCompass,
   rankTheoreticalAnchors,
 } from '@/engine/math/projection';
@@ -82,6 +83,7 @@ export default function ResultsPage() {
   const [profileTab, setProfileTab] = useState<
     'emblems_values' | 'conflicts_policy' | 'government_cabinet' | 'thinkers_compare'
   >('emblems_values');
+  const [podiumMode, setPodiumMode] = useState<'auto' | 'dual' | string>('auto');
   const [exportOptions, setExportOptions] = useState<ExportOptions>(DEFAULT_EXPORT_OPTIONS);
   const [simPositions, setSimPositions] = useState<Float64Array | null>(null);
 
@@ -172,11 +174,22 @@ export default function ResultsPage() {
   }, [isDemo]);
 
   const rankedAnchors = rankTheoreticalAnchors(positions, doubt, ANCHORS);
+  const podium = computePodiumResolution(rankedAnchors);
+  const effectiveRankedAnchors = (() => {
+    if (podiumMode === 'auto' || podiumMode === 'dual') return rankedAnchors;
+    const pickedIdx = rankedAnchors.findIndex((m) => m.anchor.anchor_id === podiumMode);
+    if (pickedIdx <= 0) return rankedAnchors;
+    const copy = [...rankedAnchors];
+    const [picked] = copy.splice(pickedIdx, 1);
+    return picked ? [picked, ...copy] : rankedAnchors;
+  })();
+  const headlineOverride =
+    podiumMode === 'dual' && podium.dualLabel ? podium.dualLabel : undefined;
   const meanDoubt = computeAggregateMeanDoubt(doubt);
   const coherence = Math.max(0, 100 - meanDoubt);
   const compass = projectToCompass(positions);
   const modeCfg = MODE_CONFIGS[mode];
-  const topAnchor = rankedAnchors[0];
+  const topAnchor = effectiveRankedAnchors[0];
   const topFamily = topAnchor
     ? SPECTRUM_FAMILIES.find((f) => f.id === classifyAnchorFamily(topAnchor.anchor)) ?? SPECTRUM_FAMILIES[2]!
     : SPECTRUM_FAMILIES[2]!;
@@ -193,7 +206,7 @@ export default function ResultsPage() {
       doubtVector: vectorToRecord(doubt),
       responses,
       revisionGrafts: recalibrationEvents,
-      topAnchors: rankedAnchors.slice(0, 5).map((m) => ({
+      topAnchors: effectiveRankedAnchors.slice(0, 5).map((m) => ({
         label: m.anchor.label,
         thinker: m.anchor.thinker_name,
         distance: Number(m.distance.toFixed(2)),
@@ -220,7 +233,7 @@ export default function ResultsPage() {
         modeLabel: modeCfg.label,
         positions,
         doubt,
-        rankedAnchors,
+        rankedAnchors: effectiveRankedAnchors,
         responses,
         recalibrationEvents,
         archiveResults,
@@ -240,7 +253,7 @@ export default function ResultsPage() {
         modeLabel: modeCfg.label,
         positions,
         doubt,
-        rankedAnchors,
+        rankedAnchors: effectiveRankedAnchors,
         responses,
         recalibrationEvents,
         archiveResults,
@@ -260,7 +273,7 @@ export default function ResultsPage() {
       doubt,
       coherence,
       compass,
-      rankedAnchors,
+      rankedAnchors: effectiveRankedAnchors,
       traits: [],
       responses,
       recalibrationEvents,
@@ -410,7 +423,7 @@ export default function ResultsPage() {
               className="oa-serif"
               style={{ margin: '0 0 10px', fontSize: 'clamp(30px, 4vw, 44px)', lineHeight: 1.05, color: '#FFFFFF' }}
             >
-              {topAnchor ? topAnchor.anchor.label : `${t.titleStart}${t.titleEm}.`}
+              {headlineOverride ?? (topAnchor ? topAnchor.anchor.label : `${t.titleStart}${t.titleEm}.`)}
             </h1>
 
             {topAnchor && (
@@ -516,6 +529,105 @@ export default function ResultsPage() {
                 {t.newEval}
               </Link>
             </div>
+
+            {podium.isCloseCall && (
+              <div
+                style={{
+                  marginTop: '16px',
+                  padding: '12px 14px',
+                  borderRadius: '14px',
+                  background: 'rgba(255, 255, 255, 0.06)',
+                  border: '1px solid rgba(167, 243, 208, 0.2)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '9px',
+                }}
+              >
+                <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'baseline', gap: '6px' }}>
+                  <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#A7F3D0' }}>
+                    {locale === 'it'
+                      ? 'Podio ravvicinato — scegli la corrente più vicina a te o combinale'
+                      : 'Close podium match — choose your closest tradition or show both'}
+                  </span>
+                  <span className="oa-mono" style={{ fontSize: '0.72rem', color: '#B0BCB3' }}>
+                    {locale === 'it' ? `Δ ${podium.gapPct.toFixed(1)}% tra #1 e #2` : `Δ ${podium.gapPct.toFixed(1)}% between #1 & #2`}
+                  </span>
+                </div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '7px' }}>
+                  {podium.contenders.map((c) => {
+                    const active =
+                      podiumMode === c.match.anchor.anchor_id ||
+                      (podiumMode === 'auto' && c.rank === 1);
+                    const prevTag =
+                      c.prevalence === 'mainstream'
+                        ? locale === 'it' ? 'Diffusa' : 'Mainstream'
+                        : c.prevalence === 'established'
+                        ? locale === 'it' ? 'Classica' : 'Established'
+                        : locale === 'it' ? 'Di nicchia' : 'Niche';
+                    return (
+                      <button
+                        key={c.match.anchor.anchor_id}
+                        type="button"
+                        onClick={() => setPodiumMode(c.rank === 1 ? 'auto' : c.match.anchor.anchor_id)}
+                        aria-pressed={active}
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '7px',
+                          padding: '6px 11px',
+                          borderRadius: '10px',
+                          fontSize: '0.78rem',
+                          fontWeight: active ? 700 : 500,
+                          border: active ? '1px solid #A7F3D0' : '1px solid rgba(255,255,255,0.16)',
+                          background: active ? 'rgba(167, 243, 208, 0.16)' : 'rgba(255,255,255,0.04)',
+                          color: active ? '#FFFFFF' : '#D5DFD8',
+                          cursor: 'pointer',
+                        }}
+                      >
+                        <span className="oa-mono" style={{ opacity: 0.72 }}>#{c.rank}</span>
+                        <span>{c.match.anchor.label}</span>
+                        <span className="oa-mono" style={{ color: '#A7F3D0', fontWeight: 700 }}>
+                          {Math.round(c.match.confidenceScore)}%
+                        </span>
+                        <span
+                          style={{
+                            fontSize: '0.66rem',
+                            padding: '1px 6px',
+                            borderRadius: '999px',
+                            background: 'rgba(255,255,255,0.1)',
+                            color: '#C7D3CA',
+                          }}
+                        >
+                          {prevTag} · ~{c.likelihoodPct}% prob.
+                        </span>
+                      </button>
+                    );
+                  })}
+                  {podium.dualLabel && (
+                    <button
+                      type="button"
+                      onClick={() => setPodiumMode(podiumMode === 'dual' ? 'auto' : 'dual')}
+                      aria-pressed={podiumMode === 'dual'}
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '6px',
+                        padding: '6px 11px',
+                        borderRadius: '10px',
+                        fontSize: '0.78rem',
+                        fontWeight: 700,
+                        border: podiumMode === 'dual' ? '1px solid #FFFFFF' : '1px solid rgba(167, 243, 208, 0.3)',
+                        background: podiumMode === 'dual' ? '#FFFFFF' : 'transparent',
+                        color: podiumMode === 'dual' ? '#15251E' : '#A7F3D0',
+                        cursor: 'pointer',
+                      }}
+                    >
+                      {locale === 'it' ? 'Mostra entrambe (#1 × #2)' : 'Show both (#1 × #2)'}
+                    </button>
+                  )}
+                </div>
+              </div>
+            )}
           </div>
 
           {nextExtendMode && (
@@ -728,7 +840,7 @@ export default function ResultsPage() {
           modeLabel={modeCfg.label}
           positions={positions}
           doubt={doubt}
-          rankedAnchors={rankedAnchors}
+          rankedAnchors={effectiveRankedAnchors}
           graftCount={recalibrationEvents.length}
           responses={responses}
           recalibrationEvents={recalibrationEvents}
@@ -739,6 +851,7 @@ export default function ResultsPage() {
           onDownloadCarouselZip={() => void handleExportCarouselZip()}
           zipBusy={zipBusy}
           defaultFormat="compact"
+          headlineOverride={headlineOverride}
         />
       </section>
 
@@ -756,7 +869,7 @@ export default function ResultsPage() {
           {locale === 'it' ? 'Bussola e assi principali' : 'Compass and core axes'}
         </h2>
         <div className="oa-grid-2" style={{ alignItems: 'stretch' }}>
-          <CompassProjection positions={positions} doubt={doubt} topAnchors={rankedAnchors} />
+          <CompassProjection positions={positions} doubt={doubt} topAnchors={effectiveRankedAnchors} />
           <UncertaintyBoundary
             positions={positions}
             doubt={doubt}
@@ -852,18 +965,18 @@ export default function ResultsPage() {
             positions={positions}
             doubt={doubt}
             responses={responses}
-            rankedAnchors={rankedAnchors}
+            rankedAnchors={effectiveRankedAnchors}
             conflictOverrides={conflictOverrides}
             onSetConflictOverride={setConflictOverride}
           />
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-            <ReadingListPanel rankedAnchors={rankedAnchors} limit={4} />
+            <ReadingListPanel rankedAnchors={effectiveRankedAnchors} limit={4} />
             <ExploreAffinities
               mode={modeCfg.label}
               positions={positions}
               doubt={doubt}
-              rankedAnchors={rankedAnchors}
+              rankedAnchors={effectiveRankedAnchors}
             />
           </div>
         )}

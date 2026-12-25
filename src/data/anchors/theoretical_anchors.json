@@ -17,7 +17,8 @@
       "Ecology": 55,
       "Justice": 75
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "mainstream"
   },
   {
     "anchor_id": "CLASS_LIB",
@@ -37,7 +38,8 @@
       "Ecology": -15,
       "Justice": -10
     },
-    "euclidean_threshold": 32
+    "euclidean_threshold": 32,
+    "prevalence": "mainstream"
   },
   {
     "anchor_id": "ANARCHO_CAP",
@@ -57,7 +59,8 @@
       "Ecology": -45,
       "Justice": -20
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "mainstream"
   },
   {
     "anchor_id": "RAWLS_SOC_LIB",
@@ -77,7 +80,8 @@
       "Ecology": 35,
       "Justice": 55
     },
-    "euclidean_threshold": 32
+    "euclidean_threshold": 32,
+    "prevalence": "mainstream"
   },
   {
     "anchor_id": "STATE_SOC",
@@ -97,7 +101,8 @@
       "Ecology": -25,
       "Justice": -45
     },
-    "euclidean_threshold": 35
+    "euclidean_threshold": 35,
+    "prevalence": "established"
   },
   {
     "anchor_id": "TRAD_CON",
@@ -117,7 +122,8 @@
       "Ecology": 10,
       "Justice": -65
     },
-    "euclidean_threshold": 32
+    "euclidean_threshold": 32,
+    "prevalence": "mainstream"
   },
   {
     "anchor_id": "SOC_ECO",
@@ -137,7 +143,8 @@
       "Ecology": 92,
       "Justice": 65
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "mainstream"
   },
   {
     "anchor_id": "LEFT_ACCEL",
@@ -157,7 +164,8 @@
       "Ecology": 20,
       "Justice": 55
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "niche"
   },
   {
     "anchor_id": "DEGROWTH",
@@ -177,7 +185,8 @@
       "Ecology": 90,
       "Justice": 55
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "mainstream"
   },
   {
     "anchor_id": "TECHNO_CAP",
@@ -197,7 +206,8 @@
       "Ecology": -60,
       "Justice": -35
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "niche"
   },
   {
     "anchor_id": "ORDOLIB",
@@ -217,7 +227,8 @@
       "Ecology": 15,
       "Justice": -35
     },
-    "euclidean_threshold": 30
+    "euclidean_threshold": 30,
+    "prevalence": "mainstream"
   },
   {
     "anchor_id": "REST_ABOL",
@@ -237,7 +248,8 @@
       "Ecology": 45,
       "Justice": 95
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "niche"
   },
   {
     "anchor_id": "MUTUALISM",
@@ -257,7 +269,8 @@
       "Ecology": 35,
       "Justice": 65
     },
-    "euclidean_threshold": 32
+    "euclidean_threshold": 32,
+    "prevalence": "established"
   },
   {
     "anchor_id": "GEOLIB",
@@ -277,7 +290,8 @@
       "Ecology": 45,
       "Justice": 25
     },
-    "euclidean_threshold": 32
+    "euclidean_threshold": 32,
+    "prevalence": "established"
   },
   {
     "anchor_id": "SOC_DEM",
@@ -297,7 +311,8 @@
       "Ecology": 45,
       "Justice": 40
     },
-    "euclidean_threshold": 30
+    "euclidean_threshold": 30,
+    "prevalence": "mainstream"
   },
   {
     "anchor_id": "PRAG_DEM",
@@ -317,7 +332,8 @@
       "Ecology": 30,
       "Justice": 45
     },
-    "euclidean_threshold": 30
+    "euclidean_threshold": 30,
+    "prevalence": "established"
   },
   {
     "anchor_id": "MARXISM",
@@ -337,7 +353,8 @@
       "Ecology": 20,
       "Justice": 20
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "mainstream"
   },
   {
     "anchor_id": "GRAMSCI_HEG",
@@ -357,7 +374,8 @@
       "Ecology": 30,
       "Justice": 45
     },
-    "euclidean_threshold": 32
+    "euclidean_threshold": 32,
+    "prevalence": "established"
   },
   {
     "anchor_id": "LUXEMBURG_COUNCIL",
@@ -377,7 +395,8 @@
       "Ecology": 35,
       "Justice": 60
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "established"
   },
   {
     "anchor_id": "CABRAL_LIB",
@@ -397,7 +416,8 @@
       "Ecology": 55,
       "Justice": 55
     },
-    "euclidean_threshold": 32
+    "euclidean_threshold": 32,
+    "prevalence": "niche"
   },
   {
     "anchor_id": "OSTROM_COMMONS",
@@ -417,7 +437,8 @@
       "Ecology": 72,
       "Justice": 42
     },
-    "euclidean_threshold": 30
+    "euclidean_threshold": 30,
+    "prevalence": "established"
   },
   {
     "anchor_id": "ARENDT_CIVIC",
@@ -437,7 +458,8 @@
       "Ecology": 30,
       "Justice": 50
     },
-    "euclidean_threshold": 30
+    "euclidean_threshold": 30,
+    "prevalence": "established"
   },
   {
     "anchor_id": "BAKUNIN_ANARCH",
@@ -457,7 +479,8 @@
       "Ecology": 35,
       "Justice": 58
     },
-    "euclidean_threshold": 35
+    "euclidean_threshold": 35,
+    "prevalence": "established"
   },
   {
     "anchor_id": "SMITH_MORAL",
@@ -477,7 +500,8 @@
       "Ecology": -10,
       "Justice": 12
     },
-    "euclidean_threshold": 30
+    "euclidean_threshold": 30,
+    "prevalence": "mainstream"
   },
   {
     "anchor_id": "MILL_LIB",
@@ -497,7 +521,8 @@
       "Ecology": 25,
       "Justice": 48
     },
-    "euclidean_threshold": 30
+    "euclidean_threshold": 30,
+    "prevalence": "mainstream"
   },
   {
     "anchor_id": "FRIEDMAN_MON",
@@ -517,7 +542,8 @@
       "Ecology": -48,
       "Justice": -18
     },
-    "euclidean_threshold": 32
+    "euclidean_threshold": 32,
+    "prevalence": "mainstream"
   },
   {
     "anchor_id": "NOZICK_MIN",
@@ -536,7 +562,8 @@
       "Ecology": -35,
       "Justice": -24
     },
-    "euclidean_threshold": 32
+    "euclidean_threshold": 32,
+    "prevalence": "mainstream"
   },
   {
     "anchor_id": "HOBBES_SOV",
@@ -555,7 +582,8 @@
       "Ecology": -25,
       "Justice": -88
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "established"
   },
   {
     "anchor_id": "MACHIAVELLI_REAL",
@@ -575,7 +603,8 @@
       "Ecology": -30,
       "Justice": -62
     },
-    "euclidean_threshold": 32
+    "euclidean_threshold": 32,
+    "prevalence": "established"
   },
   {
     "anchor_id": "LKY_DEV",
@@ -594,7 +623,8 @@
       "Ecology": -22,
       "Justice": -78
     },
-    "euclidean_threshold": 33
+    "euclidean_threshold": 33,
+    "prevalence": "established"
   },
   {
     "anchor_id": "DEGAULLE_SOV",
@@ -613,7 +643,8 @@
       "Ecology": -10,
       "Justice": -42
     },
-    "euclidean_threshold": 32
+    "euclidean_threshold": 32,
+    "prevalence": "mainstream"
   },
   {
     "anchor_id": "CHESTERTON_DIST",
@@ -633,7 +664,8 @@
       "Ecology": 42,
       "Justice": -15
     },
-    "euclidean_threshold": 31
+    "euclidean_threshold": 31,
+    "prevalence": "established"
   },
   {
     "anchor_id": "WEIL_ROOTS",
@@ -653,7 +685,8 @@
       "Ecology": 62,
       "Justice": 58
     },
-    "euclidean_threshold": 32
+    "euclidean_threshold": 32,
+    "prevalence": "established"
   },
   {
     "anchor_id": "SEN_CAPAB",
@@ -673,7 +706,8 @@
       "Ecology": 46,
       "Justice": 62
     },
-    "euclidean_threshold": 30
+    "euclidean_threshold": 30,
+    "prevalence": "established"
   },
   {
     "anchor_id": "HABERMAS_DELIB",
@@ -693,7 +727,8 @@
       "Ecology": 42,
       "Justice": 60
     },
-    "euclidean_threshold": 30
+    "euclidean_threshold": 30,
+    "prevalence": "mainstream"
   },
   {
     "anchor_id": "SANKARA_ECO",
@@ -712,7 +747,8 @@
       "Ecology": 72,
       "Justice": 30
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "niche"
   },
   {
     "anchor_id": "SOREL_SYND",
@@ -731,7 +767,8 @@
       "Ecology": 15,
       "Justice": 28
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "niche"
   },
   {
     "anchor_id": "BELLOC_DIST",
@@ -751,7 +788,8 @@
       "Ecology": 40,
       "Justice": -12
     },
-    "euclidean_threshold": 32
+    "euclidean_threshold": 32,
+    "prevalence": "niche"
   },
   {
     "anchor_id": "SCHUMACHER_SMALL",
@@ -770,7 +808,8 @@
       "Ecology": 86,
       "Justice": 45
     },
-    "euclidean_threshold": 32
+    "euclidean_threshold": 32,
+    "prevalence": "niche"
   },
   {
     "anchor_id": "OLIVETTI_COM",
@@ -790,7 +829,8 @@
       "Ecology": 52,
       "Justice": 48
     },
-    "euclidean_threshold": 31
+    "euclidean_threshold": 31,
+    "prevalence": "established"
   },
   {
     "anchor_id": "POLANYI_EMB",
@@ -809,7 +849,8 @@
       "Ecology": 54,
       "Justice": 46
     },
-    "euclidean_threshold": 32
+    "euclidean_threshold": 32,
+    "prevalence": "established"
   },
   {
     "anchor_id": "RAND_OBJ",
@@ -829,7 +870,8 @@
       "Ecology": -78,
       "Justice": -42
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "established"
   },
   {
     "anchor_id": "KROPOTKIN_ANCOM",
@@ -849,7 +891,8 @@
       "Ecology": 65,
       "Justice": 76
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "established"
   },
   {
     "anchor_id": "STIRNER_EGO",
@@ -868,7 +911,8 @@
       "Ecology": -15,
       "Justice": 15
     },
-    "euclidean_threshold": 36
+    "euclidean_threshold": 36,
+    "prevalence": "niche"
   },
   {
     "anchor_id": "THOREAU_CIVIL",
@@ -888,7 +932,8 @@
       "Ecology": 82,
       "Justice": 58
     },
-    "euclidean_threshold": 33
+    "euclidean_threshold": 33,
+    "prevalence": "niche"
   },
   {
     "anchor_id": "CATTANEO_FED",
@@ -907,7 +952,8 @@
       "Ecology": 15,
       "Justice": 32
     },
-    "euclidean_threshold": 31
+    "euclidean_threshold": 31,
+    "prevalence": "established"
   },
   {
     "anchor_id": "PARETO_ELITE",
@@ -927,7 +973,8 @@
       "Ecology": -35,
       "Justice": -54
     },
-    "euclidean_threshold": 32
+    "euclidean_threshold": 32,
+    "prevalence": "niche"
   },
   {
     "anchor_id": "SCHUMPETER_DYN",
@@ -946,7 +993,8 @@
       "Ecology": -32,
       "Justice": -22
     },
-    "euclidean_threshold": 31
+    "euclidean_threshold": 31,
+    "prevalence": "established"
   },
   {
     "anchor_id": "KEYNES_MIXED",
@@ -965,7 +1013,8 @@
       "Ecology": 12,
       "Justice": 28
     },
-    "euclidean_threshold": 30
+    "euclidean_threshold": 30,
+    "prevalence": "mainstream"
   },
   {
     "anchor_id": "ILLICH_CONVIV",
@@ -985,7 +1034,8 @@
       "Ecology": 86,
       "Justice": 62
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "niche"
   },
   {
     "anchor_id": "SHIVA_ECOFEM",
@@ -1005,7 +1055,8 @@
       "Ecology": 96,
       "Justice": 68
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "niche"
   },
   {
     "anchor_id": "SCHMITT_DEC",
@@ -1025,7 +1076,8 @@
       "Ecology": -15,
       "Justice": -86
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "niche"
   },
   {
     "anchor_id": "ROUSSEAU_WILL",
@@ -1045,7 +1097,8 @@
       "Ecology": 56,
       "Justice": 18
     },
-    "euclidean_threshold": 31
+    "euclidean_threshold": 31,
+    "prevalence": "established"
   },
   {
     "anchor_id": "MONTESQUIEU_BAL",
@@ -1064,7 +1117,8 @@
       "Ecology": 10,
       "Justice": 24
     },
-    "euclidean_threshold": 30
+    "euclidean_threshold": 30,
+    "prevalence": "established"
   },
   {
     "anchor_id": "PRIMO_NATSYND",
@@ -1083,7 +1137,8 @@
       "Ecology": -10,
       "Justice": -65
     },
-    "euclidean_threshold": 33
+    "euclidean_threshold": 33,
+    "prevalence": "niche"
   },
   {
     "anchor_id": "DEBORD_POSTLEFT",
@@ -1102,7 +1157,8 @@
       "Ecology": 55,
       "Justice": 72
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "niche"
   },
   {
     "anchor_id": "SAITO_ECOCOM",
@@ -1121,7 +1177,8 @@
       "Ecology": 95,
       "Justice": 65
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "niche"
   },
   {
     "anchor_id": "BERNSTEIN_SOCDEM",
@@ -1140,7 +1197,8 @@
       "Ecology": 30,
       "Justice": 52
     },
-    "euclidean_threshold": 30
+    "euclidean_threshold": 30,
+    "prevalence": "mainstream"
   },
   {
     "anchor_id": "GOBETTI_RADLIB",
@@ -1159,7 +1217,8 @@
       "Ecology": 20,
       "Justice": 64
     },
-    "euclidean_threshold": 31
+    "euclidean_threshold": 31,
+    "prevalence": "established"
   },
   {
     "anchor_id": "EINAUDI_LIBCON",
@@ -1178,7 +1237,8 @@
       "Ecology": 5,
       "Justice": -15
     },
-    "euclidean_threshold": 30
+    "euclidean_threshold": 30,
+    "prevalence": "mainstream"
   },
   {
     "anchor_id": "HOBHOUSE_SOCLIB",
@@ -1197,7 +1257,8 @@
       "Ecology": 25,
       "Justice": 60
     },
-    "euclidean_threshold": 30
+    "euclidean_threshold": 30,
+    "prevalence": "mainstream"
   },
   {
     "anchor_id": "SPINELLI_EURO",
@@ -1216,7 +1277,8 @@
       "Ecology": 40,
       "Justice": 62
     },
-    "euclidean_threshold": 31
+    "euclidean_threshold": 31,
+    "prevalence": "mainstream"
   },
   {
     "anchor_id": "TUCKER_INDANARCH",
@@ -1235,7 +1297,8 @@
       "Ecology": 25,
       "Justice": 58
     },
-    "euclidean_threshold": 32
+    "euclidean_threshold": 32,
+    "prevalence": "niche"
   },
   {
     "anchor_id": "GESELL_FREIWIRT",
@@ -1254,7 +1317,8 @@
       "Ecology": 45,
       "Justice": 45
     },
-    "euclidean_threshold": 31
+    "euclidean_threshold": 31,
+    "prevalence": "niche"
   },
   {
     "anchor_id": "LOCKE_CONST",
@@ -1274,7 +1338,8 @@
       "Ecology": -10,
       "Justice": 12
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "established"
   },
   {
     "anchor_id": "ARISTOTLE_CIVIC",
@@ -1294,7 +1359,8 @@
       "Ecology": 18,
       "Justice": -18
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "established"
   },
   {
     "anchor_id": "PLATO_EPIST",
@@ -1314,7 +1380,8 @@
       "Ecology": 10,
       "Justice": -58
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "established"
   },
   {
     "anchor_id": "SPINOZA_RAD",
@@ -1334,7 +1401,8 @@
       "Ecology": 24,
       "Justice": 44
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "niche"
   },
   {
     "anchor_id": "TOCQUEVILLE_ASSOC",
@@ -1354,7 +1422,8 @@
       "Ecology": 5,
       "Justice": 10
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "established"
   },
   {
     "anchor_id": "KANT_COSMO",
@@ -1374,7 +1443,8 @@
       "Ecology": 12,
       "Justice": 28
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "established"
   },
   {
     "anchor_id": "BENTHAM_UTIL",
@@ -1394,7 +1464,8 @@
       "Ecology": -18,
       "Justice": 22
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "established"
   },
   {
     "anchor_id": "HUME_WHIG",
@@ -1414,7 +1485,8 @@
       "Ecology": -14,
       "Justice": -16
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "established"
   },
   {
     "anchor_id": "CICERO_NATLAW",
@@ -1434,7 +1506,8 @@
       "Ecology": 8,
       "Justice": -28
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "niche"
   },
   {
     "anchor_id": "IBNKHALDUN_CYCLE",
@@ -1454,7 +1527,8 @@
       "Ecology": 16,
       "Justice": -36
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "niche"
   },
   {
     "anchor_id": "CONFUCIUS_RITUAL",
@@ -1474,7 +1548,8 @@
       "Ecology": 26,
       "Justice": -20
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "niche"
   },
   {
     "anchor_id": "LAOZI_DAO",
@@ -1494,7 +1569,8 @@
       "Ecology": 82,
       "Justice": 68
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "niche"
   },
   {
     "anchor_id": "MISES_PRAX",
@@ -1514,7 +1590,8 @@
       "Ecology": -58,
       "Justice": 8
     },
-    "euclidean_threshold": 30
+    "euclidean_threshold": 30,
+    "prevalence": "established"
   },
   {
     "anchor_id": "BASTIAT_TRADE",
@@ -1534,7 +1611,8 @@
       "Ecology": -28,
       "Justice": 18
     },
-    "euclidean_threshold": 32
+    "euclidean_threshold": 32,
+    "prevalence": "established"
   },
   {
     "anchor_id": "SPOONER_IND",
@@ -1554,7 +1632,8 @@
       "Ecology": 6,
       "Justice": 76
     },
-    "euclidean_threshold": 32
+    "euclidean_threshold": 32,
+    "prevalence": "niche"
   },
   {
     "anchor_id": "HESS_NEIGHBOR",
@@ -1574,7 +1653,8 @@
       "Ecology": 52,
       "Justice": 72
     },
-    "euclidean_threshold": 32
+    "euclidean_threshold": 32,
+    "prevalence": "niche"
   },
   {
     "anchor_id": "DFRIEDMAN_POLY",
@@ -1594,7 +1674,8 @@
       "Ecology": -48,
       "Justice": 28
     },
-    "euclidean_threshold": 32
+    "euclidean_threshold": 32,
+    "prevalence": "niche"
   },
   {
     "anchor_id": "KONKIN_AGOR",
@@ -1614,7 +1695,8 @@
       "Ecology": -18,
       "Justice": 74
     },
-    "euclidean_threshold": 32
+    "euclidean_threshold": 32,
+    "prevalence": "niche"
   },
   {
     "anchor_id": "DESOTO_PROP",
@@ -1634,7 +1716,8 @@
       "Ecology": -20,
       "Justice": 14
     },
-    "euclidean_threshold": 32
+    "euclidean_threshold": 32,
+    "prevalence": "niche"
   },
   {
     "anchor_id": "MILEI_ANLIB",
@@ -1654,7 +1737,8 @@
       "Ecology": -78,
       "Justice": -52
     },
-    "euclidean_threshold": 32
+    "euclidean_threshold": 32,
+    "prevalence": "niche"
   },
   {
     "anchor_id": "HOPPE_PALEO",
@@ -1674,7 +1758,8 @@
       "Ecology": -54,
       "Justice": -56
     },
-    "euclidean_threshold": 32
+    "euclidean_threshold": 32,
+    "prevalence": "niche"
   },
   {
     "anchor_id": "ROPKE_HUMANE",
@@ -1694,7 +1779,8 @@
       "Ecology": 38,
       "Justice": -10
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "established"
   },
   {
     "anchor_id": "GOLDMAN_ANFEM",
@@ -1714,7 +1800,8 @@
       "Ecology": 46,
       "Justice": 86
     },
-    "euclidean_threshold": 32
+    "euclidean_threshold": 32,
+    "prevalence": "established"
   },
   {
     "anchor_id": "MALATESTA_ORG",
@@ -1734,7 +1821,8 @@
       "Ecology": 52,
       "Justice": 82
     },
-    "euclidean_threshold": 32
+    "euclidean_threshold": 32,
+    "prevalence": "niche"
   },
   {
     "anchor_id": "MAKHNO_FREE",
@@ -1754,7 +1842,8 @@
       "Ecology": 36,
       "Justice": 52
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "niche"
   },
   {
     "anchor_id": "ROCKER_SYND",
@@ -1774,7 +1863,8 @@
       "Ecology": 48,
       "Justice": 78
     },
-    "euclidean_threshold": 32
+    "euclidean_threshold": 32,
+    "prevalence": "niche"
   },
   {
     "anchor_id": "PANNEKOEK_COUNC",
@@ -1794,7 +1884,8 @@
       "Ecology": 30,
       "Justice": 68
     },
-    "euclidean_threshold": 32
+    "euclidean_threshold": 32,
+    "prevalence": "niche"
   },
   {
     "anchor_id": "TROTSKY_PERM",
@@ -1814,7 +1905,8 @@
       "Ecology": -18,
       "Justice": -44
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "niche"
   },
   {
     "anchor_id": "MAO_MASS",
@@ -1834,7 +1926,8 @@
       "Ecology": -34,
       "Justice": -86
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "niche"
   },
   {
     "anchor_id": "HOCHIMINH_NAT",
@@ -1854,7 +1947,8 @@
       "Ecology": 10,
       "Justice": -58
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "niche"
   },
   {
     "anchor_id": "FANON_DECOL",
@@ -1874,7 +1968,8 @@
       "Ecology": 38,
       "Justice": 34
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "niche"
   },
   {
     "anchor_id": "FREIRE_PEDAG",
@@ -1894,7 +1989,8 @@
       "Ecology": 44,
       "Justice": 76
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "niche"
   },
   {
     "anchor_id": "FEDERICI_REPRO",
@@ -1914,7 +2010,8 @@
       "Ecology": 74,
       "Justice": 74
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "niche"
   },
   {
     "anchor_id": "FRASER_DEMSOC",
@@ -1934,7 +2031,8 @@
       "Ecology": 68,
       "Justice": 64
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "established"
   },
   {
     "anchor_id": "VAROUFAKIS_POST",
@@ -1954,7 +2052,8 @@
       "Ecology": 58,
       "Justice": 58
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "established"
   },
   {
     "anchor_id": "PIKETTY_PART",
@@ -1974,7 +2073,8 @@
       "Ecology": 56,
       "Justice": 48
     },
-    "euclidean_threshold": 32
+    "euclidean_threshold": 32,
+    "prevalence": "mainstream"
   },
   {
     "anchor_id": "COLE_GUILD",
@@ -1994,7 +2094,8 @@
       "Ecology": 32,
       "Justice": 52
     },
-    "euclidean_threshold": 32
+    "euclidean_threshold": 32,
+    "prevalence": "niche"
   },
   {
     "anchor_id": "BERLINGUER_EURO",
@@ -2014,7 +2115,8 @@
       "Ecology": 32,
       "Justice": 40
     },
-    "euclidean_threshold": 32
+    "euclidean_threshold": 32,
+    "prevalence": "established"
   },
   {
     "anchor_id": "ROSSELLI_LIBSOC",
@@ -2034,7 +2136,8 @@
       "Ecology": 28,
       "Justice": 58
     },
-    "euclidean_threshold": 32
+    "euclidean_threshold": 32,
+    "prevalence": "established"
   },
   {
     "anchor_id": "BEER_CYBER",
@@ -2054,7 +2157,8 @@
       "Ecology": 26,
       "Justice": 42
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "niche"
   },
   {
     "anchor_id": "SCRUTON_OIKO",
@@ -2074,7 +2178,8 @@
       "Ecology": 52,
       "Justice": -36
     },
-    "euclidean_threshold": 32
+    "euclidean_threshold": 32,
+    "prevalence": "mainstream"
   },
   {
     "anchor_id": "KIRK_TRAD",
@@ -2094,7 +2199,8 @@
       "Ecology": 22,
       "Justice": -42
     },
-    "euclidean_threshold": 32
+    "euclidean_threshold": 32,
+    "prevalence": "established"
   },
   {
     "anchor_id": "OAKESHOTT_CIVIL",
@@ -2114,7 +2220,8 @@
       "Ecology": 12,
       "Justice": -18
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "established"
   },
   {
     "anchor_id": "MAISTRE_COUNTER",
@@ -2134,7 +2241,8 @@
       "Ecology": 8,
       "Justice": -92
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "niche"
   },
   {
     "anchor_id": "BISMARCK_REAL",
@@ -2154,7 +2262,8 @@
       "Ecology": -18,
       "Justice": -66
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "established"
   },
   {
     "anchor_id": "DEGASPERI_CD",
@@ -2174,7 +2283,8 @@
       "Ecology": 10,
       "Justice": 6
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "mainstream"
   },
   {
     "anchor_id": "ADENAUER_RHEN",
@@ -2194,7 +2304,8 @@
       "Ecology": -6,
       "Justice": -18
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "mainstream"
   },
   {
     "anchor_id": "CROCE_HIST",
@@ -2214,7 +2325,8 @@
       "Ecology": -4,
       "Justice": 12
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "established"
   },
   {
     "anchor_id": "MAURRAS_INT",
@@ -2234,7 +2346,8 @@
       "Ecology": 12,
       "Justice": -82
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "niche"
   },
   {
     "anchor_id": "LASCH_POP",
@@ -2254,7 +2367,8 @@
       "Ecology": 36,
       "Justice": 14
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "niche"
   },
   {
     "anchor_id": "MACINTYRE_VIRT",
@@ -2274,7 +2388,8 @@
       "Ecology": 42,
       "Justice": 12
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "established"
   },
   {
     "anchor_id": "SANDEL_COMM",
@@ -2294,7 +2409,8 @@
       "Ecology": 34,
       "Justice": 30
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "established"
   },
   {
     "anchor_id": "DENG_REFORM",
@@ -2314,7 +2430,8 @@
       "Ecology": -58,
       "Justice": -78
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "established"
   },
   {
     "anchor_id": "NAESS_DEEP",
@@ -2334,7 +2451,8 @@
       "Ecology": 99,
       "Justice": 58
     },
-    "euclidean_threshold": 32
+    "euclidean_threshold": 32,
+    "prevalence": "niche"
   },
   {
     "anchor_id": "LEOPOLD_LAND",
@@ -2354,7 +2472,8 @@
       "Ecology": 92,
       "Justice": 28
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "niche"
   },
   {
     "anchor_id": "CARSON_PREC",
@@ -2374,7 +2493,8 @@
       "Ecology": 94,
       "Justice": 42
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "mainstream"
   },
   {
     "anchor_id": "DALY_STEADY",
@@ -2394,7 +2514,8 @@
       "Ecology": 94,
       "Justice": 36
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "niche"
   },
   {
     "anchor_id": "RAWORTH_DOUGH",
@@ -2414,7 +2535,8 @@
       "Ecology": 92,
       "Justice": 60
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "established"
   },
   {
     "anchor_id": "NUSSBAUM_CAP",
@@ -2434,7 +2556,8 @@
       "Ecology": 62,
       "Justice": 66
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "established"
   },
   {
     "anchor_id": "BERLIN_PLUR",
@@ -2454,7 +2577,8 @@
       "Ecology": 6,
       "Justice": 32
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "established"
   },
   {
     "anchor_id": "POPPER_OPEN",
@@ -2474,7 +2598,8 @@
       "Ecology": 10,
       "Justice": 34
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "mainstream"
   },
   {
     "anchor_id": "GANDHI_SWARAJ",
@@ -2494,7 +2619,8 @@
       "Ecology": 86,
       "Justice": 78
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "established"
   },
   {
     "anchor_id": "AMBEDKAR_CONST",
@@ -2514,7 +2640,8 @@
       "Ecology": 26,
       "Justice": 58
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "established"
   },
   {
     "anchor_id": "MANDELA_RECON",
@@ -2534,7 +2661,8 @@
       "Ecology": 24,
       "Justice": 82
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "mainstream"
   },
   {
     "anchor_id": "NYERERE_UJAMAA",
@@ -2554,7 +2682,8 @@
       "Ecology": 56,
       "Justice": 28
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "niche"
   },
   {
     "anchor_id": "ALLENDE_DEMSOC",
@@ -2574,6 +2703,7 @@
       "Ecology": 24,
       "Justice": 46
     },
-    "euclidean_threshold": 34
+    "euclidean_threshold": 34,
+    "prevalence": "established"
   }
 ]

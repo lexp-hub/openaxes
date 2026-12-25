@@ -15,6 +15,7 @@
  */
 import {
   AnchorMatch,
+  AnchorPrevalence,
   CORE_AXES_ORDER,
   CompassPoint,
   TheoreticalAnchor,
@@ -180,6 +181,24 @@ export function computeSimilarityPct(
   return clamp(rawSim * certainty, 0, 100);
 }
 
+/**
+ * Gentle prevalence prior lift (percentage points at 100% raw similarity).
+ * Resolves ~1–2% statistical near-ties in favor of widely recognized schools
+ * while ensuring a genuinely closer niche match (>2% better raw proximity)
+ * still takes #1 cleanly.
+ */
+const PREVALENCE_PRIOR_LIFT: Record<AnchorPrevalence, number> = {
+  mainstream: 2.0,
+  established: 0.8,
+  niche: 0.0,
+};
+
+const PREVALENCE_POSTERIOR_WEIGHT: Record<AnchorPrevalence, number> = {
+  mainstream: 1.35,
+  established: 1.0,
+  niche: 0.72,
+};
+
 export function rankTheoreticalAnchors(
   positions: Float64Array,
   doubt: Float64Array,
@@ -190,20 +209,99 @@ export function rankTheoreticalAnchors(
     .map((anchor) => {
       const distance = computeAnchorDistance(positions, doubt, anchor, axisWeights);
       const withinThreshold = distance <= anchor.euclidean_threshold;
-      const confidenceScore = computeSimilarityPct(
+      const rawSimilarityPct = computeSimilarityPct(
         positions,
         doubt,
         anchor.target_vector,
         axisWeights
       );
+      const prev: AnchorPrevalence = anchor.prevalence ?? 'niche';
+      const priorLift = (PREVALENCE_PRIOR_LIFT[prev] * rawSimilarityPct) / 100;
+      const confidenceScore = clamp(rawSimilarityPct + priorLift, 0, 100);
       return {
         anchor,
         distance,
         withinThreshold,
         confidenceScore,
+        rawSimilarityPct,
       };
     })
-    .sort((a, b) => a.distance - b.distance);
+    .sort((a, b) => {
+      const diff = b.confidenceScore - a.confidenceScore;
+      return Math.abs(diff) > 1e-9 ? diff : a.distance - b.distance;
+    });
+}
+
+export interface PodiumContender {
+  rank: number;
+  match: AnchorMatch;
+  prevalence: AnchorPrevalence;
+  likelihoodPct: number;
+}
+
+export interface PodiumResolution {
+  isCloseCall: boolean;
+  gapPct: number;
+  contenders: PodiumContender[];
+  dualLabel: string | null;
+}
+
+/**
+ * Detects statistically close podium finishes (within `gapThreshold` pct points
+ * of #1) and computes a prevalence-weighted posterior identification share
+ * across up to 3 contenders so the user can choose their closest tradition or
+ * display both as a Dual Synthesis (`#1 × #2`).
+ */
+export function computePodiumResolution(
+  rankedAnchors: readonly AnchorMatch[],
+  gapThreshold = 4.0
+): PodiumResolution {
+  const first = rankedAnchors[0];
+  if (!first) {
+    return { isCloseCall: false, gapPct: 0, contenders: [], dualLabel: null };
+  }
+
+  const closeMatches = rankedAnchors
+    .slice(0, 3)
+    .filter((m) => first.confidenceScore - m.confidenceScore <= gapThreshold);
+
+  const isCloseCall = closeMatches.length >= 2;
+  const second = rankedAnchors[1];
+  const gapPct = second ? Math.max(0, first.confidenceScore - second.confidenceScore) : 0;
+
+  const temp = 2.8;
+  const weights = closeMatches.map((m) => {
+    const prev: AnchorPrevalence = m.anchor.prevalence ?? 'niche';
+    return (
+      PREVALENCE_POSTERIOR_WEIGHT[prev] *
+      Math.exp((m.confidenceScore - first.confidenceScore) / temp)
+    );
+  });
+  const totalW = weights.reduce((acc, w) => acc + w, 0) || 1;
+  const rawShares = weights.map((w) => (w / totalW) * 100);
+  const rounded = rawShares.map((s) => Math.floor(s));
+  let remainder = 100 - rounded.reduce((a, b) => a + b, 0);
+  const order = rawShares
+    .map((s, idx) => ({ idx, frac: s - Math.floor(s) }))
+    .sort((a, b) => b.frac - a.frac);
+  for (let i = 0; i < order.length && remainder > 0; i++) {
+    rounded[order[i]!.idx] = (rounded[order[i]!.idx] ?? 0) + 1;
+    remainder--;
+  }
+
+  const contenders: PodiumContender[] = closeMatches.map((match, idx) => ({
+    rank: idx + 1,
+    match,
+    prevalence: match.anchor.prevalence ?? 'niche',
+    likelihoodPct: rounded[idx] ?? 0,
+  }));
+
+  const dualLabel =
+    isCloseCall && closeMatches[1]
+      ? `${first.anchor.label} × ${closeMatches[1].anchor.label}`
+      : null;
+
+  return { isCloseCall, gapPct, contenders, dualLabel };
 }
 
 export function computeVectorMatchPct(

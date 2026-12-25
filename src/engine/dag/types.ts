@@ -61,6 +61,8 @@ export interface RecalibrationRule {
   target_updates: RecalibrationTargetUpdate[];
 }
 
+export type AnchorPrevalence = 'mainstream' | 'established' | 'niche';
+
 export interface TheoreticalAnchor {
   anchor_id: string;
   label: string;
@@ -70,6 +72,7 @@ export interface TheoreticalAnchor {
   primary_texts: string[];
   target_vector: Partial<Record<AxisName, number>>;
   euclidean_threshold: number;
+  prevalence?: AnchorPrevalence;
 }
 
 export interface ResponseRecord {
@@ -106,6 +109,7 @@ export interface AnchorMatch {
   distance: number;
   withinThreshold: boolean;
   confidenceScore: number;
+  rawSimilarityPct?: number;
 }
 
 export interface CompassPoint {

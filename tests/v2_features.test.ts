@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import theoreticalAnchors from '../src/data/anchors/theoretical_anchors.json';
 import type { TheoreticalAnchor } from '../src/engine/dag/types';
-import { rankTheoreticalAnchors } from '../src/engine/math/projection';
+import {
+  computePodiumResolution,
+  rankTheoreticalAnchors,
+} from '../src/engine/math/projection';
 import {
   SPECTRUM_FAMILIES,
   classifyAnchorFamily,
@@ -127,5 +130,73 @@ describe('v2 features — progressive extension, distinction, spectra & readings
     expect(inYgg.responses.length).toBe(afterIrminsul.responses.length);
     expect(inYgg.currentNodeId).toBeDefined();
     expect(irminsulVisited.has(inYgg.currentNodeId!)).toBe(false);
+  });
+});
+
+describe('Bayesian prevalence prior & close-match podium resolution', () => {
+  it('breaks ~1% near-ties in favor of mainstream while letting genuine niche matches win', () => {
+    const pos = new Float64Array([50, -40, 20, 10, 30, 20]);
+    const doubt = new Float64Array([15, 15, 15, 15, 15, 15]);
+    const baseVec = { Sovereignty: 50, Economy: -40, Culture: 20, Progress: 10, Ecology: 30, Justice: 20 };
+
+    const mainstreamAnchor: TheoreticalAnchor = {
+      anchor_id: 'TEST_MAIN',
+      label: 'Mainstream Current',
+      school_of_thought: 'Mainstream',
+      thinker_name: 'Thinker M',
+      thinker_role: 'Scholar',
+      primary_texts: ['Book M (1950)'],
+      target_vector: { ...baseVec, Sovereignty: 46 },
+      euclidean_threshold: 35,
+      prevalence: 'mainstream',
+    };
+    const nicheNearTie: TheoreticalAnchor = {
+      anchor_id: 'TEST_NICHE_TIE',
+      label: 'Obscure Near Tie',
+      school_of_thought: 'Niche',
+      thinker_name: 'Thinker N1',
+      thinker_role: 'Scholar',
+      primary_texts: ['Pamphlet N1 (1990)'],
+      target_vector: { ...baseVec },
+      euclidean_threshold: 35,
+      prevalence: 'niche',
+    };
+
+    const tieRanked = rankTheoreticalAnchors(pos, doubt, [nicheNearTie, mainstreamAnchor]);
+    expect(tieRanked[0]!.anchor.anchor_id).toBe('TEST_MAIN');
+    expect(tieRanked[0]!.confidenceScore).toBeGreaterThanOrEqual(tieRanked[1]!.confidenceScore);
+
+    // Clear niche win (>4% better raw proximity) beats mainstream
+    const farMainstream: TheoreticalAnchor = {
+      ...mainstreamAnchor,
+      target_vector: { Sovereignty: 20, Economy: -15, Culture: 0, Progress: -10, Ecology: 5, Justice: 0 },
+    };
+    const nicheWin = rankTheoreticalAnchors(pos, doubt, [farMainstream, nicheNearTie]);
+    expect(nicheWin[0]!.anchor.anchor_id).toBe('TEST_NICHE_TIE');
+  });
+
+  it('detects close podium finishes, computes normalized probabilities summing to 100%, and builds dual synthesis', () => {
+    const pos = new Float64Array([74, -68, 70, 18, 86, 72]);
+    const doubt = new Float64Array([16, 18, 18, 24, 14, 16]);
+    const ranked = rankTheoreticalAnchors(pos, doubt, ANCHORS);
+    const podium = computePodiumResolution(ranked, 4.0);
+
+    expect(podium.contenders.length).toBeGreaterThanOrEqual(1);
+    const totalProb = podium.contenders.reduce((acc, c) => acc + c.likelihoodPct, 0);
+    expect(totalProb).toBe(100);
+
+    if (podium.isCloseCall) {
+      expect(podium.dualLabel).toContain(' × ');
+    }
+
+    // Clear winner case
+    const syntheticClear = [
+      ranked[0]!,
+      { ...ranked[1]!, confidenceScore: ranked[0]!.confidenceScore - 15 },
+    ];
+    const clearPodium = computePodiumResolution(syntheticClear, 4.0);
+    expect(clearPodium.isCloseCall).toBe(false);
+    expect(clearPodium.contenders).toHaveLength(1);
+    expect(clearPodium.dualLabel).toBeNull();
   });
 });
