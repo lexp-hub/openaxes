@@ -326,22 +326,22 @@ export function CompassProjection({
           gap: '8px',
         }}
       >
-        <div style={{ padding: '8px 10px', borderRadius: '10px', background: '#F3F4F6' }}>
+        <div style={{ padding: '8px 10px', borderRadius: '10px', background: 'var(--card-soft)' }}>
           <div className="oa-mono" style={{ fontSize: '9px', color: 'var(--quiet)', fontWeight: 700 }}>
             {isIt ? 'POLITICA' : 'POLITICALLY'}
           </div>
           <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--ink-strong)' }}>{familyLabel}</div>
         </div>
-        <div style={{ padding: '8px 10px', borderRadius: '10px', background: '#FEE2E2' }}>
-          <div className="oa-mono" style={{ fontSize: '9px', color: '#991B1B', fontWeight: 700 }}>
+        <div style={{ padding: '8px 10px', borderRadius: '10px', background: isDark ? 'rgba(220, 38, 38, 0.14)' : '#FEE2E2' }}>
+          <div className="oa-mono" style={{ fontSize: '9px', color: isDark ? '#FCA5A5' : '#991B1B', fontWeight: 700 }}>
             {isIt ? 'ECONOMIA' : 'ECONOMICALLY'}
           </div>
           <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--ink-strong)' }}>
             {econVal < -25 ? (isIt ? 'Collettivo' : 'Collective') : econVal > 25 ? (isIt ? 'Mercato' : 'Market') : (isIt ? 'Misto' : 'Mixed')}
           </div>
         </div>
-        <div style={{ padding: '8px 10px', borderRadius: '10px', background: '#E0F2FE' }}>
-          <div className="oa-mono" style={{ fontSize: '9px', color: '#0369A1', fontWeight: 700 }}>
+        <div style={{ padding: '8px 10px', borderRadius: '10px', background: isDark ? 'rgba(14, 165, 233, 0.14)' : '#E0F2FE' }}>
+          <div className="oa-mono" style={{ fontSize: '9px', color: isDark ? '#7DD3FC' : '#0369A1', fontWeight: 700 }}>
             {isIt ? 'SOCIETÀ' : 'SOCIALLY'}
           </div>
           <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--ink-strong)' }}>

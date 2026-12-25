@@ -7,9 +7,10 @@ import { Header } from './Header';
 interface ShellProps {
   children: ReactNode;
   flushBottom?: boolean;
+  wide?: boolean;
 }
 
-export function Shell({ children, flushBottom = false }: ShellProps) {
+export function Shell({ children, flushBottom = false, wide = false }: ShellProps) {
   const locale = useLocaleStore((s) => s.locale);
   const hydrateTheme = useThemeStore((s) => s.hydrateTheme);
   const isIt = locale === 'it';
@@ -24,7 +25,7 @@ export function Shell({ children, flushBottom = false }: ShellProps) {
       <div className="oa-grain" aria-hidden="true" />
       <div className="oa-shell">
         <Header />
-        <main className={flushBottom ? 'oa-main oa-main-flush' : 'oa-main'}>{children}</main>
+        <main className={['oa-main', flushBottom ? 'oa-main-flush' : '', wide ? 'oa-main-wide' : ''].filter(Boolean).join(' ')}>{children}</main>
         <footer className="oa-footer-dark">
           <div className="oa-footer-inner">
             <div className="oa-footer-top">
