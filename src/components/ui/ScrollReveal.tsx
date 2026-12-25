@@ -1,6 +1,11 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 
-export type RevealState = 'ready' | 'pending' | 'revealed';
+export type RevealState =
+  | 'ready'
+  | 'pending-down'
+  | 'pending-up'
+  | 'revealed-down'
+  | 'revealed-up';
 
 /**
  * Helper for passing `--oa-i` stagger index as a typed React `CSSProperties`.
@@ -13,10 +18,10 @@ export function staggerStyle(index: number, extra?: CSSProperties): CSSPropertie
 }
 
 /**
- * Lightweight IntersectionObserver hook that powers coordinated scroll choreography
- * (telescoping color bars, staggered card cascades, rising chart bars, icon pops).
- * Elements already inside or above the viewport stay immediately crisp with zero
- * flicker or stuck-invisible sections.
+ * Lightweight IntersectionObserver hook that powers repeatable, bidirectional
+ * scroll choreography (telescoping color bars, staggered card cascades, rising
+ * chart bars, icon pops). Scrolling back into a section replays the animation,
+ * and scrolling UP triggers the inverse direction.
  */
 export function useInView<T extends HTMLElement = HTMLElement>(options?: {
   threshold?: number;
@@ -24,36 +29,49 @@ export function useInView<T extends HTMLElement = HTMLElement>(options?: {
 }): { ref: React.RefObject<T | null>; state: RevealState } {
   const ref = useRef<T | null>(null);
   const [state, setState] = useState<RevealState>('ready');
-  const threshold = options?.threshold ?? 0.12;
-  const rootMargin = options?.rootMargin ?? '0px 0px -64px 0px';
+  const lastStateRef = useRef<RevealState>('ready');
+  const threshold = options?.threshold ?? 0.06;
+  const rootMargin = options?.rootMargin ?? '-20px 0px -48px 0px';
 
   useEffect(() => {
     const el = ref.current;
     if (!el || typeof window === 'undefined') return;
 
+    const commit = (next: RevealState) => {
+      if (lastStateRef.current !== next) {
+        lastStateRef.current = next;
+        setState(next);
+      }
+    };
+
     const prefersReduced =
       typeof window.matchMedia === 'function' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced || typeof IntersectionObserver === 'undefined') {
-      setState('revealed');
+      commit('revealed-down');
       return;
     }
 
     const rect = el.getBoundingClientRect();
-    // Already visible on initial load or already scrolled past -> stay crisp immediately
-    if (rect.top <= window.innerHeight * 0.92 || rect.bottom < 0) {
-      setState('revealed');
-      return;
+    if (rect.top > window.innerHeight * 0.94) {
+      commit('pending-down');
+    } else if (rect.bottom < 0) {
+      commit('pending-up');
+    } else {
+      commit('revealed-down');
     }
 
-    setState('pending');
     const obs = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            setState('revealed');
-            obs.disconnect();
-            return;
+            commit(lastStateRef.current === 'pending-up' ? 'revealed-up' : 'revealed-down');
+          } else {
+            if (entry.boundingClientRect.top >= window.innerHeight * 0.5) {
+              commit('pending-down');
+            } else {
+              commit('pending-up');
+            }
           }
         }
       },
@@ -74,10 +92,11 @@ interface ScrollRevealProps {
 }
 
 /**
- * Single-block scroll reveal wrapper with subtle blur-to-sharp entrance.
+ * Single-block scroll reveal wrapper with subtle bidirectional blur-to-sharp entrance.
  */
 export function ScrollReveal({ children, delayMs = 0, className, style }: ScrollRevealProps) {
   const { ref, state } = useInView<HTMLDivElement>();
+  const isRevealed = state === 'revealed-down' || state === 'revealed-up';
 
   return (
     <div
@@ -85,7 +104,7 @@ export function ScrollReveal({ children, delayMs = 0, className, style }: Scroll
       className={['oa-reveal', className].filter(Boolean).join(' ')}
       data-state={state}
       style={{
-        transitionDelay: state === 'revealed' && delayMs > 0 ? `${delayMs}ms` : undefined,
+        transitionDelay: isRevealed && delayMs > 0 ? `${delayMs}ms` : undefined,
         ...style,
       }}
     >

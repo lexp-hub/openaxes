@@ -1,5 +1,12 @@
 import { useState } from 'react';
-import { DomainIcon, PolicyBadge, SubAxisBadge } from '@/components/icons/SubAxisIcon';
+import {
+  DomainIcon,
+  GOV_CATEGORY_MAP,
+  GovernmentCategoryBadge,
+  PolicyBadge,
+  SubAxisBadge,
+  classifyGovernmentCategory,
+} from '@/components/icons/SubAxisIcon';
 import { useThemeStore } from '@/engine/state/useTheme';
 import theoreticalAnchors from '@/data/anchors/theoretical_anchors.json';
 import systemsData from '@/data/countries/systems.json';
@@ -493,21 +500,40 @@ export function FullDossierPanel({
       )}
 
       {/* 6. Ideal Form of Government */}
-      {showGovCabinet && topGov && (
-        <section className="oa-card" style={{ background: 'var(--card-bg)', border: '1px solid var(--card-border)' }}>
+      {showGovCabinet && topGov && (() => {
+        const topGovCat = classifyGovernmentCategory(topGov.government);
+        const topGovMeta = GOV_CATEGORY_MAP[topGovCat];
+        return (
+        <section className="oa-card" style={{ background: 'var(--card-bg)', border: '1px solid var(--card-border)', borderTop: `3px solid ${topGovMeta.color}` }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '12px', marginBottom: '1rem' }}>
             <h2 className="oa-serif" style={{ margin: 0, fontSize: '26px', color: 'var(--ink-strong)' }}>
               {isIt ? 'Forma di Governo Ideale' : 'Ideal Form of Government'}
             </h2>
-            <span className="oa-pill" style={{ fontWeight: 700, color: 'var(--ink-strong)', background: 'var(--card-soft)', borderColor: 'var(--card-border)' }}>
-              {isIt ? topGov.government.category_it : topGov.government.category_en} · {Math.round(topGov.fitPct)}%
+            <span
+              className="oa-pill"
+              style={{
+                fontWeight: 700,
+                color: topGovMeta.color,
+                background: 'var(--card-soft)',
+                borderColor: `${topGovMeta.color}44`,
+              }}
+            >
+              {isIt ? topGovMeta.label_it : topGovMeta.label_en} · {Math.round(topGov.fitPct)}%
             </span>
           </div>
 
-          <div style={{ padding: '1.1rem 1.25rem', borderRadius: '16px', background: 'var(--card-soft)', border: '1.5px solid var(--accent-em)', marginBottom: '1rem' }}>
-            <strong style={{ fontSize: '1.2rem', color: 'var(--ink-strong)' }}>
-              {isIt ? topGov.government.name_it : topGov.government.name_en}
-            </strong>
+          <div style={{ padding: '1.1rem 1.25rem', borderRadius: '16px', background: 'var(--card-soft)', border: `1.5px solid ${topGovMeta.color}66`, marginBottom: '1rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '6px' }}>
+              <GovernmentCategoryBadge category={topGovCat} size={36} iconSize={18} />
+              <div style={{ minWidth: 0 }}>
+                <strong style={{ fontSize: '1.2rem', color: 'var(--ink-strong)', display: 'block', lineHeight: 1.2 }}>
+                  {isIt ? topGov.government.name_it : topGov.government.name_en}
+                </strong>
+                <span className="oa-mono" style={{ fontSize: '0.7rem', color: 'var(--quiet)' }}>
+                  {isIt ? topGov.government.category_it : topGov.government.category_en}
+                </span>
+              </div>
+            </div>
             <p className="oa-muted" style={{ margin: '6px 0 12px', fontSize: '0.94rem' }}>
               {isIt ? topGov.government.summary_it : topGov.government.summary_en}
             </p>
@@ -528,20 +554,28 @@ export function FullDossierPanel({
           </div>
 
           <div className="oa-grid-2" style={{ gap: '12px' }}>
-            {rankedGovs.slice(1, 3).map((item, idx) => (
-              <div key={item.government.id} style={{ padding: '0.85rem 1rem', borderRadius: '14px', background: 'var(--card-soft)', border: '1px solid var(--card-border)' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px' }}>
-                  <strong>{idx + 2}. {isIt ? item.government.name_it : item.government.name_en}</strong>
-                  <span className="oa-mono" style={{ fontWeight: 700, fontSize: '0.85rem' }}>{Math.round(item.fitPct)}%</span>
+            {rankedGovs.slice(1, 3).map((item, idx) => {
+              const cat = classifyGovernmentCategory(item.government);
+              const meta = GOV_CATEGORY_MAP[cat];
+              return (
+                <div key={item.government.id} style={{ padding: '0.85rem 1rem', borderRadius: '14px', background: 'var(--card-soft)', border: '1px solid var(--card-border)', display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <GovernmentCategoryBadge category={cat} size={28} iconSize={14} />
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', alignItems: 'baseline' }}>
+                      <strong style={{ color: 'var(--ink-strong)', fontSize: '0.94rem' }}>{idx + 2}. {isIt ? item.government.name_it : item.government.name_en}</strong>
+                      <span className="oa-mono" style={{ fontWeight: 700, fontSize: '0.85rem', color: 'var(--ink-strong)' }}>{Math.round(item.fitPct)}%</span>
+                    </div>
+                    <div style={{ fontSize: '0.78rem', color: 'var(--quiet)', marginTop: '2px' }}>
+                      {isIt ? meta.label_it : meta.label_en}
+                    </div>
+                  </div>
                 </div>
-                <div style={{ fontSize: '0.82rem', color: 'var(--quiet)', marginTop: '3px' }}>
-                  {isIt ? item.government.category_it : item.government.category_en}
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </section>
-      )}
+        );
+      })()}
 
       {/* 7. 12 Analytical Sub-Axes */}
       {showEmblemsValues && (

@@ -11,12 +11,15 @@ import {
   Globe,
   Landmark,
   Scale,
+  Search,
   Shield,
   Sprout,
   Users,
   Zap,
 } from 'lucide-react';
+import { ArchiveSubcatIcon } from '@/components/icons/SubAxisIcon';
 import { Shell } from '@/components/layout/Shell';
+import { staggerStyle, useInView } from '@/components/ui/ScrollReveal';
 import catalogData from '@/data/catalog/tests.json';
 import { getQuestionsForLengthMode } from '@/engine/catalog/runner';
 import type {
@@ -168,6 +171,7 @@ export default function TestsArchivePage() {
   const [query, setQuery] = useState('');
   const [subcategory, setSubcategory] = useState<'all' | ArchiveSubcategory>('all');
   const [lengthMode, setLengthMode] = useState<CatalogLengthMode>('irminsul');
+  const heroView = useInView<HTMLElement>();
 
   const subcategories: { key: 'all' | ArchiveSubcategory; label: string }[] = [
     { key: 'all', label: isIt ? 'Tutti' : 'All' },
@@ -220,55 +224,115 @@ export default function TestsArchivePage() {
   return (
     <Shell>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-        {/* Clean Solid Archive Header */}
+        {/* Editorial Archive Hero Banner */}
         <section
+          ref={heroView.ref}
+          data-reveal-group={heroView.state}
           style={{
             background: 'var(--dark-band)',
             color: '#FFFFFF',
-            borderRadius: '20px',
-            padding: 'clamp(22px, 4vw, 36px)',
+            borderRadius: '22px',
+            padding: 'clamp(22px, 4vw, 34px)',
             display: 'flex',
             flexDirection: 'column',
-            gap: '14px',
+            gap: '15px',
+            position: 'relative',
+            overflow: 'hidden',
           }}
         >
+          {/* Telescoping spectrum accent ribbon */}
+          <div
+            aria-hidden="true"
+            style={{
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              right: 0,
+              height: '4px',
+              display: 'grid',
+              gridTemplateColumns: 'repeat(6, 1fr)',
+            }}
+          >
+            {['#2563EB', '#DC2626', '#16A34A', '#7C3AED', '#0D9488', '#D97706'].map((col, idx) => (
+              <span
+                key={col}
+                className="oa-antenna-seg"
+                style={staggerStyle(idx, { background: col, display: 'block', height: '100%' })}
+              />
+            ))}
+          </div>
+
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
+            <span
+              className="oa-mono"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                fontSize: '11px',
+                letterSpacing: '0.06em',
+                textTransform: 'uppercase',
+                padding: '4px 10px',
+                borderRadius: '999px',
+                background: 'rgba(167, 243, 208, 0.14)',
+                color: '#A7F3D0',
+                border: '1px solid rgba(167, 243, 208, 0.25)',
+              }}
+            >
+              {ALL_ENTRIES.length} {isIt ? 'Test' : 'Tests'} · 3 {isIt ? 'Lunghezze' : 'Depths'} · {isIt ? 'IT / EN' : 'EN / IT'}
+            </span>
+          </div>
+
           <div>
             <h1 className="oa-serif" style={{ margin: '0 0 6px', fontSize: 'clamp(30px, 4.5vw, 44px)', color: '#FFFFFF' }}>
               {isIt ? 'Archivio ' : 'Test '}
               <em style={{ color: '#A7F3D0' }}>{isIt ? 'Test' : 'Archive'}</em>
             </h1>
-            <p style={{ margin: 0, maxWidth: '620px', color: '#E2ECE6', fontSize: '0.96rem' }}>
+            <p style={{ margin: 0, maxWidth: '640px', color: '#DCE7E0', fontSize: '0.96rem', lineHeight: 1.55 }}>
               {isIt
                 ? `${ALL_ENTRIES.length} test divisi per categoria. Ogni test si può avviare in modalità Bodhi (breve), Irminsul (standard) o Yggdrasil (lunga).`
                 : `${ALL_ENTRIES.length} tests organized by topic. Every test supports Bodhi (short), Irminsul (standard), and Yggdrasil (deep).`}
             </p>
           </div>
 
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={
-              isIt
-                ? 'Cerca nell’archivio (es. economia, europa, etica, democrazia)…'
-                : 'Search archive (e.g. economics, europe, ethics, democracy)…'
-            }
-            style={{
-              width: '100%',
-              maxWidth: '520px',
-              padding: '11px 16px',
-              borderRadius: '999px',
-              border: isDark ? '1px solid rgba(167, 243, 208, 0.3)' : '1px solid rgba(255, 255, 255, 0.45)',
-              background: isDark ? 'rgba(255, 255, 255, 0.08)' : '#FFFFFF',
-              color: isDark ? '#F3F7F4' : '#17221D',
-              fontSize: '14px',
-              outline: 'none',
-            }}
-          />
+          <div style={{ position: 'relative', width: '100%', maxWidth: '520px' }}>
+            <Search
+              size={16}
+              aria-hidden="true"
+              style={{
+                position: 'absolute',
+                left: '14px',
+                top: '50%',
+                transform: 'translateY(-50%)',
+                color: isDark ? '#A7BDB0' : '#55655C',
+                pointerEvents: 'none',
+              }}
+            />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={
+                isIt
+                  ? 'Cerca nell’archivio (es. economia, europa, etica, democrazia)…'
+                  : 'Search archive (e.g. economics, europe, ethics, democracy)…'
+              }
+              style={{
+                width: '100%',
+                padding: '11px 16px 11px 40px',
+                borderRadius: '999px',
+                border: isDark ? '1px solid rgba(167, 243, 208, 0.3)' : '1px solid rgba(255, 255, 255, 0.45)',
+                background: isDark ? 'rgba(255, 255, 255, 0.08)' : '#FFFFFF',
+                color: isDark ? '#F3F7F4' : '#17221D',
+                fontSize: '14px',
+                outline: 'none',
+              }}
+            />
+          </div>
         </section>
 
         {/* Subcategory & Length Controls */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
             {subcategories.map((c) => {
               const active = subcategory === c.key;
@@ -290,7 +354,8 @@ export default function TestsArchivePage() {
                     borderColor: active ? '#1D4B3B' : 'var(--card-border)',
                   }}
                 >
-                  {c.label}{' '}
+                  <ArchiveSubcatIcon subcat={c.key} size={13} color={active ? '#FFFFFF' : 'var(--quiet)'} />
+                  <span>{c.label}</span>
                   <span className="oa-mono" style={{ opacity: 0.72, fontSize: '11px' }}>
                     {count}
                   </span>
@@ -299,9 +364,21 @@ export default function TestsArchivePage() {
             })}
           </div>
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
-            <span className="oa-mono" style={{ fontSize: '13px', fontWeight: 600, color: 'var(--ink-strong)' }}>
-              {isIt ? 'Lunghezza predefinita:' : 'Default length:'}
+          <div
+            style={{
+              display: 'inline-flex',
+              flexWrap: 'wrap',
+              gap: '8px',
+              alignItems: 'center',
+              alignSelf: 'flex-start',
+              padding: '7px 12px',
+              borderRadius: '14px',
+              background: 'var(--card-bg)',
+              border: '1px solid var(--card-border)',
+            }}
+          >
+            <span className="oa-mono" style={{ fontSize: '12px', fontWeight: 600, color: 'var(--quiet)' }}>
+              {isIt ? 'Lunghezza:' : 'Default length:'}
             </span>
             {LENGTH_MODES.map((m) => {
               const active = lengthMode === m;
@@ -313,8 +390,8 @@ export default function TestsArchivePage() {
                   onClick={() => setLengthMode(m)}
                   style={{
                     cursor: 'pointer',
-                    background: active ? '#1D4B3B' : 'var(--card-bg)',
-                    color: active ? '#FFFFFF' : 'var(--quiet)',
+                    background: active ? '#1D4B3B' : 'var(--card-soft)',
+                    color: active ? '#FFFFFF' : 'var(--ink-strong)',
                     borderColor: active ? '#1D4B3B' : 'var(--card-border)',
                     fontWeight: active ? 700 : 500,
                   }}
@@ -351,13 +428,18 @@ export default function TestsArchivePage() {
               gap: '20px',
             }}
           >
-            {filtered.map((entry) => (
+            {filtered.map((entry) => {
+              const isFlagship = entry.kind === 'openaxes' || entry.kind === 'values';
+              const chips = (isIt ? entry.chipLabels_it : entry.chipLabels_en).slice(0, 3);
+              return (
               <article
                 key={entry.id}
                 className="oa-card oa-card-hover"
                 style={{
                   background: 'var(--card-bg)',
                   border: entry.kind === 'openaxes' ? '1.5px solid var(--accent-em)' : '1px solid var(--card-border)',
+                  borderTop: `3px solid ${entry.accent}`,
+                  overflow: 'hidden',
                   display: 'flex',
                   flexDirection: 'column',
                   gap: '12px',
@@ -382,32 +464,49 @@ export default function TestsArchivePage() {
                   </div>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div
-                      className="oa-mono"
                       style={{
-                        display: 'inline-flex',
+                        display: 'flex',
                         alignItems: 'center',
+                        justifyContent: 'space-between',
                         gap: '6px',
-                        fontSize: '10px',
-                        fontWeight: 600,
-                        color: 'var(--quiet)',
-                        letterSpacing: '0.05em',
-                        textTransform: 'uppercase',
-                        lineHeight: 1.2,
                         marginBottom: '2px',
                       }}
                     >
-                      <span
-                        aria-hidden="true"
+                      <div
+                        className="oa-mono"
                         style={{
-                          width: '7px',
-                          height: '7px',
-                          borderRadius: '999px',
-                          background: entry.accent,
-                          display: 'inline-block',
-                          flexShrink: 0,
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '5px',
+                          fontSize: '10px',
+                          fontWeight: 600,
+                          color: 'var(--quiet)',
+                          letterSpacing: '0.05em',
+                          textTransform: 'uppercase',
+                          lineHeight: 1.2,
                         }}
-                      />
-                      {subcatLabel(entry.subcategory)}
+                      >
+                        <ArchiveSubcatIcon subcat={entry.subcategory} size={11} color={entry.accent} />
+                        {subcatLabel(entry.subcategory)}
+                      </div>
+                      {isFlagship && (
+                        <span
+                          className="oa-mono"
+                          style={{
+                            fontSize: '9.5px',
+                            fontWeight: 700,
+                            letterSpacing: '0.05em',
+                            textTransform: 'uppercase',
+                            padding: '2px 7px',
+                            borderRadius: '999px',
+                            background: `${entry.accent}18`,
+                            color: isDark ? '#A7F3D0' : entry.accent,
+                            border: `1px solid ${entry.accent}44`,
+                          }}
+                        >
+                          {isIt ? 'Principale' : 'Flagship'}
+                        </span>
+                      )}
                     </div>
                     <h2 style={{ margin: 0, fontFamily: 'var(--sans)', fontWeight: 600, fontSize: '1.12rem', lineHeight: 1.22, letterSpacing: '-0.02em', color: 'var(--ink-strong)' }}>
                       {isIt ? entry.title_it : entry.title_en}
@@ -421,6 +520,27 @@ export default function TestsArchivePage() {
                 <p style={{ margin: 0, fontSize: '0.92rem', color: 'var(--quiet)', lineHeight: 1.55 }}>
                   {isIt ? entry.desc_it : entry.desc_en}
                 </p>
+
+                {chips.length > 0 && (
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '5px' }}>
+                    {chips.map((chip) => (
+                      <span
+                        key={chip}
+                        className="oa-mono"
+                        style={{
+                          fontSize: '10.5px',
+                          padding: '3px 8px',
+                          borderRadius: '999px',
+                          background: 'var(--card-soft)',
+                          color: 'var(--quiet)',
+                          border: '1px solid var(--card-border)',
+                        }}
+                      >
+                        {chip}
+                      </span>
+                    ))}
+                  </div>
+                )}
 
                 {entry.kind === 'values' ? (
                   <button
@@ -454,6 +574,7 @@ export default function TestsArchivePage() {
                               flexDirection: 'column',
                               alignItems: 'center',
                               lineHeight: 1.25,
+                              transition: 'transform 0.14s ease, border-color 0.14s ease',
                             }}
                           >
                             <span>{LENGTH_INFO[m].label}</span>
@@ -467,7 +588,8 @@ export default function TestsArchivePage() {
                   </div>
                 )}
               </article>
-            ))}
+              );
+            })}
           </div>
         )}
       </div>

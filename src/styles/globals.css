@@ -595,13 +595,22 @@ a:focus-visible {
   will-change: opacity, transform, filter;
 }
 
-.oa-reveal[data-state='pending'] {
+.oa-reveal[data-state='pending-down'] {
   opacity: 0;
-  transform: translateY(16px) scale(0.988);
+  transform: translateY(18px) scale(0.986);
   filter: blur(5px);
+  transition: opacity 0.24s ease, transform 0.24s ease, filter 0.2s ease;
 }
 
-.oa-reveal[data-state='revealed'],
+.oa-reveal[data-state='pending-up'] {
+  opacity: 0;
+  transform: translateY(-18px) scale(0.986);
+  filter: blur(5px);
+  transition: opacity 0.24s ease, transform 0.24s ease, filter 0.2s ease;
+}
+
+.oa-reveal[data-state='revealed-down'],
+.oa-reveal[data-state='revealed-up'],
 .oa-reveal[data-state='ready'] {
   opacity: 1;
   transform: translateY(0) scale(1);
@@ -609,47 +618,87 @@ a:focus-visible {
 }
 
 /* =====================================================================
- * Kinetic Scroll Choreography (staggered cards, telescoping color bars,
- * line draws, rising chart bars, and spring icon pops)
+ * Kinetic Scroll Choreography (bidirectional & repeatable:
+ * staggered cards, telescoping color bars, line draws, rising chart bars,
+ * and spring icon pops)
  * ===================================================================== */
-[data-reveal-group='pending'] .oa-stagger-item {
+[data-reveal-group='pending-down'] .oa-stagger-item {
   opacity: 0;
   transform: translateY(24px) scale(0.965);
   filter: blur(4px);
+  transition: opacity 0.24s ease, transform 0.24s ease, filter 0.2s ease;
 }
 
-[data-reveal-group='revealed'] .oa-stagger-item {
+[data-reveal-group='pending-up'] .oa-stagger-item {
+  opacity: 0;
+  transform: translateY(-22px) scale(0.965);
+  filter: blur(4px);
+  transition: opacity 0.24s ease, transform 0.24s ease, filter 0.2s ease;
+}
+
+[data-reveal-group='revealed-down'] .oa-stagger-item,
+[data-reveal-group='revealed-up'] .oa-stagger-item {
   opacity: 1;
   transform: translateY(0) scale(1);
   filter: blur(0);
-  transition: opacity 0.56s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.56s cubic-bezier(0.16, 1, 0.3, 1),
-    filter 0.52s cubic-bezier(0.16, 1, 0.3, 1);
-  transition-delay: calc(var(--oa-i, 0) * 60ms);
+  transition: opacity 0.54s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.54s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--oa-i, 0) * 55ms);
 }
 
-[data-reveal-group='pending'] .oa-antenna-seg {
+[data-reveal-group='pending-down'] .oa-antenna-seg {
   transform: scaleX(0);
-  opacity: 0.25;
+  opacity: 0.22;
   transform-origin: left center;
+  transition: transform 0.26s ease, opacity 0.2s ease;
 }
 
-[data-reveal-group='revealed'] .oa-antenna-seg {
+[data-reveal-group='pending-up'] .oa-antenna-seg {
+  transform: scaleX(0);
+  opacity: 0.22;
+  transform-origin: right center;
+  transition: transform 0.26s ease, opacity 0.2s ease;
+}
+
+[data-reveal-group='revealed-down'] .oa-antenna-seg {
   transform: scaleX(1);
   opacity: 1;
   transform-origin: left center;
-  transition: transform 0.54s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.36s ease;
-  transition-delay: calc(var(--oa-i, 0) * 75ms);
+  transition: transform 0.54s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.34s ease;
+  transition-delay: calc(var(--oa-i, 0) * 70ms);
 }
 
-[data-reveal-group='pending'] .oa-line-draw {
+[data-reveal-group='revealed-up'] .oa-antenna-seg {
+  transform: scaleX(1);
+  opacity: 1;
+  transform-origin: right center;
+  transition: transform 0.54s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.34s ease;
+  transition-delay: calc(var(--oa-i, 0) * 70ms);
+}
+
+[data-reveal-group='pending-down'] .oa-line-draw {
   transform: scaleX(0);
   transform-origin: left center;
+  transition: transform 0.26s ease;
 }
 
-[data-reveal-group='revealed'] .oa-line-draw {
+[data-reveal-group='pending-up'] .oa-line-draw {
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.26s ease;
+}
+
+[data-reveal-group='revealed-down'] .oa-line-draw {
   transform: scaleX(1);
   transform-origin: left center;
+  transition: transform 0.62s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--oa-i, 0) * 110ms);
+}
+
+[data-reveal-group='revealed-up'] .oa-line-draw {
+  transform: scaleX(1);
+  transform-origin: right center;
   transition: transform 0.62s cubic-bezier(0.16, 1, 0.3, 1);
   transition-delay: calc(var(--oa-i, 0) * 110ms);
 }
@@ -659,28 +708,39 @@ a:focus-visible {
   transform-origin: bottom center;
 }
 
-[data-reveal-group='pending'] .oa-bar-rise {
+[data-reveal-group='pending-down'] .oa-bar-rise,
+[data-reveal-group='pending-up'] .oa-bar-rise {
   transform: scaleY(0);
   opacity: 0.2;
+  transition: transform 0.26s ease, opacity 0.2s ease;
 }
 
-[data-reveal-group='revealed'] .oa-bar-rise {
+[data-reveal-group='revealed-down'] .oa-bar-rise,
+[data-reveal-group='revealed-up'] .oa-bar-rise {
   transform: scaleY(1);
   opacity: 1;
-  transition: transform 0.68s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+  transition: transform 0.66s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
   transition-delay: calc(var(--oa-i, 0) * 65ms);
 }
 
-[data-reveal-group='pending'] .oa-icon-pop {
-  transform: scale(0.55) rotate(-6deg);
+[data-reveal-group='pending-down'] .oa-icon-pop {
+  transform: scale(0.55) rotate(-7deg);
   opacity: 0;
+  transition: transform 0.22s ease, opacity 0.2s ease;
 }
 
-[data-reveal-group='revealed'] .oa-icon-pop {
+[data-reveal-group='pending-up'] .oa-icon-pop {
+  transform: scale(0.55) rotate(7deg);
+  opacity: 0;
+  transition: transform 0.22s ease, opacity 0.2s ease;
+}
+
+[data-reveal-group='revealed-down'] .oa-icon-pop,
+[data-reveal-group='revealed-up'] .oa-icon-pop {
   transform: scale(1) rotate(0deg);
   opacity: 1;
-  transition: transform 0.52s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.36s ease;
-  transition-delay: calc(var(--oa-i, 0) * 60ms + 90ms);
+  transition: transform 0.52s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.34s ease;
+  transition-delay: calc(var(--oa-i, 0) * 55ms + 80ms);
 }
 
 .oa-band-dark {
