@@ -341,9 +341,9 @@ export function TreeTopology({
     minWidth: '32px',
     padding: '0 8px',
     borderRadius: '8px',
-    border: '1px solid #CFD5CC',
-    background: '#FFFFFF',
-    color: '#1F2937',
+    border: '1px solid var(--card-border)',
+    background: 'var(--card-bg)',
+    color: 'var(--ink-strong)',
     fontSize: '0.74rem',
     fontWeight: 600,
     cursor: 'pointer',
@@ -356,7 +356,7 @@ export function TreeTopology({
           className="oa-mono"
           style={{
             fontSize: '0.74rem',
-            color: '#4B5563',
+            color: 'var(--quiet)',
             textAlign: 'center',
             padding: '0.4rem 0.8rem',
             borderRadius: '999px',
@@ -374,7 +374,7 @@ export function TreeTopology({
           position: 'relative',
           borderRadius: '14px',
           background: '#ECEFE9',
-          border: '1px solid #D4DAD1',
+          border: '1px solid var(--card-border)',
           overflow: 'hidden',
         }}
       >
@@ -387,10 +387,10 @@ export function TreeTopology({
             gap: '8px',
             padding: '10px 12px',
             borderBottom: '1px solid #D4DAD1',
-            background: '#F4F6F3',
+            background: 'var(--card-soft)',
           }}
         >
-          <span className="oa-mono" style={{ fontSize: '0.72rem', color: '#4B5563' }}>
+          <span className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--quiet)' }}>
             {isIt
               ? 'Clicca su un nodo radice per espandere o nascondere i suoi rami.'
               : 'Click any root node to expand or hide its branches.'}
@@ -466,23 +466,23 @@ export function TreeTopology({
             aria-label={isIt ? 'Albero del ragionamento' : 'Reasoning tree'}
           >
             {/* Dedicated left label gutter — guaranteed never covered by any card */}
-            <rect x="0" y="0" width={LEFT_GUTTER - 6} height={laidOut.H} fill="#E4E8E0" />
+            <rect x="0" y="0" width={LEFT_GUTTER - 6} height={laidOut.H} fill="var(--card-soft)" />
             <line
               x1={LEFT_GUTTER - 6}
               y1="0"
               x2={LEFT_GUTTER - 6}
               y2={laidOut.H}
-              stroke="#CFD5CC"
+              stroke="var(--card-border)"
               strokeWidth="1.5"
             />
-            <text x="16" y="64" fill="#4B5563" fontSize="10.5" fontFamily='-apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, sans-serif' fontWeight="700">
+            <text x="16" y="64" fill="var(--quiet)" fontSize="10.5" fontFamily='-apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, sans-serif' fontWeight="700">
               {isIt ? 'ORIGINE' : 'ORIGIN'}
             </text>
-            <text x="16" y="194" fill="#1D4B3B" fontSize="10.5" fontFamily='-apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, sans-serif' fontWeight="700">
+            <text x="16" y="194" fill="var(--accent-em)" fontSize="10.5" fontFamily='-apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, sans-serif' fontWeight="700">
               {isIt ? 'RADICI · T1' : 'ROOTS · T1'}
             </text>
             {laidOut.hasT2 && (
-              <text x="16" y="318" fill="#4B5563" fontSize="10.5" fontFamily='-apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, sans-serif' fontWeight="700">
+              <text x="16" y="318" fill="var(--quiet)" fontSize="10.5" fontFamily='-apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, sans-serif' fontWeight="700">
                 {isIt ? 'RAMI · T2' : 'BRANCHES · T2'}
               </text>
             )}
@@ -490,7 +490,7 @@ export function TreeTopology({
               <text
                 x="16"
                 y={laidOut.hasT2 ? 434 : 318}
-                fill="#4B5563"
+                fill="var(--quiet)"
                 fontSize="10.5"
                 fontFamily='-apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, sans-serif'
                 fontWeight="700"
@@ -567,7 +567,7 @@ export function TreeTopology({
                 stroke="#14372B"
                 strokeWidth="2"
               />
-              <text y="-4" textAnchor="middle" fill="#FFFFFF" fontSize="13.5" fontWeight="700" fontFamily='-apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, sans-serif'>
+              <text y="-4" textAnchor="middle" fill="var(--card-bg)" fontSize="13.5" fontWeight="700" fontFamily='-apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, sans-serif'>
                 {isIt ? 'Radice Epistemica' : 'Epistemic Root'}
               </text>
               <text y="14" textAnchor="middle" fill="#D1FAE5" fontSize="10.5" fontFamily='-apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, sans-serif'>
@@ -617,13 +617,13 @@ export function TreeTopology({
                   />
                   <rect x={-T1_W / 2 + 10} y={-22} width="24" height="24" rx="7" fill={isGraft ? '#B85D3B' : accent} />
                   <AxisSvgGlyph axis={n.r.category} x={-T1_W / 2 + 22} y={-10} size={14} color="#FFFFFF" />
-                  <text x={-T1_W / 2 + 40} y={-11} textAnchor="start" fill="#111827" fontSize="11.5" fontWeight="700" fontFamily='-apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, sans-serif'>
+                  <text x={-T1_W / 2 + 40} y={-11} textAnchor="start" fill="var(--ink-strong)" fontSize="11.5" fontWeight="700" fontFamily='-apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, sans-serif'>
                     {getAxisLabel(n.r.category)}
                   </text>
-                  <text x={-T1_W / 2 + 40} y={1} textAnchor="start" fill="#6B7280" fontSize="8.5" fontFamily='-apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, sans-serif'>
+                  <text x={-T1_W / 2 + 40} y={1} textAnchor="start" fill="var(--quiet)" fontSize="8.5" fontFamily='-apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, sans-serif'>
                     {trunc(getSubdomainLabel(n.r), 16)}
                   </text>
-                  <text x={-T1_W / 2 + 10} y={20} textAnchor="start" fill="#374151" fontSize="9" fontFamily='-apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, sans-serif'>
+                  <text x={-T1_W / 2 + 10} y={20} textAnchor="start" fill="var(--quiet)" fontSize="9" fontFamily='-apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, sans-serif'>
                     {trunc(getChoiceText(n.r), 19)}
                   </text>
                   {childCount > 0 && (
@@ -687,10 +687,10 @@ export function TreeTopology({
                   <text x={-T2_W / 2 + 36} y={-11} textAnchor="start" fill={isGraft ? '#9A3412' : '#111827'} fontSize="9.8" fontWeight="700" fontFamily='-apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, sans-serif'>
                     {trunc(getSubdomainLabel(n.r), 16)}
                   </text>
-                  <text x={-T2_W / 2 + 36} y={0} textAnchor="start" fill="#6B7280" fontSize="8" fontFamily='-apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, sans-serif'>
+                  <text x={-T2_W / 2 + 36} y={0} textAnchor="start" fill="var(--quiet)" fontSize="8" fontFamily='-apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, sans-serif'>
                     {getAxisLabel(n.r.category)} · T2
                   </text>
-                  <text x={-T2_W / 2 + 10} y={18} textAnchor="start" fill="#374151" fontSize="8.8" fontFamily='-apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, sans-serif'>
+                  <text x={-T2_W / 2 + 10} y={18} textAnchor="start" fill="var(--quiet)" fontSize="8.8" fontFamily='-apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, sans-serif'>
                     {trunc(getChoiceText(n.r), 20)}
                   </text>
                 </g>
@@ -728,10 +728,10 @@ export function TreeTopology({
                     strokeWidth={active ? 2.4 : 1.75}
                   />
                   <AxisSvgGlyph axis={n.r.category} x={-T3_W / 2 + 18} y={-8} size={13} color={accent} />
-                  <text x={-T3_W / 2 + 30} y={-4} textAnchor="start" fill="#111827" fontSize="9.2" fontWeight="700" fontFamily='-apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, sans-serif'>
+                  <text x={-T3_W / 2 + 30} y={-4} textAnchor="start" fill="var(--ink-strong)" fontSize="9.2" fontWeight="700" fontFamily='-apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, sans-serif'>
                     {trunc(getSubdomainLabel(n.r), 14)}
                   </text>
-                  <text x={-T3_W / 2 + 10} y={14} textAnchor="start" fill="#4B5563" fontSize="8.2" fontFamily='-apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, sans-serif'>
+                  <text x={-T3_W / 2 + 10} y={14} textAnchor="start" fill="var(--quiet)" fontSize="8.2" fontFamily='-apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, sans-serif'>
                     {trunc(getChoiceText(n.r), 19)}
                   </text>
                 </g>
@@ -786,7 +786,7 @@ export function TreeTopology({
           style={{
             padding: '1rem 1.15rem',
             borderRadius: '12px',
-            background: '#FFFFFF',
+            background: 'var(--card-bg)',
             border: selectedGraft ? '1.5px solid #B85D3B' : '1px solid #CFD5CC',
             display: 'flex',
             flexDirection: 'column',
@@ -794,7 +794,7 @@ export function TreeTopology({
           }}
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
-            <strong style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.95rem', color: '#111827' }}>
+            <strong style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.95rem', color: 'var(--ink-strong)' }}>
               <AxisIcon axis={selectedRecord.category} size={16} />
               {getAxisLabel(selectedRecord.category)} · {getSubdomainLabel(selectedRecord)} (T{selectedRecord.tier})
               {selectedGraft ? ` · ${t.revisedGraft}` : ''}
@@ -803,12 +803,12 @@ export function TreeTopology({
               type="button"
               onClick={() => setSelectedId(null)}
               className="oa-mono"
-              style={{ border: 'none', background: 'transparent', color: '#6B7280', fontSize: '0.74rem' }}
+              style={{ border: 'none', background: 'transparent', color: 'var(--quiet)', fontSize: '0.74rem' }}
             >
               {t.clear} ×
             </button>
           </div>
-          <div style={{ fontSize: '0.9rem', color: '#374151' }}>
+          <div style={{ fontSize: '0.9rem', color: 'var(--quiet)' }}>
             <strong>{t.chosenPremise}</strong> {getChoiceText(selectedRecord)}
           </div>
           {selectedGraft && (

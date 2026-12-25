@@ -679,8 +679,8 @@ export default function ResultsPage() {
         className="oa-card"
         style={{
           marginBottom: '2.5rem',
-          background: '#FFFFFF',
-          border: '1px solid rgba(23, 34, 29, 0.12)',
+          background: 'var(--card-bg)',
+          border: '1px solid var(--card-border)',
           borderRadius: '20px',
           padding: 'clamp(16px, 2.5vw, 22px)',
         }}
@@ -696,7 +696,7 @@ export default function ResultsPage() {
           }}
         >
           <div>
-            <h3 className="oa-serif" style={{ margin: 0, fontSize: '20px', color: '#17221D' }}>
+            <h3 className="oa-serif" style={{ margin: 0, fontSize: '20px', color: 'var(--ink-strong)' }}>
               {locale === 'it' ? 'Arricchisci i tuoi poster con altri test' : 'Add more tests to your exports'}
             </h3>
             <p className="oa-muted" style={{ margin: '2px 0 0', fontSize: '13.5px' }}>
@@ -705,7 +705,7 @@ export default function ResultsPage() {
                 : 'Every completed test stays saved locally and is automatically added to your posters, Carousel ZIP, and PDF.'}
             </p>
           </div>
-          <Link href="/tests" className="oa-btn oa-btn-secondary" style={{ padding: '7px 14px', fontSize: '12.5px', background: '#F4F6F3' }}>
+          <Link href="/tests" className="oa-btn oa-btn-secondary" style={{ padding: '7px 14px', fontSize: '12.5px', background: 'var(--card-soft)' }}>
             {locale === 'it' ? 'Apri Archivio →' : 'Open Archive →'}
           </Link>
         </div>
@@ -730,11 +730,11 @@ export default function ResultsPage() {
               >
                 <div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px', marginBottom: '4px' }}>
-                    <strong style={{ fontSize: '13.5px', color: '#17221D', lineHeight: 1.25 }}>
+                    <strong style={{ fontSize: '13.5px', color: 'var(--ink-strong)', lineHeight: 1.25 }}>
                       {locale === 'it' ? rec.title_it : rec.title_en}
                     </strong>
                   </div>
-                  <div style={{ fontSize: '12px', color: '#5A625C', lineHeight: 1.4 }}>
+                  <div style={{ fontSize: '12px', color: 'var(--quiet)', lineHeight: 1.4 }}>
                     {done
                       ? locale === 'it'
                         ? `Esito: ${done.topArchetype.title_it} (${Math.round(done.topArchetype.fitPct)}%)`
@@ -773,8 +773,8 @@ export default function ResultsPage() {
           className="oa-card"
           style={{
             marginBottom: '1.5rem',
-            background: '#FFFFFF',
-            border: '1px solid rgba(23, 34, 29, 0.12)',
+            background: 'var(--card-bg)',
+            border: '1px solid var(--card-border)',
           }}
         >
           <header
@@ -821,8 +821,8 @@ export default function ResultsPage() {
           <div
             className="oa-card"
             style={{
-              background: '#FFFFFF',
-              border: '1px solid rgba(23, 34, 29, 0.12)',
+              background: 'var(--card-bg)',
+              border: '1px solid var(--card-border)',
               display: 'flex',
               flexDirection: 'column',
               height: '100%',
@@ -843,7 +843,7 @@ export default function ResultsPage() {
                     style={{
                       padding: '0.85rem 1rem',
                       borderRadius: '12px',
-                      background: '#F6F8F5',
+                      background: 'var(--card-soft)',
                       borderLeft: '3px solid var(--accent-crimson)',
                     }}
                   >

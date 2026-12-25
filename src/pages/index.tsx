@@ -178,20 +178,18 @@ export default function HomePage() {
                     gap: '14px',
                     padding: '13px 16px',
                     borderRadius: '14px',
-                    background: '#FFFFFF',
-                    border: recommended ? '1.5px solid #1D4B3B' : '1px solid rgba(23, 34, 29, 0.14)',
+                    background: 'var(--card-bg)',
+                    border: recommended ? '1.5px solid var(--accent-em)' : '1px solid var(--card-border)',
                     textAlign: 'left',
-                    boxShadow: recommended
-                      ? '0 4px 14px rgba(29, 75, 59, 0.08)'
-                      : '0 1px 2px rgba(23, 34, 29, 0.03)',
-                    transition: 'transform 0.15s ease, border-color 0.15s ease',
+                    boxShadow: 'var(--shadow-card)',
+                    transition: 'transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease',
                   }}
                 >
                   <div style={{ minWidth: 0 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                       <span
                         className="oa-mono"
-                        style={{ fontSize: '10.5px', fontWeight: 700, color: '#1D4B3B', letterSpacing: '0.06em' }}
+                        style={{ fontSize: '10.5px', fontWeight: 700, color: 'var(--accent-em)', letterSpacing: '0.06em' }}
                       >
                         {cfg.label.toUpperCase()}
                       </span>
@@ -202,8 +200,8 @@ export default function HomePage() {
                             fontWeight: 700,
                             padding: '2px 7px',
                             borderRadius: '999px',
-                            background: '#1D4B3B',
-                            color: '#FFFFFF',
+                            background: 'var(--accent-em)',
+                            color: '#0E1512',
                             letterSpacing: '0.04em',
                           }}
                         >
@@ -211,9 +209,9 @@ export default function HomePage() {
                         </span>
                       )}
                     </div>
-                    <div style={{ fontSize: '21px', fontWeight: 800, color: '#17221D', lineHeight: 1.2 }}>
+                    <div style={{ fontSize: '21px', fontWeight: 800, color: 'var(--ink-strong)', lineHeight: 1.2 }}>
                       {cfg.targetNodes}{' '}
-                      <span style={{ fontSize: '13.5px', fontWeight: 500, color: '#5A625C' }}>
+                      <span style={{ fontSize: '13.5px', fontWeight: 500, color: 'var(--quiet)' }}>
                         {t.depthSection.nodes}
                       </span>
                     </div>
@@ -228,7 +226,7 @@ export default function HomePage() {
                           gap: '4px',
                           fontSize: '12px',
                           fontWeight: 600,
-                          color: '#4B5563',
+                          color: 'var(--quiet)',
                         }}
                       >
                         <Clock size={12} aria-hidden="true" />
@@ -245,7 +243,7 @@ export default function HomePage() {
                               width: '6px',
                               height: '6px',
                               borderRadius: '999px',
-                              background: d <= dots ? '#1D4B3B' : 'rgba(29, 75, 59, 0.2)',
+                              background: d <= dots ? 'var(--accent-em)' : 'var(--hair-strong)',
                             }}
                           />
                         ))}
@@ -257,8 +255,8 @@ export default function HomePage() {
                         width: '32px',
                         height: '32px',
                         borderRadius: '9px',
-                        background: '#1D4B3B',
-                        color: '#FFFFFF',
+                        background: 'var(--btn-primary-bg)',
+                        color: 'var(--btn-primary-fg)',
                         display: 'inline-flex',
                         alignItems: 'center',
                         justifyContent: 'center',
@@ -280,7 +278,7 @@ export default function HomePage() {
               gap: '5px',
               fontSize: '13.5px',
               fontWeight: 600,
-              color: '#1D4B3B',
+              color: 'var(--accent-em)',
             }}
           >
             {isIt ? 'Esplora i 18 test nell’Archivio →' : 'Browse all 18 tests in the Archive →'}
@@ -291,10 +289,10 @@ export default function HomePage() {
         <div
           className="oa-card"
           style={{
-            background: 'rgba(255, 255, 255, 0.56)',
-            border: '1px solid rgba(23, 34, 29, 0.12)',
-            borderRadius: '24px',
-            padding: '18px 20px 18px',
+            background: 'var(--card-bg)',
+            border: '1px solid var(--card-border)',
+            borderRadius: '22px',
+            padding: '18px 20px',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
@@ -302,13 +300,13 @@ export default function HomePage() {
           }}
         >
           <div style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
-            <span style={{ fontSize: '12px', fontWeight: 600, color: 'var(--quiet)' }}>
+            <span style={{ fontSize: '12.5px', fontWeight: 600, color: 'var(--quiet)' }}>
               {isIt ? 'Anteprima' : 'Preview'} · {isIt ? activeSample.label_it : activeSample.label_en}
             </span>
             <Link
               href="/results?demo=1"
               className="oa-btn oa-btn-primary"
-              style={{ padding: '7px 14px', fontSize: '12.5px', background: '#1D4B3B', borderColor: '#1D4B3B' }}
+              style={{ padding: '7px 14px', fontSize: '12.5px' }}
             >
               {isIt ? 'Vedi risultato →' : 'View sample →'}
             </Link>
@@ -346,8 +344,8 @@ export default function HomePage() {
                     borderRadius: '999px',
                     height: '24px',
                     padding: active ? '0 11px' : '0 7px',
-                    background: active ? '#1D4B3B' : 'rgba(29, 75, 59, 0.16)',
-                    color: active ? '#FFFFFF' : 'var(--ink)',
+                    background: active ? 'var(--btn-primary-bg)' : 'var(--card-soft)',
+                    color: active ? 'var(--btn-primary-fg)' : 'var(--ink)',
                     fontSize: '11px',
                     fontWeight: 600,
                     display: 'inline-flex',
@@ -405,12 +403,10 @@ export default function HomePage() {
             return (
               <div
                 key={axis.id}
-                className="oa-card-hover"
+                className="oa-card oa-card-hover"
                 style={{
                   padding: '20px',
-                  borderRadius: '16px',
-                  background: '#FFFFFF',
-                  border: '1px solid rgba(23, 34, 29, 0.12)',
+                  borderRadius: 'var(--r-card)',
                   minWidth: 0,
                 }}
               >
@@ -429,14 +425,14 @@ export default function HomePage() {
                   >
                     <AxisIcon axis={axis.name} size={16} color="#FFFFFF" strokeWidth={2.1} />
                   </span>
-                  <span className="oa-mono" style={{ fontSize: '11.5px', fontWeight: 700, color: '#5A625C' }}>
+                  <span className="oa-mono" style={{ fontSize: '11.5px', fontWeight: 700, color: 'var(--quiet)' }}>
                     {String(idx + 1).padStart(2, '0')}
                   </span>
-                  <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 700, color: '#17221D' }}>
+                  <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 700, color: 'var(--ink-strong)' }}>
                     {it ? it.name : axis.name}
                   </h3>
                 </div>
-                <div style={{ fontSize: '12.8px', fontWeight: 600, color: '#1D4B3B', marginBottom: '6px' }}>
+                <div style={{ fontSize: '12.8px', fontWeight: 600, color: 'var(--accent-em)', marginBottom: '6px' }}>
                   {it ? it.negative_pole : axis.negative_pole} ↔ {it ? it.positive_pole : axis.positive_pole}
                 </div>
                 <p className="oa-muted" style={{ margin: 0, fontSize: '13.8px', lineHeight: 1.5 }}>
@@ -447,11 +443,11 @@ export default function HomePage() {
           })}
         </div>
 
-        {/* 12 Analytical Sub-Axes (4×3 Pure White Grid) */}
+        {/* 12 Analytical Sub-Axes (4×3 Unified Grid) */}
         <div style={{ marginBottom: '12px' }}>
           <span
             className="oa-mono"
-            style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', color: '#1D4B3B' }}
+            style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', color: 'var(--accent-em)' }}
           >
             {isIt ? '12 sotto-assi analitici' : '12 analytical sub-axes'}
           </span>
@@ -460,11 +456,10 @@ export default function HomePage() {
           {SUB_AXES.map((sa, idx) => (
             <div
               key={sa.id}
+              className="oa-card"
               style={{
                 padding: '15px 16px',
                 borderRadius: '14px',
-                background: '#FFFFFF',
-                border: '1px solid rgba(23, 34, 29, 0.12)',
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '6px',
@@ -472,14 +467,14 @@ export default function HomePage() {
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
-                <span className="oa-mono" style={{ fontSize: '11px', fontWeight: 700, color: '#5A625C' }}>
+                <span className="oa-mono" style={{ fontSize: '11px', fontWeight: 700, color: 'var(--quiet)' }}>
                   {String(idx + 1).padStart(2, '0')}
                 </span>
                 <span
                   style={{
                     fontSize: '10px',
                     fontWeight: 600,
-                    color: '#5A625C',
+                    color: 'var(--quiet)',
                     textTransform: 'uppercase',
                     letterSpacing: '0.04em',
                   }}
@@ -498,11 +493,11 @@ export default function HomePage() {
                   }}
                   aria-hidden="true"
                 />
-                <strong style={{ fontSize: '14px', color: '#17221D', lineHeight: 1.25 }}>
+                <strong style={{ fontSize: '14px', color: 'var(--ink-strong)', lineHeight: 1.25 }}>
                   {isIt ? sa.name_it : sa.name_en}
                 </strong>
               </div>
-              <span style={{ fontSize: '12px', color: '#5A625C', lineHeight: 1.4 }}>
+              <span style={{ fontSize: '12px', color: 'var(--quiet)', lineHeight: 1.4 }}>
                 {isIt ? sa.neg_pole_it : sa.neg_pole_en} ↔ {isIt ? sa.pos_pole_it : sa.pos_pole_en}
               </span>
             </div>
@@ -535,10 +530,8 @@ export default function HomePage() {
           </div>
 
           <div
+            className="oa-card"
             style={{
-              background: '#FFFFFF',
-              border: '1px solid rgba(23, 34, 29, 0.12)',
-              borderRadius: '18px',
               padding: '4px 22px',
             }}
           >
@@ -548,9 +541,9 @@ export default function HomePage() {
                 className="oa-faq-item"
                 style={idx === 0 ? { borderTop: 'none' } : undefined}
               >
-                <summary>
+                <summary style={{ color: 'var(--ink-strong)' }}>
                   <span>{item.q}</span>
-                  <span className="oa-mono" style={{ color: '#1D4B3B', fontWeight: 700 }}>+</span>
+                  <span className="oa-mono" style={{ color: 'var(--accent-em)', fontWeight: 700 }}>+</span>
                 </summary>
                 <p className="oa-muted" style={{ margin: '10px 0 0', fontSize: '14.5px', lineHeight: 1.55 }}>
                   {item.a}

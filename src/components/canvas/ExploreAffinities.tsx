@@ -162,8 +162,8 @@ export function ExploreAffinities({
         display: 'flex',
         flexDirection: 'column',
         gap: '1.15rem',
-        background: '#FFFFFF',
-        border: '1px solid rgba(23, 34, 29, 0.12)',
+        background: 'var(--card-bg)',
+        border: '1px solid var(--card-border)',
       }}
     >
       <div
@@ -219,7 +219,7 @@ export function ExploreAffinities({
               style={{
                 padding: '0.85rem',
                 borderRadius: '14px',
-                background: '#F6F8F5',
+                background: 'var(--card-soft)',
                 border: idx === 0 ? '1.5px solid #1D4B3B' : '1px solid rgba(23, 34, 29, 0.1)',
                 display: 'flex',
                 gap: '0.9rem',
@@ -270,7 +270,7 @@ export function ExploreAffinities({
               style={{
                 padding: '0.95rem 1.05rem',
                 borderRadius: '14px',
-                background: '#F6F8F5',
+                background: 'var(--card-soft)',
                 border: idx === 0 ? '1.5px solid #1D4B3B' : '1px solid rgba(23, 34, 29, 0.1)',
               }}
             >
@@ -338,7 +338,7 @@ export function ExploreAffinities({
                 style={{
                   padding: '0.95rem 1.05rem',
                   borderRadius: '14px',
-                  background: '#F6F8F5',
+                  background: 'var(--card-soft)',
                   border: idx === 0 ? '1.5px solid #1D4B3B' : '1px solid rgba(23, 34, 29, 0.1)',
                 }}
               >

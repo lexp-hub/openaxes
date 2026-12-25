@@ -255,9 +255,9 @@ export function CardStackShowcase() {
             width: '42px',
             height: '42px',
             borderRadius: '999px',
-            border: '1px solid #CFD5CC',
-            background: '#FFFFFF',
-            color: '#111827',
+            border: '1px solid var(--card-border)',
+            background: 'var(--card-bg)',
+            color: 'var(--ink-strong)',
             display: 'inline-flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -315,8 +315,8 @@ export function CardStackShowcase() {
                         : 'transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease',
                     opacity,
                     borderRadius: '18px',
-                    background: '#FFFFFF',
-                    border: isFront ? `2px solid ${card.accent}` : '1px solid #CFD5CC',
+                    background: 'var(--card-bg)',
+                    border: isFront ? `2px solid ${card.accent}` : '1px solid var(--card-border)',
                     padding: '16px 18px',
                     display: 'flex',
                     flexDirection: 'column',
@@ -349,13 +349,13 @@ export function CardStackShowcase() {
                         <div className="oa-mono" style={{ fontSize: '10px', fontWeight: 700, color: card.accent, letterSpacing: '0.05em' }}>
                           {(isIt ? card.tag_it : card.tag_en).toUpperCase()}
                         </div>
-                        <h3 style={{ margin: '1px 0 0', fontFamily: 'var(--sans)', fontWeight: 600, fontSize: '18.5px', lineHeight: 1.15, letterSpacing: '-0.02em', color: '#111827' }}>
+                        <h3 style={{ margin: '1px 0 0', fontFamily: 'var(--sans)', fontWeight: 600, fontSize: '18.5px', lineHeight: 1.15, letterSpacing: '-0.02em', color: 'var(--ink-strong)' }}>
                           {isIt ? card.title_it : card.title_en}
                         </h3>
                       </div>
                     </div>
 
-                    <span className="oa-mono" style={{ fontSize: '10.5px', color: '#6B7280', flexShrink: 0, paddingTop: '2px' }}>
+                    <span className="oa-mono" style={{ fontSize: '10.5px', color: 'var(--quiet)', flexShrink: 0, paddingTop: '2px' }}>
                       {cardIdx + 1}/{total}
                     </span>
                   </div>
@@ -364,7 +364,7 @@ export function CardStackShowcase() {
                     style={{
                       margin: 0,
                       fontSize: '13.8px',
-                      color: '#374151',
+                      color: 'var(--quiet)',
                       lineHeight: 1.45,
                       display: '-webkit-box',
                       WebkitLineClamp: 3,
@@ -400,9 +400,9 @@ export function CardStackShowcase() {
                           style={{
                             padding: '8px 6px',
                             borderRadius: '12px',
-                            border: mIdx === 1 ? `1.5px solid ${card.accent}` : '1px solid #D4DAD1',
-                            background: mIdx === 1 ? card.accent : '#F6F7F5',
-                            color: mIdx === 1 ? '#FFFFFF' : '#111827',
+                            border: mIdx === 1 ? `1.5px solid ${card.accent}` : '1px solid var(--card-border)',
+                            background: mIdx === 1 ? card.accent : 'var(--card-soft)',
+                            color: mIdx === 1 ? '#FFFFFF' : 'var(--ink-strong)',
                             cursor: 'pointer',
                             display: 'flex',
                             flexDirection: 'column',
@@ -434,9 +434,9 @@ export function CardStackShowcase() {
             width: '42px',
             height: '42px',
             borderRadius: '999px',
-            border: '1px solid #CFD5CC',
-            background: '#FFFFFF',
-            color: '#111827',
+            border: '1px solid var(--card-border)',
+            background: 'var(--card-bg)',
+            color: 'var(--ink-strong)',
             display: 'inline-flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -463,7 +463,7 @@ export function CardStackShowcase() {
               border: 'none',
               padding: 0,
               cursor: 'pointer',
-              background: i === activeIndex ? '#1D4B3B' : '#858E83',
+              background: i === activeIndex ? 'var(--accent-em)' : 'var(--hair-strong)',
               transition: 'width 0.2s ease, background 0.2s ease',
             }}
           />

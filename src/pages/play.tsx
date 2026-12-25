@@ -113,7 +113,7 @@ export default function PlayCatalogTestPage() {
   if (!router.isReady) {
     return (
       <Shell>
-        <div className="oa-card" style={{ background: '#FFFFFF', textAlign: 'center', padding: '2rem' }}>
+        <div className="oa-card" style={{ background: 'var(--card-bg)', textAlign: 'center', padding: '2rem' }}>
           {isIt ? 'Caricamento test…' : 'Loading test…'}
         </div>
       </Shell>
@@ -123,7 +123,7 @@ export default function PlayCatalogTestPage() {
   if (!test) {
     return (
       <Shell>
-        <div className="oa-card" style={{ background: '#FFFFFF', maxWidth: '600px', margin: '2rem auto', textAlign: 'center' }}>
+        <div className="oa-card" style={{ background: 'var(--card-bg)', maxWidth: '600px', margin: '2rem auto', textAlign: 'center' }}>
           <h1 className="oa-serif" style={{ marginTop: 0 }}>
             {isIt ? 'Test non trovato' : 'Test not found'}
           </h1>
@@ -510,7 +510,7 @@ export default function PlayCatalogTestPage() {
               key={currentQuestion.id}
               className={`oa-card oa-deck-front${isDeferring ? ' oa-card-deferring' : ''}`}
               style={{
-                background: '#FFFFFF',
+                background: 'var(--card-bg)',
                 border: isCurrentDeferred ? '1.5px solid #D97706' : '1px solid var(--hair-strong)',
                 boxShadow: '0 10px 28px rgba(23, 34, 29, 0.06)',
                 display: 'flex',
@@ -535,7 +535,7 @@ export default function PlayCatalogTestPage() {
                 </div>
 
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '0.74rem', color: '#6B7280' }}>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '0.74rem', color: 'var(--quiet)' }}>
                     <Clock size={12} aria-hidden="true" />
                     {deckQueue.length <= 3 ? '< 1 min' : `~${estMinutes} min`}
                   </span>
@@ -556,7 +556,7 @@ export default function PlayCatalogTestPage() {
                   margin: 0,
                   fontSize: largeText ? 'clamp(24px, 3.2vw, 31px)' : 'clamp(21px, 2.8vw, 27px)',
                   lineHeight: 1.25,
-                  color: '#111827',
+                  color: 'var(--ink-strong)',
                 }}
               >
                 <GlossaryText
@@ -566,7 +566,7 @@ export default function PlayCatalogTestPage() {
                 />
               </h2>
 
-              <p style={{ margin: 0, fontSize: largeText ? '1rem' : '0.92rem', color: '#4B5563', lineHeight: 1.48 }}>
+              <p style={{ margin: 0, fontSize: largeText ? '1rem' : '0.92rem', color: 'var(--quiet)', lineHeight: 1.48 }}>
                 <GlossaryText
                   text={isIt ? currentQuestion.context_it : currentQuestion.context_en}
                   locale={locale}
@@ -590,7 +590,7 @@ export default function PlayCatalogTestPage() {
                       borderRadius: '12px',
                       background: answers[currentQuestion.id] === ch.id ? '#ECFDF5' : '#F6F7F5',
                       border: answers[currentQuestion.id] === ch.id ? `2px solid ${test.accent}` : '1.5px solid #CFD5CC',
-                      color: '#111827',
+                      color: 'var(--ink-strong)',
                       display: 'flex',
                       flexDirection: 'column',
                       gap: '3px',
@@ -603,7 +603,7 @@ export default function PlayCatalogTestPage() {
                         onSelectTerm={setActiveTerm}
                       />
                     </strong>
-                    <span style={{ fontSize: largeText ? '0.96rem' : '0.86rem', color: '#4B5563', lineHeight: 1.45 }}>
+                    <span style={{ fontSize: largeText ? '0.96rem' : '0.86rem', color: 'var(--quiet)', lineHeight: 1.45 }}>
                       <GlossaryText
                         text={isIt ? ch.reasoning_it : ch.reasoning_en}
                         locale={locale}
@@ -622,7 +622,7 @@ export default function PlayCatalogTestPage() {
                   alignItems: 'center',
                   gap: '8px',
                   paddingTop: '0.55rem',
-                  borderTop: '1px solid #E5E7EB',
+                  borderTop: '1px solid var(--hair)',
                 }}
               >
                 {deckQueue.length > 1 ? (
@@ -646,12 +646,12 @@ export default function PlayCatalogTestPage() {
                     {isIt ? 'Rimanda in fondo' : 'Send to back'}
                   </button>
                 ) : (
-                  <span style={{ fontSize: '0.76rem', color: '#6B7280' }}>
+                  <span style={{ fontSize: '0.76rem', color: 'var(--quiet)' }}>
                     {isIt ? 'Ultima carta rimasta' : 'Last remaining card'}
                   </span>
                 )}
 
-                <span className="oa-hide-mobile" style={{ fontSize: '0.74rem', color: '#6B7280' }}>
+                <span className="oa-hide-mobile" style={{ fontSize: '0.74rem', color: 'var(--quiet)' }}>
                   {isIt ? 'Tocca le parole sottolineate per il significato' : 'Tap underlined terms for plain meanings'}
                 </span>
               </div>
@@ -691,7 +691,7 @@ export default function PlayCatalogTestPage() {
                   <div style={{ fontSize: '0.78rem', color: test.accent, fontWeight: 700 }}>
                     {isIt ? 'Cosa ti guida di più' : 'What drives your profile'}
                   </div>
-                  <p style={{ margin: '8px 0 0', fontSize: '0.92rem', color: '#1F2937', lineHeight: 1.5 }}>
+                  <p style={{ margin: '8px 0 0', fontSize: '0.92rem', color: 'var(--ink-strong)', lineHeight: 1.5 }}>
                     {isIt ? (
                       <>
                         I tuoi pilastri più chiari sono{' '}
@@ -736,7 +736,7 @@ export default function PlayCatalogTestPage() {
                   <div style={{ fontSize: '0.78rem', color: '#B45309', fontWeight: 700 }}>
                     {isIt ? 'Dove resti più aperto' : 'Where you stay flexible'}
                   </div>
-                  <p style={{ margin: '8px 0 0', fontSize: '0.92rem', color: '#1F2937', lineHeight: 1.5 }}>
+                  <p style={{ margin: '8px 0 0', fontSize: '0.92rem', color: 'var(--ink-strong)', lineHeight: 1.5 }}>
                     {isIt ? (
                       <>
                         Su <strong>{mostBalancedAxis.axis.name_it}</strong> mostri la posizione più aperta tra{' '}
@@ -755,7 +755,7 @@ export default function PlayCatalogTestPage() {
 
             {/* Plain-Language Axis Breakdown */}
             <section className="oa-card" style={{ background: 'rgba(255, 255, 255, 0.78)', border: '1px solid var(--hair-strong)', display: 'flex', flexDirection: 'column', gap: '18px' }}>
-              <h3 style={{ margin: 0, fontSize: '1.1rem', color: '#111827' }}>
+              <h3 style={{ margin: 0, fontSize: '1.1rem', color: 'var(--ink-strong)' }}>
                 {isIt ? 'I Tuoi Assi Spiegati in Breve' : 'Your Axes in Plain Language'}
               </h3>
               {result.axisScores.map((s) => {
@@ -767,7 +767,7 @@ export default function PlayCatalogTestPage() {
                 return (
                   <div key={s.axis.id}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', fontSize: '0.92rem', marginBottom: '5px', gap: '8px' }}>
-                      <strong style={{ color: '#111827' }}>{isIt ? s.axis.name_it : s.axis.name_en}</strong>
+                      <strong style={{ color: 'var(--ink-strong)' }}>{isIt ? s.axis.name_it : s.axis.name_en}</strong>
                       <span className="oa-mono" style={{ fontWeight: 700, color: s.axis.color }}>
                         {domPct}% {domLabel}
                       </span>
@@ -785,11 +785,11 @@ export default function PlayCatalogTestPage() {
                       />
                       <div style={{ position: 'absolute', left: '50%', top: 0, bottom: 0, width: '2px', background: '#111827' }} />
                     </div>
-                    <div className="oa-mono" style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.7rem', color: '#6B7280', marginTop: '4px' }}>
+                    <div className="oa-mono" style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.7rem', color: 'var(--quiet)', marginTop: '4px' }}>
                       <span>{isIt ? s.axis.neg_it : s.axis.neg_en}</span>
                       <span>{isIt ? s.axis.pos_it : s.axis.pos_en}</span>
                     </div>
-                    <p style={{ margin: '5px 0 0', fontSize: '0.84rem', color: '#4B5563', lineHeight: 1.45 }}>
+                    <p style={{ margin: '5px 0 0', fontSize: '0.84rem', color: 'var(--quiet)', lineHeight: 1.45 }}>
                       {getAxisPlainInsight(s, locale)}
                     </p>
                   </div>
@@ -799,7 +799,7 @@ export default function PlayCatalogTestPage() {
 
             {/* Full Archetype Ranking */}
             <section className="oa-card" style={{ background: 'rgba(255, 255, 255, 0.78)', border: '1px solid var(--hair-strong)', display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              <h3 style={{ margin: 0, fontSize: '1.1rem', color: '#111827' }}>
+              <h3 style={{ margin: 0, fontSize: '1.1rem', color: 'var(--ink-strong)' }}>
                 {isIt ? 'Classifica Completa dei Profili' : 'Full Archetype Spectrum'}
               </h3>
               {result.rankedArchetypes.map((m, idx) => {
@@ -819,7 +819,7 @@ export default function PlayCatalogTestPage() {
                     }}
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '8px' }}>
-                      <strong style={{ fontSize: '0.94rem', color: '#111827' }}>
+                      <strong style={{ fontSize: '0.94rem', color: 'var(--ink-strong)' }}>
                         #{idx + 1} · {isIt ? m.archetype.title_it : m.archetype.title_en}
                       </strong>
                       <span className="oa-mono" style={{ fontWeight: 700, color: isWinner ? test.accent : '#374151' }}>
@@ -829,7 +829,7 @@ export default function PlayCatalogTestPage() {
                     <div style={{ height: '6px', borderRadius: '999px', background: '#E5E7EB', overflow: 'hidden' }}>
                       <div style={{ width: `${pct}%`, height: '100%', background: isWinner ? test.accent : '#6B7280' }} />
                     </div>
-                    <span style={{ fontSize: '0.82rem', color: '#4B5563', lineHeight: 1.4 }}>
+                    <span style={{ fontSize: '0.82rem', color: 'var(--quiet)', lineHeight: 1.4 }}>
                       {isIt ? m.archetype.summary_it : m.archetype.summary_en}
                     </span>
                   </div>
@@ -839,7 +839,7 @@ export default function PlayCatalogTestPage() {
 
             {/* Related Thinkers */}
             <section className="oa-card" style={{ background: 'rgba(255, 255, 255, 0.78)', border: '1px solid var(--hair-strong)' }}>
-              <h3 style={{ margin: '0 0 12px', fontSize: '1.05rem', color: '#111827' }}>
+              <h3 style={{ margin: '0 0 12px', fontSize: '1.05rem', color: 'var(--ink-strong)' }}>
                 {isIt ? 'Autori da approfondire su questo tema' : 'Thinkers to explore on this topic'}
               </h3>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 210px), 1fr))', gap: '10px' }}>
@@ -852,8 +852,8 @@ export default function PlayCatalogTestPage() {
                       gap: '10px',
                       padding: '10px',
                       borderRadius: '12px',
-                      background: '#F6F7F5',
-                      border: '1px solid #E5E7EB',
+                      background: 'var(--card-soft)',
+                      border: '1px solid var(--card-border)',
                     }}
                   >
                     <img
@@ -862,10 +862,10 @@ export default function PlayCatalogTestPage() {
                       style={{ width: '42px', height: '42px', borderRadius: '50%', objectFit: 'cover', flexShrink: 0, background: '#E5E7EB' }}
                     />
                     <div style={{ minWidth: 0 }}>
-                      <div style={{ fontWeight: 700, fontSize: '0.88rem', color: '#111827', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                      <div style={{ fontWeight: 700, fontSize: '0.88rem', color: 'var(--ink-strong)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                         {th.thinker_name}
                       </div>
-                      <div style={{ fontSize: '0.76rem', color: '#4B5563', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                      <div style={{ fontSize: '0.76rem', color: 'var(--quiet)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                         {th.label}
                       </div>
                     </div>
@@ -876,7 +876,7 @@ export default function PlayCatalogTestPage() {
 
             {/* Next Recommended Tests */}
             <section className="oa-card" style={{ background: 'rgba(255, 255, 255, 0.78)', border: '1px solid var(--hair-strong)' }}>
-              <h3 style={{ margin: '0 0 10px', fontSize: '1.02rem', color: '#111827' }}>
+              <h3 style={{ margin: '0 0 10px', fontSize: '1.02rem', color: 'var(--ink-strong)' }}>
                 {isIt ? 'Prossimi test consigliati' : 'Suggested next tests'}
               </h3>
               <div className="oa-grid-2" style={{ gap: '10px' }}>
@@ -889,14 +889,14 @@ export default function PlayCatalogTestPage() {
                       display: 'block',
                       padding: '12px 14px',
                       borderRadius: '12px',
-                      background: '#F6F7F5',
-                      border: '1px solid #D4DAD1',
+                      background: 'var(--card-soft)',
+                      border: '1px solid var(--card-border)',
                     }}
                   >
-                    <strong style={{ display: 'block', fontSize: '0.92rem', color: '#111827' }}>
+                    <strong style={{ display: 'block', fontSize: '0.92rem', color: 'var(--ink-strong)' }}>
                       {isIt ? rt.title_it : rt.title_en}
                     </strong>
-                    <span style={{ fontSize: '0.8rem', color: '#4B5563' }}>
+                    <span style={{ fontSize: '0.8rem', color: 'var(--quiet)' }}>
                       {isIt ? rt.subtitle_it : rt.subtitle_en}
                     </span>
                   </Link>

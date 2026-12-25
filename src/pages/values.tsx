@@ -187,7 +187,7 @@ export default function ValuesTreePage() {
               display: 'flex',
               flexDirection: 'column',
               gap: '1.1rem',
-              background: '#FFFFFF',
+              background: 'var(--card-bg)',
               border: '1px solid var(--hair-strong)',
               boxShadow: '0 10px 28px rgba(23, 34, 29, 0.06)',
             }}

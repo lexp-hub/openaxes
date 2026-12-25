@@ -186,9 +186,9 @@ export default function AtlasPage() {
                 style={{
                   padding: '8px 14px',
                   fontSize: '13px',
-                  background: active ? '#1D4B3B' : 'rgba(255, 255, 255, 0.72)',
-                  color: active ? '#FFFFFF' : '#1F2937',
-                  borderColor: active ? '#1D4B3B' : 'var(--hair-strong)',
+                  background: active ? '#1D4B3B' : 'var(--card-bg)',
+                  color: active ? '#FFFFFF' : 'var(--ink-strong)',
+                  borderColor: active ? '#1D4B3B' : 'var(--card-border)',
                 }}
               >
                 {item.label} <span className="oa-mono" style={{ opacity: 0.72, fontSize: '11px' }}>{item.count}</span>
@@ -233,9 +233,9 @@ export default function AtlasPage() {
                   style={{
                     cursor: 'pointer',
                     fontWeight: sortMode === modeKey ? 700 : 500,
-                    background: sortMode === modeKey ? '#1D4B3B' : 'rgba(255, 255, 255, 0.65)',
-                    color: sortMode === modeKey ? '#FFFFFF' : '#374151',
-                    borderColor: sortMode === modeKey ? '#1D4B3B' : 'var(--hair-strong)',
+                    background: sortMode === modeKey ? '#1D4B3B' : 'var(--card-soft)',
+                    color: sortMode === modeKey ? '#FFFFFF' : 'var(--ink)',
+                    borderColor: sortMode === modeKey ? '#1D4B3B' : 'var(--card-border)',
                   }}
                 >
                   {lbl}

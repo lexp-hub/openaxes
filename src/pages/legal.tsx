@@ -64,7 +64,7 @@ export default function LegalPage() {
           <h2 className="oa-serif" style={{ margin: '4px 0 10px', fontSize: '24px' }}>
             {isIt ? 'Nessuna raccolta dati, nessuna profilazione' : 'Zero data collection, zero profiling'}
           </h2>
-          <ul style={{ margin: 0, paddingLeft: '1.2rem', display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '14.5px', lineHeight: 1.55, color: '#374151' }}>
+          <ul style={{ margin: 0, paddingLeft: '1.2rem', display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '14.5px', lineHeight: 1.55, color: 'var(--quiet)' }}>
             {isIt ? (
               <>
                 <li><strong>Elaborazione nel browser:</strong> tutte le risposte, i calcoli vettoriali, gli innesti di revisione, i poster PNG, i file JSON/Markdown e il report PDF vengono elaborati esclusivamente dalla CPU/GPU e dalla memoria del tuo browser.</li>
@@ -95,12 +95,12 @@ export default function LegalPage() {
           <h2 className="oa-serif" style={{ margin: '4px 0 10px', fontSize: '24px' }}>
             {isIt ? 'Cosa resta sul tuo dispositivo' : 'What stays on your device'}
           </h2>
-          <p style={{ margin: '0 0 12px', fontSize: '14.5px', lineHeight: 1.55, color: '#374151' }}>
+          <p style={{ margin: '0 0 12px', fontSize: '14.5px', lineHeight: 1.55, color: 'var(--quiet)' }}>
             {isIt
               ? 'Per offrirti il salvataggio automatico (pausa/riprendi) e includere i sub-test completati nel report PDF, il sito usa esclusivamente la memoria locale del tuo browser (localStorage). Questi dati restano fisicamente sul tuo dispositivo e non vengono mai trasmessi in rete.'
               : 'To support automatic pause/resume checkpoints and include completed Archive sub-tests in your PDF report, the site uses only your browser’s localStorage. These entries remain strictly on your device and are never transmitted over the network.'}
           </p>
-          <ul style={{ margin: '0 0 16px', paddingLeft: '1.2rem', display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '13.5px', color: '#4B5563' }}>
+          <ul style={{ margin: '0 0 16px', paddingLeft: '1.2rem', display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '13.5px', color: 'var(--quiet)' }}>
             <li><code>openaxes_checkpoint_v1</code> — {isIt ? 'stato e risposte del test principale in corso o completato.' : 'current or completed main diagnostic checkpoint.'}</li>
             <li><code>openaxes_archive_results_v1</code> — {isIt ? 'ultimi risultati dei test dell’Archivio (max 20) per il report PDF.' : 'latest Archive sub-test results (max 20) for PDF export.'}</li>
           </ul>
@@ -135,7 +135,7 @@ export default function LegalPage() {
           <h2 className="oa-serif" style={{ margin: '4px 0 10px', fontSize: '24px' }}>
             {isIt ? 'Uso educativo, gratuito e senza garanzie' : 'Free educational tool, provided “as is”'}
           </h2>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '14.5px', lineHeight: 1.55, color: '#374151' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '14.5px', lineHeight: 1.55, color: 'var(--quiet)' }}>
             <p style={{ margin: 0 }}>
               {isIt
                 ? 'OpenAxes è uno strumento gratuito, educativo e di auto-riflessione filosofico-politica. Viene fornito “così com’è” (“as is”), senza garanzie esplicite o implicite di idoneità a fini specifici.'
@@ -166,7 +166,7 @@ export default function LegalPage() {
           <h2 className="oa-serif" style={{ margin: '4px 0 10px', fontSize: '24px' }}>
             {isIt ? 'Codice verificabile pubblicamente' : 'Publicly auditable source code'}
           </h2>
-          <p style={{ margin: '0 0 10px', fontSize: '14.5px', lineHeight: 1.55, color: '#374151' }}>
+          <p style={{ margin: '0 0 10px', fontSize: '14.5px', lineHeight: 1.55, color: 'var(--quiet)' }}>
             {isIt
               ? 'Il codice sorgente, i dataset dei 64 pensatori, i 39 sistemi storici/moderni, il motore matematico e il benchmark di accuratezza sono open source e consultabili liberamente su GitHub sotto licenza MIT. I ritratti storici provengono da archivi di pubblico dominio o licenze aperte (Wikimedia Commons).'
               : 'The source code, datasets of 64 thinkers and 39 modern/historical systems, scoring engine, and automated accuracy benchmark are open source and publicly auditable on GitHub under the MIT license. Historical portraits originate from public-domain or open-licensed archives (Wikimedia Commons).'}
@@ -193,7 +193,7 @@ export default function LegalPage() {
           <h2 className="oa-serif" style={{ margin: '4px 0 10px', fontSize: '24px' }}>
             {isIt ? 'Distribuzione tramite GitHub Pages' : 'Served via GitHub Pages'}
           </h2>
-          <p style={{ margin: 0, fontSize: '14.5px', lineHeight: 1.55, color: '#374151' }}>
+          <p style={{ margin: 0, fontSize: '14.5px', lineHeight: 1.55, color: 'var(--quiet)' }}>
             {isIt
               ? 'I file statici (HTML, CSS, JS e immagini) vengono distribuiti tramite GitHub Pages. Come per qualsiasi infrastruttura web, il provider di hosting può trattare temporaneamente dati tecnici di connessione (es. indirizzo IP) esclusivamente per la consegna sicura della pagina secondo la GitHub Privacy Statement. OpenAxes non ha accesso a tali log e non riceve mai il contenuto del tuo test.'
               : 'Static files (HTML, CSS, JS, and images) are delivered via GitHub Pages. As with any web host, the hosting provider may process standard HTTP connection metadata (such as IP address) strictly to serve the static files under the GitHub Privacy Statement. OpenAxes has no access to those logs and never receives your test answers.'}

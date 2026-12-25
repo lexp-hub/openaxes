@@ -67,7 +67,7 @@ export function BranchIndicator({
         }}
       >
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', alignItems: 'center' }}>
-          <span className="oa-pill" style={{ color: '#1D4B3B', fontWeight: 700, background: '#FFFFFF' }}>
+          <span className="oa-pill" style={{ color: '#1D4B3B', fontWeight: 700, background: 'var(--card-bg)' }}>
             {config.label}
           </span>
           <span className="oa-pill oa-hide-mobile">{stageLabel}</span>
@@ -131,7 +131,7 @@ export function BranchIndicator({
             gap: '10px',
             flexWrap: 'wrap',
             fontSize: '0.78rem',
-            color: '#4B5563',
+            color: 'var(--quiet)',
           }}
         >
           <span
@@ -160,7 +160,7 @@ export function BranchIndicator({
             <Clock size={12} aria-hidden="true" />
             {timeLabel}
           </span>
-          <span className="oa-mono" style={{ fontWeight: 700, color: '#111827' }}>
+          <span className="oa-mono" style={{ fontWeight: 700, color: 'var(--ink-strong)' }}>
             {visitedCount} / {config.targetNodes} ({progressPct}%)
           </span>
         </div>

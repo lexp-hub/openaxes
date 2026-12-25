@@ -257,8 +257,8 @@ export default function TestsArchivePage() {
               padding: '11px 16px',
               borderRadius: '999px',
               border: '2px solid #FFFFFF',
-              background: '#FFFFFF',
-              color: '#111827',
+              background: 'var(--card-bg)',
+              color: 'var(--ink-strong)',
               fontSize: '14px',
               outline: 'none',
             }}
@@ -283,9 +283,9 @@ export default function TestsArchivePage() {
                   style={{
                     padding: '7px 13px',
                     fontSize: '13px',
-                    background: active ? '#1D4B3B' : 'rgba(255, 255, 255, 0.72)',
-                    color: active ? '#FFFFFF' : '#1F2937',
-                    borderColor: active ? '#1D4B3B' : 'var(--hair-strong)',
+                    background: active ? '#1D4B3B' : 'var(--card-bg)',
+                    color: active ? '#FFFFFF' : 'var(--ink-strong)',
+                    borderColor: active ? '#1D4B3B' : 'var(--card-border)',
                   }}
                 >
                   {c.label}{' '}
@@ -298,7 +298,7 @@ export default function TestsArchivePage() {
           </div>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
-            <span className="oa-mono" style={{ fontSize: '13px', fontWeight: 600, color: '#1F2937' }}>
+            <span className="oa-mono" style={{ fontSize: '13px', fontWeight: 600, color: 'var(--ink-strong)' }}>
               {isIt ? 'Lunghezza predefinita:' : 'Default length:'}
             </span>
             {LENGTH_MODES.map((m) => {
@@ -311,9 +311,9 @@ export default function TestsArchivePage() {
                   onClick={() => setLengthMode(m)}
                   style={{
                     cursor: 'pointer',
-                    background: active ? '#1D4B3B' : 'rgba(255, 255, 255, 0.72)',
-                    color: active ? '#FFFFFF' : '#4B5563',
-                    borderColor: active ? '#1D4B3B' : 'var(--hair-strong)',
+                    background: active ? '#1D4B3B' : 'var(--card-bg)',
+                    color: active ? '#FFFFFF' : 'var(--quiet)',
+                    borderColor: active ? '#1D4B3B' : 'var(--card-border)',
                     fontWeight: active ? 700 : 500,
                   }}
                 >
@@ -326,7 +326,7 @@ export default function TestsArchivePage() {
 
         {/* Archive Cards Grid */}
         {filtered.length === 0 ? (
-          <div className="oa-card" style={{ background: '#FFFFFF', textAlign: 'center', padding: '2.5rem' }}>
+          <div className="oa-card" style={{ background: 'var(--card-bg)', textAlign: 'center', padding: '2.5rem' }}>
             <strong style={{ display: 'block', marginBottom: '6px' }}>
               {isIt ? 'Nessun test trovato' : 'No tests match your search'}
             </strong>
@@ -354,8 +354,8 @@ export default function TestsArchivePage() {
                 key={entry.id}
                 className="oa-card oa-card-hover"
                 style={{
-                  background: entry.kind === 'openaxes' ? '#FFFFFF' : 'rgba(255, 255, 255, 0.78)',
-                  border: entry.kind === 'openaxes' ? '1.5px solid #1D4B3B' : '1px solid var(--hair-strong)',
+                  background: 'var(--card-bg)',
+                  border: entry.kind === 'openaxes' ? '1.5px solid var(--accent-em)' : '1px solid var(--card-border)',
                   display: 'flex',
                   flexDirection: 'column',
                   gap: '12px',
@@ -393,7 +393,7 @@ export default function TestsArchivePage() {
                     >
                       {subcatLabel(entry.subcategory)}
                     </div>
-                    <h2 style={{ margin: 0, fontFamily: 'var(--sans)', fontWeight: 600, fontSize: '1.12rem', lineHeight: 1.22, letterSpacing: '-0.02em', color: '#111827' }}>
+                    <h2 style={{ margin: 0, fontFamily: 'var(--sans)', fontWeight: 600, fontSize: '1.12rem', lineHeight: 1.22, letterSpacing: '-0.02em', color: 'var(--ink-strong)' }}>
                       {isIt ? entry.title_it : entry.title_en}
                     </h2>
                     <div style={{ fontSize: '0.84rem', color: '#5A615B', fontWeight: 400, marginTop: '3px', lineHeight: 1.35 }}>
@@ -402,7 +402,7 @@ export default function TestsArchivePage() {
                   </div>
                 </div>
 
-                <p style={{ margin: 0, fontSize: '0.92rem', color: '#374151', lineHeight: 1.55 }}>
+                <p style={{ margin: 0, fontSize: '0.92rem', color: 'var(--quiet)', lineHeight: 1.55 }}>
                   {isIt ? entry.desc_it : entry.desc_en}
                 </p>
 

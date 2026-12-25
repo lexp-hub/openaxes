@@ -83,9 +83,9 @@ export default function EvaluatePage() {
             maxWidth: '680px',
             margin: '1.5rem auto',
             textAlign: 'center',
-            background: 'rgba(255, 255, 255, 0.86)',
-            border: '1px solid var(--hair-strong)',
-            boxShadow: '0 8px 24px rgba(23, 34, 29, 0.05)',
+            background: 'var(--card-bg)',
+            border: '1px solid var(--card-border)',
+            boxShadow: 'var(--shadow-card)',
             display: 'flex',
             flexDirection: 'column',
             gap: '1.1rem',
@@ -106,9 +106,9 @@ export default function EvaluatePage() {
               gap: '10px',
               padding: '12px 14px',
               borderRadius: '14px',
-              background: '#F4F6F3',
+              background: 'var(--card-soft)',
               fontSize: '0.82rem',
-              color: '#374151',
+              color: 'var(--quiet)',
             }}
           >
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>

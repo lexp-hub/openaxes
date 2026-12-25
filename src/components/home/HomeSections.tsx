@@ -7,6 +7,7 @@ import {
   Share2,
   Users,
 } from 'lucide-react';
+import { useThemeStore } from '@/engine/state/useTheme';
 import { UI_COPY } from '@/i18n/translations';
 import { useLocaleStore } from '@/i18n/useLocale';
 
@@ -47,7 +48,7 @@ export function HomePortraitSection() {
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '7px' }}>
                 <span
                   style={{
-                    color: '#1D4B3B',
+                    color: 'var(--accent-em)',
                     display: 'inline-flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -56,7 +57,7 @@ export function HomePortraitSection() {
                 >
                   <Icon size={18} strokeWidth={2} aria-hidden="true" />
                 </span>
-                <h3 style={{ margin: 0, fontSize: '15.5px', fontWeight: 700, color: '#17221D', lineHeight: 1.25 }}>
+                <h3 style={{ margin: 0, fontSize: '15.5px', fontWeight: 700, color: 'var(--ink-strong)', lineHeight: 1.25 }}>
                   {feat.title}
                 </h3>
               </div>
@@ -195,6 +196,8 @@ const SPECTRUM_TILES = [
 
 export function HomeSpectrumSection() {
   const locale = useLocaleStore((s) => s.locale);
+  const theme = useThemeStore((s) => s.theme);
+  const isDark = theme === 'dark';
   const isIt = locale === 'it';
 
   return (
@@ -250,8 +253,9 @@ export function HomeSpectrumSection() {
               gap: '8px',
               padding: '16px 17px',
               borderRadius: '16px',
-              background: tile.bg,
-              border: '1px solid rgba(23, 34, 29, 0.11)',
+              background: isDark ? 'var(--card-bg)' : tile.bg,
+              border: isDark ? '1px solid var(--card-border)' : '1px solid rgba(23, 34, 29, 0.11)',
+              borderLeft: isDark ? `3.5px solid ${tile.color}` : undefined,
               minWidth: 0,
             }}
           >
@@ -266,11 +270,11 @@ export function HomeSpectrumSection() {
                 }}
                 aria-hidden="true"
               />
-              <strong style={{ fontSize: '14.5px', color: '#17221D', lineHeight: 1.25 }}>
+              <strong style={{ fontSize: '14.5px', color: isDark ? 'var(--ink-strong)' : '#17221D', lineHeight: 1.25 }}>
                 {isIt ? tile.title_it : tile.title_en}
               </strong>
             </div>
-            <p style={{ margin: 0, fontSize: '13px', lineHeight: 1.48, color: '#4A524C' }}>
+            <p style={{ margin: 0, fontSize: '13px', lineHeight: 1.48, color: isDark ? 'var(--quiet)' : '#4A524C' }}>
               {isIt ? tile.desc_it : tile.desc_en}
             </p>
           </Link>
@@ -288,7 +292,20 @@ const BENCHMARK_ROWS = [
 
 export function HomeAccuracySection() {
   const locale = useLocaleStore((s) => s.locale);
+  const theme = useThemeStore((s) => s.theme);
+  const isDark = theme === 'dark';
   const isIt = locale === 'it';
+
+  const cGrid = isDark ? 'rgba(214, 232, 222, 0.12)' : '#E5E7EB';
+  const cBase = isDark ? 'rgba(214, 232, 222, 0.32)' : '#6B7280';
+  const cTick = isDark ? '#93A69B' : '#6B7280';
+  const cTitle = isDark ? '#F2F6F3' : '#15211C';
+  const cRaw = isDark ? '#64748B' : '#9CA3AF';
+  const cRawText = isDark ? '#94A3B8' : '#6B7280';
+  const cNorm = isDark ? '#6EE7B7' : '#1D4B3B';
+  const cNormText = isDark ? '#A7F3D0' : '#1D4B3B';
+  const cExact = isDark ? '#34D399' : '#10B981';
+  const cExactText = isDark ? '#6EE7B7' : '#047857';
 
   // SVG chart geometry (viewBox 640×250)
   const plotLeft = 56;
@@ -338,18 +355,11 @@ export function HomeAccuracySection() {
 
       {/* 3 KPI highlights */}
       <div className="oa-grid-3" style={{ gap: '14px', marginBottom: '18px' }}>
-        <div
-          className="oa-card"
-          style={{
-            background: '#FFFFFF',
-            border: '1px solid rgba(23, 34, 29, 0.13)',
-            padding: '18px 20px',
-          }}
-        >
-          <div style={{ fontSize: '30px', fontWeight: 800, color: '#1D4B3B', lineHeight: 1.1 }}>
+        <div className="oa-card" style={{ padding: '18px 20px' }}>
+          <div style={{ fontSize: '30px', fontWeight: 800, color: 'var(--accent-em)', lineHeight: 1.1 }}>
             100%
           </div>
-          <div style={{ fontSize: '13.5px', fontWeight: 700, color: '#111827', marginTop: '4px' }}>
+          <div style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--ink-strong)', marginTop: '4px' }}>
             {isIt ? 'Famiglia corretta in Top-3' : 'Correct family in Top-3'}
           </div>
           <div className="oa-muted" style={{ fontSize: '12px', marginTop: '2px' }}>
@@ -357,18 +367,11 @@ export function HomeAccuracySection() {
           </div>
         </div>
 
-        <div
-          className="oa-card"
-          style={{
-            background: '#FFFFFF',
-            border: '1px solid rgba(23, 34, 29, 0.13)',
-            padding: '18px 20px',
-          }}
-        >
-          <div style={{ fontSize: '30px', fontWeight: 800, color: '#1D4B3B', lineHeight: 1.1 }}>
+        <div className="oa-card" style={{ padding: '18px 20px' }}>
+          <div style={{ fontSize: '30px', fontWeight: 800, color: 'var(--accent-em)', lineHeight: 1.1 }}>
             90%
           </div>
-          <div style={{ fontSize: '13.5px', fontWeight: 700, color: '#111827', marginTop: '4px' }}>
+          <div style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--ink-strong)', marginTop: '4px' }}>
             {isIt ? 'Match #1 nella stessa corrente' : '#1 match in same current'}
           </div>
           <div className="oa-muted" style={{ fontSize: '12px', marginTop: '2px' }}>
@@ -376,18 +379,11 @@ export function HomeAccuracySection() {
           </div>
         </div>
 
-        <div
-          className="oa-card"
-          style={{
-            background: '#FFFFFF',
-            border: '1px solid rgba(23, 34, 29, 0.13)',
-            padding: '18px 20px',
-          }}
-        >
-          <div style={{ fontSize: '30px', fontWeight: 800, color: '#1D4B3B', lineHeight: 1.1 }}>
+        <div className="oa-card" style={{ padding: '18px 20px' }}>
+          <div style={{ fontSize: '30px', fontWeight: 800, color: 'var(--accent-em)', lineHeight: 1.1 }}>
             0%
           </div>
-          <div style={{ fontSize: '13.5px', fontWeight: 700, color: '#111827', marginTop: '4px' }}>
+          <div style={{ fontSize: '13.5px', fontWeight: 700, color: 'var(--ink-strong)', marginTop: '4px' }}>
             {isIt ? 'Saturazione degli assi moderati' : 'Moderate-axis clipping'}
           </div>
           <div className="oa-muted" style={{ fontSize: '12px', marginTop: '2px' }}>
@@ -400,8 +396,6 @@ export function HomeAccuracySection() {
       <div
         className="oa-card"
         style={{
-          background: '#FFFFFF',
-          border: '1px solid rgba(23, 34, 29, 0.13)',
           padding: '20px 22px',
           display: 'flex',
           flexDirection: 'column',
@@ -417,22 +411,22 @@ export function HomeAccuracySection() {
             gap: '10px',
           }}
         >
-          <strong style={{ fontSize: '15px', color: '#111827' }}>
+          <strong style={{ fontSize: '15px', color: 'var(--ink-strong)' }}>
             {isIt
               ? 'Accuratezza Top-3: somma grezza classica vs. motore OpenAxes calibrato'
               : 'Top-3 Accuracy: flat additive scoring vs. calibrated OpenAxes engine'}
           </strong>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', fontSize: '12px', color: '#374151' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', fontSize: '12px', color: 'var(--quiet)' }}>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-              <span style={{ width: '10px', height: '10px', borderRadius: '3px', background: '#9CA3AF', display: 'inline-block' }} />
+              <span style={{ width: '10px', height: '10px', borderRadius: '3px', background: cRaw, display: 'inline-block' }} />
               {isIt ? 'Somma grezza' : 'Flat additive'}
             </span>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-              <span style={{ width: '10px', height: '10px', borderRadius: '3px', background: '#1D4B3B', display: 'inline-block' }} />
+              <span style={{ width: '10px', height: '10px', borderRadius: '3px', background: cNorm, display: 'inline-block' }} />
               {isIt ? 'OpenAxes calibrato' : 'Calibrated OpenAxes'}
             </span>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-              <span style={{ width: '10px', height: '10px', borderRadius: '3px', background: '#34D399', display: 'inline-block' }} />
+              <span style={{ width: '10px', height: '10px', borderRadius: '3px', background: cExact, display: 'inline-block' }} />
               {isIt ? 'Pensatore #1 esatto' : 'Exact #1 thinker'}
             </span>
           </div>
@@ -457,7 +451,7 @@ export function HomeAccuracySection() {
                   y1={y}
                   x2={plotLeft + plotW}
                   y2={y}
-                  stroke={tick === 0 ? '#6B7280' : '#E5E7EB'}
+                  stroke={tick === 0 ? cBase : cGrid}
                   strokeWidth={tick === 0 ? 1.2 : 1}
                   strokeDasharray={tick === 0 ? undefined : '4 4'}
                 />
@@ -466,7 +460,7 @@ export function HomeAccuracySection() {
                   y={y + 4}
                   textAnchor="end"
                   fontSize="11"
-                  fill="#6B7280"
+                  fill={cTick}
                   fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
                 >
                   {tick}%
@@ -506,16 +500,16 @@ export function HomeAccuracySection() {
 
             return (
               <g key={row.mode}>
-                {drawBar(xRaw, row.rawTop3, '#9CA3AF', '#6B7280')}
-                {drawBar(xNorm, row.normTop3, '#1D4B3B', '#1D4B3B')}
-                {drawBar(xExact, row.exactTop1, '#34D399', '#047857')}
+                {drawBar(xRaw, row.rawTop3, cRaw, cRawText)}
+                {drawBar(xNorm, row.normTop3, cNorm, cNormText)}
+                {drawBar(xExact, row.exactTop1, cExact, cExactText)}
                 <text
                   x={centerX}
                   y={plotTop + plotH + 22}
                   textAnchor="middle"
                   fontSize="13"
                   fontWeight="700"
-                  fill="#111827"
+                  fill={cTitle}
                 >
                   {row.mode}
                 </text>
@@ -524,7 +518,7 @@ export function HomeAccuracySection() {
                   y={plotTop + plotH + 37}
                   textAnchor="middle"
                   fontSize="10.5"
-                  fill="#6B7280"
+                  fill={cTick}
                   fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
                 >
                   {row.nodes} {isIt ? 'domande' : 'questions'}
@@ -543,20 +537,20 @@ export function HomeAccuracySection() {
             alignItems: 'center',
             gap: '10px',
             paddingTop: '12px',
-            borderTop: '1px solid #E5E7EB',
+            borderTop: '1px solid var(--hair)',
             fontSize: '12.5px',
-            color: '#4B5563',
+            color: 'var(--quiet)',
           }}
         >
           <span>
             {isIt
               ? 'Suite riproducibile open source: '
               : 'Reproducible open-source test suite: '}
-            <code style={{ fontSize: '12px', color: '#1D4B3B', fontWeight: 600 }}>
+            <code style={{ fontSize: '12px', color: 'var(--accent-em)', fontWeight: 600 }}>
               tests/ideology_accuracy_benchmark.test.ts
             </code>
           </span>
-          <Link href="/atlas" style={{ color: '#1D4B3B', fontWeight: 700, fontSize: '12.5px' }}>
+          <Link href="/atlas" style={{ color: 'var(--accent-em)', fontWeight: 700, fontSize: '12.5px' }}>
             {isIt ? 'Ispeziona i 64 vettori nell’Atlante →' : 'Inspect all 64 vectors in Atlas →'}
           </Link>
         </div>

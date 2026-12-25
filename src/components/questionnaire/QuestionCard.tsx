@@ -285,7 +285,7 @@ export function QuestionCard({
             fontWeight: 700,
             lineHeight: 1.4,
             overflowWrap: 'break-word',
-            color: '#111827',
+            color: 'var(--ink-strong)',
           }}
         >
           <GlossaryText text={promptText} locale={locale} onSelectTerm={setActiveTerm} />
@@ -297,20 +297,20 @@ export function QuestionCard({
             style={{
               padding: '0.82rem 1rem',
               borderRadius: '10px',
-              background: '#F4F6F3',
+              background: 'var(--card-soft)',
               borderLeft: `3.5px solid ${axisColor}`,
               display: 'flex',
               flexDirection: 'column',
               gap: '4px',
               fontSize: largeText ? '0.94rem' : '0.86rem',
-              color: '#374151',
+              color: 'var(--quiet)',
             }}
           >
             <span style={{ fontWeight: 700, fontSize: '0.74rem', color: axisColor, letterSpacing: '0.02em' }}>
               {isIt ? `In parole semplici · ${categoryName}` : `In plain words · ${categoryName}`}
             </span>
-            <span style={{ color: '#1F2937', lineHeight: 1.45 }}>{plainGuide}</span>
-            <span style={{ fontSize: largeText ? '0.89rem' : '0.82rem', color: '#4B5563', lineHeight: 1.45, marginTop: '2px' }}>
+            <span style={{ color: 'var(--ink-strong)', lineHeight: 1.45 }}>{plainGuide}</span>
+            <span style={{ fontSize: largeText ? '0.89rem' : '0.82rem', color: 'var(--quiet)', lineHeight: 1.45, marginTop: '2px' }}>
               <GlossaryText text={contextText} locale={locale} onSelectTerm={setActiveTerm} />
             </span>
           </div>
@@ -330,11 +330,11 @@ export function QuestionCard({
             flexWrap: 'wrap',
             fontSize: '0.82rem',
             fontWeight: 600,
-            color: '#4B5563',
+            color: 'var(--quiet)',
           }}
         >
           <span>{t.choosePrompt}</span>
-          <span className="oa-hide-mobile" style={{ fontSize: '0.72rem', fontWeight: 500, color: '#6B7280' }}>
+          <span className="oa-hide-mobile" style={{ fontSize: '0.72rem', fontWeight: 500, color: 'var(--quiet)' }}>
             {isIt
               ? 'Suggerimento: tocca le parole sottolineate per la spiegazione'
               : 'Tip: tap underlined terms for a plain definition'}
@@ -395,7 +395,7 @@ export function QuestionCard({
                       gap: '0.35rem 0.75rem',
                     }}
                   >
-                    <strong style={{ fontSize: labelFont, color: '#111827' }}>
+                    <strong style={{ fontSize: labelFont, color: 'var(--ink-strong)' }}>
                       <GlossaryText text={labelText} locale={locale} onSelectTerm={setActiveTerm} />
                     </strong>
                     {choice.next_node_id && (
@@ -404,7 +404,7 @@ export function QuestionCard({
                       </span>
                     )}
                   </div>
-                  <span style={{ fontSize: reasonFont, color: '#4B5563', lineHeight: 1.45 }}>
+                  <span style={{ fontSize: reasonFont, color: 'var(--quiet)', lineHeight: 1.45 }}>
                     <GlossaryText text={reasoningText} locale={locale} onSelectTerm={setActiveTerm} />
                   </span>
                 </div>
@@ -422,7 +422,7 @@ export function QuestionCard({
             alignItems: 'center',
             gap: '0.65rem',
             paddingTop: '0.65rem',
-            borderTop: '1px solid #E5E7EB',
+            borderTop: '1px solid var(--hair)',
           }}
         >
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
@@ -483,7 +483,7 @@ export function QuestionCard({
               {t.confirmBtn}
             </button>
           ) : (
-            <span className="oa-hide-mobile" style={{ fontSize: '0.74rem', color: '#6B7280' }}>
+            <span className="oa-hide-mobile" style={{ fontSize: '0.74rem', color: 'var(--quiet)' }}>
               {isIt ? 'Tasti: 1–4 scegli · S rimanda' : 'Keys: 1–4 pick · S defer'}
             </span>
           )}

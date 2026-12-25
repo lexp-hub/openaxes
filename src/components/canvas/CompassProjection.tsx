@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import type { AnchorMatch } from '@/engine/dag/types';
 import { computeAggregateMeanDoubt } from '@/engine/math/doubt';
 import { projectToCompass } from '@/engine/math/projection';
+import { useThemeStore } from '@/engine/state/useTheme';
 import { AXIS_INDEX_MAP, createPositionVector } from '@/engine/math/vector';
 import { UI_COPY } from '@/i18n/translations';
 import { useLocaleStore } from '@/i18n/useLocale';
@@ -28,6 +29,8 @@ export function CompassProjection({
 }: CompassProjectionProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const locale = useLocaleStore((s) => s.locale);
+  const theme = useThemeStore((s) => s.theme);
+  const isDark = theme === 'dark';
   const isIt = locale === 'it';
   const t = UI_COPY[locale].results;
   const point = projectToCompass(positions);
@@ -183,7 +186,7 @@ export function CompassProjection({
     ctx.stroke();
 
     // Outer labels
-    ctx.fillStyle = '#374151';
+    ctx.fillStyle = isDark ? '#CBD7D0' : '#374151';
     ctx.font = '700 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText(isIt ? 'CENTRALIZZATO / AUTORITÀ' : 'AUTHORITY / CENTRALIZED', size / 2, 18);
@@ -198,7 +201,7 @@ export function CompassProjection({
     ctx.rotate(-Math.PI / 2);
     ctx.fillText(isIt ? 'MERCATI (+X)' : 'MARKETS (+X)', 0, 0);
     ctx.restore();
-  }, [point.x, point.y, meanDoubt, topAnchors, isIt]);
+  }, [point.x, point.y, meanDoubt, topAnchors, isIt, isDark]);
 
   const vBars = [
     { val: positions[2] ?? 0, topLbl: 'TRAD', botLbl: 'PROG', topC: '#3B82F6', botC: '#10B981' },
@@ -228,12 +231,10 @@ export function CompassProjection({
               height: '100%',
               padding: '1rem 1.1rem',
               borderRadius: '16px',
-              background: '#FFFFFF',
-              border: '1px solid rgba(23, 34, 29, 0.12)',
+              background: 'var(--card-bg)',
+              border: '1px solid var(--card-border)',
             }
           : {
-              background: '#FFFFFF',
-              border: '1px solid rgba(23, 34, 29, 0.12)',
               display: 'flex',
               flexDirection: 'column',
               gap: '12px',
@@ -248,7 +249,7 @@ export function CompassProjection({
           gap: '0.5rem',
         }}
       >
-        <h3 style={{ margin: 0, fontSize: '1.08rem', color: '#17221D' }}>{t.compassTitle}</h3>
+        <h3 style={{ margin: 0, fontSize: '1.08rem', color: 'var(--ink-strong)' }}>{t.compassTitle}</h3>
         <span
           className="oa-mono"
           style={{
@@ -256,8 +257,8 @@ export function CompassProjection({
             fontWeight: 700,
             padding: '4px 10px',
             borderRadius: '999px',
-            background: '#F4F6F3',
-            color: '#17221D',
+            background: 'var(--card-soft)',
+            color: 'var(--ink-strong)',
           }}
         >
           ({point.x.toFixed(0)}, {point.y.toFixed(0)})
@@ -284,7 +285,7 @@ export function CompassProjection({
             const pct = ((vb.val + 100) / 200) * 100;
             return (
               <div key={vb.topLbl} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px' }}>
-                <span className="oa-mono" style={{ fontSize: '9px', fontWeight: 700, color: '#4B5563' }}>
+                <span className="oa-mono" style={{ fontSize: '9px', fontWeight: 700, color: 'var(--quiet)' }}>
                   {vb.topLbl}
                 </span>
                 <div
@@ -308,7 +309,7 @@ export function CompassProjection({
                     }}
                   />
                 </div>
-                <span className="oa-mono" style={{ fontSize: '9px', fontWeight: 700, color: '#4B5563' }}>
+                <span className="oa-mono" style={{ fontSize: '9px', fontWeight: 700, color: 'var(--quiet)' }}>
                   {vb.botLbl}
                 </span>
               </div>
@@ -326,16 +327,16 @@ export function CompassProjection({
         }}
       >
         <div style={{ padding: '8px 10px', borderRadius: '10px', background: '#F3F4F6' }}>
-          <div className="oa-mono" style={{ fontSize: '9px', color: '#6B7280', fontWeight: 700 }}>
+          <div className="oa-mono" style={{ fontSize: '9px', color: 'var(--quiet)', fontWeight: 700 }}>
             {isIt ? 'POLITICA' : 'POLITICALLY'}
           </div>
-          <div style={{ fontSize: '12px', fontWeight: 700, color: '#111827' }}>{familyLabel}</div>
+          <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--ink-strong)' }}>{familyLabel}</div>
         </div>
         <div style={{ padding: '8px 10px', borderRadius: '10px', background: '#FEE2E2' }}>
           <div className="oa-mono" style={{ fontSize: '9px', color: '#991B1B', fontWeight: 700 }}>
             {isIt ? 'ECONOMIA' : 'ECONOMICALLY'}
           </div>
-          <div style={{ fontSize: '12px', fontWeight: 700, color: '#111827' }}>
+          <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--ink-strong)' }}>
             {econVal < -25 ? (isIt ? 'Collettivo' : 'Collective') : econVal > 25 ? (isIt ? 'Mercato' : 'Market') : (isIt ? 'Misto' : 'Mixed')}
           </div>
         </div>
@@ -343,13 +344,13 @@ export function CompassProjection({
           <div className="oa-mono" style={{ fontSize: '9px', color: '#0369A1', fontWeight: 700 }}>
             {isIt ? 'SOCIETÀ' : 'SOCIALLY'}
           </div>
-          <div style={{ fontSize: '12px', fontWeight: 700, color: '#111827' }}>
+          <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--ink-strong)' }}>
             {cultVal > 20 ? (isIt ? 'Pluralista' : 'Pluralist') : cultVal < -20 ? (isIt ? 'Tradizione' : 'Traditional') : (isIt ? 'Equilibrato' : 'Balanced')}
           </div>
         </div>
       </div>
 
-      <p style={{ margin: 0, fontSize: '0.78rem', color: '#6B7280' }}>
+      <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--quiet)' }}>
         {t.compassSub}
       </p>
     </div>

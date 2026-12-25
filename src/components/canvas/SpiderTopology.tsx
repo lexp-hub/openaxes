@@ -1,4 +1,5 @@
 import { CORE_AXES_ORDER } from '@/engine/dag/types';
+import { useThemeStore } from '@/engine/state/useTheme';
 import { AXIS_IT, UI_COPY } from '@/i18n/translations';
 import { useLocaleStore } from '@/i18n/useLocale';
 
@@ -12,6 +13,8 @@ const VERTEX_COLORS = ['#2563EB', '#DC2626', '#059669', '#7C3AED', '#D97706', '#
 /** Modern 6-axis hexagonal radar profile with translucent doubt envelope. */
 export function SpiderTopology({ positions, doubt }: SpiderTopologyProps) {
   const locale = useLocaleStore((s) => s.locale);
+  const theme = useThemeStore((s) => s.theme);
+  const isDark = theme === 'dark';
   const isIt = locale === 'it';
   const t = UI_COPY[locale].results;
   const size = 400;
@@ -41,14 +44,16 @@ export function SpiderTopology({ positions, doubt }: SpiderTopologyProps) {
 
   const ringValues = [-100, -50, 0, 50, 100];
 
+  const outerFill = isDark ? '#1A2721' : '#F6F8F5';
+  const gridStroke = isDark ? 'rgba(214,232,222,0.14)' : '#E2E7E0';
+  const zeroStroke = isDark ? 'rgba(214,232,222,0.34)' : '#94A097';
+  const labelFill = isDark ? '#E8F0EB' : '#1F2937';
+  const polyFill = isDark ? 'rgba(110, 231, 183, 0.22)' : 'rgba(29, 75, 59, 0.2)';
+  const polyStroke = isDark ? '#6EE7B7' : '#1D4B3B';
+  const lowerFill = isDark ? '#15201B' : '#FCFDFC';
+
   return (
-    <div
-      className="oa-card"
-      style={{
-        background: '#FFFFFF',
-        border: '1px solid rgba(23, 34, 29, 0.12)',
-      }}
-    >
+    <div className="oa-card">
       <div
         style={{
           display: 'flex',
@@ -58,15 +63,15 @@ export function SpiderTopology({ positions, doubt }: SpiderTopologyProps) {
           marginBottom: '0.75rem',
         }}
       >
-        <h3 style={{ margin: 0, fontSize: '1.08rem', color: '#17221D' }}>{t.polarTitle}</h3>
+        <h3 style={{ margin: 0, fontSize: '1.08rem', color: 'var(--ink-strong)' }}>{t.polarTitle}</h3>
         <span
           className="oa-mono"
           style={{
             fontSize: '0.74rem',
             padding: '4px 10px',
             borderRadius: '999px',
-            background: '#ECFDF5',
-            color: '#065F46',
+            background: 'var(--brand-soft)',
+            color: 'var(--accent-em)',
             fontWeight: 700,
           }}
         >
@@ -85,8 +90,8 @@ export function SpiderTopology({ positions, doubt }: SpiderTopologyProps) {
             <polygon
               key={rv}
               points={buildPolygon(CORE_AXES_ORDER.map(() => valToRadius(rv)))}
-              fill={rv === 100 ? '#F9FAFB' : 'none'}
-              stroke={rv === 0 ? '#9CA3AF' : '#E5E7EB'}
+              fill={rv === 100 ? outerFill : 'none'}
+              stroke={rv === 0 ? zeroStroke : gridStroke}
               strokeDasharray={rv === 0 ? '4 3' : undefined}
               strokeWidth={rv === 0 ? 1.3 : 1}
             />
@@ -102,11 +107,11 @@ export function SpiderTopology({ positions, doubt }: SpiderTopologyProps) {
 
             return (
               <g key={axis}>
-                <line x1={cx} y1={cy} x2={x2} y2={y2} stroke="#E5E7EB" strokeWidth="1" />
+                <line x1={cx} y1={cy} x2={x2} y2={y2} stroke={gridStroke} strokeWidth="1" />
                 <text
                   x={lx}
                   y={ly}
-                  fill="#1F2937"
+                  fill={labelFill}
                   fontSize="11"
                   fontWeight="700"
                   fontFamily='-apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, sans-serif'
@@ -122,16 +127,16 @@ export function SpiderTopology({ positions, doubt }: SpiderTopologyProps) {
           {/* Uncertainty outer & inner bands */}
           <polygon
             points={buildPolygon(upperRadii)}
-            fill="rgba(16, 185, 129, 0.1)"
-            stroke="rgba(16, 185, 129, 0.4)"
+            fill="rgba(52, 211, 153, 0.12)"
+            stroke="rgba(52, 211, 153, 0.45)"
             strokeWidth="1"
             strokeDasharray="3 3"
           />
           <polygon
             points={buildPolygon(lowerRadii)}
-            fill="#FFFFFF"
-            fillOpacity="0.55"
-            stroke="rgba(16, 185, 129, 0.25)"
+            fill={lowerFill}
+            fillOpacity="0.5"
+            stroke="rgba(52, 211, 153, 0.28)"
             strokeWidth="1"
             strokeDasharray="3 3"
           />
@@ -139,8 +144,8 @@ export function SpiderTopology({ positions, doubt }: SpiderTopologyProps) {
           {/* Primary Position Vector */}
           <polygon
             points={buildPolygon(posRadii)}
-            fill="rgba(29, 75, 59, 0.22)"
-            stroke="#1D4B3B"
+            fill={polyFill}
+            stroke={polyStroke}
             strokeWidth="2.4"
           />
 
@@ -153,7 +158,7 @@ export function SpiderTopology({ positions, doubt }: SpiderTopologyProps) {
                 cy={cy + r * Math.sin(a)}
                 r={5.5}
                 fill={VERTEX_COLORS[i % VERTEX_COLORS.length]}
-                stroke="#FFFFFF"
+                stroke={isDark ? '#15201B' : '#FFFFFF'}
                 strokeWidth="2"
               />
             );
@@ -161,7 +166,9 @@ export function SpiderTopology({ positions, doubt }: SpiderTopologyProps) {
         </svg>
       </div>
 
-      <p style={{ margin: '0.5rem 0 0', fontSize: '0.78rem', color: '#6B7280' }}>{t.polarDesc}</p>
+      <p className="oa-muted" style={{ margin: '0.5rem 0 0', fontSize: '0.8rem' }}>
+        {t.polarDesc}
+      </p>
     </div>
   );
 }

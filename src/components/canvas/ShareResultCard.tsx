@@ -1926,9 +1926,9 @@ export function ShareResultCard({
                     padding: '6px 14px',
                     fontSize: '12.5px',
                     fontWeight: active ? 700 : 500,
-                    background: active ? '#FFFFFF' : 'transparent',
-                    color: active ? '#17221D' : '#5A625C',
-                    boxShadow: active ? '0 1px 3px rgba(23, 34, 29, 0.12)' : 'none',
+                    background: active ? 'var(--card-bg)' : 'transparent',
+                    color: active ? 'var(--ink-strong)' : 'var(--quiet)',
+                    boxShadow: active ? '0 1px 3px rgba(0, 0, 0, 0.16)' : 'none',
                     cursor: 'pointer',
                     transition: 'background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease',
                   }}
@@ -1959,8 +1959,9 @@ export function ShareResultCard({
                 padding: '8px 16px',
                 fontSize: '13px',
                 fontWeight: 600,
-                background: '#FFFFFF',
-                borderColor: 'rgba(23, 34, 29, 0.16)',
+                background: 'var(--card-soft)',
+                borderColor: 'var(--card-border)',
+                color: 'var(--ink-strong)',
               }}
             >
               {zipBusy
@@ -1980,10 +1981,10 @@ export function ShareResultCard({
             alignItems: 'center',
             gap: '6px',
             paddingTop: '12px',
-            borderTop: '1px solid rgba(23, 34, 29, 0.08)',
+            borderTop: '1px solid var(--hair)',
           }}
         >
-          <span style={{ fontSize: '12px', fontWeight: 600, color: '#5A625C', marginRight: '4px' }}>
+          <span style={{ fontSize: '12px', fontWeight: 600, color: 'var(--quiet)', marginRight: '4px' }}>
             {locale === 'it' ? 'Mostra:' : 'Include:'}
           </span>
           {EXPORT_OPTION_LIST.map((opt) => {
@@ -2001,13 +2002,13 @@ export function ShareResultCard({
                 aria-pressed={on}
                 onClick={() => onToggleOption(opt.key)}
                 style={{
-                  border: on ? '1px solid #1D4B3B' : '1px solid rgba(23, 34, 29, 0.14)',
+                  border: on ? '1px solid var(--accent-em)' : '1px solid var(--card-border)',
                   borderRadius: '999px',
                   padding: '4px 11px',
                   fontSize: '12px',
                   fontWeight: on ? 600 : 500,
-                  background: on ? 'rgba(29, 75, 59, 0.1)' : '#F6F8F5',
-                  color: on ? '#1D4B3B' : '#6B7280',
+                  background: on ? 'var(--brand-soft)' : 'var(--card-soft)',
+                  color: on ? 'var(--accent-em)' : 'var(--quiet)',
                   cursor: 'pointer',
                   transition: 'background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease',
                 }}
@@ -2022,10 +2023,10 @@ export function ShareResultCard({
 
       <div
         style={{
-          background: '#EEF1EC',
+          background: 'var(--card-soft)',
           borderRadius: '16px',
           padding: 'clamp(14px, 2.5vw, 24px)',
-          border: '1px solid rgba(23, 34, 29, 0.08)',
+          border: '1px solid var(--card-border)',
           display: 'flex',
           justifyContent: 'center',
         }}

@@ -3,6 +3,7 @@ import { Download } from 'lucide-react';
 import theoreticalAnchors from '@/data/anchors/theoretical_anchors.json';
 import type { TheoreticalAnchor } from '@/engine/dag/types';
 import { computeSpectrumBreakdown } from '@/engine/math/projectionsExtended';
+import { useThemeStore } from '@/engine/state/useTheme';
 import { useLocaleStore } from '@/i18n/useLocale';
 
 interface SpectraRoseChartProps {
@@ -33,6 +34,8 @@ function wedgePath(cx: number, cy: number, innerR: number, outerR: number, start
 
 export function SpectraRoseChart({ positions, doubt }: SpectraRoseChartProps) {
   const locale = useLocaleStore((s) => s.locale);
+  const theme = useThemeStore((s) => s.theme);
+  const isDark = theme === 'dark';
   const isIt = locale === 'it';
   const svgRef = useRef<SVGSVGElement | null>(null);
 
@@ -178,14 +181,14 @@ export function SpectraRoseChart({ positions, doubt }: SpectraRoseChartProps) {
                 </g>
               );
             })}
-            <circle cx={cx} cy={cy} r={innerR - 3} fill="#FFFFFF" stroke="rgba(23,34,29,0.08)" />
+            <circle cx={cx} cy={cy} r={innerR - 3} fill={isDark ? '#15201B' : '#FCFDFC'} stroke={isDark ? 'rgba(214,232,222,0.16)' : 'rgba(23,34,29,0.08)'} />
             <text
               x={cx}
               y={cy - 4}
               textAnchor="middle"
               fontSize="24"
               fontWeight="800"
-              fill="#17221D"
+              fill={isDark ? '#F2F6F3' : '#15211C'}
             >
               {top.scorePct}%
             </text>
@@ -195,7 +198,7 @@ export function SpectraRoseChart({ positions, doubt }: SpectraRoseChartProps) {
               textAnchor="middle"
               fontSize="10.5"
               fontWeight="600"
-              fill="#5A625C"
+              fill={isDark ? '#93A69B' : '#56635B'}
             >
               {isIt ? top.family.title_it : top.family.title_en}
             </text>
