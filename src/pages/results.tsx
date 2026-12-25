@@ -36,6 +36,7 @@ import { SpiderTopology } from '@/components/canvas/SpiderTopology';
 import { TreeTopology } from '@/components/canvas/TreeTopology';
 import { UncertaintyBoundary } from '@/components/canvas/UncertaintyBoundary';
 import { Shell } from '@/components/layout/Shell';
+import { ScrollReveal, staggerStyle, useInView } from '@/components/ui/ScrollReveal';
 import theoreticalAnchors from '@/data/anchors/theoretical_anchors.json';
 import governmentsData from '@/data/governments/forms_of_government.json';
 import { MODE_CONFIGS } from '@/engine/dag/traversal';
@@ -115,6 +116,7 @@ export default function ResultsPage() {
   const [podiumMode, setPodiumMode] = useState<'auto' | 'dual' | string>('auto');
   const [exportOptions, setExportOptions] = useState<ExportOptions>(DEFAULT_EXPORT_OPTIONS);
   const [simPositions, setSimPositions] = useState<Float64Array | null>(null);
+  const heroView = useInView<HTMLDivElement>();
 
   const toggleExportOption = (key: keyof ExportOptions) => {
     setExportOptions((prev) => ({ ...prev, [key]: !prev[key] }));
@@ -362,6 +364,8 @@ export default function ResultsPage() {
 
       {/* Renewed Editorial Dark Pine Hero Card */}
       <div
+        ref={heroView.ref}
+        data-reveal-group={heroView.state}
         className="oa-card"
         data-tone="dark"
         style={{
@@ -369,7 +373,7 @@ export default function ResultsPage() {
           padding: 'clamp(24px, 3.6vw, 36px)',
           background: '#15251E',
           color: '#FFFFFF',
-          border: '1px solid rgba(167, 243, 208, 0.14)',
+          border: '1px solid rgba(255, 255, 255, 0.1)',
           borderRadius: '22px',
           display: 'flex',
           flexDirection: 'column',
@@ -392,7 +396,11 @@ export default function ResultsPage() {
           }}
         >
           {Object.values(AXIS_COLORS).map((col, idx) => (
-            <span key={idx} style={{ background: col }} />
+            <span
+              key={idx}
+              className="oa-antenna-seg"
+              style={staggerStyle(idx, { background: col, display: 'block', height: '100%' })}
+            />
           ))}
         </div>
 
@@ -490,14 +498,14 @@ export default function ResultsPage() {
                     borderRadius: '14px',
                     objectFit: 'cover',
                     objectPosition: 'top center',
-                    border: '1.5px solid rgba(167, 243, 208, 0.35)',
+                    border: '1px solid rgba(255, 255, 255, 0.22)',
                     flexShrink: 0,
                   }}
                 />
                 <div style={{ fontSize: '0.94rem', lineHeight: 1.32 }}>
                   <div style={{ fontWeight: 700, color: '#F4F7F5', display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                     <span>{topAnchor.anchor.thinker_name}</span>
-                    <span className="oa-mono" style={{ fontSize: '0.74rem', padding: '2px 8px', borderRadius: '999px', background: 'rgba(167, 243, 208, 0.16)', color: '#A7F3D0' }}>
+                    <span className="oa-mono" style={{ fontSize: '0.74rem', padding: '2px 8px', borderRadius: '999px', background: 'rgba(255, 255, 255, 0.12)', color: '#E8ECE6' }}>
                       {topThinkerPct}%
                     </span>
                   </div>
@@ -597,8 +605,8 @@ export default function ResultsPage() {
             style={{
               padding: '18px 20px',
               borderRadius: '18px',
-              background: 'rgba(255, 255, 255, 0.06)',
-              border: '1px solid rgba(167, 243, 208, 0.18)',
+              background: 'rgba(255, 255, 255, 0.05)',
+              border: '1px solid rgba(255, 255, 255, 0.12)',
               display: 'flex',
               flexDirection: 'column',
               gap: '14px',
@@ -712,8 +720,8 @@ export default function ResultsPage() {
             style={{
               padding: '13px 15px',
               borderRadius: '14px',
-              background: 'rgba(255, 255, 255, 0.06)',
-              border: '1px solid rgba(167, 243, 208, 0.2)',
+              background: 'rgba(255, 255, 255, 0.05)',
+              border: '1px solid rgba(255, 255, 255, 0.14)',
               display: 'flex',
               flexDirection: 'column',
               gap: '9px',
@@ -754,8 +762,8 @@ export default function ResultsPage() {
                       borderRadius: '10px',
                       fontSize: '0.78rem',
                       fontWeight: active ? 700 : 500,
-                      border: active ? '1px solid #A7F3D0' : '1px solid rgba(255,255,255,0.16)',
-                      background: active ? 'rgba(167, 243, 208, 0.16)' : 'rgba(255,255,255,0.04)',
+                      border: active ? '1px solid rgba(255,255,255,0.45)' : '1px solid rgba(255,255,255,0.14)',
+                      background: active ? 'rgba(255, 255, 255, 0.14)' : 'rgba(255,255,255,0.04)',
                       color: active ? '#FFFFFF' : '#D5DFD8',
                       cursor: 'pointer',
                     }}
@@ -792,7 +800,7 @@ export default function ResultsPage() {
                     borderRadius: '10px',
                     fontSize: '0.78rem',
                     fontWeight: 700,
-                    border: podiumMode === 'dual' ? '1px solid #FFFFFF' : '1px solid rgba(167, 243, 208, 0.3)',
+                    border: podiumMode === 'dual' ? '1px solid #FFFFFF' : '1px solid rgba(255, 255, 255, 0.24)',
                     background: podiumMode === 'dual' ? '#FFFFFF' : 'transparent',
                     color: podiumMode === 'dual' ? '#15251E' : '#A7F3D0',
                     cursor: 'pointer',
@@ -894,7 +902,6 @@ export default function ResultsPage() {
             style={{
               background: 'var(--card-bg)',
               border: '1px solid var(--card-border)',
-              borderTop: '3px solid var(--accent-em)',
               display: 'flex',
               flexDirection: 'column',
               height: '100%',
@@ -948,6 +955,7 @@ export default function ResultsPage() {
       </section>
 
       {/* 2. Shareable Posters & Export Customizer */}
+      <ScrollReveal>
       <section
         id="posters"
         style={{
@@ -978,8 +986,10 @@ export default function ResultsPage() {
           headlineOverride={headlineOverride}
         />
       </section>
+      </ScrollReveal>
 
       {/* 3. Core Quantitative Snapshot: Compass + 6 Axes (with Simulate Freely) */}
+      <ScrollReveal>
       <section
         id="compass"
         style={{
@@ -1007,8 +1017,10 @@ export default function ResultsPage() {
           />
         </div>
       </section>
+      </ScrollReveal>
 
       {/* 4. What Sets You Apart & Political Spectra Rose */}
+      <ScrollReveal>
       <section
         id="distinction"
         style={{
@@ -1036,8 +1048,10 @@ export default function ResultsPage() {
         />
         <SpectraRoseChart positions={positions} doubt={doubt} />
       </section>
+      </ScrollReveal>
 
       {/* 5. Unified Tabbed Deep Profile (zero duplicate thinkers/states/movements!) */}
+      <ScrollReveal>
       <section
         id="deep-profile"
         style={{
@@ -1134,8 +1148,10 @@ export default function ResultsPage() {
           </div>
         )}
       </section>
+      </ScrollReveal>
 
       {/* 6. Enrich posters with additional Archive & OpenValues tests */}
+      <ScrollReveal>
       <section
         id="more-tests"
         className="oa-card"
@@ -1191,8 +1207,7 @@ export default function ResultsPage() {
                   padding: '16px',
                   borderRadius: '14px',
                   background: done ? 'var(--brand-soft)' : 'var(--card-soft)',
-                  border: done ? `1px solid ${rec.accent}` : '1px solid var(--card-border)',
-                  borderTop: `3px solid ${rec.accent}`,
+                  border: done ? '1px solid var(--accent-em)' : '1px solid var(--card-border)',
                 }}
               >
                 <div>
@@ -1220,6 +1235,7 @@ export default function ResultsPage() {
           })}
         </div>
       </section>
+      </ScrollReveal>
 
       {/* Bottom Full-Bleed Dark Forest Band (flush above dark footer) */}
       <section className="oa-band-full-dark" style={{ marginTop: '56px' }}>

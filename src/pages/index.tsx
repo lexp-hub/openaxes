@@ -276,7 +276,7 @@ export default function HomePage() {
           ))}
         </div>
 
-        <div className="oa-grid-3" style={{ gap: '18px' }}>
+        <div className="oa-grid-3" style={{ gap: '16px' }}>
           {AXES.map((axis, idx) => {
             const it = isIt ? AXIS_IT[axis.name] : null;
             return (
@@ -284,11 +284,11 @@ export default function HomePage() {
                 key={axis.id}
                 className="oa-card oa-card-hover oa-stagger-item"
                 style={staggerStyle(idx + 1, {
-                  padding: '26px 24px',
+                  padding: '22px',
                   borderRadius: '20px',
                   display: 'flex',
                   flexDirection: 'column',
-                  gap: '16px',
+                  gap: '14px',
                   minWidth: 0,
                 })}
               >
@@ -296,9 +296,9 @@ export default function HomePage() {
                   <span
                     className="oa-icon-pop"
                     style={staggerStyle(idx + 1, {
-                      width: '54px',
-                      height: '54px',
-                      borderRadius: '14px',
+                      width: '46px',
+                      height: '46px',
+                      borderRadius: '13px',
                       background: AXIS_COLORS[axis.name],
                       display: 'inline-flex',
                       alignItems: 'center',
@@ -306,7 +306,7 @@ export default function HomePage() {
                       flexShrink: 0,
                     })}
                   >
-                    <AxisIcon axis={axis.name} size={28} color="#FFFFFF" strokeWidth={2.05} />
+                    <AxisIcon axis={axis.name} size={24} color="#FFFFFF" strokeWidth={2.05} />
                   </span>
                   <span className="oa-mono" style={{ fontSize: '12px', fontWeight: 700, color: 'var(--quiet)' }}>
                     {String(idx + 1).padStart(2, '0')}
@@ -314,7 +314,7 @@ export default function HomePage() {
                 </div>
 
                 <div>
-                  <h3 style={{ margin: '0 0 10px', fontSize: '22px', fontWeight: 700, color: 'var(--ink-strong)', lineHeight: 1.18 }}>
+                  <h3 style={{ margin: '0 0 8px', fontSize: '19.5px', fontWeight: 700, color: 'var(--ink-strong)', lineHeight: 1.2 }}>
                     {it ? it.name : axis.name}
                   </h3>
                   <div
@@ -323,7 +323,7 @@ export default function HomePage() {
                       flexWrap: 'wrap',
                       alignItems: 'center',
                       gap: '6px',
-                      padding: '6px 11px',
+                      padding: '5px 10px',
                       borderRadius: '10px',
                       background: 'var(--card-soft)',
                       border: '1px solid var(--card-border)',

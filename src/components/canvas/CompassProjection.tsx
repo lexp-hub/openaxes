@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react';
 import type { AnchorMatch } from '@/engine/dag/types';
-import { computeAggregateMeanDoubt } from '@/engine/math/doubt';
 import { projectToCompass } from '@/engine/math/projection';
 import { useThemeStore } from '@/engine/state/useTheme';
 import { AXIS_INDEX_MAP, createPositionVector } from '@/engine/math/vector';
@@ -34,7 +33,6 @@ export function CompassProjection({
   const isIt = locale === 'it';
   const t = UI_COPY[locale].results;
   const point = projectToCompass(positions);
-  const meanDoubt = computeAggregateMeanDoubt(doubt);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -161,20 +159,10 @@ export function CompassProjection({
       ctx.fillText(shortLbl, lx, ay + 3.2);
     }
 
-    // Respondent uncertainty radius halo
+    // Respondent dot (clean marker without outer halo circle)
     const ux = toPx(point.x);
     const uy = toPy(point.y);
-    const radius = Math.max(10, (meanDoubt / 100) * 44);
 
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.36)';
-    ctx.strokeStyle = 'rgba(17, 24, 39, 0.55)';
-    ctx.lineWidth = 1.3;
-    ctx.beginPath();
-    ctx.arc(ux, uy, radius, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-
-    // Respondent dot
     ctx.fillStyle = '#111827';
     ctx.beginPath();
     ctx.arc(ux, uy, 7.5, 0, Math.PI * 2);
@@ -201,7 +189,7 @@ export function CompassProjection({
     ctx.rotate(-Math.PI / 2);
     ctx.fillText(isIt ? 'MERCATI (+X)' : 'MARKETS (+X)', 0, 0);
     ctx.restore();
-  }, [point.x, point.y, meanDoubt, topAnchors, isIt, isDark]);
+  }, [point.x, point.y, topAnchors, isIt, isDark]);
 
   const vBars = [
     { val: positions[2] ?? 0, topLbl: 'TRAD', botLbl: 'PROG', topC: '#3B82F6', botC: '#10B981' },
@@ -349,10 +337,6 @@ export function CompassProjection({
           </div>
         </div>
       </div>
-
-      <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--quiet)' }}>
-        {t.compassSub}
-      </p>
     </div>
   );
 }

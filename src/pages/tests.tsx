@@ -19,7 +19,7 @@ import {
 } from 'lucide-react';
 import { ArchiveSubcatIcon } from '@/components/icons/SubAxisIcon';
 import { Shell } from '@/components/layout/Shell';
-import { staggerStyle, useInView } from '@/components/ui/ScrollReveal';
+import { ScrollReveal, staggerStyle, useInView } from '@/components/ui/ScrollReveal';
 import catalogData from '@/data/catalog/tests.json';
 import { getQuestionsForLengthMode } from '@/engine/catalog/runner';
 import type {
@@ -274,9 +274,9 @@ export default function TestsArchivePage() {
                 textTransform: 'uppercase',
                 padding: '4px 10px',
                 borderRadius: '999px',
-                background: 'rgba(167, 243, 208, 0.14)',
-                color: '#A7F3D0',
-                border: '1px solid rgba(167, 243, 208, 0.25)',
+                background: 'rgba(255, 255, 255, 0.08)',
+                color: '#DCE7E0',
+                border: '1px solid rgba(255, 255, 255, 0.14)',
               }}
             >
               {ALL_ENTRIES.length} {isIt ? 'Test' : 'Tests'} · 3 {isIt ? 'Lunghezze' : 'Depths'} · {isIt ? 'IT / EN' : 'EN / IT'}
@@ -321,7 +321,7 @@ export default function TestsArchivePage() {
                 width: '100%',
                 padding: '11px 16px 11px 40px',
                 borderRadius: '999px',
-                border: isDark ? '1px solid rgba(167, 243, 208, 0.3)' : '1px solid rgba(255, 255, 255, 0.45)',
+                border: isDark ? '1px solid rgba(255, 255, 255, 0.16)' : '1px solid rgba(255, 255, 255, 0.45)',
                 background: isDark ? 'rgba(255, 255, 255, 0.08)' : '#FFFFFF',
                 color: isDark ? '#F3F7F4' : '#17221D',
                 fontSize: '14px',
@@ -421,6 +421,7 @@ export default function TestsArchivePage() {
             </button>
           </div>
         ) : (
+          <ScrollReveal>
           <div
             style={{
               display: 'grid',
@@ -438,7 +439,6 @@ export default function TestsArchivePage() {
                 style={{
                   background: 'var(--card-bg)',
                   border: entry.kind === 'openaxes' ? '1.5px solid var(--accent-em)' : '1px solid var(--card-border)',
-                  borderTop: `3px solid ${entry.accent}`,
                   overflow: 'hidden',
                   display: 'flex',
                   flexDirection: 'column',
@@ -591,6 +591,7 @@ export default function TestsArchivePage() {
               );
             })}
           </div>
+          </ScrollReveal>
         )}
       </div>
     </Shell>

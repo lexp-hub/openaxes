@@ -86,22 +86,9 @@ a:focus-visible {
   outline-offset: 2px;
 }
 
-/* Soft static window light */
+/* Disabled decorative light glow for clean flat surfaces */
 .oa-light {
-  position: fixed;
-  inset: -20vmax;
-  pointer-events: none;
-  z-index: 0;
-  background: repeating-linear-gradient(
-    -24deg,
-    rgba(255, 255, 255, 0) 0 70px,
-    rgba(255, 255, 255, 0.45) 70px 120px,
-    rgba(255, 255, 255, 0) 120px 190px
-  );
-  filter: blur(26px);
-  opacity: 0.45;
-  mask-image: radial-gradient(ellipse 70% 60% at 78% 18%, #000 0%, transparent 75%);
-  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 78% 18%, #000 0%, transparent 75%);
+  display: none;
 }
 
 @keyframes oa-drift {
@@ -1092,13 +1079,13 @@ html[data-theme='dark'] {
   --surface-hover: #1d2b24;
   --card-bg: #15201b;
   --card-soft: #1d2b24;
-  --card-border: rgba(214, 232, 222, 0.12);
-  --card-border-hover: rgba(167, 243, 208, 0.3);
+  --card-border: rgba(255, 255, 255, 0.09);
+  --card-border-hover: rgba(255, 255, 255, 0.18);
   --ink: #d8e2dc;
   --ink-strong: #f2f6f3;
   --quiet: #93a69b;
-  --hair: rgba(214, 232, 222, 0.11);
-  --hair-strong: rgba(214, 232, 222, 0.22);
+  --hair: rgba(255, 255, 255, 0.08);
+  --hair-strong: rgba(255, 255, 255, 0.16);
   --brand: #6ee7b7;
   --brand-soft: rgba(110, 231, 183, 0.14);
   --accent-em: #6ee7b7;
@@ -1191,7 +1178,7 @@ html[data-theme='dark'] .oa-theme-btn {
 }
 
 html[data-theme='dark'] .oa-nav-link[data-active='true'] {
-  border-color: rgba(110, 231, 183, 0.35);
+  border-color: rgba(255, 255, 255, 0.16);
 }
 
 html[data-theme='dark'] .oa-card {
@@ -1202,7 +1189,7 @@ html[data-theme='dark'] .oa-card {
 
 html[data-theme='dark'] .oa-card[data-tone='dark'] {
   background: #121e18 !important;
-  border-color: rgba(167, 243, 208, 0.16) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
   color: #f2f6f3 !important;
 }
 
@@ -1233,7 +1220,7 @@ html[data-theme='dark'] textarea::placeholder {
 }
 
 html[data-theme='dark'] .oa-option-btn:hover {
-  border-color: rgba(167, 243, 208, 0.35);
+  border-color: rgba(255, 255, 255, 0.22);
   background: #22332b;
 }
 
@@ -1243,7 +1230,7 @@ html[data-theme='dark'] .oa-option-btn strong {
 
 html[data-theme='dark'] .oa-deck-peek {
   background: #16221d;
-  border-color: rgba(167, 243, 208, 0.12);
+  border-color: rgba(255, 255, 255, 0.08);
 }
 
 /* Header Theme Toggle Button */

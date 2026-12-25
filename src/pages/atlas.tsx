@@ -29,6 +29,7 @@ import {
   classifyGovernmentCategory,
 } from '@/components/icons/SubAxisIcon';
 import { Shell } from '@/components/layout/Shell';
+import { ScrollReveal, staggerStyle, useInView } from '@/components/ui/ScrollReveal';
 import theoreticalAnchors from '@/data/anchors/theoretical_anchors.json';
 import coreAxes from '@/data/axes/core_axes.json';
 import systemsData from '@/data/countries/systems.json';
@@ -154,6 +155,7 @@ export default function AtlasPage() {
   const [era, setEra] = useState<'all' | 'modern' | 'historical'>('all');
   const [visibleLimit, setVisibleLimit] = useState(PAGE_SIZE);
   const [detailItem, setDetailItem] = useState<DetailItem>(null);
+  const heroView = useInView<HTMLElement>();
 
   useEffect(() => {
     hydrateCheckpoint();
@@ -386,10 +388,12 @@ export default function AtlasPage() {
       body = (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
           {groups.map((grp) => (
-            <section key={grp.key} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              {renderGroupHeader(grp.key, fullCounts.get(grp.key) ?? grp.list.length)}
-              <div className="oa-atlas-grid">{grp.list.map(renderCard)}</div>
-            </section>
+            <ScrollReveal key={grp.key}>
+              <section style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                {renderGroupHeader(grp.key, fullCounts.get(grp.key) ?? grp.list.length)}
+                <div className="oa-atlas-grid">{grp.list.map(renderCard)}</div>
+              </section>
+            </ScrollReveal>
           ))}
         </div>
       );
@@ -486,6 +490,8 @@ export default function AtlasPage() {
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
         {/* Slim Single Editorial Hero Banner */}
         <section
+          ref={heroView.ref}
+          data-reveal-group={heroView.state}
           style={{
             background: 'var(--dark-band)',
             color: '#FFFFFF',
@@ -510,8 +516,12 @@ export default function AtlasPage() {
               gridTemplateColumns: 'repeat(8, 1fr)',
             }}
           >
-            {GOV_CATEGORIES.map((c) => (
-              <span key={c.id} style={{ background: c.color }} />
+            {GOV_CATEGORIES.map((c, idx) => (
+              <span
+                key={c.id}
+                className="oa-antenna-seg"
+                style={staggerStyle(idx, { background: c.color, display: 'block', height: '100%' })}
+              />
             ))}
           </div>
 
@@ -527,9 +537,9 @@ export default function AtlasPage() {
               textTransform: 'uppercase',
               padding: '4px 11px',
               borderRadius: '999px',
-              background: 'rgba(167, 243, 208, 0.14)',
-              color: '#A7F3D0',
-              border: '1px solid rgba(167, 243, 208, 0.25)',
+              background: 'rgba(255, 255, 255, 0.08)',
+              color: '#DCE7E0',
+              border: '1px solid rgba(255, 255, 255, 0.14)',
             }}
           >
             <Compass size={12} aria-hidden="true" />
@@ -964,7 +974,6 @@ export default function AtlasPage() {
                   type="button"
                   onClick={() => setDetailItem({ kind: 'anchor', data: m })}
                   className="oa-card oa-card-hover oa-atlas-card-btn"
-                  style={{ borderTop: `2.5px solid ${fam.color}` }}
                 >
                   {/* Row 1: Portrait + Name + Match % */}
                   <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
@@ -1069,7 +1078,6 @@ export default function AtlasPage() {
                   type="button"
                   onClick={() => setDetailItem({ kind: 'gov', data: row })}
                   className="oa-card oa-card-hover oa-atlas-card-btn"
-                  style={{ borderTop: `2.5px solid ${meta.color}` }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                     <GovernmentCategoryBadge category={row.catId} size={42} iconSize={20} />
@@ -1149,7 +1157,6 @@ export default function AtlasPage() {
                   type="button"
                   onClick={() => setDetailItem({ kind: 'sys', data: row })}
                   className="oa-card oa-card-hover oa-atlas-card-btn"
-                  style={{ borderTop: `2.5px solid ${eraColor}` }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                     <MiniFlag id={row.s.id} colors={row.s.flag_colors} width={38} height={25} />
@@ -1220,7 +1227,6 @@ export default function AtlasPage() {
                   type="button"
                   onClick={() => setDetailItem({ kind: 'mov', data: row })}
                   className="oa-card oa-card-hover oa-atlas-card-btn"
-                  style={{ borderTop: `2.5px solid ${regColor}` }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                     <MiniFlag id={row.m.id} colors={row.m.flag_colors} width={36} height={24} />
@@ -1280,7 +1286,7 @@ export default function AtlasPage() {
               </h2>
               <div className="oa-atlas-grid">
                 {CORE_VALUES.map((cv) => (
-                  <div key={cv.id} className="oa-card oa-card-hover" style={{ borderTop: `2.5px solid ${cv.color}`, padding: '18px' }}>
+                  <div key={cv.id} className="oa-card oa-card-hover" style={{ padding: '18px' }}>
                     <strong style={{ color: 'var(--ink-strong)', fontSize: '0.96rem' }}>{isIt ? cv.name_it : cv.name_en}</strong>
                     <div className="oa-mono" style={{ fontSize: '0.7rem', color: 'var(--quiet)', margin: '4px 0 6px' }}>
                       {isIt ? `${cv.neg_label_it} ↔ ${cv.pos_label_it}` : `${cv.neg_label_en} ↔ ${cv.pos_label_en}`}
@@ -1299,7 +1305,7 @@ export default function AtlasPage() {
               </h2>
               <div className="oa-atlas-grid">
                 {SUB_AXES.map((sa) => (
-                  <div key={sa.id} className="oa-card oa-card-hover" style={{ borderTop: `2.5px solid ${sa.color}`, display: 'flex', flexDirection: 'column', gap: '8px', padding: '18px' }}>
+                  <div key={sa.id} className="oa-card oa-card-hover" style={{ display: 'flex', flexDirection: 'column', gap: '8px', padding: '18px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                       <SubAxisBadge id={sa.id} color={sa.color} size={28} iconSize={15} />
                       <div style={{ minWidth: 0 }}>
@@ -1326,7 +1332,7 @@ export default function AtlasPage() {
               </h2>
               <div className="oa-grid-2">
                 {POLICY_ISSUES.map((pi) => (
-                  <div key={pi.id} className="oa-card oa-card-hover" style={{ borderTop: `2.5px solid ${pi.color}`, display: 'flex', alignItems: 'center', gap: '12px', padding: '18px' }}>
+                  <div key={pi.id} className="oa-card oa-card-hover" style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '18px' }}>
                     <PolicyBadge id={pi.id} color={pi.color} size={30} iconSize={16} />
                     <div style={{ minWidth: 0 }}>
                       <strong style={{ display: 'block', color: 'var(--ink-strong)' }}>{isIt ? pi.topic_it : pi.topic_en}</strong>
@@ -1345,7 +1351,7 @@ export default function AtlasPage() {
               </h2>
               <div className="oa-atlas-grid">
                 {CONFLICTS.map((cf) => (
-                  <div key={cf.id} className="oa-card oa-card-hover" style={{ borderTop: '2.5px solid var(--accent-em)', padding: '18px' }}>
+                  <div key={cf.id} className="oa-card oa-card-hover" style={{ padding: '18px' }}>
                     <span className="oa-mono" style={{ fontSize: '0.68rem', color: 'var(--quiet)' }}>
                       {cf.category.toUpperCase()}
                     </span>

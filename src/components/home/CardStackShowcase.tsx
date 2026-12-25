@@ -62,7 +62,7 @@ const TAG_MAP: Record<string, { en: string; it: string }> = {
 };
 
 function DeckIcon({ icon }: { icon: string }) {
-  const props = { size: 25, color: '#FFFFFF', strokeWidth: 2.1, 'aria-hidden': true as const };
+  const props = { size: 22, color: '#FFFFFF', strokeWidth: 2.1, 'aria-hidden': true as const };
   switch (icon) {
     case 'coins':
       return <Coins {...props} />;
@@ -306,12 +306,11 @@ export function CardStackShowcase() {
                     borderRadius: '20px',
                     background: isFront ? 'var(--card-bg)' : 'var(--card-soft)',
                     border: '1px solid var(--card-border)',
-                    borderTop: isFront ? `3.5px solid ${card.accent}` : '1px solid var(--card-border)',
                     padding: '24px 26px',
                     display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'flex-start',
-                    gap: '16px',
+                    gap: '14px',
                     overflow: 'hidden',
                     cursor: isFront ? 'grab' : 'pointer',
                     boxShadow: 'var(--shadow-card)',
@@ -321,9 +320,9 @@ export function CardStackShowcase() {
                     <div style={{ display: 'flex', alignItems: 'center', gap: '14px', minWidth: 0 }}>
                       <span
                         style={{
-                          width: '48px',
-                          height: '48px',
-                          borderRadius: '14px',
+                          width: '44px',
+                          height: '44px',
+                          borderRadius: '12px',
                           background: card.accent,
                           display: 'inline-flex',
                           alignItems: 'center',
@@ -347,12 +346,12 @@ export function CardStackShowcase() {
                             fontWeight: 700,
                             color: 'var(--quiet)',
                             letterSpacing: '0.05em',
-                            marginBottom: '5px',
+                            marginBottom: '4px',
                           }}
                         >
                           {(isIt ? card.tag_it : card.tag_en).toUpperCase()}
                         </span>
-                        <h3 style={{ margin: 0, fontFamily: 'var(--sans)', fontWeight: 700, fontSize: '21.5px', lineHeight: 1.18, letterSpacing: '-0.02em', color: 'var(--ink-strong)' }}>
+                        <h3 style={{ margin: 0, fontFamily: 'var(--sans)', fontWeight: 700, fontSize: '20px', lineHeight: 1.2, letterSpacing: '-0.02em', color: 'var(--ink-strong)' }}>
                           {isIt ? card.title_it : card.title_en}
                         </h3>
                       </div>
