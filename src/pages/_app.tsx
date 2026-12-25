@@ -8,10 +8,10 @@ export default function OpenAxesApp({ Component, pageProps }: AppProps) {
   return (
     <>
       <Head>
-        <title>OpenAxes — Epistemic Political Diagnostic Framework</title>
+        <title>OpenAxes — Political Map</title>
         <meta
           name="description"
-          content="Open-source, client-side, dynamically branching DAG epistemic framework for multidimensional political and philosophical mapping."
+          content="Map your political ideas across six axes with branching questions, 130 thinkers, 48 forms of government, and 75 states."
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href={`${BASE_PATH}/logo.svg`} type="image/svg+xml" />

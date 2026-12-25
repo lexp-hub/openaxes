@@ -64,8 +64,8 @@ const UNIQUE_FEATURES = [
   },
   {
     Icon: Compass,
-    title_en: 'Position + Epistemic Doubt',
-    title_it: 'Posizione + Dubbio',
+    title_en: 'Position + Certainty',
+    title_it: 'Posizione + Certezza',
     desc_en: 'Measures strength and certainty separately so nuance is never flattened into "Centrist".',
     desc_it: 'Misura direzione e incertezza separatamente: la prudenza non viene mai schiacciata in un finto centro.',
   },
