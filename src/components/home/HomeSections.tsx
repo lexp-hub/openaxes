@@ -57,10 +57,10 @@ const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
 const UNIQUE_FEATURES = [
   {
     Icon: GitBranch,
-    title_en: 'Reasoning Tree & Grafts',
+    title_en: 'Branching Reasoning Tree',
     title_it: 'Albero del ragionamento',
-    desc_en: 'Pick why you hold a view, not a blind agree/disagree slider; inspect every branch and contradiction.',
-    desc_it: 'Scegli il perché dietro ogni risposta, non un semplice accordo/disaccordo, con innesti e tensioni visibili.',
+    desc_en: 'Pick why you hold a view, not a blind slider; see every branch and self-correction.',
+    desc_it: 'Scegli il perché dietro ogni risposta, non un semplice accordo/disaccordo, con biforcazioni e correzioni visibili.',
   },
   {
     Icon: Compass,
@@ -124,15 +124,7 @@ export function HomePortraitSection() {
           className="oa-serif"
           style={{ margin: 0, fontSize: 'clamp(28px, 3.6vw, 40px)', lineHeight: 1.08 }}
         >
-          {isIt ? (
-            <>
-              Cosa rende diverso <em>OpenAxes</em>.
-            </>
-          ) : (
-            <>
-              What makes <em>OpenAxes</em> different.
-            </>
-          )}
+          {isIt ? 'Cosa rende diverso OpenAxes.' : 'What makes OpenAxes different.'}
         </h2>
         <p className="oa-muted" style={{ margin: 0, fontSize: '15px', lineHeight: 1.58 }}>
           {isIt
@@ -248,15 +240,7 @@ export function HomeResultShowcase() {
           className="oa-serif"
           style={{ margin: 0, fontSize: 'clamp(28px, 3.6vw, 42px)', lineHeight: 1.08 }}
         >
-          {isIt ? (
-            <>
-              Cosa contiene il tuo <em>profilo</em>.
-            </>
-          ) : (
-            <>
-              What your <em>profile</em> looks like.
-            </>
-          )}
+          {isIt ? 'Cosa contiene il tuo profilo.' : 'What your profile looks like.'}
         </h2>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '7px' }}>
@@ -287,30 +271,22 @@ export function HomeResultShowcase() {
         </div>
       </div>
 
-      {/* 2-Column Editorial Result Showcase (12Axes-inspired rhythm) */}
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
-          gap: '18px',
-          alignItems: 'stretch',
-        }}
-      >
-        {/* Left Card: Ideology + 3 Big Axis Bars + Ideal Form of Government */}
+      {/* Two-Tier Editorial Profile Showcase: Primary Tier (Ideology + 3 Axis Bars) / Secondary Tier (Gov + State + Thinker) */}
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+        {/* Primary Tier Card */}
         <article
           className="oa-card oa-stagger-item"
           style={staggerStyle(0, {
-            padding: '26px 26px',
+            padding: 'clamp(22px, 3vw, 30px)',
             borderRadius: '22px',
             borderTop: `4px solid ${prof.familyMeta.color}`,
             display: 'flex',
             flexDirection: 'column',
-            gap: '18px',
-            minWidth: 0,
+            gap: '24px',
           })}
         >
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '14px' }}>
-            <div style={{ minWidth: 0 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '16px', flexWrap: 'wrap' }}>
+            <div style={{ minWidth: 0, flex: '1 1 240px' }}>
               <span
                 style={{
                   display: 'inline-flex',
@@ -329,19 +305,18 @@ export function HomeResultShowcase() {
                 <SpectrumIcon id={prof.familyId} size={13} color={prof.familyMeta.color} />
                 {isIt ? prof.familyMeta.title_it : prof.familyMeta.title_en}
               </span>
-              <h3 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(26px, 3vw, 34px)', lineHeight: 1.08, color: 'var(--ink-strong)' }}>
+              <h3 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(28px, 3.2vw, 38px)', lineHeight: 1.08, color: 'var(--ink-strong)' }}>
                 {prof.topAnchor.anchor.label}
               </h3>
-              <div style={{ fontSize: '13.5px', color: 'var(--quiet)', marginTop: '6px' }}>
+              <div style={{ fontSize: '14px', color: 'var(--quiet)', marginTop: '6px' }}>
                 {prof.topAnchor.anchor.school_of_thought}
               </div>
             </div>
 
-            {/* Big Match % Ring */}
             <div
               style={{
-                width: '68px',
-                height: '68px',
+                width: '72px',
+                height: '72px',
                 borderRadius: '999px',
                 border: `3px solid ${prof.familyMeta.color}`,
                 background: 'var(--card-soft)',
@@ -352,17 +327,23 @@ export function HomeResultShowcase() {
                 flexShrink: 0,
               }}
             >
-              <span className="oa-mono" style={{ fontSize: '19px', fontWeight: 800, color: 'var(--ink-strong)', lineHeight: 1 }}>
+              <span className="oa-mono" style={{ fontSize: '20px', fontWeight: 800, color: 'var(--ink-strong)', lineHeight: 1 }}>
                 {Math.round(prof.topAnchor.confidenceScore)}%
               </span>
               <span style={{ fontSize: '9.5px', fontWeight: 700, color: 'var(--quiet)', textTransform: 'uppercase', marginTop: '2px' }}>
-                {isIt ? 'match' : 'fit'}
+                {isIt ? 'affinità' : 'match'}
               </span>
             </div>
           </div>
 
-          {/* 3 Strongest Axis Bars */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+          <div
+            className="oa-grid-3"
+            style={{
+              gap: '20px',
+              paddingTop: '18px',
+              borderTop: '1px solid var(--hair)',
+            }}
+          >
             {prof.topAxes.map((item, bIdx) => {
               const axisIt = isIt ? AXIS_IT[item.ax.name] : null;
               const pole = item.val >= 0
@@ -370,13 +351,13 @@ export function HomeResultShowcase() {
                 : (axisIt ? axisIt.negative_pole : item.ax.negative_pole);
               const axColor = AXIS_COLORS[item.ax.name];
               return (
-                <div key={item.ax.id} style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
+                <div key={item.ax.id} style={{ display: 'flex', flexDirection: 'column', gap: '8px', minWidth: 0 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontSize: '13.5px', fontWeight: 700, color: 'var(--ink-strong)', minWidth: 0 }}>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontSize: '14px', fontWeight: 700, color: 'var(--ink-strong)', minWidth: 0 }}>
                       <span
                         style={{
-                          width: '26px',
-                          height: '26px',
+                          width: '28px',
+                          height: '28px',
                           borderRadius: '8px',
                           background: axColor,
                           display: 'inline-flex',
@@ -385,12 +366,12 @@ export function HomeResultShowcase() {
                           flexShrink: 0,
                         }}
                       >
-                        <AxisIcon axis={item.ax.name} size={14} color="#FFFFFF" strokeWidth={2.2} />
+                        <AxisIcon axis={item.ax.name} size={15} color="#FFFFFF" strokeWidth={2.2} />
                       </span>
                       <span>{axisIt ? axisIt.name : item.ax.name}</span>
                     </span>
-                    <span className="oa-mono" style={{ fontSize: '12px', fontWeight: 700, color: 'var(--quiet)' }}>
-                      {item.pct}% · <span style={{ color: 'var(--ink-strong)' }}>{pole}</span>
+                    <span className="oa-mono" style={{ fontSize: '13px', fontWeight: 800, color: 'var(--ink-strong)' }}>
+                      {item.pct}%
                     </span>
                   </div>
                   <div style={{ height: '7px', borderRadius: '999px', background: 'rgba(125, 139, 130, 0.2)', overflow: 'hidden' }}>
@@ -404,142 +385,122 @@ export function HomeResultShowcase() {
                       })}
                     />
                   </div>
+                  <span style={{ fontSize: '12px', color: 'var(--quiet)' }}>{pole}</span>
                 </div>
               );
             })}
           </div>
-
-          {/* OpenAxes Exclusive: Ideal Form of Government Strip */}
-          <div
-            style={{
-              marginTop: 'auto',
-              padding: '13px 15px',
-              borderRadius: '14px',
-              background: 'var(--card-soft)',
-              border: `1px solid ${prof.govMeta.color}44`,
-              display: 'flex',
-              alignItems: 'center',
-              gap: '12px',
-            }}
-          >
-            <GovernmentCategoryBadge category={prof.govCat} size={40} iconSize={20} />
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <div className="oa-mono" style={{ fontSize: '10px', fontWeight: 700, color: 'var(--quiet)', letterSpacing: '0.05em' }}>
-                {isIt ? 'FORMA DI GOVERNO IDEALE' : 'IDEAL FORM OF GOVERNMENT'}
-              </div>
-              <strong style={{ display: 'block', fontSize: '15.5px', color: 'var(--ink-strong)', lineHeight: 1.25 }}>
-                {isIt ? prof.topGov.government.name_it : prof.topGov.government.name_en}
-              </strong>
-              <span style={{ fontSize: '12px', color: 'var(--quiet)' }}>
-                {isIt ? prof.govMeta.label_it : prof.govMeta.label_en}
-              </span>
-            </div>
-            <span className="oa-mono" style={{ fontSize: '14px', fontWeight: 800, color: 'var(--ink-strong)' }}>
-              {Math.round(prof.topGov.fitPct)}%
-            </span>
-          </div>
         </article>
 
-        {/* Right Column: Closest State + Closest Thinker */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '18px', minWidth: 0 }}>
-          {/* Closest State Card */}
+        {/* Secondary Tier: Lighter 3-Column Comparison Shelf */}
+        <div className="oa-grid-3" style={{ gap: '14px' }}>
+          {/* Ideal Government */}
           <article
-            className="oa-card oa-card-hover oa-stagger-item"
+            className="oa-stagger-item"
             style={staggerStyle(1, {
-              padding: '24px 24px',
-              borderRadius: '22px',
+              padding: '18px 20px',
+              borderRadius: '18px',
+              background: 'var(--card-soft)',
+              border: '1px solid var(--card-border)',
               display: 'flex',
               flexDirection: 'column',
-              gap: '14px',
-              flex: 1,
+              gap: '12px',
+              minWidth: 0,
             })}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
-              <span
-                className="oa-mono"
-                style={{
-                  fontSize: '10.5px',
-                  fontWeight: 700,
-                  letterSpacing: '0.05em',
-                  padding: '4px 10px',
-                  borderRadius: '999px',
-                  background: 'var(--card-soft)',
-                  border: '1px solid var(--card-border)',
-                  color: 'var(--accent-em)',
-                }}
-              >
+              <span className="oa-mono" style={{ fontSize: '10px', fontWeight: 700, letterSpacing: '0.06em', color: 'var(--quiet)' }}>
+                {isIt ? 'FORMA DI GOVERNO' : 'IDEAL GOVERNMENT'}
+              </span>
+              <span className="oa-mono" style={{ fontSize: '13px', fontWeight: 700, color: 'var(--ink-strong)' }}>
+                {Math.round(prof.topGov.fitPct)}%
+              </span>
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+              <GovernmentCategoryBadge category={prof.govCat} size={38} iconSize={19} />
+              <div style={{ minWidth: 0 }}>
+                <strong style={{ display: 'block', fontSize: '15.5px', fontWeight: 700, color: 'var(--ink-strong)', lineHeight: 1.2 }}>
+                  {isIt ? prof.topGov.government.name_it : prof.topGov.government.name_en}
+                </strong>
+                <span style={{ fontSize: '12px', color: 'var(--quiet)' }}>
+                  {isIt ? prof.govMeta.label_it : prof.govMeta.label_en}
+                </span>
+              </div>
+            </div>
+          </article>
+
+          {/* Closest State */}
+          <article
+            className="oa-stagger-item"
+            style={staggerStyle(2, {
+              padding: '18px 20px',
+              borderRadius: '18px',
+              background: 'var(--card-soft)',
+              border: '1px solid var(--card-border)',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '12px',
+              minWidth: 0,
+            })}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+              <span className="oa-mono" style={{ fontSize: '10px', fontWeight: 700, letterSpacing: '0.06em', color: 'var(--quiet)' }}>
                 {isIt ? 'STATO PIÙ AFFINE' : 'CLOSEST STATE'}
               </span>
-              <span className="oa-mono" style={{ fontSize: '15px', fontWeight: 800, color: 'var(--ink-strong)' }}>
+              <span className="oa-mono" style={{ fontSize: '13px', fontWeight: 700, color: 'var(--ink-strong)' }}>
                 {Math.round(prof.topState.fitPct)}%
               </span>
             </div>
-
-            <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
               <MiniFlag
                 id={prof.topState.state.id}
                 colors={prof.topState.state.flag_colors}
-                width={58}
-                height={38}
+                width={48}
+                height={32}
               />
               <div style={{ minWidth: 0 }}>
-                <strong style={{ display: 'block', fontSize: '21px', fontWeight: 700, color: 'var(--ink-strong)', lineHeight: 1.18 }}>
+                <strong style={{ display: 'block', fontSize: '15.5px', fontWeight: 700, color: 'var(--ink-strong)', lineHeight: 1.2 }}>
                   {isIt ? prof.topState.state.name_it : prof.topState.state.name_en}
                 </strong>
-                <div style={{ fontSize: '13.5px', color: 'var(--quiet)', marginTop: '3px' }}>
+                <span style={{ fontSize: '12px', color: 'var(--quiet)' }}>
                   {isIt ? prof.topState.state.system_it : prof.topState.state.system_en}
-                </div>
+                </span>
               </div>
             </div>
-
-            <p className="oa-muted" style={{ margin: 'auto 0 0', fontSize: '13.5px', lineHeight: 1.48 }}>
-              {isIt ? prof.topState.state.alignment_it : prof.topState.state.alignment_en}
-            </p>
           </article>
 
-          {/* Closest Thinker Card */}
+          {/* Closest Thinker */}
           <article
-            className="oa-card oa-card-hover oa-stagger-item"
-            style={staggerStyle(2, {
-              padding: '24px 24px',
-              borderRadius: '22px',
+            className="oa-stagger-item"
+            style={staggerStyle(3, {
+              padding: '18px 20px',
+              borderRadius: '18px',
+              background: 'var(--card-soft)',
+              border: '1px solid var(--card-border)',
               display: 'flex',
               flexDirection: 'column',
-              gap: '14px',
-              flex: 1,
+              gap: '12px',
+              minWidth: 0,
             })}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
-              <span
-                className="oa-mono"
-                style={{
-                  fontSize: '10.5px',
-                  fontWeight: 700,
-                  letterSpacing: '0.05em',
-                  padding: '4px 10px',
-                  borderRadius: '999px',
-                  background: 'var(--card-soft)',
-                  border: '1px solid var(--card-border)',
-                  color: 'var(--accent-em)',
-                }}
-              >
+              <span className="oa-mono" style={{ fontSize: '10px', fontWeight: 700, letterSpacing: '0.06em', color: 'var(--quiet)' }}>
                 {isIt ? 'PENSATORE PIÙ AFFINE' : 'CLOSEST THINKER'}
               </span>
-              <span className="oa-mono" style={{ fontSize: '15px', fontWeight: 800, color: 'var(--ink-strong)' }}>
+              <span className="oa-mono" style={{ fontSize: '13px', fontWeight: 700, color: 'var(--ink-strong)' }}>
                 {Math.round(prof.topAnchor.confidenceScore)}%
               </span>
             </div>
-
-            <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
               <img
                 src={`${BASE_PATH}/portraits/${prof.topAnchor.anchor.anchor_id}.jpg`}
                 alt={prof.topAnchor.anchor.thinker_name}
-                width={68}
-                height={68}
+                width={48}
+                height={48}
                 style={{
-                  width: '68px',
-                  height: '68px',
-                  borderRadius: '16px',
+                  width: '48px',
+                  height: '48px',
+                  borderRadius: '12px',
                   objectFit: 'cover',
                   objectPosition: 'top center',
                   border: '1px solid var(--card-border)',
@@ -547,36 +508,17 @@ export function HomeResultShowcase() {
                 }}
               />
               <div style={{ minWidth: 0 }}>
-                <strong style={{ display: 'block', fontSize: '21px', fontWeight: 700, color: 'var(--ink-strong)', lineHeight: 1.18 }}>
+                <strong style={{ display: 'block', fontSize: '15.5px', fontWeight: 700, color: 'var(--ink-strong)', lineHeight: 1.2 }}>
                   {prof.topAnchor.anchor.thinker_name}
                 </strong>
-                <div style={{ fontSize: '13.5px', color: 'var(--quiet)', marginTop: '3px' }}>
-                  {prof.topAnchor.anchor.thinker_role}
-                </div>
+                {prof.topAnchor.anchor.primary_texts[0] && (
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '11.5px', color: 'var(--quiet)', marginTop: '2px' }}>
+                    <BookOpen size={11} color="var(--accent-em)" style={{ flexShrink: 0 }} aria-hidden="true" />
+                    <span>{prof.topAnchor.anchor.primary_texts[0]}</span>
+                  </span>
+                )}
               </div>
             </div>
-
-            {prof.topAnchor.anchor.primary_texts[0] && (
-              <div
-                style={{
-                  marginTop: 'auto',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '7px',
-                  padding: '7px 11px',
-                  borderRadius: '10px',
-                  background: 'var(--card-soft)',
-                  border: '1px solid var(--card-border)',
-                  fontSize: '12.5px',
-                  color: 'var(--ink-strong)',
-                  fontWeight: 500,
-                  alignSelf: 'flex-start',
-                }}
-              >
-                <BookOpen size={14} color="var(--accent-em)" style={{ flexShrink: 0 }} aria-hidden="true" />
-                <span>{prof.topAnchor.anchor.primary_texts[0]}</span>
-              </div>
-            )}
           </article>
         </div>
       </div>
@@ -883,15 +825,7 @@ export function HomeAccuracySection() {
           className="oa-serif"
           style={{ margin: 0, fontSize: 'clamp(28px, 3.6vw, 42px)', lineHeight: 1.08 }}
         >
-          {isIt ? (
-            <>
-              Accuratezza verificata su <em>10 ideologie</em>.
-            </>
-          ) : (
-            <>
-              Verified accuracy across <em>10 ideologies</em>.
-            </>
-          )}
+          {isIt ? 'Accuratezza verificata su 10 ideologie.' : 'Verified accuracy across 10 ideologies.'}
         </h2>
         <p className="oa-muted" style={{ margin: 0, fontSize: '14.5px', lineHeight: 1.5, maxWidth: '420px' }}>
           {isIt
@@ -938,7 +872,7 @@ export function HomeAccuracySection() {
             <div className="oa-stagger-item" style={staggerStyle(2, { display: 'inline-flex', alignItems: 'baseline', gap: '8px' })}>
               <span style={{ fontSize: '26px', fontWeight: 800, color: 'var(--accent-em)', lineHeight: 1 }}>0%</span>
               <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--ink-strong)' }}>
-                {isIt ? 'saturazione assi' : 'axis clipping'}
+                {isIt ? 'distorsione punteggi' : 'score distortion'}
               </span>
             </div>
           </div>
@@ -946,11 +880,11 @@ export function HomeAccuracySection() {
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', fontSize: '12px', color: 'var(--quiet)' }}>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
               <span style={{ width: '10px', height: '10px', borderRadius: '3px', background: cRaw, display: 'inline-block' }} />
-              {isIt ? 'Somma grezza' : 'Flat additive'}
+              {isIt ? 'Somma semplice' : 'Simple sum'}
             </span>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
               <span style={{ width: '10px', height: '10px', borderRadius: '3px', background: cNorm, display: 'inline-block' }} />
-              {isIt ? 'OpenAxes calibrato' : 'Calibrated OpenAxes'}
+              {isIt ? 'Modello calibrato' : 'Calibrated model'}
             </span>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
               <span style={{ width: '10px', height: '10px', borderRadius: '3px', background: cExact, display: 'inline-block' }} />
@@ -1064,27 +998,33 @@ export function HomeAccuracySection() {
           })}
         </svg>
 
-        {/* Footer methodological note */}
+        {/* Separated Technical Footnote Box */}
         <div
           style={{
             display: 'flex',
             flexWrap: 'wrap',
             justifyContent: 'space-between',
             alignItems: 'center',
-            gap: '10px',
-            paddingTop: '12px',
-            borderTop: '1px solid var(--hair)',
-            fontSize: '12.5px',
+            gap: '10px 18px',
+            padding: '12px 16px',
+            borderRadius: '12px',
+            background: 'var(--card-soft)',
+            border: '1px solid var(--card-border)',
+            fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
+            fontSize: '11.5px',
             color: 'var(--quiet)',
           }}
         >
-          <span>
-            <code style={{ fontSize: '12px', color: 'var(--accent-em)', fontWeight: 600 }}>
+          <span style={{ display: 'inline-flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px' }}>
+            <strong style={{ color: 'var(--ink-strong)', fontSize: '10px', letterSpacing: '0.06em' }}>
+              {isIt ? 'NOTA TECNICA' : 'TECHNICAL NOTE'}
+            </strong>
+            <code style={{ color: 'var(--accent-em)', fontWeight: 600 }}>
               tests/ideology_accuracy_benchmark.test.ts
             </code>
           </span>
-          <Link href="/atlas" style={{ color: 'var(--accent-em)', fontWeight: 700, fontSize: '12.5px' }}>
-            {isIt ? 'Esplora i 130 vettori nell’Atlante →' : 'Inspect all 130 vectors in Atlas →'}
+          <Link href="/atlas" style={{ color: 'var(--accent-em)', fontWeight: 700, fontSize: '11.5px' }}>
+            {isIt ? '130 profili di riferimento →' : '130 reference profiles →'}
           </Link>
         </div>
       </div>

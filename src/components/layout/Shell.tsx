@@ -28,7 +28,7 @@ export function Shell({ children, flushBottom = false, wide = false }: ShellProp
         <main className={['oa-main', flushBottom ? 'oa-main-flush' : '', wide ? 'oa-main-wide' : ''].filter(Boolean).join(' ')}>{children}</main>
         <footer className="oa-footer-dark">
           <div className="oa-footer-inner">
-            <div className="oa-footer-top">
+            <div className="oa-footer-bottom">
               <div>
                 <Link
                   href="/"
@@ -72,24 +72,12 @@ export function Shell({ children, flushBottom = false, wide = false }: ShellProp
                   </svg>
                   <span>OpenAxes</span>
                 </Link>
+                <p style={{ margin: 0, fontSize: '13px', color: '#7D8B82', maxWidth: '320px', lineHeight: 1.55 }}>
+                  {isIt
+                    ? 'Mappa politica ad albero su sei assi.'
+                    : 'Branching political map across six axes.'}
+                </p>
               </div>
-
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center' }}>
-                <Link href="/evaluate" className="oa-footer-pill">
-                  {isIt ? 'Inizia il test →' : 'Start test →'}
-                </Link>
-                <Link href="/tests" className="oa-footer-pill">
-                  {isIt ? 'Esplora l’Archivio' : 'Browse Archive'}
-                </Link>
-              </div>
-            </div>
-
-            <div className="oa-footer-bottom">
-              <p style={{ margin: 0, fontSize: '13px', color: '#7D8B82', maxWidth: '340px', lineHeight: 1.55 }}>
-                {isIt
-                  ? 'Diagnostica politica ad albero su sei assi.'
-                  : 'Branching political diagnostic across six axes.'}
-              </p>
 
               <div className="oa-footer-cols">
                 <div>

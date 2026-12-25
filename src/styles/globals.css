@@ -240,8 +240,28 @@ a:focus-visible {
 }
 
 @media (max-width: 820px) {
+  .oa-header-inner {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
   .oa-nav-links {
-    display: none;
+    order: 3;
+    flex: 1 0 100%;
+    justify-content: center;
+    gap: 6px;
+    padding-top: 8px;
+    border-top: 1px solid var(--hair);
+    overflow-x: auto;
+  }
+  .oa-nav-link {
+    font-size: 12.5px;
+    padding: 5px 12px;
+    border: 1px solid var(--card-border);
+    background: var(--card-bg);
+    white-space: nowrap;
+  }
+  .oa-nav-link[data-active='true'] {
+    border-color: rgba(29, 75, 59, 0.28);
   }
 }
 
@@ -951,37 +971,6 @@ a:focus-visible {
   }
 }
 
-/* Mobile-first sub-navigation strip inside header */
-.oa-mobile-nav {
-  display: none;
-}
-
-@media (max-width: 820px) {
-  .oa-mobile-nav {
-    display: flex;
-    justify-content: center;
-    gap: 6px;
-    padding: 0 var(--gutter) 9px;
-    overflow-x: auto;
-  }
-  .oa-mobile-nav a {
-    font-size: 12.5px;
-    font-weight: 500;
-    color: var(--ink);
-    padding: 5px 12px;
-    border-radius: 999px;
-    border: 1px solid var(--card-border);
-    background: var(--card-bg);
-    white-space: nowrap;
-  }
-  .oa-mobile-nav a[data-active='true'] {
-    color: var(--brand);
-    background: var(--brand-soft);
-    border-color: rgba(29, 75, 59, 0.22);
-    font-weight: 700;
-  }
-}
-
 /* Compass row & companion vertical bars */
 .oa-compass-row {
   display: flex;
@@ -1201,13 +1190,8 @@ html[data-theme='dark'] .oa-theme-btn {
   color: #e8ece6;
 }
 
-html[data-theme='dark'] .oa-mobile-nav a {
-  color: #b7c7bd;
-}
-
-html[data-theme='dark'] .oa-mobile-nav a[data-active='true'] {
-  color: #a7f3d0;
-  background: rgba(110, 231, 183, 0.14);
+html[data-theme='dark'] .oa-nav-link[data-active='true'] {
+  border-color: rgba(110, 231, 183, 0.35);
 }
 
 html[data-theme='dark'] .oa-card {

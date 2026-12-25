@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { ArrowRight, Clock } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { ShareResultCard } from '@/components/canvas/ShareResultCard';
 import { CardStackShowcase } from '@/components/home/CardStackShowcase';
 import {
@@ -25,44 +25,36 @@ const AXES = coreAxes as AxisDefinition[];
 const ANCHORS = theoreticalAnchors as TheoreticalAnchor[];
 const MODES: TestMode[] = ['bodhi', 'irminsul', 'yggdrasil'];
 
-const MODE_TIME: Record<TestMode, string> = {
-  bodhi: '~5 min',
-  irminsul: '~12 min',
-  yggdrasil: '~25 min',
+const FORMAT_META: Record<
+  TestMode,
+  { time: string; label_en: string; label_it: string; cta_en: string; cta_it: string }
+> = {
+  bodhi: {
+    time: '5 min',
+    label_en: 'Quick',
+    label_it: 'Breve',
+    cta_en: 'Start Quick →',
+    cta_it: 'Avvia Breve →',
+  },
+  irminsul: {
+    time: '12 min',
+    label_en: 'Standard',
+    label_it: 'Standard',
+    cta_en: 'Start Standard →',
+    cta_it: 'Avvia Standard →',
+  },
+  yggdrasil: {
+    time: '25 min',
+    label_en: 'Deep',
+    label_it: 'Completo',
+    cta_en: 'Start Deep →',
+    cta_it: 'Avvia Completo →',
+  },
 };
 
-const MODE_PRECISION: Record<TestMode, number> = {
-  bodhi: 2,
-  irminsul: 3,
-  yggdrasil: 3,
-};
-
-const SAMPLE_PROFILES = [
-  {
-    id: 'lib_soc',
-    label_en: 'Libertarian Socialism',
-    label_it: 'Socialismo Libertario',
-    positions: new Float64Array([78, -74, 72, 28, 66, 74]),
-    doubt: new Float64Array([14, 18, 16, 26, 20, 14]),
-  },
-  {
-    id: 'ordolib',
-    label_en: 'Ordoliberalism',
-    label_it: 'Ordoliberalismo',
-    positions: new Float64Array([-32, 54, -18, -12, 18, -30]),
-    doubt: new Float64Array([18, 14, 22, 20, 18, 16]),
-  },
-  {
-    id: 'distributism',
-    label_en: 'Distributism',
-    label_it: 'Distributismo',
-    positions: new Float64Array([54, -10, -62, -40, 42, -10]),
-    doubt: new Float64Array([16, 20, 14, 22, 18, 24]),
-  },
-].map((p) => ({
-  ...p,
-  anchors: rankTheoreticalAnchors(p.positions, p.doubt, ANCHORS),
-}));
+const HERO_SAMPLE_POSITIONS = new Float64Array([78, -74, 72, 28, 66, 74]);
+const HERO_SAMPLE_DOUBT = new Float64Array([14, 18, 16, 26, 20, 14]);
+const HERO_SAMPLE_ANCHORS = rankTheoreticalAnchors(HERO_SAMPLE_POSITIONS, HERO_SAMPLE_DOUBT, ANCHORS);
 
 export default function HomePage() {
   const router = useRouter();
@@ -74,7 +66,6 @@ export default function HomePage() {
   const locale = useLocaleStore((s) => s.locale);
   const isIt = locale === 'it';
   const t = UI_COPY[locale];
-  const [sampleIdx, setSampleIdx] = useState(0);
   const axesView = useInView<HTMLElement>();
   const depthView = useInView<HTMLElement>();
 
@@ -82,7 +73,6 @@ export default function HomePage() {
     hydrateCheckpoint();
   }, [hydrateCheckpoint]);
 
-  const activeSample = SAMPLE_PROFILES[sampleIdx]!;
   const hasInterruptedTest = status === 'in_progress' && visitedNodeIds.length > 0;
   const totalTarget = MODE_CONFIGS[mode].targetNodes;
 
@@ -93,15 +83,15 @@ export default function HomePage() {
 
   return (
     <Shell flushBottom>
-      {/* Band 1 — Hero: Mode Launcher Cards (left) + Result Preview Stage (right) */}
+      {/* Band 1 — Hero: Single Clear Primary CTA (left) + Flagship Preview Poster (right) */}
       <section className="oa-hero-grid" style={{ paddingBottom: 'clamp(44px, 6vw, 72px)' }}>
         <div>
           <h1
             className="oa-serif oa-hero-stagger"
             style={{
-              margin: '0 0 14px',
-              fontSize: 'clamp(36px, 4.8vw, 56px)',
-              lineHeight: 1.05,
+              margin: '0 0 16px',
+              fontSize: 'clamp(38px, 4.9vw, 58px)',
+              lineHeight: 1.04,
             }}
           >
             {t.hero.titleStart}
@@ -111,17 +101,17 @@ export default function HomePage() {
           <p
             className="oa-muted oa-hero-stagger oa-d1"
             style={{
-              fontSize: '16px',
-              margin: '0 0 22px',
+              fontSize: '16.5px',
+              margin: '0 0 26px',
               maxWidth: '460px',
-              lineHeight: 1.54,
+              lineHeight: 1.56,
             }}
           >
             {t.hero.subtitle}
           </p>
 
           {hasInterruptedTest && (
-            <div style={{ marginBottom: '12px' }}>
+            <div style={{ marginBottom: '12px', maxWidth: '420px' }}>
               <Link
                 href="/evaluate"
                 className="oa-btn oa-btn-primary"
@@ -134,155 +124,59 @@ export default function HomePage() {
                 }}
               >
                 <span>
-                  {t.hero.resumeBtn} ({visitedNodeIds.length}/{totalTarget})
+                  {t.hero.resumeBtn} ({visitedNodeIds.length}/{totalTarget} {isIt ? 'domande' : 'questions'})
                 </span>
                 <ArrowRight size={16} aria-hidden="true" />
               </Link>
             </div>
           )}
 
-          {/* 3 Stacked Mode Launch Cards */}
-          <div className="oa-hero-stagger oa-d2" style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '18px' }}>
-            {MODES.map((modeKey) => {
-              const cfg = MODE_CONFIGS[modeKey];
-              const recommended = modeKey === 'irminsul';
-              const dots = MODE_PRECISION[modeKey];
-              return (
-                <button
-                  key={modeKey}
-                  type="button"
-                  onClick={() => handleLaunch(modeKey)}
-                  style={{
-                    width: '100%',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    gap: '14px',
-                    padding: '14px 18px',
-                    borderRadius: '14px',
-                    background: 'var(--card-bg)',
-                    border: recommended ? '1.5px solid var(--accent-em)' : '1px solid var(--card-border)',
-                    textAlign: 'left',
-                    boxShadow: 'var(--shadow-card)',
-                    transition: 'transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease',
-                  }}
-                >
-                  <div style={{ minWidth: 0 }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                      <span
-                        className="oa-mono"
-                        style={{ fontSize: '10.5px', fontWeight: 700, color: 'var(--accent-em)', letterSpacing: '0.06em' }}
-                      >
-                        {cfg.label.toUpperCase()}
-                      </span>
-                      {recommended && (
-                        <span
-                          style={{
-                            fontSize: '9.5px',
-                            fontWeight: 700,
-                            padding: '2px 7px',
-                            borderRadius: '999px',
-                            background: 'var(--btn-primary-bg)',
-                            color: 'var(--btn-primary-fg)',
-                            letterSpacing: '0.04em',
-                          }}
-                        >
-                          {isIt ? 'CONSIGLIATO' : 'RECOMMENDED'}
-                        </span>
-                      )}
-                    </div>
-                    <div style={{ fontSize: '21px', fontWeight: 800, color: 'var(--ink-strong)', lineHeight: 1.2 }}>
-                      {cfg.targetNodes}{' '}
-                      <span style={{ fontSize: '13.5px', fontWeight: 500, color: 'var(--quiet)' }}>
-                        {t.depthSection.nodes}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexShrink: 0 }}>
-                    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '3px' }}>
-                      <span
-                        style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '4px',
-                          fontSize: '12px',
-                          fontWeight: 600,
-                          color: 'var(--quiet)',
-                        }}
-                      >
-                        <Clock size={12} aria-hidden="true" />
-                        {MODE_TIME[modeKey]}
-                      </span>
-                      <span
-                        style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}
-                        aria-label={isIt ? `Precisione ${dots} su 3` : `Precision ${dots} of 3`}
-                      >
-                        {[1, 2, 3].map((d) => (
-                          <span
-                            key={d}
-                            style={{
-                              width: '6px',
-                              height: '6px',
-                              borderRadius: '999px',
-                              background: d <= dots ? 'var(--accent-em)' : 'var(--hair-strong)',
-                            }}
-                          />
-                        ))}
-                      </span>
-                    </div>
-
-                    <span
-                      style={{
-                        width: '34px',
-                        height: '34px',
-                        borderRadius: '10px',
-                        background: 'var(--btn-primary-bg)',
-                        color: 'var(--btn-primary-fg)',
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                      }}
-                    >
-                      <ArrowRight size={16} aria-hidden="true" />
-                    </span>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '18px', alignItems: 'center' }}>
-            <Link
-              href="/tests"
+          <div className="oa-hero-stagger oa-d2" style={{ display: 'flex', flexDirection: 'column', gap: '14px', alignItems: 'flex-start' }}>
+            <button
+              type="button"
+              onClick={() => handleLaunch('irminsul')}
+              className="oa-btn oa-btn-primary"
               style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '5px',
-                fontSize: '13.5px',
-                fontWeight: 600,
-                color: 'var(--accent-em)',
+                padding: '15px 26px',
+                fontSize: '15.5px',
+                fontWeight: 700,
+                boxShadow: 'var(--shadow-card)',
               }}
             >
-              {isIt ? 'Archivio (18 test) →' : 'Archive (18 tests) →'}
-            </Link>
-            <Link
-              href="/atlas"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '5px',
-                fontSize: '13.5px',
-                fontWeight: 600,
-                color: 'var(--quiet)',
-              }}
-            >
-              {isIt ? 'Esplora Atlante →' : 'Explore Atlas →'}
-            </Link>
+              <span>{isIt ? 'Inizia il test consigliato · ~12 min' : 'Start recommended test · ~12 min'}</span>
+              <ArrowRight size={17} aria-hidden="true" />
+            </button>
+
+            <span style={{ fontSize: '13px', color: 'var(--quiet)' }}>
+              {isIt ? '72 domande · Nessun account richiesto' : '72 questions · No account required'}
+            </span>
+
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px 22px', alignItems: 'center', marginTop: '4px' }}>
+              <a
+                href="#depth"
+                style={{
+                  fontSize: '13.5px',
+                  fontWeight: 600,
+                  color: 'var(--accent-em)',
+                }}
+              >
+                {isIt ? 'Scegli la durata (5 / 12 / 25 min) ↓' : 'Choose depth (5 / 12 / 25 min) ↓'}
+              </a>
+              <Link
+                href="/tests"
+                style={{
+                  fontSize: '13.5px',
+                  fontWeight: 600,
+                  color: 'var(--quiet)',
+                }}
+              >
+                {isIt ? 'Esplora i 18 test →' : 'Browse Archive (18 tests) →'}
+              </Link>
+            </div>
           </div>
         </div>
 
-        {/* Right Showcase Stage with 3-Profile Switcher */}
+        {/* Right Showcase Stage — single flagship preview */}
         <div
           className="oa-card oa-hero-stagger oa-d3"
           style={{
@@ -298,14 +192,14 @@ export default function HomePage() {
         >
           <div style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
             <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--quiet)' }}>
-              {isIt ? 'Anteprima' : 'Preview'} · {isIt ? activeSample.label_it : activeSample.label_en}
+              {isIt ? 'Anteprima risultato' : 'Result preview'}
             </span>
             <Link
               href="/results?demo=1"
-              className="oa-btn oa-btn-primary"
+              className="oa-btn oa-btn-secondary"
               style={{ padding: '7px 14px', fontSize: '12.5px' }}
             >
-              {isIt ? 'Vedi risultato →' : 'View sample →'}
+              {isIt ? 'Vedi esempio →' : 'View sample →'}
             </Link>
           </div>
           <Link
@@ -315,48 +209,21 @@ export default function HomePage() {
           >
             <ShareResultCard
               modeLabel="Yggdrasil"
-              positions={activeSample.positions}
-              doubt={activeSample.doubt}
-              rankedAnchors={activeSample.anchors}
+              positions={HERO_SAMPLE_POSITIONS}
+              doubt={HERO_SAMPLE_DOUBT}
+              rankedAnchors={HERO_SAMPLE_ANCHORS}
               graftCount={1}
               defaultFormat="horizontal"
               previewOnly
             />
           </Link>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', flexWrap: 'wrap' }}>
-            {SAMPLE_PROFILES.map((prof, idx) => {
-              const active = idx === sampleIdx;
-              return (
-                <button
-                  key={prof.id}
-                  type="button"
-                  onClick={() => setSampleIdx(idx)}
-                  aria-pressed={active}
-                  style={{
-                    border: active ? '1px solid var(--btn-primary-bg)' : '1px solid var(--card-border)',
-                    borderRadius: '999px',
-                    padding: '5px 12px',
-                    background: active ? 'var(--btn-primary-bg)' : 'var(--card-soft)',
-                    color: active ? 'var(--btn-primary-fg)' : 'var(--quiet)',
-                    fontSize: '11.5px',
-                    fontWeight: active ? 600 : 500,
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    transition: 'background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease',
-                  }}
-                >
-                  {isIt ? prof.label_it : prof.label_en}
-                </button>
-              );
-            })}
-          </div>
         </div>
       </section>
 
       {/* Band 2 — What Makes OpenAxes Different (6 Real Advantages, Borderless 3×2) */}
       <HomePortraitSection />
 
-      {/* Band 3 — 12Axes-Inspired 2-Column Live Result Showcase */}
+      {/* Band 3 — Two-Tier Editorial Result Showcase (only interactive 3-profile switcher) */}
       <HomeResultShowcase />
 
       {/* Band 4 — The 6 Core Axes / Main Values (Large Icons & Clean Poles) */}
@@ -378,15 +245,7 @@ export default function HomePage() {
           }}
         >
           <h2 className="oa-serif" style={{ fontSize: 'clamp(28px, 3.6vw, 42px)', margin: 0, lineHeight: 1.08 }}>
-            {isIt ? (
-              <>
-                I <em>6 valori principali</em>.
-              </>
-            ) : (
-              <>
-                The <em>6 core axes</em>.
-              </>
-            )}
+            {isIt ? 'I 6 valori principali.' : 'The 6 core axes.'}
           </h2>
           <Link
             href="/atlas"
@@ -488,29 +347,37 @@ export default function HomePage() {
       {/* Band 5 — Verified Accuracy Chart */}
       <HomeAccuracySection />
 
-      {/* Band 6 — Enlarged Interactive Archive Card-Stack Showcase */}
+      {/* Band 6 — Interactive Archive Card-Stack Showcase */}
       <ScrollReveal>
         <section className="oa-home-sec" style={{ padding: '56px 0 64px', borderTop: '1px solid var(--hair)' }}>
           <CardStackShowcase />
         </section>
       </ScrollReveal>
 
-      {/* Band 7 — Full-Bleed Dark Forest Depth Selector (flush against dark footer) */}
-      <section ref={depthView.ref} data-reveal-group={depthView.state} className="oa-band-full-dark">
+      {/* Band 7 — Single Dedicated Depth Selector Band (flush against dark footer) */}
+      <section id="depth" ref={depthView.ref} data-reveal-group={depthView.state} className="oa-band-full-dark">
         <div className="oa-band-full-inner">
           <h2 className="oa-serif" style={{ fontSize: 'clamp(28px, 3.8vw, 42px)', margin: '0 0 10px', color: '#FFFFFF' }}>
-            {t.depthSection.titleStart}
-            <em>{t.depthSection.titleEm}</em>.
+            {isIt ? (
+              <>
+                Scegli la tua <em>profondità</em>.
+              </>
+            ) : (
+              <>
+                Choose your <em>depth</em>.
+              </>
+            )}
           </h2>
           <p className="oa-muted" style={{ margin: '0 0 32px', maxWidth: '520px', fontSize: '15.5px' }}>
             {isIt
-              ? 'Le stesse tre lunghezze valgono per OpenAxes e per ogni test dell’Archivio.'
+              ? 'Le stesse tre durate valgono per OpenAxes e per ogni test dell’Archivio.'
               : 'The same three lengths apply to OpenAxes and every test in the Archive.'}
           </p>
 
           <div className="oa-grid-3">
             {MODES.map((modeKey, idx) => {
               const cfg = MODE_CONFIGS[modeKey];
+              const fmt = FORMAT_META[modeKey];
               const itDesc = isIt ? MODE_IT[modeKey].description : cfg.description;
               const isRec = modeKey === 'irminsul';
               return (
@@ -521,8 +388,8 @@ export default function HomePage() {
                     display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'space-between',
-                    gap: '20px',
-                    padding: '24px',
+                    gap: '22px',
+                    padding: '26px',
                     borderRadius: '18px',
                     background: isRec ? '#FFFFFF' : 'rgba(255, 255, 255, 0.06)',
                     color: isRec ? '#17221D' : 'inherit',
@@ -536,13 +403,13 @@ export default function HomePage() {
                         justifyContent: 'space-between',
                         alignItems: 'center',
                         gap: '8px',
-                        marginBottom: '10px',
+                        marginBottom: '8px',
                       }}
                     >
-                      <h3 className="oa-serif" style={{ margin: 0, fontSize: '26px', color: isRec ? '#17221D' : '#FFFFFF' }}>
-                        {cfg.label}
+                      <h3 style={{ margin: 0, fontSize: '25px', fontWeight: 800, letterSpacing: '-0.02em', color: isRec ? '#15211C' : '#FFFFFF', lineHeight: 1.15 }}>
+                        {fmt.time} · {isIt ? fmt.label_it : fmt.label_en}
                       </h3>
-                      {isRec ? (
+                      {isRec && (
                         <span
                           style={{
                             fontSize: '10px',
@@ -552,31 +419,29 @@ export default function HomePage() {
                             background: '#1D4B3B',
                             color: '#FFFFFF',
                             letterSpacing: '0.04em',
+                            flexShrink: 0,
                           }}
                         >
                           {isIt ? 'CONSIGLIATO' : 'RECOMMENDED'}
                         </span>
-                      ) : (
-                        <span className="oa-mono" style={{ fontSize: '12px', color: 'var(--dark-quiet)' }}>
-                          {MODE_TIME[modeKey]}
-                        </span>
                       )}
                     </div>
                     <div
+                      className="oa-mono"
                       style={{
-                        fontSize: '14.5px',
-                        fontWeight: 700,
-                        marginBottom: '8px',
+                        fontSize: '12.5px',
+                        fontWeight: 600,
+                        marginBottom: '12px',
                         color: isRec ? '#1D4B3B' : '#A7F3D0',
                       }}
                     >
-                      {cfg.targetNodes} {t.depthSection.nodes} · {MODE_TIME[modeKey]}
+                      {cfg.label} · {cfg.targetNodes} {isIt ? 'domande' : 'questions'}
                     </div>
                     <p
                       style={{
                         fontSize: '14px',
                         margin: 0,
-                        lineHeight: 1.52,
+                        lineHeight: 1.54,
                         color: isRec ? '#4B5563' : 'var(--dark-quiet)',
                       }}
                     >
@@ -594,7 +459,7 @@ export default function HomePage() {
                     }}
                     onClick={() => handleLaunch(cfg.mode)}
                   >
-                    {t.depthSection.begin} {cfg.label} →
+                    {isIt ? fmt.cta_it : fmt.cta_en}
                   </button>
                 </div>
               );

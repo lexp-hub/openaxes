@@ -61,12 +61,6 @@ const TAG_MAP: Record<string, { en: string; it: string }> = {
   moral_ethics: { en: 'Ethics & Culture', it: 'Etica e Cultura' },
 };
 
-const LENGTH_MODES: { key: CatalogLengthMode; label: string; en: string; it: string }[] = [
-  { key: 'bodhi', label: 'Bodhi', en: 'Short', it: 'Breve' },
-  { key: 'irminsul', label: 'Irminsul', en: 'Standard', it: 'Standard' },
-  { key: 'yggdrasil', label: 'Yggdrasil', en: 'Deep', it: 'Lungo' },
-];
-
 function DeckIcon({ icon }: { icon: string }) {
   const props = { size: 25, color: '#FFFFFF', strokeWidth: 2.1, 'aria-hidden': true as const };
   switch (icon) {
@@ -219,13 +213,12 @@ export function CardStackShowcase() {
       >
         <div>
           <h2 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(28px, 3.6vw, 40px)' }}>
-            {isIt ? 'Scorri i ' : 'Browse the '}
-            <em>{isIt ? 'test' : 'deck'}</em>.
+            {isIt ? 'Esplora gli altri test.' : 'Browse other tests.'}
           </h2>
           <p className="oa-muted" style={{ margin: '4px 0 0', fontSize: '15px' }}>
             {isIt
-              ? 'Trascina la scheda a destra o sinistra per esplorare OpenAxes e le categorie dell’Archivio.'
-              : 'Swipe or drag the deck to browse OpenAxes and tests from the Archive.'}
+              ? 'Trascina la scheda a destra o sinistra per scoprire i percorsi tematici dell’Archivio.'
+              : 'Swipe or drag the deck to explore thematic tests from the Archive.'}
           </p>
         </div>
 
@@ -397,55 +390,39 @@ export function CardStackShowcase() {
                     {isIt ? card.desc_it : card.desc_en}
                   </p>
 
-                  {card.kind === 'values' ? (
+                  <div
+                    style={{
+                      marginTop: 'auto',
+                      paddingTop: '12px',
+                      borderTop: '1px solid var(--hair)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: '12px',
+                    }}
+                  >
+                    <span className="oa-mono" style={{ fontSize: '12px', color: 'var(--quiet)' }}>
+                      {card.kind === 'values'
+                        ? isIt ? '4 bivi rapidi' : '4 branching steps'
+                        : isIt
+                          ? `3 durate · fino a ${card.counts.yggdrasil} dom.`
+                          : `3 lengths · up to ${card.counts.yggdrasil} Q`}
+                    </span>
                     <button
                       type="button"
-                      onClick={() => handleLaunch(card, 'bodhi')}
+                      onClick={() => handleLaunch(card, card.kind === 'values' ? 'bodhi' : 'irminsul')}
                       className="oa-btn oa-btn-primary"
                       style={{
-                        width: '100%',
-                        marginTop: 'auto',
-                        background: 'var(--btn-primary-bg)',
-                        color: 'var(--btn-primary-fg)',
-                        border: '1px solid var(--btn-primary-bg)',
+                        padding: '9px 18px',
+                        fontSize: '13.5px',
                         fontWeight: 700,
-                        padding: '12px 18px',
-                        fontSize: '14.5px',
                       }}
                     >
-                      {isIt ? 'Avvia OpenValues →' : 'Start OpenValues →'}
+                      {card.kind === 'values'
+                        ? isIt ? 'Avvia OpenValues →' : 'Start OpenValues →'
+                        : isIt ? 'Avvia test →' : 'Start test →'}
                     </button>
-                  ) : (
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px', marginTop: 'auto' }}>
-                      {LENGTH_MODES.map((m, mIdx) => (
-                        <button
-                          key={m.key}
-                          type="button"
-                          onClick={() => handleLaunch(card, m.key)}
-                          style={{
-                            padding: '10px 8px',
-                            borderRadius: '12px',
-                            border: mIdx === 1 ? '1px solid var(--btn-primary-bg)' : '1px solid var(--card-border)',
-                            background: mIdx === 1 ? 'var(--btn-primary-bg)' : 'var(--card-soft)',
-                            color: mIdx === 1 ? 'var(--btn-primary-fg)' : 'var(--ink-strong)',
-                            cursor: 'pointer',
-                            display: 'flex',
-                            flexDirection: 'column',
-                            alignItems: 'center',
-                            lineHeight: 1.25,
-                            fontWeight: 700,
-                            fontSize: '13px',
-                            transition: 'transform 0.14s ease, border-color 0.14s ease',
-                          }}
-                        >
-                          <span>{m.label}</span>
-                          <span style={{ fontSize: '11px', fontWeight: 500, opacity: 0.84 }}>
-                            {isIt ? m.it : m.en} · {card.counts[m.key]}
-                          </span>
-                        </button>
-                      ))}
-                    </div>
-                  )}
+                  </div>
                 </div>
               );
             })}
