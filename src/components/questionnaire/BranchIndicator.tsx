@@ -1,7 +1,8 @@
 import { Clock, RotateCcw } from 'lucide-react';
+import { AXIS_COLORS } from '@/components/icons/AxisIcon';
 import { MODE_CONFIGS } from '@/engine/dag/traversal';
-import type { TestMode } from '@/engine/dag/types';
-import { UI_COPY } from '@/i18n/translations';
+import { AxisName, CORE_AXES_ORDER, TestMode } from '@/engine/dag/types';
+import { AXIS_IT, UI_COPY } from '@/i18n/translations';
 import { useLocaleStore } from '@/i18n/useLocale';
 
 interface BranchIndicatorProps {
@@ -13,6 +14,8 @@ interface BranchIndicatorProps {
   deferredCount?: number;
   remainingCount?: number;
   isReviewingDeferred?: boolean;
+  axisCounts?: Partial<Record<AxisName, number>>;
+  doubt?: Float64Array;
 }
 
 export function BranchIndicator({
@@ -24,6 +27,8 @@ export function BranchIndicator({
   deferredCount = 0,
   remainingCount,
   isReviewingDeferred = false,
+  axisCounts,
+  doubt,
 }: BranchIndicatorProps) {
   const locale = useLocaleStore((s) => s.locale);
   const isIt = locale === 'it';
@@ -161,24 +166,68 @@ export function BranchIndicator({
         </div>
       </div>
 
+      {/* 6-segment per-axis progress strip */}
       <div
         style={{
-          width: '100%',
-          height: '7px',
-          borderRadius: '999px',
-          background: 'rgba(47, 50, 47, 0.1)',
-          overflow: 'hidden',
+          display: 'grid',
+          gridTemplateColumns: 'repeat(6, minmax(0, 1fr))',
+          gap: '6px',
         }}
+        role="progressbar"
+        aria-valuenow={progressPct}
+        aria-valuemin={0}
+        aria-valuemax={100}
       >
-        <div
-          style={{
-            width: `${progressPct}%`,
-            height: '100%',
-            background: '#1D4B3B',
-            borderRadius: '999px',
-            transition: 'width 0.25s ease',
-          }}
-        />
+        {CORE_AXES_ORDER.map((axis, idx) => {
+          const perAxisTarget = Math.max(1, config.targetNodes / 6);
+          const answeredForAxis = axisCounts?.[axis] ?? 0;
+          const countPct = Math.min(100, Math.round((answeredForAxis / perAxisTarget) * 100));
+          const certaintyPct = doubt ? Math.min(100, Math.max(0, Math.round(100 - (doubt[idx] ?? 100)))) : 0;
+          const fillPct = axisCounts ? Math.max(countPct, certaintyPct * 0.25) : progressPct;
+          const color = AXIS_COLORS[axis] ?? '#1D4B3B';
+          const label = isIt ? AXIS_IT[axis].name : axis;
+          return (
+            <div
+              key={axis}
+              title={`${label}: ${answeredForAxis} ${isIt ? 'risposte' : 'answered'}${doubt ? ` · ${certaintyPct}% ${isIt ? 'chiarezza' : 'clarity'}` : ''}`}
+              style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}
+            >
+              <div
+                style={{
+                  width: '100%',
+                  height: '7px',
+                  borderRadius: '999px',
+                  background: 'rgba(47, 50, 47, 0.12)',
+                  overflow: 'hidden',
+                }}
+              >
+                <div
+                  style={{
+                    width: `${Math.min(100, fillPct)}%`,
+                    height: '100%',
+                    background: color,
+                    borderRadius: '999px',
+                    transition: 'width 0.28s ease',
+                  }}
+                />
+              </div>
+              <span
+                className="oa-hide-mobile"
+                style={{
+                  fontSize: '10px',
+                  fontWeight: 600,
+                  color: answeredForAxis > 0 ? 'var(--ink)' : 'var(--quiet)',
+                  textAlign: 'center',
+                  whiteSpace: 'nowrap',
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                }}
+              >
+                {label}
+              </span>
+            </div>
+          );
+        })}
       </div>
     </div>
   );

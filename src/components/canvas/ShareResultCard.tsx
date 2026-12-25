@@ -179,7 +179,7 @@ function drawSectionHeader(ctx: CanvasRenderingContext2D, label: string, x: numb
   ctx.fillStyle = '#6B7280';
   ctx.font = `700 10px ${SOFT_SANS}`;
   ctx.textAlign = 'left';
-  ctx.fillText(`—  ${label}`, x, y);
+  ctx.fillText(label, x, y);
 }
 
 /** Draws smooth 4-corner gradient political compass (Authority TOP / Liberty BOTTOM). */
@@ -459,11 +459,6 @@ export function ShareResultCard({
       ctx.clip();
       ctx.fillStyle = bannerHex;
       ctx.fillRect(0, 0, W, bannerH);
-      ctx.fillStyle = 'rgba(255,255,255,0.14)';
-      for (let tx = 16; tx < W; tx += 20) {
-        const th = tx % 100 === 0 ? 18 : 9;
-        ctx.fillRect(tx, bannerH - th, 2, th);
-      }
       ctx.restore();
 
       ctx.fillStyle = '#FFFFFF';
@@ -909,7 +904,7 @@ export function ShareResultCard({
       ctx.fillText(scaleNote, W / 2, H - 18);
       ctx.textAlign = 'right';
       ctx.font = `600 11px ${SOFT_SANS}`;
-      ctx.fillText('OPENAXES · OPEN SOURCE', W - 36, H - 18);
+      ctx.fillText('OpenAxes', W - 36, H - 18);
 
       setReady(true);
     };
@@ -1167,7 +1162,7 @@ export function ShareResultCard({
       ctx.fillText(scaleNote, W / 2, H - 20);
       ctx.textAlign = 'right';
       ctx.font = `600 11px ${SOFT_SANS}`;
-      ctx.fillText('OPENAXES · OPEN SOURCE', W - 36, H - 20);
+      ctx.fillText('OpenAxes', W - 36, H - 20);
 
       setReady(true);
     };

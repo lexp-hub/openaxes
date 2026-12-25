@@ -105,7 +105,7 @@ export const UI_COPY: Record<
 > = {
   en: {
     nav: { axes: 'Axes', tests: 'Archive', evaluate: 'Evaluate', values: 'Values', atlas: 'Atlas', results: 'Results', start: 'START' },
-    footerRight: '6 axes · open source',
+    footerRight: 'OpenAxes',
     hero: {
       titleStart: 'A better way to map your ',
       titleEm: 'ideas',
@@ -194,7 +194,7 @@ export const UI_COPY: Record<
         },
         {
           q: 'Is my data sent to any server?',
-          a: 'Never. Everything runs 100% locally in your browser memory and local storage. Nothing leaves your device unless you intentionally share an exported file or link.',
+          a: 'Never. Everything runs directly in your browser memory and local storage. Nothing leaves your device unless you intentionally share an exported file or link.',
         },
         {
           q: 'What else is inside the Archive?',
@@ -257,7 +257,7 @@ export const UI_COPY: Record<
   },
   it: {
     nav: { axes: 'Assi', tests: 'Archivio', evaluate: 'Valuta', values: 'Valori', atlas: 'Atlante', results: 'Risultati', start: 'INIZIA' },
-    footerRight: '6 assi · open source',
+    footerRight: 'OpenAxes',
     hero: {
       titleStart: 'Un modo migliore per mappare le tue ',
       titleEm: 'idee',

@@ -1,11 +1,15 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
+import { Moon, Sun } from 'lucide-react';
+import { useThemeStore } from '@/engine/state/useTheme';
 import { UI_COPY } from '@/i18n/translations';
 import { useLocaleStore } from '@/i18n/useLocale';
 
 export function Header() {
   const router = useRouter();
   const { locale, setLocale } = useLocaleStore();
+  const theme = useThemeStore((s) => s.theme);
+  const toggleTheme = useThemeStore((s) => s.toggleTheme);
   const t = UI_COPY[locale].nav;
 
   return (
@@ -85,6 +89,16 @@ export function Header() {
               IT
             </button>
           </div>
+
+          <button
+            type="button"
+            className="oa-theme-btn"
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? (locale === 'it' ? 'Attiva tema chiaro' : 'Switch to light theme') : (locale === 'it' ? 'Attiva tema scuro' : 'Switch to dark theme')}
+            title={theme === 'dark' ? (locale === 'it' ? 'Tema chiaro' : 'Light theme') : (locale === 'it' ? 'Tema scuro' : 'Dark theme')}
+          >
+            {theme === 'dark' ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
+          </button>
 
           <Link
             href="/evaluate"

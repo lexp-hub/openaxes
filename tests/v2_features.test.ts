@@ -1,0 +1,131 @@
+import { describe, expect, it } from 'vitest';
+import theoreticalAnchors from '../src/data/anchors/theoretical_anchors.json';
+import type { TheoreticalAnchor } from '../src/engine/dag/types';
+import { rankTheoreticalAnchors } from '../src/engine/math/projection';
+import {
+  SPECTRUM_FAMILIES,
+  classifyAnchorFamily,
+  computeDistinctionProfile,
+  computeReadingList,
+  computeSpectrumBreakdown,
+} from '../src/engine/math/projectionsExtended';
+import { useOpenAxesStore } from '../src/engine/state/store';
+
+const ANCHORS = theoreticalAnchors as TheoreticalAnchor[];
+
+describe('v2 features — progressive extension, distinction, spectra & readings', () => {
+  it('classifies all 64 theoretical anchors across all 8 populated spectrum families', () => {
+    const counts = new Map<string, number>();
+    for (const fam of SPECTRUM_FAMILIES) counts.set(fam.id, 0);
+
+    for (const anchor of ANCHORS) {
+      const famId = classifyAnchorFamily(anchor);
+      expect(counts.has(famId)).toBe(true);
+      counts.set(famId, (counts.get(famId) ?? 0) + 1);
+    }
+
+    let total = 0;
+    for (const fam of SPECTRUM_FAMILIES) {
+      const c = counts.get(fam.id) ?? 0;
+      expect(c).toBeGreaterThan(0);
+      total += c;
+    }
+    expect(total).toBe(ANCHORS.length);
+  });
+
+  it('computes 8 sorted spectrum scores bounded in [0, 100]', () => {
+    const positions = new Float64Array([74, -68, 70, 18, 86, 72]);
+    const doubt = new Float64Array([16, 18, 18, 24, 14, 16]);
+    const breakdown = computeSpectrumBreakdown(positions, doubt, ANCHORS);
+
+    expect(breakdown).toHaveLength(8);
+    for (let i = 0; i < breakdown.length; i++) {
+      const row = breakdown[i]!;
+      expect(row.scorePct).toBeGreaterThanOrEqual(0);
+      expect(row.scorePct).toBeLessThanOrEqual(100);
+      expect(row.anchorCount).toBeGreaterThan(0);
+      if (i > 0) {
+        expect(row.scorePct).toBeLessThanOrEqual(breakdown[i - 1]!.scorePct);
+      }
+    }
+  });
+
+  it('computes distinction profile with valid percentiles and rare internal tension', () => {
+    const positions = new Float64Array([82, -72, 68, -45, 90, 70]);
+    const doubt = new Float64Array([15, 18, 18, 22, 12, 16]);
+    const profile = computeDistinctionProfile(positions, doubt, ANCHORS, []);
+
+    expect(profile.mostUnusual.axis).not.toBe(profile.mostTypical.axis);
+    expect(profile.mostUnusual.percentile).toBeGreaterThanOrEqual(1);
+    expect(profile.mostUnusual.percentile).toBeLessThanOrEqual(99);
+    expect(profile.internalTension).not.toBeNull();
+    expect(profile.internalTension!.sharedCount).toBeLessThanOrEqual(ANCHORS.length);
+    expect(profile.internalTension!.totalAnchors).toBe(ANCHORS.length);
+  });
+
+  it('builds a distinct reading list with non-empty primary_texts', () => {
+    const positions = new Float64Array([74, -68, 70, 18, 86, 72]);
+    const doubt = new Float64Array([16, 18, 18, 24, 14, 16]);
+    const ranked = rankTheoreticalAnchors(positions, doubt, ANCHORS);
+    const list = computeReadingList(ranked, 4);
+
+    expect(list.length).toBe(4);
+    const names = new Set(list.map((e) => e.anchor.thinker_name.toLowerCase()));
+    expect(names.size).toBe(4);
+    for (const item of list) {
+      expect(item.texts.length).toBeGreaterThan(0);
+    }
+  });
+
+  it('extends Bodhi (30) -> Irminsul (72) -> Yggdrasil (135) without losing prior answers', () => {
+    const store = useOpenAxesStore.getState();
+    store.startSession('bodhi');
+
+    for (let step = 0; step < 30; step++) {
+      const s = useOpenAxesStore.getState();
+      expect(s.status).toBe('in_progress');
+      const node = s.dag.nodeMap.get(s.currentNodeId!);
+      expect(node).toBeDefined();
+      s.submitChoice(node!.choices[0]!.choice_id);
+    }
+
+    const afterBodhi = useOpenAxesStore.getState();
+    expect(afterBodhi.mode).toBe('bodhi');
+    expect(afterBodhi.status).toBe('completed');
+    expect(afterBodhi.responses).toHaveLength(30);
+    const bodhiVisited = new Set(afterBodhi.visitedNodeIds);
+    expect(bodhiVisited.size).toBe(30);
+
+    // Extend to Irminsul
+    afterBodhi.extendSession('irminsul');
+    const inIrminsul = useOpenAxesStore.getState();
+    expect(inIrminsul.mode).toBe('irminsul');
+    expect(inIrminsul.status).toBe('in_progress');
+    expect(inIrminsul.responses).toHaveLength(30);
+    expect(inIrminsul.visitedNodeIds).toHaveLength(30);
+    expect(inIrminsul.currentNodeId).toBeDefined();
+    expect(bodhiVisited.has(inIrminsul.currentNodeId!)).toBe(false);
+
+    // Complete Irminsul up to 72
+    while (useOpenAxesStore.getState().status === 'in_progress') {
+      const s = useOpenAxesStore.getState();
+      const node = s.dag.nodeMap.get(s.currentNodeId!);
+      if (!node) break;
+      s.submitChoice(node.choices[0]!.choice_id);
+    }
+
+    const afterIrminsul = useOpenAxesStore.getState();
+    expect(afterIrminsul.status).toBe('completed');
+    expect(afterIrminsul.responses.length).toBeGreaterThanOrEqual(72);
+
+    // Extend to Yggdrasil
+    const irminsulVisited = new Set(afterIrminsul.visitedNodeIds);
+    afterIrminsul.extendSession('yggdrasil');
+    const inYgg = useOpenAxesStore.getState();
+    expect(inYgg.mode).toBe('yggdrasil');
+    expect(inYgg.status).toBe('in_progress');
+    expect(inYgg.responses.length).toBe(afterIrminsul.responses.length);
+    expect(inYgg.currentNodeId).toBeDefined();
+    expect(irminsulVisited.has(inYgg.currentNodeId!)).toBe(false);
+  });
+});

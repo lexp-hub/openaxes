@@ -1,3 +1,4 @@
+import { RotateCcw, SlidersHorizontal } from 'lucide-react';
 import { AXIS_COLORS, AxisIcon } from '@/components/icons/AxisIcon';
 import coreAxes from '@/data/axes/core_axes.json';
 import { AxisDefinition, CORE_AXES_ORDER } from '@/engine/dag/types';
@@ -7,6 +8,10 @@ import { useLocaleStore } from '@/i18n/useLocale';
 interface UncertaintyBoundaryProps {
   positions: Float64Array;
   doubt: Float64Array;
+  simulating?: boolean;
+  onToggleSimulate?: () => void;
+  onChangeAxis?: (axisIdx: number, value: number) => void;
+  onResetSimulation?: () => void;
 }
 
 const AXES_BY_NAME = new Map<string, AxisDefinition>(
@@ -17,8 +22,16 @@ const AXES_BY_NAME = new Map<string, AxisDefinition>(
  * Modern color-coded Dual-State Axis Coordinates card matching the white-card
  * editorial dossier system. Displays position P_i, epistemic doubt interval D_i,
  * and dominant pole percentage for all 6 foundational axes.
+ * Optionally supports live "Simulate freely" range sliders to explore what-if profiles.
  */
-export function UncertaintyBoundary({ positions, doubt }: UncertaintyBoundaryProps) {
+export function UncertaintyBoundary({
+  positions,
+  doubt,
+  simulating = false,
+  onToggleSimulate,
+  onChangeAxis,
+  onResetSimulation,
+}: UncertaintyBoundaryProps) {
   const locale = useLocaleStore((s) => s.locale);
   const isIt = locale === 'it';
   const t = UI_COPY[locale].results;
@@ -27,16 +40,62 @@ export function UncertaintyBoundary({ positions, doubt }: UncertaintyBoundaryPro
     <div
       className="oa-card"
       style={{
-        background: '#FFFFFF',
-        border: '1px solid rgba(23, 34, 29, 0.12)',
+        background: 'var(--card-bg)',
+        border: simulating ? '1.5px solid #1D4B3B' : '1px solid var(--card-border)',
         display: 'flex',
         flexDirection: 'column',
         gap: '14px',
       }}
     >
-      <h3 style={{ margin: 0, fontSize: '1.08rem', color: '#17221D' }}>
-        {t.dualStateTitle}
-      </h3>
+      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+        <h3 style={{ margin: 0, fontSize: '1.08rem', color: 'var(--ink-strong)' }}>
+          {t.dualStateTitle}
+        </h3>
+        {onToggleSimulate && (
+          <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+            {simulating && onResetSimulation && (
+              <button
+                type="button"
+                className="oa-btn oa-btn-secondary"
+                style={{ padding: '4px 10px', fontSize: '0.74rem', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                onClick={onResetSimulation}
+              >
+                <RotateCcw size={12} aria-hidden="true" />
+                {isIt ? 'Ripristina' : 'Reset'}
+              </button>
+            )}
+            <button
+              type="button"
+              className="oa-btn"
+              style={{
+                padding: '4px 11px',
+                fontSize: '0.74rem',
+                fontWeight: 600,
+                background: simulating ? '#1D4B3B' : 'var(--card-soft)',
+                borderColor: simulating ? '#1D4B3B' : 'var(--hair-strong)',
+                color: simulating ? '#FFFFFF' : 'var(--ink-strong)',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '5px',
+              }}
+              onClick={onToggleSimulate}
+            >
+              <SlidersHorizontal size={12} aria-hidden="true" />
+              {simulating
+                ? isIt ? 'Esci da simulazione' : 'Done simulating'
+                : isIt ? 'Simula liberamente' : 'Simulate freely'}
+            </button>
+          </div>
+        )}
+      </div>
+
+      {simulating && (
+        <p style={{ margin: '-6px 0 0', fontSize: '0.78rem', color: 'var(--brand)', fontWeight: 500 }}>
+          {isIt
+            ? 'Trascina gli slider per vedere aggiornarsi in tempo reale ideologia, pensatori, spettri e poster.'
+            : 'Drag any slider to watch ideology matches, thinkers, spectra, and posters update live.'}
+        </p>
+      )}
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
         {CORE_AXES_ORDER.map((axisName, idx) => {
@@ -61,8 +120,8 @@ export function UncertaintyBoundary({ positions, doubt }: UncertaintyBoundaryPro
               style={{
                 padding: '10px 12px',
                 borderRadius: '12px',
-                background: '#F6F7F5',
-                border: '1px solid #E5E7EB',
+                background: 'var(--card-soft)',
+                border: '1px solid var(--card-border)',
               }}
             >
               <div
@@ -89,7 +148,7 @@ export function UncertaintyBoundary({ positions, doubt }: UncertaintyBoundaryPro
                   >
                     <AxisIcon axis={axisName} size={13} color="#FFFFFF" strokeWidth={2.2} />
                   </span>
-                  <strong style={{ fontSize: '0.88rem', color: '#111827' }}>
+                  <strong style={{ fontSize: '0.88rem', color: 'var(--ink-strong)' }}>
                     {it ? it.name : axisName}
                   </strong>
                   <span
@@ -110,10 +169,10 @@ export function UncertaintyBoundary({ positions, doubt }: UncertaintyBoundaryPro
                 </div>
 
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', flexShrink: 0 }}>
-                  <span className="oa-mono" style={{ fontSize: '0.84rem', fontWeight: 700, color: '#111827' }}>
+                  <span className="oa-mono" style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--ink-strong)' }}>
                     {domPct}%
                   </span>
-                  <span className="oa-mono" style={{ fontSize: '0.68rem', color: '#6B7280' }}>
+                  <span className="oa-mono" style={{ fontSize: '0.68rem', color: 'var(--quiet)' }}>
                     P{pos >= 0 ? `+${pos.toFixed(0)}` : pos.toFixed(0)} · D{d.toFixed(0)}%
                   </span>
                 </div>
@@ -122,59 +181,85 @@ export function UncertaintyBoundary({ positions, doubt }: UncertaintyBoundaryPro
               <div
                 style={{
                   position: 'relative',
-                  height: '9px',
-                  borderRadius: '999px',
-                  background: '#E5E7EB',
-                  overflow: 'hidden',
+                  height: simulating ? '22px' : '9px',
+                  display: 'flex',
+                  alignItems: 'center',
                 }}
               >
-                {/* Doubt interval band */}
                 <div
                   style={{
-                    position: 'absolute',
-                    left: `${bandLeft}%`,
-                    width: `${bandWidth}%`,
-                    top: 0,
-                    bottom: 0,
-                    background: `${color}38`,
-                  }}
-                />
-                {/* Signed fill from center */}
-                <div
-                  style={{
-                    position: 'absolute',
-                    top: 0,
-                    bottom: 0,
-                    left: pos >= 0 ? '50%' : `${posPct}%`,
-                    width: `${Math.abs(posPct - 50)}%`,
-                    background: color,
-                    borderRadius: '999px',
-                  }}
-                />
-                {/* Center neutral tick */}
-                <div
-                  style={{
-                    position: 'absolute',
-                    left: '50%',
-                    top: 0,
-                    bottom: 0,
-                    width: '1.5px',
-                    background: 'rgba(17, 24, 39, 0.45)',
-                  }}
-                />
-                {/* Position handle */}
-                <div
-                  style={{
-                    position: 'absolute',
-                    left: `calc(${posPct}% - 4.5px)`,
-                    top: '0px',
-                    width: '9px',
+                    position: 'relative',
+                    width: '100%',
                     height: '9px',
-                    borderRadius: '50%',
-                    background: '#111827',
-                    border: '1.5px solid #FFFFFF',
+                    borderRadius: '999px',
+                    background: 'rgba(125, 139, 130, 0.24)',
+                    overflow: 'hidden',
                   }}
-                />
+                >
+                  {/* Doubt interval band */}
+                  <div
+                    style={{
+                      position: 'absolute',
+                      left: `${bandLeft}%`,
+                      width: `${bandWidth}%`,
+                      top: 0,
+                      bottom: 0,
+                      background: `${color}38`,
+                    }}
+                  />
+                  {/* Signed fill from center */}
+                  <div
+                    style={{
+                      position: 'absolute',
+                      top: 0,
+                      bottom: 0,
+                      left: pos >= 0 ? '50%' : `${posPct}%`,
+                      width: `${Math.abs(posPct - 50)}%`,
+                      background: color,
+                      borderRadius: '999px',
+                    }}
+                  />
+                  {/* Center neutral tick */}
+                  <div
+                    style={{
+                      position: 'absolute',
+                      left: '50%',
+                      top: 0,
+                      bottom: 0,
+                      width: '1.5px',
+                      background: 'rgba(17, 24, 39, 0.45)',
+                    }}
+                  />
+                  {/* Position handle (hidden when interactive thumb is active) */}
+                  {!simulating && (
+                    <div
+                      style={{
+                        position: 'absolute',
+                        left: `calc(${posPct}% - 4.5px)`,
+                        top: '0px',
+                        width: '9px',
+                        height: '9px',
+                        borderRadius: '50%',
+                        background: '#111827',
+                        border: '1.5px solid #FFFFFF',
+                      }}
+                    />
+                  )}
+                </div>
+
+                {simulating && onChangeAxis && (
+                  <input
+                    type="range"
+                    min={-100}
+                    max={100}
+                    step={1}
+                    value={Math.round(pos)}
+                    aria-label={it ? it.name : axisName}
+                    className="oa-sim-range"
+                    style={{ position: 'absolute', inset: 0 }}
+                    onChange={(e) => onChangeAxis(idx, Number(e.target.value))}
+                  />
+                )}
               </div>
 
               {def && (
@@ -184,7 +269,7 @@ export function UncertaintyBoundary({ positions, doubt }: UncertaintyBoundaryPro
                     display: 'flex',
                     justifyContent: 'space-between',
                     fontSize: '0.67rem',
-                    color: '#6B7280',
+                    color: 'var(--quiet)',
                     marginTop: '4px',
                   }}
                 >

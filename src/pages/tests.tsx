@@ -231,19 +231,6 @@ export default function TestsArchivePage() {
           }}
         >
           <div>
-            <span
-              className="oa-mono"
-              style={{
-                display: 'inline-block',
-                fontSize: '11px',
-                fontWeight: 700,
-                letterSpacing: '0.08em',
-                color: '#A7F3D0',
-                marginBottom: '6px',
-              }}
-            >
-              {isIt ? '— ARCHIVIO TEST' : '— TEST ARCHIVE'}
-            </span>
             <h1 className="oa-serif" style={{ margin: '0 0 6px', fontSize: 'clamp(30px, 4.5vw, 44px)', color: '#FFFFFF' }}>
               {isIt ? 'Archivio ' : 'Test '}
               <em style={{ color: '#A7F3D0' }}>{isIt ? 'Test' : 'Archive'}</em>

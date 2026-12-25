@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { LayoutGrid, Network } from 'lucide-react';
+import { AtlasWebNode, AtlasWebView } from '@/components/canvas/AtlasWebView';
 import { MiniFlag } from '@/components/canvas/IdentityEmblemBadge';
 import { Shell } from '@/components/layout/Shell';
 import theoreticalAnchors from '@/data/anchors/theoretical_anchors.json';
@@ -11,7 +13,15 @@ import policyIssuesData from '@/data/values/policy_issues.json';
 import subAxesData from '@/data/values/sub_axes.json';
 import type { AxisName, TheoreticalAnchor } from '@/engine/dag/types';
 import { computeVectorMatchPct, rankTheoreticalAnchors } from '@/engine/math/projection';
-import type { ConflictDef, CoreValueDef, FormOfGovernment, PolicyIssueDef, SubAxisDef } from '@/engine/math/projectionsExtended';
+import {
+  ConflictDef,
+  CoreValueDef,
+  FormOfGovernment,
+  PolicyIssueDef,
+  SPECTRUM_FAMILIES,
+  SubAxisDef,
+  classifyAnchorFamily,
+} from '@/engine/math/projectionsExtended';
 import { useOpenAxesStore } from '@/engine/state/store';
 import { useLocaleStore } from '@/i18n/useLocale';
 
@@ -64,6 +74,7 @@ export default function AtlasPage() {
   const hydrateCheckpoint = useOpenAxesStore((s) => s.hydrateCheckpoint);
 
   const [tab, setTab] = useState<AtlasTab>('ideologies');
+  const [viewMode, setViewMode] = useState<'list' | 'web'>('list');
   const [query, setQuery] = useState('');
   const [sortMode, setSortMode] = useState<SortMode>('default');
   const [region, setRegion] = useState<'all' | 'italia_eu' | 'global' | 'historical'>('all');
@@ -147,9 +158,6 @@ export default function AtlasPage() {
     <Shell>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
         <div>
-          <span className="oa-mono" style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.08em', color: '#1D4B3B' }}>
-            {isIt ? '— ENCICLOPEDIA UNIVERSALE' : '— UNIVERSAL ENCYCLOPEDIA'}
-          </span>
           <h1 className="oa-serif" style={{ margin: '4px 0 6px', fontSize: 'clamp(30px, 4vw, 44px)' }}>
             {isIt ? 'Atlante ' : 'Universal '}
             <em>{isIt ? 'OpenAxes' : 'Atlas'}</em>
@@ -235,10 +243,105 @@ export default function AtlasPage() {
               ))}
             </div>
           )}
+
+          {tab !== 'values' && (
+            <div
+              role="group"
+              aria-label={isIt ? 'Modalità visualizzazione' : 'Display mode'}
+              style={{
+                display: 'inline-flex',
+                gap: '2px',
+                padding: '3px',
+                borderRadius: '999px',
+                background: 'var(--card-bg)',
+                border: '1px solid var(--hair-strong)',
+              }}
+            >
+              <button
+                type="button"
+                className="oa-lang-btn"
+                data-active={viewMode === 'list'}
+                onClick={() => setViewMode('list')}
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '5px 10px' }}
+              >
+                <LayoutGrid size={12} aria-hidden="true" />
+                {isIt ? 'Lista' : 'List'}
+              </button>
+              <button
+                type="button"
+                className="oa-lang-btn"
+                data-active={viewMode === 'web'}
+                onClick={() => setViewMode('web')}
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', padding: '5px 10px' }}
+              >
+                <Network size={12} aria-hidden="true" />
+                {isIt ? 'Rete' : 'Web view'}
+              </button>
+            </div>
+          )}
         </div>
 
         {/* Content */}
-        {tab === 'ideologies' && (
+        {viewMode === 'web' && tab !== 'values' && (() => {
+          const webNodes: AtlasWebNode[] =
+            tab === 'ideologies'
+              ? anchorRows.map((m) => {
+                  const fam = SPECTRUM_FAMILIES.find((f) => f.id === classifyAnchorFamily(m.anchor)) ?? SPECTRUM_FAMILIES[2]!;
+                  return {
+                    id: m.anchor.anchor_id,
+                    title: m.anchor.label,
+                    subtitle: `${m.anchor.thinker_name} · ${m.anchor.school_of_thought}`,
+                    familyLabel: isIt ? fam.title_it : fam.title_en,
+                    familyColor: fam.color,
+                    x: m.anchor.target_vector.Economy ?? 0,
+                    y: m.anchor.target_vector.Sovereignty ?? 0,
+                    fitPct: hasProfile ? m.fitPct : undefined,
+                    portrait: `${BASE_PATH}/portraits/${m.anchor.anchor_id}.jpg`,
+                  };
+                })
+              : tab === 'governments'
+              ? govRows.map(({ g, fitPct }) => ({
+                  id: g.id,
+                  title: isIt ? g.name_it : g.name_en,
+                  subtitle: isIt ? g.summary_it : g.summary_en,
+                  familyLabel: isIt ? g.category_it : g.category_en,
+                  familyColor: '#1D4B3B',
+                  x: g.vector.Economy ?? 0,
+                  y: g.vector.Sovereignty ?? 0,
+                  fitPct: hasProfile ? fitPct : undefined,
+                }))
+              : tab === 'countries'
+              ? sysRows.map(({ s, fitPct }) => ({
+                  id: s.id,
+                  title: isIt ? s.name_it : s.name_en,
+                  subtitle: isIt ? s.system_it : s.system_en,
+                  familyLabel: s.era === 'historical' ? (isIt ? 'Storico' : 'Historical') : (isIt ? 'Moderno' : 'Modern'),
+                  familyColor: s.era === 'historical' ? '#6D4C7D' : '#2B5B84',
+                  x: s.vector.Economy ?? 0,
+                  y: s.vector.Sovereignty ?? 0,
+                  fitPct: hasProfile ? fitPct : undefined,
+                }))
+              : movRows.map(({ m, fitPct }) => ({
+                  id: m.id,
+                  title: isIt ? m.name_it : m.name_en,
+                  subtitle: isIt ? m.summary_it : m.summary_en,
+                  familyLabel:
+                    m.region === 'italia_eu' ? 'Italia / EU' : m.region === 'historical' ? (isIt ? 'Storico' : 'Historical') : (isIt ? 'Globale' : 'Global'),
+                  familyColor: m.region === 'italia_eu' ? '#236B4E' : m.region === 'historical' ? '#9E3B3B' : '#A67C2D',
+                  x: m.vector.Economy ?? 0,
+                  y: m.vector.Sovereignty ?? 0,
+                  fitPct: hasProfile ? fitPct : undefined,
+                }));
+          return (
+            <AtlasWebView
+              nodes={webNodes}
+              userPoint={hasProfile ? { x: positions[1] ?? 0, y: positions[0] ?? 0 } : null}
+              query={query}
+            />
+          );
+        })()}
+
+        {tab === 'ideologies' && viewMode === 'list' && (
           <div className="oa-grid-2">
             {anchorRows.map((m) => (
               <div key={m.anchor.anchor_id} className="oa-card" style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
@@ -273,7 +376,7 @@ export default function AtlasPage() {
           </div>
         )}
 
-        {tab === 'governments' && (
+        {tab === 'governments' && viewMode === 'list' && (
           <div className="oa-grid-2">
             {govRows.map(({ g, fitPct }) => (
               <div key={g.id} className="oa-card" style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
@@ -305,7 +408,7 @@ export default function AtlasPage() {
           </div>
         )}
 
-        {tab === 'countries' && (
+        {tab === 'countries' && viewMode === 'list' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
               {(
@@ -360,7 +463,7 @@ export default function AtlasPage() {
           </div>
         )}
 
-        {tab === 'movements' && (
+        {tab === 'movements' && viewMode === 'list' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
               {(

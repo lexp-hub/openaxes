@@ -65,6 +65,10 @@ export function ExploreAffinities({
   const [region, setRegion] = useState<RegionFilter>('all');
   const [copied, setCopied] = useState(false);
   const [peer, setPeer] = useState<ComparePayload | null>(null);
+  const [pasteInput, setPasteInput] = useState('');
+  const [pasteError, setPasteError] = useState(false);
+  const [catalogQuery, setCatalogQuery] = useState('');
+  const [catalogTargetId, setCatalogTargetId] = useState<string>('');
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -101,6 +105,45 @@ export function ExploreAffinities({
       window.location.hash = hash;
     }
   };
+
+  const handlePasteCompare = () => {
+    const raw = pasteInput.trim();
+    const hashIdx = raw.indexOf('#compare=');
+    const hashStr = hashIdx >= 0 ? raw.slice(hashIdx) : raw.startsWith('compare=') ? `#${raw}` : `#compare=${raw}`;
+    const parsed = decodeCompareHash(hashStr);
+    if (parsed) {
+      setPeer(parsed);
+      setPasteError(false);
+    } else {
+      setPasteError(true);
+    }
+  };
+
+  // Unified searchable catalog entries for direct side-by-side comparison
+  const catalogEntries = [
+    ...rankedAnchors.map((m) => ({
+      id: `anchor:${m.anchor.anchor_id}`,
+      type: isIt ? 'Pensatore' : 'Thinker',
+      label: `${m.anchor.thinker_name} — ${m.anchor.label}`,
+      vector: m.anchor.target_vector,
+    })),
+    ...SYSTEMS.map((s) => ({
+      id: `sys:${s.id}`,
+      type: isIt ? 'Sistema' : 'Country',
+      label: isIt ? s.name_it : s.name_en,
+      vector: s.vector,
+    })),
+    ...MOVEMENTS.map((m) => ({
+      id: `mov:${m.id}`,
+      type: isIt ? 'Movimento' : 'Movement',
+      label: isIt ? m.name_it : m.name_en,
+      vector: m.vector,
+    })),
+  ];
+  const filteredCatalog = catalogQuery.trim()
+    ? catalogEntries.filter((e) => e.label.toLowerCase().includes(catalogQuery.trim().toLowerCase())).slice(0, 8)
+    : [];
+  const selectedCatalog = catalogEntries.find((e) => e.id === catalogTargetId) ?? null;
 
   const myCompass = projectToCompass(positions);
   const peerCompass = peer ? projectToCompass(new Float64Array(peer.p)) : null;
@@ -317,70 +360,220 @@ export function ExploreAffinities({
         </div>
       )}
 
-      {/* Tab 4: Compare two users via URL hash */}
+      {/* Tab 4: Compare two users via URL hash + Catalog comparative analysis */}
       {tab === 'compare' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center' }}>
-            <button type="button" className="oa-btn oa-btn-primary" onClick={handleCopyCompareLink}>
-              {copied
-                ? isIt
-                  ? 'Link copiato ✓'
-                  : 'Link copied ✓'
-                : isIt
-                ? 'Copia link confronto'
-                : 'Copy compare link'}
-            </button>
-            <span className="oa-muted" style={{ fontSize: '0.85rem' }}>
-              {isIt
-                ? 'Condividi l’URL per sovrapporre due profili senza alcun server.'
-                : 'Share this URL to overlay two profiles locally with zero server storage.'}
-            </span>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+          {/* Friend Link Compare */}
+          <div
+            style={{
+              padding: '14px 16px',
+              borderRadius: '14px',
+              background: 'var(--card-soft)',
+              border: '1px solid var(--card-border)',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '12px',
+            }}
+          >
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center' }}>
+              <button type="button" className="oa-btn oa-btn-primary" onClick={handleCopyCompareLink}>
+                {copied
+                  ? isIt
+                    ? 'Link copiato ✓'
+                    : 'Link copied ✓'
+                  : isIt
+                  ? 'Copia link confronto'
+                  : 'Copy compare link'}
+              </button>
+              <span className="oa-muted" style={{ fontSize: '0.84rem' }}>
+                {isIt
+                  ? 'Condividi l’URL o incolla il link di un amico qui sotto per sovrapporre i due profili.'
+                  : 'Share your URL or paste a friend’s link below to overlay both profiles.'}
+              </span>
+            </div>
+
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
+              <input
+                type="text"
+                value={pasteInput}
+                onChange={(e) => {
+                  setPasteInput(e.target.value);
+                  if (pasteError) setPasteError(false);
+                }}
+                placeholder={isIt ? 'Incolla link #compare=... di un amico' : 'Paste friend’s #compare=... link'}
+                style={{
+                  flex: '1 1 240px',
+                  minWidth: 0,
+                  padding: '9px 13px',
+                  borderRadius: '999px',
+                  border: '1px solid var(--hair-strong)',
+                  background: 'var(--card-bg)',
+                  color: 'var(--ink)',
+                  fontSize: '13.5px',
+                }}
+              />
+              <button
+                type="button"
+                className="oa-btn oa-btn-secondary"
+                style={{ padding: '8px 14px', fontSize: '13px', fontWeight: 600 }}
+                onClick={handlePasteCompare}
+              >
+                {isIt ? 'Confronta →' : 'Compare →'}
+              </button>
+            </div>
+            {pasteError && (
+              <span style={{ fontSize: '0.8rem', color: '#B45309' }}>
+                {isIt ? 'Link di confronto non valido. Verifica che contenga #compare=...' : 'Invalid compare link. Make sure it includes #compare=...'}
+              </span>
+            )}
+
+            {peer && peerCompass && (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '4px' }}>
+                <div className="oa-mono" style={{ fontSize: '0.8rem', color: 'var(--quiet)' }}>
+                  {isIt ? 'Confronto attivo:' : 'Comparing with shared profile:'} ({peer.m}) ·{' '}
+                  {isIt ? 'Tu' : 'You'}: ({myCompass.x.toFixed(0)}, {myCompass.y.toFixed(0)}) vs{' '}
+                  {isIt ? 'Altro' : 'Peer'}: ({peerCompass.x.toFixed(0)}, {peerCompass.y.toFixed(0)})
+                </div>
+
+                <div className="oa-grid-2">
+                  {CORE_AXES_ORDER.map((axis, idx) => {
+                    const mine = positions[idx] ?? 0;
+                    const theirs = peer.p[idx] ?? 0;
+                    const delta = Math.abs(mine - theirs);
+                    const label = isIt ? AXIS_IT[axis].name : axis;
+                    return (
+                      <div
+                        key={axis}
+                        style={{
+                          padding: '0.75rem 0.9rem',
+                          borderRadius: '12px',
+                          background: 'var(--card-bg)',
+                          border: '1px solid var(--card-border)',
+                          display: 'flex',
+                          justifyContent: 'space-between',
+                          fontSize: '0.84rem',
+                        }}
+                      >
+                        <strong>{label}</strong>
+                        <span className="oa-mono">
+                          {mine >= 0 ? `+${mine.toFixed(0)}` : mine.toFixed(0)} vs{' '}
+                          {theirs >= 0 ? `+${theirs.toFixed(0)}` : theirs.toFixed(0)}{' '}
+                          <span style={{ color: 'var(--quiet)' }}>(Δ {delta.toFixed(0)})</span>
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
           </div>
 
-          {peer && peerCompass ? (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              <div className="oa-mono" style={{ fontSize: '0.8rem', color: 'var(--quiet)' }}>
-                {isIt ? 'Confronto attivo:' : 'Comparing with shared profile:'} ({peer.m}) ·{' '}
-                {isIt ? 'Tu' : 'You'}: ({myCompass.x.toFixed(0)}, {myCompass.y.toFixed(0)}) vs{' '}
-                {isIt ? 'Altro' : 'Peer'}: ({peerCompass.x.toFixed(0)}, {peerCompass.y.toFixed(0)})
-              </div>
-
-              <div className="oa-grid-2">
-                {CORE_AXES_ORDER.map((axis, idx) => {
-                  const mine = positions[idx] ?? 0;
-                  const theirs = peer.p[idx] ?? 0;
-                  const delta = Math.abs(mine - theirs);
-                  const label = isIt ? AXIS_IT[axis].name : axis;
-                  return (
-                    <div
-                      key={axis}
-                      style={{
-                        padding: '0.75rem 0.9rem',
-                        borderRadius: '12px',
-                        background: 'var(--bg-elevated)',
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        fontSize: '0.84rem',
-                      }}
-                    >
-                      <strong>{label}</strong>
-                      <span className="oa-mono">
-                        {mine >= 0 ? `+${mine.toFixed(0)}` : mine.toFixed(0)} vs{' '}
-                        {theirs >= 0 ? `+${theirs.toFixed(0)}` : theirs.toFixed(0)}{' '}
-                        <span style={{ color: 'var(--quiet)' }}>(Δ {delta.toFixed(0)})</span>
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
+          {/* Direct Catalog Comparative Analysis */}
+          <div
+            style={{
+              padding: '14px 16px',
+              borderRadius: '14px',
+              background: 'var(--card-soft)',
+              border: '1px solid var(--card-border)',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '10px',
+            }}
+          >
+            <div>
+              <strong style={{ fontSize: '0.96rem', color: 'var(--ink-strong)' }}>
+                {isIt ? 'Analisi comparativa con l’Atlante' : 'Compare against the Atlas'}
+              </strong>
+              <p className="oa-muted" style={{ margin: '2px 0 0', fontSize: '0.82rem' }}>
+                {isIt
+                  ? 'Confronta i tuoi 6 assi con qualsiasi pensatore, paese o movimento.'
+                  : 'Compare your 6 axes head-to-head with any thinker, country, or movement.'}
+              </p>
             </div>
-          ) : (
-            <p className="oa-muted" style={{ margin: 0, fontSize: '0.86rem' }}>
-              {isIt
-                ? 'Apri un link di confronto (#compare=...) ricevuto da un’altra persona per confrontare i 6 assi e il compasso.'
-                : 'Open a shared #compare=... link from someone else to compare all 6 axes side by side.'}
-            </p>
-          )}
+
+            <input
+              type="search"
+              value={catalogQuery}
+              onChange={(e) => setCatalogQuery(e.target.value)}
+              placeholder={isIt ? 'Cerca es. Keynes, Svizzera, Chomsky…' : 'Search e.g. Keynes, Switzerland, Chomsky…'}
+              style={{
+                padding: '9px 13px',
+                borderRadius: '999px',
+                border: '1px solid var(--hair-strong)',
+                background: 'var(--card-bg)',
+                color: 'var(--ink)',
+                fontSize: '13.5px',
+              }}
+            />
+
+            {filteredCatalog.length > 0 && (
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                {filteredCatalog.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className="oa-pill"
+                    onClick={() => {
+                      setCatalogTargetId(item.id);
+                      setCatalogQuery('');
+                    }}
+                    style={{
+                      cursor: 'pointer',
+                      background: catalogTargetId === item.id ? '#1D4B3B' : 'var(--card-bg)',
+                      color: catalogTargetId === item.id ? '#FFFFFF' : 'var(--ink)',
+                    }}
+                  >
+                    {item.label} <span style={{ opacity: 0.65, fontSize: '0.7rem' }}>· {item.type}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {selectedCatalog && (() => {
+              const overall = computeVectorMatchPct(positions, doubt, selectedCatalog.vector);
+              return (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '4px' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                    <strong style={{ fontSize: '0.94rem', color: 'var(--ink-strong)' }}>
+                      {selectedCatalog.label}
+                    </strong>
+                    <span className="oa-pill" style={{ background: '#1D4B3B', borderColor: '#1D4B3B', color: '#FFFFFF', fontWeight: 700 }}>
+                      {Math.round(overall.fitPct)}% {isIt ? 'affinità' : 'match'}
+                    </span>
+                  </div>
+                  <div className="oa-grid-2">
+                    {CORE_AXES_ORDER.map((axis, idx) => {
+                      const mine = positions[idx] ?? 0;
+                      const theirs = selectedCatalog.vector[axis] ?? 0;
+                      const delta = Math.abs(mine - theirs);
+                      const label = isIt ? AXIS_IT[axis].name : axis;
+                      return (
+                        <div
+                          key={axis}
+                          style={{
+                            padding: '0.75rem 0.9rem',
+                            borderRadius: '12px',
+                            background: 'var(--card-bg)',
+                            border: '1px solid var(--card-border)',
+                            display: 'flex',
+                            justifyContent: 'space-between',
+                            fontSize: '0.84rem',
+                          }}
+                        >
+                          <strong>{label}</strong>
+                          <span className="oa-mono">
+                            {mine >= 0 ? `+${mine.toFixed(0)}` : mine.toFixed(0)} vs{' '}
+                            {theirs >= 0 ? `+${theirs.toFixed(0)}` : theirs.toFixed(0)}{' '}
+                            <span style={{ color: 'var(--quiet)' }}>(Δ {delta.toFixed(0)})</span>
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })()}
+          </div>
         </div>
       )}
     </section>

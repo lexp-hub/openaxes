@@ -1,7 +1,7 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { ArrowRight, Check, Clock } from 'lucide-react';
+import { ArrowRight, Clock } from 'lucide-react';
 import { ShareResultCard } from '@/components/canvas/ShareResultCard';
 import { CardStackShowcase } from '@/components/home/CardStackShowcase';
 import {
@@ -47,9 +47,32 @@ const DOMAIN_LABELS: Record<SubAxisDomain, { en: string; it: string }> = {
   future_planet: { en: 'Future & Planet', it: 'Futuro e Pianeta' },
 };
 
-const SAMPLE_POSITIONS = new Float64Array([78, -74, 72, 28, 66, 74]);
-const SAMPLE_DOUBT = new Float64Array([14, 18, 16, 26, 20, 14]);
-const SAMPLE_ANCHORS = rankTheoreticalAnchors(SAMPLE_POSITIONS, SAMPLE_DOUBT, ANCHORS);
+const SAMPLE_PROFILES = [
+  {
+    id: 'lib_soc',
+    label_en: 'Libertarian Socialism',
+    label_it: 'Socialismo Libertario',
+    positions: new Float64Array([78, -74, 72, 28, 66, 74]),
+    doubt: new Float64Array([14, 18, 16, 26, 20, 14]),
+  },
+  {
+    id: 'ordolib',
+    label_en: 'Ordoliberalism',
+    label_it: 'Ordoliberalismo',
+    positions: new Float64Array([-32, 54, -18, -12, 18, -30]),
+    doubt: new Float64Array([18, 14, 22, 20, 18, 16]),
+  },
+  {
+    id: 'distributism',
+    label_en: 'Distributism',
+    label_it: 'Distributismo',
+    positions: new Float64Array([54, -10, -62, -40, 42, -10]),
+    doubt: new Float64Array([16, 20, 14, 22, 18, 24]),
+  },
+].map((p) => ({
+  ...p,
+  anchors: rankTheoreticalAnchors(p.positions, p.doubt, ANCHORS),
+}));
 
 export default function HomePage() {
   const router = useRouter();
@@ -61,10 +84,22 @@ export default function HomePage() {
   const locale = useLocaleStore((s) => s.locale);
   const isIt = locale === 'it';
   const t = UI_COPY[locale];
+  const [sampleIdx, setSampleIdx] = useState(0);
+  const [autoCycle, setAutoCycle] = useState(true);
 
   useEffect(() => {
     hydrateCheckpoint();
   }, [hydrateCheckpoint]);
+
+  useEffect(() => {
+    if (!autoCycle) return;
+    const id = window.setInterval(() => {
+      setSampleIdx((i) => (i + 1) % SAMPLE_PROFILES.length);
+    }, 6500);
+    return () => window.clearInterval(id);
+  }, [autoCycle]);
+
+  const activeSample = SAMPLE_PROFILES[sampleIdx]!;
 
   const hasInterruptedTest = status === 'in_progress' && visitedNodeIds.length > 0;
   const totalTarget = MODE_CONFIGS[mode].targetNodes;
@@ -73,10 +108,6 @@ export default function HomePage() {
     startSession(targetMode);
     void router.push('/evaluate');
   };
-
-  const trustItems = isIt
-    ? ['Gratis', 'Anonimo', '100% locale', 'Open source']
-    : ['Free', 'Anonymous', '100% local', 'Open source'];
 
   return (
     <Shell flushBottom>
@@ -241,25 +272,6 @@ export default function HomePage() {
             })}
           </div>
 
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              alignItems: 'center',
-              gap: '12px',
-              fontSize: '12.5px',
-              color: 'var(--quiet)',
-              marginBottom: '12px',
-            }}
-          >
-            {trustItems.map((item) => (
-              <span key={item} style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontWeight: 500 }}>
-                <Check size={13} color="#1D4B3B" strokeWidth={2.5} aria-hidden="true" />
-                {item}
-              </span>
-            ))}
-          </div>
-
           <Link
             href="/tests"
             style={{
@@ -275,22 +287,23 @@ export default function HomePage() {
           </Link>
         </div>
 
-        {/* Right Showcase Stage */}
+        {/* Right Showcase Stage with 3-Profile Interactive Switcher */}
         <div
+          className="oa-card"
           style={{
             background: 'rgba(255, 255, 255, 0.56)',
             border: '1px solid rgba(23, 34, 29, 0.12)',
             borderRadius: '24px',
-            padding: '18px 20px 22px',
+            padding: '18px 20px 18px',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
-            gap: '14px',
+            gap: '12px',
           }}
         >
           <div style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
-            <span className="oa-mono" style={{ fontSize: '11px', fontWeight: 700, color: '#4B5563' }}>
-              {isIt ? '● ANTEPRIMA DOSSIER COMPLETO' : '● FULL DOSSIER PREVIEW'}
+            <span style={{ fontSize: '12px', fontWeight: 600, color: 'var(--quiet)' }}>
+              {isIt ? 'Anteprima' : 'Preview'} · {isIt ? activeSample.label_it : activeSample.label_en}
             </span>
             <Link
               href="/results?demo=1"
@@ -302,19 +315,51 @@ export default function HomePage() {
           </div>
           <Link
             href="/results?demo=1"
-            style={{ display: 'flex', justifyContent: 'center', width: '100%' }}
+            key={activeSample.id}
+            style={{ display: 'flex', justifyContent: 'center', width: '100%', animation: 'oa-fade-in 0.35s ease' }}
             aria-label={isIt ? 'Apri il dossier interattivo di esempio' : 'Open interactive sample dossier'}
           >
             <ShareResultCard
               modeLabel="Yggdrasil"
-              positions={SAMPLE_POSITIONS}
-              doubt={SAMPLE_DOUBT}
-              rankedAnchors={SAMPLE_ANCHORS}
+              positions={activeSample.positions}
+              doubt={activeSample.doubt}
+              rankedAnchors={activeSample.anchors}
               graftCount={1}
               defaultFormat="horizontal"
               previewOnly
             />
           </Link>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', flexWrap: 'wrap' }}>
+            {SAMPLE_PROFILES.map((prof, idx) => {
+              const active = idx === sampleIdx;
+              return (
+                <button
+                  key={prof.id}
+                  type="button"
+                  onClick={() => {
+                    setAutoCycle(false);
+                    setSampleIdx(idx);
+                  }}
+                  aria-label={isIt ? prof.label_it : prof.label_en}
+                  style={{
+                    border: 'none',
+                    borderRadius: '999px',
+                    height: '24px',
+                    padding: active ? '0 11px' : '0 7px',
+                    background: active ? '#1D4B3B' : 'rgba(29, 75, 59, 0.16)',
+                    color: active ? '#FFFFFF' : 'var(--ink)',
+                    fontSize: '11px',
+                    fontWeight: 600,
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    transition: 'all 0.2s ease',
+                  }}
+                >
+                  {active ? (isIt ? prof.label_it : prof.label_en) : ''}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </section>
 
@@ -408,7 +453,7 @@ export default function HomePage() {
             className="oa-mono"
             style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.08em', color: '#1D4B3B' }}
           >
-            {isIt ? '— 12 SOTTO-ASSI ANALITICI' : '— 12 ANALYTICAL SUB-AXES'}
+            {isIt ? '12 sotto-assi analitici' : '12 analytical sub-axes'}
           </span>
         </div>
         <div className="oa-grid-4">
@@ -480,19 +525,6 @@ export default function HomePage() {
       <section className="oa-home-sec" style={{ padding: '56px 0 68px', borderTop: '1px solid var(--hair)' }}>
         <div className="oa-faq-grid">
           <div>
-            <span
-              className="oa-mono"
-              style={{
-                display: 'inline-block',
-                fontSize: '11px',
-                fontWeight: 700,
-                letterSpacing: '0.08em',
-                color: '#1D4B3B',
-                marginBottom: '6px',
-              }}
-            >
-              {isIt ? '— DOMANDE FREQUENTI' : '— FAQ'}
-            </span>
             <h2 className="oa-serif" style={{ fontSize: 'clamp(28px, 3.6vw, 40px)', margin: '0 0 10px', lineHeight: 1.08 }}>
               {t.faqSection.titleStart}
               <em>{t.faqSection.titleEm}</em>.

@@ -1078,7 +1078,7 @@ export function buildPrintablePdfReportHtml(input: PdfReportInput): string {
   ${archiveSectionHtml}
 
   <footer class="footer-bar">
-    <span>OpenAxes · ${isIt ? '6 assi · open source' : '6 axes · open source'}</span>
+    <span>OpenAxes</span>
     <span>lexp-hub.github.io/openaxes · ${dateStr}</span>
   </footer>
 </div>

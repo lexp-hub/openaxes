@@ -74,6 +74,9 @@ describe('Export Builders (ZIP & Binary PDF)', () => {
     expect(html).not.toContain('EPISTEMIC');
     expect(html).not.toContain('◆');
     expect(html).not.toMatch(/— [A-Z]{3,}/);
+    expect(html.toLowerCase()).not.toContain('100% local');
+    expect(html.toLowerCase()).not.toContain('100% locale');
+    expect(html.toLowerCase()).not.toContain('open source');
   });
 
   it('assigns 8 strictly unique icons across all 8 identity emblems', () => {

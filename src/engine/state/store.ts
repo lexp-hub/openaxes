@@ -141,6 +141,8 @@ export interface OpenAxesState {
 
   /** Starts a fresh session for `mode`, shuffling the deck and overwriting any previous checkpoint. */
   startSession: (mode: TestMode) => void;
+  /** Extends an active or completed session upward (Bodhi→Irminsul/Yggdrasil, Irminsul→Yggdrasil) without losing answers. */
+  extendSession: (targetMode: TestMode) => void;
   /** Reshuffles the active deck ONLY if no answers have been submitted yet. */
   reshuffleIfUnstarted: () => void;
   /** Records a choice, updates dual-state vectors, advances the DAG, and saves a checkpoint. */
@@ -243,6 +245,55 @@ export const useOpenAxesStore = create<OpenAxesState>((set, get) => ({
     const state = get();
     if (state.status !== 'in_progress' || state.responses.length > 0) return;
     get().startSession(state.mode);
+  },
+
+  extendSession: (targetMode) => {
+    const state = get();
+    const currentTarget = MODE_CONFIGS[state.mode].targetNodes;
+    const nextConfig = MODE_CONFIGS[targetMode];
+    if (nextConfig.targetNodes <= currentTarget) return;
+
+    const shuffled = shuffleNodesWithinTiers(NODE_DATASETS[targetMode]);
+    const dag = buildDagIndex(shuffled, nextConfig.maxDepth);
+    const visitedSet = new Set(state.visitedNodeIds);
+    const deferredSet = new Set(state.deferredNodeIds);
+
+    const { nextNodeId, remainingBranchQueue } = selectNextNodeId(
+      dag,
+      visitedSet,
+      state.branchQueue,
+      nextConfig.maxDepth,
+      nextConfig.targetNodes,
+      deferredSet
+    );
+    const nextStatus = nextNodeId ? 'in_progress' : 'completed';
+
+    saveCheckpoint({
+      version: 1,
+      mode: targetMode,
+      status: nextStatus,
+      positions: Array.from(state.positions),
+      doubt: Array.from(state.doubt),
+      currentNodeId: nextNodeId,
+      visitedNodeIds: state.visitedNodeIds,
+      branchQueue: remainingBranchQueue,
+      deferredNodeIds: state.deferredNodeIds,
+      deckOrder: dag.baseQueue,
+      responses: state.responses,
+      recalibrationEvents: state.recalibrationEvents,
+      appliedRuleIds: state.appliedRuleIds,
+      conflictOverrides: state.conflictOverrides,
+      updatedAt: Date.now(),
+    });
+
+    set({
+      mode: targetMode,
+      status: nextStatus,
+      dag,
+      currentNodeId: nextNodeId,
+      branchQueue: remainingBranchQueue,
+      hasHydratedCheckpoint: true,
+    });
   },
 
   submitChoice: (choiceId) => {

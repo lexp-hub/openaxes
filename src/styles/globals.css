@@ -13,6 +13,10 @@
   --dark-quiet: #a7b0a9;
   --brand: #1d4b3b;
   --brand-soft: rgba(29, 75, 59, 0.1);
+  --card-bg: #ffffff;
+  --card-soft: #f6f8f5;
+  --card-border: rgba(23, 34, 29, 0.12);
+  --ink-strong: #17221d;
   --bg-primary: #d3d8d1;
   --bg-surface: rgba(255, 255, 255, 0.72);
   --bg-elevated: rgba(47, 50, 47, 0.05);
@@ -802,4 +806,290 @@ button {
   .oa-deck-arrow {
     display: none !important;
   }
+}
+
+/* =====================================================================
+ * Dark Pine Theme (toggled via html[data-theme='dark'])
+ * ===================================================================== */
+html[data-theme='dark'] {
+  --site: #111815;
+  --site-deep: #0c120f;
+  --surface: rgba(24, 36, 31, 0.88);
+  --surface-hover: rgba(31, 46, 40, 0.96);
+  --card-bg: #18241f;
+  --card-soft: #1f2e28;
+  --card-border: rgba(167, 243, 208, 0.14);
+  --ink: #e8ece6;
+  --ink-strong: #f4f7f5;
+  --quiet: #9eb0a5;
+  --hair: rgba(232, 236, 230, 0.12);
+  --hair-strong: rgba(232, 236, 230, 0.24);
+  --brand: #34d399;
+  --brand-soft: rgba(52, 211, 153, 0.14);
+  --bg-primary: #111815;
+  --bg-surface: rgba(24, 36, 31, 0.88);
+  --bg-elevated: rgba(255, 255, 255, 0.06);
+  --border-subtle: rgba(232, 236, 230, 0.12);
+  --border-strong: rgba(232, 236, 230, 0.24);
+  --text-primary: #e8ece6;
+  --text-secondary: #9eb0a5;
+  --text-muted: #9eb0a5;
+  --accent-primary: #a7f3d0;
+  --accent-secondary: #9eb0a5;
+  --accent-crimson: #e08a6d;
+}
+
+html[data-theme='dark'] .oa-light {
+  opacity: 0.12;
+}
+
+html[data-theme='dark'] .oa-grain {
+  opacity: 0.05;
+}
+
+html[data-theme='dark'] .oa-header {
+  background: rgba(17, 24, 21, 0.9);
+  border-bottom-color: var(--hair);
+}
+
+html[data-theme='dark'] .oa-brand {
+  color: #f4f7f5;
+}
+
+html[data-theme='dark'] .oa-nav-link {
+  color: #c2cec7;
+}
+
+html[data-theme='dark'] .oa-nav-link:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+html[data-theme='dark'] .oa-nav-link[data-active='true'] {
+  color: #a7f3d0;
+  background: rgba(52, 211, 153, 0.15);
+}
+
+html[data-theme='dark'] .oa-lang-switch {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: var(--hair);
+}
+
+html[data-theme='dark'] .oa-lang-btn {
+  color: #b7c4bc;
+}
+
+html[data-theme='dark'] .oa-lang-btn[data-active='true'] {
+  background: #1d4b3b;
+  color: #ffffff;
+}
+
+html[data-theme='dark'] .oa-theme-btn {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: var(--hair);
+  color: #e8ece6;
+}
+
+html[data-theme='dark'] .oa-mobile-nav a {
+  color: #c2cec7;
+}
+
+html[data-theme='dark'] .oa-mobile-nav a[data-active='true'] {
+  color: #a7f3d0;
+  background: rgba(52, 211, 153, 0.16);
+}
+
+html[data-theme='dark'] .oa-card {
+  background: var(--card-bg) !important;
+  border-color: var(--card-border) !important;
+  color: var(--ink);
+}
+
+html[data-theme='dark'] .oa-card[data-tone='dark'] {
+  background: #15251e !important;
+  border-color: rgba(167, 243, 208, 0.18) !important;
+  color: #f4f7f5 !important;
+}
+
+html[data-theme='dark'] .oa-card h1,
+html[data-theme='dark'] .oa-card h2,
+html[data-theme='dark'] .oa-card h3,
+html[data-theme='dark'] .oa-card h4,
+html[data-theme='dark'] .oa-card strong {
+  color: #f4f7f5;
+}
+
+html[data-theme='dark'] .oa-btn-secondary {
+  background: var(--card-soft) !important;
+  border-color: var(--hair-strong) !important;
+  color: #e8ece6 !important;
+}
+
+html[data-theme='dark'] .oa-pill {
+  background: var(--card-soft);
+  border-color: var(--hair);
+  color: #dbe4de;
+}
+
+html[data-theme='dark'] input[type='search'],
+html[data-theme='dark'] input[type='text'],
+html[data-theme='dark'] select,
+html[data-theme='dark'] textarea {
+  background: var(--card-soft) !important;
+  border-color: var(--hair-strong) !important;
+  color: #f4f7f5 !important;
+}
+
+html[data-theme='dark'] .oa-option-btn {
+  background: var(--card-soft) !important;
+  border-color: var(--hair-strong) !important;
+  color: #e8ece6 !important;
+}
+
+html[data-theme='dark'] .oa-option-btn strong {
+  color: #f4f7f5 !important;
+}
+
+html[data-theme='dark'] .oa-deck-peek {
+  background: #16221d;
+  border-color: rgba(167, 243, 208, 0.12);
+}
+
+/* Header Theme Toggle Button */
+.oa-theme-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid var(--hair);
+  background: rgba(255, 255, 255, 0.65);
+  color: #1e241f;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  flex-shrink: 0;
+}
+
+.oa-theme-btn:hover {
+  background: rgba(255, 255, 255, 0.92);
+}
+
+/* Quiz card entrance motion */
+@keyframes oa-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.oa-card-enter {
+  animation: oa-card-enter 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oa-card-enter {
+    animation: none;
+  }
+}
+
+/* Results page 2-column layout with Sticky Right TOC */
+.oa-results-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 232px;
+  gap: 28px;
+  align-items: start;
+}
+
+.oa-toc-sticky {
+  position: sticky;
+  top: 82px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  padding: 14px 12px;
+}
+
+.oa-quick-jump-mobile {
+  display: none;
+}
+
+@media (max-width: 1060px) {
+  .oa-results-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .oa-toc-sticky {
+    display: none;
+  }
+  .oa-quick-jump-mobile {
+    display: block;
+  }
+}
+
+/* Axis live simulation range slider overlay */
+.oa-sim-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 22px;
+  background: transparent;
+  cursor: pointer;
+  margin: 0;
+}
+
+.oa-sim-range::-webkit-slider-runnable-track {
+  height: 8px;
+  background: transparent;
+  border-radius: 999px;
+}
+
+.oa-sim-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  background: var(--ink-strong);
+  border: 2px solid #ffffff;
+  margin-top: -4px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+.oa-sim-range::-moz-range-thumb {
+  height: 16px;
+  width: 16px;
+  border-radius: 50%;
+  background: var(--ink-strong);
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+/* Understand modal backdrop */
+.oa-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(15, 25, 20, 0.56);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  animation: oa-fade-in 0.16s ease both;
+}
+
+.oa-modal-card {
+  width: 100%;
+  max-width: 600px;
+  max-height: 86vh;
+  overflow-y: auto;
+  background: var(--card-bg);
+  color: var(--ink);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  padding: 22px 24px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
 }

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import Link from 'next/link';
-import { Code2, Cpu, ShieldCheck, Trash2, ServerOff } from 'lucide-react';
+import { Trash2 } from 'lucide-react';
 import { Shell } from '@/components/layout/Shell';
 import { clearArchiveTestResults } from '@/engine/catalog/history';
 import { CHECKPOINT_STORAGE_KEY, useOpenAxesStore } from '@/engine/state/store';
@@ -26,42 +26,22 @@ export default function LegalPage() {
     setCleared(true);
   };
 
-  const badges = isIt
-    ? [
-        { Icon: ServerOff, title: 'Zero server', sub: 'Nessun database remoto' },
-        { Icon: Cpu, title: '100% sul dispositivo', sub: 'Calcolato dal tuo browser' },
-        { Icon: ShieldCheck, title: 'Zero cookie e tracking', sub: 'Nessun analytics o ads' },
-        { Icon: Code2, title: 'Open Source MIT', sub: 'Codice pubblico verificabile' },
-      ]
-    : [
-        { Icon: ServerOff, title: 'Zero servers', sub: 'No remote database' },
-        { Icon: Cpu, title: '100% on-device', sub: 'Processed by your browser' },
-        { Icon: ShieldCheck, title: 'Zero cookies & tracking', sub: 'No analytics or ads' },
-        { Icon: Code2, title: 'Open Source MIT', sub: 'Auditable public code' },
-      ];
-
   return (
     <Shell>
       <div style={{ maxWidth: '860px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
         {/* Header */}
         <header>
-          <span
-            className="oa-mono"
-            style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.08em', color: '#1D4B3B' }}
-          >
-            {isIt ? '— TRASPARENZA & NOTE LEGALI' : '— TRANSPARENCY & LEGAL'}
-          </span>
           <h1
             className="oa-serif"
-            style={{ margin: '6px 0 10px', fontSize: 'clamp(30px, 4.2vw, 44px)', lineHeight: 1.08 }}
+            style={{ margin: '0 0 10px', fontSize: 'clamp(30px, 4.2vw, 44px)', lineHeight: 1.08 }}
           >
             {isIt ? (
               <>
-                Privacy, <em>zero dati</em> e termini.
+                Privacy e <em>termini</em>.
               </>
             ) : (
               <>
-                Privacy, <em>zero data</em> &amp; terms.
+                Privacy &amp; <em>terms</em>.
               </>
             )}
           </h1>
@@ -71,37 +51,6 @@ export default function LegalPage() {
               : 'OpenAxes is engineered to run entirely on your device. No answers, results, or personal data are ever sent to or stored on any external server.'}
           </p>
         </header>
-
-        {/* Trust strip */}
-        <div
-          className="oa-mobile-2col"
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))',
-            gap: '10px',
-          }}
-        >
-          {badges.map(({ Icon, title, sub }) => (
-            <div
-              key={title}
-              className="oa-card"
-              style={{
-                background: 'rgba(255, 255, 255, 0.72)',
-                border: '1px solid var(--hair-strong)',
-                padding: '14px 16px',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '6px',
-              }}
-            >
-              <Icon size={18} color="#1D4B3B" aria-hidden="true" />
-              <strong style={{ fontSize: '14px', color: '#111827' }}>{title}</strong>
-              <span className="oa-muted" style={{ fontSize: '12px' }}>
-                {sub}
-              </span>
-            </div>
-          ))}
-        </div>
 
         {/* 1. Privacy & Zero Data Guarantee */}
         <section
@@ -118,14 +67,14 @@ export default function LegalPage() {
           <ul style={{ margin: 0, paddingLeft: '1.2rem', display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '14.5px', lineHeight: 1.55, color: '#374151' }}>
             {isIt ? (
               <>
-                <li><strong>Elaborazione 100% locale:</strong> tutte le risposte, i calcoli vettoriali, gli innesti di revisione, i poster PNG, i file JSON/Markdown e il report PDF vengono elaborati esclusivamente dalla CPU/GPU e dalla memoria del tuo browser.</li>
+                <li><strong>Elaborazione nel browser:</strong> tutte le risposte, i calcoli vettoriali, gli innesti di revisione, i poster PNG, i file JSON/Markdown e il report PDF vengono elaborati esclusivamente dalla CPU/GPU e dalla memoria del tuo browser.</li>
                 <li><strong>Nessun server applicativo:</strong> OpenAxes è un’applicazione web statica. Non esiste alcun backend, API di salvataggio, database utenti o account richiesto.</li>
                 <li><strong>Zero cookie di tracciamento e zero analytics:</strong> non usiamo Google Analytics, pixel pubblicitari, fingerprinting, session replay o script di terze parti per tracciare il comportamento.</li>
                 <li><strong>Nessuna vendita o condivisione:</strong> non raccogliendo dati personali né risposte, è tecnicamente impossibile venderli, cederli o subirne la violazione sui nostri server.</li>
               </>
             ) : (
               <>
-                <li><strong>100% local processing:</strong> all answers, vector math, revision grafts, PNG posters, JSON/Markdown exports, and PDF reports are computed strictly on your device hardware inside your browser.</li>
+                <li><strong>Browser-side processing:</strong> all answers, vector math, revision grafts, PNG posters, JSON/Markdown exports, and PDF reports are computed strictly on your device hardware inside your browser.</li>
                 <li><strong>No application server:</strong> OpenAxes is a purely static web app. There is no backend, no storage API, no user database, and no login required.</li>
                 <li><strong>Zero tracking cookies &amp; zero analytics:</strong> we do not load analytics trackers, ad pixels, fingerprinting tools, session replay, or third-party behavioral scripts.</li>
                 <li><strong>Nothing to sell or leak:</strong> because no personal data or test answers are ever collected, there is no server-side copy to sell, share, or breach.</li>

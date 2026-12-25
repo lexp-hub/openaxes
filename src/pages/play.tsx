@@ -431,7 +431,7 @@ export default function PlayCatalogTestPage() {
     ctx.fillText('LEXP-HUB.GITHUB.IO/OPENAXES ↗', 40, H - 30);
     ctx.textAlign = 'right';
     ctx.font = `600 12px ${sans}`;
-    ctx.fillText(`${activeQuestions.length} ${isIt ? 'domande' : 'questions'} · Open Source`, W - 40, H - 30);
+    ctx.fillText(`${activeQuestions.length} ${isIt ? 'domande' : 'questions'}`, W - 40, H - 30);
 
     const url = canvas.toDataURL('image/png');
     const a = document.createElement('a');
@@ -688,9 +688,9 @@ export default function PlayCatalogTestPage() {
             {strongestAxis && mostBalancedAxis && (
               <section className="oa-grid-2" style={{ gap: '12px' }}>
                 <div className="oa-card" style={{ background: 'rgba(255, 255, 255, 0.78)', border: '1px solid var(--hair-strong)' }}>
-                  <span className="oa-mono" style={{ fontSize: '0.7rem', color: test.accent, fontWeight: 700 }}>
-                    {isIt ? '— COSA TI GUIDA DI PIÙ' : '— WHAT DRIVES YOUR PROFILE'}
-                  </span>
+                  <div style={{ fontSize: '0.78rem', color: test.accent, fontWeight: 700 }}>
+                    {isIt ? 'Cosa ti guida di più' : 'What drives your profile'}
+                  </div>
                   <p style={{ margin: '8px 0 0', fontSize: '0.92rem', color: '#1F2937', lineHeight: 1.5 }}>
                     {isIt ? (
                       <>
@@ -733,9 +733,9 @@ export default function PlayCatalogTestPage() {
                 </div>
 
                 <div className="oa-card" style={{ background: 'rgba(255, 255, 255, 0.78)', border: '1px solid var(--hair-strong)' }}>
-                  <span className="oa-mono" style={{ fontSize: '0.7rem', color: '#B45309', fontWeight: 700 }}>
-                    {isIt ? '— DOVE RESTI PIÙ APERTO' : '— WHERE YOU STAY FLEXIBLE'}
-                  </span>
+                  <div style={{ fontSize: '0.78rem', color: '#B45309', fontWeight: 700 }}>
+                    {isIt ? 'Dove resti più aperto' : 'Where you stay flexible'}
+                  </div>
                   <p style={{ margin: '8px 0 0', fontSize: '0.92rem', color: '#1F2937', lineHeight: 1.5 }}>
                     {isIt ? (
                       <>

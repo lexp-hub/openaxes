@@ -23,6 +23,7 @@ import {
   AnchorMatch,
   AxisName,
   CORE_AXES_ORDER,
+  RecalibrationEvent,
   ResponseRecord,
   TheoreticalAnchor,
 } from '../dag/types';
@@ -1047,4 +1048,434 @@ export function computeEveryday12Axes(
       icon: def.icon,
     };
   });
+}
+
+// =====================================================================
+// Spectrum Families, Distinction Profile & Further Reading Projections
+// =====================================================================
+
+export type SpectrumFamilyId =
+  | 'radical_left'
+  | 'left'
+  | 'center'
+  | 'right'
+  | 'conservatism'
+  | 'heterodox'
+  | 'libertarian'
+  | 'anarchist';
+
+export interface SpectrumFamilyMeta {
+  id: SpectrumFamilyId;
+  color: string;
+  bg: string;
+  title_en: string;
+  title_it: string;
+  desc_en: string;
+  desc_it: string;
+}
+
+export const SPECTRUM_FAMILIES: SpectrumFamilyMeta[] = [
+  {
+    id: 'radical_left',
+    color: '#9E3B3B',
+    bg: '#F5ECEB',
+    title_en: 'Radical Left',
+    title_it: 'Sinistra radicale',
+    desc_en: 'Eco-communism, council democracy, and collective planning beyond capitalism.',
+    desc_it: 'Eco-comunismo, democrazia consiliare e pianificazione comune oltre il capitalismo.',
+  },
+  {
+    id: 'left',
+    color: '#236B4E',
+    bg: '#EBF3EE',
+    title_en: 'Left',
+    title_it: 'Sinistra',
+    desc_en: 'Social democracy, universal welfare, progressive taxation, and labor rights.',
+    desc_it: 'Socialdemocrazia, welfare universale, fiscalità progressiva e tutela del lavoro.',
+  },
+  {
+    id: 'center',
+    color: '#5B736C',
+    bg: '#EDF1EF',
+    title_en: 'Center',
+    title_it: 'Centro',
+    desc_en: 'Social-market balance, institutional reform, pluralism, and mixed economy.',
+    desc_it: 'Equilibrio sociale di mercato, riformismo istituzionale, pluralismo ed economia mista.',
+  },
+  {
+    id: 'right',
+    color: '#2B5B84',
+    bg: '#EBF1F6',
+    title_en: 'Right',
+    title_it: 'Destra',
+    desc_en: 'Free markets, fiscal discipline, liberal-conservatism, and property rights.',
+    desc_it: 'Mercati aperti, disciplina fiscale, liberal-conservatorismo e diritti di proprietà.',
+  },
+  {
+    id: 'conservatism',
+    color: '#3F4B63',
+    bg: '#ECEFF3',
+    title_en: 'Conservatism',
+    title_it: 'Conservatorismo',
+    desc_en: 'Traditional continuity, civic order, national cohesion, and institutional prudence.',
+    desc_it: 'Continuità storica, ordine civico, coesione nazionale e prudenza istituzionale.',
+  },
+  {
+    id: 'heterodox',
+    color: '#6D4C7D',
+    bg: '#F1ECF4',
+    title_en: 'Heterodox Currents',
+    title_it: 'Correnti eterodosse',
+    desc_en: 'Distributism, Georgism, corporativism, national-syndicalism, and guild models.',
+    desc_it: 'Distributismo, georgismo, corporativismo, nazional-sindacalismo e modelli di gilda.',
+  },
+  {
+    id: 'libertarian',
+    color: '#A67C2D',
+    bg: '#F6F1E6',
+    title_en: 'Libertarian',
+    title_it: 'Libertario',
+    desc_en: 'Minarchism, civil liberties, voluntary exchange, and strictly limited authority.',
+    desc_it: 'Minarchismo, libertà civili, scambio volontario e autorità fortemente limitata.',
+  },
+  {
+    id: 'anarchist',
+    color: '#333C38',
+    bg: '#ECEFED',
+    title_en: 'Anarchist',
+    title_it: 'Anarchico',
+    desc_en: 'Mutualism, syndicalism, municipalist commons, and stateless federalism.',
+    desc_it: 'Mutualismo, sindacalismo, beni comuni municipalisti e federalismo senza Stato.',
+  },
+];
+
+const ANCHOR_FAMILY_MAP: Record<string, SpectrumFamilyId> = {
+  // Radical Left
+  STATE_SOC: 'radical_left',
+  LEFT_ACCEL: 'radical_left',
+  DEGROWTH: 'radical_left',
+  MARXISM: 'radical_left',
+  GRAMSCI_HEG: 'radical_left',
+  LUXEMBURG_COUNCIL: 'radical_left',
+  CABRAL_LIB: 'radical_left',
+  SANKARA_ECO: 'radical_left',
+  SAITO_ECOCOM: 'radical_left',
+  SHIVA_ECOFEM: 'radical_left',
+  // Left
+  RAWLS_SOC_LIB: 'left',
+  REST_ABOL: 'left',
+  SOC_DEM: 'left',
+  POLANYI_EMB: 'left',
+  BERNSTEIN_SOCDEM: 'left',
+  HOBHOUSE_SOCLIB: 'left',
+  SEN_CAPAB: 'left',
+  ROUSSEAU_WILL: 'left',
+  // Center
+  PRAG_DEM: 'center',
+  ARENDT_CIVIC: 'center',
+  MILL_LIB: 'center',
+  HABERMAS_DELIB: 'center',
+  KEYNES_MIXED: 'center',
+  MONTESQUIEU_BAL: 'center',
+  GOBETTI_RADLIB: 'center',
+  SPINELLI_EURO: 'center',
+  OSTROM_COMMONS: 'center',
+  // Right
+  ORDOLIB: 'right',
+  CLASS_LIB: 'right',
+  SMITH_MORAL: 'right',
+  SCHUMPETER_DYN: 'right',
+  EINAUDI_LIBCON: 'right',
+  CATTANEO_FED: 'right',
+  PARETO_ELITE: 'right',
+  TECHNO_CAP: 'right',
+  // Conservatism & Order Realism
+  TRAD_CON: 'conservatism',
+  HOBBES_SOV: 'conservatism',
+  MACHIAVELLI_REAL: 'conservatism',
+  LKY_DEV: 'conservatism',
+  DEGAULLE_SOV: 'conservatism',
+  SCHMITT_DEC: 'conservatism',
+  WEIL_ROOTS: 'conservatism',
+  // Heterodox Currents
+  GEOLIB: 'heterodox',
+  BELLOC_DIST: 'heterodox',
+  CHESTERTON_DIST: 'heterodox',
+  SCHUMACHER_SMALL: 'heterodox',
+  OLIVETTI_COM: 'heterodox',
+  PRIMO_NATSYND: 'heterodox',
+  GESELL_FREIWIRT: 'heterodox',
+  SOREL_SYND: 'heterodox',
+  // Libertarian
+  ANARCHO_CAP: 'libertarian',
+  FRIEDMAN_MON: 'libertarian',
+  NOZICK_MIN: 'libertarian',
+  RAND_OBJ: 'libertarian',
+  THOREAU_CIVIL: 'libertarian',
+  // Anarchist & Municipalist
+  LIB_SOC: 'anarchist',
+  SOC_ECO: 'anarchist',
+  MUTUALISM: 'anarchist',
+  BAKUNIN_ANARCH: 'anarchist',
+  KROPOTKIN_ANCOM: 'anarchist',
+  STIRNER_EGO: 'anarchist',
+  ILLICH_CONVIV: 'anarchist',
+  DEBORD_POSTLEFT: 'anarchist',
+  TUCKER_INDANARCH: 'anarchist',
+};
+
+/**
+ * Classifies every theoretical anchor into one of OpenAxes' 8 macro spectrum families.
+ */
+export function classifyAnchorFamily(anchor: TheoreticalAnchor): SpectrumFamilyId {
+  const mapped = ANCHOR_FAMILY_MAP[anchor.anchor_id];
+  if (mapped) return mapped;
+
+  const text = `${anchor.label} ${anchor.school_of_thought}`.toLowerCase();
+  if (text.includes('anarch') || text.includes('mutual') || text.includes('municipal')) return 'anarchist';
+  if (text.includes('libertar') || text.includes('minarch') || text.includes('objectiv')) return 'libertarian';
+  if (text.includes('distribut') || text.includes('georg') || text.includes('syndical')) return 'heterodox';
+  if (text.includes('conserv') || text.includes('sovereign') || text.includes('realism')) return 'conservatism';
+  if (text.includes('marx') || text.includes('communis') || text.includes('degrowth')) return 'radical_left';
+  if (text.includes('social dem') || text.includes('welfare') || text.includes('socialist')) return 'left';
+  if ((anchor.target_vector.Economy ?? 0) > 35) return 'right';
+  return 'center';
+}
+
+export interface SpectrumFamilyScore {
+  family: SpectrumFamilyMeta;
+  scorePct: number;
+  topAnchor: AnchorMatch;
+  anchorCount: number;
+}
+
+/**
+ * Projects dual-state coordinates onto the 8 macro political spectrum families,
+ * scoring each family by a weighted blend of its top 2 closest catalog anchors.
+ */
+export function computeSpectrumBreakdown(
+  positions: Float64Array,
+  doubt: Float64Array,
+  anchors: readonly TheoreticalAnchor[]
+): SpectrumFamilyScore[] {
+  const grouped = new Map<SpectrumFamilyId, AnchorMatch[]>();
+  for (const fam of SPECTRUM_FAMILIES) grouped.set(fam.id, []);
+
+  for (const anchor of anchors) {
+    const distance = computeAnchorDistance(positions, doubt, anchor);
+    const confidenceScore = computeSimilarityPct(positions, doubt, anchor.target_vector);
+    const famId = classifyAnchorFamily(anchor);
+    grouped.get(famId)!.push({
+      anchor,
+      distance,
+      withinThreshold: distance <= anchor.euclidean_threshold,
+      confidenceScore,
+    });
+  }
+
+  return SPECTRUM_FAMILIES.map((family) => {
+    const list = (grouped.get(family.id) ?? []).sort((a, b) => b.confidenceScore - a.confidenceScore);
+    const topAnchor = list[0]!;
+    const second = list[1];
+    const scorePct = second
+      ? clamp(Math.round(topAnchor.confidenceScore * 0.65 + second.confidenceScore * 0.35), 0, 100)
+      : clamp(Math.round(topAnchor.confidenceScore), 0, 100);
+    return {
+      family,
+      scorePct,
+      topAnchor,
+      anchorCount: list.length,
+    };
+  }).sort((a, b) => b.scorePct - a.scorePct);
+}
+
+const AXIS_POLE_LABELS: Record<
+  AxisName,
+  { pos_en: string; pos_it: string; neg_en: string; neg_it: string }
+> = {
+  Sovereignty: {
+    pos_en: 'Distributed Autonomy',
+    pos_it: 'Autonomia Distribuita',
+    neg_en: 'Centralized Authority',
+    neg_it: 'Autorità Centralizzata',
+  },
+  Economy: {
+    pos_en: 'Open Markets',
+    pos_it: 'Mercati Aperti',
+    neg_en: 'Collective Commons',
+    neg_it: 'Beni Comuni',
+  },
+  Culture: {
+    pos_en: 'Emancipatory Pluralism',
+    pos_it: 'Pluralismo Emancipativo',
+    neg_en: 'Inherited Tradition',
+    neg_it: 'Tradizione Ereditata',
+  },
+  Progress: {
+    pos_en: 'Technological Acceleration',
+    pos_it: 'Accelerazione Tecnologica',
+    neg_en: 'Precautionary Restraint',
+    neg_it: 'Cautela Precauzionale',
+  },
+  Ecology: {
+    pos_en: 'Ecological Limits',
+    pos_it: 'Limiti Ecologici',
+    neg_en: 'Human Utility',
+    neg_it: 'Utilità Umana',
+  },
+  Justice: {
+    pos_en: 'Restorative Repair',
+    pos_it: 'Giustizia Riparativa',
+    neg_en: 'Retributive Deterrence',
+    neg_it: 'Deterrenza Retributiva',
+  },
+};
+
+export interface AxisDistinctionEntry {
+  axis: AxisName;
+  position: number;
+  median: number;
+  percentile: number;
+  deviation: number;
+  poleLabel_en: string;
+  poleLabel_it: string;
+}
+
+export interface InternalTensionEntry {
+  axisA: AxisName;
+  axisB: AxisName;
+  poleA_en: string;
+  poleA_it: string;
+  poleB_en: string;
+  poleB_it: string;
+  sharedCount: number;
+  totalAnchors: number;
+  matchingAnchors: TheoreticalAnchor[];
+  graftCount: number;
+}
+
+export interface DistinctionProfile {
+  mostUnusual: AxisDistinctionEntry;
+  mostTypical: AxisDistinctionEntry;
+  internalTension: InternalTensionEntry | null;
+  axisStats: AxisDistinctionEntry[];
+}
+
+function axisMedian(values: number[]): number {
+  const sorted = [...values].sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  if (sorted.length % 2 === 0) {
+    return (sorted[mid - 1]! + sorted[mid]!) / 2;
+  }
+  return sorted[mid]!;
+}
+
+/**
+ * Highlights what makes a user's profile statistically distinctive compared to the
+ * 64-anchor catalog, plus the rarest pair of strong positions ("internal tension").
+ */
+export function computeDistinctionProfile(
+  positions: Float64Array,
+  _doubt: Float64Array,
+  anchors: readonly TheoreticalAnchor[],
+  recalibrationEvents: readonly RecalibrationEvent[] = []
+): DistinctionProfile {
+  const axisStats: AxisDistinctionEntry[] = CORE_AXES_ORDER.map((axis, idx) => {
+    const pos = positions[idx] ?? 0;
+    const vals = anchors.map((a) => a.target_vector[axis] ?? 0);
+    const median = axisMedian(vals);
+    const belowCount = vals.filter((v) => v <= pos).length;
+    const rawPct = Math.round((belowCount / Math.max(1, vals.length)) * 100);
+    const percentile = clamp(rawPct, 1, 99);
+    const labels = AXIS_POLE_LABELS[axis];
+    return {
+      axis,
+      position: pos,
+      median,
+      percentile,
+      deviation: Math.abs(pos - median),
+      poleLabel_en: pos >= 0 ? labels.pos_en : labels.neg_en,
+      poleLabel_it: pos >= 0 ? labels.pos_it : labels.neg_it,
+    };
+  });
+
+  const sortedByDev = [...axisStats].sort((a, b) => b.deviation - a.deviation);
+  const mostUnusual = sortedByDev[0]!;
+  const mostTypical = sortedByDev[sortedByDev.length - 1]!;
+
+  // Find rarest co-occurring pair among axes where the user holds a clear leaning (|P| >= 25)
+  const strong = axisStats.filter((s) => Math.abs(s.position) >= 25);
+  let bestTension: InternalTensionEntry | null = null;
+
+  for (let i = 0; i < strong.length; i++) {
+    for (let j = i + 1; j < strong.length; j++) {
+      const a = strong[i]!;
+      const b = strong[j]!;
+      const signA = a.position >= 0 ? 1 : -1;
+      const signB = b.position >= 0 ? 1 : -1;
+      const matches = anchors.filter((anchor) => {
+        const va = anchor.target_vector[a.axis] ?? 0;
+        const vb = anchor.target_vector[b.axis] ?? 0;
+        return va * signA >= 20 && vb * signB >= 20;
+      });
+      if (
+        !bestTension ||
+        matches.length < bestTension.sharedCount ||
+        (matches.length === bestTension.sharedCount &&
+          Math.abs(a.position) + Math.abs(b.position) >
+            Math.abs(positions[AXIS_INDEX_MAP[bestTension.axisA]] ?? 0) +
+              Math.abs(positions[AXIS_INDEX_MAP[bestTension.axisB]] ?? 0))
+      ) {
+        bestTension = {
+          axisA: a.axis,
+          axisB: b.axis,
+          poleA_en: a.poleLabel_en,
+          poleA_it: a.poleLabel_it,
+          poleB_en: b.poleLabel_en,
+          poleB_it: b.poleLabel_it,
+          sharedCount: matches.length,
+          totalAnchors: anchors.length,
+          matchingAnchors: matches.slice(0, 4),
+          graftCount: recalibrationEvents.length,
+        };
+      }
+    }
+  }
+
+  return {
+    mostUnusual,
+    mostTypical,
+    internalTension: bestTension,
+    axisStats,
+  };
+}
+
+export interface ReadingListEntry {
+  anchor: TheoreticalAnchor;
+  confidenceScore: number;
+  texts: string[];
+}
+
+/**
+ * Builds a concise further-reading list from the user's closest distinct thinkers.
+ */
+export function computeReadingList(
+  rankedAnchors: readonly AnchorMatch[],
+  limit = 4
+): ReadingListEntry[] {
+  const seenThinkers = new Set<string>();
+  const out: ReadingListEntry[] = [];
+  for (const m of rankedAnchors) {
+    if (out.length >= limit) break;
+    if (!m.anchor.primary_texts || m.anchor.primary_texts.length === 0) continue;
+    const key = m.anchor.thinker_name.toLowerCase();
+    if (seenThinkers.has(key)) continue;
+    seenThinkers.add(key);
+    out.push({
+      anchor: m.anchor,
+      confidenceScore: m.confidenceScore,
+      texts: m.anchor.primary_texts,
+    });
+  }
+  return out;
 }

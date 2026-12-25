@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowLeft, Info, RotateCcw, Zap } from 'lucide-react';
+import { ArrowLeft, HelpCircle, Info, RotateCcw, X, Zap } from 'lucide-react';
 import { AXIS_COLORS, AXIS_PLAIN_GUIDE, AxisIcon } from '@/components/icons/AxisIcon';
 import { GlossaryText, GlossaryTooltip } from '@/components/questionnaire/GlossaryText';
 import type { GlossaryEntry } from '@/data/glossary/terms';
@@ -43,6 +43,7 @@ export function QuestionCard({
   const [largeText, setLargeText] = useState(false);
   const [instantAdvance, setInstantAdvance] = useState(true);
   const [isDeferring, setIsDeferring] = useState(false);
+  const [showUnderstand, setShowUnderstand] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // On phones keep the plain-words box collapsed by default so prompt + all choices fit on one screen
@@ -61,6 +62,7 @@ export function QuestionCard({
     setSelectedChoiceId(null);
     setActiveTerm(null);
     setIsDeferring(false);
+    setShowUnderstand(false);
     return () => {
       if (timerRef.current) clearTimeout(timerRef.current);
     };
@@ -118,6 +120,12 @@ export function QuestionCard({
       }
       if (e.metaKey || e.ctrlKey || e.altKey) return;
 
+      if (e.key === 'Escape' && showUnderstand) {
+        e.preventDefault();
+        setShowUnderstand(false);
+        return;
+      }
+      if (showUnderstand) return;
       if (e.key >= '1' && e.key <= '4') {
         const idx = Number(e.key) - 1;
         const ch = node.choices[idx];
@@ -138,7 +146,7 @@ export function QuestionCard({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [canDefer, canUndo, commitChoice, handleDefer, handleOptionClick, instantAdvance, node.choices, onDefer, onUndo, selectedChoiceId]);
+  }, [canDefer, canUndo, commitChoice, handleDefer, handleOptionClick, instantAdvance, node.choices, onDefer, onUndo, selectedChoiceId, showUnderstand]);
 
   const promptFont = largeText
     ? 'clamp(1.24rem, 2.8vw, 1.48rem)'
@@ -153,12 +161,12 @@ export function QuestionCard({
 
       <article
         key={node.node_id}
-        className={`oa-card oa-deck-front${isDeferring ? ' oa-card-deferring' : ''}`}
+        className={`oa-card oa-deck-front oa-card-enter${isDeferring ? ' oa-card-deferring' : ''}`}
         style={{
           display: 'flex',
           flexDirection: 'column',
           gap: '1rem',
-          background: '#FFFFFF',
+          background: 'var(--card-bg)',
           border: isDeferredReview ? '1.5px solid #D97706' : '1px solid var(--hair-strong)',
           boxShadow: '0 10px 28px rgba(23, 34, 29, 0.06)',
         }}
@@ -234,6 +242,22 @@ export function QuestionCard({
               {instantAdvance
                 ? isIt ? '1 clic' : '1-click'
                 : isIt ? 'Conferma' : 'Confirm'}
+            </button>
+            <button
+              type="button"
+              className="oa-btn oa-btn-secondary"
+              style={{
+                padding: '0.28rem 0.72rem',
+                fontSize: '0.75rem',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '4px',
+                fontWeight: 600,
+              }}
+              onClick={() => setShowUnderstand(true)}
+            >
+              <HelpCircle size={13} aria-hidden="true" />
+              {isIt ? 'Capisci' : 'Understand'}
             </button>
             <button
               type="button"
@@ -465,6 +489,88 @@ export function QuestionCard({
           )}
         </div>
       </article>
+
+      {showUnderstand && (
+        <div
+          className="oa-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label={isIt ? 'Informazioni su questa domanda' : 'About this question'}
+          onClick={() => setShowUnderstand(false)}
+        >
+          <div className="oa-modal-card" onClick={(e) => e.stopPropagation()}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px', marginBottom: '12px' }}>
+              <div>
+                <h3 style={{ margin: '0 0 4px', fontSize: '1.22rem', color: 'var(--ink-strong)' }}>
+                  {isIt ? 'Capire questa domanda' : 'About this question'}
+                </h3>
+                <span style={{ fontSize: '0.82rem', color: axisColor, fontWeight: 600 }}>
+                  {categoryName} · {tierLabel}
+                </span>
+              </div>
+              <button
+                type="button"
+                className="oa-theme-btn"
+                onClick={() => setShowUnderstand(false)}
+                aria-label={isIt ? 'Chiudi' : 'Close'}
+              >
+                <X size={16} aria-hidden="true" />
+              </button>
+            </div>
+
+            <p style={{ margin: '0 0 12px', fontSize: '0.95rem', lineHeight: 1.5, color: 'var(--ink-strong)', fontWeight: 600 }}>
+              {promptText}
+            </p>
+            <p style={{ margin: '0 0 16px', fontSize: '0.86rem', lineHeight: 1.5, color: 'var(--quiet)' }}>
+              {plainGuide}
+            </p>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '16px' }}>
+              {node.choices.map((choice, idx) => {
+                const itChoice = itNode?.choices?.[choice.choice_id];
+                const labelText = itChoice?.label ?? choice.label;
+                const reasoningText = itChoice?.reasoning ?? choice.reasoning;
+                return (
+                  <div
+                    key={choice.choice_id}
+                    style={{
+                      padding: '10px 12px',
+                      borderRadius: '12px',
+                      background: 'var(--card-soft)',
+                      borderLeft: `3.5px solid ${axisColor}`,
+                    }}
+                  >
+                    <div style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--ink-strong)', marginBottom: '2px' }}>
+                      {idx + 1}. {labelText}
+                    </div>
+                    <div style={{ fontSize: '0.82rem', color: 'var(--quiet)', lineHeight: 1.45 }}>
+                      {reasoningText}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div
+              style={{
+                padding: '12px 14px',
+                borderRadius: '12px',
+                background: '#15251E',
+                color: '#E8ECE6',
+                fontSize: '0.82rem',
+                lineHeight: 1.48,
+              }}
+            >
+              <strong style={{ color: '#A7F3D0' }}>
+                {isIt ? 'Da ricordare: ' : 'Worth remembering: '}
+              </strong>
+              {isIt
+                ? 'Non esiste una risposta giusta. Ogni scelta apre i rami successivi più pertinenti; puoi sempre rimandare una carta in fondo (S) o tornare indietro (Backspace).'
+                : 'There is no right answer. Each choice shapes the follow-up branches ahead; you can send a card to the back (S) or step back (Backspace) at any time.'}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

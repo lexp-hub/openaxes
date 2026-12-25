@@ -79,19 +79,6 @@ export function HomeHowItWorksBand() {
   return (
     <section className="oa-band-full-dark">
       <div className="oa-band-full-inner">
-        <span
-          className="oa-mono"
-          style={{
-            display: 'inline-block',
-            fontSize: '11px',
-            fontWeight: 700,
-            letterSpacing: '0.09em',
-            color: '#A7F3D0',
-            marginBottom: '10px',
-          }}
-        >
-          {isIt ? '— COME FUNZIONA' : '— HOW IT WORKS'}
-        </span>
         <h2
           className="oa-serif"
           style={{ margin: '0 0 12px', fontSize: 'clamp(28px, 3.8vw, 44px)', lineHeight: 1.08, color: '#FFFFFF' }}
@@ -327,19 +314,6 @@ export function HomeAccuracySection() {
         }}
       >
         <div>
-          <span
-            className="oa-mono"
-            style={{
-              display: 'inline-block',
-              fontSize: '11px',
-              fontWeight: 700,
-              letterSpacing: '0.08em',
-              color: '#1D4B3B',
-              marginBottom: '6px',
-            }}
-          >
-            {isIt ? '— BENCHMARK SCIENTIFICO VERIFICATO' : '— VERIFIED SCIENTIFIC BENCHMARK'}
-          </span>
           <h2
             className="oa-serif"
             style={{ margin: 0, fontSize: 'clamp(28px, 3.6vw, 40px)', lineHeight: 1.08 }}

@@ -7,7 +7,7 @@ import { Shell } from '@/components/layout/Shell';
 import { BranchIndicator } from '@/components/questionnaire/BranchIndicator';
 import { QuestionCard } from '@/components/questionnaire/QuestionCard';
 import { MODE_CONFIGS } from '@/engine/dag/traversal';
-import { CORE_AXES_ORDER } from '@/engine/dag/types';
+import { AxisName, CORE_AXES_ORDER } from '@/engine/dag/types';
 import { computeAggregateMeanDoubt } from '@/engine/math/doubt';
 import { useOpenAxesStore } from '@/engine/state/store';
 import { AXIS_IT, UI_COPY } from '@/i18n/translations';
@@ -30,6 +30,7 @@ export default function EvaluatePage() {
     branchQueue,
     deferredNodeIds,
     historyStack,
+    responses,
     recalibrationEvents,
     startSession,
     reshuffleIfUnstarted,
@@ -68,6 +69,11 @@ export default function EvaluatePage() {
   const reviewingDeferred =
     deferredNodeIds.length > 0 && nonDeferredRemaining === 0 && Boolean(currentNodeId);
 
+  const axisCounts: Partial<Record<AxisName, number>> = {};
+  for (const r of responses) {
+    axisCounts[r.category] = (axisCounts[r.category] ?? 0) + 1;
+  }
+
   return (
     <Shell>
       {status === 'idle' || !currentNode ? (
@@ -86,19 +92,6 @@ export default function EvaluatePage() {
           }}
         >
           <div>
-            <span
-              className="oa-mono"
-              style={{
-                display: 'inline-block',
-                fontSize: '0.72rem',
-                fontWeight: 700,
-                letterSpacing: '0.08em',
-                color: '#1D4B3B',
-                marginBottom: '6px',
-              }}
-            >
-              {isIt ? '— VALUTAZIONE RAMIFICATA' : '— BRANCHING EVALUATION'}
-            </span>
             <h1 className="oa-serif" style={{ margin: '0 0 8px', fontSize: 'clamp(26px, 4vw, 36px)' }}>
               {t.startTitle}
             </h1>
@@ -174,6 +167,8 @@ export default function EvaluatePage() {
             deferredCount={deferredNodeIds.length}
             remainingCount={remainingCount}
             isReviewingDeferred={reviewingDeferred}
+            axisCounts={axisCounts}
+            doubt={doubt}
           />
 
           <div className="oa-eval-grid">

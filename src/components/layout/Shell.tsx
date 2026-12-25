@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
+import { useThemeStore } from '@/engine/state/useTheme';
 import { useLocaleStore } from '@/i18n/useLocale';
 import { Header } from './Header';
 
@@ -10,7 +11,12 @@ interface ShellProps {
 
 export function Shell({ children, flushBottom = false }: ShellProps) {
   const locale = useLocaleStore((s) => s.locale);
+  const hydrateTheme = useThemeStore((s) => s.hydrateTheme);
   const isIt = locale === 'it';
+
+  useEffect(() => {
+    hydrateTheme();
+  }, [hydrateTheme]);
 
   return (
     <>
@@ -65,11 +71,6 @@ export function Shell({ children, flushBottom = false }: ShellProps) {
                   </svg>
                   <span>OpenAxes</span>
                 </Link>
-                <div style={{ fontSize: '13.5px', color: '#8F9C93' }}>
-                  {isIt
-                    ? '100% Locale · Open Source (MIT)'
-                    : '100% Local · Open Source (MIT)'}
-                </div>
               </div>
 
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center' }}>
@@ -85,8 +86,8 @@ export function Shell({ children, flushBottom = false }: ShellProps) {
             <div className="oa-footer-bottom">
               <p style={{ margin: 0, fontSize: '13px', color: '#7D8B82', maxWidth: '340px', lineHeight: 1.55 }}>
                 {isIt
-                  ? 'Diagnostica politica ad albero eseguita interamente nel tuo browser. Nessun server, nessun account, nessun tracciamento.'
-                  : 'Branching political diagnostic executed entirely in your browser. Zero servers, zero accounts, zero tracking.'}
+                  ? 'Diagnostica politica ad albero su sei assi.'
+                  : 'Branching political diagnostic across six axes.'}
               </p>
 
               <div className="oa-footer-cols">
@@ -105,7 +106,7 @@ export function Shell({ children, flushBottom = false }: ShellProps) {
                   <div className="oa-footer-col-title">{isIt ? 'Progetto' : 'Project'}</div>
                   <div className="oa-footer-col-links">
                     <Link href="/legal#privacy">
-                      {isIt ? 'Privacy & Zero Dati' : 'Privacy & Zero Data'}
+                      Privacy
                     </Link>
                     <Link href="/legal#terms">
                       {isIt ? 'Termini di Servizio' : 'Terms of Service'}

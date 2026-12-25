@@ -152,9 +152,6 @@ export default function ValuesTreePage() {
       <div style={{ maxWidth: '820px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '12px' }}>
           <div>
-            <span className="oa-mono" style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.08em', color: '#1D4B3B' }}>
-              {isIt ? '— ALBERO DECISIONALE RAPIDO' : '— FAST DECISION TREE'}
-            </span>
             <h1 className="oa-serif" style={{ margin: '4px 0 0', fontSize: 'clamp(28px, 4vw, 40px)' }}>
               Open<em>Values</em>
             </h1>

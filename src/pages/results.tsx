@@ -1,23 +1,27 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { FileDown, FolderArchive } from 'lucide-react';
+import { ArrowRight, FileDown, FolderArchive, RotateCcw, SlidersHorizontal } from 'lucide-react';
 import { CompassProjection } from '@/components/canvas/CompassProjection';
+import { DistinctionPanel } from '@/components/canvas/DistinctionPanel';
 import { ExploreAffinities } from '@/components/canvas/ExploreAffinities';
 import { FullDossierPanel } from '@/components/canvas/FullDossierPanel';
+import { ReadingListPanel } from '@/components/canvas/ReadingListPanel';
 import { ShareResultCard } from '@/components/canvas/ShareResultCard';
+import { SpectraRoseChart } from '@/components/canvas/SpectraRoseChart';
 import { SpiderTopology } from '@/components/canvas/SpiderTopology';
 import { TreeTopology } from '@/components/canvas/TreeTopology';
 import { UncertaintyBoundary } from '@/components/canvas/UncertaintyBoundary';
 import { Shell } from '@/components/layout/Shell';
 import theoreticalAnchors from '@/data/anchors/theoretical_anchors.json';
 import { MODE_CONFIGS } from '@/engine/dag/traversal';
-import type { RecalibrationEvent, ResponseRecord, TheoreticalAnchor } from '@/engine/dag/types';
+import type { RecalibrationEvent, ResponseRecord, TestMode, TheoreticalAnchor } from '@/engine/dag/types';
 import { computeAggregateMeanDoubt } from '@/engine/math/doubt';
 import {
   projectToCompass,
   rankTheoreticalAnchors,
 } from '@/engine/math/projection';
+import { classifyAnchorFamily, SPECTRUM_FAMILIES } from '@/engine/math/projectionsExtended';
 import { vectorToRecord } from '@/engine/math/vector';
 import {
   ArchivedTestResult,
@@ -75,6 +79,7 @@ export default function ResultsPage() {
   const [zipBusy, setZipBusy] = useState(false);
   const [activeSection, setActiveSection] = useState('#posters');
   const [exportOptions, setExportOptions] = useState<ExportOptions>(DEFAULT_EXPORT_OPTIONS);
+  const [simPositions, setSimPositions] = useState<Float64Array | null>(null);
 
   const toggleExportOption = (key: keyof ExportOptions) => {
     setExportOptions((prev) => ({ ...prev, [key]: !prev[key] }));
@@ -88,6 +93,7 @@ export default function ResultsPage() {
     recalibrationEvents: storeGrafts,
     conflictOverrides,
     setConflictOverride,
+    extendSession,
     resetSession,
     hydrateCheckpoint,
   } = useOpenAxesStore();
@@ -101,16 +107,78 @@ export default function ResultsPage() {
   const isDemo = queryDemo || manualDemo || storeResponses.length === 0;
 
   const mode = isDemo ? 'yggdrasil' : storeMode;
-  const positions = isDemo ? DEMO_POSITIONS : storePositions;
+  const basePositions = isDemo ? DEMO_POSITIONS : storePositions;
+  const positions = simPositions ?? basePositions;
   const doubt = isDemo ? DEMO_DOUBT : storeDoubt;
   const responses = isDemo ? DEMO_RESPONSES : storeResponses;
   const recalibrationEvents = isDemo ? DEMO_GRAFTS : storeGrafts;
+  const simulating = simPositions !== null;
+
+  const handleToggleSimulate = () => {
+    setSimPositions((prev) => (prev ? null : new Float64Array(basePositions)));
+  };
+  const handleChangeSimAxis = (idx: number, val: number) => {
+    setSimPositions((prev) => {
+      const next = new Float64Array(prev ?? basePositions);
+      next[idx] = val;
+      return next;
+    });
+  };
+  const handleResetSimulation = () => {
+    setSimPositions(new Float64Array(basePositions));
+  };
+
+  const nextExtendMode: TestMode | null =
+    !isDemo && mode === 'bodhi' ? 'irminsul' : !isDemo && mode === 'irminsul' ? 'yggdrasil' : null;
+
+  const handleExtend = (target: TestMode) => {
+    extendSession(target);
+    void router.push('/evaluate');
+  };
+
+  const tocSections = [
+    { href: '#posters', en: 'Posters & Export', it: 'Poster & Export' },
+    { href: '#reasoning-tree', en: 'Reasoning Tree', it: 'Albero & Revisioni' },
+    { href: '#compass', en: 'Compass & Axes', it: 'Bussola & Assi' },
+    { href: '#distinction', en: 'Distinction & Spectra', it: 'Distinzione & Spettri' },
+    { href: '#dossier', en: 'Full Profile', it: 'Profilo Completo' },
+    { href: '#readings', en: 'Further Reading', it: 'Letture' },
+    { href: '#affinities', en: 'Affinities & Compare', it: 'Affinità & Confronto' },
+  ];
+
+  // Scrollspy for sticky right TOC
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof IntersectionObserver === 'undefined') return;
+    const ids = ['#posters', '#reasoning-tree', '#compass', '#distinction', '#dossier', '#readings', '#affinities'];
+    const els = ids.map((sel) => document.querySelector(sel)).filter((el): el is Element => Boolean(el));
+    if (els.length === 0) return;
+
+    const obs = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible[0]?.target.id) {
+          setActiveSection(`#${visible[0].target.id}`);
+        }
+      },
+      { rootMargin: '-18% 0px -60% 0px', threshold: 0 }
+    );
+    for (const el of els) obs.observe(el);
+    return () => obs.disconnect();
+  }, [isDemo]);
 
   const rankedAnchors = rankTheoreticalAnchors(positions, doubt, ANCHORS);
   const meanDoubt = computeAggregateMeanDoubt(doubt);
   const coherence = Math.max(0, 100 - meanDoubt);
   const compass = projectToCompass(positions);
   const modeCfg = MODE_CONFIGS[mode];
+  const topAnchor = rankedAnchors[0];
+  const topFamily = topAnchor
+    ? SPECTRUM_FAMILIES.find((f) => f.id === classifyAnchorFamily(topAnchor.anchor)) ?? SPECTRUM_FAMILIES[2]!
+    : SPECTRUM_FAMILIES[2]!;
+  const activeTocIndex = Math.max(0, tocSections.findIndex((s) => s.href === activeSection));
+  const tocProgressPct = Math.round(((activeTocIndex + 1) / tocSections.length) * 100);
 
   const handleExportJson = () => {
     const payload = {
@@ -206,11 +274,46 @@ export default function ResultsPage() {
     URL.revokeObjectURL(url);
   };
 
-  const topAnchor = rankedAnchors[0];
   const topThinkerPct = topAnchor ? Math.round(topAnchor.confidenceScore) : 0;
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
   return (
     <Shell flushBottom>
+      {simulating && (
+        <div
+          className="oa-card"
+          data-tone="dark"
+          style={{
+            marginBottom: '1rem',
+            padding: '11px 16px',
+            background: '#1D4B3B',
+            color: '#FFFFFF',
+            border: 'none',
+            borderRadius: '14px',
+            display: 'flex',
+            flexWrap: 'wrap',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            gap: '10px',
+          }}
+        >
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', fontSize: '0.88rem' }}>
+            <SlidersHorizontal size={15} aria-hidden="true" />
+            <strong>{locale === 'it' ? 'Modalità simulazione attiva.' : 'Live simulation active.'}</strong>{' '}
+            {locale === 'it' ? 'Le modifiche non sovrascrivono il test salvato.' : 'Changes do not overwrite your saved test.'}
+          </span>
+          <button
+            type="button"
+            className="oa-btn"
+            style={{ padding: '5px 12px', fontSize: '12px', background: '#FFFFFF', color: '#15251E', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '5px' }}
+            onClick={() => setSimPositions(null)}
+          >
+            <RotateCcw size={12} aria-hidden="true" />
+            {locale === 'it' ? 'Ripristina il mio risultato' : 'Restore my result'}
+          </button>
+        </div>
+      )}
+
       {isDemo && (
         <div
           className="oa-card"
@@ -256,109 +359,259 @@ export default function ResultsPage() {
         </div>
       )}
 
+      {/* Upgraded Spectrum-Tinted Result Hero Card */}
       <div
+        className="oa-card"
+        data-tone="dark"
         style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          justifyContent: 'space-between',
-          alignItems: 'flex-end',
-          gap: '1rem',
           marginBottom: '1.25rem',
+          padding: 'clamp(18px, 3vw, 26px)',
+          background: '#15251E',
+          color: '#FFFFFF',
+          border: 'none',
+          borderRadius: '20px',
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
+          gap: '18px 24px',
+          alignItems: 'center',
         }}
       >
         <div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
+            <span
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                padding: '3px 10px',
+                borderRadius: '999px',
+                background: topFamily.color,
+                color: '#FFFFFF',
+                fontSize: '0.72rem',
+                fontWeight: 700,
+              }}
+            >
+              {locale === 'it' ? topFamily.title_it : topFamily.title_en}
+            </span>
+            <span style={{ fontSize: '0.78rem', color: '#B0BCB3' }}>
+              {modeCfg.label} · {responses.length} {t.nodes} · {t.coherence} {coherence.toFixed(0)}% · {t.grafts}: {recalibrationEvents.length}
+            </span>
+          </div>
+
           <h1
             className="oa-serif"
-            style={{ margin: '0 0 0.35rem', fontSize: 'clamp(32px, 4.2vw, 46px)', lineHeight: 1.05 }}
+            style={{ margin: '0 0 8px', fontSize: 'clamp(28px, 3.8vw, 42px)', lineHeight: 1.06, color: '#FFFFFF' }}
           >
-            {t.titleStart}
-            <em>{t.titleEm}</em>.
+            {topAnchor ? topAnchor.anchor.label : `${t.titleStart}${t.titleEm}.`}
           </h1>
+
           {topAnchor && (
-            <div style={{ fontSize: '0.96rem', fontWeight: 600, color: '#17221D', marginBottom: '0.2rem' }}>
-              {topAnchor.anchor.label} · {topAnchor.anchor.thinker_name} ({topThinkerPct}%)
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px' }}>
+              <img
+                src={`${basePath}/portraits/${topAnchor.anchor.anchor_id}.jpg`}
+                alt={topAnchor.anchor.thinker_name}
+                width={40}
+                height={40}
+                style={{ width: '40px', height: '40px', borderRadius: '10px', objectFit: 'cover', objectPosition: 'top center', flexShrink: 0 }}
+              />
+              <div style={{ fontSize: '0.88rem', lineHeight: 1.3 }}>
+                <div style={{ fontWeight: 700, color: '#F4F7F5' }}>
+                  {topAnchor.anchor.thinker_name}{' '}
+                  <span style={{ color: '#A7F3D0' }}>({topThinkerPct}%)</span>
+                </div>
+                <div style={{ color: '#B0BCB3', fontSize: '0.78rem' }}>{topAnchor.anchor.school_of_thought}</div>
+              </div>
             </div>
           )}
-          <div style={{ fontSize: '0.84rem', color: 'var(--quiet)' }}>
-            {modeCfg.label} · {responses.length} {t.nodes} · {t.coherence}: {coherence.toFixed(0)}% ·{' '}
-            {t.grafts}: {recalibrationEvents.length}
+
+          {/* Export action row */}
+          <div style={{ display: 'flex', gap: '7px', flexWrap: 'wrap', alignItems: 'center' }}>
+            <button
+              type="button"
+              className="oa-btn"
+              style={{
+                background: '#FFFFFF',
+                color: '#15251E',
+                padding: '7px 13px',
+                fontSize: '12.5px',
+                fontWeight: 700,
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+              }}
+              onClick={() => void handleExportPdf()}
+              disabled={pdfBusy}
+            >
+              <FileDown size={14} aria-hidden="true" />
+              {pdfBusy ? 'PDF…' : 'PDF'}
+            </button>
+            <button
+              type="button"
+              className="oa-btn"
+              style={{
+                background: 'rgba(255,255,255,0.12)',
+                color: '#FFFFFF',
+                border: '1px solid rgba(255,255,255,0.2)',
+                padding: '7px 13px',
+                fontSize: '12.5px',
+                fontWeight: 600,
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+              }}
+              onClick={() => void handleExportCarouselZip()}
+              disabled={zipBusy}
+            >
+              <FolderArchive size={14} aria-hidden="true" />
+              {zipBusy ? 'ZIP…' : locale === 'it' ? 'Carosello ZIP' : 'Carousel ZIP'}
+            </button>
+            <button
+              type="button"
+              className="oa-btn"
+              style={{
+                background: 'rgba(255,255,255,0.1)',
+                color: '#E8ECE6',
+                border: '1px solid rgba(255,255,255,0.16)',
+                padding: '7px 12px',
+                fontSize: '12.5px',
+              }}
+              onClick={handleExportReport}
+            >
+              Markdown
+            </button>
+            <button
+              type="button"
+              className="oa-btn"
+              style={{
+                background: 'rgba(255,255,255,0.1)',
+                color: '#E8ECE6',
+                border: '1px solid rgba(255,255,255,0.16)',
+                padding: '7px 12px',
+                fontSize: '12.5px',
+              }}
+              onClick={handleExportJson}
+            >
+              JSON
+            </button>
+            <Link
+              href="/"
+              className="oa-btn"
+              style={{
+                background: 'transparent',
+                color: '#B0BCB3',
+                border: '1px solid rgba(255,255,255,0.16)',
+                padding: '7px 12px',
+                fontSize: '12.5px',
+              }}
+              onClick={() => resetSession()}
+            >
+              {t.newEval}
+            </Link>
           </div>
         </div>
 
-        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
-          <button
-            type="button"
-            className="oa-btn oa-btn-primary"
-            style={{
-              background: '#1D4B3B',
-              borderColor: '#1D4B3B',
-              padding: '8px 14px',
-              fontSize: '13px',
-              fontWeight: 600,
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '6px',
-            }}
-            onClick={() => void handleExportPdf()}
-            disabled={pdfBusy}
-          >
-            <FileDown size={14} aria-hidden="true" />
-            {pdfBusy
-              ? locale === 'it' ? 'PDF…' : 'PDF…'
-              : 'PDF'}
-          </button>
-          <button
-            type="button"
-            className="oa-btn oa-btn-secondary"
-            style={{
-              background: '#FFFFFF',
-              borderColor: 'rgba(23, 34, 29, 0.14)',
-              padding: '8px 14px',
-              fontSize: '13px',
-              fontWeight: 600,
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '6px',
-            }}
-            onClick={() => void handleExportCarouselZip()}
-            disabled={zipBusy}
-          >
-            <FolderArchive size={14} aria-hidden="true" />
-            {zipBusy
-              ? locale === 'it' ? 'ZIP…' : 'ZIP…'
-              : locale === 'it' ? 'Carosello ZIP' : 'Carousel ZIP'}
-          </button>
-          <button
-            type="button"
-            className="oa-btn oa-btn-secondary"
-            style={{ background: '#FFFFFF', borderColor: 'rgba(23, 34, 29, 0.14)', padding: '8px 14px', fontSize: '13px' }}
-            onClick={handleExportReport}
-          >
-            {locale === 'it' ? 'Markdown' : 'Markdown'}
-          </button>
-          <button
-            type="button"
-            className="oa-btn oa-btn-secondary"
-            style={{ background: '#FFFFFF', borderColor: 'rgba(23, 34, 29, 0.14)', padding: '8px 14px', fontSize: '13px' }}
-            onClick={handleExportJson}
-          >
-            JSON
-          </button>
-          <Link
-            href="/"
-            className="oa-btn oa-btn-secondary"
-            style={{ background: '#FFFFFF', borderColor: 'rgba(23, 34, 29, 0.14)', padding: '8px 14px', fontSize: '13px' }}
-            onClick={() => resetSession()}
-          >
-            {t.newEval}
-          </Link>
+        {/* Progressive Depth Extension Box (or quick jump to simulation when on Yggdrasil/demo) */}
+        <div
+          style={{
+            padding: '15px 16px',
+            borderRadius: '14px',
+            background: 'rgba(255, 255, 255, 0.06)',
+            border: '1px solid rgba(167, 243, 208, 0.18)',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '10px',
+          }}
+        >
+          {nextExtendMode ? (
+            <>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '8px' }}>
+                <strong style={{ fontSize: '0.94rem', color: '#FFFFFF' }}>
+                  {locale === 'it'
+                    ? `Approfondisci fino a ${MODE_CONFIGS[nextExtendMode].label}`
+                    : `Deepen your result with ${MODE_CONFIGS[nextExtendMode].label}`}
+                </strong>
+                <span className="oa-mono" style={{ fontSize: '0.78rem', color: '#A7F3D0', fontWeight: 700 }}>
+                  {responses.length}/{MODE_CONFIGS[nextExtendMode].targetNodes}
+                </span>
+              </div>
+              <div style={{ height: '6px', borderRadius: '999px', background: 'rgba(255,255,255,0.14)', overflow: 'hidden' }}>
+                <div
+                  style={{
+                    width: `${Math.min(100, Math.round((responses.length / MODE_CONFIGS[nextExtendMode].targetNodes) * 100))}%`,
+                    height: '100%',
+                    background: '#34D399',
+                    borderRadius: '999px',
+                  }}
+                />
+              </div>
+              <p style={{ margin: 0, fontSize: '0.8rem', color: '#B0BCB3', lineHeight: 1.45 }}>
+                {locale === 'it'
+                  ? 'Le tue risposte restano salvate: rispondi solo alle domande aggiuntive per ridurre il dubbio.'
+                  : 'Keep all answers you already gave — only answer the additional questions to sharpen accuracy.'}
+              </p>
+              <button
+                type="button"
+                className="oa-btn"
+                style={{
+                  background: '#A7F3D0',
+                  color: '#15251E',
+                  fontWeight: 700,
+                  fontSize: '13px',
+                  justifyContent: 'space-between',
+                }}
+                onClick={() => handleExtend(nextExtendMode)}
+              >
+                <span>
+                  {locale === 'it'
+                    ? `Continua verso ${MODE_CONFIGS[nextExtendMode].label} (${MODE_CONFIGS[nextExtendMode].targetNodes})`
+                    : `Continue to ${MODE_CONFIGS[nextExtendMode].label} (${MODE_CONFIGS[nextExtendMode].targetNodes})`}
+                </span>
+                <ArrowRight size={15} aria-hidden="true" />
+              </button>
+            </>
+          ) : (
+            <>
+              <div style={{ fontSize: '0.94rem', fontWeight: 700, color: '#FFFFFF' }}>
+                {locale === 'it' ? 'Esplora gli scenari "cosa succede se…"' : 'Explore “what if” scenarios'}
+              </div>
+              <p style={{ margin: 0, fontSize: '0.8rem', color: '#B0BCB3', lineHeight: 1.45 }}>
+                {locale === 'it'
+                  ? 'Attiva gli slider liberi sui 6 assi per vedere come cambiano pensatori, spettri e poster in tempo reale.'
+                  : 'Turn on live sliders across all 6 axes to watch thinkers, spectra, and posters react instantly.'}
+              </p>
+              <button
+                type="button"
+                className="oa-btn"
+                style={{
+                  background: simulating ? '#A7F3D0' : 'rgba(255,255,255,0.14)',
+                  color: simulating ? '#15251E' : '#FFFFFF',
+                  fontWeight: 700,
+                  fontSize: '13px',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  justifyContent: 'center',
+                }}
+                onClick={() => {
+                  handleToggleSimulate();
+                  document.querySelector('#compass')?.scrollIntoView({ behavior: 'smooth' });
+                }}
+              >
+                <SlidersHorizontal size={14} aria-hidden="true" />
+                {simulating
+                  ? locale === 'it' ? 'Esci dalla simulazione' : 'Exit simulation'
+                  : locale === 'it' ? 'Simula liberamente' : 'Simulate freely'}
+              </button>
+            </>
+          )}
         </div>
       </div>
 
-      {/* Unified Quick-Jump Section Pill Tray */}
+      {/* Mobile / Tablet Quick-Jump Pills (hidden on desktop where sticky TOC is shown) */}
       <nav
+        className="oa-quick-jump-mobile"
         aria-label={locale === 'it' ? 'Sezioni del risultato' : 'Result sections'}
-        style={{ marginBottom: '1.5rem' }}
+        style={{ marginBottom: '1.25rem' }}
       >
         <div
           style={{
@@ -367,43 +620,39 @@ export default function ResultsPage() {
             gap: '4px',
             padding: '5px',
             borderRadius: '16px',
-            background: 'rgba(255, 255, 255, 0.58)',
-            border: '1px solid rgba(23, 34, 29, 0.1)',
+            background: 'var(--card-bg)',
+            border: '1px solid var(--card-border)',
           }}
         >
-          {(
-            [
-              ['#posters', locale === 'it' ? 'Poster & Export' : 'Posters & Export'],
-              ['#reasoning-tree', locale === 'it' ? 'Albero del Ragionamento' : 'Reasoning Tree'],
-              ['#compass', locale === 'it' ? 'Bussola & Assi' : 'Compass & Axes'],
-              ['#dossier', locale === 'it' ? 'Profilo Completo' : 'Full Profile'],
-              ['#affinities', locale === 'it' ? 'Affinità & Confronto' : 'Affinities & Compare'],
-            ] as [string, string][]
-          ).map(([href, label]) => {
-            const active = activeSection === href;
+          {tocSections.map((sec) => {
+            const active = activeSection === sec.href;
             return (
               <a
-                key={href}
-                href={href}
-                onClick={() => setActiveSection(href)}
+                key={sec.href}
+                href={sec.href}
+                onClick={() => setActiveSection(sec.href)}
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
                   borderRadius: '11px',
                   background: active ? '#1D4B3B' : 'transparent',
-                  color: active ? '#FFFFFF' : '#374151',
+                  color: active ? '#FFFFFF' : 'var(--quiet)',
                   fontWeight: active ? 600 : 500,
-                  fontSize: '0.8rem',
-                  padding: '6px 14px',
+                  fontSize: '0.78rem',
+                  padding: '6px 12px',
                   transition: 'background-color 0.15s ease, color 0.15s ease',
                 }}
               >
-                {label}
+                {locale === 'it' ? sec.it : sec.en}
               </a>
             );
           })}
         </div>
       </nav>
+
+      {/* Main 2-column Results Body with Sticky Right TOC */}
+      <div className="oa-results-layout">
+        <div style={{ minWidth: 0 }}>
 
       {/* 1. Primary Export Hub: Shareable Posters right beneath the top export bar */}
       <section id="posters" style={{ marginBottom: '1.5rem', scrollMarginTop: '92px' }}>
@@ -641,8 +890,39 @@ export default function ResultsPage() {
         </h2>
         <div className="oa-grid-2" style={{ alignItems: 'stretch' }}>
           <CompassProjection positions={positions} doubt={doubt} topAnchors={rankedAnchors} />
-          <UncertaintyBoundary positions={positions} doubt={doubt} />
+          <UncertaintyBoundary
+            positions={positions}
+            doubt={doubt}
+            simulating={simulating}
+            onToggleSimulate={handleToggleSimulate}
+            onChangeAxis={handleChangeSimAxis}
+            onResetSimulation={handleResetSimulation}
+          />
         </div>
+      </section>
+
+      {/* 3b. What Sets You Apart & Political Spectra Rose */}
+      <section
+        id="distinction"
+        style={{
+          paddingTop: '36px',
+          borderTop: '1px solid var(--hair)',
+          marginBottom: '2.5rem',
+          scrollMarginTop: '92px',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '18px',
+        }}
+      >
+        <h2 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(24px, 3vw, 32px)' }}>
+          {locale === 'it' ? 'Cosa ti distingue e spettri politici' : 'What sets you apart & political spectra'}
+        </h2>
+        <DistinctionPanel
+          positions={positions}
+          doubt={doubt}
+          recalibrationEvents={recalibrationEvents}
+        />
+        <SpectraRoseChart positions={positions} doubt={doubt} />
       </section>
 
       {/* 4. Full Dossier Panel */}
@@ -668,6 +948,19 @@ export default function ResultsPage() {
         />
       </section>
 
+      {/* 4b. Further Reading */}
+      <section
+        id="readings"
+        style={{
+          paddingTop: '36px',
+          borderTop: '1px solid var(--hair)',
+          marginBottom: '2.5rem',
+          scrollMarginTop: '92px',
+        }}
+      >
+        <ReadingListPanel rankedAnchors={rankedAnchors} limit={4} />
+      </section>
+
       {/* 5. Tabbed Affinities & Comparisons */}
       <section
         id="affinities"
@@ -687,6 +980,47 @@ export default function ResultsPage() {
           rankedAnchors={rankedAnchors}
         />
       </section>
+        </div>
+
+        {/* Sticky Right TOC (desktop >= 1060px) */}
+        <aside className="oa-toc-sticky" aria-label={locale === 'it' ? 'Indice della pagina' : 'On this page'}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px', paddingInline: '8px' }}>
+            <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--quiet)', letterSpacing: '0.04em' }}>
+              {locale === 'it' ? 'In questa pagina' : 'On this page'}
+            </span>
+            <span className="oa-mono" style={{ fontSize: '11px', fontWeight: 700, color: 'var(--brand)' }}>
+              {activeTocIndex + 1}/{tocSections.length}
+            </span>
+          </div>
+          <div style={{ height: '3px', borderRadius: '999px', background: 'rgba(125,139,130,0.2)', margin: '0 8px 10px', overflow: 'hidden' }}>
+            <div style={{ width: `${tocProgressPct}%`, height: '100%', background: '#1D4B3B', transition: 'width 0.25s ease' }} />
+          </div>
+          <nav style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
+            {tocSections.map((sec) => {
+              const active = activeSection === sec.href;
+              return (
+                <a
+                  key={sec.href}
+                  href={sec.href}
+                  onClick={() => setActiveSection(sec.href)}
+                  style={{
+                    fontSize: '0.82rem',
+                    fontWeight: active ? 700 : 500,
+                    color: active ? 'var(--ink-strong)' : 'var(--quiet)',
+                    padding: '7px 10px',
+                    borderRadius: '10px',
+                    background: active ? 'var(--brand-soft)' : 'transparent',
+                    borderLeft: active ? '2.5px solid #1D4B3B' : '2.5px solid transparent',
+                    transition: 'background-color 0.14s ease, color 0.14s ease',
+                  }}
+                >
+                  {locale === 'it' ? sec.it : sec.en}
+                </a>
+              );
+            })}
+          </nav>
+        </aside>
+      </div>
 
       {/* Bottom Full-Bleed Dark Forest Band (flush above dark footer) */}
       <section className="oa-band-full-dark" style={{ marginTop: '56px' }}>
