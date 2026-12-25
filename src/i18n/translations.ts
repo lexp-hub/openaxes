@@ -123,9 +123,9 @@ export const UI_COPY: Record<
         'More than a left-right label: see how your reasoning branches, where tensions appear, and which thinkers share your premises.',
       features: [
         { title: 'Ideology & Heterodox Currents', desc: 'Your primary family across mainstream and niche traditions, from social democracy to mutualism or distributism.' },
-        { title: 'Closest States & Systems', desc: 'Compare your vector against 39 real modern and historical political systems with accurate flags and friction notes.' },
-        { title: 'Thinker & 5-Seat Cabinet', desc: 'Match with 64 theorists and assemble a 5-ministry cabinet weighted by your confidence.' },
-        { title: 'Reading List, Values & Emblems', desc: '30 core values, 8 circular identity emblems, primary texts, and 30 institutional forms of government.' },
+        { title: 'Closest States & Systems', desc: 'Compare your vector against 75 real modern and historical political systems with accurate flags and friction notes.' },
+        { title: 'Thinker & 5-Seat Cabinet', desc: 'Match with 130 theorists and assemble a 5-ministry cabinet weighted by your confidence.' },
+        { title: 'Reading List, Values & Emblems', desc: '30 core values, 8 circular identity emblems, primary texts, and 48 institutional forms of government.' },
         { title: 'Reasoning Tree & Grafts', desc: 'An interactive map of the axioms, branches, and 15 retroactive revision grafts triggered by tensions.' },
         { title: 'Compare & Full Exports', desc: 'Shareable compare links, 3 PNG posters (horizontal, vertical, compact with QR), Markdown, JSON, and PDF.' },
       ],
@@ -178,7 +178,7 @@ export const UI_COPY: Record<
         },
         {
           q: 'How does it match thinkers, countries, and governments?',
-          a: 'Matches use doubt-weighted Euclidean distance against curated 6-axis vectors covering 64 thinkers, 39 modern and historical states, 32 movements, and 30 institutional forms of government.',
+          a: 'Matches use doubt-weighted Euclidean distance against curated 6-axis vectors covering 130 thinkers, 75 modern and historical states, 64 movements, and 48 institutional forms of government.',
         },
         {
           q: 'Is there a right answer or built-in political bias?',
@@ -275,9 +275,9 @@ export const UI_COPY: Record<
         'Oltre la solita etichetta destra-sinistra: osserva come si ramifica il tuo ragionamento, dove emergono tensioni e quali pensatori condividono le tue premesse.',
       features: [
         { title: 'Ideologia e correnti eterodosse', desc: 'La tua famiglia teorica principale tra correnti classiche e di nicchia, dalla socialdemocrazia al mutualismo o distributismo.' },
-        { title: 'Paese e sistemi più affini', desc: 'Confronto con 39 sistemi politici moderni e storici completi di bandiere corrette, allineamenti e punti di attrito.' },
-        { title: 'Pensatore e gabinetto ideale', desc: 'Abbinamento con 64 teorici e composizione di un gabinetto da 5 ministeri pesato sul tuo dubbio epistemico.' },
-        { title: 'Testi, valori ed emblemi', desc: '30 valori fondamentali, 8 emblemi circolari, letture di riferimento e 30 forme di governo.' },
+        { title: 'Paese e sistemi più affini', desc: 'Confronto con 75 sistemi politici moderni e storici completi di bandiere corrette, allineamenti e punti di attrito.' },
+        { title: 'Pensatore e gabinetto ideale', desc: 'Abbinamento con 130 teorici e composizione di un gabinetto da 5 ministeri pesato sul tuo dubbio epistemico.' },
+        { title: 'Testi, valori ed emblemi', desc: '30 valori fondamentali, 8 emblemi circolari, letture di riferimento e 48 forme di governo.' },
         { title: 'Albero e innesti di revisione', desc: 'Una mappa interattiva degli assiomi, dei rami e dei 15 innesti retroattivi attivati dalle tensioni interne.' },
         { title: 'Confronto ed export completi', desc: 'Link di confronto, 3 poster PNG (orizzontale, verticale e compatto con QR), Markdown, JSON e PDF vettoriale.' },
       ],
@@ -330,7 +330,7 @@ export const UI_COPY: Record<
         },
         {
           q: 'Come vengono abbinati pensatori, paesi e forme di governo?',
-          a: 'Con distanza euclidea pesata sul dubbio rispetto a vettori calibrati sui 6 assi per 64 pensatori, 39 Stati moderni e storici, 32 movimenti e 30 forme di governo.',
+          a: 'Con distanza euclidea pesata sul dubbio rispetto a vettori calibrati sui 6 assi per 130 pensatori, 75 Stati moderni e storici, 64 movimenti e 48 forme di governo.',
         },
         {
           q: 'Esiste una risposta giusta o un orientamento integrato?',

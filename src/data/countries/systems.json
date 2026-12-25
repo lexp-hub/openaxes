@@ -973,5 +973,890 @@
     "alignment_it": "Gestione democratica dei luoghi di lavoro, divario salariale contenuto e credito mutualistico.",
     "friction_en": "Competitive pressure within global capitalist supply chains.",
     "friction_it": "La pressione competitiva si fa sentire nelle catene globali di mercato."
+  },
+  {
+    "id": "uk",
+    "era": "modern",
+    "flag_colors": [
+      "#012169",
+      "#FFFFFF",
+      "#C8102E"
+    ],
+    "name_en": "United Kingdom",
+    "name_it": "Regno Unito",
+    "system_en": "Parliamentary constitutional monarchy",
+    "system_it": "Monarchia costituzionale parlamentare",
+    "vector": {
+      "Sovereignty": -22,
+      "Economy": 48,
+      "Culture": 28,
+      "Progress": 36,
+      "Ecology": 16,
+      "Justice": -18
+    },
+    "alignment_en": "Long common-law tradition with competitive parliamentary scrutiny.",
+    "alignment_it": "Solida tradizione di common law e controllo parlamentare.",
+    "friction_en": "Centralized Westminster sovereignty and market-driven housing.",
+    "friction_it": "Forte centralismo di Westminster e mercato immobiliare privato."
+  },
+  {
+    "id": "spain",
+    "era": "modern",
+    "flag_colors": [
+      "#AA151B",
+      "#F1BF00",
+      "#AA151B"
+    ],
+    "name_en": "Spain",
+    "name_it": "Spagna",
+    "system_en": "Autonomous parliamentary monarchy",
+    "system_it": "Monarchia parlamentare delle autonomie",
+    "vector": {
+      "Sovereignty": 24,
+      "Economy": -18,
+      "Culture": 54,
+      "Progress": 22,
+      "Ecology": 28,
+      "Justice": 24
+    },
+    "alignment_en": "Significant regional autonomy paired with universal public healthcare.",
+    "alignment_it": "Ampia autonomia regionale unita a sanità pubblica universale.",
+    "friction_en": "Ongoing constitutional tensions over regional sovereignty.",
+    "friction_it": "Tensioni costituzionali ricorrenti sulle autonomie regionali."
+  },
+  {
+    "id": "portugal",
+    "era": "modern",
+    "flag_colors": [
+      "#006600",
+      "#FF0000"
+    ],
+    "name_en": "Portugal",
+    "name_it": "Portogallo",
+    "system_en": "Semi-presidential social republic",
+    "system_it": "Repubblica semipresidenziale sociale",
+    "vector": {
+      "Sovereignty": -14,
+      "Economy": -26,
+      "Culture": 58,
+      "Progress": 24,
+      "Ecology": 40,
+      "Justice": 42
+    },
+    "alignment_en": "Public-health approach to drug decriminalization and strong renewable grid.",
+    "alignment_it": "Approccio sanitario alle dipendenze e forte sviluppo delle rinnovabili.",
+    "friction_en": "Housing pressures and centralized fiscal transfers.",
+    "friction_it": "Pressioni abitative e forte centralizzazione fiscale."
+  },
+  {
+    "id": "austria",
+    "era": "modern",
+    "flag_colors": [
+      "#ED2939",
+      "#FFFFFF",
+      "#ED2939"
+    ],
+    "name_en": "Austria",
+    "name_it": "Austria",
+    "system_en": "Federal social-partnership republic",
+    "system_it": "Repubblica federale a partenariato sociale",
+    "vector": {
+      "Sovereignty": 22,
+      "Economy": -14,
+      "Culture": -14,
+      "Progress": 12,
+      "Ecology": 36,
+      "Justice": 12
+    },
+    "alignment_en": "Strong collective bargaining, alpine conservation, and public housing tradition.",
+    "alignment_it": "Forte contrattazione collettiva, tutela alpina e edilizia pubblica.",
+    "friction_en": "Cautious social conservatism outside major cities.",
+    "friction_it": "Conservatorismo sociale diffuso fuori dai grandi centri."
+  },
+  {
+    "id": "belgium",
+    "era": "modern",
+    "flag_colors": [
+      "#000000",
+      "#FDDA24",
+      "#EF3340"
+    ],
+    "name_en": "Belgium",
+    "name_it": "Belgio",
+    "system_en": "Consociational linguistic federation",
+    "system_it": "Federazione consociativa linguistica",
+    "vector": {
+      "Sovereignty": 36,
+      "Economy": -24,
+      "Culture": 42,
+      "Progress": 24,
+      "Ecology": 20,
+      "Justice": 22
+    },
+    "alignment_en": "Deep power-sharing among regions and high union coverage.",
+    "alignment_it": "Profonda condivisione del potere tra regioni e alta sindacalizzazione.",
+    "friction_en": "Complex multi-tier coalitions slow rapid reform.",
+    "friction_it": "Coalizioni multilivello complesse rallentano le riforme."
+  },
+  {
+    "id": "ireland",
+    "era": "modern",
+    "flag_colors": [
+      "#169B62",
+      "#FFFFFF",
+      "#FF883E"
+    ],
+    "name_en": "Ireland",
+    "name_it": "Irlanda",
+    "system_en": "Parliamentary republic & FDI hub",
+    "system_it": "Repubblica parlamentare aperta agli investimenti",
+    "vector": {
+      "Sovereignty": -6,
+      "Economy": 56,
+      "Culture": 48,
+      "Progress": 44,
+      "Ecology": 8,
+      "Justice": 18
+    },
+    "alignment_en": "Strong civic pluralism paired with citizen-assembly constitutional reforms.",
+    "alignment_it": "Pluralismo civico unito a riforme tramite assemblee cittadine.",
+    "friction_en": "Low corporate-tax competition and acute urban housing shortage.",
+    "friction_it": "Forte concorrenza fiscale e grave carenza abitativa urbana."
+  },
+  {
+    "id": "poland",
+    "era": "modern",
+    "flag_colors": [
+      "#FFFFFF",
+      "#DC143C"
+    ],
+    "name_en": "Poland",
+    "name_it": "Polonia",
+    "system_en": "Parliamentary unitary republic",
+    "system_it": "Repubblica parlamentare unitaria",
+    "vector": {
+      "Sovereignty": -32,
+      "Economy": 28,
+      "Culture": -52,
+      "Progress": 26,
+      "Ecology": -28,
+      "Justice": -30
+    },
+    "alignment_en": "Rapid industrial growth and strong civic memory of anti-authoritarian solidarity.",
+    "alignment_it": "Rapida crescita industriale e memoria civica di Solidarność.",
+    "friction_en": "Coal reliance and conservative institutional debates.",
+    "friction_it": "Forte uso del carbone e dibattiti istituzionali conservatori."
+  },
+  {
+    "id": "czechia",
+    "era": "modern",
+    "flag_colors": [
+      "#FFFFFF",
+      "#D7141A",
+      "#11457E"
+    ],
+    "name_en": "Czech Republic",
+    "name_it": "Repubblica Ceca",
+    "system_en": "Secular parliamentary republic",
+    "system_it": "Repubblica parlamentare laica",
+    "vector": {
+      "Sovereignty": 8,
+      "Economy": 44,
+      "Culture": 18,
+      "Progress": 30,
+      "Ecology": -18,
+      "Justice": -4
+    },
+    "alignment_en": "High secularism, strong gun-licensing liberty, and industrial pragmatism.",
+    "alignment_it": "Forte laicità, pragmatismo industriale e spirito scettico verso il potere.",
+    "friction_en": "Heavy manufacturing footprint slows rapid decarbonization.",
+    "friction_it": "Industria pesante che rallenta la decarbonizzazione."
+  },
+  {
+    "id": "greece",
+    "era": "modern",
+    "flag_colors": [
+      "#0D5EAF",
+      "#FFFFFF"
+    ],
+    "name_en": "Greece",
+    "name_it": "Grecia",
+    "system_en": "Parliamentary republic",
+    "system_it": "Repubblica parlamentare",
+    "vector": {
+      "Sovereignty": -26,
+      "Economy": 4,
+      "Culture": -24,
+      "Progress": 8,
+      "Ecology": -6,
+      "Justice": -16
+    },
+    "alignment_en": "Strong community solidarity and deep maritime trade traditions.",
+    "alignment_it": "Forte solidarietà comunitaria e tradizione marittima.",
+    "friction_en": "High central state administration and external debt constraints.",
+    "friction_it": "Forte centralismo amministrativo e vincoli di debito pubblico."
+  },
+  {
+    "id": "australia",
+    "era": "modern",
+    "flag_colors": [
+      "#00008B",
+      "#FFFFFF",
+      "#FF0000"
+    ],
+    "name_en": "Australia",
+    "name_it": "Australia",
+    "system_en": "Federal compulsory-vote democracy",
+    "system_it": "Federazione parlamentare a voto obbligatorio",
+    "vector": {
+      "Sovereignty": 18,
+      "Economy": 50,
+      "Culture": 32,
+      "Progress": 34,
+      "Ecology": -28,
+      "Justice": -16
+    },
+    "alignment_en": "Compulsory voting, high median incomes, and universal Medicare floor.",
+    "alignment_it": "Voto obbligatorio, alti redditi medi e sanità pubblica di base.",
+    "friction_en": "Large mining/fossil export economy and offshore border policies.",
+    "friction_it": "Economia fortemente estrattiva e politiche migratorie rigide."
+  },
+  {
+    "id": "brazil",
+    "era": "modern",
+    "flag_colors": [
+      "#009C3B",
+      "#FFDF00",
+      "#002776"
+    ],
+    "name_en": "Brazil",
+    "name_it": "Brasile",
+    "system_en": "Federal presidential republic",
+    "system_it": "Repubblica federale presidenziale",
+    "vector": {
+      "Sovereignty": 6,
+      "Economy": -12,
+      "Culture": 18,
+      "Progress": 14,
+      "Ecology": 16,
+      "Justice": -28
+    },
+    "alignment_en": "Universal public health system (SUS) and participatory city budgets.",
+    "alignment_it": "Sanità pubblica universale (SUS) ed esperienze di bilancio partecipativo.",
+    "friction_en": "Stark inequality, deforestation pressure, and high incarceration.",
+    "friction_it": "Forte disuguaglianza, deforestazione e alti tassi detentivi."
+  },
+  {
+    "id": "argentina",
+    "era": "modern",
+    "flag_colors": [
+      "#74ACDF",
+      "#FFFFFF",
+      "#F6B40E"
+    ],
+    "name_en": "Argentina",
+    "name_it": "Argentina",
+    "system_en": "Federal presidential republic (deregulating)",
+    "system_it": "Repubblica federale presidenziale",
+    "vector": {
+      "Sovereignty": 18,
+      "Economy": 42,
+      "Culture": 14,
+      "Progress": 26,
+      "Ecology": -34,
+      "Justice": -20
+    },
+    "alignment_en": "Free public university heritage pivoting toward market deregulation.",
+    "alignment_it": "Forte tradizione universitaria pubblica unita a deregolazione di mercato.",
+    "friction_en": "Sharp oscillation between interventionism and shock liberalization.",
+    "friction_it": "Forti oscillazioni tra interventismo e liberalizzazioni rapide."
+  },
+  {
+    "id": "chile",
+    "era": "modern",
+    "flag_colors": [
+      "#FFFFFF",
+      "#D52B1E",
+      "#0039A6"
+    ],
+    "name_en": "Chile",
+    "name_it": "Cile",
+    "system_en": "Unitary presidential republic",
+    "system_it": "Repubblica presidenziale unitaria",
+    "vector": {
+      "Sovereignty": -20,
+      "Economy": 52,
+      "Culture": 28,
+      "Progress": 36,
+      "Ecology": 6,
+      "Justice": -18
+    },
+    "alignment_en": "Open trade institutions combined with expanding solar and lithium transition.",
+    "alignment_it": "Istituzioni aperte al commercio e transizione solare e mineraria.",
+    "friction_en": "Private-heavy pensions and water rights remain contentious.",
+    "friction_it": "Pensioni e diritti idrici privati restano molto dibattuti."
+  },
+  {
+    "id": "mexico",
+    "era": "modern",
+    "flag_colors": [
+      "#006847",
+      "#FFFFFF",
+      "#CE1126"
+    ],
+    "name_en": "Mexico",
+    "name_it": "Messico",
+    "system_en": "Federal social-nationalist republic",
+    "system_it": "Repubblica federale presidenziale",
+    "vector": {
+      "Sovereignty": -10,
+      "Economy": -8,
+      "Culture": 6,
+      "Progress": 12,
+      "Ecology": -14,
+      "Justice": -24
+    },
+    "alignment_en": "Strong communal ejido land traditions alongside near-shoring industry.",
+    "alignment_it": "Tradizione comunitaria degli ejidos accanto all’industria export.",
+    "friction_en": "Security crises and fossil-fuel utility concentration.",
+    "friction_it": "Sfide di sicurezza interna e centralità delle fonti fossili."
+  },
+  {
+    "id": "india",
+    "era": "modern",
+    "flag_colors": [
+      "#FF9933",
+      "#FFFFFF",
+      "#138808"
+    ],
+    "name_en": "India",
+    "name_it": "India",
+    "system_en": "Federal parliamentary republic",
+    "system_it": "Repubblica federale parlamentare",
+    "vector": {
+      "Sovereignty": 8,
+      "Economy": 14,
+      "Culture": -34,
+      "Progress": 52,
+      "Ecology": -14,
+      "Justice": -36
+    },
+    "alignment_en": "World’s largest federal democracy with open digital public infrastructure.",
+    "alignment_it": "Grande democrazia federale con infrastrutture pubbliche digitali.",
+    "friction_en": "Rising majoritarian tensions and rapid coal-based industrialization.",
+    "friction_it": "Tensioni identitarie e forte espansione energetica a carbone."
+  },
+  {
+    "id": "taiwan",
+    "era": "modern",
+    "flag_colors": [
+      "#FE0000",
+      "#000095",
+      "#FFFFFF"
+    ],
+    "name_en": "Taiwan",
+    "name_it": "Taiwan",
+    "system_en": "Digital-civic semi-presidential democracy",
+    "system_it": "Democrazia civica e digitale semipresidenziale",
+    "vector": {
+      "Sovereignty": 14,
+      "Economy": 36,
+      "Culture": 64,
+      "Progress": 76,
+      "Ecology": 18,
+      "Justice": 36
+    },
+    "alignment_en": "Universal healthcare, open civic-tech participation (vTaiwan), and pluralism.",
+    "alignment_it": "Sanità universale, civic-tech aperto (vTaiwan) e forte pluralismo.",
+    "friction_en": "High semiconductor energy demand and acute geopolitical pressure.",
+    "friction_it": "Alti consumi energetici hi-tech e forte pressione geopolitica."
+  },
+  {
+    "id": "vietnam",
+    "era": "modern",
+    "flag_colors": [
+      "#DA251D",
+      "#FFFF00"
+    ],
+    "name_en": "Vietnam",
+    "name_it": "Vietnam",
+    "system_en": "Socialist-oriented market republic",
+    "system_it": "Repubblica di mercato ad orientamento socialista",
+    "vector": {
+      "Sovereignty": -86,
+      "Economy": -18,
+      "Culture": -42,
+      "Progress": 54,
+      "Ecology": -28,
+      "Justice": -72
+    },
+    "alignment_en": "Rapid poverty reduction through export manufacturing and public literacy.",
+    "alignment_it": "Forte riduzione della povertà tramite industria e istruzione pubblica.",
+    "friction_en": "Single-party political monopoly and restricted independent press.",
+    "friction_it": "Monopolio politico di partito e stampa indipendente limitata."
+  },
+  {
+    "id": "israel",
+    "era": "modern",
+    "flag_colors": [
+      "#FFFFFF",
+      "#0038B8"
+    ],
+    "name_en": "Israel",
+    "name_it": "Israele",
+    "system_en": "Parliamentary security-tech democracy",
+    "system_it": "Repubblica parlamentare ad alta densità tecnologica",
+    "vector": {
+      "Sovereignty": -32,
+      "Economy": 44,
+      "Culture": -18,
+      "Progress": 78,
+      "Ecology": -18,
+      "Justice": -54
+    },
+    "alignment_en": "Vibrant startup ecosystem, kibbutz heritage, and competitive internal elections.",
+    "alignment_it": "Ecosistema hi-tech dinamico, eredità dei kibbutz e pluralismo elettorale.",
+    "friction_en": "Securitized politics and acute ethno-territorial conflict.",
+    "friction_it": "Forte securitizzazione e conflitto etno-territoriale acuto."
+  },
+  {
+    "id": "turkey",
+    "era": "modern",
+    "flag_colors": [
+      "#E30A17",
+      "#FFFFFF"
+    ],
+    "name_en": "Turkey",
+    "name_it": "Turchia",
+    "system_en": "Executive presidential republic",
+    "system_it": "Repubblica presidenziale forte",
+    "vector": {
+      "Sovereignty": -66,
+      "Economy": 14,
+      "Culture": -62,
+      "Progress": 30,
+      "Ecology": -28,
+      "Justice": -64
+    },
+    "alignment_en": "Strategic industrial base bridging Europe and Asia with active diplomacy.",
+    "alignment_it": "Base industriale strategica tra Europa e Asia con diplomazia autonoma.",
+    "friction_en": "Centralized executive power and weak judicial checks.",
+    "friction_it": "Forte concentrazione esecutiva e contrappesi giudiziari ridotti."
+  },
+  {
+    "id": "uae",
+    "era": "modern",
+    "flag_colors": [
+      "#FF0000",
+      "#00732F",
+      "#FFFFFF",
+      "#000000"
+    ],
+    "name_en": "United Arab Emirates",
+    "name_it": "Emirati Arabi Uniti",
+    "system_en": "Federal absolute monarchy & free-zone hub",
+    "system_it": "Federazione monarchica e hub di libero mercato",
+    "vector": {
+      "Sovereignty": -88,
+      "Economy": 86,
+      "Culture": -48,
+      "Progress": 86,
+      "Ecology": -46,
+      "Justice": -76
+    },
+    "alignment_en": "Zero income tax, world-class logistics, and rapid technological investment.",
+    "alignment_it": "Assenza di imposte sul reddito, logistica avanzata e investimenti tech.",
+    "friction_en": "Absence of political democracy and high hydrocarbon dependence.",
+    "friction_it": "Assenza di democrazia politica e alta dipendenza dagli idrocarburi."
+  },
+  {
+    "id": "south_africa",
+    "era": "modern",
+    "flag_colors": [
+      "#007A4D",
+      "#FFB612",
+      "#DE3831",
+      "#002395"
+    ],
+    "name_en": "South Africa",
+    "name_it": "Sudafrica",
+    "system_en": "Transformative constitutional republic",
+    "system_it": "Repubblica costituzionale trasformativa",
+    "vector": {
+      "Sovereignty": 2,
+      "Economy": -14,
+      "Culture": 62,
+      "Progress": 22,
+      "Ecology": 4,
+      "Justice": 34
+    },
+    "alignment_en": "Progressive bill of rights and historic truth-and-reconciliation precedent.",
+    "alignment_it": "Carta dei diritti avanzata e precedente storico di riconciliazione.",
+    "friction_en": "Persistent inequality, grid fragility, and high violent crime.",
+    "friction_it": "Forti disuguaglianze, rete elettrica fragile e criminalità alta."
+  },
+  {
+    "id": "botswana",
+    "era": "modern",
+    "flag_colors": [
+      "#6DA9D2",
+      "#FFFFFF",
+      "#000000"
+    ],
+    "name_en": "Botswana",
+    "name_it": "Botswana",
+    "system_en": "Parliamentary resource-trust republic",
+    "system_it": "Repubblica parlamentare con fondo risorse",
+    "vector": {
+      "Sovereignty": -4,
+      "Economy": 38,
+      "Culture": -22,
+      "Progress": 20,
+      "Ecology": 36,
+      "Justice": 4
+    },
+    "alignment_en": "Long democratic stability, strong anti-corruption norms, and wildlife conservation.",
+    "alignment_it": "Stabilità democratica, integrità istituzionale e tutela faunistica.",
+    "friction_en": "Diamond export dependency and income concentration.",
+    "friction_it": "Dipendenza dalle esportazioni di diamanti e divari di reddito."
+  },
+  {
+    "id": "sparta",
+    "era": "historical",
+    "flag_colors": [
+      "#8B0000",
+      "#D4AF37"
+    ],
+    "name_en": "Ancient Sparta",
+    "name_it": "Sparta Antica",
+    "system_en": "Militarized dual-monarchy republic",
+    "system_it": "Diarchia militare e oligarchia civica",
+    "vector": {
+      "Sovereignty": -94,
+      "Economy": -60,
+      "Culture": -92,
+      "Progress": -78,
+      "Ecology": 16,
+      "Justice": -95
+    },
+    "alignment_en": "Strict civic discipline, land equality among citizens, and collective ethos.",
+    "alignment_it": "Forte disciplina civica, lotti eguali tra cittadini ed etica collettiva.",
+    "friction_en": "Rigid hereditary hierarchy and total subordination of individual liberty.",
+    "friction_it": "Gerarchia ereditaria rigida e annullamento della libertà individuale."
+  },
+  {
+    "id": "florence_republic",
+    "era": "historical",
+    "flag_colors": [
+      "#FFFFFF",
+      "#CC0000"
+    ],
+    "name_en": "Florentine Republic",
+    "name_it": "Repubblica Fiorentina",
+    "system_en": "Guild-based Renaissance city-republic",
+    "system_it": "Repubblica cittadina delle arti e gilde",
+    "vector": {
+      "Sovereignty": 42,
+      "Economy": 56,
+      "Culture": 28,
+      "Progress": 66,
+      "Ecology": -8,
+      "Justice": 4
+    },
+    "alignment_en": "Rotating lottery magistracies, vibrant craft guilds, and civic patronage.",
+    "alignment_it": "Magistrature sorteggiate a rotazione, arti mercantili e mecenatismo.",
+    "friction_en": "Factional patrician rivalry and exclusion of non-guild laborers.",
+    "friction_it": "Rivalità tra fazioni patrizie ed esclusione dei salariati senza arte."
+  },
+  {
+    "id": "genoa_republic",
+    "era": "historical",
+    "flag_colors": [
+      "#FFFFFF",
+      "#CE2B37"
+    ],
+    "name_en": "Republic of Genoa",
+    "name_it": "Repubblica di Genova",
+    "system_en": "Maritime banking oligarchy",
+    "system_it": "Repubblica marinara e finanziaria",
+    "vector": {
+      "Sovereignty": 36,
+      "Economy": 84,
+      "Culture": -22,
+      "Progress": 38,
+      "Ecology": -14,
+      "Justice": -22
+    },
+    "alignment_en": "Pioneering public credit (Casa di San Giorgio) and decentralized trade.",
+    "alignment_it": "Credito pubblico avanzato (San Giorgio) e rete mercantile diffusa.",
+    "friction_en": "Tight patrician control and volatile merchant factions.",
+    "friction_it": "Controllo ristretto dei patrizi e fazioni mercantili instabili."
+  },
+  {
+    "id": "roman_empire",
+    "era": "historical",
+    "flag_colors": [
+      "#8B0000",
+      "#D4AF37"
+    ],
+    "name_en": "Roman Empire (Principate)",
+    "name_it": "Impero Romano (Principato)",
+    "system_en": "Imperial administrative autocracy",
+    "system_it": "Autocrazia imperiale amministrativa",
+    "vector": {
+      "Sovereignty": -92,
+      "Economy": 28,
+      "Culture": -44,
+      "Progress": 26,
+      "Ecology": -28,
+      "Justice": -78
+    },
+    "alignment_en": "Codified civil law, integrated roads, and cosmopolitan citizenship expansion.",
+    "alignment_it": "Diritto civile codificato, infrastrutture viarie e cittadinanza estesa.",
+    "friction_en": "Imperial absolutism, conquest economy, and harsh penal code.",
+    "friction_it": "Assolutismo imperiale, economia di conquista e pene severe."
+  },
+  {
+    "id": "byzantine_empire",
+    "era": "historical",
+    "flag_colors": [
+      "#6B1D4A",
+      "#D4AF37"
+    ],
+    "name_en": "Byzantine Empire",
+    "name_it": "Impero Bizantino",
+    "system_en": "Bureaucratic Christian autocracy",
+    "system_it": "Autocrazia burocratica cristiana",
+    "vector": {
+      "Sovereignty": -88,
+      "Economy": -18,
+      "Culture": -76,
+      "Progress": -8,
+      "Ecology": -4,
+      "Justice": -72
+    },
+    "alignment_en": "Corpus Juris Civilis, resilient bureaucracy, and regulated trade guilds.",
+    "alignment_it": "Corpus Juris Civilis, burocrazia solida e corporazioni regolate.",
+    "friction_en": "Tight church-state unity and palace succession crises.",
+    "friction_it": "Forte fusione Stato-Chiesa e crisi dinastiche di palazzo."
+  },
+  {
+    "id": "tang_dynasty",
+    "era": "historical",
+    "flag_colors": [
+      "#D9A441",
+      "#9E1B32"
+    ],
+    "name_en": "Tang Dynasty",
+    "name_it": "Dinastia Tang",
+    "system_en": "Meritocratic exam empire",
+    "system_it": "Impero meritocratico a esami imperiali",
+    "vector": {
+      "Sovereignty": -82,
+      "Economy": 22,
+      "Culture": 20,
+      "Progress": 42,
+      "Ecology": 4,
+      "Justice": -58
+    },
+    "alignment_en": "Civil-service exams, cosmopolitan Silk Road trade, and cultural flourishing.",
+    "alignment_it": "Esami imperiali per funzionari, Via della Seta e fioritura culturale.",
+    "friction_en": "Imperial decree remained ultimate law with strict hierarchy.",
+    "friction_it": "La legge ultima restava il decreto imperiale gerarchico."
+  },
+  {
+    "id": "tokugawa_japan",
+    "era": "historical",
+    "flag_colors": [
+      "#1E293B",
+      "#F59E0B"
+    ],
+    "name_en": "Tokugawa Shogunate",
+    "name_it": "Shogunato Tokugawa",
+    "system_en": "Isolationist feudal stability",
+    "system_it": "Stabilità feudale isolazionista",
+    "vector": {
+      "Sovereignty": -64,
+      "Economy": -8,
+      "Culture": -92,
+      "Progress": -62,
+      "Ecology": 68,
+      "Justice": -76
+    },
+    "alignment_en": "Long internal peace and pioneering forest stewardship rules.",
+    "alignment_it": "Lunga pace interna e politiche pionieristiche di tutela forestale.",
+    "friction_en": "Rigid hereditary status order and near-total border closure.",
+    "friction_it": "Ordine ereditario rigido e quasi totale chiusura verso l’esterno."
+  },
+  {
+    "id": "ussr_1930s",
+    "era": "historical",
+    "flag_colors": [
+      "#CC0000",
+      "#FFD700"
+    ],
+    "name_en": "Soviet Union (1930s)",
+    "name_it": "Unione Sovietica (anni ’30)",
+    "system_en": "Command-planned single-party state",
+    "system_it": "Stato a partito unico e piano centralizzato",
+    "vector": {
+      "Sovereignty": -100,
+      "Economy": -98,
+      "Culture": -24,
+      "Progress": 62,
+      "Ecology": -78,
+      "Justice": -98
+    },
+    "alignment_en": "Rapid heavy industrialization and universal mass literacy.",
+    "alignment_it": "Industrializzazione rapida e alfabetizzazione di massa.",
+    "friction_en": "Totalitarian repression, forced collectivization, and zero civil dissent.",
+    "friction_it": "Repressione totalitaria, collettivizzazione forzata e dissenso vietato."
+  },
+  {
+    "id": "yugoslavia_tito",
+    "era": "historical",
+    "flag_colors": [
+      "#003893",
+      "#FFFFFF",
+      "#DE0000"
+    ],
+    "name_en": "SFR Yugoslavia",
+    "name_it": "Jugoslavia (autogestione)",
+    "system_en": "Self-managed market socialism",
+    "system_it": "Socialismo di mercato autogestito",
+    "vector": {
+      "Sovereignty": -58,
+      "Economy": -68,
+      "Culture": 16,
+      "Progress": 30,
+      "Ecology": 2,
+      "Justice": -54
+    },
+    "alignment_en": "Enterprise worker self-management and non-aligned foreign policy.",
+    "alignment_it": "Autogestione operaia nelle imprese e politica di non allineamento.",
+    "friction_en": "One-party leadership and latent ethno-federal fractures.",
+    "friction_it": "Leadership a partito unico e tensioni etno-federali latenti."
+  },
+  {
+    "id": "chile_cybersyn",
+    "era": "historical",
+    "flag_colors": [
+      "#FFFFFF",
+      "#D52B1E",
+      "#0039A6"
+    ],
+    "name_en": "Chile (Project Cybersyn, 1971)",
+    "name_it": "Cile (Progetto Cybersyn, 1971)",
+    "system_en": "Constitutional cybernetic socialism",
+    "system_it": "Socialismo cibernetico costituzionale",
+    "vector": {
+      "Sovereignty": -26,
+      "Economy": -82,
+      "Culture": 56,
+      "Progress": 76,
+      "Ecology": 18,
+      "Justice": 44
+    },
+    "alignment_en": "Real-time decentralized planning network under parliamentary democracy.",
+    "alignment_it": "Rete di pianificazione in tempo reale dentro una cornice parlamentare.",
+    "friction_en": "Severe macroeconomic shortages and polarizations.",
+    "friction_it": "Gravi squilibri macroeconomici e forte polarizzazione."
+  },
+  {
+    "id": "spanish_republic",
+    "era": "historical",
+    "flag_colors": [
+      "#DA121A",
+      "#FCDD09",
+      "#630B57"
+    ],
+    "name_en": "Second Spanish Republic",
+    "name_it": "Seconda Repubblica Spagnola",
+    "system_en": "Secular reformist republic",
+    "system_it": "Repubblica laica e riformista",
+    "vector": {
+      "Sovereignty": 16,
+      "Economy": -48,
+      "Culture": 68,
+      "Progress": 36,
+      "Ecology": 18,
+      "Justice": 36
+    },
+    "alignment_en": "Ambitious land reform, secular education, and regional statutes.",
+    "alignment_it": "Riforma agraria, scuola laica e statuti regionali avanzati.",
+    "friction_en": "Deep ideological polarization led to institutional breakdown.",
+    "friction_it": "Forte polarizzazione ideologica sfociata in rottura istituzionale."
+  },
+  {
+    "id": "free_territory_ukraine",
+    "era": "historical",
+    "flag_colors": [
+      "#111827",
+      "#FFFFFF"
+    ],
+    "name_en": "Free Territory (Makhnovia)",
+    "name_it": "Territorio Libero (Makhnovia)",
+    "system_en": "Stateless peasant-soviet federation",
+    "system_it": "Federazione contadina senza Stato",
+    "vector": {
+      "Sovereignty": 92,
+      "Economy": -86,
+      "Culture": 60,
+      "Progress": 12,
+      "Ecology": 36,
+      "Justice": 52
+    },
+    "alignment_en": "Free agrarian communes and bottom-up village congresses.",
+    "alignment_it": "Comuni agrarie libere e congressi di villaggio dal basso.",
+    "friction_en": "Wartime survival forced reliance on armed defense councils.",
+    "friction_it": "Il contesto bellico impose dipendenza da consigli armati."
+  },
+  {
+    "id": "iroquois_confederacy",
+    "era": "historical",
+    "flag_colors": [
+      "#4C1D95",
+      "#FFFFFF"
+    ],
+    "name_en": "Haudenosaunee Confederacy",
+    "name_it": "Confederazione Irochese",
+    "system_en": "Consensus matrilineal confederacy",
+    "system_it": "Confederazione consensuale matrilineare",
+    "vector": {
+      "Sovereignty": 80,
+      "Economy": -54,
+      "Culture": 18,
+      "Progress": -44,
+      "Ecology": 88,
+      "Justice": 70
+    },
+    "alignment_en": "Great Law of Peace, seven-generation stewardship, and clan vetoes.",
+    "alignment_it": "Grande Legge di Pace, custodia per sette generazioni e veti di clan.",
+    "friction_en": "Customary consensus scales slowly across dense industrial populations.",
+    "friction_it": "Il consenso consuetudinario scala lentamente su grandi popolazioni."
+  },
+  {
+    "id": "corsican_republic",
+    "era": "historical",
+    "flag_colors": [
+      "#FFFFFF",
+      "#111827"
+    ],
+    "name_en": "Corsican Republic (1755)",
+    "name_it": "Repubblica Corsa (1755)",
+    "system_en": "Early written democratic constitution",
+    "system_it": "Repubblica costituzionale di Paoli",
+    "vector": {
+      "Sovereignty": 54,
+      "Economy": 14,
+      "Culture": -18,
+      "Progress": 22,
+      "Ecology": 24,
+      "Justice": 32
+    },
+    "alignment_en": "Pioneering enlightenment constitution with broad suffrage and recall.",
+    "alignment_it": "Costituzione illuminista pionieristica con ampio suffragio e revoca.",
+    "friction_en": "Short-lived sovereignty under competing European empires.",
+    "friction_it": "Breve durata sotto la pressione degli imperi europei."
   }
 ]

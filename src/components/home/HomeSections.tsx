@@ -560,7 +560,7 @@ export function HomeAccuracySection() {
             </code>
           </span>
           <Link href="/atlas" style={{ color: 'var(--accent-em)', fontWeight: 700, fontSize: '12.5px' }}>
-            {isIt ? 'Ispeziona i 64 vettori nell’Atlante →' : 'Inspect all 64 vectors in Atlas →'}
+            {isIt ? 'Ispeziona i 130 vettori nell’Atlante →' : 'Inspect all 130 vectors in Atlas →'}
           </Link>
         </div>
       </div>

@@ -638,5 +638,648 @@
       "Ecology": 10,
       "Justice": 38
     }
+  },
+  {
+    "id": "it_giustizia_liberta",
+    "region": "italia_eu",
+    "flag_colors": [
+      "#16A34A",
+      "#FFFFFF",
+      "#DC2626"
+    ],
+    "name_en": "Giustizia e Libertà Tradition",
+    "name_it": "Tradizione Giustizia e Libertà",
+    "summary_en": "Italian liberal-socialism combining civil liberties, federalism, and cooperative reform.",
+    "summary_it": "Socialismo liberale italiano: libertà civili, federalismo e riforme cooperative.",
+    "vector": {
+      "Sovereignty": 42,
+      "Economy": -50,
+      "Culture": 68,
+      "Progress": 32,
+      "Ecology": 30,
+      "Justice": 58
+    }
+  },
+  {
+    "id": "it_einaudiano",
+    "region": "italia_eu",
+    "flag_colors": [
+      "#1E3A8A",
+      "#FACC15"
+    ],
+    "name_en": "Einaudian Liberal-Conservatism",
+    "name_it": "Liberal-Conservatorismo Einaudiano",
+    "summary_en": "Rule of law, free trade, fiscal discipline, and European federal stability.",
+    "summary_it": "Stato di diritto, libero scambio, rigore fiscale e stabilità federale europea.",
+    "vector": {
+      "Sovereignty": 24,
+      "Economy": 74,
+      "Culture": -22,
+      "Progress": 16,
+      "Ecology": 4,
+      "Justice": -12
+    }
+  },
+  {
+    "id": "it_berlinguer_euro",
+    "region": "italia_eu",
+    "flag_colors": [
+      "#B91C1C",
+      "#1D4B3B"
+    ],
+    "name_en": "Democratic Eurocommunism",
+    "name_it": "Eurocomunismo Democratico",
+    "summary_en": "Pluralist parliamentary path linking social justice with democratic institutions.",
+    "summary_it": "Via parlamentare pluralista che unisce giustizia sociale e istituzioni democratiche.",
+    "vector": {
+      "Sovereignty": -30,
+      "Economy": -66,
+      "Culture": 38,
+      "Progress": 16,
+      "Ecology": 30,
+      "Justice": 40
+    }
+  },
+  {
+    "id": "it_cattaneo_fed",
+    "region": "italia_eu",
+    "flag_colors": [
+      "#0F766E",
+      "#FFFFFF"
+    ],
+    "name_en": "Cisalpine Municipal Federalism",
+    "name_it": "Federalismo Municipale di Cattaneo",
+    "summary_en": "Self-governing city-regions cooperating inside a European federation.",
+    "summary_it": "Città-regioni autonome cooperanti in una federazione europea.",
+    "vector": {
+      "Sovereignty": 68,
+      "Economy": 28,
+      "Culture": 32,
+      "Progress": 40,
+      "Ecology": 20,
+      "Justice": 36
+    }
+  },
+  {
+    "id": "it_d_c_degasperi",
+    "region": "italia_eu",
+    "flag_colors": [
+      "#FFFFFF",
+      "#1D4ED8"
+    ],
+    "name_en": "Social Christian Democracy (EU)",
+    "name_it": "Cristianesimo Sociale Europeo",
+    "summary_en": "Solidarity, subsidiarity, social-market economy, and postwar European integration.",
+    "summary_it": "Solidarietà, sussidiarietà, economia sociale di mercato e integrazione UE.",
+    "vector": {
+      "Sovereignty": -14,
+      "Economy": 10,
+      "Culture": -34,
+      "Progress": 18,
+      "Ecology": 12,
+      "Justice": 8
+    }
+  },
+  {
+    "id": "eu_volt_federal",
+    "region": "italia_eu",
+    "flag_colors": [
+      "#502379",
+      "#FFFFFF"
+    ],
+    "name_en": "Pan-European Civic Federalism",
+    "name_it": "Federalismo Civico Paneuropeo",
+    "summary_en": "Borderless EU parliament, digital modernization, and coordinated climate policy.",
+    "summary_it": "Parlamento UE sovrano, modernizzazione digitale e transizione climatica comune.",
+    "vector": {
+      "Sovereignty": -22,
+      "Economy": 12,
+      "Culture": 72,
+      "Progress": 64,
+      "Ecology": 58,
+      "Justice": 44
+    }
+  },
+  {
+    "id": "eu_green_industrial",
+    "region": "italia_eu",
+    "flag_colors": [
+      "#15803D",
+      "#0EA5E9"
+    ],
+    "name_en": "European Ecomodernism",
+    "name_it": "Ecomodernismo Europeo",
+    "summary_en": "Clean high-density energy (nuclear + renewables), rail corridors, and circular tech.",
+    "summary_it": "Energia pulita ad alta densità, corridoi ferroviari e industria circolare.",
+    "vector": {
+      "Sovereignty": -24,
+      "Economy": 18,
+      "Culture": 46,
+      "Progress": 76,
+      "Ecology": 68,
+      "Justice": 28
+    }
+  },
+  {
+    "id": "eu_postwork",
+    "region": "italia_eu",
+    "flag_colors": [
+      "#7C3AED",
+      "#10B981"
+    ],
+    "name_en": "4-Day Week & Basic-Income Coalition",
+    "name_it": "Settimana Corta e Reddito Universale",
+    "summary_en": "Shorter working hours paired with unconditional dividends funded by automation.",
+    "summary_it": "Riduzione d’orario e dividendo universale finanziato dall’automazione.",
+    "vector": {
+      "Sovereignty": 14,
+      "Economy": -56,
+      "Culture": 70,
+      "Progress": 56,
+      "Ecology": 52,
+      "Justice": 58
+    }
+  },
+  {
+    "id": "eu_sovereign_ind",
+    "region": "italia_eu",
+    "flag_colors": [
+      "#1E3A8A",
+      "#DC2626"
+    ],
+    "name_en": "National Industrial Sovereignty",
+    "name_it": "Sovranismo Industriale Nazionale",
+    "summary_en": "Strategic tariffs, domestic energy security, and strict national border control.",
+    "summary_it": "Dazi strategici, sicurezza energetica nazionale e controllo confini.",
+    "vector": {
+      "Sovereignty": -62,
+      "Economy": -6,
+      "Culture": -66,
+      "Progress": 18,
+      "Ecology": -24,
+      "Justice": -54
+    }
+  },
+  {
+    "id": "eu_subsidiarity_dist",
+    "region": "italia_eu",
+    "flag_colors": [
+      "#1D4B3B",
+      "#D97706"
+    ],
+    "name_en": "Subsidiarity & Small-Business Guilds",
+    "name_it": "Sussidiarietà e Reti Artigiane",
+    "summary_en": "Family enterprises, regional credit unions, and local decision-making against concentration.",
+    "summary_it": "Imprese familiari, banche locali e decisioni vicine ai territori.",
+    "vector": {
+      "Sovereignty": 48,
+      "Economy": 6,
+      "Culture": -48,
+      "Progress": -28,
+      "Ecology": 36,
+      "Justice": 12
+    }
+  },
+  {
+    "id": "eu_digital_rights",
+    "region": "italia_eu",
+    "flag_colors": [
+      "#0284C7",
+      "#111827"
+    ],
+    "name_en": "European Open-Weights & Privacy Bloc",
+    "name_it": "Diritti Digitali e Open-Source UE",
+    "summary_en": "Encryption rights, open AI standards, and strong antitrust against platform monopolies.",
+    "summary_it": "Tutela crittografia, standard IA aperti e antitrust sulle piattaforme.",
+    "vector": {
+      "Sovereignty": 52,
+      "Economy": 8,
+      "Culture": 66,
+      "Progress": 62,
+      "Ecology": 20,
+      "Justice": 56
+    }
+  },
+  {
+    "id": "global_solarpunk",
+    "region": "global",
+    "flag_colors": [
+      "#16A34A",
+      "#FACC15"
+    ],
+    "name_en": "Solarpunk Cooperative Futures",
+    "name_it": "Solarpunk e Cooperative Locali",
+    "summary_en": "Open hardware, community microgrids, repaired cities, and optimistic ecological design.",
+    "summary_it": "Hardware aperto, microreti solari, città riparabili ed ecologia ottimista.",
+    "vector": {
+      "Sovereignty": 64,
+      "Economy": -52,
+      "Culture": 72,
+      "Progress": 56,
+      "Ecology": 88,
+      "Justice": 64
+    }
+  },
+  {
+    "id": "global_abundance",
+    "region": "global",
+    "flag_colors": [
+      "#2563EB",
+      "#10B981"
+    ],
+    "name_en": "Abundance & Supply-Side Progressivism",
+    "name_it": "Progressismo dell’Abbondanza",
+    "summary_en": "Remove zoning bottlenecks to build housing, transit, clean power, and scientific labs.",
+    "summary_it": "Sblocca edilizia, trasporti, energia pulita e ricerca rimuovendo colli di bottiglia.",
+    "vector": {
+      "Sovereignty": -12,
+      "Economy": 38,
+      "Culture": 58,
+      "Progress": 84,
+      "Ecology": 28,
+      "Justice": 22
+    }
+  },
+  {
+    "id": "global_doughnut",
+    "region": "global",
+    "flag_colors": [
+      "#059669",
+      "#0D9488"
+    ],
+    "name_en": "Doughnut Cities Network",
+    "name_it": "Rete Città della Ciambella",
+    "summary_en": "Municipal planning balancing social floors inside planetary biophysical ceilings.",
+    "summary_it": "Pianificazione urbana tra diritti sociali minimi e limiti ecologici globali.",
+    "vector": {
+      "Sovereignty": 30,
+      "Economy": -50,
+      "Culture": 64,
+      "Progress": 14,
+      "Ecology": 90,
+      "Justice": 60
+    }
+  },
+  {
+    "id": "global_effective_altruism",
+    "region": "global",
+    "flag_colors": [
+      "#0284C7",
+      "#FFFFFF"
+    ],
+    "name_en": "Longtermist Biosecurity & AI Safety",
+    "name_it": "Biosicurezza e Sicurezza IA",
+    "summary_en": "Evidence-driven global risk mitigation covering pandemics and frontier AI.",
+    "summary_it": "Mitigazione quantitativa dei rischi globali: pandemie e IA di frontiera.",
+    "vector": {
+      "Sovereignty": -20,
+      "Economy": 34,
+      "Culture": 56,
+      "Progress": 50,
+      "Ecology": 26,
+      "Justice": 18
+    }
+  },
+  {
+    "id": "global_network_state",
+    "region": "global",
+    "flag_colors": [
+      "#111827",
+      "#6366F1"
+    ],
+    "name_en": "Charter Cities & Network States",
+    "name_it": "Città Charter e Stati in Rete",
+    "summary_en": "Opt-in cloud communities negotiating special competitive legal jurisdictions.",
+    "summary_it": "Comunità digitali su adesione volontaria con giurisdizioni speciali.",
+    "vector": {
+      "Sovereignty": 78,
+      "Economy": 90,
+      "Culture": 42,
+      "Progress": 92,
+      "Ecology": -34,
+      "Justice": 16
+    }
+  },
+  {
+    "id": "global_degrowth_net",
+    "region": "global",
+    "flag_colors": [
+      "#15803D",
+      "#7C2D12"
+    ],
+    "name_en": "Post-Growth & Bioregionalism",
+    "name_it": "Post-Crescita e Bioregionalismo",
+    "summary_en": "Planned reduction of material throughput paired with care commons and sufficiency.",
+    "summary_it": "Riduzione pianificata dei consumi materiali e centralità dei beni comuni.",
+    "vector": {
+      "Sovereignty": 48,
+      "Economy": -74,
+      "Culture": 58,
+      "Progress": -62,
+      "Ecology": 96,
+      "Justice": 64
+    }
+  },
+  {
+    "id": "global_deep_ecology",
+    "region": "global",
+    "flag_colors": [
+      "#064E3B",
+      "#A3E635"
+    ],
+    "name_en": "Deep Ecology & Rewilding",
+    "name_it": "Ecologia Profonda e Rinaturazione",
+    "summary_en": "Half-Earth wildland corridors and intrinsic legal protection for non-human life.",
+    "summary_it": "Corridoi selvatici protetti e tutela intrinseca di ecosistemi e specie.",
+    "vector": {
+      "Sovereignty": 54,
+      "Economy": -58,
+      "Culture": 42,
+      "Progress": -72,
+      "Ecology": 98,
+      "Justice": 56
+    }
+  },
+  {
+    "id": "global_agorism",
+    "region": "global",
+    "flag_colors": [
+      "#111827",
+      "#A855F7"
+    ],
+    "name_en": "Agorist Counter-Economy",
+    "name_it": "Agorismo e Contro-Economia",
+    "summary_en": "Voluntary encrypted trade and mutual networks bypassing state taxation.",
+    "summary_it": "Scambi volontari e reti crittografate al di fuori del controllo statale.",
+    "vector": {
+      "Sovereignty": 96,
+      "Economy": 72,
+      "Culture": 60,
+      "Progress": 64,
+      "Ecology": -14,
+      "Justice": 74
+    }
+  },
+  {
+    "id": "global_sarvodaya",
+    "region": "global",
+    "flag_colors": [
+      "#EA580C",
+      "#FFFFFF",
+      "#16A34A"
+    ],
+    "name_en": "Gandhian Sarvodaya & Village Swaraj",
+    "name_it": "Sarvodaya e Autonomia di Villaggio",
+    "summary_en": "Nonviolent grassroots self-reliance, craft production, and ecological trusteeship.",
+    "summary_it": "Autonomia nonviolenta dei villaggi, artigianato e custodia ecologica.",
+    "vector": {
+      "Sovereignty": 82,
+      "Economy": -48,
+      "Culture": -32,
+      "Progress": -70,
+      "Ecology": 84,
+      "Justice": 78
+    }
+  },
+  {
+    "id": "global_paleolib",
+    "region": "global",
+    "flag_colors": [
+      "#1E293B",
+      "#D97706"
+    ],
+    "name_en": "Paleolibertarian Traditionalism",
+    "name_it": "Paleolibertarismo Tradizionalista",
+    "summary_en": "Strict private property and local sovereignty fused with traditional social norms.",
+    "summary_it": "Proprietà privata assoluta e autonomia locale unite a norme tradizionali.",
+    "vector": {
+      "Sovereignty": 72,
+      "Economy": 92,
+      "Culture": -78,
+      "Progress": 10,
+      "Ecology": -48,
+      "Justice": -52
+    }
+  },
+  {
+    "id": "global_eco_modern",
+    "region": "global",
+    "flag_colors": [
+      "#0284C7",
+      "#16A34A"
+    ],
+    "name_en": "High-Energy Ecomodernism",
+    "name_it": "Ecomodernismo ad Alta Energia",
+    "summary_en": "Decouple prosperity from nature via nuclear, desalination, and precision farming.",
+    "summary_it": "Disaccoppiare benessere e impatto tramite nucleare, desalinizzazione e agri-tech.",
+    "vector": {
+      "Sovereignty": -14,
+      "Economy": 44,
+      "Culture": 42,
+      "Progress": 90,
+      "Ecology": 52,
+      "Justice": 12
+    }
+  },
+  {
+    "id": "hist_paris_commune",
+    "region": "historical",
+    "flag_colors": [
+      "#DC2626",
+      "#111827"
+    ],
+    "name_en": "Paris Commune (1871)",
+    "name_it": "Comune di Parigi (1871)",
+    "summary_en": "Recallable neighborhood delegates, worker workshops, and radical municipalism.",
+    "summary_it": "Delegati di quartiere revocabili, officine operaie e municipalismo radicale.",
+    "vector": {
+      "Sovereignty": 84,
+      "Economy": -84,
+      "Culture": 72,
+      "Progress": 24,
+      "Ecology": 26,
+      "Justice": 68
+    }
+  },
+  {
+    "id": "hist_cnt_fai",
+    "region": "historical",
+    "flag_colors": [
+      "#DC2626",
+      "#111827"
+    ],
+    "name_en": "CNT–FAI Anarcho-Syndicalism",
+    "name_it": "Anarco-Sindacalismo CNT–FAI",
+    "summary_en": "Collectivized factories and rural communes coordinated through bottom-up syndicates.",
+    "summary_it": "Fabbriche collettivizzate e comuni rurali coordinate da sindacati dal basso.",
+    "vector": {
+      "Sovereignty": 92,
+      "Economy": -90,
+      "Culture": 80,
+      "Progress": 18,
+      "Ecology": 36,
+      "Justice": 76
+    }
+  },
+  {
+    "id": "hist_bund_social",
+    "region": "historical",
+    "flag_colors": [
+      "#B91C1C",
+      "#FFFFFF"
+    ],
+    "name_en": "Bundist Cultural Autonomy",
+    "name_it": "Autonomia Culturale Bundista",
+    "summary_en": "Non-territorial secular cultural autonomy combined with democratic labor socialism.",
+    "summary_it": "Autonomia culturale laica non territoriale unita a socialismo democratico.",
+    "vector": {
+      "Sovereignty": 54,
+      "Economy": -72,
+      "Culture": 68,
+      "Progress": 26,
+      "Ecology": 18,
+      "Justice": 64
+    }
+  },
+  {
+    "id": "hist_guild_soc",
+    "region": "historical",
+    "flag_colors": [
+      "#15803D",
+      "#F59E0B"
+    ],
+    "name_en": "British Guild Socialism",
+    "name_it": "Socialismo di Gilda Britannico",
+    "summary_en": "Industry self-governed by democratic worker guilds alongside a limited civic state.",
+    "summary_it": "Industria autogestita da gilde democratiche con Stato civico limitato.",
+    "vector": {
+      "Sovereignty": 58,
+      "Economy": -68,
+      "Culture": 36,
+      "Progress": 8,
+      "Ecology": 32,
+      "Justice": 50
+    }
+  },
+  {
+    "id": "hist_narodnik",
+    "region": "historical",
+    "flag_colors": [
+      "#9E3B3B",
+      "#16A34A"
+    ],
+    "name_en": "Agrarian Narodnik Populism",
+    "name_it": "Populismo Agrario Narodnik",
+    "summary_en": "Bypassed industrial capitalism via cooperative peasant village communes (obshchina).",
+    "summary_it": "Alternativa agraria cooperativa basata sulle comunità rurali di villaggio.",
+    "vector": {
+      "Sovereignty": 54,
+      "Economy": -62,
+      "Culture": -18,
+      "Progress": -46,
+      "Ecology": 68,
+      "Justice": 36
+    }
+  },
+  {
+    "id": "hist_freiwirtschaft",
+    "region": "historical",
+    "flag_colors": [
+      "#D97706",
+      "#16A34A"
+    ],
+    "name_en": "Gesell Freiwirtschaft Movement",
+    "name_it": "Movimento Freiwirtschaft di Gesell",
+    "summary_en": "Demurrage currency and public land lease to eliminate passive rent extraction.",
+    "summary_it": "Moneta a deperimento e locazione pubblica della terra contro la rendita.",
+    "vector": {
+      "Sovereignty": 58,
+      "Economy": 18,
+      "Culture": 22,
+      "Progress": 28,
+      "Ecology": 46,
+      "Justice": 44
+    }
+  },
+  {
+    "id": "hist_italian_radicals",
+    "region": "historical",
+    "flag_colors": [
+      "#16A34A",
+      "#FFFFFF"
+    ],
+    "name_en": "Historic Italian Risorgimento Federalists",
+    "name_it": "Federalismo Risorgimentale Italiano",
+    "summary_en": "Cattaneo and Ferrari’s vision of free republics federated from below.",
+    "summary_it": "La visione di Cattaneo e Ferrari di repubbliche libere federate dal basso.",
+    "vector": {
+      "Sovereignty": 64,
+      "Economy": 20,
+      "Culture": 40,
+      "Progress": 38,
+      "Ecology": 18,
+      "Justice": 38
+    }
+  },
+  {
+    "id": "hist_suffragettes",
+    "region": "historical",
+    "flag_colors": [
+      "#7C3AED",
+      "#FFFFFF",
+      "#16A34A"
+    ],
+    "name_en": "Equal-Suffrage Civic Movement",
+    "name_it": "Movimento Suffragista Civico",
+    "summary_en": "Universal political equality, legal autonomy, and civic participation for women.",
+    "summary_it": "Uguaglianza politica universale, autonomia giuridica e partecipazione civica.",
+    "vector": {
+      "Sovereignty": 24,
+      "Economy": -18,
+      "Culture": 82,
+      "Progress": 48,
+      "Ecology": 14,
+      "Justice": 58
+    }
+  },
+  {
+    "id": "hist_new_deal",
+    "region": "historical",
+    "flag_colors": [
+      "#1D4ED8",
+      "#DC2626"
+    ],
+    "name_en": "New Deal Social Liberalism",
+    "name_it": "Social-Liberalismo del New Deal",
+    "summary_en": "Public infrastructure, banking regulation, and social security inside capitalism.",
+    "summary_it": "Opere pubbliche, regolazione bancaria e sicurezza sociale nel mercato.",
+    "vector": {
+      "Sovereignty": -36,
+      "Economy": -34,
+      "Culture": 28,
+      "Progress": 46,
+      "Ecology": 12,
+      "Justice": 16
+    }
+  },
+  {
+    "id": "hist_physiocrats",
+    "region": "historical",
+    "flag_colors": [
+      "#0F766E",
+      "#FACC15"
+    ],
+    "name_en": "Physiocratic Laissez-Faire",
+    "name_it": "Fisiocrazia e Laissez-Faire",
+    "summary_en": "Single land-product tax paired with free grain trade and natural economic order.",
+    "summary_it": "Imposta unica sulla terra unita a libero scambio e ordine naturale.",
+    "vector": {
+      "Sovereignty": 20,
+      "Economy": 78,
+      "Culture": -34,
+      "Progress": 8,
+      "Ecology": 26,
+      "Justice": 0
+    }
   }
 ]

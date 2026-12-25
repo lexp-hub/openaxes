@@ -168,8 +168,8 @@ export default function LegalPage() {
           </h2>
           <p style={{ margin: '0 0 10px', fontSize: '14.5px', lineHeight: 1.55, color: 'var(--quiet)' }}>
             {isIt
-              ? 'Il codice sorgente, i dataset dei 64 pensatori, i 39 sistemi storici/moderni, il motore matematico e il benchmark di accuratezza sono open source e consultabili liberamente su GitHub sotto licenza MIT. I ritratti storici provengono da archivi di pubblico dominio o licenze aperte (Wikimedia Commons).'
-              : 'The source code, datasets of 64 thinkers and 39 modern/historical systems, scoring engine, and automated accuracy benchmark are open source and publicly auditable on GitHub under the MIT license. Historical portraits originate from public-domain or open-licensed archives (Wikimedia Commons).'}
+              ? 'Il codice sorgente, i dataset dei 130 pensatori, i 75 sistemi storici/moderni, il motore matematico e il benchmark di accuratezza sono open source e consultabili liberamente su GitHub sotto licenza MIT. I ritratti storici provengono da archivi di pubblico dominio o licenze aperte (Wikimedia Commons).'
+              : 'The source code, datasets of 130 thinkers and 75 modern/historical systems, scoring engine, and automated accuracy benchmark are open source and publicly auditable on GitHub under the MIT license. Historical portraits originate from public-domain or open-licensed archives (Wikimedia Commons).'}
           </p>
           <a
             href="https://github.com/lexp-hub/openaxes"

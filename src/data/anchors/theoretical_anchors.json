@@ -1255,5 +1255,1325 @@
       "Justice": 45
     },
     "euclidean_threshold": 31
+  },
+  {
+    "anchor_id": "LOCKE_CONST",
+    "label": "Natural-Rights Constitutionalism",
+    "school_of_thought": "Classical Liberalism / Social Contract",
+    "thinker_name": "John Locke",
+    "thinker_role": "Philosopher & Physician",
+    "primary_texts": [
+      "Locke, J. (1689). Two Treatises of Government.",
+      "Locke, J. (1689). A Letter Concerning Toleration."
+    ],
+    "target_vector": {
+      "Sovereignty": 38,
+      "Economy": 66,
+      "Culture": 28,
+      "Progress": 30,
+      "Ecology": -10,
+      "Justice": 12
+    },
+    "euclidean_threshold": 34
+  },
+  {
+    "anchor_id": "ARISTOTLE_CIVIC",
+    "label": "Virtue Polity & Mixed Constitution",
+    "school_of_thought": "Classical Republicanism / Virtue Ethics",
+    "thinker_name": "Aristotle",
+    "thinker_role": "Classical Greek Philosopher",
+    "primary_texts": [
+      "Aristotle (c. 340 BCE). Politics.",
+      "Aristotle (c. 340 BCE). Nicomachean Ethics."
+    ],
+    "target_vector": {
+      "Sovereignty": 14,
+      "Economy": -12,
+      "Culture": -48,
+      "Progress": -28,
+      "Ecology": 18,
+      "Justice": -18
+    },
+    "euclidean_threshold": 34
+  },
+  {
+    "anchor_id": "PLATO_EPIST",
+    "label": "Philosopher-Rule Epistocracy",
+    "school_of_thought": "Classical Idealism / Epistocracy",
+    "thinker_name": "Plato",
+    "thinker_role": "Classical Greek Philosopher",
+    "primary_texts": [
+      "Plato (c. 375 BCE). The Republic.",
+      "Plato (c. 360 BCE). Statesman."
+    ],
+    "target_vector": {
+      "Sovereignty": -76,
+      "Economy": -45,
+      "Culture": -52,
+      "Progress": -12,
+      "Ecology": 10,
+      "Justice": -58
+    },
+    "euclidean_threshold": 34
+  },
+  {
+    "anchor_id": "SPINOZA_RAD",
+    "label": "Radical Enlightenment Democracy",
+    "school_of_thought": "Rationalism / Democratic Republicanism",
+    "thinker_name": "Baruch Spinoza",
+    "thinker_role": "Rationalist Philosopher",
+    "primary_texts": [
+      "Spinoza, B. (1670). Tractatus Theologico-Politicus.",
+      "Spinoza, B. (1677). Tractatus Politicus."
+    ],
+    "target_vector": {
+      "Sovereignty": 62,
+      "Economy": 12,
+      "Culture": 72,
+      "Progress": 66,
+      "Ecology": 24,
+      "Justice": 44
+    },
+    "euclidean_threshold": 34
+  },
+  {
+    "anchor_id": "TOCQUEVILLE_ASSOC",
+    "label": "Associational Democracy",
+    "school_of_thought": "Liberal Republicanism / Civic Pluralism",
+    "thinker_name": "Alexis de Tocqueville",
+    "thinker_role": "Political Thinker & Historian",
+    "primary_texts": [
+      "Tocqueville, A. (1835). Democracy in America.",
+      "Tocqueville, A. (1856). The Old Regime and the Revolution."
+    ],
+    "target_vector": {
+      "Sovereignty": 48,
+      "Economy": 42,
+      "Culture": -18,
+      "Progress": 12,
+      "Ecology": 5,
+      "Justice": 10
+    },
+    "euclidean_threshold": 34
+  },
+  {
+    "anchor_id": "KANT_COSMO",
+    "label": "Cosmopolitan Perpetual Peace",
+    "school_of_thought": "Deontological Liberalism / Cosmopolitanism",
+    "thinker_name": "Immanuel Kant",
+    "thinker_role": "Enlightenment Philosopher",
+    "primary_texts": [
+      "Kant, I. (1795). Perpetual Peace.",
+      "Kant, I. (1797). The Metaphysics of Morals."
+    ],
+    "target_vector": {
+      "Sovereignty": 8,
+      "Economy": 26,
+      "Culture": 54,
+      "Progress": 48,
+      "Ecology": 12,
+      "Justice": 28
+    },
+    "euclidean_threshold": 34
+  },
+  {
+    "anchor_id": "BENTHAM_UTIL",
+    "label": "Classical Utilitarian Reform",
+    "school_of_thought": "Utilitarianism / Legal Reformism",
+    "thinker_name": "Jeremy Bentham",
+    "thinker_role": "Jurist & Moral Philosopher",
+    "primary_texts": [
+      "Bentham, J. (1789). An Introduction to the Principles of Morals and Legislation.",
+      "Bentham, J. (1787). Defence of Usury."
+    ],
+    "target_vector": {
+      "Sovereignty": -12,
+      "Economy": 52,
+      "Culture": 60,
+      "Progress": 64,
+      "Ecology": -18,
+      "Justice": 22
+    },
+    "euclidean_threshold": 34
+  },
+  {
+    "anchor_id": "HUME_WHIG",
+    "label": "Skeptical Commercial Liberalism",
+    "school_of_thought": "Scottish Enlightenment / Evolutionary Whig",
+    "thinker_name": "David Hume",
+    "thinker_role": "Philosopher & Historian",
+    "primary_texts": [
+      "Hume, D. (1752). Political Discourses.",
+      "Hume, D. (1739). A Treatise of Human Nature."
+    ],
+    "target_vector": {
+      "Sovereignty": 20,
+      "Economy": 64,
+      "Culture": -26,
+      "Progress": 20,
+      "Ecology": -14,
+      "Justice": -16
+    },
+    "euclidean_threshold": 34
+  },
+  {
+    "anchor_id": "CICERO_NATLAW",
+    "label": "Constitutional Natural Law",
+    "school_of_thought": "Roman Republicanism / Stoic Law",
+    "thinker_name": "Cicero",
+    "thinker_role": "Roman Statesman & Orator",
+    "primary_texts": [
+      "Cicero (51 BCE). De Re Publica.",
+      "Cicero (44 BCE). De Officiis."
+    ],
+    "target_vector": {
+      "Sovereignty": 10,
+      "Economy": 32,
+      "Culture": -56,
+      "Progress": -22,
+      "Ecology": 8,
+      "Justice": -28
+    },
+    "euclidean_threshold": 34
+  },
+  {
+    "anchor_id": "IBNKHALDUN_CYCLE",
+    "label": "Asabiyyah Civic Realism",
+    "school_of_thought": "Classical Sociology / Historical Political Economy",
+    "thinker_name": "Ibn Khaldun",
+    "thinker_role": "Historian & Polymath",
+    "primary_texts": [
+      "Ibn Khaldun (1377). The Muqaddimah.",
+      "Ibn Khaldun (1377). Kitab al-Ibar."
+    ],
+    "target_vector": {
+      "Sovereignty": -22,
+      "Economy": 44,
+      "Culture": -54,
+      "Progress": -10,
+      "Ecology": 16,
+      "Justice": -36
+    },
+    "euclidean_threshold": 34
+  },
+  {
+    "anchor_id": "CONFUCIUS_RITUAL",
+    "label": "Relational Ritual Harmony",
+    "school_of_thought": "Confucian Ethics / Communitarian Meritocracy",
+    "thinker_name": "Confucius",
+    "thinker_role": "Philosopher & Educator",
+    "primary_texts": [
+      "Confucius (c. 475 BCE). The Analects.",
+      "Book of Rites (Liji, Han redaction)."
+    ],
+    "target_vector": {
+      "Sovereignty": -36,
+      "Economy": -18,
+      "Culture": -78,
+      "Progress": -46,
+      "Ecology": 26,
+      "Justice": -20
+    },
+    "euclidean_threshold": 34
+  },
+  {
+    "anchor_id": "LAOZI_DAO",
+    "label": "Wu-Wei Non-Interventionism",
+    "school_of_thought": "Classical Daoism / Quietist Libertarianism",
+    "thinker_name": "Laozi",
+    "thinker_role": "Ancient Chinese Sage",
+    "primary_texts": [
+      "Laozi (c. 4th c. BCE). Dao De Jing.",
+      "Zhuangzi (c. 3rd c. BCE). Inner Chapters."
+    ],
+    "target_vector": {
+      "Sovereignty": 90,
+      "Economy": 14,
+      "Culture": 10,
+      "Progress": -72,
+      "Ecology": 82,
+      "Justice": 68
+    },
+    "euclidean_threshold": 34
+  },
+  {
+    "anchor_id": "MISES_PRAX",
+    "label": "Praxeological Classical Liberalism",
+    "school_of_thought": "Austrian School / Laissez-Faire",
+    "thinker_name": "Ludwig von Mises",
+    "thinker_role": "Austrian Economist",
+    "primary_texts": [
+      "Mises, L. (1949). Human Action.",
+      "Mises, L. (1927). Liberalism."
+    ],
+    "target_vector": {
+      "Sovereignty": 62,
+      "Economy": 96,
+      "Culture": 18,
+      "Progress": 58,
+      "Ecology": -58,
+      "Justice": 8
+    },
+    "euclidean_threshold": 30
+  },
+  {
+    "anchor_id": "BASTIAT_TRADE",
+    "label": "Legal-Plunder Free Trade",
+    "school_of_thought": "French Liberal School / Constitutional Free Trade",
+    "thinker_name": "Frédéric Bastiat",
+    "thinker_role": "Economist & Legislator",
+    "primary_texts": [
+      "Bastiat, F. (1850). The Law.",
+      "Bastiat, F. (1850). Economic Harmonies."
+    ],
+    "target_vector": {
+      "Sovereignty": 58,
+      "Economy": 86,
+      "Culture": 12,
+      "Progress": 40,
+      "Ecology": -28,
+      "Justice": 18
+    },
+    "euclidean_threshold": 32
+  },
+  {
+    "anchor_id": "SPOONER_IND",
+    "label": "Individualist Natural-Law Anarchism",
+    "school_of_thought": "American Individualist Anarchism",
+    "thinker_name": "Lysander Spooner",
+    "thinker_role": "Legal Theorist & Abolitionist",
+    "primary_texts": [
+      "Spooner, L. (1870). No Treason: The Constitution of No Authority.",
+      "Spooner, L. (1845). The Unconstitutionality of Slavery."
+    ],
+    "target_vector": {
+      "Sovereignty": 96,
+      "Economy": 42,
+      "Culture": 58,
+      "Progress": 32,
+      "Ecology": 6,
+      "Justice": 76
+    },
+    "euclidean_threshold": 32
+  },
+  {
+    "anchor_id": "HESS_NEIGHBOR",
+    "label": "Neighborhood Self-Governance",
+    "school_of_thought": "Left-Libertarianism / Communal Market Anarchism",
+    "thinker_name": "Karl Hess",
+    "thinker_role": "Political Writer & Craftsman",
+    "primary_texts": [
+      "Hess, K. (1975). Dear America.",
+      "Hess, K. (1979). Community Technology."
+    ],
+    "target_vector": {
+      "Sovereignty": 94,
+      "Economy": -8,
+      "Culture": 54,
+      "Progress": 12,
+      "Ecology": 52,
+      "Justice": 72
+    },
+    "euclidean_threshold": 32
+  },
+  {
+    "anchor_id": "DFRIEDMAN_POLY",
+    "label": "Consequentialist Polycentric Law",
+    "school_of_thought": "Market Anarchism / Law & Economics",
+    "thinker_name": "David D. Friedman",
+    "thinker_role": "Economist & Legal Scholar",
+    "primary_texts": [
+      "Friedman, D. (1973). The Machinery of Freedom.",
+      "Friedman, D. (2000). Law’s Order."
+    ],
+    "target_vector": {
+      "Sovereignty": 94,
+      "Economy": 92,
+      "Culture": 52,
+      "Progress": 76,
+      "Ecology": -48,
+      "Justice": 28
+    },
+    "euclidean_threshold": 32
+  },
+  {
+    "anchor_id": "KONKIN_AGOR",
+    "label": "Agorist Counter-Economics",
+    "school_of_thought": "New Libertarian Agorism",
+    "thinker_name": "Samuel Edward Konkin III",
+    "thinker_role": "Libertarian Strategist",
+    "primary_texts": [
+      "Konkin, S. E. (1980). New Libertarian Manifesto.",
+      "Konkin, S. E. (1983). An Agorist Primer."
+    ],
+    "target_vector": {
+      "Sovereignty": 96,
+      "Economy": 68,
+      "Culture": 64,
+      "Progress": 60,
+      "Ecology": -18,
+      "Justice": 74
+    },
+    "euclidean_threshold": 32
+  },
+  {
+    "anchor_id": "DESOTO_PROP",
+    "label": "Popular Property Titling",
+    "school_of_thought": "Development Liberalism / Institutional Economics",
+    "thinker_name": "Hernando de Soto",
+    "thinker_role": "Economist",
+    "primary_texts": [
+      "de Soto, H. (2000). The Mystery of Capital.",
+      "de Soto, H. (1989). The Other Path."
+    ],
+    "target_vector": {
+      "Sovereignty": 32,
+      "Economy": 78,
+      "Culture": 8,
+      "Progress": 38,
+      "Ecology": -20,
+      "Justice": 14
+    },
+    "euclidean_threshold": 32
+  },
+  {
+    "anchor_id": "MILEI_ANLIB",
+    "label": "Disruptive Anarcho-Liberalism",
+    "school_of_thought": "Austro-Libertarian Populism",
+    "thinker_name": "Javier Milei",
+    "thinker_role": "Economist & President of Argentina",
+    "primary_texts": [
+      "Milei, J. (2022). El camino del libertario.",
+      "Milei, J. (2018). Desenmascarando la mentira keynesiana."
+    ],
+    "target_vector": {
+      "Sovereignty": 54,
+      "Economy": 98,
+      "Culture": -42,
+      "Progress": 62,
+      "Ecology": -78,
+      "Justice": -52
+    },
+    "euclidean_threshold": 32
+  },
+  {
+    "anchor_id": "HOPPE_PALEO",
+    "label": "Paleolibertarian Covenant Order",
+    "school_of_thought": "Paleolibertarianism / Private-Law Conservatism",
+    "thinker_name": "Hans-Hermann Hoppe",
+    "thinker_role": "Economist & Theorist",
+    "primary_texts": [
+      "Hoppe, H.-H. (2001). Democracy: The God That Failed.",
+      "Hoppe, H.-H. (1993). The Economics and Ethics of Private Property."
+    ],
+    "target_vector": {
+      "Sovereignty": 76,
+      "Economy": 95,
+      "Culture": -84,
+      "Progress": 14,
+      "Ecology": -54,
+      "Justice": -56
+    },
+    "euclidean_threshold": 32
+  },
+  {
+    "anchor_id": "ROPKE_HUMANE",
+    "label": "Humane Social-Market Order",
+    "school_of_thought": "Ordoliberal Humanism / Decentralized Markets",
+    "thinker_name": "Wilhelm Röpke",
+    "thinker_role": "Economist & Social Philosopher",
+    "primary_texts": [
+      "Röpke, W. (1960). A Humane Economy.",
+      "Röpke, W. (1942). The Social Crisis of Our Time."
+    ],
+    "target_vector": {
+      "Sovereignty": 36,
+      "Economy": 48,
+      "Culture": -46,
+      "Progress": -32,
+      "Ecology": 38,
+      "Justice": -10
+    },
+    "euclidean_threshold": 34
+  },
+  {
+    "anchor_id": "GOLDMAN_ANFEM",
+    "label": "Anarcha-Feminist Autonomy",
+    "school_of_thought": "Anarcho-Communism / Anarcha-Feminism",
+    "thinker_name": "Emma Goldman",
+    "thinker_role": "Anarchist Writer & Organizer",
+    "primary_texts": [
+      "Goldman, E. (1910). Anarchism and Other Essays.",
+      "Goldman, E. (1931). Living My Life."
+    ],
+    "target_vector": {
+      "Sovereignty": 92,
+      "Economy": -82,
+      "Culture": 96,
+      "Progress": 40,
+      "Ecology": 46,
+      "Justice": 86
+    },
+    "euclidean_threshold": 32
+  },
+  {
+    "anchor_id": "MALATESTA_ORG",
+    "label": "Platformist Communal Anarchism",
+    "school_of_thought": "Organizational Anarchism",
+    "thinker_name": "Errico Malatesta",
+    "thinker_role": "Italian Anarchist Theorist",
+    "primary_texts": [
+      "Malatesta, E. (1891). Anarchy.",
+      "Malatesta, E. (1922). Umanità Nova Essays."
+    ],
+    "target_vector": {
+      "Sovereignty": 92,
+      "Economy": -86,
+      "Culture": 78,
+      "Progress": 18,
+      "Ecology": 52,
+      "Justice": 82
+    },
+    "euclidean_threshold": 32
+  },
+  {
+    "anchor_id": "MAKHNO_FREE",
+    "label": "Free-Territory Communalism",
+    "school_of_thought": "Anarcho-Communism / Platformism",
+    "thinker_name": "Nestor Makhno",
+    "thinker_role": "Revolutionary Organizer",
+    "primary_texts": [
+      "Makhno, N. (1926). Organizational Platform (co-author).",
+      "Makhno, N. (1929). The Russian Revolution in Ukraine."
+    ],
+    "target_vector": {
+      "Sovereignty": 84,
+      "Economy": -88,
+      "Culture": 64,
+      "Progress": 22,
+      "Ecology": 36,
+      "Justice": 52
+    },
+    "euclidean_threshold": 34
+  },
+  {
+    "anchor_id": "ROCKER_SYND",
+    "label": "Federalist Anarcho-Syndicalism",
+    "school_of_thought": "Anarcho-Syndicalism",
+    "thinker_name": "Rudolf Rocker",
+    "thinker_role": "Historian & Syndicalist",
+    "primary_texts": [
+      "Rocker, R. (1938). Anarcho-Syndicalism.",
+      "Rocker, R. (1937). Nationalism and Culture."
+    ],
+    "target_vector": {
+      "Sovereignty": 90,
+      "Economy": -84,
+      "Culture": 82,
+      "Progress": 20,
+      "Ecology": 48,
+      "Justice": 78
+    },
+    "euclidean_threshold": 32
+  },
+  {
+    "anchor_id": "PANNEKOEK_COUNC",
+    "label": "Workers’ Council Communism",
+    "school_of_thought": "Council Communism / Left Marxism",
+    "thinker_name": "Anton Pannekoek",
+    "thinker_role": "Astronomer & Marxist Theorist",
+    "primary_texts": [
+      "Pannekoek, A. (1947). Workers’ Councils.",
+      "Pannekoek, A. (1938). Lenin as Philosopher."
+    ],
+    "target_vector": {
+      "Sovereignty": 76,
+      "Economy": -90,
+      "Culture": 72,
+      "Progress": 34,
+      "Ecology": 30,
+      "Justice": 68
+    },
+    "euclidean_threshold": 32
+  },
+  {
+    "anchor_id": "TROTSKY_PERM",
+    "label": "Internationalist Permanent Revolution",
+    "school_of_thought": "Trotskyism / Classical Marxism",
+    "thinker_name": "Leon Trotsky",
+    "thinker_role": "Revolutionary & Theorist",
+    "primary_texts": [
+      "Trotsky, L. (1930). The Permanent Revolution.",
+      "Trotsky, L. (1937). The Revolution Betrayed."
+    ],
+    "target_vector": {
+      "Sovereignty": -62,
+      "Economy": -92,
+      "Culture": 66,
+      "Progress": 70,
+      "Ecology": -18,
+      "Justice": -44
+    },
+    "euclidean_threshold": 34
+  },
+  {
+    "anchor_id": "MAO_MASS",
+    "label": "Agrarian Mass-Line Socialism",
+    "school_of_thought": "Maoism / Third-World Marxism",
+    "thinker_name": "Mao Zedong",
+    "thinker_role": "Revolutionary Leader & Theorist",
+    "primary_texts": [
+      "Mao, Z. (1937). On Contradiction.",
+      "Mao, Z. (1957). On the Correct Handling of Contradictions."
+    ],
+    "target_vector": {
+      "Sovereignty": -90,
+      "Economy": -94,
+      "Culture": -12,
+      "Progress": 14,
+      "Ecology": -34,
+      "Justice": -86
+    },
+    "euclidean_threshold": 34
+  },
+  {
+    "anchor_id": "HOCHIMINH_NAT",
+    "label": "Anti-Colonial National Socialism",
+    "school_of_thought": "Anti-Colonial Marxism-Leninism",
+    "thinker_name": "Ho Chi Minh",
+    "thinker_role": "Independence Leader",
+    "primary_texts": [
+      "Ho Chi Minh (1945). Declaration of Independence.",
+      "Ho Chi Minh (1960). The Path Which Led Me to Leninism."
+    ],
+    "target_vector": {
+      "Sovereignty": -72,
+      "Economy": -82,
+      "Culture": -18,
+      "Progress": 28,
+      "Ecology": 10,
+      "Justice": -58
+    },
+    "euclidean_threshold": 34
+  },
+  {
+    "anchor_id": "FANON_DECOL",
+    "label": "Decolonial Humanist Liberation",
+    "school_of_thought": "Postcolonial Theory / Existential Marxism",
+    "thinker_name": "Frantz Fanon",
+    "thinker_role": "Psychiatrist & Philosopher",
+    "primary_texts": [
+      "Fanon, F. (1961). The Wretched of the Earth.",
+      "Fanon, F. (1952). Black Skin, White Masks."
+    ],
+    "target_vector": {
+      "Sovereignty": 22,
+      "Economy": -74,
+      "Culture": 68,
+      "Progress": 16,
+      "Ecology": 38,
+      "Justice": 34
+    },
+    "euclidean_threshold": 34
+  },
+  {
+    "anchor_id": "FREIRE_PEDAG",
+    "label": "Critical Pedagogy & Dialogue",
+    "school_of_thought": "Liberation Pedagogy / Humanist Socialism",
+    "thinker_name": "Paulo Freire",
+    "thinker_role": "Educator & Philosopher",
+    "primary_texts": [
+      "Freire, P. (1968). Pedagogy of the Oppressed.",
+      "Freire, P. (1992). Pedagogy of Hope."
+    ],
+    "target_vector": {
+      "Sovereignty": 46,
+      "Economy": -66,
+      "Culture": 76,
+      "Progress": 20,
+      "Ecology": 44,
+      "Justice": 76
+    },
+    "euclidean_threshold": 34
+  },
+  {
+    "anchor_id": "FEDERICI_REPRO",
+    "label": "Commons & Social Reproduction",
+    "school_of_thought": "Autonomous Feminist Marxism",
+    "thinker_name": "Silvia Federici",
+    "thinker_role": "Philosopher & Historian",
+    "primary_texts": [
+      "Federici, S. (2004). Caliban and the Witch.",
+      "Federici, S. (2018). Re-enchanting the World."
+    ],
+    "target_vector": {
+      "Sovereignty": 64,
+      "Economy": -80,
+      "Culture": 86,
+      "Progress": -24,
+      "Ecology": 74,
+      "Justice": 74
+    },
+    "euclidean_threshold": 34
+  },
+  {
+    "anchor_id": "FRASER_DEMSOC",
+    "label": "Eco-Socialist Critical Justice",
+    "school_of_thought": "Critical Theory / Democratic Socialism",
+    "thinker_name": "Nancy Fraser",
+    "thinker_role": "Critical Theorist",
+    "primary_texts": [
+      "Fraser, N. (2022). Cannibal Capitalism.",
+      "Fraser, N. (1997). Justice Interruptus."
+    ],
+    "target_vector": {
+      "Sovereignty": 8,
+      "Economy": -76,
+      "Culture": 84,
+      "Progress": 12,
+      "Ecology": 68,
+      "Justice": 64
+    },
+    "euclidean_threshold": 34
+  },
+  {
+    "anchor_id": "VAROUFAKIS_POST",
+    "label": "Techno-Feudalism Post-Capitalism",
+    "school_of_thought": "Libertarian Marxism / European Federalism",
+    "thinker_name": "Yanis Varoufakis",
+    "thinker_role": "Economist & Author",
+    "primary_texts": [
+      "Varoufakis, Y. (2023). Technofeudalism.",
+      "Varoufakis, Y. (2020). Another Now."
+    ],
+    "target_vector": {
+      "Sovereignty": 24,
+      "Economy": -72,
+      "Culture": 74,
+      "Progress": 48,
+      "Ecology": 58,
+      "Justice": 58
+    },
+    "euclidean_threshold": 34
+  },
+  {
+    "anchor_id": "PIKETTY_PART",
+    "label": "Participatory Social Democracy",
+    "school_of_thought": "Egalitarian Economics / Participatory Socialism",
+    "thinker_name": "Thomas Piketty",
+    "thinker_role": "Economist",
+    "primary_texts": [
+      "Piketty, T. (2013). Capital in the Twenty-First Century.",
+      "Piketty, T. (2019). Capital and Ideology."
+    ],
+    "target_vector": {
+      "Sovereignty": -28,
+      "Economy": -64,
+      "Culture": 66,
+      "Progress": 30,
+      "Ecology": 56,
+      "Justice": 48
+    },
+    "euclidean_threshold": 32
+  },
+  {
+    "anchor_id": "COLE_GUILD",
+    "label": "Pluralist Guild Socialism",
+    "school_of_thought": "Guild Socialism / Industrial Democracy",
+    "thinker_name": "G. D. H. Cole",
+    "thinker_role": "Political Theorist & Historian",
+    "primary_texts": [
+      "Cole, G. D. H. (1920). Guild Socialism Restated.",
+      "Cole, G. D. H. (1917). Self-Government in Industry."
+    ],
+    "target_vector": {
+      "Sovereignty": 60,
+      "Economy": -68,
+      "Culture": 38,
+      "Progress": 6,
+      "Ecology": 32,
+      "Justice": 52
+    },
+    "euclidean_threshold": 32
+  },
+  {
+    "anchor_id": "BERLINGUER_EURO",
+    "label": "Democratic Eurocommunism",
+    "school_of_thought": "Eurocommunism / Historic Compromise",
+    "thinker_name": "Enrico Berlinguer",
+    "thinker_role": "Italian Statesman",
+    "primary_texts": [
+      "Berlinguer, E. (1975). La questione comunista.",
+      "Berlinguer, E. (1977). Austerità, occasione per trasformare l’Italia."
+    ],
+    "target_vector": {
+      "Sovereignty": -32,
+      "Economy": -68,
+      "Culture": 36,
+      "Progress": 14,
+      "Ecology": 32,
+      "Justice": 40
+    },
+    "euclidean_threshold": 32
+  },
+  {
+    "anchor_id": "ROSSELLI_LIBSOC",
+    "label": "Giustizia e Libertà Liberal Socialism",
+    "school_of_thought": "Italian Liberal Socialism",
+    "thinker_name": "Carlo Rosselli",
+    "thinker_role": "Political Theorist & Anti-Fascist",
+    "primary_texts": [
+      "Rosselli, C. (1930). Liberal Socialism.",
+      "Rosselli, C. (1936). Oggi in Spagna, domani in Italia."
+    ],
+    "target_vector": {
+      "Sovereignty": 42,
+      "Economy": -52,
+      "Culture": 66,
+      "Progress": 34,
+      "Ecology": 28,
+      "Justice": 58
+    },
+    "euclidean_threshold": 32
+  },
+  {
+    "anchor_id": "BEER_CYBER",
+    "label": "Cybernetic Democratic Planning",
+    "school_of_thought": "Stafford Beer / Viable Systems Theory",
+    "thinker_name": "Stafford Beer",
+    "thinker_role": "Cybernetician",
+    "primary_texts": [
+      "Beer, S. (1974). Designing Freedom.",
+      "Beer, S. (1972). Brain of the Firm."
+    ],
+    "target_vector": {
+      "Sovereignty": 18,
+      "Economy": -66,
+      "Culture": 46,
+      "Progress": 86,
+      "Ecology": 26,
+      "Justice": 42
+    },
+    "euclidean_threshold": 34
+  },
+  {
+    "anchor_id": "SCRUTON_OIKO",
+    "label": "Oikophilic Conservatism",
+    "school_of_thought": "Philosophical Conservatism / Green Toryism",
+    "thinker_name": "Roger Scruton",
+    "thinker_role": "Philosopher & Aesthetician",
+    "primary_texts": [
+      "Scruton, R. (2012). How to Think Seriously About the Planet.",
+      "Scruton, R. (2014). How to Be a Conservative."
+    ],
+    "target_vector": {
+      "Sovereignty": 18,
+      "Economy": 44,
+      "Culture": -76,
+      "Progress": -44,
+      "Ecology": 52,
+      "Justice": -36
+    },
+    "euclidean_threshold": 32
+  },
+  {
+    "anchor_id": "KIRK_TRAD",
+    "label": "Prescriptive Traditionalism",
+    "school_of_thought": "American Traditionalist Conservatism",
+    "thinker_name": "Russell Kirk",
+    "thinker_role": "Political Theorist & Historian",
+    "primary_texts": [
+      "Kirk, R. (1953). The Conservative Mind.",
+      "Kirk, R. (1957). The Intelligent Woman’s Guide to Conservatism."
+    ],
+    "target_vector": {
+      "Sovereignty": 24,
+      "Economy": 38,
+      "Culture": -82,
+      "Progress": -56,
+      "Ecology": 22,
+      "Justice": -42
+    },
+    "euclidean_threshold": 32
+  },
+  {
+    "anchor_id": "OAKESHOTT_CIVIL",
+    "label": "Civil-Association Conservatism",
+    "school_of_thought": "Skeptical Conservatism / British Idealism",
+    "thinker_name": "Michael Oakeshott",
+    "thinker_role": "Political Philosopher",
+    "primary_texts": [
+      "Oakeshott, M. (1962). Rationalism in Politics.",
+      "Oakeshott, M. (1975). On Human Conduct."
+    ],
+    "target_vector": {
+      "Sovereignty": 32,
+      "Economy": 56,
+      "Culture": -48,
+      "Progress": -42,
+      "Ecology": 12,
+      "Justice": -18
+    },
+    "euclidean_threshold": 34
+  },
+  {
+    "anchor_id": "MAISTRE_COUNTER",
+    "label": "Counter-Revolutionary Traditionalism",
+    "school_of_thought": "Ultra-Royalism / Counter-Enlightenment",
+    "thinker_name": "Joseph de Maistre",
+    "thinker_role": "Diplomat & Philosopher",
+    "primary_texts": [
+      "Maistre, J. (1797). Considerations on France.",
+      "Maistre, J. (1819). Du Pape."
+    ],
+    "target_vector": {
+      "Sovereignty": -94,
+      "Economy": 12,
+      "Culture": -98,
+      "Progress": -86,
+      "Ecology": 8,
+      "Justice": -92
+    },
+    "euclidean_threshold": 34
+  },
+  {
+    "anchor_id": "BISMARCK_REAL",
+    "label": "Statecraft Realpolitik & Social Monarchy",
+    "school_of_thought": "Conservative Realpolitik / Paternal Welfare",
+    "thinker_name": "Otto von Bismarck",
+    "thinker_role": "Statesman & Chancellor",
+    "primary_texts": [
+      "Bismarck, O. (1898). Gedanken und Erinnerungen.",
+      "Imperial Social Insurance Laws (1883–1889)."
+    ],
+    "target_vector": {
+      "Sovereignty": -78,
+      "Economy": 8,
+      "Culture": -68,
+      "Progress": 16,
+      "Ecology": -18,
+      "Justice": -66
+    },
+    "euclidean_threshold": 34
+  },
+  {
+    "anchor_id": "DEGASPERI_CD",
+    "label": "Christian Democratic Federalism",
+    "school_of_thought": "Christian Democracy / European Integration",
+    "thinker_name": "Alcide De Gasperi",
+    "thinker_role": "Italian Statesman",
+    "primary_texts": [
+      "De Gasperi, A. (1954). Discorsi politici.",
+      "De Gasperi, A. (1944). Idee ricostruttive della DC."
+    ],
+    "target_vector": {
+      "Sovereignty": -14,
+      "Economy": 14,
+      "Culture": -34,
+      "Progress": 18,
+      "Ecology": 10,
+      "Justice": 6
+    },
+    "euclidean_threshold": 34
+  },
+  {
+    "anchor_id": "ADENAUER_RHEN",
+    "label": "Atlantic Social-Market Democracy",
+    "school_of_thought": "Christian Democracy / Rhenish Capitalism",
+    "thinker_name": "Konrad Adenauer",
+    "thinker_role": "German Chancellor",
+    "primary_texts": [
+      "Adenauer, K. (1965). Erinnerungen.",
+      "Ahlen & Düsseldorf Party Programs (1947–1949)."
+    ],
+    "target_vector": {
+      "Sovereignty": -22,
+      "Economy": 38,
+      "Culture": -42,
+      "Progress": 22,
+      "Ecology": -6,
+      "Justice": -18
+    },
+    "euclidean_threshold": 34
+  },
+  {
+    "anchor_id": "CROCE_HIST",
+    "label": "Historicist Civic Liberalism",
+    "school_of_thought": "Italian Neo-Idealism / Pure Liberalism",
+    "thinker_name": "Benedetto Croce",
+    "thinker_role": "Philosopher & Historian",
+    "primary_texts": [
+      "Croce, B. (1925). Manifesto of the Anti-Fascist Intellectuals.",
+      "Croce, B. (1938). History as the Story of Liberty."
+    ],
+    "target_vector": {
+      "Sovereignty": 24,
+      "Economy": 56,
+      "Culture": 4,
+      "Progress": 10,
+      "Ecology": -4,
+      "Justice": 12
+    },
+    "euclidean_threshold": 34
+  },
+  {
+    "anchor_id": "MAURRAS_INT",
+    "label": "Integral Nationalism",
+    "school_of_thought": "Integral Nationalism / Neo-Royalism",
+    "thinker_name": "Charles Maurras",
+    "thinker_role": "Writer & Political Theorist",
+    "primary_texts": [
+      "Maurras, C. (1900). Enquête sur la monarchie.",
+      "Maurras, C. (1921). L’Avenir de l’intelligence."
+    ],
+    "target_vector": {
+      "Sovereignty": -86,
+      "Economy": -14,
+      "Culture": -94,
+      "Progress": -42,
+      "Ecology": 12,
+      "Justice": -82
+    },
+    "euclidean_threshold": 34
+  },
+  {
+    "anchor_id": "LASCH_POP",
+    "label": "Civic Populism of Limits",
+    "school_of_thought": "Communitarian Populism / Cultural Criticism",
+    "thinker_name": "Christopher Lasch",
+    "thinker_role": "Historian & Social Critic",
+    "primary_texts": [
+      "Lasch, C. (1991). The True and Only Heaven.",
+      "Lasch, C. (1995). The Revolt of the Elites."
+    ],
+    "target_vector": {
+      "Sovereignty": 44,
+      "Economy": -28,
+      "Culture": -52,
+      "Progress": -46,
+      "Ecology": 36,
+      "Justice": 14
+    },
+    "euclidean_threshold": 34
+  },
+  {
+    "anchor_id": "MACINTYRE_VIRT",
+    "label": "Neo-Aristotelian Communitarianism",
+    "school_of_thought": "Virtue Ethics / Local Community Practices",
+    "thinker_name": "Alasdair MacIntyre",
+    "thinker_role": "Moral Philosopher",
+    "primary_texts": [
+      "MacIntyre, A. (1981). After Virtue.",
+      "MacIntyre, A. (1999). Dependent Rational Animals."
+    ],
+    "target_vector": {
+      "Sovereignty": 46,
+      "Economy": -34,
+      "Culture": -72,
+      "Progress": -52,
+      "Ecology": 42,
+      "Justice": 12
+    },
+    "euclidean_threshold": 34
+  },
+  {
+    "anchor_id": "SANDEL_COMM",
+    "label": "Civic Common-Good Republicanism",
+    "school_of_thought": "Communitarianism / Moral Limits of Markets",
+    "thinker_name": "Michael Sandel",
+    "thinker_role": "Political Philosopher",
+    "primary_texts": [
+      "Sandel, M. (2012). What Money Can’t Buy.",
+      "Sandel, M. (2020). The Tyranny of Merit."
+    ],
+    "target_vector": {
+      "Sovereignty": 14,
+      "Economy": -46,
+      "Culture": -14,
+      "Progress": -12,
+      "Ecology": 34,
+      "Justice": 30
+    },
+    "euclidean_threshold": 34
+  },
+  {
+    "anchor_id": "DENG_REFORM",
+    "label": "Pragmatic Market-Leninism",
+    "school_of_thought": "Reform & Opening / Developmental State Capitalism",
+    "thinker_name": "Deng Xiaoping",
+    "thinker_role": "Chinese Statesman & Reformer",
+    "primary_texts": [
+      "Deng, X. (1978–1992). Selected Works of Deng Xiaoping.",
+      "Deng, X. (1992). Southern Tour Talks."
+    ],
+    "target_vector": {
+      "Sovereignty": -92,
+      "Economy": 28,
+      "Culture": -48,
+      "Progress": 84,
+      "Ecology": -58,
+      "Justice": -78
+    },
+    "euclidean_threshold": 34
+  },
+  {
+    "anchor_id": "NAESS_DEEP",
+    "label": "Deep Ecology & Ecosophy",
+    "school_of_thought": "Deep Ecology / Biocentric Ethics",
+    "thinker_name": "Arne Næss",
+    "thinker_role": "Philosopher & Mountaineer",
+    "primary_texts": [
+      "Næss, A. (1989). Ecology, Community and Lifestyle.",
+      "Næss, A. (1973). The Shallow and the Deep, Long-Range Ecology Movement."
+    ],
+    "target_vector": {
+      "Sovereignty": 62,
+      "Economy": -56,
+      "Culture": 42,
+      "Progress": -76,
+      "Ecology": 99,
+      "Justice": 58
+    },
+    "euclidean_threshold": 32
+  },
+  {
+    "anchor_id": "LEOPOLD_LAND",
+    "label": "Biotic Land Ethic",
+    "school_of_thought": "Conservation Ethics / Ecological Stewardship",
+    "thinker_name": "Aldo Leopold",
+    "thinker_role": "Ecologist & Forester",
+    "primary_texts": [
+      "Leopold, A. (1949). A Sand County Almanac.",
+      "Leopold, A. (1933). Game Management."
+    ],
+    "target_vector": {
+      "Sovereignty": 32,
+      "Economy": -22,
+      "Culture": -14,
+      "Progress": -42,
+      "Ecology": 92,
+      "Justice": 28
+    },
+    "euclidean_threshold": 34
+  },
+  {
+    "anchor_id": "CARSON_PREC",
+    "label": "Precautionary Environmentalism",
+    "school_of_thought": "Modern Environmental Science & Advocacy",
+    "thinker_name": "Rachel Carson",
+    "thinker_role": "Marine Biologist & Author",
+    "primary_texts": [
+      "Carson, R. (1962). Silent Spring.",
+      "Carson, R. (1951). The Sea Around Us."
+    ],
+    "target_vector": {
+      "Sovereignty": -8,
+      "Economy": -34,
+      "Culture": 44,
+      "Progress": -38,
+      "Ecology": 94,
+      "Justice": 42
+    },
+    "euclidean_threshold": 34
+  },
+  {
+    "anchor_id": "DALY_STEADY",
+    "label": "Steady-State Ecological Economics",
+    "school_of_thought": "Ecological Economics / Biophysical Limits",
+    "thinker_name": "Herman Daly",
+    "thinker_role": "Ecological Economist",
+    "primary_texts": [
+      "Daly, H. (1977). Steady-State Economics.",
+      "Daly, H. (1996). Beyond Growth."
+    ],
+    "target_vector": {
+      "Sovereignty": 14,
+      "Economy": -38,
+      "Culture": -12,
+      "Progress": -48,
+      "Ecology": 94,
+      "Justice": 36
+    },
+    "euclidean_threshold": 34
+  },
+  {
+    "anchor_id": "RAWORTH_DOUGH",
+    "label": "Doughnut Regenerative Economics",
+    "school_of_thought": "Ecological & Systems Economics",
+    "thinker_name": "Kate Raworth",
+    "thinker_role": "Economist",
+    "primary_texts": [
+      "Raworth, K. (2017). Doughnut Economics.",
+      "Raworth, K. (2012). A Safe and Just Space for Humanity."
+    ],
+    "target_vector": {
+      "Sovereignty": 28,
+      "Economy": -52,
+      "Culture": 64,
+      "Progress": 12,
+      "Ecology": 92,
+      "Justice": 60
+    },
+    "euclidean_threshold": 34
+  },
+  {
+    "anchor_id": "NUSSBAUM_CAP",
+    "label": "Cosmopolitan Capabilities Liberalism",
+    "school_of_thought": "Capabilities Approach / Social Liberalism",
+    "thinker_name": "Martha Nussbaum",
+    "thinker_role": "Philosopher & Legal Scholar",
+    "primary_texts": [
+      "Nussbaum, M. (2011). Creating Capabilities.",
+      "Nussbaum, M. (2006). Frontiers of Justice."
+    ],
+    "target_vector": {
+      "Sovereignty": -8,
+      "Economy": -42,
+      "Culture": 78,
+      "Progress": 32,
+      "Ecology": 62,
+      "Justice": 66
+    },
+    "euclidean_threshold": 34
+  },
+  {
+    "anchor_id": "BERLIN_PLUR",
+    "label": "Value-Pluralist Negative Liberty",
+    "school_of_thought": "Liberal Pluralism / Cold-War Liberalism",
+    "thinker_name": "Isaiah Berlin",
+    "thinker_role": "Philosopher & Historian of Ideas",
+    "primary_texts": [
+      "Berlin, I. (1958). Two Concepts of Liberty.",
+      "Berlin, I. (1990). The Crooked Timber of Humanity."
+    ],
+    "target_vector": {
+      "Sovereignty": 36,
+      "Economy": 38,
+      "Culture": 50,
+      "Progress": 20,
+      "Ecology": 6,
+      "Justice": 32
+    },
+    "euclidean_threshold": 34
+  },
+  {
+    "anchor_id": "POPPER_OPEN",
+    "label": "Piecemeal Open-Society Liberalism",
+    "school_of_thought": "Critical Rationalism / Open Society",
+    "thinker_name": "Karl Popper",
+    "thinker_role": "Philosopher of Science",
+    "primary_texts": [
+      "Popper, K. (1945). The Open Society and Its Enemies.",
+      "Popper, K. (1957). The Poverty of Historicism."
+    ],
+    "target_vector": {
+      "Sovereignty": 16,
+      "Economy": 28,
+      "Culture": 58,
+      "Progress": 52,
+      "Ecology": 10,
+      "Justice": 34
+    },
+    "euclidean_threshold": 34
+  },
+  {
+    "anchor_id": "GANDHI_SWARAJ",
+    "label": "Sarvodaya Village Swaraj",
+    "school_of_thought": "Nonviolent Decentralism / Agrarian Trusteeship",
+    "thinker_name": "Mahatma Gandhi",
+    "thinker_role": "Independence Leader & Moral Thinker",
+    "primary_texts": [
+      "Gandhi, M. (1909). Hind Swaraj.",
+      "Gandhi, M. (1927). The Story of My Experiments with Truth."
+    ],
+    "target_vector": {
+      "Sovereignty": 82,
+      "Economy": -46,
+      "Culture": -34,
+      "Progress": -74,
+      "Ecology": 86,
+      "Justice": 78
+    },
+    "euclidean_threshold": 34
+  },
+  {
+    "anchor_id": "AMBEDKAR_CONST",
+    "label": "Constitutional Social Democracy",
+    "school_of_thought": "Anti-Caste Egalitarianism / Civic Constitutionalism",
+    "thinker_name": "B. R. Ambedkar",
+    "thinker_role": "Jurist & Architect of India’s Constitution",
+    "primary_texts": [
+      "Ambedkar, B. R. (1936). Annihilation of Caste.",
+      "Ambedkar, B. R. (1947). States and Minorities."
+    ],
+    "target_vector": {
+      "Sovereignty": -36,
+      "Economy": -58,
+      "Culture": 82,
+      "Progress": 54,
+      "Ecology": 26,
+      "Justice": 58
+    },
+    "euclidean_threshold": 34
+  },
+  {
+    "anchor_id": "MANDELA_RECON",
+    "label": "Restorative Constitutional Reconciliation",
+    "school_of_thought": "Civic Humanism / Democratic Reconciliation",
+    "thinker_name": "Nelson Mandela",
+    "thinker_role": "Statesman & Anti-Apartheid Leader",
+    "primary_texts": [
+      "Mandela, N. (1994). Long Walk to Freedom.",
+      "Mandela, N. (1964). I Am Prepared to Die."
+    ],
+    "target_vector": {
+      "Sovereignty": -14,
+      "Economy": -34,
+      "Culture": 72,
+      "Progress": 30,
+      "Ecology": 24,
+      "Justice": 82
+    },
+    "euclidean_threshold": 34
+  },
+  {
+    "anchor_id": "NYERERE_UJAMAA",
+    "label": "Ujamaa Cooperative Socialism",
+    "school_of_thought": "African Socialism / Village Self-Reliance",
+    "thinker_name": "Julius Nyerere",
+    "thinker_role": "Statesman & Philosopher",
+    "primary_texts": [
+      "Nyerere, J. (1967). The Arusha Declaration.",
+      "Nyerere, J. (1968). Ujamaa: Essays on Socialism."
+    ],
+    "target_vector": {
+      "Sovereignty": -18,
+      "Economy": -74,
+      "Culture": -10,
+      "Progress": -12,
+      "Ecology": 56,
+      "Justice": 28
+    },
+    "euclidean_threshold": 34
+  },
+  {
+    "anchor_id": "ALLENDE_DEMSOC",
+    "label": "Chilean Parliamentary Socialism",
+    "school_of_thought": "Constitutional Democratic Socialism",
+    "thinker_name": "Salvador Allende",
+    "thinker_role": "Physician & President of Chile",
+    "primary_texts": [
+      "Allende, S. (1971). First Annual Message to Congress.",
+      "Allende, S. (1972). UN General Assembly Address."
+    ],
+    "target_vector": {
+      "Sovereignty": -34,
+      "Economy": -82,
+      "Culture": 58,
+      "Progress": 48,
+      "Ecology": 24,
+      "Justice": 46
+    },
+    "euclidean_threshold": 34
   }
 ]

@@ -115,11 +115,11 @@ describe('Extended downstream projections', () => {
     expect(opp.systemTopAxes.length).toBeGreaterThan(0);
   });
 
-  it('meets expanded dataset minimums and validates all 64 thinker portraits', () => {
-    expect(ANCHORS.length).toBeGreaterThanOrEqual(64);
-    expect(SYSTEMS.length).toBeGreaterThanOrEqual(38);
-    expect(GOVERNMENTS.length).toBeGreaterThanOrEqual(30);
-    expect(MOVEMENTS.length).toBeGreaterThanOrEqual(32);
+  it('meets expanded dataset minimums and validates all 130 thinker portraits', () => {
+    expect(ANCHORS.length).toBeGreaterThanOrEqual(125);
+    expect(SYSTEMS.length).toBeGreaterThanOrEqual(75);
+    expect(GOVERNMENTS.length).toBeGreaterThanOrEqual(48);
+    expect(MOVEMENTS.length).toBeGreaterThanOrEqual(64);
     expect(POLICY_ISSUES.length).toBeGreaterThanOrEqual(8);
     expect(CORE_VALUES.length).toBeGreaterThanOrEqual(30);
     expect(CONFLICTS.length).toBeGreaterThanOrEqual(18);
@@ -413,8 +413,8 @@ describe('Vector SVG PDF report builder', () => {
 });
 
 describe('Vexillological flag renderer', () => {
-  it('provides explicit accurate flag specs for all 39 modern & historical systems', () => {
-    expect(SYSTEMS.length).toBeGreaterThanOrEqual(39);
+  it('provides explicit accurate flag specs for all 75 modern & historical systems', () => {
+    expect(SYSTEMS.length).toBeGreaterThanOrEqual(75);
     for (const sys of SYSTEMS) {
       expect(hasExplicitFlagSpec(sys.id), `Missing explicit flag spec for ${sys.id}`).toBe(true);
     }

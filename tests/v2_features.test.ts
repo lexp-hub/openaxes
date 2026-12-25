@@ -14,7 +14,7 @@ import { useOpenAxesStore } from '../src/engine/state/store';
 const ANCHORS = theoreticalAnchors as TheoreticalAnchor[];
 
 describe('v2 features — progressive extension, distinction, spectra & readings', () => {
-  it('classifies all 64 theoretical anchors across all 8 populated spectrum families', () => {
+  it('classifies all 130 theoretical anchors across all 8 populated spectrum families', () => {
     const counts = new Map<string, number>();
     for (const fam of SPECTRUM_FAMILIES) counts.set(fam.id, 0);
 
