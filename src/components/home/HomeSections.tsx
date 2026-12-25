@@ -7,6 +7,8 @@ import {
   Share2,
   Users,
 } from 'lucide-react';
+import { SpectrumBadge } from '@/components/icons/SubAxisIcon';
+import type { SpectrumFamilyId } from '@/engine/math/projectionsExtended';
 import { useThemeStore } from '@/engine/state/useTheme';
 import { UI_COPY } from '@/i18n/translations';
 import { useLocaleStore } from '@/i18n/useLocale';
@@ -127,8 +129,17 @@ export function HomeHowItWorksBand() {
   );
 }
 
-const SPECTRUM_TILES = [
+const SPECTRUM_TILES: Array<{
+  id: SpectrumFamilyId;
+  color: string;
+  bg: string;
+  title_en: string;
+  title_it: string;
+  desc_en: string;
+  desc_it: string;
+}> = [
   {
+    id: 'radical_left',
     color: '#9E3B3B',
     bg: '#F5ECEB',
     title_en: 'Radical Left',
@@ -137,6 +148,7 @@ const SPECTRUM_TILES = [
     desc_it: 'Eco-comunismo, democrazia consiliare e pianificazione comune oltre il capitalismo.',
   },
   {
+    id: 'left',
     color: '#236B4E',
     bg: '#EBF3EE',
     title_en: 'Left',
@@ -145,6 +157,7 @@ const SPECTRUM_TILES = [
     desc_it: 'Socialdemocrazia, welfare universale, fiscalità progressiva e tutela del lavoro.',
   },
   {
+    id: 'center',
     color: '#5B736C',
     bg: '#EDF1EF',
     title_en: 'Center',
@@ -153,6 +166,7 @@ const SPECTRUM_TILES = [
     desc_it: 'Equilibrio sociale di mercato, riformismo istituzionale e pluralismo civico.',
   },
   {
+    id: 'right',
     color: '#2F5A8A',
     bg: '#EBF0F5',
     title_en: 'Right',
@@ -161,6 +175,7 @@ const SPECTRUM_TILES = [
     desc_it: 'Mercati aperti, rigore fiscale, liberismo conservatore e proprietà privata.',
   },
   {
+    id: 'conservatism',
     color: '#35416E',
     bg: '#ECEEF4',
     title_en: 'Conservatism',
@@ -169,6 +184,7 @@ const SPECTRUM_TILES = [
     desc_it: 'Continuità tradizionale, ordine civico, coesione nazionale e prudenza istituzionale.',
   },
   {
+    id: 'heterodox',
     color: '#6B508A',
     bg: '#F1EEF5',
     title_en: 'Heterodox Currents',
@@ -177,6 +193,7 @@ const SPECTRUM_TILES = [
     desc_it: 'Distributismo, georgismo, sindacalismo nazionale e tradizioni corporative.',
   },
   {
+    id: 'libertarian',
     color: '#A6762C',
     bg: '#F5F1E8',
     title_en: 'Libertarian',
@@ -185,6 +202,7 @@ const SPECTRUM_TILES = [
     desc_it: 'Minarchismo, libertà civili, scambio volontario e potere pubblico minimo.',
   },
   {
+    id: 'anarchist',
     color: '#4D544F',
     bg: '#EEEFED',
     title_en: 'Anarchist',
@@ -259,17 +277,8 @@ export function HomeSpectrumSection() {
               minWidth: 0,
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <span
-                style={{
-                  width: '10px',
-                  height: '10px',
-                  borderRadius: '3px',
-                  background: tile.color,
-                  flexShrink: 0,
-                }}
-                aria-hidden="true"
-              />
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <SpectrumBadge id={tile.id} color={tile.color} size={26} iconSize={14} />
               <strong style={{ fontSize: '14.5px', color: 'var(--ink-strong)', lineHeight: 1.25 }}>
                 {isIt ? tile.title_it : tile.title_en}
               </strong>

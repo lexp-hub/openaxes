@@ -9,7 +9,7 @@
       {
         "choice_id": "A",
         "label": "Unified national law",
-        "reasoning": "Only a single sovereign state with clear enforcement prevents fragmentation and local tyranny.",
+        "reasoning": "One sovereign state prevents fragmentation and uneven local rights.",
         "vector_impacts": [
           {
             "axis": "Sovereignty",
@@ -42,7 +42,7 @@
       {
         "choice_id": "C",
         "label": "Confederated local assemblies",
-        "reasoning": "Neighborhood and workplace councils should decide locally, with recallable delegates for shared infrastructure.",
+        "reasoning": "Local councils decide directly, with recallable delegates for shared services.",
         "vector_impacts": [
           {
             "axis": "Sovereignty",
@@ -58,7 +58,7 @@
       {
         "choice_id": "D",
         "label": "Voluntary polycentric arbitration",
-        "reasoning": "Overlapping, non-territorial associations and private arbiters should replace monopoly state law.",
+        "reasoning": "Overlapping voluntary associations replace monopoly state law.",
         "vector_impacts": [
           {
             "axis": "Sovereignty",
@@ -117,7 +117,7 @@
       {
         "choice_id": "C",
         "label": "Worker & community cooperatives",
-        "reasoning": "Decentralized cooperatives and commons trusts should steward resources without state ministries.",
+        "reasoning": "Cooperatives and commons trusts manage resources locally.",
         "vector_impacts": [
           {
             "axis": "Economy",
@@ -134,7 +134,7 @@
       {
         "choice_id": "D",
         "label": "Competitive private markets",
-        "reasoning": "Open price signals and private ownership coordinate distributed knowledge far better than any board.",
+        "reasoning": "Private ownership and prices coordinate distributed knowledge best.",
         "vector_impacts": [
           {
             "axis": "Economy",
@@ -160,7 +160,7 @@
       {
         "choice_id": "A",
         "label": "Preserve foundational traditions",
-        "reasoning": "Enduring moral norms and family structures carry tacit wisdom that rapid social experiments erode.",
+        "reasoning": "Enduring norms and family ties preserve practical social stability.",
         "vector_impacts": [
           {
             "axis": "Culture",
@@ -503,7 +503,7 @@
     "node_id": "ECO_AX_008",
     "tier": 1,
     "category": "Economy",
-    "prompt": "What justifies extreme differences in wealth between individuals?",
+    "prompt": "What justifies large differences in wealth between individuals?",
     "epistemic_context": "Asks when big differences in wealth feel earned and fair, and when society should step in.",
     "choices": [
       {
@@ -541,7 +541,7 @@
       {
         "choice_id": "C",
         "label": "Inequality erodes freedom",
-        "reasoning": "Extreme wealth turns into political power; progressive taxation and public ownership keep society free.",
+        "reasoning": "Concentrated wealth buys power; progressive taxes protect freedom.",
         "vector_impacts": [
           {
             "axis": "Economy",
@@ -598,7 +598,7 @@
       {
         "choice_id": "C",
         "label": "End state schooling monopolies",
-        "reasoning": "Families and local communities should choose diverse educational models without a national curriculum.",
+        "reasoning": "Families choose diverse schools without one national curriculum.",
         "vector_impacts": [
           {
             "axis": "Culture",
@@ -655,7 +655,7 @@
       {
         "choice_id": "C",
         "label": "Accelerate and socialize dividends",
-        "reasoning": "Automate as fast as possible and share the output via shorter workweeks and universal dividends.",
+        "reasoning": "Automate fast and share gains via shorter weeks and dividends.",
         "vector_impacts": [
           {
             "axis": "Progress",
@@ -1891,7 +1891,7 @@
       {
         "choice_id": "C",
         "label": "Power-seeking — strong order prevents ruin",
-        "reasoning": "Naive trust invites predatory elites and chaos.",
+        "reasoning": "Without firm rules, factional capture erodes social trust.",
         "vector_impacts": [
           {
             "axis": "Justice",

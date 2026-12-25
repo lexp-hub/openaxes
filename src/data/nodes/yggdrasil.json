@@ -9,7 +9,7 @@
       {
         "choice_id": "A",
         "label": "Unified national law",
-        "reasoning": "Only a single sovereign state with clear enforcement prevents fragmentation and local tyranny.",
+        "reasoning": "One sovereign state prevents fragmentation and uneven local rights.",
         "vector_impacts": [
           {
             "axis": "Sovereignty",
@@ -42,7 +42,7 @@
       {
         "choice_id": "C",
         "label": "Confederated local assemblies",
-        "reasoning": "Neighborhood and workplace councils should decide locally, with recallable delegates for shared infrastructure.",
+        "reasoning": "Local councils decide directly, with recallable delegates for shared services.",
         "vector_impacts": [
           {
             "axis": "Sovereignty",
@@ -58,7 +58,7 @@
       {
         "choice_id": "D",
         "label": "Voluntary polycentric arbitration",
-        "reasoning": "Overlapping, non-territorial associations and private arbiters should replace monopoly state law.",
+        "reasoning": "Overlapping voluntary associations replace monopoly state law.",
         "vector_impacts": [
           {
             "axis": "Sovereignty",
@@ -117,7 +117,7 @@
       {
         "choice_id": "C",
         "label": "Worker & community cooperatives",
-        "reasoning": "Decentralized cooperatives and commons trusts should steward resources without state ministries.",
+        "reasoning": "Cooperatives and commons trusts manage resources locally.",
         "vector_impacts": [
           {
             "axis": "Economy",
@@ -134,7 +134,7 @@
       {
         "choice_id": "D",
         "label": "Competitive private markets",
-        "reasoning": "Open price signals and private ownership coordinate distributed knowledge far better than any board.",
+        "reasoning": "Private ownership and prices coordinate distributed knowledge best.",
         "vector_impacts": [
           {
             "axis": "Economy",
@@ -160,7 +160,7 @@
       {
         "choice_id": "A",
         "label": "Preserve foundational traditions",
-        "reasoning": "Enduring moral norms and family structures carry tacit wisdom that rapid social experiments erode.",
+        "reasoning": "Enduring norms and family ties preserve practical social stability.",
         "vector_impacts": [
           {
             "axis": "Culture",
@@ -503,7 +503,7 @@
     "node_id": "ECO_AX_008",
     "tier": 1,
     "category": "Economy",
-    "prompt": "What justifies extreme differences in wealth between individuals?",
+    "prompt": "What justifies large differences in wealth between individuals?",
     "epistemic_context": "Asks when big differences in wealth feel earned and fair, and when society should step in.",
     "choices": [
       {
@@ -541,7 +541,7 @@
       {
         "choice_id": "C",
         "label": "Inequality erodes freedom",
-        "reasoning": "Extreme wealth turns into political power; progressive taxation and public ownership keep society free.",
+        "reasoning": "Concentrated wealth buys power; progressive taxes protect freedom.",
         "vector_impacts": [
           {
             "axis": "Economy",
@@ -598,7 +598,7 @@
       {
         "choice_id": "C",
         "label": "End state schooling monopolies",
-        "reasoning": "Families and local communities should choose diverse educational models without a national curriculum.",
+        "reasoning": "Families choose diverse schools without one national curriculum.",
         "vector_impacts": [
           {
             "axis": "Culture",
@@ -655,7 +655,7 @@
       {
         "choice_id": "C",
         "label": "Accelerate and socialize dividends",
-        "reasoning": "Automate as fast as possible and share the output via shorter workweeks and universal dividends.",
+        "reasoning": "Automate fast and share gains via shorter weeks and dividends.",
         "vector_impacts": [
           {
             "axis": "Progress",
@@ -969,7 +969,7 @@
       {
         "choice_id": "B",
         "label": "No, public-facing spaces must be inclusive",
-        "reasoning": "Anti-discrimination norms must apply equally wherever public funds or services operate.",
+        "reasoning": "Equal inclusion rules apply wherever public funds operate.",
         "vector_impacts": [
           {
             "axis": "Culture",
@@ -1440,7 +1440,7 @@
     "node_id": "SOV_SORT_025",
     "tier": 2,
     "category": "Sovereignty",
-    "prompt": "Could citizen assemblies chosen by lottery govern fairer than career politicians?",
+    "prompt": "Could citizen assemblies chosen by lottery govern better than elected legislatures?",
     "epistemic_context": "Tests sortition vs. electoral or expert governance.",
     "choices": [
       {
@@ -2090,7 +2090,7 @@
       {
         "choice_id": "A",
         "label": "Keep municipal police under national standards",
-        "reasoning": "Central oversight prevents local abuse and guarantees uniform civil-rights enforcement.",
+        "reasoning": "Central oversight ensures uniform civil-rights enforcement.",
         "vector_impacts": [
           {
             "axis": "Sovereignty",
@@ -2101,7 +2101,7 @@
       {
         "choice_id": "B",
         "label": "Transfer policing budgets to neighborhood assemblies",
-        "reasoning": "Residents directly affected by policing should control its mandate, priorities, and funding.",
+        "reasoning": "Residents directly set policing mandates, priorities, and budgets.",
         "vector_impacts": [
           {
             "axis": "Sovereignty",
@@ -2112,53 +2112,11 @@
       {
         "choice_id": "C",
         "label": "Shared oversight with civilian review boards",
-        "reasoning": "Keep professional policing within national law while giving local boards real budget vetoes.",
+        "reasoning": "Professional police follow national law with local budget vetoes.",
         "vector_impacts": [
           {
             "axis": "Sovereignty",
             "delta": 4
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "node_id": "YGG_ECO_040",
-    "tier": 3,
-    "category": "Economy",
-    "prompt": "Should smart-contract escrow and private arbiters handle cross-border trade?",
-    "epistemic_context": "Looks closely at a tough real-world case in Economy.",
-    "choices": [
-      {
-        "choice_id": "A",
-        "label": "Smart contracts and private arbitration",
-        "reasoning": "Cross-border trade moves faster when parties choose neutral cryptographic escrow and private arbiters.",
-        "vector_impacts": [
-          {
-            "axis": "Economy",
-            "delta": 20
-          }
-        ]
-      },
-      {
-        "choice_id": "B",
-        "label": "Public international trade courts",
-        "reasoning": "Binding public courts prevent powerful firms from rigging private arbitration clauses.",
-        "vector_impacts": [
-          {
-            "axis": "Economy",
-            "delta": -16
-          }
-        ]
-      },
-      {
-        "choice_id": "C",
-        "label": "Open protocol standards with public appeal",
-        "reasoning": "Use automated escrow for routine settlement, with public courts as final safeguard.",
-        "vector_impacts": [
-          {
-            "axis": "Economy",
-            "delta": 6
           }
         ]
       }
@@ -2174,7 +2132,7 @@
       {
         "choice_id": "A",
         "label": "Fund critical and iconoclastic art",
-        "reasoning": "Public culture thrives when artists are free to question national myths and inherited narratives.",
+        "reasoning": "Public culture thrives when artists freely question national myths.",
         "vector_impacts": [
           {
             "axis": "Culture",
@@ -2185,7 +2143,7 @@
       {
         "choice_id": "B",
         "label": "Reserve public grants for shared heritage",
-        "reasoning": "Taxpayer funds should strengthen civic cohesion rather than subsidize deconstruction.",
+        "reasoning": "Public grants should reinforce shared heritage and cohesion.",
         "vector_impacts": [
           {
             "axis": "Culture",
@@ -2216,7 +2174,7 @@
       {
         "choice_id": "A",
         "label": "Require international compute licensing",
-        "reasoning": "Frontier training runs pose global risks that justify verifiable hardware thresholds and licensing.",
+        "reasoning": "Frontier training poses global risks needing verifiable licenses.",
         "vector_impacts": [
           {
             "axis": "Progress",
@@ -2238,7 +2196,7 @@
       {
         "choice_id": "C",
         "label": "Audit outputs, not raw hardware",
-        "reasoning": "Regulate high-risk deployments in medicine or infrastructure without licensing general compute.",
+        "reasoning": "Regulate high-risk uses rather than general-purpose compute.",
         "vector_impacts": [
           {
             "axis": "Progress",
@@ -2258,7 +2216,7 @@
       {
         "choice_id": "A",
         "label": "Organize governance around watersheds",
-        "reasoning": "Ecological realities ignore historic county lines; bioregions align authority with water and land.",
+        "reasoning": "Bioregions align local authority with real water and land limits.",
         "vector_impacts": [
           {
             "axis": "Ecology",
@@ -2269,7 +2227,7 @@
       {
         "choice_id": "B",
         "label": "Preserve historic municipal boundaries",
-        "reasoning": "Established civic communities and legal jurisdictions provide stability and democratic continuity.",
+        "reasoning": "Historic towns protect stability and democratic continuity.",
         "vector_impacts": [
           {
             "axis": "Ecology",
@@ -2280,7 +2238,7 @@
       {
         "choice_id": "C",
         "label": "Add cross-border watershed councils",
-        "reasoning": "Keep existing towns intact while giving bioregional councils binding authority over water and land.",
+        "reasoning": "Keep existing towns; add binding watershed councils for water.",
         "vector_impacts": [
           {
             "axis": "Ecology",
@@ -2300,7 +2258,7 @@
       {
         "choice_id": "A",
         "label": "Credit unpaid care equally in pensions",
-        "reasoning": "Childcare, eldercare, and community mentoring sustain society just as much as waged labor.",
+        "reasoning": "Childcare and eldercare sustain society as much as paid work.",
         "vector_impacts": [
           {
             "axis": "Justice",
@@ -2311,7 +2269,7 @@
       {
         "choice_id": "B",
         "label": "Tie pensions strictly to formal contributions",
-        "reasoning": "Contributory systems remain solvent and fair when benefits match paid employment.",
+        "reasoning": "Pensions stay solvent when tied directly to paid contributions.",
         "vector_impacts": [
           {
             "axis": "Justice",
@@ -2322,7 +2280,7 @@
       {
         "choice_id": "C",
         "label": "Universal basic pension floor + top-ups",
-        "reasoning": "Guarantee a dignified flat pension for all residents regardless of care or wage history.",
+        "reasoning": "Guarantee a flat basic pension for all, plus work top-ups.",
         "vector_impacts": [
           {
             "axis": "Justice",
@@ -2342,7 +2300,7 @@
       {
         "choice_id": "A",
         "label": "Protect cryptographic self-custody",
-        "reasoning": "Individuals need censorship-resistant self-custody as a check against capital controls and seizure.",
+        "reasoning": "Self-custody protects individuals from arbitrary freezes.",
         "vector_impacts": [
           {
             "axis": "Sovereignty",
@@ -2353,7 +2311,7 @@
       {
         "choice_id": "B",
         "label": "Subject digital custody to capital rules",
-        "reasoning": "Unregulated self-custody enables tax evasion and undermines democratic monetary sovereignty.",
+        "reasoning": "Unregulated custody aids tax evasion and weakens monetary policy.",
         "vector_impacts": [
           {
             "axis": "Sovereignty",
@@ -2364,7 +2322,7 @@
       {
         "choice_id": "C",
         "label": "Allow self-custody with transparent thresholds",
-        "reasoning": "Protect personal wallets while applying standard anti-laundering rules to large institutional flows.",
+        "reasoning": "Protect personal wallets; apply standard rules to large flows.",
         "vector_impacts": [
           {
             "axis": "Sovereignty",
@@ -2384,7 +2342,7 @@
       {
         "choice_id": "A",
         "label": "Keep credit neutral across firm types",
-        "reasoning": "Capital should flow to whichever enterprise serves customers best, cooperative or investor-owned.",
+        "reasoning": "Capital should flow to whichever firm serves customers best.",
         "vector_impacts": [
           {
             "axis": "Economy",
@@ -2395,7 +2353,7 @@
       {
         "choice_id": "B",
         "label": "Give cooperatives preferential credit",
-        "reasoning": "Democratic workplaces distribute wealth more fairly and anchor jobs in local communities.",
+        "reasoning": "Democratic firms anchor jobs and share wealth more evenly.",
         "vector_impacts": [
           {
             "axis": "Economy",
@@ -2406,7 +2364,7 @@
       {
         "choice_id": "C",
         "label": "Support employee buyout funds only",
-        "reasoning": "Offer transition credit when workers buy retiring firms, without distorting everyday lending.",
+        "reasoning": "Fund worker buyouts of retiring firms without distorting loans.",
         "vector_impacts": [
           {
             "axis": "Economy",
@@ -2426,7 +2384,7 @@
       {
         "choice_id": "A",
         "label": "Keep civic ceremonies strictly secular",
-        "reasoning": "A pluralist society ensures everyone belongs when public rituals stay neutral and optional.",
+        "reasoning": "Everyone belongs when public rituals stay neutral and optional.",
         "vector_impacts": [
           {
             "axis": "Culture",
@@ -2437,7 +2395,7 @@
       {
         "choice_id": "B",
         "label": "Maintain historic religious-civic traditions",
-        "reasoning": "Shared symbolic ceremonies anchor social cohesion and continuity across generations.",
+        "reasoning": "Shared ceremonies anchor belonging and generational continuity.",
         "vector_impacts": [
           {
             "axis": "Culture",
@@ -2468,7 +2426,7 @@
       {
         "choice_id": "A",
         "label": "Mandate open-access clinical trial data",
-        "reasoning": "Open data from day one prevents hidden negative results and speeds up independent medical cures.",
+        "reasoning": "Day-one open data exposes negative results and speeds cures.",
         "vector_impacts": [
           {
             "axis": "Progress",
@@ -2479,7 +2437,7 @@
       {
         "choice_id": "B",
         "label": "Protect proprietary trial data during trials",
-        "reasoning": "Commercial confidentiality lets biotech firms recoup high R&D risks before competitors copy them.",
+        "reasoning": "Confidentiality helps biotech firms recover costly R&D risks.",
         "vector_impacts": [
           {
             "axis": "Progress",
@@ -2510,7 +2468,7 @@
       {
         "choice_id": "A",
         "label": "Price out industrial livestock",
-        "reasoning": "Full ecological pricing reflects methane, water, and land costs and accelerates dietary transition.",
+        "reasoning": "True pricing reflects methane, water, and land impacts fairly.",
         "vector_impacts": [
           {
             "axis": "Ecology",
@@ -2521,7 +2479,7 @@
       {
         "choice_id": "B",
         "label": "Protect affordable meat and farm output",
-        "reasoning": "Food affordability and agricultural livelihoods should not be squeezed by punitive carbon taxes.",
+        "reasoning": "Keep food affordable and protect rural farm livelihoods.",
         "vector_impacts": [
           {
             "axis": "Ecology",
@@ -2563,7 +2521,7 @@
       {
         "choice_id": "B",
         "label": "Replace petty policing with social outreach",
-        "reasoning": "Criminalizing minor disorder targets poverty; housing and outreach resolve root causes.",
+        "reasoning": "Housing and outreach solve root causes better than citations.",
         "vector_impacts": [
           {
             "axis": "Justice",
@@ -2574,7 +2532,7 @@
       {
         "choice_id": "C",
         "label": "Use unarmed community wardens",
-        "reasoning": "Maintain clean, safe streets through non-punitive municipal mediators rather than police citations.",
+        "reasoning": "Keep streets safe with non-punitive civic mediators.",
         "vector_impacts": [
           {
             "axis": "Justice",
@@ -2649,7 +2607,7 @@
       {
         "choice_id": "D",
         "label": "Individual voluntary employment contracts",
-        "reasoning": "Group cartels restrict mobility, wages, and enterprise speed.",
+        "reasoning": "Collective mandates can restrict mobility, wages, and speed.",
         "vector_impacts": [
           {
             "axis": "Economy",
@@ -2827,7 +2785,7 @@
       {
         "choice_id": "A",
         "label": "Yes — widespread small ownership above scale",
-        "reasoning": "Independent families with tools resist both bosses and bureaucrats.",
+        "reasoning": "Independent family firms resist both corporate and state pressure.",
         "vector_impacts": [
           {
             "axis": "Sovereignty",
@@ -2944,7 +2902,7 @@
       {
         "choice_id": "C",
         "label": "Replace licensing with open consumer reviews",
-        "reasoning": "Guilds easily morph into closed cartels blocking newcomers.",
+        "reasoning": "Closed guilds can restrict entry for newer craftspeople.",
         "vector_impacts": [
           {
             "axis": "Economy",
@@ -4054,7 +4012,7 @@
       {
         "choice_id": "C",
         "label": "Never — courts and local councils stay sovereign",
-        "reasoning": "Every lasting dictatorship starts with a temporary crisis.",
+        "reasoning": "Unchecked crisis powers rarely revert smoothly once granted.",
         "vector_impacts": [
           {
             "axis": "Sovereignty",
@@ -4246,7 +4204,7 @@
     "node_id": "EX_T2_076",
     "tier": 2,
     "category": "Progress",
-    "prompt": "Should society pursue radical life extension and genetic enhancement if safe?",
+    "prompt": "Should society allow major life extension and genetic enhancement if proven safe?",
     "epistemic_context": "Asks whether labor unions should stay completely independent from political parties and the government.",
     "choices": [
       {
@@ -4476,7 +4434,7 @@
       {
         "choice_id": "C",
         "label": "Power-seeking — strong order prevents ruin",
-        "reasoning": "Naive trust invites predatory elites and chaos.",
+        "reasoning": "Without firm rules, factional capture erodes social trust.",
         "vector_impacts": [
           {
             "axis": "Justice",
@@ -4620,7 +4578,7 @@
       {
         "choice_id": "A",
         "label": "Yes — stateless industrial federation",
-        "reasoning": "Producers coordinate supply chains far fairer than bureaucrats.",
+        "reasoning": "Producer federations coordinate supply chains more directly.",
         "vector_impacts": [
           {
             "axis": "Sovereignty",
@@ -5420,7 +5378,7 @@
       {
         "choice_id": "A",
         "label": "Ban extreme waste & expand free public services",
-        "reasoning": "Carbon budgets belong to survival, not vanity.",
+        "reasoning": "Carbon budgets should prioritize basic needs over high-emission luxury.",
         "vector_impacts": [
           {
             "axis": "Ecology",
@@ -5617,7 +5575,7 @@
       {
         "choice_id": "B",
         "label": "Neutral reader vouchers, zero editorial rules",
-        "reasoning": "Fund plural voices while denying bureaucrats veto power.",
+        "reasoning": "Fund plural voices without giving officials editorial control.",
         "vector_impacts": [
           {
             "axis": "Culture",
@@ -6049,68 +6007,6 @@
     ]
   },
   {
-    "node_id": "EX_T3_107",
-    "tier": 3,
-    "category": "Economy",
-    "prompt": "Should natural-resource wealth (oil, lithium, water) sit inside a permanent sovereign wealth fund?",
-    "epistemic_context": "Distinguishes Norwegian-style public stewardship from privatization and local control.",
-    "choices": [
-      {
-        "choice_id": "A",
-        "label": "Yes — permanent fund shared across generations",
-        "reasoning": "Common natural heritage should never enrich a lucky few.",
-        "vector_impacts": [
-          {
-            "axis": "Economy",
-            "delta": -6
-          },
-          {
-            "axis": "Sovereignty",
-            "delta": -4
-          },
-          {
-            "axis": "Ecology",
-            "delta": 4
-          }
-        ]
-      },
-      {
-        "choice_id": "B",
-        "label": "Direct community trusts run by affected regions",
-        "reasoning": "Local residents bear the footprint and decide first.",
-        "vector_impacts": [
-          {
-            "axis": "Sovereignty",
-            "delta": 8
-          },
-          {
-            "axis": "Ecology",
-            "delta": 5
-          },
-          {
-            "axis": "Economy",
-            "delta": -3
-          }
-        ]
-      },
-      {
-        "choice_id": "C",
-        "label": "Private extraction with ordinary royalties",
-        "reasoning": "Private capital unlocks resources faster and leaner.",
-        "vector_impacts": [
-          {
-            "axis": "Economy",
-            "delta": 9
-          },
-          {
-            "axis": "Ecology",
-            "delta": -5
-          }
-        ]
-      }
-    ]
-  },
-  {
     "node_id": "EX_T3_108",
     "tier": 3,
     "category": "Progress",
@@ -6275,346 +6171,6 @@
           {
             "axis": "Justice",
             "delta": -7
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "node_id": "EX_T3_111",
-    "tier": 3,
-    "category": "Economy",
-    "prompt": "Should essential utilities be priced at zero for basic household usage with progressive surcharges above?",
-    "epistemic_context": "Tests Universal Basic Services vs. flat marginal pricing.",
-    "choices": [
-      {
-        "choice_id": "A",
-        "label": "Yes — free lifeline, steep waste surcharges",
-        "reasoning": "Guarantees dignity while discouraging excessive consumption.",
-        "vector_impacts": [
-          {
-            "axis": "Economy",
-            "delta": -7
-          },
-          {
-            "axis": "Ecology",
-            "delta": 6
-          },
-          {
-            "axis": "Justice",
-            "delta": 4
-          }
-        ]
-      },
-      {
-        "choice_id": "B",
-        "label": "Uniform cost pricing + targeted income vouchers",
-        "reasoning": "Keeps real scarcity signals visible to everyone.",
-        "vector_impacts": [
-          {
-            "axis": "Economy",
-            "delta": 2
-          },
-          {
-            "axis": "Ecology",
-            "delta": 2
-          }
-        ]
-      },
-      {
-        "choice_id": "C",
-        "label": "Competitive private tariffs without cross-subsidies",
-        "reasoning": "True pricing prevents wasteful politicized rationing.",
-        "vector_impacts": [
-          {
-            "axis": "Economy",
-            "delta": 9
-          },
-          {
-            "axis": "Ecology",
-            "delta": -3
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "node_id": "EX_T3_112",
-    "tier": 3,
-    "category": "Economy",
-    "prompt": "Should corporate boards include mandatory community & environmental delegates alongside owners?",
-    "epistemic_context": "Weighs giving only owners a board seat against also including neighbors and environmental advocates.",
-    "choices": [
-      {
-        "choice_id": "A",
-        "label": "Yes — binding stakeholder seats on major boards",
-        "reasoning": "Large firms affect entire towns and owe them a vote.",
-        "vector_impacts": [
-          {
-            "axis": "Economy",
-            "delta": -6
-          },
-          {
-            "axis": "Ecology",
-            "delta": 5
-          },
-          {
-            "axis": "Sovereignty",
-            "delta": 2
-          }
-        ]
-      },
-      {
-        "choice_id": "B",
-        "label": "Transparent ESG audits, no board seats",
-        "reasoning": "Hold firms accountable publicly without splitting control.",
-        "vector_impacts": [
-          {
-            "axis": "Economy",
-            "delta": 2
-          },
-          {
-            "axis": "Ecology",
-            "delta": 2
-          }
-        ]
-      },
-      {
-        "choice_id": "C",
-        "label": "No — boards owe fiduciary duty solely to owners",
-        "reasoning": "Competing mandates dilute responsibility and hurt growth.",
-        "vector_impacts": [
-          {
-            "axis": "Economy",
-            "delta": 10
-          },
-          {
-            "axis": "Ecology",
-            "delta": -3
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "node_id": "EX_T3_113",
-    "tier": 3,
-    "category": "Economy",
-    "prompt": "Should cross-border speculative currency trading carry a small transaction tax (Tobin tax)?",
-    "epistemic_context": "Anti-financialization vs. deep liquid capital markets.",
-    "choices": [
-      {
-        "choice_id": "A",
-        "label": "Yes — cool hyper-speculation & fund public goods",
-        "reasoning": "Real trade barely feels 0.1%; flash gamblers feel it most.",
-        "vector_impacts": [
-          {
-            "axis": "Economy",
-            "delta": -6
-          },
-          {
-            "axis": "Justice",
-            "delta": 3
-          }
-        ]
-      },
-      {
-        "choice_id": "B",
-        "label": "Only coordinated globally to avoid capital flight",
-        "reasoning": "Unilateral taxes simply relocate trades offshore.",
-        "vector_impacts": [
-          {
-            "axis": "Economy",
-            "delta": -1
-          },
-          {
-            "axis": "Sovereignty",
-            "delta": -2
-          }
-        ]
-      },
-      {
-        "choice_id": "C",
-        "label": "No — deep liquidity stabilizes global trade",
-        "reasoning": "Taxing exchanges raises hedging costs for real exporters.",
-        "vector_impacts": [
-          {
-            "axis": "Economy",
-            "delta": 9
-          },
-          {
-            "axis": "Progress",
-            "delta": 2
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "node_id": "EX_T3_114",
-    "tier": 3,
-    "category": "Economy",
-    "prompt": "Should citizens be allowed to opt out of public pensions into private or mutual retirement funds?",
-    "epistemic_context": "Tests solidaristic pay-as-you-go vs. mutualist/private capitalization.",
-    "choices": [
-      {
-        "choice_id": "A",
-        "label": "No — universal solidarity protects low earners",
-        "reasoning": "Opt-outs drain shared pools and expose retirees to crashes.",
-        "vector_impacts": [
-          {
-            "axis": "Economy",
-            "delta": -8
-          },
-          {
-            "axis": "Sovereignty",
-            "delta": -4
-          }
-        ]
-      },
-      {
-        "choice_id": "B",
-        "label": "Small public baseline + optional mutual/co-op funds",
-        "reasoning": "Prevents old-age poverty while honoring personal choice.",
-        "vector_impacts": [
-          {
-            "axis": "Economy",
-            "delta": 2
-          },
-          {
-            "axis": "Sovereignty",
-            "delta": 4
-          }
-        ]
-      },
-      {
-        "choice_id": "C",
-        "label": "Full opt-out into personal capital accounts",
-        "reasoning": "Compounding ownership builds real wealth free of politics.",
-        "vector_impacts": [
-          {
-            "axis": "Economy",
-            "delta": 10
-          },
-          {
-            "axis": "Sovereignty",
-            "delta": 6
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "node_id": "EX_T3_115",
-    "tier": 3,
-    "category": "Economy",
-    "prompt": "In an economic crisis, should states rescue major banks or let them fail into worker/depositor buyouts?",
-    "epistemic_context": "Anti-bailout check distinguishing market discipline, mutualism, and dirigisme.",
-    "choices": [
-      {
-        "choice_id": "A",
-        "label": "Never bail out shareholders — protect deposits only",
-        "reasoning": "Bailouts reward reckless risk and privatize future profits.",
-        "vector_impacts": [
-          {
-            "axis": "Economy",
-            "delta": 6
-          },
-          {
-            "axis": "Sovereignty",
-            "delta": 5
-          },
-          {
-            "axis": "Justice",
-            "delta": 4
-          }
-        ]
-      },
-      {
-        "choice_id": "B",
-        "label": "Convert failed banks into public/mutual credit unions",
-        "reasoning": "Turn public rescue equity into permanent common service.",
-        "vector_impacts": [
-          {
-            "axis": "Economy",
-            "delta": -8
-          },
-          {
-            "axis": "Sovereignty",
-            "delta": 2
-          }
-        ]
-      },
-      {
-        "choice_id": "C",
-        "label": "Targeted emergency rescues prevent systemic collapse",
-        "reasoning": "A freezing credit grid harms workers far worse than banks.",
-        "vector_impacts": [
-          {
-            "axis": "Sovereignty",
-            "delta": -5
-          },
-          {
-            "axis": "Economy",
-            "delta": -2
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "node_id": "EX_T3_116",
-    "tier": 3,
-    "category": "Economy",
-    "prompt": "Should open-source cooperative platforms compete to replace winner-take-all gig monopolies?",
-    "epistemic_context": "Platform cooperativism vs. private venture scale.",
-    "choices": [
-      {
-        "choice_id": "A",
-        "label": "Yes — fund interoperable driver/worker co-op apps",
-        "reasoning": "Drivers and buyers keep the surplus instead of distant investors.",
-        "vector_impacts": [
-          {
-            "axis": "Economy",
-            "delta": -7
-          },
-          {
-            "axis": "Sovereignty",
-            "delta": 7
-          },
-          {
-            "axis": "Progress",
-            "delta": 5
-          }
-        ]
-      },
-      {
-        "choice_id": "B",
-        "label": "Mandate open APIs so private rivals compete fairly",
-        "reasoning": "Interoperability breaks lock-in without picking winners.",
-        "vector_impacts": [
-          {
-            "axis": "Economy",
-            "delta": 5
-          },
-          {
-            "axis": "Progress",
-            "delta": 6
-          }
-        ]
-      },
-      {
-        "choice_id": "C",
-        "label": "Leave digital platforms wholly unregulated",
-        "reasoning": "Network efficiency thrives best without state meddling.",
-        "vector_impacts": [
-          {
-            "axis": "Economy",
-            "delta": 10
-          },
-          {
-            "axis": "Progress",
-            "delta": 4
           }
         ]
       }
@@ -7783,6 +7339,482 @@
             "delta": -3
           }
         ]
+      }
+    ]
+  },
+  {
+    "node_id": "YGG_ECL_140",
+    "tier": 3,
+    "category": "Ecology",
+    "prompt": "To cut fossil fuels reliably, should grids expand nuclear baseload or rely purely on renewables?",
+    "epistemic_context": "Separates high-density low-carbon energy from decentralized renewable sufficiency.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Expand modern nuclear alongside renewables",
+        "reasoning": "Firm zero-carbon power cuts emissions without lowering living standards.",
+        "vector_impacts": [
+          {
+            "axis": "Ecology",
+            "delta": 8
+          },
+          {
+            "axis": "Progress",
+            "delta": 18
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "B",
+        "label": "100% decentralized solar, wind & storage",
+        "reasoning": "Avoid long-term waste and central plants with local cooperative grids.",
+        "vector_impacts": [
+          {
+            "axis": "Ecology",
+            "delta": 20
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": 12
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "C",
+        "label": "Cut total energy demand first",
+        "reasoning": "Conservation and shorter workweeks shrink the footprint before new plants.",
+        "vector_impacts": [
+          {
+            "axis": "Ecology",
+            "delta": 22
+          },
+          {
+            "axis": "Progress",
+            "delta": -14
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "D",
+        "label": "Let energy markets pick the cheapest mix",
+        "reasoning": "Price signals balance reliability, cost, and transition speed best.",
+        "vector_impacts": [
+          {
+            "axis": "Ecology",
+            "delta": -14
+          },
+          {
+            "axis": "Economy",
+            "delta": 16
+          }
+        ],
+        "doubt_modifier": 1
+      }
+    ]
+  },
+  {
+    "node_id": "YGG_ECL_141",
+    "tier": 3,
+    "category": "Ecology",
+    "prompt": "During severe regional droughts, how should scarce freshwater rights be allocated?",
+    "epistemic_context": "Weighs ecological river flows, food production, and tradable water property.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Guaranteed river health & public priority",
+        "reasoning": "Ecosystems and households come strictly before industrial extraction.",
+        "vector_impacts": [
+          {
+            "axis": "Ecology",
+            "delta": 22
+          },
+          {
+            "axis": "Economy",
+            "delta": -10
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "B",
+        "label": "Local watershed user assemblies",
+        "reasoning": "Farmers, towns, and stewards negotiate binding drought budgets directly.",
+        "vector_impacts": [
+          {
+            "axis": "Ecology",
+            "delta": 14
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": 16
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "C",
+        "label": "Tradable water rights & scarcity pricing",
+        "reasoning": "Market prices reward conservation and move water to highest-value uses.",
+        "vector_impacts": [
+          {
+            "axis": "Ecology",
+            "delta": -6
+          },
+          {
+            "axis": "Economy",
+            "delta": 18
+          }
+        ],
+        "doubt_modifier": 1
+      }
+    ]
+  },
+  {
+    "node_id": "YGG_ECL_142",
+    "tier": 3,
+    "category": "Ecology",
+    "prompt": "Should governments mandate a strict right-to-repair and 10-year durability standards for electronics?",
+    "epistemic_context": "Balances circular-economy longevity against fast hardware innovation and lower upfront cost.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Mandate modular parts & 10-year durability",
+        "reasoning": "Curbing e-waste and planned obsolescence lowers resource extraction.",
+        "vector_impacts": [
+          {
+            "axis": "Ecology",
+            "delta": 22
+          },
+          {
+            "axis": "Progress",
+            "delta": -8
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "B",
+        "label": "Require repair manuals & spare parts only",
+        "reasoning": "Help independent repair shops while keeping product design flexible.",
+        "vector_impacts": [
+          {
+            "axis": "Ecology",
+            "delta": 10
+          },
+          {
+            "axis": "Economy",
+            "delta": 6
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "C",
+        "label": "No hardware design mandates",
+        "reasoning": "Rules slow miniaturization and raise upfront prices for buyers.",
+        "vector_impacts": [
+          {
+            "axis": "Ecology",
+            "delta": -16
+          },
+          {
+            "axis": "Economy",
+            "delta": 14
+          }
+        ],
+        "doubt_modifier": 1
+      }
+    ]
+  },
+  {
+    "node_id": "YGG_JUS_143",
+    "tier": 3,
+    "category": "Justice",
+    "prompt": "Should police use real-time biometric cameras and predictive algorithms in public squares?",
+    "epistemic_context": "Contrasts proactive crime deterrence with civil privacy and bias safeguards.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Yes, deploy for serious crime prevention",
+        "reasoning": "Faster identification deters violence and protects crowded spaces.",
+        "vector_impacts": [
+          {
+            "axis": "Justice",
+            "delta": -22
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": -14
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "B",
+        "label": "Strict court warrants for targeted cases",
+        "reasoning": "Limit surveillance to grave threats with independent judicial oversight.",
+        "vector_impacts": [
+          {
+            "axis": "Justice",
+            "delta": 4
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": 4
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "C",
+        "label": "Ban mass biometric tracking completely",
+        "reasoning": "Always-on surveillance chills civic freedom and embeds opaque bias.",
+        "vector_impacts": [
+          {
+            "axis": "Justice",
+            "delta": 20
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": 18
+          }
+        ],
+        "doubt_modifier": 1
+      }
+    ]
+  },
+  {
+    "node_id": "YGG_JUS_144",
+    "tier": 3,
+    "category": "Justice",
+    "prompt": "When teenagers commit non-violent offenses, should courts prioritize deterrence or diversion programs?",
+    "epistemic_context": "Tests restorative youth rehabilitation against firm accountability standards.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Community diversion & mentoring first",
+        "reasoning": "Early support and repair reduce repeat offenses far better than records.",
+        "vector_impacts": [
+          {
+            "axis": "Justice",
+            "delta": 22
+          },
+          {
+            "axis": "Culture",
+            "delta": 8
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "B",
+        "label": "Structured restitution + family mediation",
+        "reasoning": "Require tangible accountability while keeping youth out of detention.",
+        "vector_impacts": [
+          {
+            "axis": "Justice",
+            "delta": 12
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "C",
+        "label": "Clear formal sentences to deter escalation",
+        "reasoning": "Consistent consequences protect victims and teach respect for law.",
+        "vector_impacts": [
+          {
+            "axis": "Justice",
+            "delta": -20
+          },
+          {
+            "axis": "Culture",
+            "delta": -8
+          }
+        ],
+        "doubt_modifier": 1
+      }
+    ]
+  },
+  {
+    "node_id": "YGG_JUS_145",
+    "tier": 3,
+    "category": "Justice",
+    "prompt": "Should executives face personal criminal charges for severe pollution or negligence under their watch?",
+    "epistemic_context": "Separates individual accountability for systemic harm from civil corporate penalties.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Yes, personal liability for knowing harm",
+        "reasoning": "Corporate fines alone are often priced in as a cost of doing business.",
+        "vector_impacts": [
+          {
+            "axis": "Justice",
+            "delta": -16
+          },
+          {
+            "axis": "Ecology",
+            "delta": 14
+          },
+          {
+            "axis": "Economy",
+            "delta": -12
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "B",
+        "label": "Large civil fines & victim compensation",
+        "reasoning": "Focus legal remedies on restoring damaged communities and habitats.",
+        "vector_impacts": [
+          {
+            "axis": "Justice",
+            "delta": 10
+          },
+          {
+            "axis": "Economy",
+            "delta": 6
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "C",
+        "label": "Keep liability strictly corporate unless fraud",
+        "reasoning": "Broad personal charges discourage leadership and risk-taking.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": 16
+          },
+          {
+            "axis": "Ecology",
+            "delta": -8
+          }
+        ],
+        "doubt_modifier": 1
+      }
+    ]
+  },
+  {
+    "node_id": "YGG_PRG_146",
+    "tier": 3,
+    "category": "Progress",
+    "prompt": "How should cities handle autonomous vehicles and commercial delivery drones?",
+    "epistemic_context": "Balances rapid logistics automation against urban safety and public street space.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Approve broad rollout once safer than humans",
+        "reasoning": "Automated mobility cuts crash deaths and lowers transport costs.",
+        "vector_impacts": [
+          {
+            "axis": "Progress",
+            "delta": 22
+          },
+          {
+            "axis": "Economy",
+            "delta": 10
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "B",
+        "label": "Limited municipal pilots with strict audits",
+        "reasoning": "Test in narrow zones while protecting transit workers and street life.",
+        "vector_impacts": [
+          {
+            "axis": "Progress",
+            "delta": -6
+          },
+          {
+            "axis": "Sovereignty",
+            "delta": 8
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "C",
+        "label": "Prioritize public rail & restrict private fleets",
+        "reasoning": "Shared transit beats filling streets and skies with automated vehicles.",
+        "vector_impacts": [
+          {
+            "axis": "Progress",
+            "delta": -16
+          },
+          {
+            "axis": "Ecology",
+            "delta": 14
+          }
+        ],
+        "doubt_modifier": 1
+      }
+    ]
+  },
+  {
+    "node_id": "YGG_PRG_147",
+    "tier": 3,
+    "category": "Progress",
+    "prompt": "Should mineral rights in orbit and on asteroids be private property or shared global commons?",
+    "epistemic_context": "Extends sovereignty, property, and acceleration debates to frontier space industry.",
+    "choices": [
+      {
+        "choice_id": "A",
+        "label": "Recognize private claims to spur investment",
+        "reasoning": "Clear property rights unlock off-Earth industry and reduce Earth mining.",
+        "vector_impacts": [
+          {
+            "axis": "Progress",
+            "delta": 22
+          },
+          {
+            "axis": "Economy",
+            "delta": 18
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "B",
+        "label": "International commons with royalty sharing",
+        "reasoning": "Space belongs to humanity; license missions and share resource gains.",
+        "vector_impacts": [
+          {
+            "axis": "Economy",
+            "delta": -14
+          },
+          {
+            "axis": "Ecology",
+            "delta": 8
+          },
+          {
+            "axis": "Progress",
+            "delta": 6
+          }
+        ],
+        "doubt_modifier": 1
+      },
+      {
+        "choice_id": "C",
+        "label": "Pause commercial mining for scientific protection",
+        "reasoning": "Preserve celestial bodies until international environmental norms mature.",
+        "vector_impacts": [
+          {
+            "axis": "Progress",
+            "delta": -20
+          },
+          {
+            "axis": "Ecology",
+            "delta": 14
+          }
+        ],
+        "doubt_modifier": 1
       }
     ]
   }

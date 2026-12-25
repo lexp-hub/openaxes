@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { LayoutGrid, Network } from 'lucide-react';
 import { AtlasWebNode, AtlasWebView } from '@/components/canvas/AtlasWebView';
 import { MiniFlag } from '@/components/canvas/IdentityEmblemBadge';
+import { DomainIcon, PolicyBadge, SubAxisBadge } from '@/components/icons/SubAxisIcon';
 import { Shell } from '@/components/layout/Shell';
 import theoreticalAnchors from '@/data/anchors/theoretical_anchors.json';
 import systemsData from '@/data/countries/systems.json';
@@ -540,12 +541,18 @@ export default function AtlasPage() {
               </h2>
               <div className="oa-grid-3">
                 {SUB_AXES.map((sa) => (
-                  <div key={sa.id} className="oa-card" style={{ borderTop: `3px solid ${sa.color}` }}>
-                    <span className="oa-mono" style={{ fontSize: '0.68rem', color: 'var(--quiet)' }}>
-                      {sa.domain.toUpperCase()}
-                    </span>
-                    <div style={{ fontWeight: 700, margin: '2px 0' }}>
-                      {isIt ? sa.name_it : sa.name_en}
+                  <div key={sa.id} className="oa-card oa-card-hover" style={{ borderTop: `3px solid ${sa.color}`, display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                      <SubAxisBadge id={sa.id} color={sa.color} size={28} iconSize={15} />
+                      <div style={{ minWidth: 0 }}>
+                        <span className="oa-mono" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '0.66rem', color: 'var(--quiet)' }}>
+                          <DomainIcon domain={sa.domain} size={11} color="var(--quiet)" />
+                          {sa.domain.replace('_', ' ').toUpperCase()}
+                        </span>
+                        <div style={{ fontWeight: 700, fontSize: '0.96rem', lineHeight: 1.2, color: 'var(--ink-strong)' }}>
+                          {isIt ? sa.name_it : sa.name_en}
+                        </div>
+                      </div>
                     </div>
                     <div className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--quiet)' }}>
                       {isIt ? `${sa.neg_pole_it} ↔ ${sa.pos_pole_it}` : `${sa.neg_pole_en} ↔ ${sa.pos_pole_en}`}
@@ -561,10 +568,13 @@ export default function AtlasPage() {
               </h2>
               <div className="oa-grid-2">
                 {POLICY_ISSUES.map((pi) => (
-                  <div key={pi.id} className="oa-card" style={{ borderLeft: `4px solid ${pi.color}` }}>
-                    <strong>{isIt ? pi.topic_it : pi.topic_en}</strong>
-                    <div className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--quiet)', marginTop: '4px' }}>
-                      {isIt ? `${pi.neg_stance_it} ↔ ${pi.pos_stance_it}` : `${pi.neg_stance_en} ↔ ${pi.pos_stance_en}`}
+                  <div key={pi.id} className="oa-card oa-card-hover" style={{ borderLeft: `4px solid ${pi.color}`, display: 'flex', alignItems: 'center', gap: '12px' }}>
+                    <PolicyBadge id={pi.id} color={pi.color} size={30} iconSize={16} />
+                    <div style={{ minWidth: 0 }}>
+                      <strong style={{ display: 'block', color: 'var(--ink-strong)' }}>{isIt ? pi.topic_it : pi.topic_en}</strong>
+                      <div className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--quiet)', marginTop: '3px' }}>
+                        {isIt ? `${pi.neg_stance_it} ↔ ${pi.pos_stance_it}` : `${pi.neg_stance_en} ↔ ${pi.pos_stance_en}`}
+                      </div>
                     </div>
                   </div>
                 ))}

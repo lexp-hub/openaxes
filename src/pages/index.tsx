@@ -11,7 +11,9 @@ import {
   HomeSpectrumSection,
 } from '@/components/home/HomeSections';
 import { AXIS_COLORS, AxisIcon } from '@/components/icons/AxisIcon';
+import { DomainIcon, SubAxisBadge } from '@/components/icons/SubAxisIcon';
 import { Shell } from '@/components/layout/Shell';
+import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import theoreticalAnchors from '@/data/anchors/theoretical_anchors.json';
 import coreAxes from '@/data/axes/core_axes.json';
 import subAxesData from '@/data/values/sub_axes.json';
@@ -106,7 +108,7 @@ export default function HomePage() {
       <section className="oa-hero-grid" style={{ paddingBottom: 'clamp(44px, 6vw, 72px)' }}>
         <div>
           <h1
-            className="oa-serif"
+            className="oa-serif oa-hero-stagger"
             style={{
               margin: '0 0 14px',
               fontSize: 'clamp(36px, 4.6vw, 54px)',
@@ -118,7 +120,7 @@ export default function HomePage() {
           </h1>
 
           <p
-            className="oa-muted"
+            className="oa-muted oa-hero-stagger oa-d1"
             style={{
               fontSize: '16px',
               margin: '0 0 22px',
@@ -151,7 +153,7 @@ export default function HomePage() {
           )}
 
           {/* 3 Stacked Pure White Mode Launch Cards */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '16px' }}>
+          <div className="oa-hero-stagger oa-d2" style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '16px' }}>
             {MODES.map((modeKey) => {
               const cfg = MODE_CONFIGS[modeKey];
               const recommended = modeKey === 'irminsul';
@@ -278,7 +280,7 @@ export default function HomePage() {
 
         {/* Right Showcase Stage with 3-Profile Interactive Switcher */}
         <div
-          className="oa-card"
+          className="oa-card oa-hero-stagger oa-d3"
           style={{
             background: 'var(--card-bg)',
             border: '1px solid var(--card-border)',
@@ -348,12 +350,17 @@ export default function HomePage() {
       </section>
 
       {/* Band 2 — What Your Result Includes (Borderless 3×2 Editorial Grid) */}
-      <HomePortraitSection />
+      <ScrollReveal>
+        <HomePortraitSection />
+      </ScrollReveal>
 
       {/* Band 3 — Full-Bleed Dark Forest 3-Step "How It Works" Band */}
-      <HomeHowItWorksBand />
+      <ScrollReveal>
+        <HomeHowItWorksBand />
+      </ScrollReveal>
 
       {/* Band 5 — What Does Each Axis Mean? (6 Core Axes 3×2 + 12 Sub-Axes 4×3 Pure White Grids) */}
+      <ScrollReveal>
       <section id="axes" className="oa-home-sec" style={{ padding: '56px 0 60px' }}>
         <div
           style={{
@@ -442,22 +449,28 @@ export default function HomePage() {
           {SUB_AXES.map((sa, idx) => (
             <div
               key={sa.id}
-              className="oa-card"
+              className="oa-card oa-card-hover"
               style={{
                 padding: '15px 16px',
                 borderRadius: '14px',
                 display: 'flex',
                 flexDirection: 'column',
-                gap: '6px',
+                gap: '8px',
                 minWidth: 0,
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
-                <span className="oa-mono" style={{ fontSize: '11px', fontWeight: 700, color: 'var(--quiet)' }}>
-                  {String(idx + 1).padStart(2, '0')}
-                </span>
+                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                  <SubAxisBadge id={sa.id} color={sa.color} size={26} iconSize={14} />
+                  <span className="oa-mono" style={{ fontSize: '11px', fontWeight: 700, color: 'var(--quiet)' }}>
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                </div>
                 <span
                   style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '4px',
                     fontSize: '10px',
                     fontWeight: 600,
                     color: 'var(--quiet)',
@@ -465,24 +478,13 @@ export default function HomePage() {
                     letterSpacing: '0.04em',
                   }}
                 >
+                  <DomainIcon domain={sa.domain} size={11} color="var(--quiet)" />
                   {isIt ? DOMAIN_LABELS[sa.domain].it : DOMAIN_LABELS[sa.domain].en}
                 </span>
               </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '7px' }}>
-                <span
-                  style={{
-                    width: '8px',
-                    height: '8px',
-                    borderRadius: '999px',
-                    background: sa.color,
-                    flexShrink: 0,
-                  }}
-                  aria-hidden="true"
-                />
-                <strong style={{ fontSize: '14px', color: 'var(--ink-strong)', lineHeight: 1.25 }}>
-                  {isIt ? sa.name_it : sa.name_en}
-                </strong>
-              </div>
+              <strong style={{ fontSize: '14.5px', color: 'var(--ink-strong)', lineHeight: 1.25 }}>
+                {isIt ? sa.name_it : sa.name_en}
+              </strong>
               <span style={{ fontSize: '12px', color: 'var(--quiet)', lineHeight: 1.4 }}>
                 {isIt ? sa.neg_pole_it : sa.neg_pole_en} ↔ {isIt ? sa.pos_pole_it : sa.pos_pole_en}
               </span>
@@ -490,19 +492,27 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+      </ScrollReveal>
 
       {/* Band 6A — Political Spectrum (8 Muted Botanical Tiles) */}
-      <HomeSpectrumSection />
+      <ScrollReveal>
+        <HomeSpectrumSection />
+      </ScrollReveal>
 
       {/* Band 6B — Verified Scientific Accuracy Benchmark Chart */}
-      <HomeAccuracySection />
+      <ScrollReveal>
+        <HomeAccuracySection />
+      </ScrollReveal>
 
       {/* Band 6C — Interactive Archive Card-Stack Showcase Carousel */}
-      <section className="oa-home-sec" style={{ padding: '56px 0 60px', borderTop: '1px solid var(--hair)' }}>
-        <CardStackShowcase />
-      </section>
+      <ScrollReveal>
+        <section className="oa-home-sec" style={{ padding: '56px 0 60px', borderTop: '1px solid var(--hair)' }}>
+          <CardStackShowcase />
+        </section>
+      </ScrollReveal>
 
       {/* Band 7 — FAQ (2-Column Editorial Split) */}
+      <ScrollReveal>
       <section className="oa-home-sec" style={{ padding: '56px 0 68px', borderTop: '1px solid var(--hair)' }}>
         <div className="oa-faq-grid">
           <div>
@@ -539,6 +549,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      </ScrollReveal>
 
       {/* Band 8 — Full-Bleed Dark Forest Depth Selector (flush against dark footer) */}
       <section className="oa-band-full-dark">

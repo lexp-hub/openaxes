@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { ArrowRight, FileDown, FolderArchive, RotateCcw, SlidersHorizontal } from 'lucide-react';
+import { SpectrumIcon } from '@/components/icons/SubAxisIcon';
 import { CompassProjection } from '@/components/canvas/CompassProjection';
 import { DistinctionPanel } from '@/components/canvas/DistinctionPanel';
 import { ExploreAffinities } from '@/components/canvas/ExploreAffinities';
@@ -397,6 +398,7 @@ export default function ResultsPage() {
                   fontWeight: 700,
                 }}
               >
+                <SpectrumIcon id={topFamily.id} size={13} color="#FFFFFF" />
                 {locale === 'it' ? topFamily.title_it : topFamily.title_en}
               </span>
               <span style={{ fontSize: '0.8rem', color: '#B0BCB3' }}>

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { DomainIcon, PolicyBadge, SubAxisBadge } from '@/components/icons/SubAxisIcon';
 import { useThemeStore } from '@/engine/state/useTheme';
 import theoreticalAnchors from '@/data/anchors/theoretical_anchors.json';
 import systemsData from '@/data/countries/systems.json';
@@ -469,8 +470,11 @@ export function FullDossierPanel({
               : isIt ? is.def.neg_stance_it : is.def.neg_stance_en;
             return (
               <div key={is.def.id} style={{ padding: '0.85rem 1rem', borderRadius: '12px', background: 'var(--card-soft)', border: '1px solid var(--card-border)' }}>
-                <div className="oa-mono" style={{ fontSize: '0.68rem', color: 'var(--quiet)' }}>
-                  {isIt ? is.def.topic_it : is.def.topic_en}
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
+                  <PolicyBadge id={is.def.id} color={is.def.color} size={24} iconSize={13} />
+                  <span className="oa-mono" style={{ fontSize: '0.68rem', color: 'var(--quiet)', lineHeight: 1.2 }}>
+                    {isIt ? is.def.topic_it : is.def.topic_en}
+                  </span>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', margin: '3px 0 6px' }}>
                   <strong style={{ fontSize: '0.94rem', color: 'var(--ink-strong)' }}>{stance}</strong>
@@ -550,13 +554,17 @@ export function FullDossierPanel({
             const items = subAxes.filter((s) => s.def.domain === domain);
             return (
               <div key={domain} style={{ padding: '1rem', borderRadius: '16px', background: 'var(--card-soft)', border: '1px solid var(--card-border)', display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                <div className="oa-mono" style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--quiet)' }}>
+                <div className="oa-mono" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.72rem', fontWeight: 700, color: 'var(--quiet)' }}>
+                  <DomainIcon domain={domain} size={13} color="var(--accent-em)" />
                   {isIt ? DOMAIN_META[domain].it.toUpperCase() : DOMAIN_META[domain].en.toUpperCase()}
                 </div>
                 {items.map((sa) => (
                   <div key={sa.def.id}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.84rem', marginBottom: '4px' }}>
-                      <span style={{ fontWeight: 600, color: 'var(--ink-strong)' }}>{isIt ? sa.def.name_it : sa.def.name_en}</span>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.84rem', marginBottom: '6px', gap: '8px' }}>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontWeight: 600, color: 'var(--ink-strong)', minWidth: 0 }}>
+                        <SubAxisBadge id={sa.def.id} color={sa.def.color} size={22} iconSize={12} />
+                        <span>{isIt ? sa.def.name_it : sa.def.name_en}</span>
+                      </span>
                       <span className="oa-mono" style={{ fontSize: '0.76rem', color: 'var(--quiet)' }}>
                         {sa.score >= 0 ? '+' : ''}{sa.score.toFixed(0)}
                       </span>

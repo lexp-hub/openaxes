@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import { Download } from 'lucide-react';
+import { SpectrumBadge } from '@/components/icons/SubAxisIcon';
 import theoreticalAnchors from '@/data/anchors/theoretical_anchors.json';
 import type { TheoreticalAnchor } from '@/engine/dag/types';
 import { computeSpectrumBreakdown } from '@/engine/math/projectionsExtended';
@@ -209,16 +210,8 @@ export function SpectraRoseChart({ positions, doubt }: SpectraRoseChartProps) {
           {breakdown.map((row) => (
             <div key={row.family.id} style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '8px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '7px', minWidth: 0 }}>
-                  <span
-                    style={{
-                      width: '9px',
-                      height: '9px',
-                      borderRadius: '2px',
-                      background: row.family.color,
-                      flexShrink: 0,
-                    }}
-                  />
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
+                  <SpectrumBadge id={row.family.id} color={row.family.color} size={22} iconSize={12} />
                   <strong style={{ fontSize: '0.86rem', color: 'var(--ink-strong)' }}>
                     {isIt ? row.family.title_it : row.family.title_en}
                   </strong>
