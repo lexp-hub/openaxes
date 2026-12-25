@@ -4,6 +4,7 @@ import { MODE_CONFIGS } from '@/engine/dag/traversal';
 import { AxisName, CORE_AXES_ORDER, TestMode } from '@/engine/dag/types';
 import { AXIS_IT, UI_COPY } from '@/i18n/translations';
 import { useLocaleStore } from '@/i18n/useLocale';
+import { useThemeStore } from '@/engine/state/useTheme';
 
 interface BranchIndicatorProps {
   mode: TestMode;
@@ -31,6 +32,7 @@ export function BranchIndicator({
   doubt,
 }: BranchIndicatorProps) {
   const locale = useLocaleStore((s) => s.locale);
+  const isDark = useThemeStore((s) => s.theme) === 'dark';
   const isIt = locale === 'it';
   const t = UI_COPY[locale].evaluate;
   const config = MODE_CONFIGS[mode];
@@ -55,7 +57,7 @@ export function BranchIndicator({
       : null;
 
   return (
-    <div className="oa-card" style={{ padding: '0.95rem 1.2rem', background: 'rgba(255,255,255,0.66)' }}>
+    <div className="oa-card" style={{ padding: '0.95rem 1.2rem', background: 'var(--card-bg)' }}>
       <div
         style={{
           display: 'flex',
@@ -67,7 +69,7 @@ export function BranchIndicator({
         }}
       >
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', alignItems: 'center' }}>
-          <span className="oa-pill" style={{ color: '#1D4B3B', fontWeight: 700, background: 'var(--card-bg)' }}>
+          <span className="oa-pill" style={{ color: 'var(--accent-em)', fontWeight: 700, background: 'var(--card-soft)' }}>
             {config.label}
           </span>
           <span className="oa-pill oa-hide-mobile">{stageLabel}</span>
@@ -75,9 +77,9 @@ export function BranchIndicator({
             <span
               className="oa-pill"
               style={{
-                background: '#FEF3C7',
-                borderColor: '#F59E0B',
-                color: '#92400E',
+                background: isDark ? 'rgba(245, 158, 11, 0.16)' : '#FEF3C7',
+                borderColor: isDark ? 'rgba(245, 158, 11, 0.45)' : '#F59E0B',
+                color: isDark ? '#FCD34D' : '#92400E',
                 fontWeight: 700,
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -92,9 +94,9 @@ export function BranchIndicator({
             <span
               className="oa-pill"
               style={{
-                background: '#FEF3C7',
-                borderColor: '#FBBF24',
-                color: '#92400E',
+                background: isDark ? 'rgba(245, 158, 11, 0.16)' : '#FEF3C7',
+                borderColor: isDark ? 'rgba(245, 158, 11, 0.45)' : '#FBBF24',
+                color: isDark ? '#FCD34D' : '#92400E',
                 fontWeight: 600,
               }}
             >
@@ -117,7 +119,7 @@ export function BranchIndicator({
           {milestone && (
             <span
               className="oa-pill oa-hide-mobile"
-              style={{ background: '#ECFDF5', borderColor: '#A7F3D0', color: '#065F46', fontWeight: 700 }}
+              style={{ background: 'var(--brand-soft)', borderColor: 'var(--accent-em)', color: 'var(--accent-em)', fontWeight: 700 }}
             >
               {milestone}
             </span>
@@ -139,7 +141,7 @@ export function BranchIndicator({
               display: 'inline-flex',
               alignItems: 'center',
               gap: '4px',
-              color: '#065F46',
+              color: 'var(--accent-em)',
               fontWeight: 600,
               fontSize: '0.72rem',
             }}

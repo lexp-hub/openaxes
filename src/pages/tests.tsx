@@ -25,6 +25,7 @@ import type {
   CatalogTestDef,
 } from '@/engine/catalog/types';
 import { useOpenAxesStore } from '@/engine/state/store';
+import { useThemeStore } from '@/engine/state/useTheme';
 import { useLocaleStore } from '@/i18n/useLocale';
 
 const STANDALONE_TESTS = catalogData as CatalogTestDef[];
@@ -160,6 +161,7 @@ function TestBadgeIcon({ icon }: { icon: string }) {
 export default function TestsArchivePage() {
   const router = useRouter();
   const locale = useLocaleStore((s) => s.locale);
+  const isDark = useThemeStore((s) => s.theme) === 'dark';
   const isIt = locale === 'it';
   const startSession = useOpenAxesStore((s) => s.startSession);
 
@@ -256,9 +258,9 @@ export default function TestsArchivePage() {
               maxWidth: '520px',
               padding: '11px 16px',
               borderRadius: '999px',
-              border: '2px solid #FFFFFF',
-              background: 'var(--card-bg)',
-              color: 'var(--ink-strong)',
+              border: isDark ? '1px solid rgba(167, 243, 208, 0.3)' : '1px solid rgba(255, 255, 255, 0.45)',
+              background: isDark ? 'rgba(255, 255, 255, 0.08)' : '#FFFFFF',
+              color: isDark ? '#F3F7F4' : '#17221D',
               fontSize: '14px',
               outline: 'none',
             }}
@@ -382,21 +384,35 @@ export default function TestsArchivePage() {
                     <div
                       className="oa-mono"
                       style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '6px',
                         fontSize: '10px',
                         fontWeight: 600,
-                        color: entry.accent,
+                        color: 'var(--quiet)',
                         letterSpacing: '0.05em',
                         textTransform: 'uppercase',
                         lineHeight: 1.2,
                         marginBottom: '2px',
                       }}
                     >
+                      <span
+                        aria-hidden="true"
+                        style={{
+                          width: '7px',
+                          height: '7px',
+                          borderRadius: '999px',
+                          background: entry.accent,
+                          display: 'inline-block',
+                          flexShrink: 0,
+                        }}
+                      />
                       {subcatLabel(entry.subcategory)}
                     </div>
                     <h2 style={{ margin: 0, fontFamily: 'var(--sans)', fontWeight: 600, fontSize: '1.12rem', lineHeight: 1.22, letterSpacing: '-0.02em', color: 'var(--ink-strong)' }}>
                       {isIt ? entry.title_it : entry.title_en}
                     </h2>
-                    <div style={{ fontSize: '0.84rem', color: '#5A615B', fontWeight: 400, marginTop: '3px', lineHeight: 1.35 }}>
+                    <div style={{ fontSize: '0.84rem', color: 'var(--quiet)', fontWeight: 400, marginTop: '3px', lineHeight: 1.35 }}>
                       {isIt ? entry.subtitle_it : entry.subtitle_en}
                     </div>
                   </div>
@@ -428,9 +444,9 @@ export default function TestsArchivePage() {
                             style={{
                               padding: '9px 6px',
                               borderRadius: '10px',
-                              border: isSel ? `1.5px solid ${entry.accent}` : '1px solid #D4DAD1',
-                              background: isSel ? entry.accent : '#F6F7F5',
-                              color: isSel ? '#FFFFFF' : '#1F2937',
+                              border: isSel ? `1.5px solid ${entry.accent}` : '1px solid var(--card-border)',
+                              background: isSel ? entry.accent : 'var(--card-soft)',
+                              color: isSel ? '#FFFFFF' : 'var(--ink-strong)',
                               fontSize: '12px',
                               fontWeight: 600,
                               cursor: 'pointer',

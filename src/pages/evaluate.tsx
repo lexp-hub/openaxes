@@ -116,7 +116,7 @@ export default function EvaluatePage() {
               {isIt ? 'Rimanda in fondo le domande difficili' : 'Send tricky cards to the back'}
             </span>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
-              <HelpCircle size={14} color="#1D4B3B" aria-hidden="true" />
+              <HelpCircle size={14} color="var(--accent-em)" aria-hidden="true" />
               {isIt ? 'Tocca i termini sottolineati per la spiegazione' : 'Tap underlined terms for plain definitions'}
             </span>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>

@@ -45,7 +45,7 @@ export function GlossaryText({ text, locale, onSelectTerm }: GlossaryTextProps) 
           fontWeight: 'inherit',
           lineHeight: 'inherit',
           textAlign: 'inherit',
-          borderBottom: '1.5px dotted #1D4B3B',
+          borderBottom: '1.5px dotted var(--accent-em)',
           cursor: 'help',
         }}
       >
@@ -79,21 +79,21 @@ export function GlossaryTooltip({
       style={{
         padding: '0.75rem 0.95rem',
         borderRadius: '10px',
-        background: '#ECFDF5',
-        border: '1px solid #A7F3D0',
+        background: 'var(--brand-soft)',
+        border: '1px solid var(--accent-em)',
         display: 'flex',
         alignItems: 'flex-start',
         justifyContent: 'space-between',
         gap: '10px',
         fontSize: '0.86rem',
-        color: '#064E3B',
+        color: 'var(--ink-strong)',
         animation: 'oa-fade-in 0.16s ease both',
       }}
     >
       <div style={{ display: 'flex', gap: '8px', alignItems: 'flex-start', lineHeight: 1.45 }}>
-        <HelpCircle size={16} style={{ flexShrink: 0, marginTop: '2px', color: '#1D4B3B' }} aria-hidden="true" />
+        <HelpCircle size={16} style={{ flexShrink: 0, marginTop: '2px', color: 'var(--accent-em)' }} aria-hidden="true" />
         <div>
-          <strong style={{ display: 'inline', marginRight: '6px', color: '#1D4B3B' }}>
+          <strong style={{ display: 'inline', marginRight: '6px', color: 'var(--accent-em)' }}>
             {isIt ? entry.term_it : entry.term_en}:
           </strong>
           <span>{isIt ? entry.plain_it : entry.plain_en}</span>
@@ -106,7 +106,7 @@ export function GlossaryTooltip({
         style={{
           border: 'none',
           background: 'transparent',
-          color: '#065F46',
+          color: 'var(--accent-em)',
           padding: '2px',
           display: 'inline-flex',
           flexShrink: 0,

@@ -198,9 +198,9 @@ export function ExploreAffinities({
                 style={{
                   padding: '6px 14px',
                   fontSize: '13px',
-                  background: active ? '#1D4B3B' : '#F4F6F3',
-                  color: active ? '#FFFFFF' : '#17221D',
-                  borderColor: active ? '#1D4B3B' : 'rgba(23, 34, 29, 0.14)',
+                  background: active ? '#1D4B3B' : 'var(--card-soft)',
+                  color: active ? '#FFFFFF' : 'var(--ink-strong)',
+                  borderColor: active ? '#1D4B3B' : 'var(--card-border)',
                 }}
               >
                 {item.label}
@@ -220,7 +220,7 @@ export function ExploreAffinities({
                 padding: '0.85rem',
                 borderRadius: '14px',
                 background: 'var(--card-soft)',
-                border: idx === 0 ? '1.5px solid #1D4B3B' : '1px solid rgba(23, 34, 29, 0.1)',
+                border: idx === 0 ? '1.5px solid var(--accent-em)' : '1px solid var(--card-border)',
                 display: 'flex',
                 gap: '0.9rem',
                 alignItems: 'center',
@@ -271,7 +271,7 @@ export function ExploreAffinities({
                 padding: '0.95rem 1.05rem',
                 borderRadius: '14px',
                 background: 'var(--card-soft)',
-                border: idx === 0 ? '1.5px solid #1D4B3B' : '1px solid rgba(23, 34, 29, 0.1)',
+                border: idx === 0 ? '1.5px solid var(--accent-em)' : '1px solid var(--card-border)',
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
@@ -339,7 +339,7 @@ export function ExploreAffinities({
                   padding: '0.95rem 1.05rem',
                   borderRadius: '14px',
                   background: 'var(--card-soft)',
-                  border: idx === 0 ? '1.5px solid #1D4B3B' : '1px solid rgba(23, 34, 29, 0.1)',
+                  border: idx === 0 ? '1.5px solid var(--accent-em)' : '1px solid var(--card-border)',
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>

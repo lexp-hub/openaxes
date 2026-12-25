@@ -7,6 +7,7 @@ import type { QuestionNode } from '@/engine/dag/types';
 import nodesItRaw from '@/i18n/nodes_it.json';
 import { AXIS_IT, UI_COPY } from '@/i18n/translations';
 import { useLocaleStore } from '@/i18n/useLocale';
+import { useThemeStore } from '@/engine/state/useTheme';
 
 interface QuestionCardProps {
   node: QuestionNode;
@@ -54,6 +55,7 @@ export function QuestionCard({
   }, []);
 
   const locale = useLocaleStore((s) => s.locale);
+  const isDark = useThemeStore((s) => s.theme) === 'dark';
   const isIt = locale === 'it';
   const t = UI_COPY[locale].evaluate;
 
@@ -201,7 +203,12 @@ export function QuestionCard({
             {isDeferredReview && (
               <span
                 className="oa-pill"
-                style={{ background: '#FEF3C7', borderColor: '#F59E0B', color: '#92400E', fontWeight: 700 }}
+                style={{
+                  background: isDark ? 'rgba(245, 158, 11, 0.16)' : '#FEF3C7',
+                  borderColor: isDark ? 'rgba(245, 158, 11, 0.45)' : '#F59E0B',
+                  color: isDark ? '#FCD34D' : '#92400E',
+                  fontWeight: 700,
+                }}
               >
                 {isIt ? 'Rimandata' : 'Deferred'}
               </span>
@@ -227,9 +234,9 @@ export function QuestionCard({
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '4px',
-                background: instantAdvance ? '#ECFDF5' : 'transparent',
-                borderColor: instantAdvance ? '#6EE7B7' : 'var(--hair-strong)',
-                color: instantAdvance ? '#065F46' : 'var(--ink)',
+                background: instantAdvance ? 'var(--brand-soft)' : 'transparent',
+                borderColor: instantAdvance ? 'var(--accent-em)' : 'var(--card-border)',
+                color: instantAdvance ? 'var(--accent-em)' : 'var(--ink)',
               }}
               onClick={() => setInstantAdvance((v) => !v)}
               title={
@@ -358,8 +365,8 @@ export function QuestionCard({
                 style={{
                   textAlign: 'left',
                   borderRadius: '12px',
-                  border: isSelected ? `2px solid ${axisColor}` : '1px solid #D4DAD1',
-                  background: isSelected ? '#F2F5F0' : '#FFFFFF',
+                  border: isSelected ? `2px solid ${axisColor}` : '1px solid var(--card-border)',
+                  background: isSelected ? 'var(--brand-soft)' : 'var(--card-soft)',
                   transition: 'border-color 0.14s ease, background-color 0.14s ease, transform 0.1s ease',
                   display: 'flex',
                   alignItems: 'flex-start',
@@ -372,8 +379,8 @@ export function QuestionCard({
                     width: '24px',
                     height: '24px',
                     borderRadius: '7px',
-                    background: isSelected ? axisColor : '#EEF1EC',
-                    color: isSelected ? '#FFFFFF' : '#4B5563',
+                    background: isSelected ? axisColor : 'var(--card-bg)',
+                    color: isSelected ? '#FFFFFF' : 'var(--quiet)',
                     fontSize: '0.75rem',
                     fontWeight: 700,
                     display: 'inline-flex',
@@ -399,7 +406,7 @@ export function QuestionCard({
                       <GlossaryText text={labelText} locale={locale} onSelectTerm={setActiveTerm} />
                     </strong>
                     {choice.next_node_id && (
-                      <span className="oa-mono" style={{ fontSize: '0.7rem', color: '#9A3412', whiteSpace: 'nowrap' }}>
+                      <span className="oa-mono" style={{ fontSize: '0.7rem', color: 'var(--accent-crimson)', whiteSpace: 'nowrap' }}>
                         {t.branchesDeeper}
                       </span>
                     )}
@@ -453,9 +460,9 @@ export function QuestionCard({
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '6px',
-                  background: '#FFFBEB',
-                  borderColor: '#F59E0B',
-                  color: '#92400E',
+                  background: isDark ? 'rgba(245, 158, 11, 0.16)' : '#FFFBEB',
+                  borderColor: isDark ? 'rgba(245, 158, 11, 0.45)' : '#F59E0B',
+                  color: isDark ? '#FCD34D' : '#92400E',
                   fontWeight: 600,
                 }}
                 onClick={handleDefer}

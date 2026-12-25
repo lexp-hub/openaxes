@@ -56,9 +56,9 @@ export default function LegalPage() {
         <section
           id="privacy"
           className="oa-card"
-          style={{ background: 'rgba(255, 255, 255, 0.78)', border: '1px solid var(--hair-strong)', scrollMarginTop: '92px' }}
+          style={{ background: 'var(--card-bg)', border: '1px solid var(--card-border)', scrollMarginTop: '92px' }}
         >
-          <span className="oa-mono" style={{ fontSize: '0.72rem', color: '#1D4B3B', fontWeight: 700 }}>
+          <span className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--accent-em)', fontWeight: 700 }}>
             01 · {isIt ? 'PRIVACY & GARANZIA ZERO DATI' : 'PRIVACY & ZERO-DATA GUARANTEE'}
           </span>
           <h2 className="oa-serif" style={{ margin: '4px 0 10px', fontSize: '24px' }}>
@@ -87,9 +87,9 @@ export default function LegalPage() {
         <section
           id="storage"
           className="oa-card"
-          style={{ background: 'rgba(255, 255, 255, 0.78)', border: '1px solid var(--hair-strong)', scrollMarginTop: '92px' }}
+          style={{ background: 'var(--card-bg)', border: '1px solid var(--card-border)', scrollMarginTop: '92px' }}
         >
-          <span className="oa-mono" style={{ fontSize: '0.72rem', color: '#1D4B3B', fontWeight: 700 }}>
+          <span className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--accent-em)', fontWeight: 700 }}>
             02 · {isIt ? 'MEMORIA LOCALE DEL BROWSER' : 'LOCAL BROWSER STORAGE'}
           </span>
           <h2 className="oa-serif" style={{ margin: '4px 0 10px', fontSize: '24px' }}>
@@ -110,13 +110,13 @@ export default function LegalPage() {
               type="button"
               className="oa-btn oa-btn-secondary"
               onClick={handleClearAllLocalData}
-              style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', borderColor: '#B91C1C', color: '#B91C1C' }}
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', borderColor: 'var(--accent-crimson)', color: 'var(--accent-crimson)' }}
             >
               <Trash2 size={15} aria-hidden="true" />
               {isIt ? 'Cancella tutti i dati salvati in locale' : 'Clear all local browser data'}
             </button>
             {cleared && (
-              <span style={{ fontSize: '13.5px', fontWeight: 600, color: '#1D4B3B' }}>
+              <span style={{ fontSize: '13.5px', fontWeight: 600, color: 'var(--accent-em)' }}>
                 {isIt ? '✓ Memoria locale azzerata con successo.' : '✓ Local browser data cleared.'}
               </span>
             )}
@@ -127,9 +127,9 @@ export default function LegalPage() {
         <section
           id="terms"
           className="oa-card"
-          style={{ background: 'rgba(255, 255, 255, 0.78)', border: '1px solid var(--hair-strong)', scrollMarginTop: '92px' }}
+          style={{ background: 'var(--card-bg)', border: '1px solid var(--card-border)', scrollMarginTop: '92px' }}
         >
-          <span className="oa-mono" style={{ fontSize: '0.72rem', color: '#1D4B3B', fontWeight: 700 }}>
+          <span className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--accent-em)', fontWeight: 700 }}>
             03 · {isIt ? 'TERMINI DI SERVIZIO' : 'TERMS OF SERVICE'}
           </span>
           <h2 className="oa-serif" style={{ margin: '4px 0 10px', fontSize: '24px' }}>
@@ -158,9 +158,9 @@ export default function LegalPage() {
         <section
           id="opensource"
           className="oa-card"
-          style={{ background: 'rgba(255, 255, 255, 0.78)', border: '1px solid var(--hair-strong)', scrollMarginTop: '92px' }}
+          style={{ background: 'var(--card-bg)', border: '1px solid var(--card-border)', scrollMarginTop: '92px' }}
         >
-          <span className="oa-mono" style={{ fontSize: '0.72rem', color: '#1D4B3B', fontWeight: 700 }}>
+          <span className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--accent-em)', fontWeight: 700 }}>
             04 · {isIt ? 'OPEN SOURCE & ATTRIBUZIONI' : 'OPEN SOURCE & ATTRIBUTIONS'}
           </span>
           <h2 className="oa-serif" style={{ margin: '4px 0 10px', fontSize: '24px' }}>
@@ -175,7 +175,7 @@ export default function LegalPage() {
             href="https://github.com/lexp-hub/openaxes"
             target="_blank"
             rel="noopener noreferrer"
-            style={{ color: '#1D4B3B', fontWeight: 700, fontSize: '14px' }}
+            style={{ color: 'var(--accent-em)', fontWeight: 700, fontSize: '14px' }}
           >
             github.com/lexp-hub/openaxes ↗
           </a>
@@ -185,9 +185,9 @@ export default function LegalPage() {
         <section
           id="hosting"
           className="oa-card"
-          style={{ background: 'rgba(255, 255, 255, 0.78)', border: '1px solid var(--hair-strong)', scrollMarginTop: '92px' }}
+          style={{ background: 'var(--card-bg)', border: '1px solid var(--card-border)', scrollMarginTop: '92px' }}
         >
-          <span className="oa-mono" style={{ fontSize: '0.72rem', color: '#1D4B3B', fontWeight: 700 }}>
+          <span className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--accent-em)', fontWeight: 700 }}>
             05 · {isIt ? 'HOSTING STATICO' : 'STATIC HOSTING NOTICE'}
           </span>
           <h2 className="oa-serif" style={{ margin: '4px 0 10px', fontSize: '24px' }}>

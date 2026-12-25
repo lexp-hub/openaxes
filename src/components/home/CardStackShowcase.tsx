@@ -346,7 +346,18 @@ export function CardStackShowcase() {
                         <DeckIcon icon={card.icon} />
                       </span>
                       <div style={{ minWidth: 0 }}>
-                        <div className="oa-mono" style={{ fontSize: '10px', fontWeight: 700, color: card.accent, letterSpacing: '0.05em' }}>
+                        <div className="oa-mono" style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '10px', fontWeight: 700, color: 'var(--quiet)', letterSpacing: '0.05em' }}>
+                          <span
+                            aria-hidden="true"
+                            style={{
+                              width: '6px',
+                              height: '6px',
+                              borderRadius: '999px',
+                              background: card.accent,
+                              display: 'inline-block',
+                              flexShrink: 0,
+                            }}
+                          />
                           {(isIt ? card.tag_it : card.tag_en).toUpperCase()}
                         </div>
                         <h3 style={{ margin: '1px 0 0', fontFamily: 'var(--sans)', fontWeight: 600, fontSize: '18.5px', lineHeight: 1.15, letterSpacing: '-0.02em', color: 'var(--ink-strong)' }}>

@@ -1867,8 +1867,8 @@ export function ShareResultCard({
         display: 'flex',
         flexDirection: 'column',
         gap: '18px',
-        background: '#FFFFFF',
-        border: '1px solid rgba(23, 34, 29, 0.12)',
+        background: 'var(--card-bg)',
+        border: '1px solid var(--card-border)',
         borderRadius: '20px',
         padding: 'clamp(18px, 2.8vw, 26px)',
       }}
@@ -1883,7 +1883,7 @@ export function ShareResultCard({
         }}
       >
         <div style={{ minWidth: 0 }}>
-          <h3 className="oa-serif" style={{ margin: 0, fontSize: '22px', color: '#17221D' }}>
+          <h3 className="oa-serif" style={{ margin: 0, fontSize: '22px', color: 'var(--ink-strong)' }}>
             {t.shareTitle}
           </h3>
           <span className="oa-muted" style={{ fontSize: '13.5px', display: 'block', marginTop: '2px' }}>
@@ -1901,8 +1901,8 @@ export function ShareResultCard({
               gap: '2px',
               padding: '4px',
               borderRadius: '999px',
-              background: '#EEF1EC',
-              border: '1px solid rgba(23, 34, 29, 0.08)',
+              background: 'var(--card-soft)',
+              border: '1px solid var(--card-border)',
             }}
           >
             {(
