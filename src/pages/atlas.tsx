@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import {
   BookOpen,
+  ChevronRight,
   Compass,
   Flag,
   Landmark,
@@ -9,9 +10,11 @@ import {
   Search,
   Sparkles,
   Users,
+  X,
 } from 'lucide-react';
 import { AtlasWebNode, AtlasWebView } from '@/components/canvas/AtlasWebView';
 import { MiniFlag } from '@/components/canvas/IdentityEmblemBadge';
+import { AXIS_COLORS, AxisIcon } from '@/components/icons/AxisIcon';
 import {
   DomainIcon,
   GOV_CATEGORIES,
@@ -20,12 +23,14 @@ import {
   GovernmentCategoryBadge,
   GovernmentCategoryIcon,
   PolicyBadge,
+  SpectrumBadge,
   SpectrumIcon,
   SubAxisBadge,
   classifyGovernmentCategory,
 } from '@/components/icons/SubAxisIcon';
 import { Shell } from '@/components/layout/Shell';
 import theoreticalAnchors from '@/data/anchors/theoretical_anchors.json';
+import coreAxes from '@/data/axes/core_axes.json';
 import systemsData from '@/data/countries/systems.json';
 import governmentsData from '@/data/governments/forms_of_government.json';
 import movementsData from '@/data/movements/movements.json';
@@ -33,7 +38,7 @@ import conflictsData from '@/data/values/conflicts.json';
 import coreValuesData from '@/data/values/core_values.json';
 import policyIssuesData from '@/data/values/policy_issues.json';
 import subAxesData from '@/data/values/sub_axes.json';
-import type { AxisName, TheoreticalAnchor } from '@/engine/dag/types';
+import type { AxisDefinition, AxisName, TheoreticalAnchor } from '@/engine/dag/types';
 import { computeVectorMatchPct, rankTheoreticalAnchors } from '@/engine/math/projection';
 import {
   ConflictDef,
@@ -47,6 +52,7 @@ import {
 } from '@/engine/math/projectionsExtended';
 import { useOpenAxesStore } from '@/engine/state/store';
 import { useThemeStore } from '@/engine/state/useTheme';
+import { AXIS_IT } from '@/i18n/translations';
 import { useLocaleStore } from '@/i18n/useLocale';
 
 interface CountrySystem {
@@ -75,6 +81,7 @@ interface MovementEntry {
   vector: Partial<Record<AxisName, number>>;
 }
 
+const AXES = coreAxes as AxisDefinition[];
 const ANCHORS = theoreticalAnchors as TheoreticalAnchor[];
 const GOVERNMENTS = governmentsData as FormOfGovernment[];
 const SYSTEMS = systemsData as CountrySystem[];
@@ -84,15 +91,48 @@ const SUB_AXES = subAxesData as SubAxisDef[];
 const POLICY_ISSUES = policyIssuesData as PolicyIssueDef[];
 const CONFLICTS = conflictsData as ConflictDef[];
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
+const PAGE_SIZE = 24;
 
 type AtlasTab = 'ideologies' | 'governments' | 'countries' | 'movements' | 'values';
 type SortMode = 'default' | 'match' | 'opposite';
+
+type AnchorRow = {
+  anchor: TheoreticalAnchor;
+  fitPct: number;
+  familyId: SpectrumFamilyId;
+};
+
+type GovRow = {
+  g: FormOfGovernment;
+  catId: GovCategoryId;
+  fitPct: number;
+};
+
+type SysRow = {
+  s: CountrySystem;
+  fitPct: number;
+};
+
+type MovRow = {
+  m: MovementEntry;
+  fitPct: number;
+};
+
+type DetailItem =
+  | { kind: 'anchor'; data: AnchorRow }
+  | { kind: 'gov'; data: GovRow }
+  | { kind: 'sys'; data: SysRow }
+  | { kind: 'mov'; data: MovRow }
+  | null;
 
 const PREVALENCE_LABEL: Record<string, { en: string; it: string; bg: string; fg: string }> = {
   mainstream: { en: 'Mainstream', it: 'Diffusa', bg: 'rgba(22, 163, 74, 0.14)', fg: '#15803D' },
   established: { en: 'Established', it: 'Consolidata', bg: 'rgba(37, 99, 235, 0.14)', fg: '#1D4ED8' },
   niche: { en: 'Niche', it: 'Nicchia', bg: 'rgba(180, 83, 9, 0.14)', fg: '#B45309' },
 };
+
+const FAMILY_ORDER = new Map<string, number>(SPECTRUM_FAMILIES.map((f, i) => [f.id, i]));
+const GOV_ORDER = new Map<string, number>(GOV_CATEGORIES.map((c, i) => [c.id, i]));
 
 export default function AtlasPage() {
   const locale = useLocaleStore((s) => s.locale);
@@ -112,10 +152,27 @@ export default function AtlasPage() {
   const [govCategory, setGovCategory] = useState<'all' | GovCategoryId>('all');
   const [region, setRegion] = useState<'all' | 'italia_eu' | 'global' | 'historical'>('all');
   const [era, setEra] = useState<'all' | 'modern' | 'historical'>('all');
+  const [visibleLimit, setVisibleLimit] = useState(PAGE_SIZE);
+  const [detailItem, setDetailItem] = useState<DetailItem>(null);
 
   useEffect(() => {
     hydrateCheckpoint();
   }, [hydrateCheckpoint]);
+
+  // Reset pagination whenever filters, search, tab, or sorting change
+  useEffect(() => {
+    setVisibleLimit(PAGE_SIZE);
+  }, [tab, query, spectrumFilter, govCategory, region, era, sortMode]);
+
+  // Escape closes detail modal
+  useEffect(() => {
+    if (!detailItem) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setDetailItem(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [detailItem]);
 
   const hasProfile = status !== 'idle';
   const q = query.trim().toLowerCase();
@@ -127,80 +184,130 @@ export default function AtlasPage() {
     );
   };
 
-  const allAnchorRanked = rankTheoreticalAnchors(positions, doubt, ANCHORS).map((m) => ({
-    ...m,
-    fitPct: m.confidenceScore,
-    familyId: classifyAnchorFamily(m.anchor),
-  }));
-
-  const anchorRows = sortByFit(
-    allAnchorRanked.filter((m) => spectrumFilter === 'all' || m.familyId === spectrumFilter)
-  ).filter(
-    (m) =>
-      !q ||
-      m.anchor.label.toLowerCase().includes(q) ||
-      m.anchor.thinker_name.toLowerCase().includes(q) ||
-      m.anchor.school_of_thought.toLowerCase().includes(q)
+  const allAnchorRanked: AnchorRow[] = useMemo(
+    () =>
+      rankTheoreticalAnchors(positions, doubt, ANCHORS).map((m) => ({
+        anchor: m.anchor,
+        fitPct: m.confidenceScore,
+        familyId: classifyAnchorFamily(m.anchor),
+      })),
+    [positions, doubt]
   );
 
-  const allGovWithCat = GOVERNMENTS.map((g) => ({
-    g,
-    catId: classifyGovernmentCategory(g),
-    ...computeVectorMatchPct(positions, doubt, g.vector),
-  }));
+  const anchorRows = useMemo(() => {
+    const filtered = allAnchorRanked
+      .filter((m) => spectrumFilter === 'all' || m.familyId === spectrumFilter)
+      .filter(
+        (m) =>
+          !q ||
+          m.anchor.label.toLowerCase().includes(q) ||
+          m.anchor.thinker_name.toLowerCase().includes(q) ||
+          m.anchor.school_of_thought.toLowerCase().includes(q)
+      );
+    if (hasProfile && sortMode !== 'default') return sortByFit(filtered);
+    return [...filtered].sort((a, b) => {
+      const fa = FAMILY_ORDER.get(a.familyId) ?? 99;
+      const fb = FAMILY_ORDER.get(b.familyId) ?? 99;
+      if (fa !== fb) return fa - fb;
+      return a.anchor.label.localeCompare(b.anchor.label);
+    });
+  }, [allAnchorRanked, spectrumFilter, q, hasProfile, sortMode]);
 
-  const govRows = sortByFit(
-    allGovWithCat.filter((row) => govCategory === 'all' || row.catId === govCategory)
-  ).filter((row) => {
-    if (!q) return true;
-    const meta = GOV_CATEGORY_MAP[row.catId];
-    return (
-      row.g.name_en.toLowerCase().includes(q) ||
-      row.g.name_it.toLowerCase().includes(q) ||
-      row.g.category_en.toLowerCase().includes(q) ||
-      row.g.category_it.toLowerCase().includes(q) ||
-      meta.label_en.toLowerCase().includes(q) ||
-      meta.label_it.toLowerCase().includes(q) ||
-      row.g.summary_en.toLowerCase().includes(q) ||
-      row.g.summary_it.toLowerCase().includes(q)
-    );
-  });
-
-  const sysRows = sortByFit(
-    SYSTEMS.filter((s) => era === 'all' || (s.era ?? 'modern') === era).map((s) => ({
-      s,
-      ...computeVectorMatchPct(positions, doubt, s.vector),
-    }))
-  ).filter(
-    (row) =>
-      !q ||
-      row.s.name_en.toLowerCase().includes(q) ||
-      row.s.name_it.toLowerCase().includes(q) ||
-      row.s.system_en.toLowerCase().includes(q) ||
-      row.s.system_it.toLowerCase().includes(q)
+  const allGovWithCat: GovRow[] = useMemo(
+    () =>
+      GOVERNMENTS.map((g) => ({
+        g,
+        catId: classifyGovernmentCategory(g),
+        fitPct: computeVectorMatchPct(positions, doubt, g.vector).fitPct,
+      })),
+    [positions, doubt]
   );
 
-  const movRows = sortByFit(
-    MOVEMENTS.filter((m) => region === 'all' || m.region === region).map((m) => ({
-      m,
-      ...computeVectorMatchPct(positions, doubt, m.vector),
-    }))
-  ).filter(
-    (row) =>
-      !q ||
-      row.m.name_en.toLowerCase().includes(q) ||
-      row.m.name_it.toLowerCase().includes(q) ||
-      row.m.summary_en.toLowerCase().includes(q) ||
-      row.m.summary_it.toLowerCase().includes(q)
-  );
+  const govRows = useMemo(() => {
+    const filtered = allGovWithCat
+      .filter((row) => govCategory === 'all' || row.catId === govCategory)
+      .filter((row) => {
+        if (!q) return true;
+        const meta = GOV_CATEGORY_MAP[row.catId];
+        return (
+          row.g.name_en.toLowerCase().includes(q) ||
+          row.g.name_it.toLowerCase().includes(q) ||
+          row.g.category_en.toLowerCase().includes(q) ||
+          row.g.category_it.toLowerCase().includes(q) ||
+          meta.label_en.toLowerCase().includes(q) ||
+          meta.label_it.toLowerCase().includes(q) ||
+          row.g.summary_en.toLowerCase().includes(q) ||
+          row.g.summary_it.toLowerCase().includes(q)
+        );
+      });
+    if (hasProfile && sortMode !== 'default') return sortByFit(filtered);
+    return [...filtered].sort((a, b) => {
+      const ga = GOV_ORDER.get(a.catId) ?? 99;
+      const gb = GOV_ORDER.get(b.catId) ?? 99;
+      if (ga !== gb) return ga - gb;
+      return (isIt ? a.g.name_it : a.g.name_en).localeCompare(isIt ? b.g.name_it : b.g.name_en);
+    });
+  }, [allGovWithCat, govCategory, q, hasProfile, sortMode, isIt]);
 
-  const tabs: { key: AtlasTab; label: string; count: number; icon: React.ReactNode }[] = [
-    { key: 'ideologies', label: isIt ? 'Ideologie & Pensatori' : 'Ideologies & Thinkers', count: ANCHORS.length, icon: <Users size={14} aria-hidden="true" /> },
-    { key: 'governments', label: isIt ? 'Forme di Governo' : 'Forms of Government', count: GOVERNMENTS.length, icon: <Landmark size={14} aria-hidden="true" /> },
-    { key: 'countries', label: isIt ? 'Paesi & Sistemi' : 'Countries & Systems', count: SYSTEMS.length, icon: <Flag size={14} aria-hidden="true" /> },
-    { key: 'movements', label: isIt ? 'Movimenti' : 'Movements', count: MOVEMENTS.length, icon: <Sparkles size={14} aria-hidden="true" /> },
-    { key: 'values', label: isIt ? 'Valori, Policy & Conflitti' : 'Values, Policy & Conflicts', count: CORE_VALUES.length + SUB_AXES.length + POLICY_ISSUES.length + CONFLICTS.length, icon: <BookOpen size={14} aria-hidden="true" /> },
+  const sysRows: SysRow[] = useMemo(() => {
+    const filtered = SYSTEMS.filter((s) => era === 'all' || (s.era ?? 'modern') === era)
+      .map((s) => ({ s, fitPct: computeVectorMatchPct(positions, doubt, s.vector).fitPct }))
+      .filter(
+        (row) =>
+          !q ||
+          row.s.name_en.toLowerCase().includes(q) ||
+          row.s.name_it.toLowerCase().includes(q) ||
+          row.s.system_en.toLowerCase().includes(q) ||
+          row.s.system_it.toLowerCase().includes(q)
+      );
+    if (hasProfile && sortMode !== 'default') return sortByFit(filtered);
+    return [...filtered].sort((a, b) => {
+      const ea = a.s.era === 'historical' ? 1 : 0;
+      const eb = b.s.era === 'historical' ? 1 : 0;
+      if (ea !== eb) return ea - eb;
+      return (isIt ? a.s.name_it : a.s.name_en).localeCompare(isIt ? b.s.name_it : b.s.name_en);
+    });
+  }, [positions, doubt, era, q, hasProfile, sortMode, isIt]);
+
+  const movRows: MovRow[] = useMemo(() => {
+    const regOrder: Record<string, number> = { italia_eu: 0, global: 1, historical: 2 };
+    const filtered = MOVEMENTS.filter((m) => region === 'all' || m.region === region)
+      .map((m) => ({ m, fitPct: computeVectorMatchPct(positions, doubt, m.vector).fitPct }))
+      .filter(
+        (row) =>
+          !q ||
+          row.m.name_en.toLowerCase().includes(q) ||
+          row.m.name_it.toLowerCase().includes(q) ||
+          row.m.summary_en.toLowerCase().includes(q) ||
+          row.m.summary_it.toLowerCase().includes(q)
+      );
+    if (hasProfile && sortMode !== 'default') return sortByFit(filtered);
+    return [...filtered].sort((a, b) => {
+      const ra = regOrder[a.m.region] ?? 9;
+      const rb = regOrder[b.m.region] ?? 9;
+      if (ra !== rb) return ra - rb;
+      return (isIt ? a.m.name_it : a.m.name_en).localeCompare(isIt ? b.m.name_it : b.m.name_en);
+    });
+  }, [positions, doubt, region, q, hasProfile, sortMode, isIt]);
+
+  const tabs: { key: AtlasTab; label: string; count: number; icon: ReactNode }[] = [
+    { key: 'ideologies', label: isIt ? 'Ideologie' : 'Ideologies', count: ANCHORS.length, icon: <Users size={13} aria-hidden="true" /> },
+    { key: 'governments', label: isIt ? 'Governi' : 'Governments', count: GOVERNMENTS.length, icon: <Landmark size={13} aria-hidden="true" /> },
+    { key: 'countries', label: isIt ? 'Paesi' : 'Countries', count: SYSTEMS.length, icon: <Flag size={13} aria-hidden="true" /> },
+    { key: 'movements', label: isIt ? 'Movimenti' : 'Movements', count: MOVEMENTS.length, icon: <Sparkles size={13} aria-hidden="true" /> },
+    { key: 'values', label: isIt ? 'Valori & Policy' : 'Values & Policy', count: CORE_VALUES.length + SUB_AXES.length + POLICY_ISSUES.length + CONFLICTS.length, icon: <BookOpen size={13} aria-hidden="true" /> },
   ];
+
+  const activeTotal =
+    tab === 'ideologies'
+      ? anchorRows.length
+      : tab === 'governments'
+      ? govRows.length
+      : tab === 'countries'
+      ? sysRows.length
+      : tab === 'movements'
+      ? movRows.length
+      : CORE_VALUES.length + SUB_AXES.length + POLICY_ISSUES.length + CONFLICTS.length;
 
   const fitBadgeStyle = (pct: number) => {
     const high = pct >= 70;
@@ -217,32 +324,180 @@ export default function AtlasPage() {
         ? isDark ? '#FCA5A5' : '#B91C1C'
         : 'var(--ink-strong)',
       border: `1px solid ${high ? 'rgba(22, 163, 74, 0.3)' : low ? 'rgba(185, 28, 28, 0.25)' : 'var(--card-border)'}`,
-      padding: '3px 9px',
+      padding: '2px 8px',
       borderRadius: '999px',
-      fontSize: '0.78rem',
+      fontSize: '0.75rem',
       fontWeight: 700,
       flexShrink: 0,
     };
   };
 
+  function renderGroupedSection<T>({
+    items,
+    groupEnabled,
+    getGroupKey,
+    renderGroupHeader,
+    renderCard,
+    emptyTitle,
+    onReset,
+  }: {
+    items: T[];
+    groupEnabled: boolean;
+    getGroupKey: (item: T) => string;
+    renderGroupHeader: (key: string, groupCount: number) => ReactNode;
+    renderCard: (item: T) => ReactNode;
+    emptyTitle: string;
+    onReset: () => void;
+  }) {
+    if (items.length === 0) {
+      return (
+        <div className="oa-card" style={{ textAlign: 'center', padding: '2.5rem' }}>
+          <strong style={{ display: 'block', marginBottom: '10px', color: 'var(--ink-strong)' }}>{emptyTitle}</strong>
+          <button type="button" className="oa-btn oa-btn-secondary" onClick={onReset}>
+            {isIt ? 'Mostra tutto' : 'Reset filters'}
+          </button>
+        </div>
+      );
+    }
+
+    const visibleItems = items.slice(0, visibleLimit);
+    const remaining = items.length - visibleItems.length;
+
+    const fullCounts = new Map<string, number>();
+    for (const item of items) {
+      const k = getGroupKey(item);
+      fullCounts.set(k, (fullCounts.get(k) ?? 0) + 1);
+    }
+
+    let body: ReactNode;
+    if (!groupEnabled) {
+      body = <div className="oa-atlas-grid">{visibleItems.map(renderCard)}</div>;
+    } else {
+      const groups: { key: string; list: T[] }[] = [];
+      for (const item of visibleItems) {
+        const k = getGroupKey(item);
+        const last = groups[groups.length - 1];
+        if (last && last.key === k) {
+          last.list.push(item);
+        } else {
+          groups.push({ key: k, list: [item] });
+        }
+      }
+      body = (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
+          {groups.map((grp) => (
+            <section key={grp.key} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              {renderGroupHeader(grp.key, fullCounts.get(grp.key) ?? grp.list.length)}
+              <div className="oa-atlas-grid">{grp.list.map(renderCard)}</div>
+            </section>
+          ))}
+        </div>
+      );
+    }
+
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '22px' }}>
+        {body}
+        {remaining > 0 && (
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '12px',
+              padding: '16px',
+              borderRadius: '16px',
+              background: 'var(--card-soft)',
+              border: '1px solid var(--card-border)',
+            }}
+          >
+            <span className="oa-mono" style={{ fontSize: '12.5px', color: 'var(--quiet)' }}>
+              {isIt
+                ? `Mostrando ${visibleItems.length} di ${items.length}`
+                : `Showing ${visibleItems.length} of ${items.length}`}
+            </span>
+            <button
+              type="button"
+              className="oa-btn oa-btn-primary"
+              onClick={() => setVisibleLimit((prev) => prev + PAGE_SIZE)}
+              style={{ padding: '9px 18px', fontSize: '13.5px' }}
+            >
+              {isIt
+                ? `Mostra altri ${Math.min(PAGE_SIZE, remaining)}`
+                : `Show ${Math.min(PAGE_SIZE, remaining)} more`}
+            </button>
+            <button
+              type="button"
+              className="oa-btn oa-btn-secondary"
+              onClick={() => setVisibleLimit(items.length)}
+              style={{ padding: '9px 16px', fontSize: '13.5px' }}
+            >
+              {isIt ? `Mostra tutti (${items.length})` : `Show all (${items.length})`}
+            </button>
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  const renderGroupDivider = (icon: ReactNode, title: string, count: number, color: string) => (
+    <div
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        gap: '10px',
+        paddingBottom: '8px',
+        borderBottom: '1px solid var(--hair)',
+      }}
+    >
+      <span
+        style={{
+          width: '3px',
+          height: '18px',
+          borderRadius: '999px',
+          background: color,
+          flexShrink: 0,
+        }}
+        aria-hidden="true"
+      />
+      {icon}
+      <strong style={{ fontSize: '15px', color: 'var(--ink-strong)', letterSpacing: '-0.01em' }}>
+        {title}
+      </strong>
+      <span
+        className="oa-mono"
+        style={{
+          fontSize: '11px',
+          color: 'var(--quiet)',
+          background: 'var(--card-soft)',
+          border: '1px solid var(--card-border)',
+          borderRadius: '999px',
+          padding: '2px 8px',
+        }}
+      >
+        {count}
+      </span>
+    </div>
+  );
+
   return (
     <Shell>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '1.35rem' }}>
-        {/* Editorial Hero Header Banner */}
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
+        {/* Slim Single Editorial Hero Banner */}
         <section
           style={{
             background: 'var(--dark-band)',
             color: '#FFFFFF',
-            borderRadius: '22px',
-            padding: 'clamp(22px, 4vw, 34px)',
+            borderRadius: '20px',
+            padding: 'clamp(20px, 3vw, 28px)',
             display: 'flex',
             flexDirection: 'column',
-            gap: '16px',
+            gap: '10px',
             position: 'relative',
             overflow: 'hidden',
           }}
         >
-          {/* Subtle top spectrum accent ribbon */}
           <div
             aria-hidden="true"
             style={{
@@ -268,9 +523,9 @@ export default function AtlasPage() {
                 alignItems: 'center',
                 gap: '6px',
                 fontSize: '11px',
-                letterSpacing: '0.06em',
+                letterSpacing: '0.05em',
                 textTransform: 'uppercase',
-                padding: '4px 10px',
+                padding: '3px 10px',
                 borderRadius: '999px',
                 background: 'rgba(167, 243, 208, 0.14)',
                 color: '#A7F3D0',
@@ -285,279 +540,355 @@ export default function AtlasPage() {
                 className="oa-mono"
                 style={{
                   fontSize: '11px',
-                  padding: '4px 10px',
+                  padding: '3px 10px',
                   borderRadius: '999px',
                   background: 'rgba(22, 163, 74, 0.28)',
                   color: '#DCFCE7',
                   border: '1px solid rgba(134, 239, 172, 0.35)',
                 }}
               >
-                {isIt ? 'Profilo attivo collegato' : 'Live profile linked'}
+                {isIt ? 'Profilo attivo' : 'Profile linked'}
               </span>
             )}
           </div>
 
-          <div>
-            <h1 className="oa-serif" style={{ margin: '0 0 6px', fontSize: 'clamp(30px, 4.5vw, 44px)', color: '#FFFFFF' }}>
-              {isIt ? 'Atlante ' : 'Universal '}
-              <em style={{ color: '#A7F3D0' }}>{isIt ? 'OpenAxes' : 'Atlas'}</em>
+          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '8px 24px' }}>
+            <h1 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(28px, 4vw, 40px)', color: '#FFFFFF', lineHeight: 1.06 }}>
+              {isIt ? 'Atlante OpenAxes' : 'Universal Atlas'}
             </h1>
-            <p style={{ margin: 0, maxWidth: '680px', color: '#DCE7E0', fontSize: '0.96rem', lineHeight: 1.55 }}>
+            <p style={{ margin: 0, maxWidth: '520px', color: '#DCE7E0', fontSize: '0.92rem', lineHeight: 1.48 }}>
               {hasProfile
                 ? isIt
-                  ? 'Ogni scheda mostra la compatibilità in tempo reale calcolata sul tuo vettore dual-state.'
-                  : 'Every entry displays live compatibility calculated against your dual-state vector.'
+                  ? 'Ogni scheda mostra la compatibilità sul tuo profilo e apre il dettaglio completo al clic.'
+                  : 'Every card shows live fit against your profile and opens full details on click.'
                 : isIt
-                  ? 'Esplora ideologie, forme di governo categorizzate, sistemi politici, movimenti e valori. Completa OpenAxes o OpenValues per vedere le affinità.'
-                  : 'Explore ideologies, categorized forms of government, political systems, movements, and values. Complete OpenAxes or OpenValues to see live scores.'}
+                  ? 'Clicca una scheda per aprire testi, istituzioni e profilo sui 6 assi.'
+                  : 'Click any card to inspect primary texts, institutions, and its 6-axis profile.'}
             </p>
-          </div>
-
-          {/* Integrated Search + View Toggle */}
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center' }}>
-            <div style={{ position: 'relative', flex: '1 1 260px', maxWidth: '520px', minWidth: 0 }}>
-              <Search
-                size={16}
-                aria-hidden="true"
-                style={{
-                  position: 'absolute',
-                  left: '14px',
-                  top: '50%',
-                  transform: 'translateY(-50%)',
-                  color: isDark ? '#A7BDB0' : '#55655C',
-                  pointerEvents: 'none',
-                }}
-              />
-              <input
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder={isIt ? 'Cerca per nome, pensatore o categoria…' : 'Search by name, thinker, or category…'}
-                style={{
-                  width: '100%',
-                  padding: '11px 16px 11px 40px',
-                  borderRadius: '999px',
-                  border: isDark ? '1px solid rgba(167, 243, 208, 0.3)' : '1px solid rgba(255, 255, 255, 0.45)',
-                  background: isDark ? 'rgba(255, 255, 255, 0.08)' : '#FFFFFF',
-                  color: isDark ? '#F3F7F4' : '#17221D',
-                  fontSize: '14px',
-                  outline: 'none',
-                }}
-              />
-            </div>
-
-            {tab !== 'values' && (
-              <div
-                role="group"
-                aria-label={isIt ? 'Modalità visualizzazione' : 'Display mode'}
-                style={{
-                  display: 'inline-flex',
-                  gap: '2px',
-                  padding: '3px',
-                  borderRadius: '999px',
-                  background: isDark ? 'rgba(255, 255, 255, 0.09)' : 'rgba(255, 255, 255, 0.16)',
-                  border: '1px solid rgba(255, 255, 255, 0.22)',
-                }}
-              >
-                <button
-                  type="button"
-                  onClick={() => setViewMode('list')}
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '5px',
-                    padding: '6px 12px',
-                    borderRadius: '999px',
-                    border: 'none',
-                    fontSize: '12.5px',
-                    fontWeight: 600,
-                    cursor: 'pointer',
-                    background: viewMode === 'list' ? '#FFFFFF' : 'transparent',
-                    color: viewMode === 'list' ? '#17221D' : '#E2ECE6',
-                  }}
-                >
-                  <LayoutGrid size={13} aria-hidden="true" />
-                  {isIt ? 'Lista' : 'List'}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setViewMode('web')}
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '5px',
-                    padding: '6px 12px',
-                    borderRadius: '999px',
-                    border: 'none',
-                    fontSize: '12.5px',
-                    fontWeight: 600,
-                    cursor: 'pointer',
-                    background: viewMode === 'web' ? '#FFFFFF' : 'transparent',
-                    color: viewMode === 'web' ? '#17221D' : '#E2ECE6',
-                  }}
-                >
-                  <Network size={13} aria-hidden="true" />
-                  {isIt ? 'Rete' : 'Web view'}
-                </button>
-              </div>
-            )}
           </div>
         </section>
 
-        {/* Primary Tabs + Sort Strip */}
-        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-            {tabs.map((item) => {
-              const active = tab === item.key;
-              return (
-                <button
-                  key={item.key}
-                  type="button"
-                  onClick={() => setTab(item.key)}
-                  className="oa-btn"
+        {/* Sticky Compact Search & Filter Toolbar */}
+        <div className="oa-atlas-sticky">
+          {/* Row 1: Tabs + Search + View Toggle */}
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center', justifyContent: 'space-between' }}>
+            <div className="oa-subnav-strip" style={{ flex: '1 1 320px' }}>
+              {tabs.map((item) => {
+                const active = tab === item.key;
+                return (
+                  <button
+                    key={item.key}
+                    type="button"
+                    onClick={() => setTab(item.key)}
+                    style={{
+                      flexShrink: 0,
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '6px',
+                      padding: '6px 12px',
+                      borderRadius: '999px',
+                      fontSize: '12.5px',
+                      fontWeight: active ? 700 : 500,
+                      cursor: 'pointer',
+                      border: active ? '1px solid #1D4B3B' : '1px solid var(--card-border)',
+                      background: active ? '#1D4B3B' : 'var(--card-bg)',
+                      color: active ? '#FFFFFF' : 'var(--ink-strong)',
+                    }}
+                  >
+                    {item.icon}
+                    <span>{item.label}</span>
+                    <span className="oa-mono" style={{ opacity: 0.72, fontSize: '10.5px' }}>{item.count}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {tab !== 'values' && (
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
+                <div style={{ position: 'relative', width: '240px', maxWidth: '100%' }}>
+                  <Search
+                    size={14}
+                    aria-hidden="true"
+                    style={{
+                      position: 'absolute',
+                      left: '11px',
+                      top: '50%',
+                      transform: 'translateY(-50%)',
+                      color: 'var(--quiet)',
+                      pointerEvents: 'none',
+                    }}
+                  />
+                  <input
+                    type="search"
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    placeholder={isIt ? 'Cerca…' : 'Search…'}
+                    style={{
+                      width: '100%',
+                      padding: '6px 12px 6px 32px',
+                      borderRadius: '999px',
+                      border: '1px solid var(--card-border)',
+                      background: 'var(--card-bg)',
+                      color: 'var(--ink-strong)',
+                      fontSize: '13px',
+                      outline: 'none',
+                    }}
+                  />
+                </div>
+
+                {hasProfile && (
+                  <select
+                    aria-label={isIt ? 'Ordina risultati' : 'Sort entries'}
+                    value={sortMode}
+                    onChange={(e) => setSortMode(e.target.value as SortMode)}
+                    style={{
+                      padding: '6px 10px',
+                      borderRadius: '999px',
+                      border: '1px solid var(--card-border)',
+                      background: 'var(--card-bg)',
+                      color: 'var(--ink-strong)',
+                      fontSize: '12.5px',
+                      fontWeight: 600,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    <option value="default">{isIt ? 'Per categoria' : 'By category'}</option>
+                    <option value="match">{isIt ? 'Più affini' : 'Best match'}</option>
+                    <option value="opposite">{isIt ? 'Più lontani' : 'Opposites'}</option>
+                  </select>
+                )}
+
+                <div
+                  role="group"
+                  aria-label={isIt ? 'Modalità visualizzazione' : 'Display mode'}
                   style={{
-                    padding: '8px 14px',
-                    fontSize: '13px',
-                    background: active ? '#1D4B3B' : 'var(--card-bg)',
-                    color: active ? '#FFFFFF' : 'var(--ink-strong)',
-                    borderColor: active ? '#1D4B3B' : 'var(--card-border)',
+                    display: 'inline-flex',
+                    gap: '2px',
+                    padding: '2px',
+                    borderRadius: '999px',
+                    background: 'var(--card-soft)',
+                    border: '1px solid var(--card-border)',
                   }}
                 >
-                  {item.icon}
-                  <span>{item.label}</span>
-                  <span className="oa-mono" style={{ opacity: 0.72, fontSize: '11px' }}>{item.count}</span>
-                </button>
-              );
-            })}
+                  <button
+                    type="button"
+                    onClick={() => setViewMode('list')}
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '4px',
+                      padding: '4px 10px',
+                      borderRadius: '999px',
+                      border: 'none',
+                      fontSize: '12px',
+                      fontWeight: 600,
+                      cursor: 'pointer',
+                      background: viewMode === 'list' ? '#1D4B3B' : 'transparent',
+                      color: viewMode === 'list' ? '#FFFFFF' : 'var(--ink-strong)',
+                    }}
+                  >
+                    <LayoutGrid size={12} aria-hidden="true" />
+                    {isIt ? 'Lista' : 'Grid'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setViewMode('web')}
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '4px',
+                      padding: '4px 10px',
+                      borderRadius: '999px',
+                      border: 'none',
+                      fontSize: '12px',
+                      fontWeight: 600,
+                      cursor: 'pointer',
+                      background: viewMode === 'web' ? '#1D4B3B' : 'transparent',
+                      color: viewMode === 'web' ? '#FFFFFF' : 'var(--ink-strong)',
+                    }}
+                  >
+                    <Network size={12} aria-hidden="true" />
+                    {isIt ? 'Rete' : 'Web'}
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
 
-          {hasProfile && tab !== 'values' && (
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center' }}>
-              <span className="oa-mono" style={{ fontSize: '11px', color: 'var(--quiet)' }}>
-                {isIt ? 'Ordina:' : 'Sort:'}
+          {/* Row 2: Sub-Category Filter Strip + Visible Count */}
+          {tab !== 'values' && (
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', borderTop: '1px solid var(--hair)', paddingTop: '8px' }}>
+              <div className="oa-subnav-strip" style={{ flex: 1 }}>
+                {tab === 'ideologies' && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => setSpectrumFilter('all')}
+                      className="oa-pill"
+                      style={{
+                        flexShrink: 0,
+                        cursor: 'pointer',
+                        background: spectrumFilter === 'all' ? '#1D4B3B' : 'var(--card-bg)',
+                        color: spectrumFilter === 'all' ? '#FFFFFF' : 'var(--ink-strong)',
+                        borderColor: spectrumFilter === 'all' ? '#1D4B3B' : 'var(--card-border)',
+                        fontWeight: spectrumFilter === 'all' ? 700 : 500,
+                        padding: '4px 10px',
+                        fontSize: '12px',
+                      }}
+                    >
+                      {isIt ? 'Tutte' : 'All'} ({ANCHORS.length})
+                    </button>
+                    {SPECTRUM_FAMILIES.map((fam) => {
+                      const active = spectrumFilter === fam.id;
+                      const count = allAnchorRanked.filter((m) => m.familyId === fam.id).length;
+                      return (
+                        <button
+                          key={fam.id}
+                          type="button"
+                          onClick={() => setSpectrumFilter(fam.id)}
+                          className="oa-pill"
+                          style={{
+                            flexShrink: 0,
+                            cursor: 'pointer',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '5px',
+                            background: active ? fam.color : 'var(--card-bg)',
+                            color: active ? '#FFFFFF' : 'var(--ink-strong)',
+                            borderColor: active ? fam.color : 'var(--card-border)',
+                            fontWeight: active ? 700 : 500,
+                            padding: '4px 10px',
+                            fontSize: '12px',
+                          }}
+                        >
+                          <SpectrumIcon id={fam.id} size={12} color={active ? '#FFFFFF' : fam.color} />
+                          <span>{isIt ? fam.title_it : fam.title_en}</span>
+                          <span className="oa-mono" style={{ opacity: 0.72, fontSize: '10px' }}>{count}</span>
+                        </button>
+                      );
+                    })}
+                  </>
+                )}
+
+                {tab === 'governments' && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => setGovCategory('all')}
+                      className="oa-pill"
+                      style={{
+                        flexShrink: 0,
+                        cursor: 'pointer',
+                        background: govCategory === 'all' ? '#1D4B3B' : 'var(--card-bg)',
+                        color: govCategory === 'all' ? '#FFFFFF' : 'var(--ink-strong)',
+                        borderColor: govCategory === 'all' ? '#1D4B3B' : 'var(--card-border)',
+                        fontWeight: govCategory === 'all' ? 700 : 500,
+                        padding: '4px 10px',
+                        fontSize: '12px',
+                      }}
+                    >
+                      {isIt ? 'Tutte' : 'All'} ({GOVERNMENTS.length})
+                    </button>
+                    {GOV_CATEGORIES.map((cat) => {
+                      const active = govCategory === cat.id;
+                      const count = allGovWithCat.filter((row) => row.catId === cat.id).length;
+                      return (
+                        <button
+                          key={cat.id}
+                          type="button"
+                          onClick={() => setGovCategory(cat.id)}
+                          className="oa-pill"
+                          style={{
+                            flexShrink: 0,
+                            cursor: 'pointer',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '5px',
+                            background: active ? cat.color : 'var(--card-bg)',
+                            color: active ? '#FFFFFF' : 'var(--ink-strong)',
+                            borderColor: active ? cat.color : 'var(--card-border)',
+                            fontWeight: active ? 700 : 500,
+                            padding: '4px 10px',
+                            fontSize: '12px',
+                          }}
+                        >
+                          <GovernmentCategoryIcon category={cat.id} size={12} color={active ? '#FFFFFF' : cat.color} />
+                          <span>{isIt ? cat.label_it : cat.label_en}</span>
+                          <span className="oa-mono" style={{ opacity: 0.72, fontSize: '10px' }}>{count}</span>
+                        </button>
+                      );
+                    })}
+                  </>
+                )}
+
+                {tab === 'countries' &&
+                  ([
+                    ['all', isIt ? `Tutti (${SYSTEMS.length})` : `All (${SYSTEMS.length})`],
+                    ['modern', isIt ? `Moderni (${SYSTEMS.filter((s) => (s.era ?? 'modern') === 'modern').length})` : `Modern (${SYSTEMS.filter((s) => (s.era ?? 'modern') === 'modern').length})`],
+                    ['historical', isIt ? `Storici (${SYSTEMS.filter((s) => s.era === 'historical').length})` : `Historical (${SYSTEMS.filter((s) => s.era === 'historical').length})`],
+                  ] as const).map(([eKey, lbl]) => {
+                    const active = era === eKey;
+                    return (
+                      <button
+                        key={eKey}
+                        type="button"
+                        className="oa-pill"
+                        onClick={() => setEra(eKey)}
+                        style={{
+                          flexShrink: 0,
+                          cursor: 'pointer',
+                          fontWeight: active ? 700 : 500,
+                          background: active ? '#1D4B3B' : 'var(--card-bg)',
+                          color: active ? '#FFFFFF' : 'var(--ink-strong)',
+                          borderColor: active ? '#1D4B3B' : 'var(--card-border)',
+                          padding: '4px 11px',
+                          fontSize: '12px',
+                        }}
+                      >
+                        {lbl}
+                      </button>
+                    );
+                  })}
+
+                {tab === 'movements' &&
+                  ([
+                    ['all', isIt ? `Tutti (${MOVEMENTS.length})` : `All (${MOVEMENTS.length})`],
+                    ['italia_eu', isIt ? `Italia & Europa (${MOVEMENTS.filter((m) => m.region === 'italia_eu').length})` : `Italy & Europe (${MOVEMENTS.filter((m) => m.region === 'italia_eu').length})`],
+                    ['global', isIt ? `Globale (${MOVEMENTS.filter((m) => m.region === 'global').length})` : `Global (${MOVEMENTS.filter((m) => m.region === 'global').length})`],
+                    ['historical', isIt ? `Storici (${MOVEMENTS.filter((m) => m.region === 'historical').length})` : `Historical (${MOVEMENTS.filter((m) => m.region === 'historical').length})`],
+                  ] as const).map(([rKey, lbl]) => {
+                    const active = region === rKey;
+                    return (
+                      <button
+                        key={rKey}
+                        type="button"
+                        className="oa-pill"
+                        onClick={() => setRegion(rKey)}
+                        style={{
+                          flexShrink: 0,
+                          cursor: 'pointer',
+                          fontWeight: active ? 700 : 500,
+                          background: active ? '#1D4B3B' : 'var(--card-bg)',
+                          color: active ? '#FFFFFF' : 'var(--ink-strong)',
+                          borderColor: active ? '#1D4B3B' : 'var(--card-border)',
+                          padding: '4px 11px',
+                          fontSize: '12px',
+                        }}
+                      >
+                        {lbl}
+                      </button>
+                    );
+                  })}
+              </div>
+
+              <span className="oa-mono" style={{ fontSize: '11.5px', color: 'var(--quiet)', flexShrink: 0 }}>
+                {viewMode === 'web'
+                  ? activeTotal
+                  : `${Math.min(visibleLimit, activeTotal)} / ${activeTotal}`}
               </span>
-              {(
-                [
-                  ['default', isIt ? 'Base' : 'Default'],
-                  ['match', isIt ? 'Più affini' : 'Best match'],
-                  ['opposite', isIt ? 'Più lontani' : 'Opposites'],
-                ] as [SortMode, string][]
-              ).map(([modeKey, lbl]) => (
-                <button
-                  key={modeKey}
-                  type="button"
-                  className="oa-pill"
-                  onClick={() => setSortMode(modeKey)}
-                  style={{
-                    cursor: 'pointer',
-                    fontWeight: sortMode === modeKey ? 700 : 500,
-                    background: sortMode === modeKey ? '#1D4B3B' : 'var(--card-bg)',
-                    color: sortMode === modeKey ? '#FFFFFF' : 'var(--ink)',
-                    borderColor: sortMode === modeKey ? '#1D4B3B' : 'var(--card-border)',
-                  }}
-                >
-                  {lbl}
-                </button>
-              ))}
             </div>
           )}
         </div>
-
-        {/* Spectrum Family Filter Strip (Ideologies tab) */}
-        {tab === 'ideologies' && (
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '7px' }}>
-            <button
-              type="button"
-              onClick={() => setSpectrumFilter('all')}
-              className="oa-pill"
-              style={{
-                cursor: 'pointer',
-                background: spectrumFilter === 'all' ? '#1D4B3B' : 'var(--card-bg)',
-                color: spectrumFilter === 'all' ? '#FFFFFF' : 'var(--ink-strong)',
-                borderColor: spectrumFilter === 'all' ? '#1D4B3B' : 'var(--card-border)',
-                fontWeight: spectrumFilter === 'all' ? 700 : 500,
-                padding: '6px 12px',
-              }}
-            >
-              {isIt ? 'Tutte' : 'All'} <span className="oa-mono" style={{ opacity: 0.72, marginLeft: '4px' }}>{ANCHORS.length}</span>
-            </button>
-            {SPECTRUM_FAMILIES.map((fam) => {
-              const active = spectrumFilter === fam.id;
-              const count = allAnchorRanked.filter((m) => m.familyId === fam.id).length;
-              return (
-                <button
-                  key={fam.id}
-                  type="button"
-                  onClick={() => setSpectrumFilter(fam.id)}
-                  className="oa-pill"
-                  style={{
-                    cursor: 'pointer',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '6px',
-                    background: active ? fam.color : 'var(--card-bg)',
-                    color: active ? '#FFFFFF' : 'var(--ink-strong)',
-                    borderColor: active ? fam.color : 'var(--card-border)',
-                    fontWeight: active ? 700 : 500,
-                    padding: '6px 12px',
-                  }}
-                >
-                  <SpectrumIcon id={fam.id} size={13} color={active ? '#FFFFFF' : fam.color} />
-                  <span>{isIt ? fam.title_it : fam.title_en}</span>
-                  <span className="oa-mono" style={{ opacity: 0.75, fontSize: '10.5px' }}>{count}</span>
-                </button>
-              );
-            })}
-          </div>
-        )}
-
-        {/* Government Category Filter Strip (Governments tab) */}
-        {tab === 'governments' && (
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '7px' }}>
-            <button
-              type="button"
-              onClick={() => setGovCategory('all')}
-              className="oa-pill"
-              style={{
-                cursor: 'pointer',
-                background: govCategory === 'all' ? '#1D4B3B' : 'var(--card-bg)',
-                color: govCategory === 'all' ? '#FFFFFF' : 'var(--ink-strong)',
-                borderColor: govCategory === 'all' ? '#1D4B3B' : 'var(--card-border)',
-                fontWeight: govCategory === 'all' ? 700 : 500,
-                padding: '6px 12px',
-              }}
-            >
-              {isIt ? 'Tutte' : 'All'} <span className="oa-mono" style={{ opacity: 0.72, marginLeft: '4px' }}>{GOVERNMENTS.length}</span>
-            </button>
-            {GOV_CATEGORIES.map((cat) => {
-              const active = govCategory === cat.id;
-              const count = allGovWithCat.filter((row) => row.catId === cat.id).length;
-              return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => setGovCategory(cat.id)}
-                  className="oa-pill"
-                  style={{
-                    cursor: 'pointer',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '6px',
-                    background: active ? cat.color : 'var(--card-bg)',
-                    color: active ? '#FFFFFF' : 'var(--ink-strong)',
-                    borderColor: active ? cat.color : 'var(--card-border)',
-                    fontWeight: active ? 700 : 500,
-                    padding: '6px 12px',
-                  }}
-                >
-                  <GovernmentCategoryIcon category={cat.id} size={13} color={active ? '#FFFFFF' : cat.color} />
-                  <span>{isIt ? cat.label_it : cat.label_en}</span>
-                  <span className="oa-mono" style={{ opacity: 0.75, fontSize: '10.5px' }}>{count}</span>
-                </button>
-              );
-            })}
-          </div>
-        )}
 
         {/* Interactive Web View */}
         {viewMode === 'web' && tab !== 'values' && (() => {
@@ -622,375 +953,355 @@ export default function AtlasPage() {
           );
         })()}
 
-        {/* Ideologies List */}
-        {tab === 'ideologies' && viewMode === 'list' && (
-          anchorRows.length === 0 ? (
-            <div className="oa-card" style={{ textAlign: 'center', padding: '2.5rem' }}>
-              <strong style={{ display: 'block', marginBottom: '8px' }}>
-                {isIt ? 'Nessun pensatore trovato' : 'No thinkers match your filter'}
-              </strong>
-              <button type="button" className="oa-btn oa-btn-secondary" onClick={() => { setQuery(''); setSpectrumFilter('all'); }}>
-                {isIt ? 'Mostra tutti' : 'Reset filters'}
-              </button>
-            </div>
-          ) : (
-            <div className="oa-grid-2">
-              {anchorRows.map((m) => {
-                const fam = SPECTRUM_FAMILIES.find((f) => f.id === m.familyId) ?? SPECTRUM_FAMILIES[2]!;
-                const prevKey = m.anchor.prevalence ?? 'established';
-                const prev = PREVALENCE_LABEL[prevKey] ?? PREVALENCE_LABEL.established!;
-                return (
-                  <div
-                    key={m.anchor.anchor_id}
-                    className="oa-card oa-card-hover"
-                    style={{
-                      display: 'flex',
-                      gap: '14px',
-                      alignItems: 'flex-start',
-                      borderLeft: `4px solid ${fam.color}`,
-                    }}
-                  >
+        {/* Ideologies Grid (Grouped by Spectrum Family + Balanced 2-Row Cards) */}
+        {tab === 'ideologies' && viewMode === 'list' &&
+          renderGroupedSection({
+            items: anchorRows,
+            groupEnabled: spectrumFilter === 'all' && sortMode === 'default' && !q,
+            getGroupKey: (m) => m.familyId,
+            renderGroupHeader: (key, count) => {
+              const fam = SPECTRUM_FAMILIES.find((f) => f.id === key) ?? SPECTRUM_FAMILIES[2]!;
+              return renderGroupDivider(
+                <SpectrumBadge id={fam.id} color={fam.color} size={24} iconSize={13} />,
+                isIt ? fam.title_it : fam.title_en,
+                count,
+                fam.color
+              );
+            },
+            emptyTitle: isIt ? 'Nessun pensatore trovato' : 'No thinkers match your filter',
+            onReset: () => { setQuery(''); setSpectrumFilter('all'); },
+            renderCard: (m) => {
+              const fam = SPECTRUM_FAMILIES.find((f) => f.id === m.familyId) ?? SPECTRUM_FAMILIES[2]!;
+              const prevKey = m.anchor.prevalence ?? 'established';
+              const prev = PREVALENCE_LABEL[prevKey] ?? PREVALENCE_LABEL.established!;
+              return (
+                <button
+                  key={m.anchor.anchor_id}
+                  type="button"
+                  onClick={() => setDetailItem({ kind: 'anchor', data: m })}
+                  className="oa-card oa-card-hover oa-atlas-card-btn"
+                  style={{ borderTop: `2.5px solid ${fam.color}` }}
+                >
+                  {/* Row 1: Portrait + Name + Match % */}
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                     <img
                       src={`${BASE_PATH}/portraits/${m.anchor.anchor_id}.jpg`}
                       alt={m.anchor.thinker_name}
-                      width={66}
-                      height={66}
+                      width={50}
+                      height={50}
                       style={{
-                        width: '66px',
-                        height: '66px',
-                        borderRadius: '14px',
+                        width: '50px',
+                        height: '50px',
+                        borderRadius: '12px',
                         objectFit: 'cover',
                         objectPosition: 'top center',
                         flexShrink: 0,
                         border: '1px solid var(--card-border)',
                       }}
                     />
-                    <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', alignItems: 'flex-start' }}>
-                        <strong style={{ fontSize: '1rem', color: 'var(--ink-strong)', lineHeight: 1.25 }}>{m.anchor.label}</strong>
-                        {hasProfile && (
-                          <span className="oa-mono" style={fitBadgeStyle(Math.round(m.fitPct))}>
-                            {Math.round(m.fitPct)}%
-                          </span>
-                        )}
-                      </div>
-                      <div style={{ fontSize: '0.84rem', color: 'var(--quiet)' }}>
-                        {m.anchor.thinker_name} · {m.anchor.thinker_role}
-                      </div>
-                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '5px', alignItems: 'center', marginTop: '2px' }}>
-                        <span
-                          style={{
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: '4px',
-                            padding: '2px 8px',
-                            borderRadius: '999px',
-                            background: 'var(--card-soft)',
-                            border: `1px solid ${fam.color}44`,
-                            fontSize: '0.7rem',
-                            fontWeight: 600,
-                            color: 'var(--ink-strong)',
-                          }}
-                        >
-                          <SpectrumIcon id={fam.id} size={11} color={fam.color} />
-                          {isIt ? fam.title_it : fam.title_en}
-                        </span>
-                        <span
-                          className="oa-mono"
-                          style={{
-                            padding: '2px 7px',
-                            borderRadius: '999px',
-                            background: prev.bg,
-                            color: isDark ? '#F3F7F4' : prev.fg,
-                            fontSize: '0.66rem',
-                            fontWeight: 600,
-                          }}
-                        >
-                          {isIt ? prev.it : prev.en}
-                        </span>
-                      </div>
-                      <div style={{ fontSize: '0.79rem', color: 'var(--quiet)', marginTop: '2px' }}>
-                        {m.anchor.school_of_thought}
-                      </div>
-                      <div className="oa-mono" style={{ fontSize: '0.7rem', color: 'var(--quiet)', marginTop: '3px', paddingTop: '5px', borderTop: '1px solid var(--hair)' }}>
-                        {m.anchor.primary_texts.join(' · ')}
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <strong
+                        style={{
+                          display: '-webkit-box',
+                          WebkitLineClamp: 2,
+                          WebkitBoxOrient: 'vertical',
+                          overflow: 'hidden',
+                          fontSize: '0.96rem',
+                          color: 'var(--ink-strong)',
+                          lineHeight: 1.22,
+                        }}
+                      >
+                        {m.anchor.label}
+                      </strong>
+                      <div style={{ fontSize: '0.8rem', color: 'var(--quiet)', marginTop: '2px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                        {m.anchor.thinker_name}
                       </div>
                     </div>
+                    {hasProfile && (
+                      <span className="oa-mono" style={fitBadgeStyle(Math.round(m.fitPct))}>
+                        {Math.round(m.fitPct)}%
+                      </span>
+                    )}
                   </div>
-                );
-              })}
-            </div>
-          )
-        )}
 
-        {/* Governments List (Categorized Icons + Structured Metadata) */}
-        {tab === 'governments' && viewMode === 'list' && (
-          govRows.length === 0 ? (
-            <div className="oa-card" style={{ textAlign: 'center', padding: '2.5rem' }}>
-              <strong style={{ display: 'block', marginBottom: '8px' }}>
-                {isIt ? 'Nessuna forma di governo trovata' : 'No forms of government match your filter'}
-              </strong>
-              <button type="button" className="oa-btn oa-btn-secondary" onClick={() => { setQuery(''); setGovCategory('all'); }}>
-                {isIt ? 'Mostra tutte' : 'Reset filters'}
-              </button>
-            </div>
-          ) : (
-            <div className="oa-grid-2">
-              {govRows.map(({ g, catId, fitPct }) => {
-                const meta = GOV_CATEGORY_MAP[catId];
-                const rawSub = isIt ? g.category_it : g.category_en;
-                return (
-                  <article
-                    key={g.id}
-                    className="oa-card oa-card-hover"
+                  {/* Row 2: Full-width concise body + footer */}
+                  <div
                     style={{
-                      display: 'flex',
-                      flexDirection: 'column',
-                      gap: '10px',
-                      borderTop: `3px solid ${meta.color}`,
+                      fontSize: '0.81rem',
+                      color: 'var(--quiet)',
+                      lineHeight: 1.42,
+                      display: '-webkit-box',
+                      WebkitLineClamp: 2,
+                      WebkitBoxOrient: 'vertical',
+                      overflow: 'hidden',
                     }}
                   >
-                    <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
-                      <GovernmentCategoryBadge category={catId} size={38} iconSize={19} />
-                      <div style={{ flex: 1, minWidth: 0 }}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', alignItems: 'flex-start' }}>
-                          <strong style={{ fontSize: '1.06rem', color: 'var(--ink-strong)', lineHeight: 1.25 }}>
-                            {isIt ? g.name_it : g.name_en}
-                          </strong>
-                          {hasProfile && (
-                            <span className="oa-mono" style={fitBadgeStyle(Math.round(fitPct))}>
-                              {Math.round(fitPct)}%
-                            </span>
-                          )}
-                        </div>
-                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginTop: '4px', alignItems: 'center' }}>
-                          <span
-                            style={{
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              gap: '4px',
-                              fontSize: '0.7rem',
-                              fontWeight: 700,
-                              padding: '2px 8px',
-                              borderRadius: '999px',
-                              background: `${meta.color}18`,
-                              color: isDark ? '#F3F7F4' : meta.color,
-                              border: `1px solid ${meta.color}44`,
-                            }}
-                          >
-                            {isIt ? meta.label_it : meta.label_en}
-                          </span>
-                          <span className="oa-mono" style={{ fontSize: '0.68rem', color: 'var(--quiet)' }}>
-                            {rawSub}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
+                    {m.anchor.school_of_thought}
+                  </div>
 
-                    <p className="oa-muted" style={{ margin: 0, fontSize: '0.89rem', lineHeight: 1.5 }}>
-                      {isIt ? g.summary_it : g.summary_en}
-                    </p>
-
-                    <div
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginTop: 'auto', paddingTop: '8px', borderTop: '1px solid var(--hair)' }}>
+                    <span
+                      className="oa-mono"
                       style={{
-                        background: 'var(--card-soft)',
-                        border: '1px solid var(--card-border)',
-                        borderRadius: '12px',
-                        padding: '10px 12px',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        gap: '7px',
-                        fontSize: '0.82rem',
-                        marginTop: 'auto',
+                        padding: '2px 7px',
+                        borderRadius: '999px',
+                        background: prev.bg,
+                        color: isDark ? '#F3F7F4' : prev.fg,
+                        fontSize: '0.66rem',
+                        fontWeight: 600,
                       }}
                     >
-                      <div>
-                        <span className="oa-mono" style={{ fontSize: '0.66rem', color: 'var(--quiet)', display: 'block', letterSpacing: '0.04em' }}>
-                          {isIt ? 'ISTITUZIONI' : 'INSTITUTIONS'}
-                        </span>
-                        <span style={{ color: 'var(--ink-strong)' }}>{isIt ? g.institutions_it : g.institutions_en}</span>
-                      </div>
-                      <div style={{ borderTop: '1px solid var(--hair)', paddingTop: '6px' }}>
-                        <span className="oa-mono" style={{ fontSize: '0.66rem', color: 'var(--quiet)', display: 'block', letterSpacing: '0.04em' }}>
-                          {isIt ? 'CONTRAPPESI' : 'CHECKS & LIMITS'}
-                        </span>
-                        <span style={{ color: 'var(--ink-strong)' }}>{isIt ? g.checks_it : g.checks_en}</span>
-                      </div>
-                      <div style={{ borderTop: '1px solid var(--hair)', paddingTop: '6px' }}>
-                        <span className="oa-mono" style={{ fontSize: '0.66rem', color: 'var(--quiet)', display: 'block', letterSpacing: '0.04em' }}>
-                          {isIt ? 'ESEMPI' : 'EXAMPLES'}
-                        </span>
-                        <span style={{ color: 'var(--quiet)' }}>{isIt ? g.examples_it : g.examples_en}</span>
+                      {isIt ? prev.it : prev.en}
+                    </span>
+                    <ChevronRight size={15} color="var(--quiet)" aria-hidden="true" />
+                  </div>
+                </button>
+              );
+            },
+          })}
+
+        {/* Governments Grid (Grouped by 8 Categories + Balanced 2-Row Cards) */}
+        {tab === 'governments' && viewMode === 'list' &&
+          renderGroupedSection({
+            items: govRows,
+            groupEnabled: govCategory === 'all' && sortMode === 'default' && !q,
+            getGroupKey: (row) => row.catId,
+            renderGroupHeader: (key, count) => {
+              const cat = GOV_CATEGORY_MAP[key as GovCategoryId];
+              return renderGroupDivider(
+                <GovernmentCategoryBadge category={cat.id} size={24} iconSize={13} />,
+                isIt ? cat.label_it : cat.label_en,
+                count,
+                cat.color
+              );
+            },
+            emptyTitle: isIt ? 'Nessuna forma di governo trovata' : 'No forms of government match your filter',
+            onReset: () => { setQuery(''); setGovCategory('all'); },
+            renderCard: (row) => {
+              const meta = GOV_CATEGORY_MAP[row.catId];
+              return (
+                <button
+                  key={row.g.id}
+                  type="button"
+                  onClick={() => setDetailItem({ kind: 'gov', data: row })}
+                  className="oa-card oa-card-hover oa-atlas-card-btn"
+                  style={{ borderTop: `2.5px solid ${meta.color}` }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                    <GovernmentCategoryBadge category={row.catId} size={42} iconSize={20} />
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <strong
+                        style={{
+                          display: '-webkit-box',
+                          WebkitLineClamp: 2,
+                          WebkitBoxOrient: 'vertical',
+                          overflow: 'hidden',
+                          fontSize: '0.96rem',
+                          color: 'var(--ink-strong)',
+                          lineHeight: 1.22,
+                        }}
+                      >
+                        {isIt ? row.g.name_it : row.g.name_en}
+                      </strong>
+                      <div style={{ fontSize: '0.76rem', color: 'var(--quiet)', marginTop: '2px' }}>
+                        {isIt ? row.g.category_it : row.g.category_en}
                       </div>
                     </div>
-                  </article>
-                );
-              })}
-            </div>
-          )
-        )}
+                    {hasProfile && (
+                      <span className="oa-mono" style={fitBadgeStyle(Math.round(row.fitPct))}>
+                        {Math.round(row.fitPct)}%
+                      </span>
+                    )}
+                  </div>
 
-        {/* Countries & Systems List */}
-        {tab === 'countries' && viewMode === 'list' && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '7px' }}>
-              {(
-                [
-                  ['all', isIt ? `Tutti (${SYSTEMS.length})` : `All (${SYSTEMS.length})`],
-                  ['modern', isIt ? `Moderni (${SYSTEMS.filter((s) => (s.era ?? 'modern') === 'modern').length})` : `Modern (${SYSTEMS.filter((s) => (s.era ?? 'modern') === 'modern').length})`],
-                  ['historical', isIt ? `Storici (${SYSTEMS.filter((s) => s.era === 'historical').length})` : `Historical (${SYSTEMS.filter((s) => s.era === 'historical').length})`],
-                ] as const
-              ).map(([eKey, lbl]) => {
-                const active = era === eKey;
-                return (
-                  <button
-                    key={eKey}
-                    type="button"
-                    className="oa-pill"
-                    onClick={() => setEra(eKey)}
-                    style={{
-                      cursor: 'pointer',
-                      fontWeight: active ? 700 : 500,
-                      background: active ? '#1D4B3B' : 'var(--card-bg)',
-                      color: active ? '#FFFFFF' : 'var(--ink-strong)',
-                      borderColor: active ? '#1D4B3B' : 'var(--card-border)',
-                      padding: '6px 12px',
-                    }}
-                  >
-                    {lbl}
-                  </button>
-                );
-              })}
-            </div>
-            <div className="oa-grid-2">
-              {sysRows.map(({ s, fitPct }) => {
-                const isHist = s.era === 'historical';
-                return (
                   <div
-                    key={s.id}
-                    className="oa-card oa-card-hover"
                     style={{
-                      display: 'flex',
-                      flexDirection: 'column',
-                      gap: '8px',
-                      borderTop: `3px solid ${isHist ? '#6D4C7D' : '#2B5B84'}`,
+                      fontSize: '0.82rem',
+                      color: 'var(--quiet)',
+                      lineHeight: 1.44,
+                      display: '-webkit-box',
+                      WebkitLineClamp: 2,
+                      WebkitBoxOrient: 'vertical',
+                      overflow: 'hidden',
                     }}
                   >
-                    <div style={{ display: 'flex', justifyContent: 'space-between', gap: '10px', alignItems: 'center' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
-                        <MiniFlag id={s.id} colors={s.flag_colors} width={30} height={20} />
-                        <div style={{ minWidth: 0 }}>
-                          <strong style={{ display: 'block', color: 'var(--ink-strong)', lineHeight: 1.2 }}>{isIt ? s.name_it : s.name_en}</strong>
-                          <span className="oa-mono" style={{ fontSize: '0.68rem', color: 'var(--quiet)' }}>
-                            {isHist ? (isIt ? 'Storico' : 'Historical') : (isIt ? 'Moderno' : 'Modern')}
-                          </span>
-                        </div>
-                      </div>
-                      {hasProfile && (
-                        <span className="oa-mono" style={fitBadgeStyle(Math.round(fitPct))}>
-                          {Math.round(fitPct)}%
-                        </span>
-                      )}
-                    </div>
-                    <div style={{ fontSize: '0.86rem', color: 'var(--quiet)' }}>
-                      {isIt ? s.system_it : s.system_en}
-                    </div>
-                    <div style={{ background: 'var(--card-soft)', border: '1px solid var(--card-border)', borderRadius: '10px', padding: '9px 11px', display: 'flex', flexDirection: 'column', gap: '5px', fontSize: '0.82rem', marginTop: 'auto' }}>
-                      <div>
-                        <strong style={{ color: 'var(--ink-strong)' }}>{isIt ? 'Allineamento:' : 'Alignment:'}</strong>{' '}
-                        <span style={{ color: 'var(--ink)' }}>{isIt ? s.alignment_it : s.alignment_en}</span>
-                      </div>
-                      <div style={{ borderTop: '1px solid var(--hair)', paddingTop: '5px', color: 'var(--quiet)' }}>
-                        <strong>{isIt ? 'Attrito:' : 'Friction:'}</strong> {isIt ? s.friction_it : s.friction_en}
-                      </div>
-                    </div>
+                    {isIt ? row.g.summary_it : row.g.summary_en}
                   </div>
-                );
-              })}
-            </div>
-          </div>
-        )}
 
-        {/* Movements List */}
-        {tab === 'movements' && viewMode === 'list' && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '7px' }}>
-              {(
-                [
-                  ['all', isIt ? `Tutti (${MOVEMENTS.length})` : `All (${MOVEMENTS.length})`],
-                  ['italia_eu', isIt ? `Italia & Europa (${MOVEMENTS.filter((m) => m.region === 'italia_eu').length})` : `Italy & Europe (${MOVEMENTS.filter((m) => m.region === 'italia_eu').length})`],
-                  ['global', isIt ? `Globale (${MOVEMENTS.filter((m) => m.region === 'global').length})` : `Global (${MOVEMENTS.filter((m) => m.region === 'global').length})`],
-                  ['historical', isIt ? `Storici (${MOVEMENTS.filter((m) => m.region === 'historical').length})` : `Historical (${MOVEMENTS.filter((m) => m.region === 'historical').length})`],
-                ] as const
-              ).map(([rKey, lbl]) => {
-                const active = region === rKey;
-                return (
-                  <button
-                    key={rKey}
-                    type="button"
-                    className="oa-pill"
-                    onClick={() => setRegion(rKey)}
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginTop: 'auto', paddingTop: '8px', borderTop: '1px solid var(--hair)' }}>
+                    <span className="oa-mono" style={{ fontSize: '0.68rem', color: 'var(--quiet)' }}>
+                      {isIt ? 'Istituzioni e contrappesi' : 'Institutions & checks'}
+                    </span>
+                    <ChevronRight size={15} color="var(--quiet)" aria-hidden="true" />
+                  </div>
+                </button>
+              );
+            },
+          })}
+
+        {/* Countries & Systems Grid */}
+        {tab === 'countries' && viewMode === 'list' &&
+          renderGroupedSection({
+            items: sysRows,
+            groupEnabled: era === 'all' && sortMode === 'default' && !q,
+            getGroupKey: (row) => (row.s.era === 'historical' ? 'historical' : 'modern'),
+            renderGroupHeader: (key, count) =>
+              renderGroupDivider(
+                null,
+                key === 'historical'
+                  ? isIt ? 'Sistemi storici' : 'Historical systems'
+                  : isIt ? 'Paesi moderni' : 'Modern states',
+                count,
+                key === 'historical' ? '#6D4C7D' : '#2B5B84'
+              ),
+            emptyTitle: isIt ? 'Nessun paese trovato' : 'No systems match your filter',
+            onReset: () => { setQuery(''); setEra('all'); },
+            renderCard: (row) => {
+              const isHist = row.s.era === 'historical';
+              const eraColor = isHist ? '#6D4C7D' : '#2B5B84';
+              return (
+                <button
+                  key={row.s.id}
+                  type="button"
+                  onClick={() => setDetailItem({ kind: 'sys', data: row })}
+                  className="oa-card oa-card-hover oa-atlas-card-btn"
+                  style={{ borderTop: `2.5px solid ${eraColor}` }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                    <MiniFlag id={row.s.id} colors={row.s.flag_colors} width={38} height={25} />
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <strong style={{ display: 'block', fontSize: '0.96rem', color: 'var(--ink-strong)', lineHeight: 1.22 }}>
+                        {isIt ? row.s.name_it : row.s.name_en}
+                      </strong>
+                      <span className="oa-mono" style={{ fontSize: '0.68rem', color: 'var(--quiet)' }}>
+                        {isHist ? (isIt ? 'Storico' : 'Historical') : (isIt ? 'Moderno' : 'Modern')}
+                      </span>
+                    </div>
+                    {hasProfile && (
+                      <span className="oa-mono" style={fitBadgeStyle(Math.round(row.fitPct))}>
+                        {Math.round(row.fitPct)}%
+                      </span>
+                    )}
+                  </div>
+
+                  <div
                     style={{
-                      cursor: 'pointer',
-                      fontWeight: active ? 700 : 500,
-                      background: active ? '#1D4B3B' : 'var(--card-bg)',
-                      color: active ? '#FFFFFF' : 'var(--ink-strong)',
-                      borderColor: active ? '#1D4B3B' : 'var(--card-border)',
-                      padding: '6px 12px',
+                      fontSize: '0.82rem',
+                      color: 'var(--quiet)',
+                      lineHeight: 1.44,
+                      display: '-webkit-box',
+                      WebkitLineClamp: 2,
+                      WebkitBoxOrient: 'vertical',
+                      overflow: 'hidden',
                     }}
                   >
-                    {lbl}
-                  </button>
-                );
-              })}
-            </div>
-            <div className="oa-grid-2">
-              {movRows.map(({ m, fitPct }) => {
-                const regColor = m.region === 'italia_eu' ? '#236B4E' : m.region === 'historical' ? '#9E3B3B' : '#A67C2D';
-                const regLabel = m.region === 'italia_eu' ? 'Italia / EU' : m.region === 'historical' ? (isIt ? 'Storico' : 'Historical') : (isIt ? 'Globale' : 'Global');
-                return (
-                  <div key={m.id} className="oa-card oa-card-hover" style={{ borderLeft: `4px solid ${regColor}`, display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', alignItems: 'center' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
-                        <MiniFlag id={m.id} colors={m.flag_colors} width={28} height={18} />
-                        <div style={{ minWidth: 0 }}>
-                          <strong style={{ display: 'block', color: 'var(--ink-strong)', lineHeight: 1.2 }}>{isIt ? m.name_it : m.name_en}</strong>
-                          <span className="oa-mono" style={{ fontSize: '0.67rem', color: isDark ? '#DCE7E0' : regColor, fontWeight: 600 }}>
-                            {regLabel}
-                          </span>
-                        </div>
-                      </div>
-                      {hasProfile && (
-                        <span className="oa-mono" style={fitBadgeStyle(Math.round(fitPct))}>
-                          {Math.round(fitPct)}%
-                        </span>
-                      )}
-                    </div>
-                    <p className="oa-muted" style={{ margin: 0, fontSize: '0.87rem', lineHeight: 1.5 }}>
-                      {isIt ? m.summary_it : m.summary_en}
-                    </p>
+                    {isIt ? row.s.system_it : row.s.system_en}
                   </div>
-                );
-              })}
-            </div>
-          </div>
-        )}
+
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginTop: 'auto', paddingTop: '8px', borderTop: '1px solid var(--hair)' }}>
+                    <span className="oa-mono" style={{ fontSize: '0.68rem', color: 'var(--quiet)' }}>
+                      {isIt ? 'Allineamento e attrito' : 'Alignment & friction'}
+                    </span>
+                    <ChevronRight size={15} color="var(--quiet)" aria-hidden="true" />
+                  </div>
+                </button>
+              );
+            },
+          })}
+
+        {/* Movements Grid */}
+        {tab === 'movements' && viewMode === 'list' &&
+          renderGroupedSection({
+            items: movRows,
+            groupEnabled: region === 'all' && sortMode === 'default' && !q,
+            getGroupKey: (row) => row.m.region,
+            renderGroupHeader: (key, count) => {
+              const regColor = key === 'italia_eu' ? '#236B4E' : key === 'historical' ? '#9E3B3B' : '#A67C2D';
+              const regTitle =
+                key === 'italia_eu'
+                  ? isIt ? 'Italia & Europa' : 'Italy & Europe'
+                  : key === 'historical'
+                  ? isIt ? 'Movimenti storici' : 'Historical movements'
+                  : isIt ? 'Movimenti globali' : 'Global movements';
+              return renderGroupDivider(null, regTitle, count, regColor);
+            },
+            emptyTitle: isIt ? 'Nessun movimento trovato' : 'No movements match your filter',
+            onReset: () => { setQuery(''); setRegion('all'); },
+            renderCard: (row) => {
+              const regColor = row.m.region === 'italia_eu' ? '#236B4E' : row.m.region === 'historical' ? '#9E3B3B' : '#A67C2D';
+              const regLabel = row.m.region === 'italia_eu' ? 'Italia / EU' : row.m.region === 'historical' ? (isIt ? 'Storico' : 'Historical') : (isIt ? 'Globale' : 'Global');
+              return (
+                <button
+                  key={row.m.id}
+                  type="button"
+                  onClick={() => setDetailItem({ kind: 'mov', data: row })}
+                  className="oa-card oa-card-hover oa-atlas-card-btn"
+                  style={{ borderTop: `2.5px solid ${regColor}` }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                    <MiniFlag id={row.m.id} colors={row.m.flag_colors} width={36} height={24} />
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <strong
+                        style={{
+                          display: '-webkit-box',
+                          WebkitLineClamp: 2,
+                          WebkitBoxOrient: 'vertical',
+                          overflow: 'hidden',
+                          fontSize: '0.96rem',
+                          color: 'var(--ink-strong)',
+                          lineHeight: 1.22,
+                        }}
+                      >
+                        {isIt ? row.m.name_it : row.m.name_en}
+                      </strong>
+                      <span className="oa-mono" style={{ fontSize: '0.67rem', color: isDark ? '#DCE7E0' : regColor, fontWeight: 600 }}>
+                        {regLabel}
+                      </span>
+                    </div>
+                    {hasProfile && (
+                      <span className="oa-mono" style={fitBadgeStyle(Math.round(row.fitPct))}>
+                        {Math.round(row.fitPct)}%
+                      </span>
+                    )}
+                  </div>
+
+                  <div
+                    style={{
+                      fontSize: '0.82rem',
+                      color: 'var(--quiet)',
+                      lineHeight: 1.44,
+                      display: '-webkit-box',
+                      WebkitLineClamp: 2,
+                      WebkitBoxOrient: 'vertical',
+                      overflow: 'hidden',
+                    }}
+                  >
+                    {isIt ? row.m.summary_it : row.m.summary_en}
+                  </div>
+
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', marginTop: 'auto', paddingTop: '8px', borderTop: '1px solid var(--hair)' }}>
+                    <ChevronRight size={15} color="var(--quiet)" aria-hidden="true" />
+                  </div>
+                </button>
+              );
+            },
+          })}
 
         {/* Values, Sub-Axes, Policy & Conflicts Tab */}
         {tab === 'values' && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
             <div>
               <h2 className="oa-serif" style={{ margin: '0 0 0.85rem', fontSize: '26px', color: 'var(--ink-strong)' }}>
                 {isIt ? `${CORE_VALUES.length} Valori Fondamentali` : `${CORE_VALUES.length} Core Values`}
               </h2>
-              <div className="oa-grid-2">
+              <div className="oa-atlas-grid">
                 {CORE_VALUES.map((cv) => (
-                  <div key={cv.id} className="oa-card oa-card-hover" style={{ borderLeft: `4px solid ${cv.color}` }}>
-                    <strong style={{ color: 'var(--ink-strong)' }}>{isIt ? cv.name_it : cv.name_en}</strong>
-                    <div className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--quiet)', margin: '3px 0 6px' }}>
+                  <div key={cv.id} className="oa-card oa-card-hover" style={{ borderTop: `2.5px solid ${cv.color}`, padding: '18px' }}>
+                    <strong style={{ color: 'var(--ink-strong)', fontSize: '0.96rem' }}>{isIt ? cv.name_it : cv.name_en}</strong>
+                    <div className="oa-mono" style={{ fontSize: '0.7rem', color: 'var(--quiet)', margin: '4px 0 6px' }}>
                       {isIt ? `${cv.neg_label_it} ↔ ${cv.pos_label_it}` : `${cv.neg_label_en} ↔ ${cv.pos_label_en}`}
                     </div>
-                    <p className="oa-muted" style={{ margin: 0, fontSize: '0.85rem', lineHeight: 1.5 }}>
+                    <p className="oa-muted" style={{ margin: 0, fontSize: '0.83rem', lineHeight: 1.48 }}>
                       {isIt ? cv.desc_it : cv.desc_en}
                     </p>
                   </div>
@@ -1002,9 +1313,9 @@ export default function AtlasPage() {
               <h2 className="oa-serif" style={{ margin: '0 0 0.85rem', fontSize: '26px', color: 'var(--ink-strong)' }}>
                 {isIt ? '12 Sottocategorie Analitiche' : '12 Analytical Sub-Axes'}
               </h2>
-              <div className="oa-grid-3">
+              <div className="oa-atlas-grid">
                 {SUB_AXES.map((sa) => (
-                  <div key={sa.id} className="oa-card oa-card-hover" style={{ borderTop: `3px solid ${sa.color}`, display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                  <div key={sa.id} className="oa-card oa-card-hover" style={{ borderTop: `2.5px solid ${sa.color}`, display: 'flex', flexDirection: 'column', gap: '8px', padding: '18px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                       <SubAxisBadge id={sa.id} color={sa.color} size={28} iconSize={15} />
                       <div style={{ minWidth: 0 }}>
@@ -1031,7 +1342,7 @@ export default function AtlasPage() {
               </h2>
               <div className="oa-grid-2">
                 {POLICY_ISSUES.map((pi) => (
-                  <div key={pi.id} className="oa-card oa-card-hover" style={{ borderLeft: `4px solid ${pi.color}`, display: 'flex', alignItems: 'center', gap: '12px' }}>
+                  <div key={pi.id} className="oa-card oa-card-hover" style={{ borderTop: `2.5px solid ${pi.color}`, display: 'flex', alignItems: 'center', gap: '12px', padding: '18px' }}>
                     <PolicyBadge id={pi.id} color={pi.color} size={30} iconSize={16} />
                     <div style={{ minWidth: 0 }}>
                       <strong style={{ display: 'block', color: 'var(--ink-strong)' }}>{isIt ? pi.topic_it : pi.topic_en}</strong>
@@ -1048,16 +1359,16 @@ export default function AtlasPage() {
               <h2 className="oa-serif" style={{ margin: '0 0 0.85rem', fontSize: '26px', color: 'var(--ink-strong)' }}>
                 {isIt ? `${CONFLICTS.length} Conflitti e Dilemmi` : `${CONFLICTS.length} Conflicts & Dilemmas`}
               </h2>
-              <div className="oa-grid-2">
+              <div className="oa-atlas-grid">
                 {CONFLICTS.map((cf) => (
-                  <div key={cf.id} className="oa-card oa-card-hover" style={{ borderLeft: '4px solid var(--accent-em)' }}>
+                  <div key={cf.id} className="oa-card oa-card-hover" style={{ borderTop: '2.5px solid var(--accent-em)', padding: '18px' }}>
                     <span className="oa-mono" style={{ fontSize: '0.68rem', color: 'var(--quiet)' }}>
                       {cf.category.toUpperCase()}
                     </span>
-                    <div style={{ fontWeight: 700, margin: '2px 0', color: 'var(--ink-strong)' }}>
+                    <div style={{ fontWeight: 700, margin: '2px 0', color: 'var(--ink-strong)', fontSize: '0.94rem' }}>
                       {isIt ? cf.title_it : cf.title_en}
                     </div>
-                    <div className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--quiet)' }}>
+                    <div className="oa-mono" style={{ fontSize: '0.7rem', color: 'var(--quiet)' }}>
                       {isIt ? `${cf.side_a_it} ↔ ${cf.side_b_it}` : `${cf.side_a_en} ↔ ${cf.side_b_en}`}
                     </div>
                   </div>
@@ -1067,6 +1378,237 @@ export default function AtlasPage() {
           </div>
         )}
       </div>
+
+      {/* Interactive Detail Modal */}
+      {detailItem && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setDetailItem(null)}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 80,
+            background: 'rgba(12, 18, 15, 0.56)',
+            backdropFilter: 'blur(4px)',
+            WebkitBackdropFilter: 'blur(4px)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '20px',
+          }}
+        >
+          <div
+            className="oa-card"
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              width: '100%',
+              maxWidth: '580px',
+              maxHeight: '86vh',
+              overflowY: 'auto',
+              padding: '24px',
+              borderRadius: '22px',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '18px',
+            }}
+          >
+            {/* Modal Header */}
+            <div style={{ display: 'flex', alignItems: 'flex-start', gap: '14px' }}>
+              {detailItem.kind === 'anchor' && (
+                <img
+                  src={`${BASE_PATH}/portraits/${detailItem.data.anchor.anchor_id}.jpg`}
+                  alt={detailItem.data.anchor.thinker_name}
+                  width={72}
+                  height={72}
+                  style={{ width: '72px', height: '72px', borderRadius: '16px', objectFit: 'cover', objectPosition: 'top center', border: '1px solid var(--card-border)', flexShrink: 0 }}
+                />
+              )}
+              {detailItem.kind === 'gov' && (
+                <GovernmentCategoryBadge category={detailItem.data.catId} size={52} iconSize={26} />
+              )}
+              {(detailItem.kind === 'sys' || detailItem.kind === 'mov') && (
+                <MiniFlag
+                  id={detailItem.kind === 'sys' ? detailItem.data.s.id : detailItem.data.m.id}
+                  colors={detailItem.kind === 'sys' ? detailItem.data.s.flag_colors : detailItem.data.m.flag_colors}
+                  width={56}
+                  height={36}
+                />
+              )}
+
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <h2 className="oa-serif" style={{ margin: 0, fontSize: '22px', color: 'var(--ink-strong)', lineHeight: 1.2 }}>
+                  {detailItem.kind === 'anchor'
+                    ? detailItem.data.anchor.label
+                    : detailItem.kind === 'gov'
+                    ? (isIt ? detailItem.data.g.name_it : detailItem.data.g.name_en)
+                    : detailItem.kind === 'sys'
+                    ? (isIt ? detailItem.data.s.name_it : detailItem.data.s.name_en)
+                    : (isIt ? detailItem.data.m.name_it : detailItem.data.m.name_en)}
+                </h2>
+                <div style={{ fontSize: '0.88rem', color: 'var(--quiet)', marginTop: '4px' }}>
+                  {detailItem.kind === 'anchor'
+                    ? `${detailItem.data.anchor.thinker_name} · ${detailItem.data.anchor.thinker_role}`
+                    : detailItem.kind === 'gov'
+                    ? (isIt ? GOV_CATEGORY_MAP[detailItem.data.catId].label_it : GOV_CATEGORY_MAP[detailItem.data.catId].label_en)
+                    : detailItem.kind === 'sys'
+                    ? (isIt ? detailItem.data.s.system_it : detailItem.data.s.system_en)
+                    : detailItem.data.m.region === 'italia_eu' ? 'Italia / EU' : detailItem.data.m.region === 'historical' ? (isIt ? 'Storico' : 'Historical') : (isIt ? 'Globale' : 'Global')}
+                </div>
+                {hasProfile && (
+                  <div style={{ marginTop: '8px' }}>
+                    <span className="oa-mono" style={fitBadgeStyle(Math.round(detailItem.data.fitPct))}>
+                      {Math.round(detailItem.data.fitPct)}% {isIt ? 'affinità' : 'match'}
+                    </span>
+                  </div>
+                )}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setDetailItem(null)}
+                aria-label={isIt ? 'Chiudi dettaglio' : 'Close details'}
+                style={{
+                  width: '34px',
+                  height: '34px',
+                  borderRadius: '999px',
+                  border: '1px solid var(--card-border)',
+                  background: 'var(--card-soft)',
+                  color: 'var(--ink-strong)',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  cursor: 'pointer',
+                  flexShrink: 0,
+                }}
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            {/* Modal Body */}
+            {detailItem.kind === 'anchor' && (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                <div style={{ padding: '12px 14px', borderRadius: '12px', background: 'var(--card-soft)', border: '1px solid var(--card-border)', fontSize: '0.88rem' }}>
+                  <span className="oa-mono" style={{ display: 'block', fontSize: '0.66rem', color: 'var(--quiet)', marginBottom: '3px' }}>
+                    {isIt ? 'SCUOLA DI PENSIERO' : 'SCHOOL OF THOUGHT'}
+                  </span>
+                  <strong style={{ color: 'var(--ink-strong)' }}>{detailItem.data.anchor.school_of_thought}</strong>
+                </div>
+                <div>
+                  <span className="oa-mono" style={{ display: 'block', fontSize: '0.68rem', color: 'var(--quiet)', marginBottom: '6px' }}>
+                    {isIt ? 'TESTI DI RIFERIMENTO' : 'PRIMARY TEXTS'}
+                  </span>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                    {detailItem.data.anchor.primary_texts.map((book) => (
+                      <div key={book} style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontSize: '0.86rem', color: 'var(--ink-strong)' }}>
+                        <BookOpen size={14} color="var(--accent-em)" style={{ flexShrink: 0 }} aria-hidden="true" />
+                        <span>{book}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {detailItem.kind === 'gov' && (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                <p className="oa-muted" style={{ margin: 0, fontSize: '0.92rem', lineHeight: 1.55 }}>
+                  {isIt ? detailItem.data.g.summary_it : detailItem.data.g.summary_en}
+                </p>
+                <div style={{ background: 'var(--card-soft)', border: '1px solid var(--card-border)', borderRadius: '12px', padding: '12px 14px', display: 'flex', flexDirection: 'column', gap: '9px', fontSize: '0.85rem' }}>
+                  <div>
+                    <span className="oa-mono" style={{ fontSize: '0.66rem', color: 'var(--quiet)', display: 'block' }}>{isIt ? 'ISTITUZIONI' : 'INSTITUTIONS'}</span>
+                    <span style={{ color: 'var(--ink-strong)' }}>{isIt ? detailItem.data.g.institutions_it : detailItem.data.g.institutions_en}</span>
+                  </div>
+                  <div style={{ borderTop: '1px solid var(--hair)', paddingTop: '8px' }}>
+                    <span className="oa-mono" style={{ fontSize: '0.66rem', color: 'var(--quiet)', display: 'block' }}>{isIt ? 'CONTRAPPESI' : 'CHECKS & LIMITS'}</span>
+                    <span style={{ color: 'var(--ink-strong)' }}>{isIt ? detailItem.data.g.checks_it : detailItem.data.g.checks_en}</span>
+                  </div>
+                  <div style={{ borderTop: '1px solid var(--hair)', paddingTop: '8px' }}>
+                    <span className="oa-mono" style={{ fontSize: '0.66rem', color: 'var(--quiet)', display: 'block' }}>{isIt ? 'ESEMPI' : 'EXAMPLES'}</span>
+                    <span style={{ color: 'var(--quiet)' }}>{isIt ? detailItem.data.g.examples_it : detailItem.data.g.examples_en}</span>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {detailItem.kind === 'sys' && (
+              <div style={{ background: 'var(--card-soft)', border: '1px solid var(--card-border)', borderRadius: '12px', padding: '12px 14px', display: 'flex', flexDirection: 'column', gap: '9px', fontSize: '0.86rem' }}>
+                <div>
+                  <span className="oa-mono" style={{ fontSize: '0.66rem', color: 'var(--quiet)', display: 'block' }}>{isIt ? 'ALLINEAMENTO' : 'ALIGNMENT'}</span>
+                  <span style={{ color: 'var(--ink-strong)' }}>{isIt ? detailItem.data.s.alignment_it : detailItem.data.s.alignment_en}</span>
+                </div>
+                <div style={{ borderTop: '1px solid var(--hair)', paddingTop: '8px' }}>
+                  <span className="oa-mono" style={{ fontSize: '0.66rem', color: 'var(--quiet)', display: 'block' }}>{isIt ? 'ATTRITO' : 'FRICTION'}</span>
+                  <span style={{ color: 'var(--quiet)' }}>{isIt ? detailItem.data.s.friction_it : detailItem.data.s.friction_en}</span>
+                </div>
+              </div>
+            )}
+
+            {detailItem.kind === 'mov' && (
+              <p className="oa-muted" style={{ margin: 0, fontSize: '0.92rem', lineHeight: 1.56 }}>
+                {isIt ? detailItem.data.m.summary_it : detailItem.data.m.summary_en}
+              </p>
+            )}
+
+            {/* 6-Axis Profile Signature */}
+            {(() => {
+              const vec: Partial<Record<AxisName, number>> =
+                detailItem.kind === 'anchor'
+                  ? detailItem.data.anchor.target_vector
+                  : detailItem.kind === 'gov'
+                  ? detailItem.data.g.vector
+                  : detailItem.kind === 'sys'
+                  ? detailItem.data.s.vector
+                  : detailItem.data.m.vector;
+
+              return (
+                <div style={{ borderTop: '1px solid var(--hair)', paddingTop: '14px' }}>
+                  <span className="oa-mono" style={{ display: 'block', fontSize: '0.68rem', color: 'var(--quiet)', marginBottom: '10px', letterSpacing: '0.05em' }}>
+                    {isIt ? 'PROFILO SUI 6 ASSI' : '6-AXIS SIGNATURE'}
+                  </span>
+                  <div className="oa-grid-2" style={{ gap: '10px 16px' }}>
+                    {AXES.map((ax) => {
+                      const val = vec[ax.name] ?? 0;
+                      const pct = Math.max(0, Math.min(100, 50 + val / 2));
+                      const axColor = AXIS_COLORS[ax.name];
+                      const axisIt = isIt ? AXIS_IT[ax.name] : null;
+                      return (
+                        <div key={ax.id} style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.78rem' }}>
+                            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontWeight: 600, color: 'var(--ink-strong)' }}>
+                              <AxisIcon axis={ax.name} size={13} color={axColor} />
+                              {axisIt ? axisIt.name : ax.name}
+                            </span>
+                            <span className="oa-mono" style={{ fontSize: '0.74rem', fontWeight: 700, color: 'var(--quiet)' }}>
+                              {val > 0 ? `+${Math.round(val)}` : Math.round(val)}
+                            </span>
+                          </div>
+                          <div style={{ height: '6px', borderRadius: '999px', background: 'rgba(125, 139, 130, 0.2)', position: 'relative', overflow: 'hidden' }}>
+                            <div
+                              style={{
+                                position: 'absolute',
+                                top: 0,
+                                bottom: 0,
+                                left: val >= 0 ? '50%' : `${pct}%`,
+                                width: `${Math.abs(pct - 50)}%`,
+                                background: axColor,
+                                borderRadius: '999px',
+                              }}
+                            />
+                            <div style={{ position: 'absolute', left: '50%', top: 0, bottom: 0, width: '1px', background: 'var(--hair-strong)' }} />
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })()}
+          </div>
+        </div>
+      )}
     </Shell>
   );
 }
