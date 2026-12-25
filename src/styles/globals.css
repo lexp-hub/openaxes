@@ -1,13 +1,13 @@
 :root {
-  --site: #d3d8d1;
-  --site-deep: #c5cbc2;
-  --surface: rgba(252, 253, 252, 0.82);
+  --site: #ecefe9;
+  --site-deep: #dfe4dc;
+  --surface: #ffffff;
   --surface-hover: #ffffff;
   --ink: #24302a;
   --ink-strong: #15211c;
   --quiet: #56635b;
-  --hair: rgba(23, 34, 29, 0.11);
-  --hair-strong: rgba(23, 34, 29, 0.22);
+  --hair: rgba(21, 37, 30, 0.09);
+  --hair-strong: rgba(21, 37, 30, 0.18);
   --dark-band: #15251e;
   --dark-footer: #0d1511;
   --dark-ink: #eef2ee;
@@ -18,18 +18,18 @@
   --btn-primary-bg: #15251e;
   --btn-primary-fg: #ffffff;
   --btn-primary-hover: #1d4b3b;
-  --card-bg: #fcfdfc;
-  --card-soft: #eef2ed;
-  --card-border: rgba(23, 34, 29, 0.11);
-  --card-border-hover: rgba(23, 34, 29, 0.24);
+  --card-bg: #ffffff;
+  --card-soft: #f3f6f1;
+  --card-border: rgba(21, 37, 30, 0.09);
+  --card-border-hover: rgba(21, 37, 30, 0.2);
   --r-card: 18px;
   --r-inner: 12px;
-  --shadow-card: 0 1px 2px rgba(15, 25, 20, 0.04), 0 6px 20px rgba(15, 25, 20, 0.035);
-  --bg-primary: #d3d8d1;
-  --bg-surface: rgba(255, 255, 255, 0.72);
-  --bg-elevated: rgba(47, 50, 47, 0.05);
-  --border-subtle: rgba(47, 50, 47, 0.14);
-  --border-strong: rgba(47, 50, 47, 0.28);
+  --shadow-card: 0 1px 2px rgba(15, 25, 20, 0.04), 0 8px 24px rgba(15, 25, 20, 0.045);
+  --bg-primary: #ecefe9;
+  --bg-surface: #ffffff;
+  --bg-elevated: rgba(21, 37, 30, 0.04);
+  --border-subtle: rgba(21, 37, 30, 0.09);
+  --border-strong: rgba(21, 37, 30, 0.18);
   --text-primary: #2f322f;
   --text-secondary: #6e726d;
   --text-muted: #6e726d;
@@ -80,7 +80,13 @@ button {
   cursor: pointer;
 }
 
-/* Soft oblique window light */
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent-em);
+  outline-offset: 2px;
+}
+
+/* Soft static window light */
 .oa-light {
   position: fixed;
   inset: -20vmax;
@@ -88,15 +94,14 @@ button {
   z-index: 0;
   background: repeating-linear-gradient(
     -24deg,
-    rgba(240, 243, 238, 0) 0 70px,
-    rgba(240, 243, 238, 0.55) 70px 120px,
-    rgba(240, 243, 238, 0) 120px 190px
+    rgba(255, 255, 255, 0) 0 70px,
+    rgba(255, 255, 255, 0.45) 70px 120px,
+    rgba(255, 255, 255, 0) 120px 190px
   );
   filter: blur(26px);
-  opacity: 0.75;
+  opacity: 0.45;
   mask-image: radial-gradient(ellipse 70% 60% at 78% 18%, #000 0%, transparent 75%);
   -webkit-mask-image: radial-gradient(ellipse 70% 60% at 78% 18%, #000 0%, transparent 75%);
-  animation: oa-drift 90s ease-in-out infinite alternate;
 }
 
 @keyframes oa-drift {
@@ -146,7 +151,7 @@ button {
   top: 0;
   z-index: 40;
   width: 100%;
-  background: rgba(211, 216, 209, 0.88);
+  background: rgba(236, 239, 233, 0.88);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--hair);
@@ -543,11 +548,10 @@ button {
   min-width: 0;
   overflow-wrap: break-word;
   box-shadow: var(--shadow-card);
-  animation: oa-fade-in 0.28s ease both;
 }
 
 .oa-card-hover {
-  transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
 }
 
 .oa-card-hover:hover {
@@ -576,7 +580,7 @@ button {
   font-weight: 600;
   font-size: 14px;
   border: 1px solid transparent;
-  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease, transform 0.12s ease;
+  transition: background-color 0.12s ease, border-color 0.12s ease, opacity 0.12s ease, transform 0.1s ease;
 }
 
 .oa-btn:active {
@@ -612,8 +616,9 @@ button {
   gap: 2px;
   padding: 3px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid var(--hair-strong);
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 1px 2px rgba(15, 25, 20, 0.04);
   height: 36px;
 }
 
@@ -675,8 +680,8 @@ button {
   font-size: 11.5px;
   padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.65);
-  border: 1px solid var(--hair);
+  background: var(--card-soft);
+  border: 1px solid var(--card-border);
   color: var(--quiet);
   max-width: 100%;
 }
@@ -725,21 +730,23 @@ button {
   position: absolute;
   border-radius: 20px;
   pointer-events: none;
-  border: 1px solid rgba(47, 50, 47, 0.14);
-  background: #edf0eb;
-  transition: transform 0.2s ease, opacity 0.2s ease;
+  border: 1px solid var(--card-border);
+  background: var(--card-soft);
+  transition: transform 0.16s ease, opacity 0.16s ease;
 }
 
 .oa-deck-peek-1 {
   inset: 8px 10px 6px 10px;
   z-index: 1;
-  background: #f4f6f3;
+  background: var(--card-bg);
+  opacity: 0.82;
 }
 
 .oa-deck-peek-2 {
   inset: 16px 22px 0 22px;
   z-index: 0;
-  background: #e7ebe5;
+  background: var(--card-soft);
+  opacity: 0.7;
 }
 
 .oa-deck-front {
@@ -748,7 +755,7 @@ button {
 }
 
 .oa-card-deferring {
-  animation: oa-card-defer-anim 0.2s ease forwards;
+  animation: oa-card-defer-anim 0.14s cubic-bezier(0.4, 0, 1, 1) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -773,11 +780,11 @@ button {
   .oa-mobile-nav a {
     font-size: 12.5px;
     font-weight: 500;
-    color: #464c46;
+    color: var(--ink);
     padding: 5px 12px;
     border-radius: 999px;
-    border: 1px solid transparent;
-    background: rgba(255, 255, 255, 0.45);
+    border: 1px solid var(--card-border);
+    background: var(--card-bg);
     white-space: nowrap;
   }
   .oa-mobile-nav a[data-active='true'] {
@@ -813,6 +820,12 @@ button {
 /* Mobile compactness helpers */
 .oa-option-btn {
   padding: 0.95rem 1.05rem;
+  transition: border-color 0.12s ease, background-color 0.12s ease, transform 0.1s ease;
+}
+
+.oa-option-btn:hover {
+  border-color: var(--card-border-hover);
+  background: var(--card-soft);
 }
 
 .oa-eval-aside-summary {
@@ -937,7 +950,7 @@ html[data-theme='dark'] .oa-band-full-dark {
 }
 
 html[data-theme='dark'] .oa-light {
-  opacity: 0.08;
+  opacity: 0.06;
 }
 
 html[data-theme='dark'] .oa-grain {
@@ -1048,10 +1061,9 @@ html[data-theme='dark'] textarea::placeholder {
   color: #7d9185 !important;
 }
 
-html[data-theme='dark'] .oa-option-btn {
-  background: var(--card-soft) !important;
-  border-color: var(--hair-strong) !important;
-  color: #e8ece6 !important;
+html[data-theme='dark'] .oa-option-btn:hover {
+  border-color: rgba(167, 243, 208, 0.35);
+  background: #22332b;
 }
 
 html[data-theme='dark'] .oa-option-btn strong {
@@ -1068,34 +1080,34 @@ html[data-theme='dark'] .oa-deck-peek {
   width: 34px;
   height: 34px;
   border-radius: 999px;
-  border: 1px solid var(--hair);
-  background: rgba(255, 255, 255, 0.65);
-  color: #1e241f;
+  border: 1px solid var(--card-border);
+  background: var(--card-bg);
+  color: var(--ink-strong);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition: background-color 0.12s ease, color 0.12s ease;
   flex-shrink: 0;
 }
 
 .oa-theme-btn:hover {
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--card-soft);
 }
 
 /* Quiz card entrance motion */
 @keyframes oa-card-enter {
   from {
     opacity: 0;
-    transform: translateY(10px) scale(0.992);
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
 .oa-card-enter {
-  animation: oa-card-enter 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: oa-card-enter 0.15s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1111,7 +1123,7 @@ html[data-theme='dark'] .oa-deck-peek {
   z-index: 30;
   margin: 0 0 26px;
   padding: 9px 0;
-  background: rgba(211, 216, 209, 0.9);
+  background: rgba(236, 239, 233, 0.92);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--hair);

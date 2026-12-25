@@ -1851,6 +1851,8 @@ export function ShareResultCard({
         style={{
           width: '100%',
           maxWidth: format === 'compact' ? '480px' : format === 'vertical' ? '520px' : '100%',
+          aspectRatio: format === 'compact' ? '900 / 1350' : format === 'vertical' ? '1080 / 1980' : '1600 / 1280',
+          background: '#1C2229',
           height: 'auto',
           borderRadius: '16px',
           boxShadow: '0 24px 60px rgba(47, 50, 47, 0.18)',
@@ -2036,6 +2038,8 @@ export function ShareResultCard({
           style={{
             width: '100%',
             maxWidth: format === 'compact' ? '440px' : format === 'vertical' ? '560px' : '100%',
+            aspectRatio: format === 'compact' ? '900 / 1350' : format === 'vertical' ? '1080 / 1980' : '1600 / 1280',
+            background: '#1C2229',
             height: 'auto',
             borderRadius: '12px',
             boxShadow: '0 14px 36px rgba(23, 34, 29, 0.14)',

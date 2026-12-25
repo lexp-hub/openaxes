@@ -312,7 +312,7 @@ export function CardStackShowcase() {
                     transition:
                       isFront && isDraggingRef.current
                         ? 'none'
-                        : 'transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease',
+                        : 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease',
                     opacity,
                     borderRadius: '18px',
                     background: 'var(--card-bg)',

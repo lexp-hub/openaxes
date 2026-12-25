@@ -253,9 +253,9 @@ export function HomeSpectrumSection() {
               gap: '8px',
               padding: '16px 17px',
               borderRadius: '16px',
-              background: isDark ? 'var(--card-bg)' : tile.bg,
-              border: isDark ? '1px solid var(--card-border)' : '1px solid rgba(23, 34, 29, 0.11)',
-              borderLeft: isDark ? `3.5px solid ${tile.color}` : undefined,
+              background: 'var(--card-bg)',
+              border: '1px solid var(--card-border)',
+              borderLeft: `3.5px solid ${tile.color}`,
               minWidth: 0,
             }}
           >
@@ -270,11 +270,11 @@ export function HomeSpectrumSection() {
                 }}
                 aria-hidden="true"
               />
-              <strong style={{ fontSize: '14.5px', color: isDark ? 'var(--ink-strong)' : '#17221D', lineHeight: 1.25 }}>
+              <strong style={{ fontSize: '14.5px', color: 'var(--ink-strong)', lineHeight: 1.25 }}>
                 {isIt ? tile.title_it : tile.title_en}
               </strong>
             </div>
-            <p style={{ margin: 0, fontSize: '13px', lineHeight: 1.48, color: isDark ? 'var(--quiet)' : '#4A524C' }}>
+            <p style={{ margin: 0, fontSize: '13px', lineHeight: 1.48, color: 'var(--quiet)' }}>
               {isIt ? tile.desc_it : tile.desc_en}
             </p>
           </Link>

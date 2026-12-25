@@ -39,20 +39,13 @@ export function QuestionCard({
   isDeferredReview = false,
 }: QuestionCardProps) {
   const [selectedChoiceId, setSelectedChoiceId] = useState<string | null>(null);
-  const [showContext, setShowContext] = useState(true);
+  const [showContext, setShowContext] = useState(false);
   const [activeTerm, setActiveTerm] = useState<GlossaryEntry | null>(null);
   const [largeText, setLargeText] = useState(false);
   const [instantAdvance, setInstantAdvance] = useState(true);
   const [isDeferring, setIsDeferring] = useState(false);
   const [showUnderstand, setShowUnderstand] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  // On phones keep the plain-words box collapsed by default so prompt + all choices fit on one screen
-  useEffect(() => {
-    if (typeof window !== 'undefined' && window.innerWidth <= 768) {
-      setShowContext(false);
-    }
-  }, []);
 
   const locale = useLocaleStore((s) => s.locale);
   const isDark = useThemeStore((s) => s.theme) === 'dark';
@@ -95,7 +88,7 @@ export function QuestionCard({
         if (timerRef.current) clearTimeout(timerRef.current);
         timerRef.current = setTimeout(() => {
           onSubmit(choiceId);
-        }, 170);
+        }, 110);
       }
     },
     [instantAdvance, isDeferring, onSubmit]
@@ -107,7 +100,7 @@ export function QuestionCard({
     setIsDeferring(true);
     timerRef.current = setTimeout(() => {
       onDefer();
-    }, 180);
+    }, 135);
   }, [canDefer, isDeferring, onDefer]);
 
   // Keyboard shortcuts: 1-4 select, Enter confirm, S defer, Backspace undo
@@ -169,8 +162,8 @@ export function QuestionCard({
           flexDirection: 'column',
           gap: '1rem',
           background: 'var(--card-bg)',
-          border: isDeferredReview ? '1.5px solid #D97706' : '1px solid var(--hair-strong)',
-          boxShadow: '0 10px 28px rgba(23, 34, 29, 0.06)',
+          border: isDeferredReview ? '1.5px solid #D97706' : '1px solid var(--card-border)',
+          boxShadow: 'var(--shadow-card)',
         }}
       >
         {/* Top Row: Category + Tier + Reading Comfort Controls */}
@@ -366,8 +359,8 @@ export function QuestionCard({
                   textAlign: 'left',
                   borderRadius: '12px',
                   border: isSelected ? `2px solid ${axisColor}` : '1px solid var(--card-border)',
-                  background: isSelected ? 'var(--brand-soft)' : 'var(--card-soft)',
-                  transition: 'border-color 0.14s ease, background-color 0.14s ease, transform 0.1s ease',
+                  background: isSelected ? 'var(--brand-soft)' : 'var(--card-bg)',
+                  transition: 'border-color 0.12s ease, background-color 0.12s ease, transform 0.1s ease',
                   display: 'flex',
                   alignItems: 'flex-start',
                   gap: '0.68rem',
@@ -491,7 +484,7 @@ export function QuestionCard({
             </button>
           ) : (
             <span className="oa-hide-mobile" style={{ fontSize: '0.74rem', color: 'var(--quiet)' }}>
-              {isIt ? 'Tasti: 1–4 scegli · S rimanda' : 'Keys: 1–4 pick · S defer'}
+              {isIt ? 'Tasti: 1–4 · S · ⌫' : 'Keys: 1–4 · S · ⌫'}
             </span>
           )}
         </div>

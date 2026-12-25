@@ -85,19 +85,10 @@ export default function HomePage() {
   const isIt = locale === 'it';
   const t = UI_COPY[locale];
   const [sampleIdx, setSampleIdx] = useState(0);
-  const [autoCycle, setAutoCycle] = useState(true);
 
   useEffect(() => {
     hydrateCheckpoint();
   }, [hydrateCheckpoint]);
-
-  useEffect(() => {
-    if (!autoCycle) return;
-    const id = window.setInterval(() => {
-      setSampleIdx((i) => (i + 1) % SAMPLE_PROFILES.length);
-    }, 6500);
-    return () => window.clearInterval(id);
-  }, [autoCycle]);
 
   const activeSample = SAMPLE_PROFILES[sampleIdx]!;
 
@@ -200,8 +191,8 @@ export default function HomePage() {
                             fontWeight: 700,
                             padding: '2px 7px',
                             borderRadius: '999px',
-                            background: 'var(--accent-em)',
-                            color: '#0E1512',
+                            background: 'var(--btn-primary-bg)',
+                            color: 'var(--btn-primary-fg)',
                             letterSpacing: '0.04em',
                           }}
                         >
@@ -313,8 +304,7 @@ export default function HomePage() {
           </div>
           <Link
             href="/results?demo=1"
-            key={activeSample.id}
-            style={{ display: 'flex', justifyContent: 'center', width: '100%', animation: 'oa-fade-in 0.35s ease' }}
+            style={{ display: 'flex', justifyContent: 'center', width: '100%' }}
             aria-label={isIt ? 'Apri il dossier interattivo di esempio' : 'Open interactive sample dossier'}
           >
             <ShareResultCard
@@ -327,33 +317,29 @@ export default function HomePage() {
               previewOnly
             />
           </Link>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', flexWrap: 'wrap' }}>
             {SAMPLE_PROFILES.map((prof, idx) => {
               const active = idx === sampleIdx;
               return (
                 <button
                   key={prof.id}
                   type="button"
-                  onClick={() => {
-                    setAutoCycle(false);
-                    setSampleIdx(idx);
-                  }}
-                  aria-label={isIt ? prof.label_it : prof.label_en}
+                  onClick={() => setSampleIdx(idx)}
+                  aria-pressed={active}
                   style={{
-                    border: 'none',
+                    border: active ? '1px solid var(--btn-primary-bg)' : '1px solid var(--card-border)',
                     borderRadius: '999px',
-                    height: '24px',
-                    padding: active ? '0 11px' : '0 7px',
+                    padding: '5px 11px',
                     background: active ? 'var(--btn-primary-bg)' : 'var(--card-soft)',
-                    color: active ? 'var(--btn-primary-fg)' : 'var(--ink)',
-                    fontSize: '11px',
-                    fontWeight: 600,
+                    color: active ? 'var(--btn-primary-fg)' : 'var(--quiet)',
+                    fontSize: '11.5px',
+                    fontWeight: active ? 600 : 500,
                     display: 'inline-flex',
                     alignItems: 'center',
-                    transition: 'all 0.2s ease',
+                    transition: 'background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease',
                   }}
                 >
-                  {active ? (isIt ? prof.label_it : prof.label_en) : ''}
+                  {isIt ? prof.label_it : prof.label_en}
                 </button>
               );
             })}

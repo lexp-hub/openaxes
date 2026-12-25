@@ -57,7 +57,7 @@ export function BranchIndicator({
       : null;
 
   return (
-    <div className="oa-card" style={{ padding: '0.95rem 1.2rem', background: 'var(--card-bg)' }}>
+    <div className="oa-card" style={{ padding: '0.95rem 1.2rem', background: 'var(--card-bg)', border: '1px solid var(--card-border)' }}>
       <div
         style={{
           display: 'flex',
@@ -199,7 +199,7 @@ export function BranchIndicator({
                   width: '100%',
                   height: '7px',
                   borderRadius: '999px',
-                  background: 'rgba(47, 50, 47, 0.12)',
+                  background: 'rgba(125, 139, 130, 0.18)',
                   overflow: 'hidden',
                 }}
               >
@@ -209,7 +209,7 @@ export function BranchIndicator({
                     height: '100%',
                     background: color,
                     borderRadius: '999px',
-                    transition: 'width 0.28s ease',
+                    transition: 'width 0.18s ease',
                   }}
                 />
               </div>
