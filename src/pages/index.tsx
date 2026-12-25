@@ -244,7 +244,7 @@ export default function HomePage() {
             marginBottom: '22px',
           }}
         >
-          <h2 className="oa-serif" style={{ fontSize: 'clamp(28px, 3.6vw, 42px)', margin: 0, lineHeight: 1.08 }}>
+          <h2 className="oa-serif" style={{ fontSize: 'clamp(26px, 3.2vw, 34px)', margin: 0, lineHeight: 1.08 }}>
             {isIt ? 'I 6 valori principali.' : 'The 6 core axes.'}
           </h2>
           <Link
@@ -285,7 +285,7 @@ export default function HomePage() {
                 className="oa-card oa-card-hover oa-stagger-item"
                 style={staggerStyle(idx + 1, {
                   padding: '22px',
-                  borderRadius: '20px',
+                  borderRadius: '18px',
                   display: 'flex',
                   flexDirection: 'column',
                   gap: '14px',
@@ -296,9 +296,9 @@ export default function HomePage() {
                   <span
                     className="oa-icon-pop"
                     style={staggerStyle(idx + 1, {
-                      width: '46px',
-                      height: '46px',
-                      borderRadius: '13px',
+                      width: '44px',
+                      height: '44px',
+                      borderRadius: '12px',
                       background: AXIS_COLORS[axis.name],
                       display: 'inline-flex',
                       alignItems: 'center',
@@ -306,7 +306,7 @@ export default function HomePage() {
                       flexShrink: 0,
                     })}
                   >
-                    <AxisIcon axis={axis.name} size={24} color="#FFFFFF" strokeWidth={2.05} />
+                    <AxisIcon axis={axis.name} size={22} color="#FFFFFF" strokeWidth={2.05} />
                   </span>
                   <span className="oa-mono" style={{ fontSize: '12px', fontWeight: 700, color: 'var(--quiet)' }}>
                     {String(idx + 1).padStart(2, '0')}
@@ -314,7 +314,7 @@ export default function HomePage() {
                 </div>
 
                 <div>
-                  <h3 style={{ margin: '0 0 8px', fontSize: '19.5px', fontWeight: 700, color: 'var(--ink-strong)', lineHeight: 1.2 }}>
+                  <h3 style={{ margin: '0 0 8px', fontSize: '18px', fontWeight: 700, color: 'var(--ink-strong)', lineHeight: 1.2 }}>
                     {it ? it.name : axis.name}
                   </h3>
                   <div
@@ -357,7 +357,7 @@ export default function HomePage() {
       {/* Band 7 — Single Dedicated Depth Selector Band (flush against dark footer) */}
       <section id="depth" ref={depthView.ref} data-reveal-group={depthView.state} className="oa-band-full-dark">
         <div className="oa-band-full-inner">
-          <h2 className="oa-serif" style={{ fontSize: 'clamp(28px, 3.8vw, 42px)', margin: '0 0 10px', color: '#FFFFFF' }}>
+          <h2 className="oa-serif" style={{ fontSize: 'clamp(26px, 3.4vw, 38px)', margin: '0 0 10px', color: '#FFFFFF' }}>
             {isIt ? (
               <>
                 Scegli la tua <em>profondità</em>.
@@ -389,11 +389,11 @@ export default function HomePage() {
                     flexDirection: 'column',
                     justifyContent: 'space-between',
                     gap: '22px',
-                    padding: '26px',
+                    padding: '22px',
                     borderRadius: '18px',
                     background: isRec ? '#FFFFFF' : 'rgba(255, 255, 255, 0.06)',
                     color: isRec ? '#17221D' : 'inherit',
-                    border: isRec ? '1px solid #FFFFFF' : '1px solid rgba(232, 236, 230, 0.14)',
+                    border: isRec ? '1px solid #FFFFFF' : '1px solid rgba(255, 255, 255, 0.12)',
                   })}
                 >
                   <div>
@@ -406,7 +406,7 @@ export default function HomePage() {
                         marginBottom: '8px',
                       }}
                     >
-                      <h3 style={{ margin: 0, fontSize: '25px', fontWeight: 800, letterSpacing: '-0.02em', color: isRec ? '#15211C' : '#FFFFFF', lineHeight: 1.15 }}>
+                      <h3 style={{ margin: 0, fontSize: '22px', fontWeight: 800, letterSpacing: '-0.02em', color: isRec ? '#15211C' : '#FFFFFF', lineHeight: 1.15 }}>
                         {fmt.time} · {isIt ? fmt.label_it : fmt.label_en}
                       </h3>
                       {isRec && (
@@ -429,9 +429,9 @@ export default function HomePage() {
                     <div
                       className="oa-mono"
                       style={{
-                        fontSize: '12.5px',
+                        fontSize: '13px',
                         fontWeight: 600,
-                        marginBottom: '12px',
+                        marginBottom: '10px',
                         color: isRec ? '#1D4B3B' : '#A7F3D0',
                       }}
                     >
@@ -439,9 +439,9 @@ export default function HomePage() {
                     </div>
                     <p
                       style={{
-                        fontSize: '14px',
+                        fontSize: '13.5px',
                         margin: 0,
-                        lineHeight: 1.54,
+                        lineHeight: 1.5,
                         color: isRec ? '#4B5563' : 'var(--dark-quiet)',
                       }}
                     >

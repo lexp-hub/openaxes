@@ -8,7 +8,7 @@ import {
   Landmark,
   Share2,
 } from 'lucide-react';
-import { MiniFlag } from '@/components/canvas/IdentityEmblemBadge';
+import { IdentityEmblemBadge, MiniFlag } from '@/components/canvas/IdentityEmblemBadge';
 import { AXIS_COLORS, AxisIcon } from '@/components/icons/AxisIcon';
 import {
   GOV_CATEGORY_MAP,
@@ -29,6 +29,7 @@ import {
   SPECTRUM_FAMILIES,
   SpectrumFamilyId,
   classifyAnchorFamily,
+  computeIdentityEmblems,
   rankFormsOfGovernment,
 } from '@/engine/math/projectionsExtended';
 import { useThemeStore } from '@/engine/state/useTheme';
@@ -111,10 +112,10 @@ export function HomePortraitSection() {
       className="oa-home-sec"
       style={{ padding: '52px 0 56px', borderTop: '1px solid var(--hair)' }}
     >
-      <div style={{ marginBottom: '24px' }}>
+      <div style={{ marginBottom: '22px' }}>
         <h2
           className="oa-serif"
-          style={{ margin: 0, fontSize: 'clamp(28px, 3.4vw, 38px)', lineHeight: 1.08 }}
+          style={{ margin: 0, fontSize: 'clamp(26px, 3.2vw, 34px)', lineHeight: 1.08 }}
         >
           {isIt ? 'Cosa rende diverso OpenAxes.' : 'What makes OpenAxes different.'}
         </h2>
@@ -129,7 +130,7 @@ export function HomePortraitSection() {
               className="oa-card oa-card-hover oa-stagger-item"
               style={staggerStyle(idx, {
                 padding: '22px',
-                borderRadius: '20px',
+                borderRadius: '18px',
                 display: 'flex',
                 alignItems: 'flex-start',
                 gap: '14px',
@@ -153,7 +154,7 @@ export function HomePortraitSection() {
                 <Icon size={22} strokeWidth={2} aria-hidden="true" />
               </span>
               <div style={{ minWidth: 0 }}>
-                <h3 style={{ margin: '0 0 4px', fontSize: '17.5px', fontWeight: 700, color: 'var(--ink-strong)', lineHeight: 1.2 }}>
+                <h3 style={{ margin: '0 0 4px', fontSize: '18px', fontWeight: 700, color: 'var(--ink-strong)', lineHeight: 1.2 }}>
                   {isIt ? feat.title_it : feat.title_en}
                 </h3>
                 <p className="oa-muted" style={{ margin: 0, fontSize: '13.5px', lineHeight: 1.45 }}>
@@ -170,18 +171,18 @@ export function HomePortraitSection() {
 
 const SHOWCASE_PROFILES = [
   {
-    id: 'lib_soc',
-    label_en: 'Libertarian Socialism',
-    label_it: 'Socialismo Libertario',
-    positions: new Float64Array([78, -74, 72, 28, 66, 74]),
-    doubt: new Float64Array([14, 18, 16, 26, 20, 14]),
-  },
-  {
     id: 'ordolib',
     label_en: 'Ordoliberalism',
     label_it: 'Ordoliberalismo',
     positions: new Float64Array([-32, 54, -18, -12, 18, -30]),
     doubt: new Float64Array([18, 14, 22, 20, 18, 16]),
+  },
+  {
+    id: 'lib_soc',
+    label_en: 'Libertarian Socialism',
+    label_it: 'Socialismo Libertario',
+    positions: new Float64Array([78, -74, 72, 28, 66, 74]),
+    doubt: new Float64Array([14, 18, 16, 26, 20, 14]),
   },
   {
     id: 'distributism',
@@ -203,6 +204,7 @@ const SHOWCASE_PROFILES = [
     ...computeVectorMatchPct(p.positions, p.doubt, s.vector),
   })).sort((a, b) => b.fitPct - a.fitPct);
   const topState = rankedStates[0]!;
+  const emblems = computeIdentityEmblems(p.positions);
   const topAxes = AXES_DEF.map((ax, idx) => {
     const val = p.positions[idx] ?? 0;
     return { ax, idx, val, abs: Math.abs(val), pct: Math.min(99, Math.max(51, Math.round(50 + Math.abs(val) / 2))) };
@@ -210,7 +212,7 @@ const SHOWCASE_PROFILES = [
     .sort((a, b) => b.abs - a.abs)
     .slice(0, 3);
 
-  return { ...p, topAnchor, familyId, familyMeta, topGov, govCat, govMeta, topState, topAxes };
+  return { ...p, topAnchor, familyId, familyMeta, topGov, govCat, govMeta, topState, topAxes, emblems };
 });
 
 export function HomeResultShowcase() {
@@ -240,7 +242,7 @@ export function HomeResultShowcase() {
       >
         <h2
           className="oa-serif"
-          style={{ margin: 0, fontSize: 'clamp(28px, 3.6vw, 42px)', lineHeight: 1.08 }}
+          style={{ margin: 0, fontSize: 'clamp(26px, 3.2vw, 34px)', lineHeight: 1.08 }}
         >
           {isIt ? 'Cosa contiene il tuo profilo.' : 'What your profile looks like.'}
         </h2>
@@ -277,12 +279,12 @@ export function HomeResultShowcase() {
       <article
         className="oa-card oa-stagger-item"
         style={staggerStyle(0, {
-          padding: 'clamp(22px, 3vw, 30px)',
-          borderRadius: '22px',
+          padding: '24px',
+          borderRadius: '20px',
           border: '1px solid var(--card-border)',
           display: 'flex',
           flexDirection: 'column',
-          gap: '24px',
+          gap: '22px',
         })}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '16px', flexWrap: 'wrap' }}>
@@ -299,24 +301,24 @@ export function HomeResultShowcase() {
                 fontSize: '12px',
                 fontWeight: 700,
                 color: 'var(--ink-strong)',
-                marginBottom: '10px',
+                marginBottom: '8px',
               }}
             >
               <SpectrumIcon id={prof.familyId} size={13} color={prof.familyMeta.color} />
               {isIt ? prof.familyMeta.title_it : prof.familyMeta.title_en}
             </span>
-            <h3 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(26px, 3vw, 34px)', lineHeight: 1.1, color: 'var(--ink-strong)' }}>
+            <h3 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(24px, 2.8vw, 30px)', lineHeight: 1.1, color: 'var(--ink-strong)' }}>
               {prof.topAnchor.anchor.label}
             </h3>
-            <div style={{ fontSize: '14px', color: 'var(--quiet)', marginTop: '4px' }}>
+            <div style={{ fontSize: '13.5px', color: 'var(--quiet)', marginTop: '4px' }}>
               {prof.topAnchor.anchor.school_of_thought}
             </div>
           </div>
 
           <div
             style={{
-              width: '64px',
-              height: '64px',
+              width: '60px',
+              height: '60px',
               borderRadius: '999px',
               border: '2px solid var(--hair-strong)',
               background: 'var(--card-soft)',
@@ -326,7 +328,7 @@ export function HomeResultShowcase() {
               flexShrink: 0,
             }}
           >
-            <span className="oa-mono" style={{ fontSize: '19px', fontWeight: 800, color: 'var(--ink-strong)', lineHeight: 1 }}>
+            <span className="oa-mono" style={{ fontSize: '18px', fontWeight: 800, color: 'var(--ink-strong)', lineHeight: 1 }}>
               {Math.round(prof.topAnchor.confidenceScore)}%
             </span>
           </div>
@@ -336,7 +338,7 @@ export function HomeResultShowcase() {
         <div
           className="oa-grid-3"
           style={{
-            gap: '20px',
+            gap: '18px',
             paddingTop: '18px',
             borderTop: '1px solid var(--hair)',
           }}
@@ -350,7 +352,7 @@ export function HomeResultShowcase() {
             return (
               <div key={item.ax.id} style={{ display: 'flex', flexDirection: 'column', gap: '8px', minWidth: 0 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontSize: '14.5px', fontWeight: 700, color: 'var(--ink-strong)', minWidth: 0 }}>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontSize: '14px', fontWeight: 700, color: 'var(--ink-strong)', minWidth: 0 }}>
                     <span
                       style={{
                         width: '28px',
@@ -367,7 +369,7 @@ export function HomeResultShowcase() {
                     </span>
                     <span>{axisIt ? axisIt.name : item.ax.name}</span>
                   </span>
-                  <span className="oa-mono" style={{ fontSize: '14px', fontWeight: 800, color: 'var(--ink-strong)' }}>
+                  <span className="oa-mono" style={{ fontSize: '13.5px', fontWeight: 800, color: 'var(--ink-strong)' }}>
                     {item.pct}%
                   </span>
                 </div>
@@ -386,6 +388,35 @@ export function HomeResultShowcase() {
               </div>
             );
           })}
+        </div>
+
+        {/* 8 Circular Identity Emblems (incl. Yin-Yang Balance) */}
+        <div
+          style={{
+            paddingTop: '20px',
+            borderTop: '1px solid var(--hair)',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '14px',
+          }}
+        >
+          <span className="oa-mono" style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.06em', color: 'var(--quiet)', textTransform: 'uppercase' }}>
+            {isIt ? '8 Emblemi di Identità' : '8 Identity Emblems'}
+          </span>
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(108px, 1fr))',
+              gap: '16px 10px',
+              alignItems: 'start',
+            }}
+          >
+            {prof.emblems.map((em, eIdx) => (
+              <div key={em.id} className="oa-icon-pop" style={staggerStyle(eIdx)}>
+                <IdentityEmblemBadge emblem={em} locale={locale} size={60} />
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* Bottom Summary Row inside same card */}
@@ -724,11 +755,11 @@ export function HomeAccuracySection() {
   const cExact = isDark ? '#34D399' : '#10B981';
   const cExactText = isDark ? '#6EE7B7' : '#047857';
 
-  // SVG chart geometry (viewBox 680×278)
-  const plotLeft = 56;
-  const plotTop = 28;
-  const plotW = 592;
-  const plotH = 196;
+  // Sleek proportional SVG chart geometry (viewBox 760×220)
+  const plotLeft = 48;
+  const plotTop = 24;
+  const plotW = 684;
+  const plotH = 144;
   const yFor = (pct: number) => plotTop + plotH - (pct / 100) * plotH;
   const groupW = plotW / BENCHMARK_ROWS.length;
 
@@ -740,26 +771,27 @@ export function HomeAccuracySection() {
       data-reveal-group={state}
       id="accuracy"
       className="oa-home-sec"
-      style={{ padding: '56px 0 64px', borderTop: '1px solid var(--hair)' }}
+      style={{ padding: '52px 0 56px', borderTop: '1px solid var(--hair)' }}
     >
-      <div style={{ marginBottom: '22px' }}>
+      <div style={{ marginBottom: '20px' }}>
         <h2
           className="oa-serif"
-          style={{ margin: 0, fontSize: 'clamp(28px, 3.4vw, 38px)', lineHeight: 1.08 }}
+          style={{ margin: 0, fontSize: 'clamp(26px, 3.2vw, 34px)', lineHeight: 1.08 }}
         >
           {isIt ? 'Accuratezza verificata.' : 'Verified accuracy.'}
         </h2>
       </div>
 
-      {/* Main Chart Card (minimal text, pure visual diagram) */}
+      {/* Main Chart Card (balanced proportions, minimal text) */}
       <div
         className="oa-card"
         style={{
-          padding: '24px 26px',
+          padding: '22px 24px',
+          borderRadius: '20px',
           border: '1px solid var(--card-border)',
           display: 'flex',
           flexDirection: 'column',
-          gap: '18px',
+          gap: '16px',
         }}
       >
         {/* Compact inline KPI metric strip */}
@@ -769,27 +801,25 @@ export function HomeAccuracySection() {
             flexWrap: 'wrap',
             alignItems: 'center',
             justifyContent: 'space-between',
-            gap: '16px 24px',
-            paddingBottom: '16px',
+            gap: '14px 24px',
+            paddingBottom: '14px',
             borderBottom: '1px solid var(--hair)',
           }}
         >
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '20px 32px', alignItems: 'baseline' }}>
-            <div className="oa-stagger-item" style={staggerStyle(0, { display: 'inline-flex', alignItems: 'baseline', gap: '8px' })}>
-              <span style={{ fontSize: '26px', fontWeight: 800, color: 'var(--accent-em)', lineHeight: 1 }}>100%</span>
-              <span style={{ fontSize: '13.5px', fontWeight: 600, color: 'var(--ink-strong)' }}>
-                {isIt ? 'Top-3' : 'Top-3'}
-              </span>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '18px 28px', alignItems: 'baseline' }}>
+            <div className="oa-stagger-item" style={staggerStyle(0, { display: 'inline-flex', alignItems: 'baseline', gap: '7px' })}>
+              <span style={{ fontSize: '22px', fontWeight: 800, color: 'var(--accent-em)', lineHeight: 1 }}>100%</span>
+              <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--ink-strong)' }}>Top-3</span>
             </div>
-            <div className="oa-stagger-item" style={staggerStyle(1, { display: 'inline-flex', alignItems: 'baseline', gap: '8px' })}>
-              <span style={{ fontSize: '26px', fontWeight: 800, color: 'var(--accent-em)', lineHeight: 1 }}>90%</span>
-              <span style={{ fontSize: '13.5px', fontWeight: 600, color: 'var(--ink-strong)' }}>
+            <div className="oa-stagger-item" style={staggerStyle(1, { display: 'inline-flex', alignItems: 'baseline', gap: '7px' })}>
+              <span style={{ fontSize: '22px', fontWeight: 800, color: 'var(--accent-em)', lineHeight: 1 }}>90%</span>
+              <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--ink-strong)' }}>
                 {isIt ? 'Match #1' : '#1 match'}
               </span>
             </div>
-            <div className="oa-stagger-item" style={staggerStyle(2, { display: 'inline-flex', alignItems: 'baseline', gap: '8px' })}>
-              <span style={{ fontSize: '26px', fontWeight: 800, color: 'var(--accent-em)', lineHeight: 1 }}>0%</span>
-              <span style={{ fontSize: '13.5px', fontWeight: 600, color: 'var(--ink-strong)' }}>
+            <div className="oa-stagger-item" style={staggerStyle(2, { display: 'inline-flex', alignItems: 'baseline', gap: '7px' })}>
+              <span style={{ fontSize: '22px', fontWeight: 800, color: 'var(--accent-em)', lineHeight: 1 }}>0%</span>
+              <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--ink-strong)' }}>
                 {isIt ? 'Distorsione' : 'Distortion'}
               </span>
             </div>
@@ -797,22 +827,23 @@ export function HomeAccuracySection() {
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', fontSize: '12px', color: 'var(--quiet)' }}>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-              <span style={{ width: '10px', height: '10px', borderRadius: '3px', background: cRaw, display: 'inline-block' }} />
+              <span style={{ width: '9px', height: '9px', borderRadius: '3px', background: cRaw, display: 'inline-block' }} />
               {isIt ? 'Base' : 'Baseline'}
             </span>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-              <span style={{ width: '10px', height: '10px', borderRadius: '3px', background: cNorm, display: 'inline-block' }} />
+              <span style={{ width: '9px', height: '9px', borderRadius: '3px', background: cNorm, display: 'inline-block' }} />
               {isIt ? 'Calibrato' : 'Calibrated'}
             </span>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-              <span style={{ width: '10px', height: '10px', borderRadius: '3px', background: cExact, display: 'inline-block' }} />
+              <span style={{ width: '9px', height: '9px', borderRadius: '3px', background: cExact, display: 'inline-block' }} />
               {isIt ? '#1 esatto' : 'Exact #1'}
             </span>
           </div>
         </div>
 
+        <div style={{ width: '100%', maxWidth: '760px', margin: '0 auto' }}>
         <svg
-          viewBox="0 0 680 278"
+          viewBox="0 0 760 220"
           style={{ width: '100%', height: 'auto', display: 'block' }}
           role="img"
           aria-label={
@@ -838,7 +869,7 @@ export function HomeAccuracySection() {
                   x={plotLeft - 10}
                   y={y + 4}
                   textAnchor="end"
-                  fontSize="11.5"
+                  fontSize="11"
                   fill={cTick}
                   fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
                 >
@@ -850,8 +881,8 @@ export function HomeAccuracySection() {
 
           {BENCHMARK_ROWS.map((row, idx) => {
             const centerX = plotLeft + groupW * idx + groupW / 2;
-            const barW = 42;
-            const gap = 10;
+            const barW = 30;
+            const gap = 8;
             const xRaw = centerX - (barW * 1.5 + gap);
             const xNorm = centerX - barW / 2;
             const xExact = centerX + (barW / 2 + gap);
@@ -866,16 +897,16 @@ export function HomeAccuracySection() {
                     y={y}
                     width={barW}
                     height={h}
-                    rx={7}
+                    rx={5}
                     fill={fill}
                     className="oa-bar-rise"
                     style={staggerStyle(barIdx)}
                   />
                   <text
                     x={x + barW / 2}
-                    y={y - 7}
+                    y={y - 6}
                     textAnchor="middle"
-                    fontSize="12.5"
+                    fontSize="11"
                     fontWeight="700"
                     fill={textColor}
                     fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
@@ -893,9 +924,9 @@ export function HomeAccuracySection() {
                 {drawBar(xExact, row.exactTop1, cExact, cExactText, idx * 3 + 2)}
                 <text
                   x={centerX}
-                  y={plotTop + plotH + 26}
+                  y={plotTop + plotH + 22}
                   textAnchor="middle"
-                  fontSize="14.5"
+                  fontSize="13.5"
                   fontWeight="700"
                   fill={cTitle}
                 >
@@ -903,9 +934,9 @@ export function HomeAccuracySection() {
                 </text>
                 <text
                   x={centerX}
-                  y={plotTop + plotH + 43}
+                  y={plotTop + plotH + 37}
                   textAnchor="middle"
-                  fontSize="11.5"
+                  fontSize="10.5"
                   fill={cTick}
                   fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
                 >
@@ -915,6 +946,7 @@ export function HomeAccuracySection() {
             );
           })}
         </svg>
+        </div>
       </div>
     </section>
   );

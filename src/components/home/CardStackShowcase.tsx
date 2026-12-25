@@ -212,7 +212,7 @@ export function CardStackShowcase() {
         }}
       >
         <div>
-          <h2 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(28px, 3.6vw, 40px)' }}>
+          <h2 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(26px, 3.2vw, 34px)' }}>
             {isIt ? 'Esplora gli altri test.' : 'Browse other tests.'}
           </h2>
           <p className="oa-muted" style={{ margin: '4px 0 0', fontSize: '15px' }}>
@@ -266,9 +266,9 @@ export function CardStackShowcase() {
           style={{
             position: 'relative',
             width: '100%',
-            maxWidth: '520px',
+            maxWidth: '500px',
             minWidth: 0,
-            height: '304px',
+            height: '286px',
             touchAction: 'pan-y',
           }}
         >
@@ -303,10 +303,10 @@ export function CardStackShowcase() {
                         ? 'none'
                         : 'transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease',
                     opacity,
-                    borderRadius: '20px',
+                    borderRadius: '18px',
                     background: isFront ? 'var(--card-bg)' : 'var(--card-soft)',
                     border: '1px solid var(--card-border)',
-                    padding: '24px 26px',
+                    padding: '22px',
                     display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'flex-start',
@@ -351,7 +351,7 @@ export function CardStackShowcase() {
                         >
                           {(isIt ? card.tag_it : card.tag_en).toUpperCase()}
                         </span>
-                        <h3 style={{ margin: 0, fontFamily: 'var(--sans)', fontWeight: 700, fontSize: '20px', lineHeight: 1.2, letterSpacing: '-0.02em', color: 'var(--ink-strong)' }}>
+                        <h3 style={{ margin: 0, fontFamily: 'var(--sans)', fontWeight: 700, fontSize: '18px', lineHeight: 1.2, letterSpacing: '-0.015em', color: 'var(--ink-strong)' }}>
                           {isIt ? card.title_it : card.title_en}
                         </h3>
                       </div>
@@ -377,9 +377,9 @@ export function CardStackShowcase() {
                   <p
                     style={{
                       margin: 0,
-                      fontSize: '14.5px',
+                      fontSize: '13.5px',
                       color: 'var(--quiet)',
-                      lineHeight: 1.52,
+                      lineHeight: 1.48,
                       display: '-webkit-box',
                       WebkitLineClamp: 3,
                       WebkitBoxOrient: 'vertical',
