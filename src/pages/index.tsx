@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { ArrowRight } from 'lucide-react';
-import { ShareResultCard } from '@/components/canvas/ShareResultCard';
+import { HeroPreviewCard } from '@/components/home/HeroPreviewCard';
 import { CardStackShowcase } from '@/components/home/CardStackShowcase';
 import {
   HomeAccuracySection,
@@ -14,9 +14,15 @@ import { Shell } from '@/components/layout/Shell';
 import { ScrollReveal, staggerStyle, useInView } from '@/components/ui/ScrollReveal';
 import theoreticalAnchors from '@/data/anchors/theoretical_anchors.json';
 import coreAxes from '@/data/axes/core_axes.json';
+import systemsData from '@/data/countries/systems.json';
+import governmentsData from '@/data/governments/forms_of_government.json';
 import { MODE_CONFIGS } from '@/engine/dag/traversal';
-import type { AxisDefinition, TestMode, TheoreticalAnchor } from '@/engine/dag/types';
-import { rankTheoreticalAnchors } from '@/engine/math/projection';
+import type { AxisDefinition, AxisName, TestMode, TheoreticalAnchor } from '@/engine/dag/types';
+import { computeVectorMatchPct, rankTheoreticalAnchors } from '@/engine/math/projection';
+import {
+  FormOfGovernment,
+  rankFormsOfGovernment,
+} from '@/engine/math/projectionsExtended';
 import { useOpenAxesStore } from '@/engine/state/store';
 import { AXIS_IT, MODE_IT, UI_COPY } from '@/i18n/translations';
 import { useLocaleStore } from '@/i18n/useLocale';
@@ -52,9 +58,31 @@ const FORMAT_META: Record<
   },
 };
 
+interface HomeCountrySystem {
+  id: string;
+  flag_colors?: string[];
+  name_en: string;
+  name_it: string;
+  vector: Partial<Record<AxisName, number>>;
+}
+
 const HERO_SAMPLE_POSITIONS = new Float64Array([78, -74, 72, 28, 66, 74]);
 const HERO_SAMPLE_DOUBT = new Float64Array([14, 18, 16, 26, 20, 14]);
 const HERO_SAMPLE_ANCHORS = rankTheoreticalAnchors(HERO_SAMPLE_POSITIONS, HERO_SAMPLE_DOUBT, ANCHORS);
+const HERO_SAMPLE_GOV = rankFormsOfGovernment(
+  HERO_SAMPLE_POSITIONS,
+  HERO_SAMPLE_DOUBT,
+  governmentsData as FormOfGovernment[]
+)[0]!;
+const HERO_SAMPLE_STATE = (systemsData as HomeCountrySystem[])
+  .map((s) => ({
+    id: s.id,
+    flag_colors: s.flag_colors,
+    name_en: s.name_en,
+    name_it: s.name_it,
+    fitPct: computeVectorMatchPct(HERO_SAMPLE_POSITIONS, HERO_SAMPLE_DOUBT, s.vector).fitPct,
+  }))
+  .sort((a, b) => b.fitPct - a.fitPct)[0]!;
 
 export default function HomePage() {
   const router = useRouter();
@@ -176,48 +204,13 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Right Showcase Stage — single flagship preview */}
-        <div
-          className="oa-card oa-hero-stagger oa-d3"
-          style={{
-            background: 'var(--card-bg)',
-            border: '1px solid var(--card-border)',
-            borderRadius: '24px',
-            padding: '22px 24px',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            gap: '14px',
-          }}
-        >
-          <div style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
-            <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--quiet)' }}>
-              {isIt ? 'Anteprima risultato' : 'Result preview'}
-            </span>
-            <Link
-              href="/results?demo=1"
-              className="oa-btn oa-btn-secondary"
-              style={{ padding: '7px 14px', fontSize: '12.5px' }}
-            >
-              {isIt ? 'Vedi esempio →' : 'View sample →'}
-            </Link>
-          </div>
-          <Link
-            href="/results?demo=1"
-            style={{ display: 'flex', justifyContent: 'center', width: '100%' }}
-            aria-label={isIt ? 'Apri il dossier interattivo di esempio' : 'Open interactive sample dossier'}
-          >
-            <ShareResultCard
-              modeLabel="Yggdrasil"
-              positions={HERO_SAMPLE_POSITIONS}
-              doubt={HERO_SAMPLE_DOUBT}
-              rankedAnchors={HERO_SAMPLE_ANCHORS}
-              graftCount={1}
-              defaultFormat="horizontal"
-              previewOnly
-            />
-          </Link>
-        </div>
+        {/* Right Showcase Stage — dedicated high-contrast preview card */}
+        <HeroPreviewCard
+          positions={HERO_SAMPLE_POSITIONS}
+          topAnchor={HERO_SAMPLE_ANCHORS[0]!}
+          topGov={HERO_SAMPLE_GOV}
+          topState={HERO_SAMPLE_STATE}
+        />
       </section>
 
       {/* Band 2 — What Makes OpenAxes Different (6 Real Advantages, Borderless 3×2) */}
@@ -232,7 +225,7 @@ export default function HomePage() {
         data-reveal-group={axesView.state}
         id="axes"
         className="oa-home-sec"
-        style={{ padding: '56px 0 64px', borderTop: '1px solid var(--hair)' }}
+        style={{ padding: '56px 0 64px', borderTop: '1px solid var(--hair)', scrollMarginTop: '96px' }}
       >
         <div
           style={{
@@ -355,7 +348,7 @@ export default function HomePage() {
       </ScrollReveal>
 
       {/* Band 7 — Single Dedicated Depth Selector Band (flush against dark footer) */}
-      <section id="depth" ref={depthView.ref} data-reveal-group={depthView.state} className="oa-band-full-dark">
+      <section id="depth" ref={depthView.ref} data-reveal-group={depthView.state} className="oa-band-full-dark" style={{ scrollMarginTop: '96px' }}>
         <div className="oa-band-full-inner">
           <h2 className="oa-serif" style={{ fontSize: 'clamp(26px, 3.4vw, 38px)', margin: '0 0 10px', color: '#FFFFFF' }}>
             {isIt ? (

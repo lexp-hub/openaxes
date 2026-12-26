@@ -12,12 +12,14 @@ interface ShellProps {
 
 export function Shell({ children, flushBottom = false, wide = false }: ShellProps) {
   const locale = useLocaleStore((s) => s.locale);
+  const hydrateLocale = useLocaleStore((s) => s.hydrateLocale);
   const hydrateTheme = useThemeStore((s) => s.hydrateTheme);
   const isIt = locale === 'it';
 
   useEffect(() => {
     hydrateTheme();
-  }, [hydrateTheme]);
+    hydrateLocale();
+  }, [hydrateTheme, hydrateLocale]);
 
   return (
     <>

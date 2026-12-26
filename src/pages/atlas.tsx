@@ -373,15 +373,7 @@ export default function AtlasPage() {
 
     let body: ReactNode;
     if (!groupEnabled) {
-      body = (
-        <div className="oa-atlas-grid">
-          {visibleItems.map((item, idx) => (
-            <ScrollReveal key={idx} delayMs={(idx % 3) * 40} style={{ height: '100%' }}>
-              {renderCard(item)}
-            </ScrollReveal>
-          ))}
-        </div>
-      );
+      body = <div className="oa-atlas-grid">{visibleItems.map(renderCard)}</div>;
     } else {
       const groups: { key: string; list: T[] }[] = [];
       for (const item of visibleItems) {
@@ -396,16 +388,12 @@ export default function AtlasPage() {
       body = (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
           {groups.map((grp) => (
-            <section key={grp.key} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              <ScrollReveal>{renderGroupHeader(grp.key, fullCounts.get(grp.key) ?? grp.list.length)}</ScrollReveal>
-              <div className="oa-atlas-grid">
-                {grp.list.map((item, idx) => (
-                  <ScrollReveal key={idx} delayMs={(idx % 3) * 40} style={{ height: '100%' }}>
-                    {renderCard(item)}
-                  </ScrollReveal>
-                ))}
-              </div>
-            </section>
+            <ScrollReveal key={grp.key}>
+              <section style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                {renderGroupHeader(grp.key, fullCounts.get(grp.key) ?? grp.list.length)}
+                <div className="oa-atlas-grid">{grp.list.map(renderCard)}</div>
+              </section>
+            </ScrollReveal>
           ))}
         </div>
       );
@@ -514,6 +502,7 @@ export default function AtlasPage() {
             gap: '14px',
             position: 'relative',
             overflow: 'hidden',
+            isolation: 'isolate',
           }}
         >
           <div
@@ -526,13 +515,15 @@ export default function AtlasPage() {
               height: '4px',
               display: 'grid',
               gridTemplateColumns: 'repeat(8, 1fr)',
+              borderTopLeftRadius: '22px',
+              borderTopRightRadius: '22px',
+              overflow: 'hidden',
             }}
           >
-            {GOV_CATEGORIES.map((c, idx) => (
+            {GOV_CATEGORIES.map((c) => (
               <span
                 key={c.id}
-                className="oa-antenna-seg"
-                style={staggerStyle(idx, { background: c.color, display: 'block', height: '100%' })}
+                style={{ background: c.color, display: 'block', height: '100%' }}
               />
             ))}
           </div>
@@ -574,44 +565,47 @@ export default function AtlasPage() {
           </div>
         </section>
 
-        {/* Sticky Compact Search & Filter Toolbar */}
+        {/* Sticky Compact Search & Filter Toolbar (non-colliding rows on desktop, static flow on mobile) */}
         <div className="oa-atlas-sticky">
-          {/* Row 1: Tabs + Search + View Toggle */}
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center', justifyContent: 'space-between' }}>
-            <div className="oa-subnav-strip" style={{ flex: '1 1 320px' }}>
-              {tabs.map((item) => {
-                const active = tab === item.key;
-                return (
-                  <button
-                    key={item.key}
-                    type="button"
-                    onClick={() => setTab(item.key)}
-                    style={{
-                      flexShrink: 0,
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '6px',
-                      padding: '6px 12px',
-                      borderRadius: '999px',
-                      fontSize: '12.5px',
-                      fontWeight: active ? 700 : 500,
-                      cursor: 'pointer',
-                      border: active ? '1px solid #1D4B3B' : '1px solid var(--card-border)',
-                      background: active ? '#1D4B3B' : 'var(--card-bg)',
-                      color: active ? '#FFFFFF' : 'var(--ink-strong)',
-                    }}
-                  >
-                    {item.icon}
-                    <span>{item.label}</span>
-                    <span className="oa-mono" style={{ opacity: 0.72, fontSize: '10.5px' }}>{item.count}</span>
-                  </button>
-                );
-              })}
+          {/* Row 1: Tabs (wrap on desktop, horizontal scroll + fade on mobile) + Search & View Toggle */}
+          <div className="oa-atlas-row-top">
+            <div className="oa-scroll-fade-wrap">
+              <div className="oa-atlas-tabs">
+                {tabs.map((item) => {
+                  const active = tab === item.key;
+                  return (
+                    <button
+                      key={item.key}
+                      type="button"
+                      onClick={() => setTab(item.key)}
+                      style={{
+                        flexShrink: 0,
+                        whiteSpace: 'nowrap',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '6px',
+                        padding: '6px 12px',
+                        borderRadius: '999px',
+                        fontSize: '12.5px',
+                        fontWeight: active ? 700 : 500,
+                        cursor: 'pointer',
+                        border: active ? '1px solid #1D4B3B' : '1px solid var(--card-border)',
+                        background: active ? '#1D4B3B' : 'var(--card-bg)',
+                        color: active ? '#FFFFFF' : 'var(--ink-strong)',
+                      }}
+                    >
+                      {item.icon}
+                      <span>{item.label}</span>
+                      <span className="oa-mono" style={{ opacity: 0.72, fontSize: '10.5px' }}>{item.count}</span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
             {tab !== 'values' && (
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
-                <div style={{ position: 'relative', width: '240px', maxWidth: '100%' }}>
+              <div className="oa-atlas-controls">
+                <div style={{ position: 'relative', flex: '1 1 180px', minWidth: '170px', maxWidth: '240px' }}>
                   <Search
                     size={14}
                     aria-hidden="true"
@@ -625,6 +619,9 @@ export default function AtlasPage() {
                     }}
                   />
                   <input
+                    id="atlas-search"
+                    name="atlas-search"
+                    aria-label={isIt ? 'Cerca nell’atlante' : 'Search atlas'}
                     type="search"
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
@@ -644,6 +641,8 @@ export default function AtlasPage() {
 
                 {hasProfile && (
                   <select
+                    id="atlas-sort"
+                    name="atlas-sort"
                     aria-label={isIt ? 'Ordina risultati' : 'Sort entries'}
                     value={sortMode}
                     onChange={(e) => setSortMode(e.target.value as SortMode)}
@@ -674,6 +673,7 @@ export default function AtlasPage() {
                     borderRadius: '999px',
                     background: 'var(--card-soft)',
                     border: '1px solid var(--card-border)',
+                    flexShrink: 0,
                   }}
                 >
                   <button
@@ -721,10 +721,11 @@ export default function AtlasPage() {
             )}
           </div>
 
-          {/* Row 2: Sub-Category Filter Strip + Visible Count */}
+          {/* Row 2: Sub-Category Filter Strip (wrap on desktop, scroll + fade on mobile) + Visible Count */}
           {tab !== 'values' && (
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', borderTop: '1px solid var(--hair)', paddingTop: '8px' }}>
-              <div className="oa-subnav-strip" style={{ flex: 1 }}>
+            <div className="oa-atlas-row-filters">
+              <div className="oa-scroll-fade-wrap">
+                <div className="oa-atlas-chips">
                 {tab === 'ideologies' && (
                   <>
                     <button
@@ -885,9 +886,10 @@ export default function AtlasPage() {
                       </button>
                     );
                   })}
+                </div>
               </div>
 
-              <span className="oa-mono" style={{ fontSize: '11.5px', color: 'var(--quiet)', flexShrink: 0 }}>
+              <span className="oa-mono" style={{ fontSize: '11.5px', fontWeight: 600, color: 'var(--quiet)', flexShrink: 0, paddingTop: '4px', whiteSpace: 'nowrap' }}>
                 {viewMode === 'web'
                   ? activeTotal
                   : `${Math.min(visibleLimit, activeTotal)} / ${activeTotal}`}
@@ -896,8 +898,6 @@ export default function AtlasPage() {
           )}
         </div>
 
-        {/* Animated Active Tab Container */}
-        <div key={`${tab}-${viewMode}`} className="oa-card-enter">
         {/* Interactive Web View */}
         {viewMode === 'web' && tab !== 'values' && (() => {
           const webNodes: AtlasWebNode[] =
@@ -1295,109 +1295,92 @@ export default function AtlasPage() {
         {tab === 'values' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
             <div>
-              <ScrollReveal>
-                <h2 className="oa-serif" style={{ margin: '0 0 0.85rem', fontSize: '26px', color: 'var(--ink-strong)' }}>
-                  {isIt ? `${CORE_VALUES.length} Valori Fondamentali` : `${CORE_VALUES.length} Core Values`}
-                </h2>
-              </ScrollReveal>
+              <h2 className="oa-serif" style={{ margin: '0 0 0.85rem', fontSize: '26px', color: 'var(--ink-strong)' }}>
+                {isIt ? `${CORE_VALUES.length} Valori Fondamentali` : `${CORE_VALUES.length} Core Values`}
+              </h2>
               <div className="oa-atlas-grid">
-                {CORE_VALUES.map((cv, idx) => (
-                  <ScrollReveal key={cv.id} delayMs={(idx % 3) * 40} style={{ height: '100%' }}>
-                    <div className="oa-card oa-card-hover" style={{ padding: '18px', height: '100%' }}>
-                      <strong style={{ color: 'var(--ink-strong)', fontSize: '0.96rem' }}>{isIt ? cv.name_it : cv.name_en}</strong>
-                      <div className="oa-mono" style={{ fontSize: '0.7rem', color: 'var(--quiet)', margin: '4px 0 6px' }}>
-                        {isIt ? `${cv.neg_label_it} ↔ ${cv.pos_label_it}` : `${cv.neg_label_en} ↔ ${cv.pos_label_en}`}
-                      </div>
-                      <p className="oa-muted" style={{ margin: 0, fontSize: '0.83rem', lineHeight: 1.48 }}>
-                        {isIt ? cv.desc_it : cv.desc_en}
-                      </p>
+                {CORE_VALUES.map((cv) => (
+                  <div key={cv.id} className="oa-card oa-card-hover" style={{ padding: '18px' }}>
+                    <strong style={{ color: 'var(--ink-strong)', fontSize: '0.96rem' }}>{isIt ? cv.name_it : cv.name_en}</strong>
+                    <div className="oa-mono" style={{ fontSize: '0.7rem', color: 'var(--quiet)', margin: '4px 0 6px' }}>
+                      {isIt ? `${cv.neg_label_it} ↔ ${cv.pos_label_it}` : `${cv.neg_label_en} ↔ ${cv.pos_label_en}`}
                     </div>
-                  </ScrollReveal>
+                    <p className="oa-muted" style={{ margin: 0, fontSize: '0.83rem', lineHeight: 1.48 }}>
+                      {isIt ? cv.desc_it : cv.desc_en}
+                    </p>
+                  </div>
                 ))}
               </div>
             </div>
 
             <div>
-              <ScrollReveal>
-                <h2 className="oa-serif" style={{ margin: '0 0 0.85rem', fontSize: '26px', color: 'var(--ink-strong)' }}>
-                  {isIt ? '12 Sottocategorie Analitiche' : '12 Analytical Sub-Axes'}
-                </h2>
-              </ScrollReveal>
+              <h2 className="oa-serif" style={{ margin: '0 0 0.85rem', fontSize: '26px', color: 'var(--ink-strong)' }}>
+                {isIt ? '12 Sottocategorie Analitiche' : '12 Analytical Sub-Axes'}
+              </h2>
               <div className="oa-atlas-grid">
-                {SUB_AXES.map((sa, idx) => (
-                  <ScrollReveal key={sa.id} delayMs={(idx % 3) * 40} style={{ height: '100%' }}>
-                    <div className="oa-card oa-card-hover" style={{ display: 'flex', flexDirection: 'column', gap: '8px', padding: '18px', height: '100%' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                        <SubAxisBadge id={sa.id} color={sa.color} size={28} iconSize={15} />
-                        <div style={{ minWidth: 0 }}>
-                          <span className="oa-mono" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '0.66rem', color: 'var(--quiet)' }}>
-                            <DomainIcon domain={sa.domain} size={11} color="var(--quiet)" />
-                            {sa.domain.replace('_', ' ').toUpperCase()}
-                          </span>
-                          <div style={{ fontWeight: 700, fontSize: '0.96rem', lineHeight: 1.2, color: 'var(--ink-strong)' }}>
-                            {isIt ? sa.name_it : sa.name_en}
-                          </div>
-                        </div>
-                      </div>
-                      <div className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--quiet)' }}>
-                        {isIt ? `${sa.neg_pole_it} ↔ ${sa.pos_pole_it}` : `${sa.neg_pole_en} ↔ ${sa.pos_pole_en}`}
-                      </div>
-                    </div>
-                  </ScrollReveal>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <ScrollReveal>
-                <h2 className="oa-serif" style={{ margin: '0 0 0.85rem', fontSize: '26px', color: 'var(--ink-strong)' }}>
-                  {isIt ? '8 Temi di Policy' : '8 Policy Issues'}
-                </h2>
-              </ScrollReveal>
-              <div className="oa-grid-2">
-                {POLICY_ISSUES.map((pi, idx) => (
-                  <ScrollReveal key={pi.id} delayMs={(idx % 2) * 45} style={{ height: '100%' }}>
-                    <div className="oa-card oa-card-hover" style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '18px', height: '100%' }}>
-                      <PolicyBadge id={pi.id} color={pi.color} size={30} iconSize={16} />
+                {SUB_AXES.map((sa) => (
+                  <div key={sa.id} className="oa-card oa-card-hover" style={{ display: 'flex', flexDirection: 'column', gap: '8px', padding: '18px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                      <SubAxisBadge id={sa.id} color={sa.color} size={28} iconSize={15} />
                       <div style={{ minWidth: 0 }}>
-                        <strong style={{ display: 'block', color: 'var(--ink-strong)' }}>{isIt ? pi.topic_it : pi.topic_en}</strong>
-                        <div className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--quiet)', marginTop: '3px' }}>
-                          {isIt ? `${pi.neg_stance_it} ↔ ${pi.pos_stance_it}` : `${pi.neg_stance_en} ↔ ${pi.pos_stance_en}`}
+                        <span className="oa-mono" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '0.66rem', color: 'var(--quiet)' }}>
+                          <DomainIcon domain={sa.domain} size={11} color="var(--quiet)" />
+                          {sa.domain.replace('_', ' ').toUpperCase()}
+                        </span>
+                        <div style={{ fontWeight: 700, fontSize: '0.96rem', lineHeight: 1.2, color: 'var(--ink-strong)' }}>
+                          {isIt ? sa.name_it : sa.name_en}
                         </div>
                       </div>
                     </div>
-                  </ScrollReveal>
+                    <div className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--quiet)' }}>
+                      {isIt ? `${sa.neg_pole_it} ↔ ${sa.pos_pole_it}` : `${sa.neg_pole_en} ↔ ${sa.pos_pole_en}`}
+                    </div>
+                  </div>
                 ))}
               </div>
             </div>
 
             <div>
-              <ScrollReveal>
-                <h2 className="oa-serif" style={{ margin: '0 0 0.85rem', fontSize: '26px', color: 'var(--ink-strong)' }}>
-                  {isIt ? `${CONFLICTS.length} Conflitti e Dilemmi` : `${CONFLICTS.length} Conflicts & Dilemmas`}
-                </h2>
-              </ScrollReveal>
-              <div className="oa-atlas-grid">
-                {CONFLICTS.map((cf, idx) => (
-                  <ScrollReveal key={cf.id} delayMs={(idx % 3) * 40} style={{ height: '100%' }}>
-                    <div className="oa-card oa-card-hover" style={{ padding: '18px', height: '100%' }}>
-                      <span className="oa-mono" style={{ fontSize: '0.68rem', color: 'var(--quiet)' }}>
-                        {cf.category.toUpperCase()}
-                      </span>
-                      <div style={{ fontWeight: 700, margin: '2px 0', color: 'var(--ink-strong)', fontSize: '0.94rem' }}>
-                        {isIt ? cf.title_it : cf.title_en}
-                      </div>
-                      <div className="oa-mono" style={{ fontSize: '0.7rem', color: 'var(--quiet)' }}>
-                        {isIt ? `${cf.side_a_it} ↔ ${cf.side_b_it}` : `${cf.side_a_en} ↔ ${cf.side_b_en}`}
+              <h2 className="oa-serif" style={{ margin: '0 0 0.85rem', fontSize: '26px', color: 'var(--ink-strong)' }}>
+                {isIt ? '8 Temi di Policy' : '8 Policy Issues'}
+              </h2>
+              <div className="oa-grid-2">
+                {POLICY_ISSUES.map((pi) => (
+                  <div key={pi.id} className="oa-card oa-card-hover" style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '18px' }}>
+                    <PolicyBadge id={pi.id} color={pi.color} size={30} iconSize={16} />
+                    <div style={{ minWidth: 0 }}>
+                      <strong style={{ display: 'block', color: 'var(--ink-strong)' }}>{isIt ? pi.topic_it : pi.topic_en}</strong>
+                      <div className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--quiet)', marginTop: '3px' }}>
+                        {isIt ? `${pi.neg_stance_it} ↔ ${pi.pos_stance_it}` : `${pi.neg_stance_en} ↔ ${pi.pos_stance_en}`}
                       </div>
                     </div>
-                  </ScrollReveal>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h2 className="oa-serif" style={{ margin: '0 0 0.85rem', fontSize: '26px', color: 'var(--ink-strong)' }}>
+                {isIt ? `${CONFLICTS.length} Conflitti e Dilemmi` : `${CONFLICTS.length} Conflicts & Dilemmas`}
+              </h2>
+              <div className="oa-atlas-grid">
+                {CONFLICTS.map((cf) => (
+                  <div key={cf.id} className="oa-card oa-card-hover" style={{ padding: '18px' }}>
+                    <span className="oa-mono" style={{ fontSize: '0.68rem', color: 'var(--quiet)' }}>
+                      {cf.category.toUpperCase()}
+                    </span>
+                    <div style={{ fontWeight: 700, margin: '2px 0', color: 'var(--ink-strong)', fontSize: '0.94rem' }}>
+                      {isIt ? cf.title_it : cf.title_en}
+                    </div>
+                    <div className="oa-mono" style={{ fontSize: '0.7rem', color: 'var(--quiet)' }}>
+                      {isIt ? `${cf.side_a_it} ↔ ${cf.side_b_it}` : `${cf.side_a_en} ↔ ${cf.side_b_en}`}
+                    </div>
+                  </div>
                 ))}
               </div>
             </div>
           </div>
         )}
-        </div>
       </div>
 
       {/* Interactive Detail Modal */}

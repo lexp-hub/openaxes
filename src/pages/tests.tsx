@@ -238,9 +238,10 @@ export default function TestsArchivePage() {
             gap: '15px',
             position: 'relative',
             overflow: 'hidden',
+            isolation: 'isolate',
           }}
         >
-          {/* Telescoping spectrum accent ribbon */}
+          {/* Spectrum top accent ribbon */}
           <div
             aria-hidden="true"
             style={{
@@ -251,13 +252,15 @@ export default function TestsArchivePage() {
               height: '4px',
               display: 'grid',
               gridTemplateColumns: 'repeat(6, 1fr)',
+              borderTopLeftRadius: '22px',
+              borderTopRightRadius: '22px',
+              overflow: 'hidden',
             }}
           >
-            {['#2563EB', '#DC2626', '#16A34A', '#7C3AED', '#0D9488', '#D97706'].map((col, idx) => (
+            {['#2563EB', '#DC2626', '#16A34A', '#7C3AED', '#0D9488', '#D97706'].map((col) => (
               <span
                 key={col}
-                className="oa-antenna-seg"
-                style={staggerStyle(idx, { background: col, display: 'block', height: '100%' })}
+                style={{ background: col, display: 'block', height: '100%' }}
               />
             ))}
           </div>
@@ -309,6 +312,9 @@ export default function TestsArchivePage() {
               }}
             />
             <input
+              id="archive-search"
+              name="archive-search"
+              aria-label={isIt ? 'Cerca nell’archivio dei test' : 'Search test archive'}
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -378,7 +384,7 @@ export default function TestsArchivePage() {
             }}
           >
             <span className="oa-mono" style={{ fontSize: '12px', fontWeight: 600, color: 'var(--quiet)' }}>
-              {isIt ? 'Lunghezza:' : 'Default length:'}
+              {isIt ? 'Durata attiva:' : 'Active depth:'}
             </span>
             {LENGTH_MODES.map((m) => {
               const active = lengthMode === m;
@@ -545,48 +551,76 @@ export default function TestsArchivePage() {
                 )}
 
                 {entry.kind === 'values' ? (
-                  <button
-                    type="button"
-                    onClick={() => handleLaunch(entry)}
-                    className="oa-btn"
-                    style={{ width: '100%', marginTop: 'auto', background: entry.accent, color: '#FFFFFF', fontWeight: 600, padding: '10px 14px' }}
-                  >
-                    {isIt ? 'Avvia →' : 'Start →'}
-                  </button>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: 'auto', paddingTop: '6px' }}>
+                    <div
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        padding: '6px 10px',
+                        borderRadius: '10px',
+                        background: 'var(--card-soft)',
+                        border: '1px solid var(--card-border)',
+                        fontSize: '11.5px',
+                        color: 'var(--quiet)',
+                        fontWeight: 500,
+                      }}
+                    >
+                      {isIt ? 'Percorso rapido · 4 passaggi' : 'Quick flowchart · 4 steps'}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleLaunch(entry)}
+                      className="oa-btn"
+                      style={{ width: '100%', background: entry.accent, color: '#FFFFFF', fontWeight: 700, padding: '10px 14px' }}
+                    >
+                      {isIt ? 'Avvia OpenValues →' : 'Start OpenValues →'}
+                    </button>
+                  </div>
                 ) : (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginTop: 'auto', paddingTop: '6px' }}>
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px' }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: 'auto', paddingTop: '6px' }}>
+                    <div
+                      role="group"
+                      aria-label={isIt ? `Seleziona durata per ${entry.title_it}` : `Select depth for ${entry.title_en}`}
+                      style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '6px' }}
+                    >
                       {LENGTH_MODES.map((m) => {
                         const isSel = lengthMode === m;
                         return (
                           <button
                             key={m}
                             type="button"
-                            onClick={() => handleLaunch(entry, m)}
+                            onClick={() => setLengthMode(m)}
+                            aria-pressed={isSel}
                             style={{
-                              padding: '9px 6px',
-                              borderRadius: '10px',
-                              border: isSel ? `1.5px solid ${entry.accent}` : '1px solid var(--card-border)',
-                              background: isSel ? entry.accent : 'var(--card-soft)',
-                              color: isSel ? '#FFFFFF' : 'var(--ink-strong)',
-                              fontSize: '12px',
-                              fontWeight: 600,
+                              padding: '5px 4px',
+                              borderRadius: '9px',
+                              border: isSel ? `1px solid ${entry.accent}` : '1px solid var(--card-border)',
+                              background: isSel ? `${entry.accent}1A` : 'var(--card-soft)',
+                              color: isSel ? (isDark ? '#A7F3D0' : entry.accent) : 'var(--quiet)',
+                              fontSize: '11px',
+                              fontWeight: isSel ? 700 : 500,
                               cursor: 'pointer',
-                              display: 'flex',
-                              flexDirection: 'column',
-                              alignItems: 'center',
-                              lineHeight: 1.25,
-                              transition: 'transform 0.14s ease, border-color 0.14s ease',
+                              lineHeight: 1.2,
+                              whiteSpace: 'nowrap',
+                              transition: 'border-color 0.12s ease, background-color 0.12s ease',
                             }}
                           >
-                            <span>{LENGTH_INFO[m].label}</span>
-                            <span style={{ fontSize: '10.5px', opacity: 0.82, fontWeight: 400 }}>
-                              {getQuestionCount(entry, m)} Q
-                            </span>
+                            {LENGTH_INFO[m].label} · {getQuestionCount(entry, m)}Q
                           </button>
                         );
                       })}
                     </div>
+                    <button
+                      type="button"
+                      onClick={() => handleLaunch(entry, lengthMode)}
+                      className="oa-btn"
+                      style={{ width: '100%', background: entry.accent, color: '#FFFFFF', fontWeight: 700, padding: '10px 14px' }}
+                    >
+                      {isIt
+                        ? `Avvia ${LENGTH_INFO[lengthMode].label} (${getQuestionCount(entry, lengthMode)} Q) →`
+                        : `Start ${LENGTH_INFO[lengthMode].label} (${getQuestionCount(entry, lengthMode)} Q) →`}
+                    </button>
                   </div>
                 )}
               </article>

@@ -755,11 +755,11 @@ export function HomeAccuracySection() {
   const cExact = isDark ? '#34D399' : '#10B981';
   const cExactText = isDark ? '#6EE7B7' : '#047857';
 
-  // Full-canvas SVG chart geometry with left-side percentage ticks (viewBox 900×310)
-  const plotLeft = 42;
-  const plotTop = 22;
-  const plotW = 848;
-  const plotH = 236;
+  // Full-canvas SVG chart geometry with left-side percentage ticks (viewBox 900×314)
+  const plotLeft = 44;
+  const plotTop = 26;
+  const plotW = 846;
+  const plotH = 232;
   const yFor = (pct: number) => plotTop + plotH - (pct / 100) * plotH;
   const groupW = plotW / BENCHMARK_ROWS.length;
 
@@ -771,7 +771,7 @@ export function HomeAccuracySection() {
       data-reveal-group={state}
       id="accuracy"
       className="oa-home-sec"
-      style={{ padding: '52px 0 56px', borderTop: '1px solid var(--hair)' }}
+      style={{ padding: '52px 0 56px', borderTop: '1px solid var(--hair)', scrollMarginTop: '96px' }}
     >
       <div style={{ marginBottom: '20px' }}>
         <h2
@@ -823,7 +823,7 @@ export function HomeAccuracySection() {
         </div>
 
         <svg
-          viewBox="0 0 900 310"
+          viewBox="0 0 900 314"
           style={{ width: '100%', height: 'auto', display: 'block' }}
           role="img"
           aria-label={
@@ -867,24 +867,28 @@ export function HomeAccuracySection() {
             const xNorm = centerX - barW / 2;
             const xExact = centerX + (barW / 2 + gap);
 
-            const drawBar = (x: number, pct: number, fill: string, textColor: string, barIdx: number) => {
+            const drawBar = (
+              key: string,
+              x: number,
+              pct: number,
+              fill: string,
+              textColor: string
+            ) => {
               const y = yFor(pct);
               const h = Math.max(2, plotTop + plotH - y);
               return (
-                <>
+                <g key={key}>
                   <rect
                     x={x}
                     y={y}
                     width={barW}
                     height={h}
-                    rx={7}
+                    rx={6}
                     fill={fill}
-                    className="oa-bar-rise"
-                    style={staggerStyle(barIdx)}
                   />
                   <text
                     x={x + barW / 2}
-                    y={y - 7}
+                    y={y - 8}
                     textAnchor="middle"
                     fontSize="12"
                     fontWeight="700"
@@ -893,15 +897,15 @@ export function HomeAccuracySection() {
                   >
                     {pct}%
                   </text>
-                </>
+                </g>
               );
             };
 
             return (
               <g key={row.mode}>
-                {drawBar(xRaw, row.rawTop3, cRaw, cRawText, idx * 3)}
-                {drawBar(xNorm, row.normTop3, cNorm, cNormText, idx * 3 + 1)}
-                {drawBar(xExact, row.exactTop1, cExact, cExactText, idx * 3 + 2)}
+                {drawBar(`${row.mode}-raw`, xRaw, row.rawTop3, cRaw, cRawText)}
+                {drawBar(`${row.mode}-norm`, xNorm, row.normTop3, cNorm, cNormText)}
+                {drawBar(`${row.mode}-exact`, xExact, row.exactTop1, cExact, cExactText)}
                 <text
                   x={centerX}
                   y={plotTop + plotH + 26}

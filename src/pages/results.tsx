@@ -18,7 +18,7 @@ import {
   Sparkles,
   Users,
 } from 'lucide-react';
-import { AXIS_COLORS } from '@/components/icons/AxisIcon';
+import { AXIS_COLORS, AxisIcon } from '@/components/icons/AxisIcon';
 import {
   GOV_CATEGORY_MAP,
   GovernmentCategoryBadge,
@@ -40,7 +40,7 @@ import { ScrollReveal, staggerStyle, useInView } from '@/components/ui/ScrollRev
 import theoreticalAnchors from '@/data/anchors/theoretical_anchors.json';
 import governmentsData from '@/data/governments/forms_of_government.json';
 import { MODE_CONFIGS } from '@/engine/dag/traversal';
-import type { RecalibrationEvent, ResponseRecord, TestMode, TheoreticalAnchor } from '@/engine/dag/types';
+import { CORE_AXES_ORDER, type RecalibrationEvent, type ResponseRecord, type TestMode, type TheoreticalAnchor } from '@/engine/dag/types';
 import { computeAggregateMeanDoubt } from '@/engine/math/doubt';
 import {
   computePodiumResolution,
@@ -62,7 +62,7 @@ import { exportBinaryPdf, exportCarouselZip } from '@/engine/export/carouselRend
 import { DEFAULT_EXPORT_OPTIONS, ExportOptions } from '@/engine/export/types';
 import { buildFullMarkdownReport } from '@/engine/exportReport';
 import { useOpenAxesStore } from '@/engine/state/store';
-import { RECAL_IT, UI_COPY } from '@/i18n/translations';
+import { AXIS_IT, RECAL_IT, UI_COPY } from '@/i18n/translations';
 import { useLocaleStore } from '@/i18n/useLocale';
 
 const RECOMMENDED_ARCHIVE_TESTS = [
@@ -380,6 +380,7 @@ export default function ResultsPage() {
           gap: '20px',
           position: 'relative',
           overflow: 'hidden',
+          isolation: 'isolate',
         }}
       >
         {/* 6-Axis Signature Top Accent Ribbon */}
@@ -393,13 +394,15 @@ export default function ResultsPage() {
             height: '4px',
             display: 'grid',
             gridTemplateColumns: 'repeat(6, 1fr)',
+            borderTopLeftRadius: '22px',
+            borderTopRightRadius: '22px',
+            overflow: 'hidden',
           }}
         >
           {Object.values(AXIS_COLORS).map((col, idx) => (
             <span
               key={idx}
-              className="oa-antenna-seg"
-              style={staggerStyle(idx, { background: col, display: 'block', height: '100%' })}
+              style={{ background: col, display: 'block', height: '100%' }}
             />
           ))}
         </div>
@@ -905,52 +908,89 @@ export default function ResultsPage() {
               border: '1px solid var(--card-border)',
               display: 'flex',
               flexDirection: 'column',
+              gap: '1rem',
               height: '100%',
             }}
           >
-            <h3 className="oa-serif" style={{ margin: '0 0 0.75rem', fontSize: '21px' }}>
-              {locale === 'it' ? 'Revisioni e Correzioni' : 'Revisions & Self-Corrections'}
-            </h3>
-            {recalibrationEvents.length === 0 ? (
-              <p className="oa-muted" style={{ margin: 0, fontSize: '0.9rem' }}>
-                {t.noGrafts}
-              </p>
-            ) : (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                {recalibrationEvents.map((ev) => (
-                  <div
-                    key={ev.rule_id}
-                    style={{
-                      padding: '0.85rem 1rem',
-                      borderRadius: '12px',
-                      background: 'var(--card-soft)',
-                      borderLeft: '3px solid var(--accent-crimson)',
-                    }}
-                  >
+            <div>
+              <h3 className="oa-serif" style={{ margin: '0 0 0.65rem', fontSize: '21px' }}>
+                {locale === 'it' ? 'Revisioni e Correzioni' : 'Revisions & Self-Corrections'}
+              </h3>
+              {recalibrationEvents.length === 0 ? (
+                <p className="oa-muted" style={{ margin: 0, fontSize: '0.88rem' }}>
+                  {t.noGrafts}
+                </p>
+              ) : (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
+                  {recalibrationEvents.map((ev) => (
                     <div
+                      key={ev.rule_id}
                       style={{
-                        fontSize: '0.84rem',
-                        fontWeight: 700,
-                        color: 'var(--accent-crimson)',
+                        padding: '0.8rem 0.95rem',
+                        borderRadius: '12px',
+                        background: 'var(--card-soft)',
+                        borderLeft: '3px solid var(--accent-crimson)',
                       }}
                     >
-                      {t.triggeredBy} “{ev.triggered_by_choice}”
+                      <div
+                        style={{
+                          fontSize: '0.84rem',
+                          fontWeight: 700,
+                          color: 'var(--accent-crimson)',
+                        }}
+                      >
+                        {t.triggeredBy} “{ev.triggered_by_choice}”
+                      </div>
+                      <p style={{ margin: '0.25rem 0', fontSize: '0.86rem' }}>
+                        {locale === 'it' ? RECAL_IT[ev.rule_id] ?? ev.description : ev.description}
+                      </p>
+                      <div className="oa-mono" style={{ fontSize: '0.74rem', color: 'var(--quiet)' }}>
+                        {ev.applied_updates
+                          .map(
+                            (u) =>
+                              `${u.axis}: ${(u.recalibration_factor * 100).toFixed(0)}, +${u.uncertainty_penalty.toFixed(0)}% ${locale === 'it' ? 'dubbio' : 'doubt'}`
+                          )
+                          .join(' | ')}
+                      </div>
                     </div>
-                    <p style={{ margin: '0.25rem 0', fontSize: '0.88rem' }}>
-                      {locale === 'it' ? RECAL_IT[ev.rule_id] ?? ev.description : ev.description}
-                    </p>
-                    <div className="oa-mono" style={{ fontSize: '0.75rem', color: 'var(--quiet)' }}>
-                      {ev.applied_updates
-                        .map(
-                          (u) =>
-                            `${u.axis}: ${(u.recalibration_factor * 100).toFixed(0)}, +${u.uncertainty_penalty.toFixed(0)}% ${locale === 'it' ? 'dubbio' : 'doubt'}`
-                        )
-                        .join(' | ')}
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Balanced 6-Axis Certainty & Direction Breakdown */}
+            <div style={{ borderTop: '1px solid var(--hair)', paddingTop: '0.9rem', display: 'flex', flexDirection: 'column', gap: '0.65rem', marginTop: 'auto' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '8px' }}>
+                <span style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--ink-strong)' }}>
+                  {locale === 'it' ? 'Certezza sui 6 assi' : '6-Axis Certainty Breakdown'}
+                </span>
+                <span className="oa-mono" style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--accent-em)' }}>
+                  {Math.round(coherence)}% {locale === 'it' ? 'media' : 'avg'}
+                </span>
+              </div>
+              {CORE_AXES_ORDER.map((axisName, idx) => {
+                const certainty = Math.max(0, Math.min(100, Math.round(100 - (doubt[idx] ?? 0))));
+                const pos = Math.round(positions[idx] ?? 0);
+                const color = AXIS_COLORS[axisName];
+                const label = locale === 'it' ? AXIS_IT[axisName].name : axisName;
+                return (
+                  <div key={axisName} style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', fontSize: '0.8rem' }}>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: 'var(--ink-strong)', fontWeight: 600 }}>
+                        <AxisIcon axis={axisName} size={13} color={color} />
+                        {label}
+                      </span>
+                      <span className="oa-mono" style={{ fontSize: '0.74rem', color: 'var(--quiet)' }}>
+                        {pos > 0 ? `+${pos}` : pos} · {certainty}%
+                      </span>
+                    </div>
+                    <div style={{ height: '6px', borderRadius: '999px', background: 'var(--card-soft)', overflow: 'hidden' }}>
+                      <div style={{ width: `${certainty}%`, height: '100%', borderRadius: '999px', background: color }} />
                     </div>
                   </div>
-                ))}
-              </div>
-            )}
+                );
+              })}
+            </div>
           </div>
         </div>
         </ScrollReveal>

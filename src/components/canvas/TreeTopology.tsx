@@ -223,7 +223,10 @@ export function TreeTopology({
   }, [tier2, tier3, graftByNode, expandableAxes]);
 
   const [expandedAxes, setExpandedAxes] = useState<Set<AxisName>>(initialExpanded);
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(() => {
+    const grafted = activeResponses.find((r) => graftByNode.has(r.node_id));
+    return grafted?.node_id ?? tier1[0]?.node_id ?? null;
+  });
   const [zoom, setZoom] = useState<number>(1);
   const [fullscreen, setFullscreen] = useState<boolean>(false);
   const theme = useThemeStore((s) => s.theme);
@@ -648,14 +651,15 @@ export function TreeTopology({
                 transform={`translate(${n.x}, ${n.y})`}
                 onClick={() => {
                   setSelectedId(active ? null : n.r.node_id);
-                  if (childCount > 0) toggleAxis(n.r.category);
+                  if (childCount > 0 && !isExpanded) toggleAxis(n.r.category);
                 }}
                 role="button"
                 tabIndex={0}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
                     setSelectedId(active ? null : n.r.node_id);
-                    if (childCount > 0) toggleAxis(n.r.category);
+                    if (childCount > 0 && !isExpanded) toggleAxis(n.r.category);
                   }
                 }}
                 style={{ cursor: 'pointer' }}
@@ -682,7 +686,14 @@ export function TreeTopology({
                   {trunc(getChoiceText(n.r), 19)}
                 </text>
                 {childCount > 0 && (
-                  <g transform={`translate(${T1_W / 2 - 20}, ${T1_H / 2 - 11})`}>
+                  <g
+                    transform={`translate(${T1_W / 2 - 20}, ${T1_H / 2 - 11})`}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      toggleAxis(n.r.category);
+                    }}
+                    style={{ cursor: 'pointer' }}
+                  >
                     <rect
                       x="-14"
                       y="-9"
@@ -830,46 +841,7 @@ export function TreeTopology({
         treeViewport
       )}
 
-      {/* Clickable node chips to quickly inspect or expand any axis */}
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-        {allDisplayNodes.map((r) => {
-          const isGraft = graftByNode.has(r.node_id);
-          const isSelected = selectedId === r.node_id;
-          return (
-            <button
-              key={r.node_id}
-              type="button"
-              onClick={() => {
-                setSelectedId(isSelected ? null : r.node_id);
-                if (r.tier > 1) {
-                  setExpandedAxes((prev) => new Set(prev).add(r.category));
-                }
-              }}
-              className="oa-pill"
-              style={{
-                cursor: 'pointer',
-                background: isSelected
-                  ? '#1D4B3B'
-                  : isGraft
-                  ? nodeFillGraft
-                  : 'var(--card-bg)',
-                color: isSelected ? '#FFFFFF' : isGraft ? nodeTextGraft : 'var(--ink-strong)',
-                borderColor: isSelected ? '#1D4B3B' : isGraft ? '#D97757' : 'var(--card-border)',
-                fontWeight: isSelected || isGraft ? 700 : 500,
-              }}
-            >
-              <AxisIcon
-                axis={r.category}
-                size={13}
-                color={isSelected ? '#FFFFFF' : isGraft ? '#D97757' : AXIS_COLORS[r.category]}
-              />
-              {getSubdomainLabel(r)} · T{r.tier}
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Inspector card */}
+      {/* Inspector card (click any node in the graph directly to inspect) */}
       {selectedRecord ? (
         <div
           style={{

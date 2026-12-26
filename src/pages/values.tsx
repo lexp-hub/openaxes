@@ -17,6 +17,30 @@ import {
 import { useOpenAxesStore } from '@/engine/state/store';
 import { useLocaleStore } from '@/i18n/useLocale';
 
+const QUESTION_TOPIC_LABELS: Record<string, { en: string; it: string }> = {
+  Q_ECON: { en: 'Economy', it: 'Economia' },
+  Q_COM_SOV: { en: 'Governance & Power', it: 'Governo e Potere' },
+  Q_COM_FOCUS: { en: 'Social Priorities', it: 'Priorità Sociali' },
+  Q_COM_JUST: { en: 'Justice & Law', it: 'Giustizia e Legge' },
+  Q_COM_ECO: { en: 'Ecology & Growth', it: 'Ecologia e Crescita' },
+  Q_COM_CORP: { en: 'Production & Work', it: 'Produzione e Lavoro' },
+  Q_COM_AUTON: { en: 'Local Autonomy', it: 'Autonomia Locale' },
+  Q_MIX_GOV: { en: 'Democratic Model', it: 'Modello Democratico' },
+  Q_MIX_WELFARE: { en: 'Welfare & Property', it: 'Welfare e Proprietà' },
+  Q_MIX_CIVIC: { en: 'Civic Identity', it: 'Identità Civica' },
+  Q_MIX_RULES: { en: 'Market Rules', it: 'Regole di Mercato' },
+  Q_MIX_HETERO: { en: 'Economic Alternatives', it: 'Modelli Economici' },
+  Q_MKT_SOV: { en: 'State & Freedom', it: 'Stato e Libertà' },
+  Q_MKT_TECH: { en: 'Progress & Society', it: 'Progresso e Società' },
+  Q_MKT_ORDER: { en: 'Authority & Order', it: 'Autorità e Ordine' },
+};
+
+function getQuestionTopic(nodeId: string, isIt: boolean): string {
+  const entry = QUESTION_TOPIC_LABELS[nodeId];
+  if (entry) return isIt ? entry.it : entry.en;
+  return isIt ? 'Valori fondamentali' : 'Core values';
+}
+
 interface TreeOption {
   label_en: string;
   label_it: string;
@@ -196,7 +220,7 @@ export default function ValuesTreePage() {
               <span className="oa-mono" style={{ fontSize: '0.74rem', color: 'var(--quiet)' }}>
                 {isIt ? `PASSAGGIO ${history.length + 1}` : `STEP ${history.length + 1}`}
               </span>
-              <span className="oa-pill">{node.id}</span>
+              <span className="oa-pill">{getQuestionTopic(node.id, isIt)}</span>
             </div>
 
             <h2 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(22px, 3vw, 30px)', lineHeight: 1.25 }}>
@@ -218,7 +242,7 @@ export default function ValuesTreePage() {
                     textAlign: 'left',
                     padding: '1rem 1.2rem',
                     borderRadius: '14px',
-                    background: 'rgba(244, 246, 243, 0.85)',
+                    background: 'var(--card-soft)',
                     border: '1px solid var(--hair-strong)',
                     color: 'var(--ink)',
                     display: 'flex',

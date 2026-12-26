@@ -54,11 +54,17 @@ export function AtlasWebView({ nodes, userPoint, query }: AtlasWebViewProps) {
   }, []);
 
   const legend = useMemo(() => {
-    const seen = new Map<string, string>();
+    const counts = new Map<string, { color: string; count: number }>();
     for (const n of nodes) {
-      if (!seen.has(n.familyLabel)) seen.set(n.familyLabel, n.familyColor);
+      const prev = counts.get(n.familyLabel);
+      if (prev) prev.count += 1;
+      else counts.set(n.familyLabel, { color: n.familyColor, count: 1 });
     }
-    return Array.from(seen.entries());
+    return Array.from(counts.entries()).map(([label, meta]) => ({
+      label,
+      color: meta.color,
+      count: meta.count,
+    }));
   }, [nodes]);
 
   const edges = useMemo(() => {
@@ -169,38 +175,7 @@ export function AtlasWebView({ nodes, userPoint, query }: AtlasWebViewProps) {
       ctx.stroke();
     }
 
-    // Soft family glow halos
-    for (const p of plotted) {
-      if (!p.matched) continue;
-      const g = ctx.createRadialGradient(p.px, p.py, 0, p.px, p.py, 26);
-      g.addColorStop(0, `${p.node.familyColor}26`);
-      g.addColorStop(1, `${p.node.familyColor}00`);
-      ctx.fillStyle = g;
-      ctx.beginPath();
-      ctx.arc(p.px, p.py, 26, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    // Lines from user to top 3 nearest nodes
-    if (userPoint) {
-      const up = toPx(userPoint.x, userPoint.y);
-      const nearest = [...plotted]
-        .sort((a, b) => Math.hypot(a.px - up.px, a.py - up.py) - Math.hypot(b.px - up.px, b.py - up.py))
-        .slice(0, 3);
-      ctx.save();
-      ctx.setLineDash([4, 4]);
-      ctx.strokeStyle = isDark ? 'rgba(52,211,153,0.65)' : 'rgba(29,75,59,0.55)';
-      ctx.lineWidth = 1.4;
-      for (const n of nearest) {
-        ctx.beginPath();
-        ctx.moveTo(up.px, up.py);
-        ctx.lineTo(n.px, n.py);
-        ctx.stroke();
-      }
-      ctx.restore();
-    }
-
-    // Draw nodes
+    // Draw crisp solid nodes (no glow haze)
     for (const p of plotted) {
       const isSelected = p.node.id === selectedId;
       const isHovered = p.node.id === hoveredId;
@@ -212,34 +187,139 @@ export function AtlasWebView({ nodes, userPoint, query }: AtlasWebViewProps) {
       ctx.arc(p.px, p.py, r, 0, Math.PI * 2);
       ctx.fill();
 
-      if (isSelected || isHovered) {
-        ctx.strokeStyle = isDark ? '#FFFFFF' : '#17221D';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.arc(p.px, p.py, r + 3, 0, Math.PI * 2);
-        ctx.stroke();
-      }
+      ctx.strokeStyle = isSelected || isHovered
+        ? isDark ? '#FFFFFF' : '#17221D'
+        : isDark ? 'rgba(14,21,18,0.65)' : 'rgba(255,255,255,0.85)';
+      ctx.lineWidth = isSelected || isHovered ? 2.2 : 1.1;
+      ctx.beginPath();
+      ctx.arc(p.px, p.py, isSelected || isHovered ? r + 2.5 : r, 0, Math.PI * 2);
+      ctx.stroke();
       ctx.globalAlpha = 1;
     }
 
-    // Labels for hovered, selected, or top matching nodes (avoiding clutter)
-    ctx.textAlign = 'left';
-    const labeled = plotted.filter(
-      (p) => p.node.id === hoveredId || p.node.id === selectedId
-    );
-    for (const p of labeled) {
-      const text = p.node.fitPct != null ? `${p.node.title} (${Math.round(p.node.fitPct)}%)` : p.node.title;
-      ctx.font = '700 12px -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif';
-      const tw = ctx.measureText(text).width + 12;
-      const tx = p.px + 12 + tw > dims.width - 10 ? p.px - 12 - tw : p.px + 12;
-      const ty = Math.max(14, Math.min(dims.height - 28, p.py - 11));
-      ctx.fillStyle = isDark ? '#18241F' : '#FFFFFF';
-      ctx.strokeStyle = isDark ? 'rgba(167,243,208,0.35)' : 'rgba(23,34,29,0.22)';
-      ctx.lineWidth = 1;
-      ctx.fillRect(tx, ty, tw, 22);
-      ctx.strokeRect(tx, ty, tw, 22);
-      ctx.fillStyle = isDark ? '#F4F7F5' : '#17221D';
-      ctx.fillText(text, tx + 6, ty + 15);
+    // Representative resting labels per family (collision-avoided) + hover/selected tooltip
+    interface Rect { x: number; y: number; w: number; h: number; }
+    const placed: Rect[] = [];
+    const overlaps = (a: Rect, b: Rect) =>
+      a.x < b.x + b.w + 4 && a.x + a.w + 4 > b.x && a.y < b.y + b.h + 3 && a.y + a.h + 3 > b.y;
+
+    // Reserve user marker area if present
+    if (userPoint) {
+      const up = toPx(userPoint.x, userPoint.y);
+      placed.push({ x: up.px - 22, y: up.py - 28, w: 44, h: 42 });
+    }
+
+    const activeIds = new Set<string>();
+    if (selectedId) activeIds.add(selectedId);
+    if (hoveredId) activeIds.add(hoveredId);
+
+    const drawPill = (
+      text: string,
+      anchorX: number,
+      anchorY: number,
+      rect: Rect,
+      color: string,
+      emphasis: boolean
+    ) => {
+      const cx = Math.max(rect.x, Math.min(anchorX, rect.x + rect.w));
+      const cy = Math.max(rect.y, Math.min(anchorY, rect.y + rect.h));
+      if (Math.hypot(cx - anchorX, cy - anchorY) > 10) {
+        ctx.strokeStyle = isDark ? 'rgba(216,226,220,0.28)' : 'rgba(21,37,30,0.24)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(anchorX, anchorY);
+        ctx.lineTo(cx, cy);
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = emphasis
+        ? isDark ? '#1B2D25' : '#FFFFFF'
+        : isDark ? 'rgba(21,32,27,0.9)' : 'rgba(255,255,255,0.9)';
+      ctx.strokeStyle = emphasis
+        ? color
+        : isDark ? 'rgba(255,255,255,0.16)' : 'rgba(21,37,30,0.16)';
+      ctx.lineWidth = emphasis ? 1.5 : 1;
+      ctx.beginPath();
+      ctx.roundRect(rect.x, rect.y, rect.w, rect.h, emphasis ? 6 : 5);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(rect.x + 8, rect.y + rect.h / 2, 2.6, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = isDark ? '#F2F6F3' : '#15211C';
+      ctx.textAlign = 'left';
+      ctx.fillText(text, rect.x + 14, rect.y + rect.h * 0.68);
+    };
+
+    const tryPlace = (px: number, py: number, w: number, h: number): Rect | null => {
+      const candidates: [number, number][] = [
+        [px + 10, py - h / 2],
+        [px - w - 10, py - h / 2],
+        [px - w / 2, py - h - 10],
+        [px - w / 2, py + 10],
+        [px + 14, py - h - 6],
+        [px - w - 14, py - h - 6],
+        [px + 14, py + 6],
+        [px - w - 14, py + 6],
+      ];
+      for (const [cx, cy] of candidates) {
+        const clampedX = Math.max(padX - 18, Math.min(dims.width - padX + 18 - w, cx));
+        const clampedY = Math.max(30, Math.min(dims.height - 30 - h, cy));
+        const rect: Rect = { x: clampedX, y: clampedY, w, h };
+        if (!placed.some((b) => overlaps(rect, b))) {
+          return rect;
+        }
+      }
+      return null;
+    };
+
+    // First reserve & draw active hovered/selected nodes so they always take priority
+    ctx.font = '700 11.5px -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif';
+    for (const p of plotted) {
+      if (!activeIds.has(p.node.id)) continue;
+      const text =
+        p.node.fitPct != null
+          ? `${p.node.title} (${Math.round(p.node.fitPct)}%)`
+          : p.node.title;
+      const w = ctx.measureText(text).width + 22;
+      const h = 22;
+      const rect = tryPlace(p.px, p.py, w, h) ?? {
+        x: Math.max(8, Math.min(dims.width - w - 8, p.px + 12)),
+        y: Math.max(30, Math.min(dims.height - 30 - h, p.py - h / 2)),
+        w,
+        h,
+      };
+      placed.push(rect);
+      drawPill(text, p.px, p.py, rect, p.node.familyColor, true);
+    }
+
+    // Select representative nodes (up to 1-2 per family, preferring best fit or most iconic)
+    const familySeen = new Map<string, number>();
+    const candidates = [...plotted]
+      .filter((p) => p.matched && !activeIds.has(p.node.id))
+      .sort((a, b) => (b.node.fitPct ?? 0) - (a.node.fitPct ?? 0));
+
+    const maxLabels = dims.width < 560 ? 7 : 12;
+    let placedCount = 0;
+    ctx.font = '600 10px -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif';
+    for (const p of candidates) {
+      if (placedCount >= maxLabels) break;
+      const seenCount = familySeen.get(p.node.familyLabel) ?? 0;
+      if (seenCount >= (legend.length <= 4 ? 2 : 1)) continue;
+      const shortTitle =
+        p.node.title.length > 20 ? `${p.node.title.slice(0, 19)}…` : p.node.title;
+      const w = ctx.measureText(shortTitle).width + 20;
+      const h = 19;
+      const rect = tryPlace(p.px, p.py, w, h);
+      if (rect) {
+        placed.push(rect);
+        familySeen.set(p.node.familyLabel, seenCount + 1);
+        placedCount += 1;
+        drawPill(shortTitle, p.px, p.py, rect, p.node.familyColor, false);
+      }
     }
 
     // User marker
@@ -258,7 +338,7 @@ export function AtlasWebView({ nodes, userPoint, query }: AtlasWebViewProps) {
       ctx.fillStyle = isDark ? '#A7F3D0' : '#1D4B3B';
       ctx.fillText(isIt ? 'Tu' : 'You', up.px, up.py - 13);
     }
-  }, [dims, edges, hoveredId, isIt, nodes, query, selectedId, theme, userPoint]);
+  }, [dims, edges, hoveredId, isIt, legend, nodes, query, selectedId, theme, userPoint]);
 
   const findNearest = (clientX: number, clientY: number): PlottedNode | null => {
     const canvas = canvasRef.current;
@@ -302,16 +382,44 @@ export function AtlasWebView({ nodes, userPoint, query }: AtlasWebViewProps) {
         />
       </div>
 
-      {/* Legend */}
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 14px', fontSize: '0.78rem', color: 'var(--quiet)' }}>
-        {legend.map(([label, color]) => (
-          <span key={label} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-            <span style={{ width: '9px', height: '9px', borderRadius: '50%', background: color }} />
-            {label}
+      {/* Structured Political Family Color Legend */}
+      <div
+        className="oa-card"
+        style={{
+          padding: '12px 14px',
+          borderRadius: '14px',
+          display: 'flex',
+          flexWrap: 'wrap',
+          alignItems: 'center',
+          gap: '8px 10px',
+          fontSize: '0.78rem',
+          color: 'var(--quiet)',
+        }}
+      >
+        {legend.map((entry) => (
+          <span
+            key={entry.label}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+              padding: '3px 9px',
+              borderRadius: '999px',
+              background: 'var(--card-soft)',
+              border: '1px solid var(--card-border)',
+              color: 'var(--ink-strong)',
+              fontWeight: 600,
+            }}
+          >
+            <span style={{ width: '9px', height: '9px', borderRadius: '50%', background: entry.color, flexShrink: 0 }} />
+            <span>{entry.label}</span>
+            <span className="oa-mono" style={{ opacity: 0.65, fontSize: '0.7rem' }}>
+              {entry.count}
+            </span>
           </span>
         ))}
-        <span style={{ marginLeft: 'auto', fontStyle: 'italic' }}>
-          {isIt ? 'Clicca un nodo per i dettagli' : 'Click any node for details'}
+        <span style={{ marginLeft: 'auto', fontSize: '0.75rem', color: 'var(--quiet)' }}>
+          {isIt ? 'Passa il mouse o clicca un nodo' : 'Hover or click any node to inspect'}
         </span>
       </div>
 

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { AnchorMatch } from '@/engine/dag/types';
 import { projectToCompass } from '@/engine/math/projection';
 import { useThemeStore } from '@/engine/state/useTheme';
@@ -27,12 +27,43 @@ export function CompassProjection({
   embedded = false,
 }: CompassProjectionProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
   const locale = useLocaleStore((s) => s.locale);
   const theme = useThemeStore((s) => s.theme);
   const isDark = theme === 'dark';
   const isIt = locale === 'it';
   const t = UI_COPY[locale].results;
   const point = projectToCompass(positions);
+
+  const plottedAnchors = useMemo(() => {
+    const size = 400;
+    const pad = 34;
+    const inner = size - pad * 2;
+    const toPx = (val: number) => pad + ((val + 100) / 200) * inner;
+    const toPy = (val: number) => pad + ((val + 100) / 200) * inner;
+    return topAnchors.slice(0, 6).map((match) => {
+      const anchorVec = createPositionVector();
+      for (const [axis, val] of Object.entries(match.anchor.target_vector)) {
+        const idx = AXIS_INDEX_MAP[axis as keyof typeof AXIS_INDEX_MAP];
+        if (idx !== undefined && typeof val === 'number') {
+          anchorVec[idx] = val;
+        }
+      }
+      const ap = projectToCompass(anchorVec);
+      return {
+        match,
+        ax: toPx(ap.x),
+        ay: toPy(ap.y),
+      };
+    });
+  }, [topAnchors]);
+
+  const activeAnchorMatch = useMemo(() => {
+    const targetId = hoveredId ?? selectedId;
+    if (!targetId) return null;
+    return plottedAnchors.find((p) => p.match.anchor.anchor_id === targetId)?.match ?? null;
+  }, [hoveredId, selectedId, plottedAnchors]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -125,44 +156,133 @@ export function CompassProjection({
     ctx.roundRect(pad, pad, inner, inner, 10);
     ctx.stroke();
 
-    // Plot top 5 theoretical anchors with crisp white pill labels
-    ctx.font = '600 9.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-    for (const match of topAnchors.slice(0, 5)) {
-      const anchorVec = createPositionVector();
-      for (const [axis, val] of Object.entries(match.anchor.target_vector)) {
-        const idx = AXIS_INDEX_MAP[axis as keyof typeof AXIS_INDEX_MAP];
-        if (idx !== undefined && typeof val === 'number') {
-          anchorVec[idx] = val;
-        }
-      }
-      const ap = projectToCompass(anchorVec);
-      const ax = toPx(ap.x);
-      const ay = toPy(ap.y);
-
-      ctx.fillStyle = '#FFFFFF';
-      ctx.strokeStyle = 'rgba(17, 24, 39, 0.55)';
-      ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      ctx.arc(ax, ay, 4, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-
-      const shortLbl = match.anchor.thinker_name.split(' ').slice(-1)[0] ?? match.anchor.label.slice(0, 12);
-      const tw = ctx.measureText(shortLbl).width;
-      const lx = ax + tw + 16 > pad + inner ? ax - tw - 12 : ax + 7;
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
-      ctx.beginPath();
-      ctx.roundRect(lx - 3, ay - 7, tw + 6, 14, 4);
-      ctx.fill();
-      ctx.fillStyle = '#111827';
-      ctx.textAlign = 'left';
-      ctx.fillText(shortLbl, lx, ay + 3.2);
-    }
-
-    // Respondent dot (clean marker without outer halo circle)
+    // Respondent coordinates
     const ux = toPx(point.x);
     const uy = toPy(point.y);
 
+    // Draw anchor dots first
+    for (const { match, ax, ay } of plottedAnchors) {
+      const id = match.anchor.anchor_id;
+      const active = id === hoveredId || id === selectedId;
+      ctx.fillStyle = active ? '#15251E' : '#FFFFFF';
+      ctx.strokeStyle = active ? '#FFFFFF' : 'rgba(17, 24, 39, 0.65)';
+      ctx.lineWidth = active ? 2.1 : 1.3;
+      ctx.beginPath();
+      ctx.arc(ax, ay, active ? 5.5 : 4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    }
+
+    // Collision-avoided pill labels for top anchors
+    interface Box { x: number; y: number; w: number; h: number; }
+    const placed: Box[] = [{ x: ux - 11, y: uy - 11, w: 22, h: 22 }];
+    // Reserve tiny dot circles so labels do not cover other dots unnecessarily
+    const dotBoxes: { id: string; box: Box }[] = plottedAnchors.map(({ match, ax, ay }) => ({
+      id: match.anchor.anchor_id,
+      box: { x: ax - 5, y: ay - 5, w: 10, h: 10 },
+    }));
+
+    const overlaps = (a: Box, b: Box, gap = 3) =>
+      a.x < b.x + b.w + gap && a.x + a.w + gap > b.x && a.y < b.y + b.h + gap && a.y + a.h + gap > b.y;
+
+    const minX = pad + 4;
+    const maxX = pad + inner - 4;
+    const minY = pad + 4;
+    const maxY = pad + inner - 4;
+
+    const candidateOffsets: [number, number][] = [
+      [10, 0],
+      [-10, 0],
+      [0, -14],
+      [0, 14],
+      [14, -14],
+      [-14, -14],
+      [14, 14],
+      [-14, 14],
+      [22, -22],
+      [-22, -22],
+      [22, 22],
+      [-22, 22],
+      [0, -28],
+      [0, 28],
+      [28, 0],
+      [-28, 0],
+      [34, -16],
+      [-34, -16],
+      [34, 16],
+      [-34, 16],
+    ];
+
+    // Order active hovered/selected label first so it always renders cleanly
+    const ordered = [...plottedAnchors].sort((a, b) => {
+      const aAct = a.match.anchor.anchor_id === hoveredId || a.match.anchor.anchor_id === selectedId ? 0 : 1;
+      const bAct = b.match.anchor.anchor_id === hoveredId || b.match.anchor.anchor_id === selectedId ? 0 : 1;
+      return aAct - bAct;
+    });
+
+    ctx.font = '600 9.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    for (const { match, ax, ay } of ordered) {
+      const id = match.anchor.anchor_id;
+      const active = id === hoveredId || id === selectedId;
+      const shortLbl =
+        match.anchor.thinker_name.split(' ').slice(-1)[0] ?? match.anchor.label.slice(0, 12);
+      const textW = ctx.measureText(shortLbl).width;
+      const pw = textW + 10;
+      const ph = 15;
+
+      let chosen: Box | null = null;
+      for (const [ox, oy] of candidateOffsets) {
+        let bx = ox > 0 ? ax + ox : ox < 0 ? ax + ox - pw : ax - pw / 2;
+        let by = oy > 0 ? ay + oy : oy < 0 ? ay + oy - ph : ay - ph / 2;
+        bx = Math.max(minX, Math.min(maxX - pw, bx));
+        by = Math.max(minY, Math.min(maxY - ph, by));
+        const box: Box = { x: bx, y: by, w: pw, h: ph };
+        const hitsLabel = placed.some((b) => overlaps(box, b, 3));
+        const hitsOtherDot = dotBoxes.some((d) => d.id !== id && overlaps(box, d.box, 2));
+        if (!hitsLabel && !hitsOtherDot) {
+          chosen = box;
+          break;
+        }
+      }
+
+      if (!chosen && active) {
+        // Always display hovered/selected anchor label even if tight
+        chosen = {
+          x: Math.max(minX, Math.min(maxX - pw, ax + 10 + pw > maxX ? ax - pw - 10 : ax + 10)),
+          y: Math.max(minY, Math.min(maxY - ph, ay - ph / 2)),
+          w: pw,
+          h: ph,
+        };
+      }
+
+      if (!chosen) continue;
+      placed.push(chosen);
+
+      // Leader line if offset meaningfully away from the dot
+      const nearX = Math.max(chosen.x, Math.min(ax, chosen.x + chosen.w));
+      const nearY = Math.max(chosen.y, Math.min(ay, chosen.y + chosen.h));
+      if (Math.hypot(nearX - ax, nearY - ay) > 8) {
+        ctx.strokeStyle = active ? 'rgba(17, 24, 39, 0.78)' : 'rgba(17, 24, 39, 0.45)';
+        ctx.lineWidth = active ? 1.2 : 0.9;
+        ctx.beginPath();
+        ctx.moveTo(ax, ay);
+        ctx.lineTo(nearX, nearY);
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = active ? '#15251E' : 'rgba(255, 255, 255, 0.92)';
+      ctx.strokeStyle = active ? '#FFFFFF' : 'rgba(17, 24, 39, 0.25)';
+      ctx.lineWidth = active ? 1.3 : 0.8;
+      ctx.beginPath();
+      ctx.roundRect(chosen.x, chosen.y, chosen.w, chosen.h, 4);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = active ? '#FFFFFF' : '#111827';
+      ctx.textAlign = 'left';
+      ctx.fillText(shortLbl, chosen.x + 5, chosen.y + 10.6);
+    }
+
+    // Respondent dot (clean marker without outer halo circle)
     ctx.fillStyle = '#111827';
     ctx.beginPath();
     ctx.arc(ux, uy, 7.5, 0, Math.PI * 2);
@@ -189,7 +309,26 @@ export function CompassProjection({
     ctx.rotate(-Math.PI / 2);
     ctx.fillText(isIt ? 'MERCATI (+X)' : 'MARKETS (+X)', 0, 0);
     ctx.restore();
-  }, [point.x, point.y, topAnchors, isIt, isDark]);
+  }, [point.x, point.y, plottedAnchors, hoveredId, selectedId, isIt, isDark]);
+
+  const hitTestAnchor = (clientX: number, clientY: number): string | null => {
+    const canvas = canvasRef.current;
+    if (!canvas) return null;
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return null;
+    const mx = ((clientX - rect.left) / rect.width) * 400;
+    const my = ((clientY - rect.top) / rect.height) * 400;
+    let bestId: string | null = null;
+    let bestDist = 16;
+    for (const { match, ax, ay } of plottedAnchors) {
+      const d = Math.hypot(ax - mx, ay - my);
+      if (d < bestDist) {
+        bestDist = d;
+        bestId = match.anchor.anchor_id;
+      }
+    }
+    return bestId;
+  };
 
   const vBars = [
     { val: positions[2] ?? 0, topLbl: 'TRAD', botLbl: 'PROG', topC: '#3B82F6', botC: '#10B981' },
@@ -256,6 +395,12 @@ export function CompassProjection({
       <div className="oa-compass-row">
         <canvas
           ref={canvasRef}
+          onMouseMove={(e) => setHoveredId(hitTestAnchor(e.clientX, e.clientY))}
+          onMouseLeave={() => setHoveredId(null)}
+          onClick={(e) => {
+            const hit = hitTestAnchor(e.clientX, e.clientY);
+            setSelectedId((prev) => (prev === hit ? null : hit));
+          }}
           style={{
             width: '100%',
             maxWidth: '370px',
@@ -264,6 +409,7 @@ export function CompassProjection({
             display: 'block',
             flex: '1 1 auto',
             minWidth: 0,
+            cursor: hoveredId ? 'pointer' : 'crosshair',
           }}
         />
 
@@ -304,6 +450,40 @@ export function CompassProjection({
             );
           })}
         </div>
+      </div>
+
+      {/* Interactive Thinker Tooltip / Hint */}
+      <div
+        style={{
+          minHeight: '34px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: '8px',
+          padding: '6px 10px',
+          borderRadius: '10px',
+          background: 'var(--card-soft)',
+          border: '1px solid var(--card-border)',
+          fontSize: '0.78rem',
+          color: activeAnchorMatch ? 'var(--ink-strong)' : 'var(--quiet)',
+        }}
+      >
+        {activeAnchorMatch ? (
+          <>
+            <span style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              <strong>{activeAnchorMatch.anchor.thinker_name}</strong> — {activeAnchorMatch.anchor.label}
+            </span>
+            <span className="oa-mono" style={{ fontWeight: 700, color: 'var(--accent-em)', flexShrink: 0 }}>
+              {Math.round(activeAnchorMatch.confidenceScore)}%
+            </span>
+          </>
+        ) : (
+          <span>
+            {isIt
+              ? 'Passa il mouse o clicca un pallino bianco per ispezionare il pensatore.'
+              : 'Hover or tap any white dot to inspect the thinker.'}
+          </span>
+        )}
       </div>
 
       {/* 3 Tinted summary pills */}
