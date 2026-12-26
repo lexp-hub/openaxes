@@ -794,51 +794,32 @@ export function HomeAccuracySection() {
           gap: '16px',
         }}
       >
-        {/* Compact inline KPI metric strip */}
+        {/* Clean legend row above chart */}
         <div
           style={{
             display: 'flex',
             flexWrap: 'wrap',
             alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '14px 24px',
-            paddingBottom: '14px',
+            justifyContent: 'flex-end',
+            gap: '14px',
+            fontSize: '12px',
+            color: 'var(--quiet)',
+            paddingBottom: '12px',
             borderBottom: '1px solid var(--hair)',
           }}
         >
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '18px 28px', alignItems: 'baseline' }}>
-            <div className="oa-stagger-item" style={staggerStyle(0, { display: 'inline-flex', alignItems: 'baseline', gap: '7px' })}>
-              <span style={{ fontSize: '22px', fontWeight: 800, color: 'var(--accent-em)', lineHeight: 1 }}>100%</span>
-              <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--ink-strong)' }}>Top-3</span>
-            </div>
-            <div className="oa-stagger-item" style={staggerStyle(1, { display: 'inline-flex', alignItems: 'baseline', gap: '7px' })}>
-              <span style={{ fontSize: '22px', fontWeight: 800, color: 'var(--accent-em)', lineHeight: 1 }}>90%</span>
-              <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--ink-strong)' }}>
-                {isIt ? 'Match #1' : '#1 match'}
-              </span>
-            </div>
-            <div className="oa-stagger-item" style={staggerStyle(2, { display: 'inline-flex', alignItems: 'baseline', gap: '7px' })}>
-              <span style={{ fontSize: '22px', fontWeight: 800, color: 'var(--accent-em)', lineHeight: 1 }}>0%</span>
-              <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--ink-strong)' }}>
-                {isIt ? 'Distorsione' : 'Distortion'}
-              </span>
-            </div>
-          </div>
-
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', fontSize: '12px', color: 'var(--quiet)' }}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-              <span style={{ width: '9px', height: '9px', borderRadius: '3px', background: cRaw, display: 'inline-block' }} />
-              {isIt ? 'Base' : 'Baseline'}
-            </span>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-              <span style={{ width: '9px', height: '9px', borderRadius: '3px', background: cNorm, display: 'inline-block' }} />
-              {isIt ? 'Calibrato' : 'Calibrated'}
-            </span>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-              <span style={{ width: '9px', height: '9px', borderRadius: '3px', background: cExact, display: 'inline-block' }} />
-              {isIt ? '#1 esatto' : 'Exact #1'}
-            </span>
-          </div>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+            <span style={{ width: '9px', height: '9px', borderRadius: '3px', background: cRaw, display: 'inline-block' }} />
+            {isIt ? 'Base' : 'Baseline'}
+          </span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+            <span style={{ width: '9px', height: '9px', borderRadius: '3px', background: cNorm, display: 'inline-block' }} />
+            {isIt ? 'Calibrato' : 'Calibrated'}
+          </span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+            <span style={{ width: '9px', height: '9px', borderRadius: '3px', background: cExact, display: 'inline-block' }} />
+            {isIt ? '#1 esatto' : 'Exact #1'}
+          </span>
         </div>
 
         <div style={{ width: '100%', maxWidth: '760px', margin: '0 auto' }}>
