@@ -755,11 +755,11 @@ export function HomeAccuracySection() {
   const cExact = isDark ? '#34D399' : '#10B981';
   const cExactText = isDark ? '#6EE7B7' : '#047857';
 
-  // Sleek proportional SVG chart geometry (viewBox 760×220)
-  const plotLeft = 48;
-  const plotTop = 24;
-  const plotW = 684;
-  const plotH = 144;
+  // Full-width proportional SVG chart geometry with right-side percentage ticks (viewBox 920×212)
+  const plotLeft = 10;
+  const plotTop = 22;
+  const plotW = 860;
+  const plotH = 138;
   const yFor = (pct: number) => plotTop + plotH - (pct / 100) * plotH;
   const groupW = plotW / BENCHMARK_ROWS.length;
 
@@ -801,10 +801,10 @@ export function HomeAccuracySection() {
             flexWrap: 'wrap',
             alignItems: 'center',
             justifyContent: 'flex-end',
-            gap: '14px',
+            gap: '12px',
             fontSize: '12px',
             color: 'var(--quiet)',
-            paddingBottom: '12px',
+            paddingBottom: '10px',
             borderBottom: '1px solid var(--hair)',
           }}
         >
@@ -822,9 +822,8 @@ export function HomeAccuracySection() {
           </span>
         </div>
 
-        <div style={{ width: '100%', maxWidth: '760px', margin: '0 auto' }}>
         <svg
-          viewBox="0 0 760 220"
+          viewBox="0 0 920 212"
           style={{ width: '100%', height: 'auto', display: 'block' }}
           role="img"
           aria-label={
@@ -847,9 +846,9 @@ export function HomeAccuracySection() {
                   strokeDasharray={tick === 0 ? undefined : '4 4'}
                 />
                 <text
-                  x={plotLeft - 10}
+                  x={plotLeft + plotW + 10}
                   y={y + 4}
-                  textAnchor="end"
+                  textAnchor="start"
                   fontSize="11"
                   fill={cTick}
                   fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
@@ -862,8 +861,8 @@ export function HomeAccuracySection() {
 
           {BENCHMARK_ROWS.map((row, idx) => {
             const centerX = plotLeft + groupW * idx + groupW / 2;
-            const barW = 30;
-            const gap = 8;
+            const barW = 36;
+            const gap = 10;
             const xRaw = centerX - (barW * 1.5 + gap);
             const xNorm = centerX - barW / 2;
             const xExact = centerX + (barW / 2 + gap);
@@ -927,7 +926,6 @@ export function HomeAccuracySection() {
             );
           })}
         </svg>
-        </div>
       </div>
     </section>
   );
