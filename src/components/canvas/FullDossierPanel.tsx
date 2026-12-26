@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { staggerStyle, useInView } from '@/components/ui/ScrollReveal';
 import {
   DomainIcon,
   GOV_CATEGORY_MAP,
@@ -100,6 +101,12 @@ export function FullDossierPanel({
   const isDark = theme === 'dark';
   const isIt = locale === 'it';
   const [conflictTab, setConflictTab] = useState<ConflictCategory>('personal');
+  const emblemsView = useInView<HTMLElement>();
+  const valuesView = useInView<HTMLElement>();
+  const subAxesView = useInView<HTMLElement>();
+  const policyView = useInView<HTMLElement>();
+  const govView = useInView<HTMLElement>();
+  const cabinetView = useInView<HTMLElement>();
 
   const showEmblemsValues = section === 'all' || section === 'emblems_values';
   const showConflictsPolicy = section === 'all' || section === 'conflicts_policy';
@@ -128,7 +135,7 @@ export function FullDossierPanel({
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
       {/* 1. Circular Identity Emblems */}
       {showEmblemsValues && (
-      <section className="oa-card" style={{ background: 'var(--card-bg)', border: '1px solid var(--card-border)' }}>
+      <section ref={emblemsView.ref} data-reveal-group={emblemsView.state} className="oa-card" style={{ background: 'var(--card-bg)', border: '1px solid var(--card-border)' }}>
         <h2 className="oa-serif" style={{ margin: '0 0 1.1rem', fontSize: '26px', color: 'var(--ink-strong)' }}>
           {isIt ? `I Tuoi ${emblems.length} Emblemi` : `Your ${emblems.length} Identity Emblems`}
         </h2>
@@ -139,8 +146,10 @@ export function FullDossierPanel({
             justifyItems: 'center',
           }}
         >
-          {emblems.map((em) => (
-            <IdentityEmblemBadge key={em.id} emblem={em} locale={locale} />
+          {emblems.map((em, eIdx) => (
+            <div key={em.id} className="oa-icon-pop" style={staggerStyle(eIdx)}>
+              <IdentityEmblemBadge emblem={em} locale={locale} />
+            </div>
           ))}
         </div>
       </section>
@@ -199,7 +208,7 @@ export function FullDossierPanel({
             : 'Each stance is projected from your profile with a confidence percentage. Toggle Pro A, Neutral, or Pro B to override any stance directly on your exported poster.'}
         </p>
 
-        <div className="oa-grid-2" style={{ gap: '12px' }}>
+        <div key={conflictTab} className="oa-grid-2 oa-card-enter" style={{ gap: '12px' }}>
           {visibleConflicts.map((cr) => {
             const sideColor =
               cr.side === 'neutral'
@@ -410,7 +419,7 @@ export function FullDossierPanel({
 
       {/* 4. All 16 Solid Colorful Core Values Tiles */}
       {showEmblemsValues && (
-      <section className="oa-card" style={{ background: 'var(--card-bg)', border: '1px solid var(--card-border)' }}>
+      <section ref={valuesView.ref} data-reveal-group={valuesView.state} className="oa-card" style={{ background: 'var(--card-bg)', border: '1px solid var(--card-border)' }}>
         <h2 className="oa-serif" style={{ margin: '0 0 1rem', fontSize: '26px', color: 'var(--ink-strong)' }}>
           {isIt ? `I Tuoi ${coreValues.length} Valori Fondamentali` : `Your ${coreValues.length} Core Values`}
         </h2>
@@ -430,7 +439,8 @@ export function FullDossierPanel({
             return (
               <div
                 key={cv.def.id}
-                style={{
+                className="oa-stagger-item"
+                style={staggerStyle(idx % 9, {
                   background: TILE_COLORS[idx % TILE_COLORS.length],
                   color: '#FFFFFF',
                   padding: '12px 14px',
@@ -439,7 +449,7 @@ export function FullDossierPanel({
                   justifyContent: 'space-between',
                   alignItems: 'center',
                   gap: '10px',
-                }}
+                })}
               >
                 <div style={{ minWidth: 0 }}>
                   <div style={{ fontSize: '0.66rem', opacity: 0.84, textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 700 }}>
@@ -461,7 +471,7 @@ export function FullDossierPanel({
 
       {/* 5. 8 Policy Issues Grid */}
       {showConflictsPolicy && (
-      <section className="oa-card" style={{ background: 'var(--card-bg)', border: '1px solid var(--card-border)' }}>
+      <section ref={policyView.ref} data-reveal-group={policyView.state} className="oa-card" style={{ background: 'var(--card-bg)', border: '1px solid var(--card-border)' }}>
         <h2 className="oa-serif" style={{ margin: '0 0 1rem', fontSize: '26px', color: 'var(--ink-strong)' }}>
           {isIt ? '8 Temi di Policy' : '8 Policy Issues'}
         </h2>
@@ -471,12 +481,12 @@ export function FullDossierPanel({
             gap: '12px',
           }}
         >
-          {issues.map((is) => {
+          {issues.map((is, idx) => {
             const stance = is.dominantPositive
               ? isIt ? is.def.pos_stance_it : is.def.pos_stance_en
               : isIt ? is.def.neg_stance_it : is.def.neg_stance_en;
             return (
-              <div key={is.def.id} style={{ padding: '0.85rem 1rem', borderRadius: '12px', background: 'var(--card-soft)', border: '1px solid var(--card-border)' }}>
+              <div key={is.def.id} className="oa-stagger-item" style={staggerStyle(idx, { padding: '0.85rem 1rem', borderRadius: '12px', background: 'var(--card-soft)', border: '1px solid var(--card-border)' })}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
                   <PolicyBadge id={is.def.id} color={is.def.color} size={24} iconSize={13} />
                   <span className="oa-mono" style={{ fontSize: '0.68rem', color: 'var(--quiet)', lineHeight: 1.2 }}>
@@ -490,7 +500,7 @@ export function FullDossierPanel({
                   </span>
                 </div>
                 <div style={{ height: '6px', borderRadius: '999px', background: 'rgba(125, 139, 130, 0.22)', overflow: 'hidden' }}>
-                  <div style={{ width: `${is.dominantPct}%`, height: '100%', background: is.def.color }} />
+                  <div className="oa-antenna-seg" style={staggerStyle(idx, { width: `${is.dominantPct}%`, height: '100%', background: is.def.color })} />
                 </div>
               </div>
             );
@@ -504,7 +514,7 @@ export function FullDossierPanel({
         const topGovCat = classifyGovernmentCategory(topGov.government);
         const topGovMeta = GOV_CATEGORY_MAP[topGovCat];
         return (
-        <section className="oa-card" style={{ background: 'var(--card-bg)', border: '1px solid var(--card-border)', borderTop: `3px solid ${topGovMeta.color}` }}>
+        <section ref={govView.ref} data-reveal-group={govView.state} className="oa-card" style={{ background: 'var(--card-bg)', border: '1px solid var(--card-border)' }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '12px', marginBottom: '1rem' }}>
             <h2 className="oa-serif" style={{ margin: 0, fontSize: '26px', color: 'var(--ink-strong)' }}>
               {isIt ? 'Forma di Governo Ideale' : 'Ideal Form of Government'}
@@ -553,7 +563,7 @@ export function FullDossierPanel({
             </div>
           </div>
 
-          <div className="oa-grid-2" style={{ gap: '12px' }}>
+          <div key={conflictTab} className="oa-grid-2 oa-card-enter" style={{ gap: '12px' }}>
             {rankedGovs.slice(1, 3).map((item, idx) => {
               const cat = classifyGovernmentCategory(item.government);
               const meta = GOV_CATEGORY_MAP[cat];
@@ -579,20 +589,20 @@ export function FullDossierPanel({
 
       {/* 7. 12 Analytical Sub-Axes */}
       {showEmblemsValues && (
-      <section className="oa-card" style={{ background: 'var(--card-bg)', border: '1px solid var(--card-border)' }}>
+      <section ref={subAxesView.ref} data-reveal-group={subAxesView.state} className="oa-card" style={{ background: 'var(--card-bg)', border: '1px solid var(--card-border)' }}>
         <h2 className="oa-serif" style={{ margin: '0 0 1rem', fontSize: '26px', color: 'var(--ink-strong)' }}>
           {isIt ? '12 Sottocategorie per Dominio' : '12 Domain Sub-Axes'}
         </h2>
         <div className="oa-grid-2" style={{ gap: '16px' }}>
-          {DOMAINS.map((domain) => {
+          {DOMAINS.map((domain, dIdx) => {
             const items = subAxes.filter((s) => s.def.domain === domain);
             return (
-              <div key={domain} style={{ padding: '1rem', borderRadius: '16px', background: 'var(--card-soft)', border: '1px solid var(--card-border)', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              <div key={domain} className="oa-stagger-item" style={staggerStyle(dIdx, { padding: '1rem', borderRadius: '16px', background: 'var(--card-soft)', border: '1px solid var(--card-border)', display: 'flex', flexDirection: 'column', gap: '12px' })}>
                 <div className="oa-mono" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.72rem', fontWeight: 700, color: 'var(--quiet)' }}>
                   <DomainIcon domain={domain} size={13} color="var(--accent-em)" />
                   {isIt ? DOMAIN_META[domain].it.toUpperCase() : DOMAIN_META[domain].en.toUpperCase()}
                 </div>
-                {items.map((sa) => (
+                {items.map((sa, sIdx) => (
                   <div key={sa.def.id}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.84rem', marginBottom: '6px', gap: '8px' }}>
                       <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontWeight: 600, color: 'var(--ink-strong)', minWidth: 0 }}>
@@ -604,7 +614,7 @@ export function FullDossierPanel({
                       </span>
                     </div>
                     <div style={{ height: '6px', borderRadius: '999px', background: 'rgba(125, 139, 130, 0.22)', position: 'relative', overflow: 'hidden' }}>
-                      <div style={{ position: 'absolute', top: 0, bottom: 0, left: sa.score >= 0 ? '50%' : `${sa.pct}%`, width: `${Math.abs(sa.pct - 50)}%`, background: sa.def.color }} />
+                      <div className="oa-antenna-seg" style={staggerStyle(sIdx, { position: 'absolute', top: 0, bottom: 0, left: sa.score >= 0 ? '50%' : `${sa.pct}%`, width: `${Math.abs(sa.pct - 50)}%`, background: sa.def.color })} />
                       <div style={{ position: 'absolute', left: '50%', top: 0, bottom: 0, width: '1px', background: isDark ? 'rgba(241,245,242,0.35)' : 'rgba(17,24,39,0.35)' }} />
                     </div>
                     <div className="oa-mono" style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.66rem', color: 'var(--quiet)', marginTop: '2px' }}>
@@ -623,13 +633,13 @@ export function FullDossierPanel({
       {/* 8. Ideal Cabinet + Opposites */}
       {showGovCabinet && (
       <>
-      <section className="oa-card" style={{ background: 'var(--card-bg)', border: '1px solid var(--card-border)' }}>
+      <section ref={cabinetView.ref} data-reveal-group={cabinetView.state} className="oa-card" style={{ background: 'var(--card-bg)', border: '1px solid var(--card-border)' }}>
         <h2 className="oa-serif" style={{ margin: '0 0 1rem', fontSize: '26px', color: 'var(--ink-strong)' }}>
           {isIt ? 'I 5 Ministeri del Tuo Gabinetto' : 'Your 5-Seat Ideal Cabinet'}
         </h2>
         <div className="oa-grid-5 oa-mobile-2col">
-          {cabinet.map((seat) => (
-            <div key={seat.seat_id} style={{ padding: '0.9rem', borderRadius: '14px', background: 'var(--card-soft)', border: '1px solid var(--card-border)', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+          {cabinet.map((seat, idx) => (
+            <div key={seat.seat_id} className="oa-stagger-item" style={staggerStyle(idx, { padding: '0.9rem', borderRadius: '14px', background: 'var(--card-soft)', border: '1px solid var(--card-border)', display: 'flex', flexDirection: 'column', gap: '8px' })}>
               <div className="oa-mono" style={{ fontSize: '0.66rem', color: 'var(--quiet)' }}>
                 {isIt ? seat.title_it.toUpperCase() : seat.title_en.toUpperCase()}
               </div>

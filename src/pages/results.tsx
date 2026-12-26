@@ -894,8 +894,9 @@ export default function ResultsPage() {
           doubt={doubt}
         />
 
-        <div className="oa-grid-2" style={{ alignItems: 'stretch', marginTop: '1.5rem' }}>
-          <SpiderTopology positions={positions} doubt={doubt} />
+        <ScrollReveal>
+          <div className="oa-grid-2" style={{ alignItems: 'stretch', marginTop: '1.5rem' }}>
+            <SpiderTopology positions={positions} doubt={doubt} />
 
           <div
             className="oa-card"
@@ -952,6 +953,7 @@ export default function ResultsPage() {
             )}
           </div>
         </div>
+        </ScrollReveal>
       </section>
 
       {/* 2. Shareable Posters & Export Customizer */}
@@ -1126,6 +1128,7 @@ export default function ResultsPage() {
           </div>
         </div>
 
+        <div key={profileTab} className="oa-card-enter">
         {profileTab !== 'thinkers_compare' ? (
           <FullDossierPanel
             section={profileTab}
@@ -1147,6 +1150,7 @@ export default function ResultsPage() {
             />
           </div>
         )}
+        </div>
       </section>
       </ScrollReveal>
 
@@ -1238,6 +1242,7 @@ export default function ResultsPage() {
       </ScrollReveal>
 
       {/* Bottom Full-Bleed Dark Forest Band (flush above dark footer) */}
+      <ScrollReveal>
       <section className="oa-band-full-dark" style={{ marginTop: '56px' }}>
         <div className="oa-band-full-inner">
           <h2 className="oa-serif" style={{ margin: '0 0 10px', fontSize: 'clamp(28px, 3.6vw, 40px)', color: '#FFFFFF' }}>
@@ -1277,6 +1282,7 @@ export default function ResultsPage() {
           </div>
         </div>
       </section>
+      </ScrollReveal>
     </Shell>
   );
 }

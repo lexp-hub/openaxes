@@ -1,5 +1,6 @@
 import { RotateCcw, SlidersHorizontal } from 'lucide-react';
 import { AXIS_COLORS, AxisIcon } from '@/components/icons/AxisIcon';
+import { staggerStyle, useInView } from '@/components/ui/ScrollReveal';
 import coreAxes from '@/data/axes/core_axes.json';
 import { AxisDefinition, CORE_AXES_ORDER } from '@/engine/dag/types';
 import { AXIS_IT, UI_COPY } from '@/i18n/translations';
@@ -35,9 +36,12 @@ export function UncertaintyBoundary({
   const locale = useLocaleStore((s) => s.locale);
   const isIt = locale === 'it';
   const t = UI_COPY[locale].results;
+  const view = useInView<HTMLDivElement>();
 
   return (
     <div
+      ref={view.ref}
+      data-reveal-group={simulating ? 'revealed-down' : view.state}
       className="oa-card"
       style={{
         background: 'var(--card-bg)',
@@ -209,15 +213,28 @@ export function UncertaintyBoundary({
                   />
                   {/* Signed fill from center */}
                   <div
-                    style={{
-                      position: 'absolute',
-                      top: 0,
-                      bottom: 0,
-                      left: pos >= 0 ? '50%' : `${posPct}%`,
-                      width: `${Math.abs(posPct - 50)}%`,
-                      background: color,
-                      borderRadius: '999px',
-                    }}
+                    className={simulating ? undefined : 'oa-antenna-seg'}
+                    style={
+                      simulating
+                        ? {
+                            position: 'absolute',
+                            top: 0,
+                            bottom: 0,
+                            left: pos >= 0 ? '50%' : `${posPct}%`,
+                            width: `${Math.abs(posPct - 50)}%`,
+                            background: color,
+                            borderRadius: '999px',
+                          }
+                        : staggerStyle(idx, {
+                            position: 'absolute',
+                            top: 0,
+                            bottom: 0,
+                            left: pos >= 0 ? '50%' : `${posPct}%`,
+                            width: `${Math.abs(posPct - 50)}%`,
+                            background: color,
+                            borderRadius: '999px',
+                          })
+                    }
                   />
                   {/* Center neutral tick */}
                   <div

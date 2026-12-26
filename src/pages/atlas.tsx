@@ -373,7 +373,15 @@ export default function AtlasPage() {
 
     let body: ReactNode;
     if (!groupEnabled) {
-      body = <div className="oa-atlas-grid">{visibleItems.map(renderCard)}</div>;
+      body = (
+        <div className="oa-atlas-grid">
+          {visibleItems.map((item, idx) => (
+            <ScrollReveal key={idx} delayMs={(idx % 3) * 40} style={{ height: '100%' }}>
+              {renderCard(item)}
+            </ScrollReveal>
+          ))}
+        </div>
+      );
     } else {
       const groups: { key: string; list: T[] }[] = [];
       for (const item of visibleItems) {
@@ -388,12 +396,16 @@ export default function AtlasPage() {
       body = (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
           {groups.map((grp) => (
-            <ScrollReveal key={grp.key}>
-              <section style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                {renderGroupHeader(grp.key, fullCounts.get(grp.key) ?? grp.list.length)}
-                <div className="oa-atlas-grid">{grp.list.map(renderCard)}</div>
-              </section>
-            </ScrollReveal>
+            <section key={grp.key} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              <ScrollReveal>{renderGroupHeader(grp.key, fullCounts.get(grp.key) ?? grp.list.length)}</ScrollReveal>
+              <div className="oa-atlas-grid">
+                {grp.list.map((item, idx) => (
+                  <ScrollReveal key={idx} delayMs={(idx % 3) * 40} style={{ height: '100%' }}>
+                    {renderCard(item)}
+                  </ScrollReveal>
+                ))}
+              </div>
+            </section>
           ))}
         </div>
       );
@@ -884,6 +896,8 @@ export default function AtlasPage() {
           )}
         </div>
 
+        {/* Animated Active Tab Container */}
+        <div key={`${tab}-${viewMode}`} className="oa-card-enter">
         {/* Interactive Web View */}
         {viewMode === 'web' && tab !== 'values' && (() => {
           const webNodes: AtlasWebNode[] =
@@ -1281,92 +1295,109 @@ export default function AtlasPage() {
         {tab === 'values' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
             <div>
-              <h2 className="oa-serif" style={{ margin: '0 0 0.85rem', fontSize: '26px', color: 'var(--ink-strong)' }}>
-                {isIt ? `${CORE_VALUES.length} Valori Fondamentali` : `${CORE_VALUES.length} Core Values`}
-              </h2>
+              <ScrollReveal>
+                <h2 className="oa-serif" style={{ margin: '0 0 0.85rem', fontSize: '26px', color: 'var(--ink-strong)' }}>
+                  {isIt ? `${CORE_VALUES.length} Valori Fondamentali` : `${CORE_VALUES.length} Core Values`}
+                </h2>
+              </ScrollReveal>
               <div className="oa-atlas-grid">
-                {CORE_VALUES.map((cv) => (
-                  <div key={cv.id} className="oa-card oa-card-hover" style={{ padding: '18px' }}>
-                    <strong style={{ color: 'var(--ink-strong)', fontSize: '0.96rem' }}>{isIt ? cv.name_it : cv.name_en}</strong>
-                    <div className="oa-mono" style={{ fontSize: '0.7rem', color: 'var(--quiet)', margin: '4px 0 6px' }}>
-                      {isIt ? `${cv.neg_label_it} ↔ ${cv.pos_label_it}` : `${cv.neg_label_en} ↔ ${cv.pos_label_en}`}
+                {CORE_VALUES.map((cv, idx) => (
+                  <ScrollReveal key={cv.id} delayMs={(idx % 3) * 40} style={{ height: '100%' }}>
+                    <div className="oa-card oa-card-hover" style={{ padding: '18px', height: '100%' }}>
+                      <strong style={{ color: 'var(--ink-strong)', fontSize: '0.96rem' }}>{isIt ? cv.name_it : cv.name_en}</strong>
+                      <div className="oa-mono" style={{ fontSize: '0.7rem', color: 'var(--quiet)', margin: '4px 0 6px' }}>
+                        {isIt ? `${cv.neg_label_it} ↔ ${cv.pos_label_it}` : `${cv.neg_label_en} ↔ ${cv.pos_label_en}`}
+                      </div>
+                      <p className="oa-muted" style={{ margin: 0, fontSize: '0.83rem', lineHeight: 1.48 }}>
+                        {isIt ? cv.desc_it : cv.desc_en}
+                      </p>
                     </div>
-                    <p className="oa-muted" style={{ margin: 0, fontSize: '0.83rem', lineHeight: 1.48 }}>
-                      {isIt ? cv.desc_it : cv.desc_en}
-                    </p>
-                  </div>
+                  </ScrollReveal>
                 ))}
               </div>
             </div>
 
             <div>
-              <h2 className="oa-serif" style={{ margin: '0 0 0.85rem', fontSize: '26px', color: 'var(--ink-strong)' }}>
-                {isIt ? '12 Sottocategorie Analitiche' : '12 Analytical Sub-Axes'}
-              </h2>
+              <ScrollReveal>
+                <h2 className="oa-serif" style={{ margin: '0 0 0.85rem', fontSize: '26px', color: 'var(--ink-strong)' }}>
+                  {isIt ? '12 Sottocategorie Analitiche' : '12 Analytical Sub-Axes'}
+                </h2>
+              </ScrollReveal>
               <div className="oa-atlas-grid">
-                {SUB_AXES.map((sa) => (
-                  <div key={sa.id} className="oa-card oa-card-hover" style={{ display: 'flex', flexDirection: 'column', gap: '8px', padding: '18px' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                      <SubAxisBadge id={sa.id} color={sa.color} size={28} iconSize={15} />
+                {SUB_AXES.map((sa, idx) => (
+                  <ScrollReveal key={sa.id} delayMs={(idx % 3) * 40} style={{ height: '100%' }}>
+                    <div className="oa-card oa-card-hover" style={{ display: 'flex', flexDirection: 'column', gap: '8px', padding: '18px', height: '100%' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                        <SubAxisBadge id={sa.id} color={sa.color} size={28} iconSize={15} />
+                        <div style={{ minWidth: 0 }}>
+                          <span className="oa-mono" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '0.66rem', color: 'var(--quiet)' }}>
+                            <DomainIcon domain={sa.domain} size={11} color="var(--quiet)" />
+                            {sa.domain.replace('_', ' ').toUpperCase()}
+                          </span>
+                          <div style={{ fontWeight: 700, fontSize: '0.96rem', lineHeight: 1.2, color: 'var(--ink-strong)' }}>
+                            {isIt ? sa.name_it : sa.name_en}
+                          </div>
+                        </div>
+                      </div>
+                      <div className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--quiet)' }}>
+                        {isIt ? `${sa.neg_pole_it} ↔ ${sa.pos_pole_it}` : `${sa.neg_pole_en} ↔ ${sa.pos_pole_en}`}
+                      </div>
+                    </div>
+                  </ScrollReveal>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <ScrollReveal>
+                <h2 className="oa-serif" style={{ margin: '0 0 0.85rem', fontSize: '26px', color: 'var(--ink-strong)' }}>
+                  {isIt ? '8 Temi di Policy' : '8 Policy Issues'}
+                </h2>
+              </ScrollReveal>
+              <div className="oa-grid-2">
+                {POLICY_ISSUES.map((pi, idx) => (
+                  <ScrollReveal key={pi.id} delayMs={(idx % 2) * 45} style={{ height: '100%' }}>
+                    <div className="oa-card oa-card-hover" style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '18px', height: '100%' }}>
+                      <PolicyBadge id={pi.id} color={pi.color} size={30} iconSize={16} />
                       <div style={{ minWidth: 0 }}>
-                        <span className="oa-mono" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '0.66rem', color: 'var(--quiet)' }}>
-                          <DomainIcon domain={sa.domain} size={11} color="var(--quiet)" />
-                          {sa.domain.replace('_', ' ').toUpperCase()}
-                        </span>
-                        <div style={{ fontWeight: 700, fontSize: '0.96rem', lineHeight: 1.2, color: 'var(--ink-strong)' }}>
-                          {isIt ? sa.name_it : sa.name_en}
+                        <strong style={{ display: 'block', color: 'var(--ink-strong)' }}>{isIt ? pi.topic_it : pi.topic_en}</strong>
+                        <div className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--quiet)', marginTop: '3px' }}>
+                          {isIt ? `${pi.neg_stance_it} ↔ ${pi.pos_stance_it}` : `${pi.neg_stance_en} ↔ ${pi.pos_stance_en}`}
                         </div>
                       </div>
                     </div>
-                    <div className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--quiet)' }}>
-                      {isIt ? `${sa.neg_pole_it} ↔ ${sa.pos_pole_it}` : `${sa.neg_pole_en} ↔ ${sa.pos_pole_en}`}
-                    </div>
-                  </div>
+                  </ScrollReveal>
                 ))}
               </div>
             </div>
 
             <div>
-              <h2 className="oa-serif" style={{ margin: '0 0 0.85rem', fontSize: '26px', color: 'var(--ink-strong)' }}>
-                {isIt ? '8 Temi di Policy' : '8 Policy Issues'}
-              </h2>
-              <div className="oa-grid-2">
-                {POLICY_ISSUES.map((pi) => (
-                  <div key={pi.id} className="oa-card oa-card-hover" style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '18px' }}>
-                    <PolicyBadge id={pi.id} color={pi.color} size={30} iconSize={16} />
-                    <div style={{ minWidth: 0 }}>
-                      <strong style={{ display: 'block', color: 'var(--ink-strong)' }}>{isIt ? pi.topic_it : pi.topic_en}</strong>
-                      <div className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--quiet)', marginTop: '3px' }}>
-                        {isIt ? `${pi.neg_stance_it} ↔ ${pi.pos_stance_it}` : `${pi.neg_stance_en} ↔ ${pi.pos_stance_en}`}
+              <ScrollReveal>
+                <h2 className="oa-serif" style={{ margin: '0 0 0.85rem', fontSize: '26px', color: 'var(--ink-strong)' }}>
+                  {isIt ? `${CONFLICTS.length} Conflitti e Dilemmi` : `${CONFLICTS.length} Conflicts & Dilemmas`}
+                </h2>
+              </ScrollReveal>
+              <div className="oa-atlas-grid">
+                {CONFLICTS.map((cf, idx) => (
+                  <ScrollReveal key={cf.id} delayMs={(idx % 3) * 40} style={{ height: '100%' }}>
+                    <div className="oa-card oa-card-hover" style={{ padding: '18px', height: '100%' }}>
+                      <span className="oa-mono" style={{ fontSize: '0.68rem', color: 'var(--quiet)' }}>
+                        {cf.category.toUpperCase()}
+                      </span>
+                      <div style={{ fontWeight: 700, margin: '2px 0', color: 'var(--ink-strong)', fontSize: '0.94rem' }}>
+                        {isIt ? cf.title_it : cf.title_en}
+                      </div>
+                      <div className="oa-mono" style={{ fontSize: '0.7rem', color: 'var(--quiet)' }}>
+                        {isIt ? `${cf.side_a_it} ↔ ${cf.side_b_it}` : `${cf.side_a_en} ↔ ${cf.side_b_en}`}
                       </div>
                     </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <h2 className="oa-serif" style={{ margin: '0 0 0.85rem', fontSize: '26px', color: 'var(--ink-strong)' }}>
-                {isIt ? `${CONFLICTS.length} Conflitti e Dilemmi` : `${CONFLICTS.length} Conflicts & Dilemmas`}
-              </h2>
-              <div className="oa-atlas-grid">
-                {CONFLICTS.map((cf) => (
-                  <div key={cf.id} className="oa-card oa-card-hover" style={{ padding: '18px' }}>
-                    <span className="oa-mono" style={{ fontSize: '0.68rem', color: 'var(--quiet)' }}>
-                      {cf.category.toUpperCase()}
-                    </span>
-                    <div style={{ fontWeight: 700, margin: '2px 0', color: 'var(--ink-strong)', fontSize: '0.94rem' }}>
-                      {isIt ? cf.title_it : cf.title_en}
-                    </div>
-                    <div className="oa-mono" style={{ fontSize: '0.7rem', color: 'var(--quiet)' }}>
-                      {isIt ? `${cf.side_a_it} ↔ ${cf.side_b_it}` : `${cf.side_a_en} ↔ ${cf.side_b_en}`}
-                    </div>
-                  </div>
+                  </ScrollReveal>
                 ))}
               </div>
             </div>
           </div>
         )}
+        </div>
       </div>
 
       {/* Interactive Detail Modal */}

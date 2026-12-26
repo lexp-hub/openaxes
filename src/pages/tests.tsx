@@ -421,20 +421,21 @@ export default function TestsArchivePage() {
             </button>
           </div>
         ) : (
-          <ScrollReveal>
           <div
+            key={subcategory}
+            className="oa-card-enter"
             style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 330px), 1fr))',
               gap: '20px',
             }}
           >
-            {filtered.map((entry) => {
+            {filtered.map((entry, idx) => {
               const isFlagship = entry.kind === 'openaxes' || entry.kind === 'values';
               const chips = (isIt ? entry.chipLabels_it : entry.chipLabels_en).slice(0, 3);
               return (
+              <ScrollReveal key={entry.id} delayMs={(idx % 3) * 45} style={{ height: '100%' }}>
               <article
-                key={entry.id}
                 className="oa-card oa-card-hover"
                 style={{
                   background: 'var(--card-bg)',
@@ -444,6 +445,7 @@ export default function TestsArchivePage() {
                   flexDirection: 'column',
                   gap: '12px',
                   padding: '22px',
+                  height: '100%',
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
@@ -588,10 +590,10 @@ export default function TestsArchivePage() {
                   </div>
                 )}
               </article>
+              </ScrollReveal>
               );
             })}
           </div>
-          </ScrollReveal>
         )}
       </div>
     </Shell>
