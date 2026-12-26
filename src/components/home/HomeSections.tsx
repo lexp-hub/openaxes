@@ -755,11 +755,11 @@ export function HomeAccuracySection() {
   const cExact = isDark ? '#34D399' : '#10B981';
   const cExactText = isDark ? '#6EE7B7' : '#047857';
 
-  // Full-width proportional SVG chart geometry with right-side percentage ticks (viewBox 920×212)
-  const plotLeft = 10;
+  // Full-canvas SVG chart geometry with left-side percentage ticks (viewBox 900×310)
+  const plotLeft = 42;
   const plotTop = 22;
-  const plotW = 860;
-  const plotH = 138;
+  const plotW = 848;
+  const plotH = 236;
   const yFor = (pct: number) => plotTop + plotH - (pct / 100) * plotH;
   const groupW = plotW / BENCHMARK_ROWS.length;
 
@@ -786,12 +786,12 @@ export function HomeAccuracySection() {
       <div
         className="oa-card"
         style={{
-          padding: '22px 24px',
+          padding: '18px 20px',
           borderRadius: '20px',
           border: '1px solid var(--card-border)',
           display: 'flex',
           flexDirection: 'column',
-          gap: '16px',
+          gap: '12px',
         }}
       >
         {/* Clean legend row above chart */}
@@ -823,7 +823,7 @@ export function HomeAccuracySection() {
         </div>
 
         <svg
-          viewBox="0 0 920 212"
+          viewBox="0 0 900 310"
           style={{ width: '100%', height: 'auto', display: 'block' }}
           role="img"
           aria-label={
@@ -846,10 +846,10 @@ export function HomeAccuracySection() {
                   strokeDasharray={tick === 0 ? undefined : '4 4'}
                 />
                 <text
-                  x={plotLeft + plotW + 10}
+                  x={plotLeft - 10}
                   y={y + 4}
-                  textAnchor="start"
-                  fontSize="11"
+                  textAnchor="end"
+                  fontSize="11.5"
                   fill={cTick}
                   fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
                 >
@@ -861,8 +861,8 @@ export function HomeAccuracySection() {
 
           {BENCHMARK_ROWS.map((row, idx) => {
             const centerX = plotLeft + groupW * idx + groupW / 2;
-            const barW = 36;
-            const gap = 10;
+            const barW = 48;
+            const gap = 14;
             const xRaw = centerX - (barW * 1.5 + gap);
             const xNorm = centerX - barW / 2;
             const xExact = centerX + (barW / 2 + gap);
@@ -877,16 +877,16 @@ export function HomeAccuracySection() {
                     y={y}
                     width={barW}
                     height={h}
-                    rx={5}
+                    rx={7}
                     fill={fill}
                     className="oa-bar-rise"
                     style={staggerStyle(barIdx)}
                   />
                   <text
                     x={x + barW / 2}
-                    y={y - 6}
+                    y={y - 7}
                     textAnchor="middle"
-                    fontSize="11"
+                    fontSize="12"
                     fontWeight="700"
                     fill={textColor}
                     fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
@@ -904,9 +904,9 @@ export function HomeAccuracySection() {
                 {drawBar(xExact, row.exactTop1, cExact, cExactText, idx * 3 + 2)}
                 <text
                   x={centerX}
-                  y={plotTop + plotH + 22}
+                  y={plotTop + plotH + 26}
                   textAnchor="middle"
-                  fontSize="13.5"
+                  fontSize="14.5"
                   fontWeight="700"
                   fill={cTitle}
                 >
@@ -914,9 +914,9 @@ export function HomeAccuracySection() {
                 </text>
                 <text
                   x={centerX}
-                  y={plotTop + plotH + 37}
+                  y={plotTop + plotH + 43}
                   textAnchor="middle"
-                  fontSize="10.5"
+                  fontSize="11.5"
                   fill={cTick}
                   fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
                 >
