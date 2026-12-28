@@ -18,10 +18,9 @@ export function staggerStyle(index: number, extra?: CSSProperties): CSSPropertie
 }
 
 /**
- * Bidirectional IntersectionObserver hook that replays crisp entrances both
- * scrolling down and scrolling back up. Strict off-screen-only reset guarantees
- * tall sections never disappear while any part remains in the viewport, and
- * a rAF-throttled scroll listener catches fast anchor jumps immediately.
+ * One-shot IntersectionObserver hook for crisp, reliable entrance animations.
+ * Once a section enters the viewport it stays visible forever — preventing
+ * disappearing charts/bands on fast jumps, short screens, or print/PDF export.
  */
 export function useInView<T extends HTMLElement = HTMLElement>(options?: {
   threshold?: number;
@@ -29,18 +28,18 @@ export function useInView<T extends HTMLElement = HTMLElement>(options?: {
 }): { ref: React.RefObject<T | null>; state: RevealState } {
   const ref = useRef<T | null>(null);
   const [state, setState] = useState<RevealState>('ready');
-  const lastStateRef = useRef<RevealState>('ready');
-  const threshold = options?.threshold ?? 0;
-  const rootMargin = options?.rootMargin ?? '-20px 0px -40px 0px';
+  const revealedRef = useRef<boolean>(false);
+  const threshold = options?.threshold ?? 0.01;
+  const rootMargin = options?.rootMargin ?? '0px 0px -28px 0px';
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || typeof window === 'undefined') return;
+    if (!el || typeof window === 'undefined' || revealedRef.current) return;
 
-    const commit = (next: RevealState) => {
-      if (lastStateRef.current !== next) {
-        lastStateRef.current = next;
-        setState(next);
+    const reveal = () => {
+      if (!revealedRef.current) {
+        revealedRef.current = true;
+        setState('revealed-down');
       }
     };
 
@@ -48,34 +47,25 @@ export function useInView<T extends HTMLElement = HTMLElement>(options?: {
       typeof window.matchMedia === 'function' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced || typeof IntersectionObserver === 'undefined') {
-      commit('revealed-down');
+      reveal();
       return;
     }
 
-    const syncFromRect = (rect: DOMRect) => {
-      const vh = window.innerHeight;
-      if (rect.top >= vh - 8) {
-        commit('pending-down');
-      } else if (rect.bottom <= 8) {
-        commit('pending-up');
-      } else {
-        commit(lastStateRef.current === 'pending-up' ? 'revealed-up' : 'revealed-down');
-      }
-    };
+    const rect = el.getBoundingClientRect();
+    if (rect.top <= window.innerHeight + 20) {
+      reveal();
+      return;
+    }
 
-    syncFromRect(el.getBoundingClientRect());
+    setState('pending-down');
 
     const obs = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          const rect = entry.boundingClientRect;
-          const vh = window.innerHeight;
-          if (entry.isIntersecting || (rect.bottom > 12 && rect.top < vh - 12)) {
-            commit(lastStateRef.current === 'pending-up' ? 'revealed-up' : 'revealed-down');
-          } else if (rect.top >= vh - 8) {
-            commit('pending-down');
-          } else if (rect.bottom <= 8) {
-            commit('pending-up');
+          if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight + 20) {
+            reveal();
+            obs.disconnect();
+            break;
           }
         }
       },
@@ -85,13 +75,14 @@ export function useInView<T extends HTMLElement = HTMLElement>(options?: {
 
     let rafId: number | null = null;
     const onScroll = () => {
-      if (rafId !== null) return;
+      if (revealedRef.current || rafId !== null) return;
       rafId = window.requestAnimationFrame(() => {
         rafId = null;
-        const rect = el.getBoundingClientRect();
-        const vh = window.innerHeight;
-        if (rect.bottom > 12 && rect.top < vh - 12) {
-          commit(lastStateRef.current === 'pending-up' ? 'revealed-up' : 'revealed-down');
+        if (revealedRef.current) return;
+        const r = el.getBoundingClientRect();
+        if (r.top <= window.innerHeight + 20) {
+          reveal();
+          obs.disconnect();
         }
       });
     };

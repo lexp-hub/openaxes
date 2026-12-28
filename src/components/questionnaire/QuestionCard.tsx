@@ -350,12 +350,11 @@ export function QuestionCard({
             const reasoningText = itChoice?.reasoning ?? choice.reasoning;
 
             return (
-              <button
+              <div
                 key={choice.choice_id}
-                type="button"
                 className="oa-option-btn"
-                onClick={() => handleOptionClick(choice.choice_id)}
                 style={{
+                  position: 'relative',
                   textAlign: 'left',
                   borderRadius: '12px',
                   border: isSelected ? `2px solid ${axisColor}` : '1px solid var(--card-border)',
@@ -366,9 +365,19 @@ export function QuestionCard({
                   gap: '0.68rem',
                 }}
               >
+                <button
+                  type="button"
+                  className="oa-option-hit"
+                  aria-pressed={isSelected}
+                  aria-label={`${idx + 1}. ${labelText}`}
+                  onClick={() => handleOptionClick(choice.choice_id)}
+                />
                 <span
                   aria-hidden="true"
                   style={{
+                    position: 'relative',
+                    zIndex: 1,
+                    pointerEvents: 'none',
                     width: '24px',
                     height: '24px',
                     borderRadius: '7px',
@@ -385,7 +394,7 @@ export function QuestionCard({
                 >
                   {idx + 1}
                 </span>
-                <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
+                <div style={{ position: 'relative', zIndex: 1, pointerEvents: 'none', flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
                   <div
                     style={{
                       display: 'flex',
@@ -408,7 +417,7 @@ export function QuestionCard({
                     <GlossaryText text={reasoningText} locale={locale} onSelectTerm={setActiveTerm} />
                   </span>
                 </div>
-              </button>
+              </div>
             );
           })}
         </div>
@@ -484,7 +493,7 @@ export function QuestionCard({
             </button>
           ) : (
             <span className="oa-hide-mobile" style={{ fontSize: '0.74rem', color: 'var(--quiet)' }}>
-              {isIt ? 'Tasti: 1–4 · S · ⌫' : 'Keys: 1–4 · S · ⌫'}
+              {isIt ? `Tasti: 1–${node.choices.length} · S · ⌫` : `Keys: 1–${node.choices.length} · S · ⌫`}
             </span>
           )}
         </div>

@@ -1,0 +1,636 @@
+{
+  "hero": {
+    "id": "hero",
+    "label_en": "Libertarian Socialism",
+    "label_it": "Socialismo Libertario",
+    "positions": [
+      78,
+      -74,
+      72,
+      28,
+      66,
+      74
+    ],
+    "anchor": {
+      "anchor_id": "LIB_SOC",
+      "label": "Libertarian Socialism",
+      "thinker_name": "Noam Chomsky",
+      "school_of_thought": "Anarcho-Syndicalism / Left-Libertarianism",
+      "confidenceScore": 95.9
+    },
+    "familyId": "anarchist",
+    "familyMeta": {
+      "id": "anarchist",
+      "color": "#333C38",
+      "title_en": "Anarchist",
+      "title_it": "Anarchico"
+    },
+    "gov": {
+      "name_en": "Confederal Direct Democracy",
+      "name_it": "Democrazia Diretta Confederale",
+      "fitPct": 93.7,
+      "catId": "participatory",
+      "label_en": "Participatory & Direct",
+      "label_it": "Partecipativa e Diretta"
+    },
+    "state": {
+      "id": "rojava",
+      "flag_colors": [
+        "#FCD116",
+        "#CE1126",
+        "#007A3D"
+      ],
+      "name_en": "AANES (Rojava)",
+      "name_it": "Confederalismo Democratico (Rojava)",
+      "fitPct": 94.4
+    },
+    "topAxes": [
+      {
+        "axId": "SOV",
+        "name": "Sovereignty",
+        "positive_pole": "Distributed Autonomy",
+        "negative_pole": "Centralized Authority",
+        "val": 78,
+        "abs": 78,
+        "pct": 89
+      },
+      {
+        "axId": "ECO",
+        "name": "Economy",
+        "positive_pole": "Open Markets",
+        "negative_pole": "Collective Commons",
+        "val": -74,
+        "abs": 74,
+        "pct": 87
+      },
+      {
+        "axId": "JUS",
+        "name": "Justice",
+        "positive_pole": "Restorative Repair",
+        "negative_pole": "Retributive Deterrence",
+        "val": 74,
+        "abs": 74,
+        "pct": 87
+      }
+    ],
+    "emblems": [
+      {
+        "id": "em_econ",
+        "slot_en": "Economic Order",
+        "slot_it": "Ordine Economico",
+        "label_en": "Syndicalist Commons",
+        "label_it": "Sindacalismo Comunitario",
+        "bg": "#B91C1C",
+        "accent": "#FFFFFF",
+        "icon": "handshake"
+      },
+      {
+        "id": "em_gov",
+        "slot_en": "State Model",
+        "slot_it": "Modello Statale",
+        "label_en": "Communalism",
+        "label_it": "Comunalismo",
+        "bg": "#0F766E",
+        "accent": "#FFFFFF",
+        "icon": "landmark"
+      },
+      {
+        "id": "em_cult",
+        "slot_en": "Cultural Ethos",
+        "slot_it": "Ethos Culturale",
+        "label_en": "Civil Libertarianism",
+        "label_it": "Liberismo Civile",
+        "bg": "#0EA5E9",
+        "accent": "#FFFFFF",
+        "icon": "users"
+      },
+      {
+        "id": "em_tech",
+        "slot_en": "Future Horizon",
+        "slot_it": "Orizzonte Futuro",
+        "label_en": "Pragmatic Inquiry",
+        "label_it": "Ricerca Pragmatica",
+        "bg": "#4338CA",
+        "accent": "#FFFFFF",
+        "icon": "hexagon"
+      },
+      {
+        "id": "em_eco",
+        "slot_en": "Biosphere",
+        "slot_it": "Biosfera",
+        "label_en": "Eco-Communism",
+        "label_it": "Eco-Comunismo",
+        "bg": "#15803D",
+        "secondaryBg": "#991B1B",
+        "accent": "#FFFFFF",
+        "icon": "sprout"
+      },
+      {
+        "id": "em_just",
+        "slot_en": "Justice & Doctrine",
+        "slot_it": "Giustizia e Dottrina",
+        "label_en": "Restorative Repair",
+        "label_it": "Giustizia Riparativa",
+        "bg": "#0D9488",
+        "accent": "#FFFFFF",
+        "icon": "scales"
+      },
+      {
+        "id": "em_change",
+        "slot_en": "Change Strategy",
+        "slot_it": "Strategia di Cambiamento",
+        "label_en": "Evolutionary Reform",
+        "label_it": "Riforma Graduale",
+        "bg": "#1D4B3B",
+        "accent": "#FFFFFF",
+        "icon": "trending"
+      },
+      {
+        "id": "em_world",
+        "slot_en": "Worldview & Scale",
+        "slot_it": "Orizzonte e Scala",
+        "label_en": "Internationalism",
+        "label_it": "Internazionalismo",
+        "bg": "#0E7490",
+        "accent": "#FFFFFF",
+        "icon": "globe"
+      }
+    ]
+  },
+  "showcase": [
+    {
+      "id": "ordolib",
+      "label_en": "Ordoliberalism",
+      "label_it": "Ordoliberalismo",
+      "positions": [
+        -32,
+        54,
+        -18,
+        -12,
+        18,
+        -30
+      ],
+      "anchor": {
+        "anchor_id": "ORDOLIB",
+        "label": "Ordoliberalism",
+        "thinker_name": "Walter Eucken",
+        "school_of_thought": "Constitutional Market Framework",
+        "confidenceScore": 97.7
+      },
+      "familyId": "right",
+      "familyMeta": {
+        "id": "right",
+        "color": "#2B5B84",
+        "title_en": "Right",
+        "title_it": "Destra"
+      },
+      "gov": {
+        "name_en": "Ordoliberal Constitutional State",
+        "name_it": "Stato Costituzionale Ordoliberale",
+        "fitPct": 95.4,
+        "catId": "constitutional",
+        "label_en": "Constitutional & Parliamentary",
+        "label_it": "Costituzionale e Parlamentare"
+      },
+      "state": {
+        "id": "venetian_republic",
+        "flag_colors": [
+          "#9E1B32",
+          "#E5B80B",
+          "#9E1B32"
+        ],
+        "name_en": "Venetian Republic",
+        "name_it": "Serenissima Repubblica di Venezia",
+        "fitPct": 85.7
+      },
+      "topAxes": [
+        {
+          "axId": "ECO",
+          "name": "Economy",
+          "positive_pole": "Open Markets",
+          "negative_pole": "Collective Commons",
+          "val": 54,
+          "abs": 54,
+          "pct": 77
+        },
+        {
+          "axId": "SOV",
+          "name": "Sovereignty",
+          "positive_pole": "Distributed Autonomy",
+          "negative_pole": "Centralized Authority",
+          "val": -32,
+          "abs": 32,
+          "pct": 66
+        },
+        {
+          "axId": "JUS",
+          "name": "Justice",
+          "positive_pole": "Restorative Repair",
+          "negative_pole": "Retributive Deterrence",
+          "val": -30,
+          "abs": 30,
+          "pct": 65
+        }
+      ],
+      "emblems": [
+        {
+          "id": "em_econ",
+          "slot_en": "Economic Order",
+          "slot_it": "Ordine Economico",
+          "label_en": "Free Market Order",
+          "label_it": "Ordine di Mercato",
+          "bg": "#D97706",
+          "accent": "#FFFFFF",
+          "icon": "coins"
+        },
+        {
+          "id": "em_gov",
+          "slot_en": "State Model",
+          "slot_it": "Modello Statale",
+          "label_en": "Civic Sovereignty",
+          "label_it": "Sovranità Civica",
+          "bg": "#1D4ED8",
+          "accent": "#FFFFFF",
+          "icon": "shield"
+        },
+        {
+          "id": "em_cult",
+          "slot_en": "Cultural Ethos",
+          "slot_it": "Ethos Culturale",
+          "label_en": "Civic Nationalism",
+          "label_it": "Nazionalismo Civico",
+          "bg": "#0369A1",
+          "accent": "#FFFFFF",
+          "icon": "crown"
+        },
+        {
+          "id": "em_tech",
+          "slot_en": "Future Horizon",
+          "slot_it": "Orizzonte Futuro",
+          "label_en": "Pragmatic Inquiry",
+          "label_it": "Ricerca Pragmatica",
+          "bg": "#4338CA",
+          "accent": "#FFFFFF",
+          "icon": "hexagon"
+        },
+        {
+          "id": "em_eco",
+          "slot_en": "Biosphere",
+          "slot_it": "Biosfera",
+          "label_en": "Green Moderation",
+          "label_it": "Equilibrio Verde",
+          "bg": "#047857",
+          "accent": "#FFFFFF",
+          "icon": "sprout"
+        },
+        {
+          "id": "em_just",
+          "slot_en": "Justice & Doctrine",
+          "slot_it": "Giustizia e Dottrina",
+          "label_en": "Rule-of-Law Balance",
+          "label_it": "Equilibrio di Diritto",
+          "bg": "#000000",
+          "secondaryBg": "#FFFFFF",
+          "accent": "#000000",
+          "icon": "yin"
+        },
+        {
+          "id": "em_change",
+          "slot_en": "Change Strategy",
+          "slot_it": "Strategia di Cambiamento",
+          "label_en": "Institutional Continuity",
+          "label_it": "Continuità Istituzionale",
+          "bg": "#475569",
+          "accent": "#FFFFFF",
+          "icon": "compass"
+        },
+        {
+          "id": "em_world",
+          "slot_en": "Worldview & Scale",
+          "slot_it": "Orizzonte e Scala",
+          "label_en": "National Sovereignty",
+          "label_it": "Sovranità Nazionale",
+          "bg": "#1E293B",
+          "accent": "#FFFFFF",
+          "icon": "flag"
+        }
+      ]
+    },
+    {
+      "id": "lib_soc",
+      "label_en": "Libertarian Socialism",
+      "label_it": "Socialismo Libertario",
+      "positions": [
+        78,
+        -74,
+        72,
+        28,
+        66,
+        74
+      ],
+      "anchor": {
+        "anchor_id": "LIB_SOC",
+        "label": "Libertarian Socialism",
+        "thinker_name": "Noam Chomsky",
+        "school_of_thought": "Anarcho-Syndicalism / Left-Libertarianism",
+        "confidenceScore": 95.9
+      },
+      "familyId": "anarchist",
+      "familyMeta": {
+        "id": "anarchist",
+        "color": "#333C38",
+        "title_en": "Anarchist",
+        "title_it": "Anarchico"
+      },
+      "gov": {
+        "name_en": "Confederal Direct Democracy",
+        "name_it": "Democrazia Diretta Confederale",
+        "fitPct": 93.7,
+        "catId": "participatory",
+        "label_en": "Participatory & Direct",
+        "label_it": "Partecipativa e Diretta"
+      },
+      "state": {
+        "id": "rojava",
+        "flag_colors": [
+          "#FCD116",
+          "#CE1126",
+          "#007A3D"
+        ],
+        "name_en": "AANES (Rojava)",
+        "name_it": "Confederalismo Democratico (Rojava)",
+        "fitPct": 94.4
+      },
+      "topAxes": [
+        {
+          "axId": "SOV",
+          "name": "Sovereignty",
+          "positive_pole": "Distributed Autonomy",
+          "negative_pole": "Centralized Authority",
+          "val": 78,
+          "abs": 78,
+          "pct": 89
+        },
+        {
+          "axId": "ECO",
+          "name": "Economy",
+          "positive_pole": "Open Markets",
+          "negative_pole": "Collective Commons",
+          "val": -74,
+          "abs": 74,
+          "pct": 87
+        },
+        {
+          "axId": "JUS",
+          "name": "Justice",
+          "positive_pole": "Restorative Repair",
+          "negative_pole": "Retributive Deterrence",
+          "val": 74,
+          "abs": 74,
+          "pct": 87
+        }
+      ],
+      "emblems": [
+        {
+          "id": "em_econ",
+          "slot_en": "Economic Order",
+          "slot_it": "Ordine Economico",
+          "label_en": "Syndicalist Commons",
+          "label_it": "Sindacalismo Comunitario",
+          "bg": "#B91C1C",
+          "accent": "#FFFFFF",
+          "icon": "handshake"
+        },
+        {
+          "id": "em_gov",
+          "slot_en": "State Model",
+          "slot_it": "Modello Statale",
+          "label_en": "Communalism",
+          "label_it": "Comunalismo",
+          "bg": "#0F766E",
+          "accent": "#FFFFFF",
+          "icon": "landmark"
+        },
+        {
+          "id": "em_cult",
+          "slot_en": "Cultural Ethos",
+          "slot_it": "Ethos Culturale",
+          "label_en": "Civil Libertarianism",
+          "label_it": "Liberismo Civile",
+          "bg": "#0EA5E9",
+          "accent": "#FFFFFF",
+          "icon": "users"
+        },
+        {
+          "id": "em_tech",
+          "slot_en": "Future Horizon",
+          "slot_it": "Orizzonte Futuro",
+          "label_en": "Pragmatic Inquiry",
+          "label_it": "Ricerca Pragmatica",
+          "bg": "#4338CA",
+          "accent": "#FFFFFF",
+          "icon": "hexagon"
+        },
+        {
+          "id": "em_eco",
+          "slot_en": "Biosphere",
+          "slot_it": "Biosfera",
+          "label_en": "Eco-Communism",
+          "label_it": "Eco-Comunismo",
+          "bg": "#15803D",
+          "secondaryBg": "#991B1B",
+          "accent": "#FFFFFF",
+          "icon": "sprout"
+        },
+        {
+          "id": "em_just",
+          "slot_en": "Justice & Doctrine",
+          "slot_it": "Giustizia e Dottrina",
+          "label_en": "Restorative Repair",
+          "label_it": "Giustizia Riparativa",
+          "bg": "#0D9488",
+          "accent": "#FFFFFF",
+          "icon": "scales"
+        },
+        {
+          "id": "em_change",
+          "slot_en": "Change Strategy",
+          "slot_it": "Strategia di Cambiamento",
+          "label_en": "Evolutionary Reform",
+          "label_it": "Riforma Graduale",
+          "bg": "#1D4B3B",
+          "accent": "#FFFFFF",
+          "icon": "trending"
+        },
+        {
+          "id": "em_world",
+          "slot_en": "Worldview & Scale",
+          "slot_it": "Orizzonte e Scala",
+          "label_en": "Internationalism",
+          "label_it": "Internazionalismo",
+          "bg": "#0E7490",
+          "accent": "#FFFFFF",
+          "icon": "globe"
+        }
+      ]
+    },
+    {
+      "id": "distributism",
+      "label_en": "Distributism",
+      "label_it": "Distributismo",
+      "positions": [
+        54,
+        -10,
+        -62,
+        -40,
+        42,
+        -10
+      ],
+      "anchor": {
+        "anchor_id": "BELLOC_DIST",
+        "label": "Distributist Commonwealth",
+        "thinker_name": "Hilaire Belloc",
+        "school_of_thought": "Anti-Servile Small Property",
+        "confidenceScore": 96.2
+      },
+      "familyId": "heterodox",
+      "familyMeta": {
+        "id": "heterodox",
+        "color": "#6D4C7D",
+        "title_en": "Heterodox Currents",
+        "title_it": "Correnti eterodosse"
+      },
+      "gov": {
+        "name_en": "Distributist Subsidiarist Republic",
+        "name_it": "Repubblica Distributista Sussidiaria",
+        "fitPct": 95.8,
+        "catId": "monarchic_trad",
+        "label_en": "Monarchic & Traditional",
+        "label_it": "Monarchica e Tradizionale"
+      },
+      "state": {
+        "id": "san_marino",
+        "flag_colors": [
+          "#FFFFFF",
+          "#5EB6E4",
+          "#FFFFFF"
+        ],
+        "name_en": "Republic of San Marino",
+        "name_it": "Repubblica di San Marino",
+        "fitPct": 82.5
+      },
+      "topAxes": [
+        {
+          "axId": "CUL",
+          "name": "Culture",
+          "positive_pole": "Emancipatory Pluralism",
+          "negative_pole": "Inherited Tradition",
+          "val": -62,
+          "abs": 62,
+          "pct": 81
+        },
+        {
+          "axId": "SOV",
+          "name": "Sovereignty",
+          "positive_pole": "Distributed Autonomy",
+          "negative_pole": "Centralized Authority",
+          "val": 54,
+          "abs": 54,
+          "pct": 77
+        },
+        {
+          "axId": "ECL",
+          "name": "Ecology",
+          "positive_pole": "Ecological Limits",
+          "negative_pole": "Human Utility",
+          "val": 42,
+          "abs": 42,
+          "pct": 71
+        }
+      ],
+      "emblems": [
+        {
+          "id": "em_econ",
+          "slot_en": "Economic Order",
+          "slot_it": "Ordine Economico",
+          "label_en": "Social-Georgism",
+          "label_it": "Social-Georgismo",
+          "bg": "#9F1239",
+          "accent": "#FFFFFF",
+          "icon": "coins"
+        },
+        {
+          "id": "em_gov",
+          "slot_en": "State Model",
+          "slot_it": "Modello Statale",
+          "label_en": "Federal Consensus",
+          "label_it": "Federalismo Consensuale",
+          "bg": "#0284C7",
+          "accent": "#FFFFFF",
+          "icon": "landmark"
+        },
+        {
+          "id": "em_cult",
+          "slot_en": "Cultural Ethos",
+          "slot_it": "Ethos Culturale",
+          "label_en": "Heritage Stewardship",
+          "label_it": "Custodia Storica",
+          "bg": "#1E3A8A",
+          "accent": "#FFFFFF",
+          "icon": "crown"
+        },
+        {
+          "id": "em_tech",
+          "slot_en": "Future Horizon",
+          "slot_it": "Orizzonte Futuro",
+          "label_en": "Convivial Precaution",
+          "label_it": "Precauzione Conviviale",
+          "bg": "#4D7C0F",
+          "accent": "#FFFFFF",
+          "icon": "hexagon"
+        },
+        {
+          "id": "em_eco",
+          "slot_en": "Biosphere",
+          "slot_it": "Biosfera",
+          "label_en": "Social Ecology",
+          "label_it": "Ecologia Sociale",
+          "bg": "#15803D",
+          "accent": "#FFFFFF",
+          "icon": "sprout"
+        },
+        {
+          "id": "em_just",
+          "slot_en": "Justice & Doctrine",
+          "slot_it": "Giustizia e Dottrina",
+          "label_en": "Rule-of-Law Balance",
+          "label_it": "Equilibrio di Diritto",
+          "bg": "#000000",
+          "secondaryBg": "#FFFFFF",
+          "accent": "#000000",
+          "icon": "yin"
+        },
+        {
+          "id": "em_change",
+          "slot_en": "Change Strategy",
+          "slot_it": "Strategia di Cambiamento",
+          "label_en": "Institutional Continuity",
+          "label_it": "Continuità Istituzionale",
+          "bg": "#475569",
+          "accent": "#FFFFFF",
+          "icon": "compass"
+        },
+        {
+          "id": "em_world",
+          "slot_en": "Worldview & Scale",
+          "slot_it": "Orizzonte e Scala",
+          "label_en": "Bioregional Localism",
+          "label_it": "Localismo Bioregionale",
+          "bg": "#3F6212",
+          "accent": "#FFFFFF",
+          "icon": "flag"
+        }
+      ]
+    }
+  ]
+}

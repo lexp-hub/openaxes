@@ -11,49 +11,69 @@ import {
 import { IdentityEmblemBadge, MiniFlag } from '@/components/canvas/IdentityEmblemBadge';
 import { AXIS_COLORS, AxisIcon } from '@/components/icons/AxisIcon';
 import {
-  GOV_CATEGORY_MAP,
+  GovCategoryId,
   GovernmentCategoryBadge,
   SpectrumBadge,
   SpectrumIcon,
-  classifyGovernmentCategory,
 } from '@/components/icons/SubAxisIcon';
 import { staggerStyle, useInView } from '@/components/ui/ScrollReveal';
-import theoreticalAnchors from '@/data/anchors/theoretical_anchors.json';
-import coreAxes from '@/data/axes/core_axes.json';
-import systemsData from '@/data/countries/systems.json';
-import governmentsData from '@/data/governments/forms_of_government.json';
-import type { AxisDefinition, AxisName, TheoreticalAnchor } from '@/engine/dag/types';
-import { computeVectorMatchPct, rankTheoreticalAnchors } from '@/engine/math/projection';
-import {
-  FormOfGovernment,
-  SPECTRUM_FAMILIES,
+import precomputedShowcase from '@/data/home/precomputed_showcase.json';
+import type { AxisName } from '@/engine/dag/types';
+import type {
+  IdeologyEmblem,
   SpectrumFamilyId,
-  classifyAnchorFamily,
-  computeIdentityEmblems,
-  rankFormsOfGovernment,
 } from '@/engine/math/projectionsExtended';
 import { useThemeStore } from '@/engine/state/useTheme';
 import { AXIS_IT, UI_COPY } from '@/i18n/translations';
 import { useLocaleStore } from '@/i18n/useLocale';
 
-interface HomeCountrySystem {
-  id: string;
-  era?: 'modern' | 'historical';
-  flag_colors?: string[];
-  name_en: string;
-  name_it: string;
-  system_en: string;
-  system_it: string;
-  vector: Partial<Record<AxisName, number>>;
-  alignment_en: string;
-  alignment_it: string;
-}
-
-const AXES_DEF = coreAxes as AxisDefinition[];
-const ANCHORS_DEF = theoreticalAnchors as TheoreticalAnchor[];
-const SYSTEMS_DEF = systemsData as HomeCountrySystem[];
-const GOVS_DEF = governmentsData as FormOfGovernment[];
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
+
+interface PrecomputedShowcaseItem {
+  id: string;
+  label_en: string;
+  label_it: string;
+  positions: number[];
+  anchor: {
+    anchor_id: string;
+    label: string;
+    thinker_name: string;
+    school_of_thought: string;
+    confidenceScore: number;
+  };
+  familyId: SpectrumFamilyId;
+  familyMeta: {
+    id: SpectrumFamilyId;
+    color: string;
+    title_en: string;
+    title_it: string;
+  };
+  gov: {
+    name_en: string;
+    name_it: string;
+    fitPct: number;
+    catId: GovCategoryId;
+    label_en: string;
+    label_it: string;
+  };
+  state: {
+    id: string;
+    flag_colors?: string[];
+    name_en: string;
+    name_it: string;
+    fitPct: number;
+  };
+  topAxes: {
+    axId: string;
+    name: AxisName;
+    positive_pole: string;
+    negative_pole: string;
+    val: number;
+    abs: number;
+    pct: number;
+  }[];
+  emblems: IdeologyEmblem[];
+}
 
 const UNIQUE_FEATURES = [
   {
@@ -169,51 +189,7 @@ export function HomePortraitSection() {
   );
 }
 
-const SHOWCASE_PROFILES = [
-  {
-    id: 'ordolib',
-    label_en: 'Ordoliberalism',
-    label_it: 'Ordoliberalismo',
-    positions: new Float64Array([-32, 54, -18, -12, 18, -30]),
-    doubt: new Float64Array([18, 14, 22, 20, 18, 16]),
-  },
-  {
-    id: 'lib_soc',
-    label_en: 'Libertarian Socialism',
-    label_it: 'Socialismo Libertario',
-    positions: new Float64Array([78, -74, 72, 28, 66, 74]),
-    doubt: new Float64Array([14, 18, 16, 26, 20, 14]),
-  },
-  {
-    id: 'distributism',
-    label_en: 'Distributism',
-    label_it: 'Distributismo',
-    positions: new Float64Array([54, -10, -62, -40, 42, -10]),
-    doubt: new Float64Array([16, 20, 14, 22, 18, 24]),
-  },
-].map((p) => {
-  const rankedAnchors = rankTheoreticalAnchors(p.positions, p.doubt, ANCHORS_DEF);
-  const topAnchor = rankedAnchors[0]!;
-  const familyId = classifyAnchorFamily(topAnchor.anchor);
-  const familyMeta = SPECTRUM_FAMILIES.find((f) => f.id === familyId) ?? SPECTRUM_FAMILIES[2]!;
-  const topGov = rankFormsOfGovernment(p.positions, p.doubt, GOVS_DEF)[0]!;
-  const govCat = classifyGovernmentCategory(topGov.government);
-  const govMeta = GOV_CATEGORY_MAP[govCat];
-  const rankedStates = SYSTEMS_DEF.map((s) => ({
-    state: s,
-    ...computeVectorMatchPct(p.positions, p.doubt, s.vector),
-  })).sort((a, b) => b.fitPct - a.fitPct);
-  const topState = rankedStates[0]!;
-  const emblems = computeIdentityEmblems(p.positions);
-  const topAxes = AXES_DEF.map((ax, idx) => {
-    const val = p.positions[idx] ?? 0;
-    return { ax, idx, val, abs: Math.abs(val), pct: Math.min(99, Math.max(51, Math.round(50 + Math.abs(val) / 2))) };
-  })
-    .sort((a, b) => b.abs - a.abs)
-    .slice(0, 3);
-
-  return { ...p, topAnchor, familyId, familyMeta, topGov, govCat, govMeta, topState, topAxes, emblems };
-});
+const SHOWCASE_PROFILES = precomputedShowcase.showcase as PrecomputedShowcaseItem[];
 
 export function HomeResultShowcase() {
   const locale = useLocaleStore((s) => s.locale);
@@ -308,10 +284,10 @@ export function HomeResultShowcase() {
               {isIt ? prof.familyMeta.title_it : prof.familyMeta.title_en}
             </span>
             <h3 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(24px, 2.8vw, 30px)', lineHeight: 1.1, color: 'var(--ink-strong)' }}>
-              {prof.topAnchor.anchor.label}
+              {prof.anchor.label}
             </h3>
             <div style={{ fontSize: '13.5px', color: 'var(--quiet)', marginTop: '4px' }}>
-              {prof.topAnchor.anchor.school_of_thought}
+              {prof.anchor.school_of_thought}
             </div>
           </div>
 
@@ -329,7 +305,7 @@ export function HomeResultShowcase() {
             }}
           >
             <span className="oa-mono" style={{ fontSize: '18px', fontWeight: 800, color: 'var(--ink-strong)', lineHeight: 1 }}>
-              {Math.round(prof.topAnchor.confidenceScore)}%
+              {Math.round(prof.anchor.confidenceScore)}%
             </span>
           </div>
         </div>
@@ -344,13 +320,13 @@ export function HomeResultShowcase() {
           }}
         >
           {prof.topAxes.map((item, bIdx) => {
-            const axisIt = isIt ? AXIS_IT[item.ax.name] : null;
+            const axisIt = isIt ? AXIS_IT[item.name] : null;
             const pole = item.val >= 0
-              ? (axisIt ? axisIt.positive_pole : item.ax.positive_pole)
-              : (axisIt ? axisIt.negative_pole : item.ax.negative_pole);
-            const axColor = AXIS_COLORS[item.ax.name];
+              ? (axisIt ? axisIt.positive_pole : item.positive_pole)
+              : (axisIt ? axisIt.negative_pole : item.negative_pole);
+            const axColor = AXIS_COLORS[item.name];
             return (
-              <div key={item.ax.id} style={{ display: 'flex', flexDirection: 'column', gap: '8px', minWidth: 0 }}>
+              <div key={item.axId} style={{ display: 'flex', flexDirection: 'column', gap: '8px', minWidth: 0 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontSize: '14px', fontWeight: 700, color: 'var(--ink-strong)', minWidth: 0 }}>
                     <span
@@ -365,9 +341,9 @@ export function HomeResultShowcase() {
                         flexShrink: 0,
                       }}
                     >
-                      <AxisIcon axis={item.ax.name} size={15} color="#FFFFFF" strokeWidth={2.2} />
+                      <AxisIcon axis={item.name} size={15} color="#FFFFFF" strokeWidth={2.2} />
                     </span>
-                    <span>{axisIt ? axisIt.name : item.ax.name}</span>
+                    <span>{axisIt ? axisIt.name : item.name}</span>
                   </span>
                   <span className="oa-mono" style={{ fontSize: '13.5px', fontWeight: 800, color: 'var(--ink-strong)' }}>
                     {item.pct}%
@@ -429,38 +405,38 @@ export function HomeResultShowcase() {
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}>
-            <GovernmentCategoryBadge category={prof.govCat} size={44} iconSize={21} />
+            <GovernmentCategoryBadge category={prof.gov.catId} size={44} iconSize={21} />
             <div style={{ minWidth: 0 }}>
               <strong style={{ display: 'block', fontSize: '15.5px', fontWeight: 700, color: 'var(--ink-strong)', lineHeight: 1.2 }}>
-                {isIt ? prof.topGov.government.name_it : prof.topGov.government.name_en}
+                {isIt ? prof.gov.name_it : prof.gov.name_en}
               </strong>
               <span style={{ fontSize: '12.5px', color: 'var(--quiet)' }}>
-                {isIt ? prof.govMeta.label_it : prof.govMeta.label_en} · {Math.round(prof.topGov.fitPct)}%
+                {isIt ? prof.gov.label_it : prof.gov.label_en} · {Math.round(prof.gov.fitPct)}%
               </span>
             </div>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}>
             <MiniFlag
-              id={prof.topState.state.id}
-              colors={prof.topState.state.flag_colors}
+              id={prof.state.id}
+              colors={prof.state.flag_colors}
               width={48}
               height={32}
             />
             <div style={{ minWidth: 0 }}>
               <strong style={{ display: 'block', fontSize: '15.5px', fontWeight: 700, color: 'var(--ink-strong)', lineHeight: 1.2 }}>
-                {isIt ? prof.topState.state.name_it : prof.topState.state.name_en}
+                {isIt ? prof.state.name_it : prof.state.name_en}
               </strong>
               <span style={{ fontSize: '12.5px', color: 'var(--quiet)' }}>
-                {isIt ? 'Stato più affine' : 'Closest state'} · {Math.round(prof.topState.fitPct)}%
+                {isIt ? 'Stato più affine' : 'Closest state'} · {Math.round(prof.state.fitPct)}%
               </span>
             </div>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}>
             <img
-              src={`${BASE_PATH}/portraits/${prof.topAnchor.anchor.anchor_id}.jpg`}
-              alt={prof.topAnchor.anchor.thinker_name}
+              src={`${BASE_PATH}/portraits/${prof.anchor.anchor_id}.jpg`}
+              alt={prof.anchor.thinker_name}
               width={44}
               height={44}
               style={{
@@ -475,10 +451,10 @@ export function HomeResultShowcase() {
             />
             <div style={{ minWidth: 0 }}>
               <strong style={{ display: 'block', fontSize: '15.5px', fontWeight: 700, color: 'var(--ink-strong)', lineHeight: 1.2 }}>
-                {prof.topAnchor.anchor.thinker_name}
+                {prof.anchor.thinker_name}
               </strong>
               <span style={{ fontSize: '12.5px', color: 'var(--quiet)' }}>
-                {isIt ? 'Pensatore più affine' : 'Closest thinker'} · {Math.round(prof.topAnchor.confidenceScore)}%
+                {isIt ? 'Pensatore più affine' : 'Closest thinker'} · {Math.round(prof.anchor.confidenceScore)}%
               </span>
             </div>
           </div>
@@ -733,9 +709,9 @@ export function HomeSpectrumSection() {
 }
 
 const BENCHMARK_ROWS = [
-  { mode: 'Bodhi', nodes: 30, rawTop3: 60, normTop3: 100, familyTop1: 70, exactTop1: 50 },
-  { mode: 'Irminsul', nodes: 72, rawTop3: 50, normTop3: 100, familyTop1: 90, exactTop1: 60 },
-  { mode: 'Yggdrasil', nodes: 135, rawTop3: 40, normTop3: 100, familyTop1: 90, exactTop1: 80 },
+  { mode: 'Bodhi', nodes: 30, rawTop3: 60, normTop3: 80, familyTop1: 70, exactTop1: 60 },
+  { mode: 'Irminsul', nodes: 72, rawTop3: 50, normTop3: 100, familyTop1: 90, exactTop1: 80 },
+  { mode: 'Yggdrasil', nodes: 135, rawTop3: 40, normTop3: 100, familyTop1: 90, exactTop1: 70 },
 ];
 
 export function HomeAccuracySection() {
@@ -776,10 +752,15 @@ export function HomeAccuracySection() {
       <div style={{ marginBottom: '20px' }}>
         <h2
           className="oa-serif"
-          style={{ margin: 0, fontSize: 'clamp(26px, 3.2vw, 34px)', lineHeight: 1.08 }}
+          style={{ margin: '0 0 6px', fontSize: 'clamp(26px, 3.2vw, 34px)', lineHeight: 1.08 }}
         >
           {isIt ? 'Accuratezza verificata.' : 'Verified accuracy.'}
         </h2>
+        <p className="oa-muted" style={{ margin: 0, maxWidth: '680px', fontSize: '14px', lineHeight: 1.5 }}>
+          {isIt
+            ? 'Test automatico su 10 ideologie di riferimento: Base = Top-3 senza calibrazione (cala aggiungendo domande più fini), Calibrato = Top-3 con punteggio normalizzato, #1 esatto = corrispondenza perfetta al primo posto.'
+            : 'Automated benchmark across 10 reference ideologies: Baseline = uncalibrated Top-3 (drops as finer branching questions separate close schools), Calibrated = normalized Top-3, Exact #1 = first-place match rate.'}
+        </p>
       </div>
 
       {/* Main Chart Card (balanced proportions, minimal text) */}

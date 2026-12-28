@@ -370,7 +370,7 @@ export function CardStackShowcase() {
                         flexShrink: 0,
                       }}
                     >
-                      {String(cardIdx + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+                      {String(cardIdx + 1).padStart(2, '0')} / {String(total).padStart(2, '0')} · {isIt ? 'Selezione' : 'Curated'}
                     </span>
                   </div>
 

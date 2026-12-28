@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import Head from 'next/head';
 import {
   BookOpen,
   ChevronRight,
@@ -127,10 +128,10 @@ type DetailItem =
   | { kind: 'mov'; data: MovRow }
   | null;
 
-const PREVALENCE_LABEL: Record<string, { en: string; it: string; bg: string; fg: string }> = {
-  mainstream: { en: 'Mainstream', it: 'Diffusa', bg: 'rgba(22, 163, 74, 0.14)', fg: '#15803D' },
-  established: { en: 'Established', it: 'Consolidata', bg: 'rgba(37, 99, 235, 0.14)', fg: '#1D4ED8' },
-  niche: { en: 'Niche', it: 'Nicchia', bg: 'rgba(180, 83, 9, 0.14)', fg: '#B45309' },
+const PREVALENCE_LABEL: Record<string, { en: string; it: string; bg: string; fg: string; fgDark: string }> = {
+  mainstream: { en: 'Mainstream', it: 'Diffusa', bg: 'rgba(22, 163, 74, 0.14)', fg: '#15803D', fgDark: '#86EFAC' },
+  established: { en: 'Established', it: 'Consolidata', bg: 'rgba(37, 99, 235, 0.14)', fg: '#1D4ED8', fgDark: '#93C5FD' },
+  niche: { en: 'Niche', it: 'Nicchia', bg: 'rgba(180, 83, 9, 0.14)', fg: '#B45309', fgDark: '#FCD34D' },
 };
 
 const FAMILY_ORDER = new Map<string, number>(SPECTRUM_FAMILIES.map((f, i) => [f.id, i]));
@@ -142,6 +143,7 @@ export default function AtlasPage() {
   const isIt = locale === 'it';
 
   const status = useOpenAxesStore((s) => s.status);
+  const visitedNodeIds = useOpenAxesStore((s) => s.visitedNodeIds);
   const positions = useOpenAxesStore((s) => s.positions);
   const doubt = useOpenAxesStore((s) => s.doubt);
   const hydrateCheckpoint = useOpenAxesStore((s) => s.hydrateCheckpoint);
@@ -179,6 +181,7 @@ export default function AtlasPage() {
   }, [detailItem]);
 
   const hasProfile = status !== 'idle';
+  const isPartialProfile = status === 'in_progress';
   const q = query.trim().toLowerCase();
 
   const sortByFit = <T extends { fitPct: number }>(list: T[]): T[] => {
@@ -489,6 +492,25 @@ export default function AtlasPage() {
 
   return (
     <Shell>
+      <Head>
+        <title key="title">
+          {isIt ? 'Atlante — OpenAxes' : 'Atlas — OpenAxes'}
+        </title>
+        <meta
+          key="description"
+          name="description"
+          content={
+            isIt
+              ? 'Esplora 130 pensatori, 48 forme di governo, 75 stati e 64 movimenti sui sei assi politici.'
+              : 'Explore 130 thinkers, 48 forms of government, 75 states, and 64 movements across six political axes.'
+          }
+        />
+        <meta
+          key="og:title"
+          property="og:title"
+          content={isIt ? 'Atlante — OpenAxes' : 'Atlas — OpenAxes'}
+        />
+      </Head>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
         {/* Open Editorial Masthead */}
         <section
@@ -502,26 +524,48 @@ export default function AtlasPage() {
             gap: '10px',
           }}
         >
-          <span
-            className="oa-mono"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              alignSelf: 'flex-start',
-              gap: '6px',
-              fontSize: '11.5px',
-              fontWeight: 600,
-              letterSpacing: '0.03em',
-              padding: '4px 11px',
-              borderRadius: '999px',
-              background: 'var(--card-soft)',
-              color: 'var(--quiet)',
-              border: '1px solid var(--card-border)',
-            }}
-          >
-            <Compass size={12} aria-hidden="true" />
-            {ANCHORS.length} {isIt ? 'pensatori' : 'thinkers'} · {GOVERNMENTS.length} {isIt ? 'governi' : 'governments'} · {SYSTEMS.length} {isIt ? 'stati' : 'states'} · {MOVEMENTS.length} {isIt ? 'movimenti' : 'movements'}
-          </span>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
+            <span
+              className="oa-mono"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                fontSize: '11.5px',
+                fontWeight: 600,
+                letterSpacing: '0.03em',
+                padding: '4px 11px',
+                borderRadius: '999px',
+                background: 'var(--card-soft)',
+                color: 'var(--quiet)',
+                border: '1px solid var(--card-border)',
+              }}
+            >
+              <Compass size={12} aria-hidden="true" />
+              {ANCHORS.length} {isIt ? 'pensatori' : 'thinkers'} · {GOVERNMENTS.length} {isIt ? 'governi' : 'governments'} · {SYSTEMS.length} {isIt ? 'stati' : 'states'} · {MOVEMENTS.length} {isIt ? 'movimenti' : 'movements'}
+            </span>
+            {isPartialProfile && (
+              <span
+                className="oa-mono"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  fontSize: '11.5px',
+                  fontWeight: 600,
+                  padding: '4px 11px',
+                  borderRadius: '999px',
+                  background: 'var(--brand-soft)',
+                  color: 'var(--accent-em)',
+                  border: '1px solid var(--accent-em)',
+                }}
+              >
+                {isIt
+                  ? `Profilo parziale · ${visitedNodeIds.length} risposte`
+                  : `Partial profile · ${visitedNodeIds.length} answers`}
+              </span>
+            )}
+          </div>
 
           <h1 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(28px, 4vw, 40px)', color: 'var(--ink-strong)', lineHeight: 1.08 }}>
             {isIt ? 'Atlante OpenAxes' : 'Universal Atlas'}
@@ -537,46 +581,47 @@ export default function AtlasPage() {
           </p>
         </section>
 
-        {/* Sticky Compact Search & Filter Toolbar (non-colliding rows on desktop, static flow on mobile) */}
+        {/* Sticky Compact Search & Filter Toolbar (dedicated tabs row above controls row) */}
         <div className="oa-atlas-sticky">
-          {/* Row 1: Tabs (wrap on desktop, horizontal scroll + fade on mobile) + Search & View Toggle */}
-          <div className="oa-atlas-row-top">
-            <div className="oa-scroll-fade-wrap">
-              <div className="oa-atlas-tabs">
-                {tabs.map((item) => {
-                  const active = tab === item.key;
-                  return (
-                    <button
-                      key={item.key}
-                      type="button"
-                      onClick={() => setTab(item.key)}
-                      style={{
-                        flexShrink: 0,
-                        whiteSpace: 'nowrap',
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '6px',
-                        padding: '6px 12px',
-                        borderRadius: '999px',
-                        fontSize: '12.5px',
-                        fontWeight: active ? 700 : 500,
-                        cursor: 'pointer',
-                        border: active ? '1px solid #1D4B3B' : '1px solid var(--card-border)',
-                        background: active ? '#1D4B3B' : 'var(--card-bg)',
-                        color: active ? '#FFFFFF' : 'var(--ink-strong)',
-                      }}
-                    >
-                      {item.icon}
-                      <span>{item.label}</span>
-                      <span className="oa-mono" style={{ opacity: 0.72, fontSize: '10.5px' }}>{item.count}</span>
-                    </button>
-                  );
-                })}
-              </div>
+          {/* Row 1: Dedicated Tabs Row */}
+          <div className="oa-scroll-fade-wrap">
+            <div className="oa-atlas-tabs">
+              {tabs.map((item) => {
+                const active = tab === item.key;
+                return (
+                  <button
+                    key={item.key}
+                    type="button"
+                    onClick={() => setTab(item.key)}
+                    style={{
+                      flexShrink: 0,
+                      whiteSpace: 'nowrap',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '6px',
+                      padding: '6px 13px',
+                      borderRadius: '999px',
+                      fontSize: '12.5px',
+                      fontWeight: active ? 700 : 500,
+                      cursor: 'pointer',
+                      border: active ? '1px solid var(--btn-primary-bg)' : '1px solid var(--card-border)',
+                      background: active ? 'var(--btn-primary-bg)' : 'var(--card-bg)',
+                      color: active ? 'var(--btn-primary-fg)' : 'var(--ink-strong)',
+                    }}
+                  >
+                    {item.icon}
+                    <span>{item.label}</span>
+                    <span className="oa-mono" style={{ opacity: 0.72, fontSize: '10.5px' }}>{item.count}</span>
+                  </button>
+                );
+              })}
             </div>
+          </div>
 
-            {tab !== 'values' && (
-              <div className="oa-atlas-controls">
+          {/* Row 2: Search + Sort + Grid/Web + Filters */}
+          {tab !== 'values' && (
+            <div className="oa-atlas-row-top" style={{ borderTop: '1px solid var(--hair)', paddingTop: '9px' }}>
+              <div className="oa-atlas-controls" style={{ width: '100%', justifyContent: 'space-between' }}>
                 <div style={{ position: 'relative', flex: '1 1 180px', minWidth: '170px', maxWidth: '240px' }}>
                   <Search
                     size={14}
@@ -719,8 +764,8 @@ export default function AtlasPage() {
                   <span>{isIt ? 'Filtri' : 'Filters'}</span>
                 </button>
               </div>
-            )}
-          </div>
+            </div>
+          )}
 
           {/* Collapsible Row 2: Sub-Category Filter Strip (collapsed by default) */}
           {tab !== 'values' && filtersOpen && (
@@ -1054,7 +1099,7 @@ export default function AtlasPage() {
                         padding: '2px 7px',
                         borderRadius: '999px',
                         background: prev.bg,
-                        color: isDark ? '#F3F7F4' : prev.fg,
+                        color: isDark ? prev.fgDark : prev.fg,
                         fontSize: '0.66rem',
                         fontWeight: 600,
                       }}

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import Head from 'next/head';
 import Link from 'next/link';
 import { Trash2 } from 'lucide-react';
 import { Shell } from '@/components/layout/Shell';
@@ -28,6 +29,25 @@ export default function LegalPage() {
 
   return (
     <Shell>
+      <Head>
+        <title key="title">
+          {isIt ? 'Privacy e Termini — OpenAxes' : 'Privacy & Terms — OpenAxes'}
+        </title>
+        <meta
+          key="description"
+          name="description"
+          content={
+            isIt
+              ? 'Informativa sulla privacy, termini d’uso e gestione dei dati salvati nel browser per OpenAxes.'
+              : 'Privacy notice, terms of use, and browser-stored data controls for OpenAxes.'
+          }
+        />
+        <meta
+          key="og:title"
+          property="og:title"
+          content={isIt ? 'Privacy e Termini — OpenAxes' : 'Privacy & Terms — OpenAxes'}
+        />
+      </Head>
       <div style={{ maxWidth: '860px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
         {/* Header */}
         <header>
@@ -201,7 +221,7 @@ export default function LegalPage() {
         </section>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', paddingBottom: '12px' }}>
-          <Link href="/" className="oa-btn oa-btn-primary" style={{ background: '#1D4B3B', borderColor: '#1D4B3B' }}>
+          <Link href="/" className="oa-btn oa-btn-primary">
             {isIt ? '← Torna alla Home' : '← Back to Home'}
           </Link>
           <Link href="/evaluate" className="oa-btn oa-btn-secondary">

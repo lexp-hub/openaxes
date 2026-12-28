@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import Head from 'next/head';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
 import { Check, Clock, HelpCircle, RotateCcw } from 'lucide-react';
@@ -73,6 +74,25 @@ export default function EvaluatePage() {
 
   return (
     <Shell>
+      <Head>
+        <title key="title">
+          {isIt ? 'Valutazione — OpenAxes' : 'Evaluation — OpenAxes'}
+        </title>
+        <meta
+          key="description"
+          name="description"
+          content={
+            isIt
+              ? 'Rispondi al percorso ramificato OpenAxes sui sei assi politici con innesti di revisione.'
+              : 'Take the branching OpenAxes evaluation across six political axes with revision grafts.'
+          }
+        />
+        <meta
+          key="og:title"
+          property="og:title"
+          content={isIt ? 'Valutazione — OpenAxes' : 'Evaluation — OpenAxes'}
+        />
+      </Head>
       {status === 'idle' || !currentNode ? (
         <div
           className="oa-card"

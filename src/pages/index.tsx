@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { ArrowRight } from 'lucide-react';
-import { HeroPreviewCard } from '@/components/home/HeroPreviewCard';
+import { HeroPreviewCard, type PrecomputedHeroPreview } from '@/components/home/HeroPreviewCard';
 import { CardStackShowcase } from '@/components/home/CardStackShowcase';
 import {
   HomeAccuracySection,
@@ -12,24 +12,17 @@ import {
 import { AXIS_COLORS, AxisIcon } from '@/components/icons/AxisIcon';
 import { Shell } from '@/components/layout/Shell';
 import { ScrollReveal, staggerStyle, useInView } from '@/components/ui/ScrollReveal';
-import theoreticalAnchors from '@/data/anchors/theoretical_anchors.json';
 import coreAxes from '@/data/axes/core_axes.json';
-import systemsData from '@/data/countries/systems.json';
-import governmentsData from '@/data/governments/forms_of_government.json';
+import precomputedShowcase from '@/data/home/precomputed_showcase.json';
 import { MODE_CONFIGS } from '@/engine/dag/traversal';
-import type { AxisDefinition, AxisName, TestMode, TheoreticalAnchor } from '@/engine/dag/types';
-import { computeVectorMatchPct, rankTheoreticalAnchors } from '@/engine/math/projection';
-import {
-  FormOfGovernment,
-  rankFormsOfGovernment,
-} from '@/engine/math/projectionsExtended';
+import type { AxisDefinition, TestMode } from '@/engine/dag/types';
 import { useOpenAxesStore } from '@/engine/state/store';
 import { AXIS_IT, MODE_IT, UI_COPY } from '@/i18n/translations';
 import { useLocaleStore } from '@/i18n/useLocale';
 
 const AXES = coreAxes as AxisDefinition[];
-const ANCHORS = theoreticalAnchors as TheoreticalAnchor[];
 const MODES: TestMode[] = ['bodhi', 'irminsul', 'yggdrasil'];
+const HERO_PREVIEW_DATA = precomputedShowcase.hero as PrecomputedHeroPreview;
 
 const FORMAT_META: Record<
   TestMode,
@@ -58,31 +51,7 @@ const FORMAT_META: Record<
   },
 };
 
-interface HomeCountrySystem {
-  id: string;
-  flag_colors?: string[];
-  name_en: string;
-  name_it: string;
-  vector: Partial<Record<AxisName, number>>;
-}
 
-const HERO_SAMPLE_POSITIONS = new Float64Array([78, -74, 72, 28, 66, 74]);
-const HERO_SAMPLE_DOUBT = new Float64Array([14, 18, 16, 26, 20, 14]);
-const HERO_SAMPLE_ANCHORS = rankTheoreticalAnchors(HERO_SAMPLE_POSITIONS, HERO_SAMPLE_DOUBT, ANCHORS);
-const HERO_SAMPLE_GOV = rankFormsOfGovernment(
-  HERO_SAMPLE_POSITIONS,
-  HERO_SAMPLE_DOUBT,
-  governmentsData as FormOfGovernment[]
-)[0]!;
-const HERO_SAMPLE_STATE = (systemsData as HomeCountrySystem[])
-  .map((s) => ({
-    id: s.id,
-    flag_colors: s.flag_colors,
-    name_en: s.name_en,
-    name_it: s.name_it,
-    fitPct: computeVectorMatchPct(HERO_SAMPLE_POSITIONS, HERO_SAMPLE_DOUBT, s.vector).fitPct,
-  }))
-  .sort((a, b) => b.fitPct - a.fitPct)[0]!;
 
 export default function HomePage() {
   const router = useRouter();
@@ -205,12 +174,7 @@ export default function HomePage() {
         </div>
 
         {/* Right Showcase Stage — dedicated high-contrast preview card */}
-        <HeroPreviewCard
-          positions={HERO_SAMPLE_POSITIONS}
-          topAnchor={HERO_SAMPLE_ANCHORS[0]!}
-          topGov={HERO_SAMPLE_GOV}
-          topState={HERO_SAMPLE_STATE}
-        />
+        <HeroPreviewCard data={HERO_PREVIEW_DATA} />
       </section>
 
       {/* Band 2 — What Makes OpenAxes Different (6 Real Advantages, Borderless 3×2) */}

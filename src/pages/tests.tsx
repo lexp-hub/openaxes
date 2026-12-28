@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import Head from 'next/head';
 import { useRouter } from 'next/router';
 import {
   BookOpen,
@@ -223,6 +224,25 @@ export default function TestsArchivePage() {
 
   return (
     <Shell>
+      <Head>
+        <title key="title">
+          {isIt ? 'Archivio Test — OpenAxes' : 'Test Archive — OpenAxes'}
+        </title>
+        <meta
+          key="description"
+          name="description"
+          content={
+            isIt
+              ? '18 test politici ed etici divisi per categoria: ideologie, economia, democrazia, etica, geopolitica ed ecologia.'
+              : '18 political and ethical tests organized by topic: ideologies, economics, democracy, ethics, geopolitics, and ecology.'
+          }
+        />
+        <meta
+          key="og:title"
+          property="og:title"
+          content={isIt ? 'Archivio Test — OpenAxes' : 'Test Archive — OpenAxes'}
+        />
+      </Head>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
         {/* Open Editorial Archive Masthead */}
         <section
@@ -263,8 +283,8 @@ export default function TestsArchivePage() {
             </h1>
             <p className="oa-muted" style={{ margin: 0, maxWidth: '640px', fontSize: '0.96rem', lineHeight: 1.55 }}>
               {isIt
-                ? `${ALL_ENTRIES.length} test divisi per categoria. Ogni test si può avviare in modalità Bodhi (breve), Irminsul (standard) o Yggdrasil (lunga).`
-                : `${ALL_ENTRIES.length} tests organized by topic. Every test supports Bodhi (short), Irminsul (standard), and Yggdrasil (deep).`}
+                ? `${ALL_ENTRIES.length} test divisi per categoria. I test multi-asse supportano Bodhi (breve), Irminsul (standard) e Yggdrasil (lungo), mentre OpenValues è un percorso rapido a 4 passaggi.`
+                : `${ALL_ENTRIES.length} tests organized by topic. Multi-axis tests support Bodhi (short), Irminsul (standard), and Yggdrasil (deep), while OpenValues is a quick 4-step flowchart.`}
             </p>
           </div>
 

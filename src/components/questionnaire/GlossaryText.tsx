@@ -26,23 +26,18 @@ export function GlossaryText({ text, locale, onSelectTerm }: GlossaryTextProps) 
       nodes.push(text.slice(cursor, m.start));
     }
     nodes.push(
-      <span
+      <button
         key={`${m.entry.id}-${m.start}`}
-        role="button"
-        tabIndex={0}
+        type="button"
         onClick={(e) => {
           e.stopPropagation();
           onSelectTerm(m.entry);
         }}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            e.stopPropagation();
-            onSelectTerm(m.entry);
-          }
-        }}
         title={locale === 'it' ? `Cosa significa “${m.entry.term_it}”?` : `What does “${m.entry.term_en}” mean?`}
         style={{
+          pointerEvents: 'auto',
+          position: 'relative',
+          zIndex: 2,
           display: 'inline',
           padding: 0,
           margin: 0,
@@ -58,7 +53,7 @@ export function GlossaryText({ text, locale, onSelectTerm }: GlossaryTextProps) 
         }}
       >
         {m.matchedText}
-      </span>
+      </button>
     );
     cursor = m.end;
   }

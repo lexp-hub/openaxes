@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { IdentityEmblemBadge } from '@/components/canvas/IdentityEmblemBadge';
 import { Shell } from '@/components/layout/Shell';
@@ -173,6 +174,19 @@ export default function ValuesTreePage() {
 
   return (
     <Shell>
+      <Head>
+        <title key="title">OpenValues — OpenAxes</title>
+        <meta
+          key="description"
+          name="description"
+          content={
+            isIt
+              ? 'Percorso decisionale rapido in 4 passaggi per scoprire gli esiti e gli emblemi più affini.'
+              : 'Quick 4-step branching flowchart mapping ideological outcomes and emblems.'
+          }
+        />
+        <meta key="og:title" property="og:title" content="OpenValues — OpenAxes" />
+      </Head>
       <div style={{ maxWidth: '820px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '12px' }}>
           <div>

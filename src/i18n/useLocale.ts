@@ -45,9 +45,11 @@ export const useLocaleStore = create<LocaleState>((set, get) => ({
         if (get().locale !== saved) {
           set({ locale: saved });
         }
+      } else {
+        applyLocaleAttr(get().locale);
       }
     } catch {
-      // Ignore storage errors
+      applyLocaleAttr(get().locale);
     }
   },
 }));

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import Head from 'next/head';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import {
@@ -69,9 +70,9 @@ import { useLocaleStore } from '@/i18n/useLocale';
 
 const RECOMMENDED_ARCHIVE_TESTS = [
   { id: 'openvalues_tree', href: '/values', accent: '#0F766E', title_en: 'OpenValues', title_it: 'OpenValues', desc_en: 'Fast branching value tree', desc_it: 'Albero decisionale rapido sui valori' },
-  { id: 'econ_architecture', href: '/play?test=econ_architecture', accent: '#DC2626', title_en: 'Economic Architecture', title_it: 'Architettura Economica', desc_en: 'Property, credit, labor & trade', desc_it: 'Proprietà, credito, lavoro e commercio' },
-  { id: 'moral_ethics', href: '/play?test=moral_ethics', accent: '#7C3AED', title_en: 'Moral Foundations & Ethics', title_it: 'Etica e Fondamenti Morali', desc_en: 'Duty, outcomes & virtue', desc_it: 'Dovere, conseguenze e virtù' },
-  { id: 'democracy_design', href: '/play?test=democracy_design', accent: '#2563EB', title_en: 'Democracy & Constitutional Design', title_it: 'Democrazia e Costituzione', desc_en: 'Referenda, sortition & federalism', desc_it: 'Referendum, sorteggio e federalismo' },
+  { id: 'econ_architecture', href: '/play?id=econ_architecture', accent: '#DC2626', title_en: 'Economic Architecture', title_it: 'Architettura Economica', desc_en: 'Property, credit, labor & trade', desc_it: 'Proprietà, credito, lavoro e commercio' },
+  { id: 'moral_ethics', href: '/play?id=moral_ethics', accent: '#7C3AED', title_en: 'Moral Foundations & Ethics', title_it: 'Etica e Fondamenti Morali', desc_en: 'Duty, outcomes & virtue', desc_it: 'Dovere, conseguenze e virtù' },
+  { id: 'democracy_design', href: '/play?id=democracy_design', accent: '#2563EB', title_en: 'Democracy & Constitutional Design', title_it: 'Democrazia e Costituzione', desc_en: 'Referenda, sortition & federalism', desc_it: 'Referendum, sorteggio e federalismo' },
 ];
 
 const ANCHORS = theoreticalAnchors as TheoreticalAnchor[];
@@ -82,23 +83,24 @@ const DEMO_POSITIONS = new Float64Array([74, -68, 70, 18, 86, 72]);
 const DEMO_DOUBT = new Float64Array([16, 18, 18, 24, 14, 16]);
 const DEMO_RESPONSES: ResponseRecord[] = [
   { node_id: 'SOV_ROOT_001', tier: 1, category: 'Sovereignty', choice_id: 'C', choice_label: 'Confederated local assemblies', timestamp: 1 },
-  { node_id: 'ECO_ROOT_001', tier: 1, category: 'Economy', choice_id: 'A', choice_label: 'Public & cooperative commons', timestamp: 2 },
-  { node_id: 'CUL_ROOT_001', tier: 1, category: 'Culture', choice_id: 'C', choice_label: 'Open civic pluralism', timestamp: 3 },
-  { node_id: 'PRG_ROOT_001', tier: 1, category: 'Progress', choice_id: 'B', choice_label: 'Precautionary public science', timestamp: 4 },
-  { node_id: 'ECL_ROOT_001', tier: 1, category: 'Ecology', choice_id: 'A', choice_label: 'Binding planetary limits', timestamp: 5 },
-  { node_id: 'JUS_ROOT_001', tier: 1, category: 'Justice', choice_id: 'A', choice_label: 'Restorative mediation', timestamp: 6 },
-  { node_id: 'ECL_BR_002', tier: 2, category: 'Ecology', choice_id: 'A', choice_label: 'Watershed commons governance', timestamp: 7 },
-  { node_id: 'SOV_BR_002', tier: 2, category: 'Sovereignty', choice_id: 'C', choice_label: 'Recallable municipal delegates', timestamp: 8 },
+  { node_id: 'ECO_ROOT_002', tier: 1, category: 'Economy', choice_id: 'C', choice_label: 'Worker & community cooperatives', timestamp: 2 },
+  { node_id: 'CUL_ROOT_003', tier: 1, category: 'Culture', choice_id: 'C', choice_label: 'Active structural pluralism', timestamp: 3 },
+  { node_id: 'PRG_ROOT_004', tier: 1, category: 'Progress', choice_id: 'B', choice_label: 'Open public-interest oversight', timestamp: 4 },
+  { node_id: 'ECL_ROOT_005', tier: 1, category: 'Ecology', choice_id: 'D', choice_label: 'Bioregional commons', timestamp: 5 },
+  { node_id: 'JUS_ROOT_006', tier: 1, category: 'Justice', choice_id: 'D', choice_label: 'Community repair', timestamp: 6 },
+  { node_id: 'SOV_SORT_025', tier: 2, category: 'Sovereignty', choice_id: 'A', choice_label: 'Yes, replace upper chambers with sortition', timestamp: 7 },
+  { node_id: 'ECO_PLAN_015', tier: 2, category: 'Economy', choice_id: 'A', choice_label: 'Enforce binding state quotas', timestamp: 8 },
+  { node_id: 'ECL_WORK_030', tier: 2, category: 'Ecology', choice_id: 'B', choice_label: 'Choose shorter hours & sufficiency', timestamp: 9 },
+  { node_id: 'SOV_CONF_032', tier: 3, category: 'Sovereignty', choice_id: 'B', choice_label: 'Yes, via federated mutual-aid compacts', timestamp: 10 },
 ];
 const DEMO_GRAFTS: RecalibrationEvent[] = [
   {
-    rule_id: 'GRAFT_GEO_ECL_03',
-    description: 'Adjusts Ecology toward Human Utility when climate responses rely on centralized mega-infrastructure.',
-    triggered_by_node: 'ECL_BR_002',
-    triggered_by_choice: 'Watershed commons governance',
+    rule_id: 'GRAFT_PLAN_SOV_02',
+    description: 'Adjusts Sovereignty toward Centralized Authority when egalitarian distribution relies on binding national quotas.',
+    triggered_by_node: 'ECO_PLAN_015',
+    triggered_by_choice: 'Enforce binding state quotas',
     applied_updates: [
-      { axis: 'Ecology', recalibration_factor: -0.05, uncertainty_penalty: 5 },
-      { axis: 'Progress', recalibration_factor: 0.08, uncertainty_penalty: 4 },
+      { axis: 'Sovereignty', recalibration_factor: -0.25, uncertainty_penalty: 12 },
     ],
   },
 ];
@@ -329,6 +331,25 @@ export default function ResultsPage() {
 
   return (
     <Shell wide flushBottom>
+      <Head>
+        <title key="title">
+          {locale === 'it' ? 'Risultati — OpenAxes' : 'Results — OpenAxes'}
+        </title>
+        <meta
+          key="description"
+          name="description"
+          content={
+            locale === 'it'
+              ? 'Esplora il tuo profilo politico su sei assi, albero delle risposte, bussola, pensatori e poster esportabili.'
+              : 'Explore your six-axis political profile, reasoning tree, compass, closest thinkers, and exportable posters.'
+          }
+        />
+        <meta
+          key="og:title"
+          property="og:title"
+          content={locale === 'it' ? 'Risultati — OpenAxes' : 'Results — OpenAxes'}
+        />
+      </Head>
       {simulating && (
         <div
           className="oa-card"
@@ -441,7 +462,9 @@ export default function ResultsPage() {
                 {locale === 'it' ? topFamily.title_it : topFamily.title_en}
               </span>
               <span className="oa-mono" style={{ fontSize: '0.76rem', color: 'var(--quiet)' }}>
-                {modeCfg.label} · {responses.length} {locale === 'it' ? 'domande' : 'questions'}
+                {isDemo
+                  ? locale === 'it' ? 'Profilo esempio' : 'Sample profile'
+                  : modeCfg.label} · {responses.length} {locale === 'it' ? 'domande' : 'questions'}
               </span>
             </div>
 
@@ -795,7 +818,7 @@ export default function ResultsPage() {
         style={{
           paddingTop: '12px',
           marginBottom: '3.25rem',
-          scrollMarginTop: '138px',
+          scrollMarginTop: '152px',
         }}
       >
         <div style={{ marginBottom: '18px' }}>

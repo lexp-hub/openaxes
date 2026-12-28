@@ -586,39 +586,51 @@ export default function PlayCatalogTestPage() {
               )}
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '2px' }}>
-                {currentQuestion.choices.map((ch) => (
-                  <button
-                    key={ch.id}
-                    type="button"
-                    onClick={() => handleSelect(ch.id)}
-                    className="oa-card-hover oa-option-btn"
-                    style={{
-                      textAlign: 'left',
-                      borderRadius: '12px',
-                      background: answers[currentQuestion.id] === ch.id ? 'var(--brand-soft)' : 'var(--card-soft)',
-                      border: answers[currentQuestion.id] === ch.id ? `2px solid ${test.accent}` : '1px solid var(--card-border)',
-                      color: 'var(--ink-strong)',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      gap: '3px',
-                    }}
-                  >
-                    <strong style={{ fontSize: largeText ? '1.08rem' : '0.98rem' }}>
-                      <GlossaryText
-                        text={isIt ? ch.label_it : ch.label_en}
-                        locale={locale}
-                        onSelectTerm={setActiveTerm}
+                {currentQuestion.choices.map((ch) => {
+                  const selected = answers[currentQuestion.id] === ch.id;
+                  const chLabel = isIt ? ch.label_it : ch.label_en;
+                  return (
+                    <div
+                      key={ch.id}
+                      className="oa-card-hover oa-option-btn"
+                      style={{
+                        position: 'relative',
+                        textAlign: 'left',
+                        borderRadius: '12px',
+                        background: selected ? 'var(--brand-soft)' : 'var(--card-soft)',
+                        border: selected ? `2px solid ${test.accent}` : '1px solid var(--card-border)',
+                        color: 'var(--ink-strong)',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '3px',
+                      }}
+                    >
+                      <button
+                        type="button"
+                        className="oa-option-hit"
+                        aria-pressed={selected}
+                        aria-label={chLabel}
+                        onClick={() => handleSelect(ch.id)}
                       />
-                    </strong>
-                    <span style={{ fontSize: largeText ? '0.96rem' : '0.86rem', color: 'var(--quiet)', lineHeight: 1.45 }}>
-                      <GlossaryText
-                        text={isIt ? ch.reasoning_it : ch.reasoning_en}
-                        locale={locale}
-                        onSelectTerm={setActiveTerm}
-                      />
-                    </span>
-                  </button>
-                ))}
+                      <div style={{ position: 'relative', zIndex: 1, pointerEvents: 'none', display: 'flex', flexDirection: 'column', gap: '3px' }}>
+                        <strong style={{ fontSize: largeText ? '1.08rem' : '0.98rem' }}>
+                          <GlossaryText
+                            text={chLabel}
+                            locale={locale}
+                            onSelectTerm={setActiveTerm}
+                          />
+                        </strong>
+                        <span style={{ fontSize: largeText ? '0.96rem' : '0.86rem', color: 'var(--quiet)', lineHeight: 1.45 }}>
+                          <GlossaryText
+                            text={isIt ? ch.reasoning_it : ch.reasoning_en}
+                            locale={locale}
+                            onSelectTerm={setActiveTerm}
+                          />
+                        </span>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
 
               <div

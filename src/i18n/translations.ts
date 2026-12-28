@@ -451,7 +451,7 @@ export const AXIS_IT: Record<
   Justice: {
     name: 'Giustizia',
     negative_pole: 'Deterrenza Retributiva',
-    positive_pole: 'Riparazione Riparativa',
+    positive_pole: 'Giustizia Riparativa',
     description:
       'Lo scopo della giustizia dopo un danno: pena proporzionale e deterrenza, o forse mediazione, riparazione e rimozione delle cause profonde?',
   },

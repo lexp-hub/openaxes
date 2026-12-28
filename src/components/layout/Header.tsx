@@ -91,6 +91,10 @@ export function Header() {
   }, [menuOpen]);
 
   const leafColor = theme === 'dark' ? '#8EB3A0' : '#234739';
+  const hideStartCta =
+    router.pathname === '/evaluate' ||
+    router.pathname === '/values' ||
+    router.pathname === '/play';
 
   const navItems = [
     { href: '/', label: isIt ? 'Home' : 'Home', Icon: Home, active: router.pathname === '/' },
@@ -151,14 +155,70 @@ export function Header() {
             <span>OpenAxes</span>
           </Link>
 
-          <div className="oa-header-actions">
+          <nav className="oa-desktop-nav" aria-label={isIt ? 'Navigazione principale' : 'Primary navigation'}>
             <Link
-              href="/evaluate"
-              className="oa-btn oa-btn-primary"
-              style={{ padding: '7px 16px', fontSize: '13px' }}
+              href="/tests"
+              className="oa-nav-link"
+              data-active={router.pathname === '/tests' || router.pathname === '/play'}
             >
-              {isIt ? 'Inizia →' : 'Start →'}
+              {isIt ? 'Archivio' : t.tests}
             </Link>
+            <Link
+              href="/atlas"
+              className="oa-nav-link"
+              data-active={router.pathname === '/atlas'}
+            >
+              {isIt ? 'Atlante' : t.atlas}
+            </Link>
+            <Link
+              href="/results"
+              className="oa-nav-link"
+              data-active={router.pathname === '/results'}
+            >
+              {isIt ? 'Risultati' : t.results}
+            </Link>
+          </nav>
+
+          <div className="oa-header-actions">
+            <div className="oa-desktop-controls">
+              <button
+                type="button"
+                className="oa-flag-btn"
+                onClick={() => setLocale(locale === 'it' ? 'en' : 'it')}
+                aria-label={
+                  locale === 'it'
+                    ? 'Lingua attuale: Italiano. Passa a English'
+                    : 'Current language: English. Switch to Italiano'
+                }
+                title={locale === 'it' ? 'Italiano → English' : 'English → Italiano'}
+              >
+                <CurrentFlagIcon locale={locale} />
+              </button>
+              <span className="oa-control-divider" aria-hidden="true" />
+              <button
+                type="button"
+                className="oa-theme-inline-btn"
+                onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+                aria-label={
+                  theme === 'dark'
+                    ? isIt ? 'Passa al tema chiaro' : 'Switch to light theme'
+                    : isIt ? 'Passa al tema scuro' : 'Switch to dark theme'
+                }
+                title={theme === 'dark' ? (isIt ? 'Tema chiaro' : 'Light theme') : (isIt ? 'Tema scuro' : 'Dark theme')}
+              >
+                {theme === 'dark' ? <Sun size={15} aria-hidden="true" /> : <Moon size={15} aria-hidden="true" />}
+              </button>
+            </div>
+
+            {!hideStartCta && (
+              <Link
+                href="/evaluate"
+                className="oa-btn oa-btn-primary"
+                style={{ padding: '7px 16px', fontSize: '13px' }}
+              >
+                {isIt ? 'Inizia →' : 'Start →'}
+              </Link>
+            )}
 
             <button
               type="button"
