@@ -160,77 +160,69 @@ export function QuestionCard({
         style={{
           display: 'flex',
           flexDirection: 'column',
-          gap: '1rem',
+          gap: '1.15rem',
           background: 'var(--card-bg)',
           border: isDeferredReview ? '1.5px solid #D97706' : '1px solid var(--card-border)',
-          boxShadow: 'var(--shadow-card)',
+          padding: 'clamp(22px, 3vw, 32px)',
         }}
       >
-        {/* Top Row: Category + Tier + Reading Comfort Controls */}
+        {/* Quiet Editorial Header Row */}
         <div
           style={{
             display: 'flex',
             flexWrap: 'wrap',
             justifyContent: 'space-between',
             alignItems: 'center',
-            gap: '0.5rem',
+            gap: '8px',
           }}
         >
-          <div style={{ display: 'flex', gap: '0.45rem', alignItems: 'center', flexWrap: 'wrap' }}>
+          <div className="oa-kicker" style={{ gap: '7px' }}>
             <span
-              className="oa-pill"
               style={{
+                width: '7px',
+                height: '7px',
+                borderRadius: '999px',
                 background: axisColor,
-                borderColor: axisColor,
-                color: '#FFFFFF',
-                fontWeight: 700,
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
+                display: 'inline-block',
+                flexShrink: 0,
               }}
-            >
-              <AxisIcon axis={node.category} size={14} color="#FFFFFF" strokeWidth={2.2} />
-              {categoryName}
-            </span>
-            <span className="oa-pill">{tierLabel}</span>
+              aria-hidden="true"
+            />
+            <span style={{ color: 'var(--ink-strong)' }}>{categoryName}</span>
+            <span aria-hidden="true" style={{ opacity: 0.45 }}>·</span>
+            <span>{tierLabel}</span>
             {isDeferredReview && (
-              <span
-                className="oa-pill"
-                style={{
-                  background: isDark ? 'rgba(245, 158, 11, 0.16)' : '#FEF3C7',
-                  borderColor: isDark ? 'rgba(245, 158, 11, 0.45)' : '#F59E0B',
-                  color: isDark ? '#FCD34D' : '#92400E',
-                  fontWeight: 700,
-                }}
-              >
-                {isIt ? 'Rimandata' : 'Deferred'}
-              </span>
+              <>
+                <span aria-hidden="true" style={{ opacity: 0.45 }}>·</span>
+                <span style={{ color: isDark ? '#FCD34D' : '#92400E' }}>
+                  {isIt ? 'Rimandata' : 'Deferred'}
+                </span>
+              </>
             )}
           </div>
 
-          <div style={{ display: 'flex', gap: '6px', alignItems: 'center', flexWrap: 'wrap' }}>
+          <div style={{ display: 'inline-flex', gap: '2px', alignItems: 'center', flexWrap: 'wrap' }}>
             <button
               type="button"
-              className="oa-btn oa-btn-secondary"
-              style={{ padding: '0.28rem 0.65rem', fontSize: '0.75rem', fontWeight: largeText ? 700 : 500 }}
-              onClick={() => setLargeText((v) => !v)}
-              title={isIt ? 'Aumenta dimensione testo' : 'Toggle larger reading text'}
+              className="oa-ghost-btn"
+              onClick={() => setShowUnderstand(true)}
             >
-              {largeText ? 'A−' : 'A+'}
+              <HelpCircle size={13} aria-hidden="true" />
+              {isIt ? 'Capisci' : 'Understand'}
             </button>
             <button
               type="button"
-              className="oa-btn oa-btn-secondary"
-              style={{
-                padding: '0.28rem 0.7rem',
-                fontSize: '0.75rem',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '4px',
-                background: instantAdvance ? 'var(--brand-soft)' : 'transparent',
-                borderColor: instantAdvance ? 'var(--accent-em)' : 'var(--card-border)',
-                color: instantAdvance ? 'var(--accent-em)' : 'var(--ink)',
-              }}
+              className="oa-ghost-btn"
+              data-active={showContext}
+              onClick={() => setShowContext((prev) => !prev)}
+            >
+              <Info size={13} aria-hidden="true" />
+              {showContext ? t.hideContext : t.whyMatters}
+            </button>
+            <button
+              type="button"
+              className="oa-ghost-btn"
+              data-active={instantAdvance}
               onClick={() => setInstantAdvance((v) => !v)}
               title={
                 isIt
@@ -245,34 +237,12 @@ export function QuestionCard({
             </button>
             <button
               type="button"
-              className="oa-btn oa-btn-secondary"
-              style={{
-                padding: '0.28rem 0.72rem',
-                fontSize: '0.75rem',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '4px',
-                fontWeight: 600,
-              }}
-              onClick={() => setShowUnderstand(true)}
+              className="oa-ghost-btn"
+              data-active={largeText}
+              onClick={() => setLargeText((v) => !v)}
+              title={isIt ? 'Aumenta dimensione testo' : 'Toggle larger reading text'}
             >
-              <HelpCircle size={13} aria-hidden="true" />
-              {isIt ? 'Capisci' : 'Understand'}
-            </button>
-            <button
-              type="button"
-              className="oa-btn oa-btn-secondary"
-              style={{
-                padding: '0.28rem 0.75rem',
-                fontSize: '0.75rem',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '4px',
-              }}
-              onClick={() => setShowContext((prev) => !prev)}
-            >
-              <Info size={13} aria-hidden="true" />
-              {showContext ? t.hideContext : t.whyMatters}
+              {largeText ? 'A−' : 'A+'}
             </button>
           </div>
         </div>
@@ -281,9 +251,10 @@ export function QuestionCard({
         <h2
           style={{
             margin: 0,
-            fontSize: promptFont,
-            fontWeight: 700,
-            lineHeight: 1.4,
+            fontSize: largeText ? 'clamp(24px, 3vw, 30px)' : 'clamp(20px, 2.6vw, 26px)',
+            fontWeight: 600,
+            letterSpacing: '-0.02em',
+            lineHeight: 1.32,
             overflowWrap: 'break-word',
             color: 'var(--ink-strong)',
           }}
@@ -321,24 +292,8 @@ export function QuestionCard({
           <GlossaryTooltip entry={activeTerm} locale={locale} onClose={() => setActiveTerm(null)} />
         )}
 
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            gap: '8px',
-            flexWrap: 'wrap',
-            fontSize: '0.82rem',
-            fontWeight: 600,
-            color: 'var(--quiet)',
-          }}
-        >
-          <span>{t.choosePrompt}</span>
-          <span className="oa-hide-mobile" style={{ fontSize: '0.72rem', fontWeight: 500, color: 'var(--quiet)' }}>
-            {isIt
-              ? 'Suggerimento: tocca le parole sottolineate per la spiegazione'
-              : 'Tip: tap underlined terms for a plain definition'}
-          </span>
+        <div style={{ fontSize: '0.82rem', fontWeight: 500, color: 'var(--quiet)' }}>
+          {t.choosePrompt}
         </div>
 
         {/* Premise Choice Cards */}
@@ -356,13 +311,13 @@ export function QuestionCard({
                 style={{
                   position: 'relative',
                   textAlign: 'left',
-                  borderRadius: '12px',
-                  border: isSelected ? `2px solid ${axisColor}` : '1px solid var(--card-border)',
+                  borderRadius: '10px',
+                  border: isSelected ? '1.5px solid var(--accent-em)' : '1px solid var(--card-border)',
                   background: isSelected ? 'var(--brand-soft)' : 'var(--card-bg)',
-                  transition: 'border-color 0.12s ease, background-color 0.12s ease, transform 0.1s ease',
+                  transition: 'border-color 0.12s ease, background-color 0.12s ease',
                   display: 'flex',
                   alignItems: 'flex-start',
-                  gap: '0.68rem',
+                  gap: '0.75rem',
                 }}
               >
                 <button
@@ -380,11 +335,11 @@ export function QuestionCard({
                     pointerEvents: 'none',
                     width: '24px',
                     height: '24px',
-                    borderRadius: '7px',
-                    background: isSelected ? axisColor : 'var(--card-bg)',
-                    color: isSelected ? '#FFFFFF' : 'var(--quiet)',
-                    fontSize: '0.75rem',
-                    fontWeight: 700,
+                    borderRadius: '6px',
+                    background: isSelected ? 'var(--btn-primary-bg)' : 'var(--card-soft)',
+                    color: isSelected ? 'var(--btn-primary-fg)' : 'var(--quiet)',
+                    fontSize: '0.74rem',
+                    fontWeight: 600,
                     display: 'inline-flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -462,10 +417,7 @@ export function QuestionCard({
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '6px',
-                  background: isDark ? 'rgba(245, 158, 11, 0.16)' : '#FFFBEB',
-                  borderColor: isDark ? 'rgba(245, 158, 11, 0.45)' : '#F59E0B',
-                  color: isDark ? '#FCD34D' : '#92400E',
-                  fontWeight: 600,
+                  fontWeight: 500,
                 }}
                 onClick={handleDefer}
                 title={

@@ -155,7 +155,7 @@ export function FullDossierPanel({
             {isIt ? 'Conflitti e Posizioni Personali' : 'Conflicts & Personal Stances'}
           </h2>
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+          <div className="oa-segmented">
             {(
               [
                 ['personal', isIt ? 'Personali' : 'Personal'],
@@ -169,14 +169,8 @@ export function FullDossierPanel({
                   key={cat}
                   type="button"
                   onClick={() => setConflictTab(cat)}
-                  className="oa-btn"
-                  style={{
-                    padding: '6px 14px',
-                    fontSize: '13px',
-                    background: active ? 'var(--btn-primary-bg)' : 'var(--card-soft)',
-                    color: active ? 'var(--btn-primary-fg)' : 'var(--ink-strong)',
-                    borderColor: active ? 'var(--btn-primary-bg)' : 'var(--card-border)',
-                  }}
+                  className="oa-seg-btn"
+                  data-active={active}
                 >
                   {lbl}
                 </button>

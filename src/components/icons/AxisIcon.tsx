@@ -57,7 +57,7 @@ export function AxisIcon({
   color?: string;
   strokeWidth?: number;
 }) {
-  const c = color ?? AXIS_COLORS[axis] ?? '#1D4B3B';
+  const c = color ?? AXIS_COLORS[axis] ?? '#234739';
   switch (axis) {
     case 'Sovereignty':
       return <Landmark size={size} color={c} strokeWidth={strokeWidth} aria-hidden="true" />;
@@ -92,7 +92,7 @@ export function AxisSvgGlyph({
   color?: string;
 }) {
   const scale = size / 24;
-  const stroke = color ?? AXIS_COLORS[axis] ?? '#1D4B3B';
+  const stroke = color ?? AXIS_COLORS[axis] ?? '#234739';
 
   return (
     <g

@@ -243,58 +243,75 @@ export default function TestsArchivePage() {
           content={isIt ? 'Archivio Test — OpenAxes' : 'Test Archive — OpenAxes'}
         />
       </Head>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-        {/* Open Editorial Archive Masthead */}
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+        {/* Clean Editorial Masthead */}
         <section
           ref={heroView.ref}
           data-reveal-group={heroView.state}
           style={{
-            padding: '8px 0 22px',
-            borderBottom: '1px solid var(--hair)',
+            padding: '8px 0 8px',
             display: 'flex',
             flexDirection: 'column',
-            gap: '14px',
+            gap: '8px',
           }}
         >
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
-            <span
-              className="oa-mono"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-                fontSize: '11.5px',
-                fontWeight: 600,
-                letterSpacing: '0.03em',
-                padding: '4px 11px',
-                borderRadius: '999px',
-                background: 'var(--card-soft)',
-                color: 'var(--quiet)',
-                border: '1px solid var(--card-border)',
-              }}
-            >
-              {ALL_ENTRIES.length} {isIt ? 'Test' : 'Tests'} · 3 {isIt ? 'Lunghezze' : 'Depths'} · {isIt ? 'IT / EN' : 'EN / IT'}
-            </span>
-          </div>
+          <span className="oa-kicker">
+            {ALL_ENTRIES.length} {isIt ? 'Test' : 'Tests'} · 3 {isIt ? 'Lunghezze' : 'Depths'}
+          </span>
+          <h1 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(28px, 4vw, 42px)', color: 'var(--ink-strong)', lineHeight: 1.06 }}>
+            {isIt ? 'Archivio Test' : 'Test Archive'}
+          </h1>
+          <p className="oa-muted" style={{ margin: 0, maxWidth: '620px', fontSize: '0.96rem', lineHeight: 1.5 }}>
+            {isIt
+              ? 'Scegli la durata una volta qui sotto e avvia subito qualsiasi percorso tematico.'
+              : 'Pick your depth once below and launch straight into any diagnostic.'}
+          </p>
+        </section>
 
-          <div>
-            <h1 className="oa-serif" style={{ margin: '0 0 6px', fontSize: 'clamp(28px, 4vw, 40px)', color: 'var(--ink-strong)', lineHeight: 1.08 }}>
-              {isIt ? 'Archivio Test' : 'Test Archive'}
-            </h1>
-            <p className="oa-muted" style={{ margin: 0, maxWidth: '640px', fontSize: '0.96rem', lineHeight: 1.55 }}>
-              {isIt
-                ? `${ALL_ENTRIES.length} test divisi per categoria. I test multi-asse supportano Bodhi (breve), Irminsul (standard) e Yggdrasil (lungo), mentre OpenValues è un percorso rapido a 4 passaggi.`
-                : `${ALL_ENTRIES.length} tests organized by topic. Multi-axis tests support Bodhi (short), Irminsul (standard), and Yggdrasil (deep), while OpenValues is a quick 4-step flowchart.`}
-            </p>
-          </div>
+        {/* Flush Underline Category Tabs */}
+        <div className="oa-tabs-bar" role="tablist" aria-label={isIt ? 'Categorie dei test' : 'Test categories'}>
+          {subcategories.map((c) => {
+            const active = subcategory === c.key;
+            const count =
+              c.key === 'all'
+                ? ALL_ENTRIES.length
+                : ALL_ENTRIES.filter((e) => e.subcategory === c.key).length;
+            return (
+              <button
+                key={c.key}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                data-active={active}
+                onClick={() => setSubcategory(c.key)}
+                className="oa-tab-btn"
+              >
+                <span>{c.label}</span>
+                <span className="oa-mono" style={{ opacity: 0.55, fontSize: '11.5px' }}>
+                  {count}
+                </span>
+              </button>
+            );
+          })}
+        </div>
 
-          <div style={{ position: 'relative', width: '100%', maxWidth: '480px' }}>
+        {/* Single Slim Utility Row: Search + Segmented Depth Selector */}
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '12px',
+          }}
+        >
+          <div style={{ position: 'relative', flex: '1 1 240px', maxWidth: '360px' }}>
             <Search
-              size={16}
+              size={15}
               aria-hidden="true"
               style={{
                 position: 'absolute',
-                left: '14px',
+                left: '12px',
                 top: '50%',
                 transform: 'translateY(-50%)',
                 color: 'var(--quiet)',
@@ -308,94 +325,31 @@ export default function TestsArchivePage() {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder={
-                isIt
-                  ? 'Cerca nell’archivio (es. economia, europa, etica, democrazia)…'
-                  : 'Search archive (e.g. economics, europe, ethics, democracy)…'
-              }
-              style={{
-                width: '100%',
-                padding: '10px 16px 10px 40px',
-                borderRadius: '999px',
-                border: '1px solid var(--card-border-hover)',
-                background: 'var(--card-soft)',
-                color: 'var(--ink-strong)',
-                fontSize: '14px',
-                outline: 'none',
-              }}
+              placeholder={isIt ? 'Cerca un test…' : 'Search tests…'}
+              className="oa-input-flat"
+              style={{ width: '100%', paddingLeft: '36px' }}
             />
-          </div>
-        </section>
-
-        {/* Subcategory & Length Controls */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-            {subcategories.map((c) => {
-              const active = subcategory === c.key;
-              const count =
-                c.key === 'all'
-                  ? ALL_ENTRIES.length
-                  : ALL_ENTRIES.filter((e) => e.subcategory === c.key).length;
-              return (
-                <button
-                  key={c.key}
-                  type="button"
-                  onClick={() => setSubcategory(c.key)}
-                  className="oa-btn"
-                  style={{
-                    padding: '7px 13px',
-                    fontSize: '13px',
-                    background: active ? 'var(--btn-primary-bg)' : 'var(--card-bg)',
-                    color: active ? 'var(--btn-primary-fg)' : 'var(--ink-strong)',
-                    borderColor: active ? 'var(--btn-primary-bg)' : 'var(--card-border)',
-                  }}
-                >
-                  <ArchiveSubcatIcon subcat={c.key} size={13} color={active ? 'var(--btn-primary-fg)' : 'var(--quiet)'} />
-                  <span>{c.label}</span>
-                  <span className="oa-mono" style={{ opacity: 0.72, fontSize: '11px' }}>
-                    {count}
-                  </span>
-                </button>
-              );
-            })}
           </div>
 
           <div
-            style={{
-              display: 'inline-flex',
-              flexWrap: 'wrap',
-              gap: '8px',
-              alignItems: 'center',
-              alignSelf: 'flex-start',
-              padding: '7px 12px',
-              borderRadius: '14px',
-              background: 'var(--card-bg)',
-              border: '1px solid var(--card-border)',
-            }}
+            className="oa-segmented"
+            role="group"
+            aria-label={isIt ? 'Lunghezza test' : 'Test depth'}
           >
-            <span className="oa-mono" style={{ fontSize: '12px', fontWeight: 600, color: 'var(--quiet)' }}>
-              {isIt ? 'Durata attiva:' : 'Active depth:'}
-            </span>
-            {LENGTH_MODES.map((m) => {
-              const active = lengthMode === m;
-              return (
-                <button
-                  key={m}
-                  type="button"
-                  className="oa-pill"
-                  onClick={() => setLengthMode(m)}
-                  style={{
-                    cursor: 'pointer',
-                    background: active ? 'var(--btn-primary-bg)' : 'var(--card-soft)',
-                    color: active ? 'var(--btn-primary-fg)' : 'var(--ink-strong)',
-                    borderColor: active ? 'var(--btn-primary-bg)' : 'var(--card-border)',
-                    fontWeight: active ? 700 : 500,
-                  }}
-                >
-                  {LENGTH_INFO[m].label} · {isIt ? LENGTH_INFO[m].it : LENGTH_INFO[m].en}
-                </button>
-              );
-            })}
+            {LENGTH_MODES.map((m) => (
+              <button
+                key={m}
+                type="button"
+                className="oa-seg-btn"
+                data-active={lengthMode === m}
+                onClick={() => setLengthMode(m)}
+              >
+                <span>{isIt ? LENGTH_INFO[m].it : LENGTH_INFO[m].en}</span>
+                <span className="oa-mono" style={{ opacity: 0.6, fontSize: '11px' }}>
+                  {LENGTH_INFO[m].label}
+                </span>
+              </button>
+            ))}
           </div>
         </div>
 
@@ -416,210 +370,180 @@ export default function TestsArchivePage() {
               {isIt ? 'Mostra tutto l’archivio' : 'Show full archive'}
             </button>
           </div>
-        ) : (
-          <div
-            key={subcategory}
-            className="oa-card-enter"
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 330px), 1fr))',
-              gap: '20px',
-            }}
-          >
-            {filtered.map((entry, idx) => {
-              const isFlagship = entry.kind === 'openaxes' || entry.kind === 'values';
-              const chips = (isIt ? entry.chipLabels_it : entry.chipLabels_en).slice(0, 3);
-              return (
-              <ScrollReveal key={entry.id} delayMs={(idx % 3) * 45} style={{ height: '100%' }}>
-              <article
-                className="oa-card oa-card-hover"
-                style={{
-                  background: 'var(--card-bg)',
-                  border: entry.kind === 'openaxes' ? '1.5px solid var(--accent-em)' : '1px solid var(--card-border)',
-                  overflow: 'hidden',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '12px',
-                  padding: '22px',
-                  height: '100%',
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
-                  <div
-                    style={{
-                      width: '40px',
-                      height: '40px',
-                      borderRadius: '10px',
-                      background: 'var(--card-soft)',
-                      border: '1px solid var(--card-border)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      flexShrink: 0,
-                      marginTop: '1px',
-                    }}
-                  >
-                    <TestBadgeIcon icon={entry.icon} color={entry.accent} />
-                  </div>
-                  <div style={{ flex: 1, minWidth: 0 }}>
-                    <div
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'space-between',
-                        gap: '6px',
-                        marginBottom: '2px',
-                      }}
-                    >
-                      <div
-                        className="oa-mono"
+        ) : (() => {
+          const showFeatured = subcategory === 'all' && !query.trim();
+          const featured = showFeatured
+            ? filtered.filter((e) => e.kind === 'openaxes' || e.kind === 'values')
+            : [];
+          const regular = showFeatured
+            ? filtered.filter((e) => e.kind !== 'openaxes' && e.kind !== 'values')
+            : filtered;
+
+          return (
+            <div key={subcategory} className="oa-card-enter" style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
+              {/* Featured Flagship Row */}
+              {featured.length > 0 && (
+                <div className="oa-grid-2" style={{ gap: '16px' }}>
+                  {featured.map((entry) => {
+                    const qLabel =
+                      entry.kind === 'values'
+                        ? isIt ? '4 passaggi' : '4 steps'
+                        : `${LENGTH_INFO[lengthMode].label} · ${getQuestionCount(entry, lengthMode)} Q`;
+                    return (
+                      <article
+                        key={entry.id}
+                        className="oa-card oa-card-hover"
                         style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '5px',
-                          fontSize: '10px',
-                          fontWeight: 600,
-                          color: 'var(--quiet)',
-                          letterSpacing: '0.05em',
-                          textTransform: 'uppercase',
-                          lineHeight: 1.2,
+                          padding: '24px',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          justifyContent: 'space-between',
+                          gap: '18px',
+                          borderColor: entry.kind === 'openaxes' ? 'var(--accent-em)' : 'var(--card-border)',
                         }}
                       >
-                        <ArchiveSubcatIcon subcat={entry.subcategory} size={11} color={entry.accent} />
-                        {subcatLabel(entry.subcategory)}
-                      </div>
-                      {isFlagship && (
-                        <span
-                          className="oa-mono"
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}>
+                            <span className="oa-kicker" style={{ color: 'var(--accent-em)' }}>
+                              {isIt ? 'Principale' : 'Flagship'}
+                            </span>
+                            <span className="oa-mono" style={{ fontSize: '12px', color: 'var(--quiet)' }}>
+                              {qLabel}
+                            </span>
+                          </div>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                            <div
+                              style={{
+                                width: '40px',
+                                height: '40px',
+                                borderRadius: '10px',
+                                background: 'var(--card-soft)',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                flexShrink: 0,
+                              }}
+                            >
+                              <TestBadgeIcon icon={entry.icon} color={entry.accent} />
+                            </div>
+                            <div style={{ minWidth: 0 }}>
+                              <h2 style={{ margin: 0, fontSize: '1.28rem', fontWeight: 600, letterSpacing: '-0.02em', color: 'var(--ink-strong)' }}>
+                                {isIt ? entry.title_it : entry.title_en}
+                              </h2>
+                              <div style={{ fontSize: '0.84rem', color: 'var(--quiet)' }}>
+                                {isIt ? entry.subtitle_it : entry.subtitle_en}
+                              </div>
+                            </div>
+                          </div>
+                          <p style={{ margin: 0, fontSize: '0.92rem', color: 'var(--quiet)', lineHeight: 1.55 }}>
+                            {isIt ? entry.desc_it : entry.desc_en}
+                          </p>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() => handleLaunch(entry, lengthMode)}
+                          className={entry.kind === 'openaxes' ? 'oa-btn oa-btn-primary' : 'oa-btn oa-btn-secondary'}
+                          style={{ alignSelf: 'flex-start', padding: '9px 18px', fontSize: '13.5px' }}
+                        >
+                          {entry.kind === 'values'
+                            ? isIt ? 'Avvia OpenValues →' : 'Start OpenValues →'
+                            : isIt
+                            ? `Avvia ${LENGTH_INFO[lengthMode].label} →`
+                            : `Start ${LENGTH_INFO[lengthMode].label} →`}
+                        </button>
+                      </article>
+                    );
+                  })}
+                </div>
+              )}
+
+              {/* Clean 2-Column Editorial Catalog Grid */}
+              {regular.length > 0 && (
+                <div className="oa-grid-2" style={{ gap: '14px' }}>
+                  {regular.map((entry, idx) => {
+                    const qLabel =
+                      entry.kind === 'values'
+                        ? isIt ? '4 passaggi' : '4 steps'
+                        : `${getQuestionCount(entry, lengthMode)} Q`;
+                    return (
+                      <ScrollReveal key={entry.id} delayMs={(idx % 2) * 35} style={{ height: '100%' }}>
+                        <button
+                          type="button"
+                          onClick={() => handleLaunch(entry, lengthMode)}
+                          className="oa-card oa-card-hover"
                           style={{
-                            fontSize: '9.5px',
-                            fontWeight: 700,
-                            letterSpacing: '0.05em',
-                            textTransform: 'uppercase',
-                            padding: '2px 7px',
-                            borderRadius: '999px',
-                            background: 'var(--brand-soft)',
-                            color: 'var(--accent-em)',
-                            border: '1px solid var(--card-border)',
+                            width: '100%',
+                            height: '100%',
+                            textAlign: 'left',
+                            padding: '20px 22px',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            justifyContent: 'space-between',
+                            gap: '14px',
+                            color: 'inherit',
                           }}
                         >
-                          {isIt ? 'Principale' : 'Flagship'}
-                        </span>
-                      )}
-                    </div>
-                    <h2 style={{ margin: 0, fontFamily: 'var(--sans)', fontWeight: 600, fontSize: '1.12rem', lineHeight: 1.22, letterSpacing: '-0.02em', color: 'var(--ink-strong)' }}>
-                      {isIt ? entry.title_it : entry.title_en}
-                    </h2>
-                    <div style={{ fontSize: '0.84rem', color: 'var(--quiet)', fontWeight: 400, marginTop: '3px', lineHeight: 1.35 }}>
-                      {isIt ? entry.subtitle_it : entry.subtitle_en}
-                    </div>
-                  </div>
-                </div>
+                          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', width: '100%' }}>
+                            <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '12px' }}>
+                              <div style={{ display: 'flex', alignItems: 'center', gap: '11px', minWidth: 0 }}>
+                                <div
+                                  style={{
+                                    width: '36px',
+                                    height: '36px',
+                                    borderRadius: '9px',
+                                    background: 'var(--card-soft)',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    flexShrink: 0,
+                                  }}
+                                >
+                                  <TestBadgeIcon icon={entry.icon} color={entry.accent} />
+                                </div>
+                                <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 600, letterSpacing: '-0.015em', color: 'var(--ink-strong)', lineHeight: 1.25 }}>
+                                  {isIt ? entry.title_it : entry.title_en}
+                                </h3>
+                              </div>
+                              <span className="oa-mono" style={{ fontSize: '12px', color: 'var(--quiet)', flexShrink: 0, paddingTop: '2px' }}>
+                                {qLabel}
+                              </span>
+                            </div>
 
-                <p style={{ margin: 0, fontSize: '0.92rem', color: 'var(--quiet)', lineHeight: 1.55 }}>
-                  {isIt ? entry.desc_it : entry.desc_en}
-                </p>
+                            <p style={{ margin: 0, fontSize: '0.89rem', color: 'var(--quiet)', lineHeight: 1.5 }}>
+                              {isIt ? entry.desc_it : entry.desc_en}
+                            </p>
+                          </div>
 
-                {chips.length > 0 && (
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '5px' }}>
-                    {chips.map((chip) => (
-                      <span
-                        key={chip}
-                        className="oa-mono"
-                        style={{
-                          fontSize: '10.5px',
-                          padding: '3px 8px',
-                          borderRadius: '999px',
-                          background: 'var(--card-soft)',
-                          color: 'var(--quiet)',
-                          border: '1px solid var(--card-border)',
-                        }}
-                      >
-                        {chip}
-                      </span>
-                    ))}
-                  </div>
-                )}
-
-                {entry.kind === 'values' ? (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: 'auto', paddingTop: '6px' }}>
-                    <div
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        padding: '6px 10px',
-                        borderRadius: '10px',
-                        background: 'var(--card-soft)',
-                        border: '1px solid var(--card-border)',
-                        fontSize: '11.5px',
-                        color: 'var(--quiet)',
-                        fontWeight: 500,
-                      }}
-                    >
-                      {isIt ? 'Percorso rapido · 4 passaggi' : 'Quick flowchart · 4 steps'}
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => handleLaunch(entry)}
-                      className="oa-btn oa-btn-primary"
-                      style={{ width: '100%', fontWeight: 600, padding: '10px 14px' }}
-                    >
-                      {isIt ? 'Avvia OpenValues →' : 'Start OpenValues →'}
-                    </button>
-                  </div>
-                ) : (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: 'auto', paddingTop: '6px' }}>
-                    <div
-                      role="group"
-                      aria-label={isIt ? `Seleziona durata per ${entry.title_it}` : `Select depth for ${entry.title_en}`}
-                      style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '6px' }}
-                    >
-                      {LENGTH_MODES.map((m) => {
-                        const isSel = lengthMode === m;
-                        return (
-                          <button
-                            key={m}
-                            type="button"
-                            onClick={() => setLengthMode(m)}
-                            aria-pressed={isSel}
+                          <div
                             style={{
-                              padding: '5px 4px',
-                              borderRadius: '9px',
-                              border: isSel ? '1px solid var(--accent-em)' : '1px solid var(--card-border)',
-                              background: isSel ? 'var(--brand-soft)' : 'var(--card-soft)',
-                              color: isSel ? 'var(--accent-em)' : 'var(--quiet)',
-                              fontSize: '11px',
-                              fontWeight: isSel ? 700 : 500,
-                              cursor: 'pointer',
-                              lineHeight: 1.2,
-                              whiteSpace: 'nowrap',
-                              transition: 'border-color 0.12s ease, background-color 0.12s ease',
+                              width: '100%',
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'space-between',
+                              gap: '10px',
+                              paddingTop: '10px',
+                              borderTop: '1px solid var(--hair)',
+                              fontSize: '12.5px',
                             }}
                           >
-                            {LENGTH_INFO[m].label} · {getQuestionCount(entry, m)}Q
-                          </button>
-                        );
-                      })}
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => handleLaunch(entry, lengthMode)}
-                      className="oa-btn oa-btn-primary"
-                      style={{ width: '100%', fontWeight: 600, padding: '10px 14px' }}
-                    >
-                      {isIt
-                        ? `Avvia ${LENGTH_INFO[lengthMode].label} (${getQuestionCount(entry, lengthMode)} Q) →`
-                        : `Start ${LENGTH_INFO[lengthMode].label} (${getQuestionCount(entry, lengthMode)} Q) →`}
-                    </button>
-                  </div>
-                )}
-              </article>
-              </ScrollReveal>
-              );
-            })}
-          </div>
-        )}
+                            <span style={{ color: 'var(--quiet)', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                              <ArchiveSubcatIcon subcat={entry.subcategory} size={12} color="var(--quiet)" />
+                              {subcatLabel(entry.subcategory)}
+                            </span>
+                            <span style={{ fontWeight: 600, color: 'var(--accent-em)' }}>
+                              {isIt ? 'Inizia →' : 'Start →'}
+                            </span>
+                          </div>
+                        </button>
+                      </ScrollReveal>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          );
+        })()}
       </div>
     </Shell>
   );

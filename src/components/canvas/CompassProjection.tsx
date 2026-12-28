@@ -166,7 +166,7 @@ export function CompassProjection({
     for (const { match, ax, ay } of plottedAnchors) {
       const id = match.anchor.anchor_id;
       const active = id === hoveredId || id === selectedId;
-      ctx.fillStyle = active ? '#15251E' : '#FFFFFF';
+      ctx.fillStyle = active ? '#182620' : '#FFFFFF';
       ctx.strokeStyle = active ? '#FFFFFF' : 'rgba(17, 24, 39, 0.65)';
       ctx.lineWidth = active ? 2.1 : 1.3;
       ctx.beginPath();
@@ -272,7 +272,7 @@ export function CompassProjection({
         ctx.stroke();
       }
 
-      ctx.fillStyle = active ? '#15251E' : 'rgba(255, 255, 255, 0.92)';
+      ctx.fillStyle = active ? '#182620' : 'rgba(255, 255, 255, 0.92)';
       ctx.strokeStyle = active ? '#FFFFFF' : 'rgba(17, 24, 39, 0.25)';
       ctx.lineWidth = active ? 1.3 : 0.8;
       ctx.beginPath();

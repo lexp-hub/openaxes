@@ -187,7 +187,7 @@ export default function ValuesTreePage() {
         />
         <meta key="og:title" property="og:title" content="OpenValues — OpenAxes" />
       </Head>
-      <div style={{ maxWidth: '820px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+      <div style={{ maxWidth: '700px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '12px' }}>
           <div>
             <h1 className="oa-serif" style={{ margin: '4px 0 6px', fontSize: 'clamp(28px, 4vw, 40px)' }}>
@@ -212,16 +212,17 @@ export default function ValuesTreePage() {
           </div>
         </div>
 
-        {/* Breadcrumb trail */}
-        {history.length > 0 && (
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center' }}>
-            {history.map((step, i) => (
-              <span key={`${step.nodeId}-${i}`} className="oa-pill" style={{ fontSize: '11px' }}>
-                {i + 1}. {step.choiceLabel}
-              </span>
-            ))}
-          </div>
-        )}
+        {/* Progress rail */}
+        <div className="oa-progress-rail" aria-hidden="true">
+          <div
+            style={{
+              width: `${Math.min(100, node?.type === 'leaf' ? 100 : (history.length / 4) * 100)}%`,
+              height: '100%',
+              background: 'var(--accent-em)',
+              transition: 'width 0.2s ease',
+            }}
+          />
+        </div>
 
         {node && node.type === 'question' && (
           <section
@@ -234,11 +235,9 @@ export default function ValuesTreePage() {
               border: '1px solid var(--card-border)',
             }}
           >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
-              <span className="oa-mono" style={{ fontSize: '0.74rem', color: 'var(--quiet)' }}>
-                {isIt ? `PASSAGGIO ${history.length + 1}` : `STEP ${history.length + 1}`}
-              </span>
-              <span className="oa-pill">{getQuestionTopic(node.id, isIt)}</span>
+            <div className="oa-kicker" style={{ justifyContent: 'space-between', width: '100%' }}>
+              <span>{isIt ? `Passaggio ${history.length + 1}` : `Step ${history.length + 1}`}</span>
+              <span>{getQuestionTopic(node.id, isIt)}</span>
             </div>
 
             <h2 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(22px, 3vw, 30px)', lineHeight: 1.25 }}>

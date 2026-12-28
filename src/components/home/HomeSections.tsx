@@ -518,14 +518,14 @@ export function HomeHowItWorksBand() {
                 className="oa-line-draw"
                 style={staggerStyle(idx, {
                   height: '1px',
-                  background: 'rgba(167, 243, 208, 0.35)',
+                  background: 'rgba(184, 207, 194, 0.28)',
                   marginBottom: '18px',
                 })}
                 aria-hidden="true"
               />
               <span
                 className="oa-mono"
-                style={{ fontSize: '12px', fontWeight: 700, color: '#A7F3D0', display: 'block', marginBottom: '10px' }}
+                style={{ fontSize: '12px', fontWeight: 700, color: '#B8CFC2', display: 'block', marginBottom: '10px' }}
               >
                 {s.n}
               </span>

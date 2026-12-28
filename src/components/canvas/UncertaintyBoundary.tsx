@@ -116,67 +116,44 @@ export function UncertaintyBoundary({
               style={{
                 padding: '13px 0',
                 borderTop: idx === 0 ? '1px solid var(--hair)' : 'none',
-                borderBottom: '1px solid var(--hair)',
+                borderBottom: idx === CORE_AXES_ORDER.length - 1 ? 'none' : '1px solid var(--hair)',
               }}
             >
               <div
                 style={{
                   display: 'flex',
                   justifyContent: 'space-between',
-                  alignItems: 'center',
-                  gap: '8px',
-                  marginBottom: '6px',
+                  alignItems: 'baseline',
+                  gap: '10px',
+                  marginBottom: '8px',
                 }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
-                  <span
-                    style={{
-                      width: '24px',
-                      height: '24px',
-                      borderRadius: '7px',
-                      background: color,
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      flexShrink: 0,
-                    }}
-                  >
-                    <AxisIcon axis={axisName} size={13} color="#FFFFFF" strokeWidth={2.2} />
-                  </span>
-                  <strong style={{ fontSize: '0.88rem', color: 'var(--ink-strong)' }}>
+                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
+                  <AxisIcon axis={axisName} size={15} color="var(--quiet)" strokeWidth={1.85} />
+                  <strong style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--ink-strong)' }}>
                     {it ? it.name : axisName}
                   </strong>
-                  <span
-                    style={{
-                      fontSize: '0.72rem',
-                      fontWeight: 600,
-                      color: color,
-                      background: `${color}15`,
-                      padding: '1px 7px',
-                      borderRadius: '999px',
-                      whiteSpace: 'nowrap',
-                      overflow: 'hidden',
-                      textOverflow: 'ellipsis',
-                    }}
-                  >
-                    {domPole}
-                  </span>
                 </div>
 
-                <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', flexShrink: 0 }}>
-                  <span className="oa-mono" style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--ink-strong)' }}>
+                <div style={{ display: 'inline-flex', alignItems: 'baseline', gap: '6px', flexShrink: 0, textAlign: 'right' }}>
+                  <span style={{ fontSize: '0.82rem', fontWeight: 500, color: 'var(--quiet)' }}>
+                    {domPole}
+                  </span>
+                  <span className="oa-mono" style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--ink-strong)' }}>
                     {domPct}%
                   </span>
-                  <span className="oa-mono" style={{ fontSize: '0.68rem', color: 'var(--quiet)' }}>
-                    P{pos >= 0 ? `+${pos.toFixed(0)}` : pos.toFixed(0)} · D{d.toFixed(0)}%
-                  </span>
+                  {(simulating || d > 25) && (
+                    <span className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--quiet)' }}>
+                      ±{Math.round(d * 0.25)}
+                    </span>
+                  )}
                 </div>
               </div>
 
               <div
                 style={{
                   position: 'relative',
-                  height: simulating ? '22px' : '9px',
+                  height: simulating ? '22px' : '6px',
                   display: 'flex',
                   alignItems: 'center',
                 }}
@@ -185,13 +162,13 @@ export function UncertaintyBoundary({
                   style={{
                     position: 'relative',
                     width: '100%',
-                    height: '9px',
+                    height: '6px',
                     borderRadius: '999px',
-                    background: 'rgba(125, 139, 130, 0.24)',
+                    background: 'var(--hair-strong)',
                     overflow: 'hidden',
                   }}
                 >
-                  {/* Doubt interval band */}
+                  {/* Subtle doubt interval band */}
                   <div
                     style={{
                       position: 'absolute',
@@ -199,7 +176,7 @@ export function UncertaintyBoundary({
                       width: `${bandWidth}%`,
                       top: 0,
                       bottom: 0,
-                      background: `${color}38`,
+                      background: `${color}28`,
                     }}
                   />
                   {/* Signed fill from center */}
@@ -214,7 +191,7 @@ export function UncertaintyBoundary({
                       borderRadius: '999px',
                     }}
                   />
-                  {/* Center neutral tick */}
+                  {/* Clean center neutral tick */}
                   <div
                     style={{
                       position: 'absolute',
@@ -222,24 +199,9 @@ export function UncertaintyBoundary({
                       top: 0,
                       bottom: 0,
                       width: '1.5px',
-                      background: 'rgba(17, 24, 39, 0.45)',
+                      background: 'var(--card-bg)',
                     }}
                   />
-                  {/* Position handle (hidden when interactive thumb is active) */}
-                  {!simulating && (
-                    <div
-                      style={{
-                        position: 'absolute',
-                        left: `calc(${posPct}% - 4.5px)`,
-                        top: '0px',
-                        width: '9px',
-                        height: '9px',
-                        borderRadius: '50%',
-                        background: '#111827',
-                        border: '1.5px solid #FFFFFF',
-                      }}
-                    />
-                  )}
                 </div>
 
                 {simulating && onChangeAxis && (
@@ -259,13 +221,12 @@ export function UncertaintyBoundary({
 
               {def && (
                 <div
-                  className="oa-mono"
                   style={{
                     display: 'flex',
                     justifyContent: 'space-between',
-                    fontSize: '0.67rem',
+                    fontSize: '0.73rem',
                     color: 'var(--quiet)',
-                    marginTop: '4px',
+                    marginTop: '6px',
                   }}
                 >
                   <span>{it ? it.negative_pole : def.negative_pole}</span>

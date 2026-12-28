@@ -30,8 +30,8 @@ export function DistinctionPanel({
 
   const posToPct = (p: number) => Math.max(2, Math.min(98, ((p + 100) / 200) * 100));
 
-  const unusualColor = AXIS_COLORS[mostUnusual.axis] ?? '#1D4B3B';
-  const typicalColor = AXIS_COLORS[mostTypical.axis] ?? '#1D4B3B';
+  const unusualColor = AXIS_COLORS[mostUnusual.axis] ?? '#234739';
+  const typicalColor = AXIS_COLORS[mostTypical.axis] ?? '#234739';
 
   const rankPct =
     mostUnusual.position >= mostUnusual.median

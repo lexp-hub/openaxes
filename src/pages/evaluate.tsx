@@ -97,51 +97,25 @@ export default function EvaluatePage() {
         <div
           className="oa-card"
           style={{
-            maxWidth: '680px',
-            margin: '1.5rem auto',
+            maxWidth: '660px',
+            margin: '2rem auto',
             textAlign: 'center',
             background: 'var(--card-bg)',
             border: '1px solid var(--card-border)',
+            padding: 'clamp(28px, 4vw, 40px)',
             display: 'flex',
             flexDirection: 'column',
-            gap: '1.1rem',
+            gap: '1.5rem',
           }}
         >
           <div>
-            <h1 className="oa-serif" style={{ margin: '0 0 8px', fontSize: 'clamp(26px, 4vw, 36px)' }}>
+            <h1 className="oa-serif" style={{ margin: '0 0 10px', fontSize: 'clamp(26px, 4vw, 36px)' }}>
               {t.startTitle}
             </h1>
-            <p className="oa-muted" style={{ margin: 0 }}>{t.startSubtitle}</p>
+            <p className="oa-muted" style={{ margin: 0, fontSize: '0.96rem' }}>{t.startSubtitle}</p>
           </div>
 
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              justifyContent: 'center',
-              gap: '10px',
-              padding: '12px 14px',
-              borderRadius: '14px',
-              background: 'var(--card-soft)',
-              fontSize: '0.82rem',
-              color: 'var(--quiet)',
-            }}
-          >
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
-              <RotateCcw size={14} color="var(--accent-em)" aria-hidden="true" />
-              {isIt ? 'Rimanda in fondo le domande difficili' : 'Send tricky cards to the back'}
-            </span>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
-              <HelpCircle size={14} color="var(--accent-em)" aria-hidden="true" />
-              {isIt ? 'Tocca i termini sottolineati per la spiegazione' : 'Tap underlined terms for plain definitions'}
-            </span>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
-              <Check size={14} color="var(--accent-em)" aria-hidden="true" />
-              {isIt ? 'Mazzo mescolato e salvato in automatico' : 'Shuffled deck & auto-saved progress'}
-            </span>
-          </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: '10px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '10px' }}>
             {(
               [
                 ['bodhi', 'Bodhi', 30, '~5 min', false],
@@ -156,24 +130,30 @@ export default function EvaluatePage() {
                 style={{
                   flexDirection: 'column',
                   gap: '4px',
-                  padding: '14px 16px',
-                  borderRadius: '14px',
+                  padding: '16px',
+                  borderRadius: '12px',
                 }}
                 onClick={() => startSession(mKey)}
               >
                 <strong style={{ fontSize: '1rem' }}>
                   {lbl} ({count})
                 </strong>
-                <span style={{ fontSize: '0.76rem', opacity: 0.85, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                <span style={{ fontSize: '0.78rem', opacity: 0.8, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                   <Clock size={12} aria-hidden="true" />
                   {time}
                 </span>
               </button>
             ))}
           </div>
+
+          <p className="oa-muted" style={{ margin: 0, fontSize: '0.82rem' }}>
+            {isIt
+              ? 'Mazzo mescolato e salvato sul dispositivo · puoi rimandare le domande difficili in fondo.'
+              : 'Shuffled deck saved on your device · send tricky questions to the back anytime.'}
+          </p>
         </div>
       ) : (
-        <div style={{ maxWidth: '780px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+        <div style={{ maxWidth: '700px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '1.1rem' }}>
           <BranchIndicator
             mode={mode}
             tier={currentNode.tier}

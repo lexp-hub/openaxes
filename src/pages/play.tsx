@@ -456,7 +456,7 @@ export default function PlayCatalogTestPage() {
         />
       </Head>
       <canvas ref={canvasRef} style={{ display: 'none' }} />
-      <div style={{ maxWidth: '800px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
+      <div style={{ maxWidth: '700px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
         {/* Header Bar */}
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
           <div>
@@ -482,36 +482,33 @@ export default function PlayCatalogTestPage() {
         </div>
 
         {/* Universal Depth Mode Selector (Bodhi / Irminsul / Yggdrasil) */}
-        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px' }}>
-          <span className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--quiet)' }}>
-            {isIt ? 'Lunghezza:' : 'Length:'}
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '10px' }}>
+          <div className="oa-segmented" role="group" aria-label={isIt ? 'Lunghezza' : 'Length'}>
+            {LENGTH_MODES.map((m) => {
+              const active = lengthMode === m;
+              const qCount = getQuestionsForLengthMode(test, m).length;
+              return (
+                <button
+                  key={m}
+                  type="button"
+                  onClick={() => handleSwitchMode(m)}
+                  className="oa-seg-btn"
+                  data-active={active}
+                >
+                  <span>{isIt ? LENGTH_META[m].it : LENGTH_META[m].en}</span>
+                  <span className="oa-mono" style={{ opacity: 0.6, fontSize: '11px' }}>({qCount})</span>
+                </button>
+              );
+            })}
+          </div>
+          <span className="oa-mono" style={{ fontSize: '0.8rem', color: 'var(--quiet)' }}>
+            {answeredCount} / {totalCount}
           </span>
-          {LENGTH_MODES.map((m) => {
-            const active = lengthMode === m;
-            const qCount = getQuestionsForLengthMode(test, m).length;
-            return (
-              <button
-                key={m}
-                type="button"
-                onClick={() => handleSwitchMode(m)}
-                className="oa-pill"
-                style={{
-                  cursor: 'pointer',
-                  background: active ? 'var(--btn-primary-bg)' : 'var(--card-bg)',
-                  color: active ? 'var(--btn-primary-fg)' : 'var(--ink-strong)',
-                  borderColor: active ? 'var(--btn-primary-bg)' : 'var(--card-border)',
-                  fontWeight: active ? 700 : 500,
-                }}
-              >
-                {LENGTH_META[m].label} · {isIt ? LENGTH_META[m].it : LENGTH_META[m].en} ({qCount})
-              </button>
-            );
-          })}
         </div>
 
-        {/* Progress Bar */}
-        <div style={{ background: 'rgba(125, 139, 130, 0.22)', height: '8px', borderRadius: '999px', overflow: 'hidden' }}>
-          <div style={{ width: `${progressPct}%`, height: '100%', background: test.accent, transition: 'width 0.2s ease' }} />
+        {/* Thin Progress Rail */}
+        <div className="oa-progress-rail">
+          <div style={{ width: `${progressPct}%`, height: '100%', background: 'var(--accent-em)', transition: 'width 0.2s ease' }} />
         </div>
 
         {!completed && currentQuestion && (
@@ -664,10 +661,7 @@ export default function PlayCatalogTestPage() {
                       display: 'inline-flex',
                       alignItems: 'center',
                       gap: '5px',
-                      background: isDark ? 'rgba(245, 158, 11, 0.16)' : '#FFFBEB',
-                      borderColor: isDark ? 'rgba(245, 158, 11, 0.45)' : '#F59E0B',
-                      color: isDark ? '#FCD34D' : '#92400E',
-                      fontWeight: 600,
+                      fontWeight: 500,
                     }}
                     onClick={handleDefer}
                   >

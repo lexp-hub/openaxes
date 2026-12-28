@@ -108,7 +108,7 @@ export function CardStackShowcase() {
         title_it: 'OpenAxes',
         desc_en: 'Six axes, branching follow-ups, revision grafts, reasoning tree, and full profile.',
         desc_it: 'Sei assi, domande ramificate, innesti di revisione, albero navigabile e profilo completo.',
-        accent: '#1D4B3B',
+        accent: '#234739',
         icon: 'compass',
         kind: 'openaxes',
         counts: { bodhi: 30, irminsul: 72, yggdrasil: 135 },

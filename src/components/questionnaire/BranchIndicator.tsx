@@ -57,179 +57,81 @@ export function BranchIndicator({
       : null;
 
   return (
-    <div className="oa-card" style={{ padding: '0.95rem 1.2rem', background: 'var(--card-bg)', border: '1px solid var(--card-border)' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', paddingBottom: '4px' }}>
+      <div
+        className="oa-progress-rail"
+        role="progressbar"
+        aria-valuenow={progressPct}
+        aria-valuemin={0}
+        aria-valuemax={100}
+      >
+        <div
+          style={{
+            width: `${progressPct}%`,
+            height: '100%',
+            background: 'var(--accent-em)',
+            borderRadius: '999px',
+            transition: 'width 0.2s ease',
+          }}
+        />
+      </div>
+
       <div
         style={{
           display: 'flex',
           flexWrap: 'wrap',
           alignItems: 'center',
           justifyContent: 'space-between',
-          gap: '0.6rem',
-          marginBottom: '0.65rem',
+          gap: '8px 16px',
+          fontSize: '0.82rem',
+          color: 'var(--quiet)',
         }}
       >
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', alignItems: 'center' }}>
-          <span className="oa-pill" style={{ color: 'var(--accent-em)', fontWeight: 700, background: 'var(--card-soft)' }}>
+        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+          <strong style={{ color: 'var(--ink-strong)', fontWeight: 600 }}>
             {config.label}
+          </strong>
+          <span className="oa-mono">
+            {visitedCount} / {config.targetNodes}
           </span>
-          <span className="oa-pill oa-hide-mobile">{stageLabel}</span>
-          {isReviewingDeferred && (
-            <span
-              className="oa-pill"
-              style={{
-                background: isDark ? 'rgba(245, 158, 11, 0.16)' : '#FEF3C7',
-                borderColor: isDark ? 'rgba(245, 158, 11, 0.45)' : '#F59E0B',
-                color: isDark ? '#FCD34D' : '#92400E',
-                fontWeight: 700,
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '4px',
-              }}
-            >
-              <RotateCcw size={11} aria-hidden="true" />
-              {isIt ? 'Ripasso rimandate' : 'Deferred'}
-            </span>
-          )}
-          {!isReviewingDeferred && deferredCount > 0 && (
-            <span
-              className="oa-pill"
-              style={{
-                background: isDark ? 'rgba(245, 158, 11, 0.16)' : '#FEF3C7',
-                borderColor: isDark ? 'rgba(245, 158, 11, 0.45)' : '#FBBF24',
-                color: isDark ? '#FCD34D' : '#92400E',
-                fontWeight: 600,
-              }}
-            >
-              {deferredCount}{' '}
-              {isIt
-                ? deferredCount === 1 ? 'rimandata' : 'rimandate'
-                : 'deferred'}
-            </span>
-          )}
-          {branchQueueLength > 0 && (
-            <span className="oa-pill oa-hide-mobile" style={{ color: 'var(--accent-secondary)' }}>
-              {branchQueueLength} {t.queued}
-            </span>
+          <span className="oa-hide-mobile" aria-hidden="true" style={{ opacity: 0.4 }}>·</span>
+          <span className="oa-hide-mobile">{stageLabel}</span>
+          {(isReviewingDeferred || deferredCount > 0) && (
+            <>
+              <span aria-hidden="true" style={{ opacity: 0.4 }}>·</span>
+              <span style={{ color: isDark ? '#FCD34D' : '#92400E', fontWeight: 500, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                <RotateCcw size={12} aria-hidden="true" />
+                {isReviewingDeferred
+                  ? isIt ? 'Ripasso rimandate' : 'Reviewing deferred'
+                  : `${deferredCount} ${isIt ? (deferredCount === 1 ? 'rimandata' : 'rimandate') : 'deferred'}`}
+              </span>
+            </>
           )}
           {recalibrationCount > 0 && (
-            <span className="oa-pill oa-hide-mobile" style={{ color: 'var(--accent-crimson)' }}>
-              {recalibrationCount} {t.grafts}
+            <span className="oa-hide-mobile" style={{ color: 'var(--accent-crimson)', fontWeight: 500 }}>
+              · {recalibrationCount} {t.grafts}
             </span>
           )}
           {milestone && (
-            <span
-              className="oa-pill oa-hide-mobile"
-              style={{ background: 'var(--brand-soft)', borderColor: 'var(--accent-em)', color: 'var(--accent-em)', fontWeight: 700 }}
-            >
-              {milestone}
+            <span className="oa-hide-mobile" style={{ color: 'var(--accent-em)', fontWeight: 500 }}>
+              · {milestone}
             </span>
           )}
         </div>
 
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '10px',
-            flexWrap: 'wrap',
-            fontSize: '0.78rem',
-            color: 'var(--quiet)',
-          }}
-        >
-          <span
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '4px',
-              color: 'var(--accent-em)',
-              fontWeight: 600,
-              fontSize: '0.72rem',
-            }}
-            title={isIt ? 'I tuoi progressi vengono salvati automaticamente sul dispositivo' : 'Your progress is auto-saved on this device'}
-          >
-            <span
-              style={{
-                width: '6px',
-                height: '6px',
-                borderRadius: '999px',
-                background: 'var(--accent-em)',
-                display: 'inline-block',
-              }}
-            />
-            {isIt ? 'Salvato' : 'Auto-saved'}
-          </span>
+        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '12px', fontSize: '0.8rem' }}>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
             <Clock size={12} aria-hidden="true" />
             {timeLabel}
           </span>
-          <span className="oa-mono" style={{ fontWeight: 700, color: 'var(--ink-strong)' }}>
-            {visitedCount} / {config.targetNodes} ({progressPct}%)
+          <span
+            className="oa-hide-mobile"
+            style={{ color: 'var(--quiet)' }}
+            title={isIt ? 'I tuoi progressi vengono salvati automaticamente sul dispositivo' : 'Your progress is auto-saved on this device'}
+          >
+            {isIt ? 'Salvato' : 'Saved'}
           </span>
         </div>
-      </div>
-
-      {/* 6-segment per-axis progress strip */}
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(6, minmax(0, 1fr))',
-          gap: '6px',
-        }}
-        role="progressbar"
-        aria-valuenow={progressPct}
-        aria-valuemin={0}
-        aria-valuemax={100}
-      >
-        {CORE_AXES_ORDER.map((axis, idx) => {
-          const perAxisTarget = Math.max(1, config.targetNodes / 6);
-          const answeredForAxis = axisCounts?.[axis] ?? 0;
-          const countPct = Math.min(100, Math.round((answeredForAxis / perAxisTarget) * 100));
-          const certaintyPct = doubt ? Math.min(100, Math.max(0, Math.round(100 - (doubt[idx] ?? 100)))) : 0;
-          const fillPct = axisCounts ? Math.max(countPct, certaintyPct * 0.25) : progressPct;
-          const color = AXIS_COLORS[axis] ?? '#234739';
-          const label = isIt ? AXIS_IT[axis].name : axis;
-          return (
-            <div
-              key={axis}
-              title={`${label}: ${answeredForAxis} ${isIt ? 'risposte' : 'answered'}${doubt ? ` · ${certaintyPct}% ${isIt ? 'chiarezza' : 'clarity'}` : ''}`}
-              style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}
-            >
-              <div
-                style={{
-                  width: '100%',
-                  height: '7px',
-                  borderRadius: '999px',
-                  background: 'rgba(125, 139, 130, 0.18)',
-                  overflow: 'hidden',
-                }}
-              >
-                <div
-                  style={{
-                    width: `${Math.min(100, fillPct)}%`,
-                    height: '100%',
-                    background: color,
-                    borderRadius: '999px',
-                    transition: 'width 0.18s ease',
-                  }}
-                />
-              </div>
-              <span
-                className="oa-hide-mobile"
-                style={{
-                  fontSize: '10px',
-                  fontWeight: 600,
-                  color: answeredForAxis > 0 ? 'var(--ink)' : 'var(--quiet)',
-                  textAlign: 'center',
-                  whiteSpace: 'nowrap',
-                  overflow: 'hidden',
-                  textOverflow: 'ellipsis',
-                }}
-              >
-                {label}
-              </span>
-            </div>
-          );
-        })}
       </div>
     </div>
   );

@@ -126,8 +126,8 @@ export function SpiderTopology({ positions, doubt }: SpiderTopologyProps) {
           {/* Uncertainty outer & inner bands */}
           <polygon
             points={buildPolygon(upperRadii)}
-            fill="rgba(52, 211, 153, 0.12)"
-            stroke="rgba(52, 211, 153, 0.45)"
+            fill={isDark ? 'rgba(142, 179, 160, 0.14)' : 'rgba(35, 71, 57, 0.08)'}
+            stroke={isDark ? 'rgba(142, 179, 160, 0.42)' : 'rgba(35, 71, 57, 0.32)'}
             strokeWidth="1"
             strokeDasharray="3 3"
           />
@@ -135,7 +135,7 @@ export function SpiderTopology({ positions, doubt }: SpiderTopologyProps) {
             points={buildPolygon(lowerRadii)}
             fill={lowerFill}
             fillOpacity="0.5"
-            stroke="rgba(52, 211, 153, 0.28)"
+            stroke={isDark ? 'rgba(142, 179, 160, 0.28)' : 'rgba(35, 71, 57, 0.22)'}
             strokeWidth="1"
             strokeDasharray="3 3"
           />

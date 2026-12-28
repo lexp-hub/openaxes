@@ -512,65 +512,41 @@ export default function AtlasPage() {
         />
       </Head>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
-        {/* Open Editorial Masthead */}
+        {/* Clean Editorial Masthead */}
         <section
           ref={heroView.ref}
           data-reveal-group={heroView.state}
           style={{
-            padding: '8px 0 22px',
-            borderBottom: '1px solid var(--hair)',
+            padding: '8px 0 8px',
             display: 'flex',
             flexDirection: 'column',
-            gap: '10px',
+            gap: '8px',
           }}
         >
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
-            <span
-              className="oa-mono"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-                fontSize: '11.5px',
-                fontWeight: 600,
-                letterSpacing: '0.03em',
-                padding: '4px 11px',
-                borderRadius: '999px',
-                background: 'var(--card-soft)',
-                color: 'var(--quiet)',
-                border: '1px solid var(--card-border)',
-              }}
-            >
-              <Compass size={12} aria-hidden="true" />
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center' }}>
+            <span className="oa-kicker">
               {ANCHORS.length} {isIt ? 'pensatori' : 'thinkers'} · {GOVERNMENTS.length} {isIt ? 'governi' : 'governments'} · {SYSTEMS.length} {isIt ? 'stati' : 'states'} · {MOVEMENTS.length} {isIt ? 'movimenti' : 'movements'}
             </span>
             {isPartialProfile && (
               <span
                 className="oa-mono"
                 style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '6px',
                   fontSize: '11.5px',
                   fontWeight: 600,
-                  padding: '4px 11px',
-                  borderRadius: '999px',
-                  background: 'var(--brand-soft)',
                   color: 'var(--accent-em)',
-                  border: '1px solid var(--accent-em)',
                 }}
               >
-                {isIt
-                  ? `Profilo parziale · ${visitedNodeIds.length} risposte`
-                  : `Partial profile · ${visitedNodeIds.length} answers`}
+                · {isIt
+                  ? `Profilo parziale (${visitedNodeIds.length} risp.)`
+                  : `Partial profile (${visitedNodeIds.length} ans.)`}
               </span>
             )}
           </div>
 
-          <h1 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(28px, 4vw, 40px)', color: 'var(--ink-strong)', lineHeight: 1.08 }}>
+          <h1 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(28px, 4vw, 42px)', color: 'var(--ink-strong)', lineHeight: 1.06 }}>
             {isIt ? 'Atlante OpenAxes' : 'Universal Atlas'}
           </h1>
-          <p className="oa-muted" style={{ margin: 0, maxWidth: '640px', fontSize: '0.96rem', lineHeight: 1.55 }}>
+          <p className="oa-muted" style={{ margin: 0, maxWidth: '620px', fontSize: '0.96rem', lineHeight: 1.5 }}>
             {hasProfile
               ? isIt
                 ? 'Ogni scheda mostra la compatibilità sul tuo profilo e apre il dettaglio completo al clic.'
@@ -581,48 +557,33 @@ export default function AtlasPage() {
           </p>
         </section>
 
-        {/* Sticky Compact Search & Filter Toolbar (dedicated tabs row above controls row) */}
-        <div className="oa-atlas-sticky">
-          {/* Row 1: Dedicated Tabs Row */}
-          <div className="oa-scroll-fade-wrap">
-            <div className="oa-atlas-tabs">
-              {tabs.map((item) => {
-                const active = tab === item.key;
-                return (
-                  <button
-                    key={item.key}
-                    type="button"
-                    onClick={() => setTab(item.key)}
-                    style={{
-                      flexShrink: 0,
-                      whiteSpace: 'nowrap',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '6px',
-                      padding: '6px 13px',
-                      borderRadius: '999px',
-                      fontSize: '12.5px',
-                      fontWeight: active ? 700 : 500,
-                      cursor: 'pointer',
-                      border: active ? '1px solid var(--btn-primary-bg)' : '1px solid var(--card-border)',
-                      background: active ? 'var(--btn-primary-bg)' : 'var(--card-bg)',
-                      color: active ? 'var(--btn-primary-fg)' : 'var(--ink-strong)',
-                    }}
-                  >
-                    {item.icon}
-                    <span>{item.label}</span>
-                    <span className="oa-mono" style={{ opacity: 0.72, fontSize: '10.5px' }}>{item.count}</span>
-                  </button>
-                );
-              })}
-            </div>
+        {/* Flush Sticky Underline Tabs + Slim Control Bar */}
+        <div className="oa-tabs-sticky" style={{ marginBottom: '12px' }}>
+          <div className="oa-tabs-bar" role="tablist" aria-label={isIt ? 'Sezioni dell’Atlante' : 'Atlas sections'}>
+            {tabs.map((item) => {
+              const active = tab === item.key;
+              return (
+                <button
+                  key={item.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  data-active={active}
+                  onClick={() => setTab(item.key)}
+                  className="oa-tab-btn"
+                >
+                  {item.icon}
+                  <span>{item.label}</span>
+                  <span className="oa-mono" style={{ opacity: 0.55, fontSize: '11.5px' }}>{item.count}</span>
+                </button>
+              );
+            })}
           </div>
 
-          {/* Row 2: Search + Sort + Grid/Web + Filters */}
           {tab !== 'values' && (
-            <div className="oa-atlas-row-top" style={{ borderTop: '1px solid var(--hair)', paddingTop: '9px' }}>
-              <div className="oa-atlas-controls" style={{ width: '100%', justifyContent: 'space-between' }}>
-                <div style={{ position: 'relative', flex: '1 1 180px', minWidth: '170px', maxWidth: '240px' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center', justifyContent: 'space-between', padding: '12px 0 8px' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center', flex: '1 1 220px' }}>
+                <div style={{ position: 'relative', flex: '1 1 180px', maxWidth: '280px' }}>
                   <Search
                     size={14}
                     aria-hidden="true"
@@ -643,16 +604,8 @@ export default function AtlasPage() {
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder={isIt ? 'Cerca…' : 'Search…'}
-                    style={{
-                      width: '100%',
-                      padding: '6px 12px 6px 32px',
-                      borderRadius: '999px',
-                      border: '1px solid var(--card-border)',
-                      background: 'var(--card-bg)',
-                      color: 'var(--ink-strong)',
-                      fontSize: '13px',
-                      outline: 'none',
-                    }}
+                    className="oa-input-flat"
+                    style={{ width: '100%', padding: '6px 12px 6px 32px', fontSize: '13px' }}
                   />
                 </div>
 
@@ -663,74 +616,34 @@ export default function AtlasPage() {
                     aria-label={isIt ? 'Ordina risultati' : 'Sort entries'}
                     value={sortMode}
                     onChange={(e) => setSortMode(e.target.value as SortMode)}
-                    style={{
-                      padding: '6px 10px',
-                      borderRadius: '999px',
-                      border: '1px solid var(--card-border)',
-                      background: 'var(--card-bg)',
-                      color: 'var(--ink-strong)',
-                      fontSize: '12.5px',
-                      fontWeight: 600,
-                      cursor: 'pointer',
-                    }}
+                    className="oa-input-flat"
+                    style={{ padding: '6px 10px', fontSize: '12.5px', fontWeight: 500, cursor: 'pointer' }}
                   >
                     <option value="default">{isIt ? 'Per categoria' : 'By category'}</option>
                     <option value="match">{isIt ? 'Più affini' : 'Best match'}</option>
                     <option value="opposite">{isIt ? 'Più lontani' : 'Opposites'}</option>
                   </select>
                 )}
+              </div>
 
-                <div
-                  role="group"
-                  aria-label={isIt ? 'Modalità visualizzazione' : 'Display mode'}
-                  style={{
-                    display: 'inline-flex',
-                    gap: '2px',
-                    padding: '2px',
-                    borderRadius: '999px',
-                    background: 'var(--card-soft)',
-                    border: '1px solid var(--card-border)',
-                    flexShrink: 0,
-                  }}
-                >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                <div className="oa-segmented" role="group" aria-label={isIt ? 'Modalità visualizzazione' : 'Display mode'}>
                   <button
                     type="button"
+                    className="oa-seg-btn"
+                    data-active={viewMode === 'list'}
                     onClick={() => setViewMode('list')}
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '4px',
-                      padding: '4px 10px',
-                      borderRadius: '999px',
-                      border: 'none',
-                      fontSize: '12px',
-                      fontWeight: 600,
-                      cursor: 'pointer',
-                      background: viewMode === 'list' ? 'var(--btn-primary-bg)' : 'transparent',
-                      color: viewMode === 'list' ? 'var(--btn-primary-fg)' : 'var(--ink-strong)',
-                    }}
                   >
-                    <LayoutGrid size={12} aria-hidden="true" />
+                    <LayoutGrid size={13} aria-hidden="true" />
                     {isIt ? 'Lista' : 'Grid'}
                   </button>
                   <button
                     type="button"
+                    className="oa-seg-btn"
+                    data-active={viewMode === 'web'}
                     onClick={() => setViewMode('web')}
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '4px',
-                      padding: '4px 10px',
-                      borderRadius: '999px',
-                      border: 'none',
-                      fontSize: '12px',
-                      fontWeight: 600,
-                      cursor: 'pointer',
-                      background: viewMode === 'web' ? 'var(--btn-primary-bg)' : 'transparent',
-                      color: viewMode === 'web' ? 'var(--btn-primary-fg)' : 'var(--ink-strong)',
-                    }}
                   >
-                    <Network size={12} aria-hidden="true" />
+                    <Network size={13} aria-hidden="true" />
                     {isIt ? 'Rete' : 'Web'}
                   </button>
                 </div>
@@ -739,26 +652,15 @@ export default function AtlasPage() {
                   type="button"
                   onClick={() => setFiltersOpen((prev) => !prev)}
                   aria-expanded={filtersOpen}
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '6px',
-                    padding: '6px 12px',
-                    borderRadius: '999px',
-                    border:
-                      filtersOpen ||
-                      (tab === 'ideologies' && spectrumFilter !== 'all') ||
-                      (tab === 'governments' && govCategory !== 'all') ||
-                      (tab === 'countries' && era !== 'all') ||
-                      (tab === 'movements' && region !== 'all')
-                        ? '1px solid var(--accent-em)'
-                        : '1px solid var(--card-border)',
-                    background: filtersOpen ? 'var(--brand-soft)' : 'var(--card-bg)',
-                    color: filtersOpen ? 'var(--accent-em)' : 'var(--ink-strong)',
-                    fontSize: '12.5px',
-                    fontWeight: 600,
-                    cursor: 'pointer',
-                  }}
+                  className="oa-ghost-btn"
+                  data-active={
+                    filtersOpen ||
+                    (tab === 'ideologies' && spectrumFilter !== 'all') ||
+                    (tab === 'governments' && govCategory !== 'all') ||
+                    (tab === 'countries' && era !== 'all') ||
+                    (tab === 'movements' && region !== 'all')
+                  }
+                  style={{ padding: '6px 10px', border: '1px solid var(--card-border)' }}
                 >
                   <SlidersHorizontal size={13} aria-hidden="true" />
                   <span>{isIt ? 'Filtri' : 'Filters'}</span>
@@ -1077,12 +979,12 @@ export default function AtlasPage() {
                     )}
                   </div>
 
-                  {/* Row 2: Full-width concise body + footer */}
+                  {/* Row 2: Concise summary */}
                   <div
                     style={{
-                      fontSize: '0.81rem',
+                      fontSize: '0.82rem',
                       color: 'var(--quiet)',
-                      lineHeight: 1.42,
+                      lineHeight: 1.44,
                       display: '-webkit-box',
                       WebkitLineClamp: 2,
                       WebkitBoxOrient: 'vertical',
@@ -1090,23 +992,6 @@ export default function AtlasPage() {
                     }}
                   >
                     {m.anchor.school_of_thought}
-                  </div>
-
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginTop: 'auto', paddingTop: '8px', borderTop: '1px solid var(--hair)' }}>
-                    <span
-                      className="oa-mono"
-                      style={{
-                        padding: '2px 7px',
-                        borderRadius: '999px',
-                        background: prev.bg,
-                        color: isDark ? prev.fgDark : prev.fg,
-                        fontSize: '0.66rem',
-                        fontWeight: 600,
-                      }}
-                    >
-                      {isIt ? prev.it : prev.en}
-                    </span>
-                    <ChevronRight size={15} color="var(--quiet)" aria-hidden="true" />
                   </div>
                 </button>
               );
@@ -1179,13 +1064,6 @@ export default function AtlasPage() {
                   >
                     {isIt ? row.g.summary_it : row.g.summary_en}
                   </div>
-
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginTop: 'auto', paddingTop: '8px', borderTop: '1px solid var(--hair)' }}>
-                    <span className="oa-mono" style={{ fontSize: '0.68rem', color: 'var(--quiet)' }}>
-                      {isIt ? 'Istituzioni e contrappesi' : 'Institutions & checks'}
-                    </span>
-                    <ChevronRight size={15} color="var(--quiet)" aria-hidden="true" />
-                  </div>
                 </button>
               );
             },
@@ -1247,13 +1125,6 @@ export default function AtlasPage() {
                     }}
                   >
                     {isIt ? row.s.system_it : row.s.system_en}
-                  </div>
-
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginTop: 'auto', paddingTop: '8px', borderTop: '1px solid var(--hair)' }}>
-                    <span className="oa-mono" style={{ fontSize: '0.68rem', color: 'var(--quiet)' }}>
-                      {isIt ? 'Allineamento e attrito' : 'Alignment & friction'}
-                    </span>
-                    <ChevronRight size={15} color="var(--quiet)" aria-hidden="true" />
                   </div>
                 </button>
               );
@@ -1327,10 +1198,6 @@ export default function AtlasPage() {
                     }}
                   >
                     {isIt ? row.m.summary_it : row.m.summary_en}
-                  </div>
-
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', marginTop: 'auto', paddingTop: '8px', borderTop: '1px solid var(--hair)' }}>
-                    <ChevronRight size={15} color="var(--quiet)" aria-hidden="true" />
                   </div>
                 </button>
               );
@@ -1537,13 +1404,32 @@ export default function AtlasPage() {
             </div>
 
             {/* Modal Body */}
-            {detailItem.kind === 'anchor' && (
+            {detailItem.kind === 'anchor' && (() => {
+              const prevKey = detailItem.data.anchor.prevalence ?? 'established';
+              const prev = PREVALENCE_LABEL[prevKey] ?? PREVALENCE_LABEL.established!;
+              return (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                <div style={{ padding: '12px 14px', borderRadius: '12px', background: 'var(--card-soft)', fontSize: '0.88rem' }}>
-                  <span className="oa-mono" style={{ display: 'block', fontSize: '0.66rem', color: 'var(--quiet)', marginBottom: '3px' }}>
-                    {isIt ? 'SCUOLA DI PENSIERO' : 'SCHOOL OF THOUGHT'}
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', padding: '12px 14px', borderRadius: '12px', background: 'var(--card-soft)', fontSize: '0.88rem' }}>
+                  <div>
+                    <span className="oa-mono" style={{ display: 'block', fontSize: '0.66rem', color: 'var(--quiet)', marginBottom: '3px' }}>
+                      {isIt ? 'SCUOLA DI PENSIERO' : 'SCHOOL OF THOUGHT'}
+                    </span>
+                    <strong style={{ color: 'var(--ink-strong)' }}>{detailItem.data.anchor.school_of_thought}</strong>
+                  </div>
+                  <span
+                    className="oa-mono"
+                    style={{
+                      padding: '3px 8px',
+                      borderRadius: '999px',
+                      background: prev.bg,
+                      color: isDark ? prev.fgDark : prev.fg,
+                      fontSize: '0.68rem',
+                      fontWeight: 600,
+                      flexShrink: 0,
+                    }}
+                  >
+                    {isIt ? prev.it : prev.en}
                   </span>
-                  <strong style={{ color: 'var(--ink-strong)' }}>{detailItem.data.anchor.school_of_thought}</strong>
                 </div>
                 <div>
                   <span className="oa-mono" style={{ display: 'block', fontSize: '0.68rem', color: 'var(--quiet)', marginBottom: '6px' }}>
@@ -1559,7 +1445,8 @@ export default function AtlasPage() {
                   </div>
                 </div>
               </div>
-            )}
+              );
+            })()}
 
             {detailItem.kind === 'gov' && (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
