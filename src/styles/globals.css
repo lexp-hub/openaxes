@@ -133,16 +133,17 @@ a:focus-visible {
   z-index: 1;
 }
 
-/* Airy frosted sticky navigation bar — clean 3-zone Swiss layout */
+/* Transparent Waybar / Dynamic-Island floating pill top bar */
 .oa-header {
   position: sticky;
   top: 0;
   z-index: 40;
   width: 100%;
-  background: rgba(236, 239, 233, 0.88);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--hair);
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: none;
+  pointer-events: none;
 }
 
 .oa-header-inner {
@@ -152,52 +153,79 @@ a:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
 }
 
 .oa-brand {
-  display: flex;
+  pointer-events: auto;
+  display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
+  height: 38px;
+  padding: 0 15px 0 12px;
+  border-radius: 999px;
   font-family: var(--sans);
   font-weight: 700;
-  font-size: 20px;
+  font-size: 16.5px;
   letter-spacing: -0.025em;
   color: #17221d;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(21, 37, 30, 0.1);
+  box-shadow: 0 4px 14px rgba(15, 25, 20, 0.08);
+  transition: background-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
   flex-shrink: 0;
+}
+
+.oa-brand:hover {
+  background: rgba(255, 255, 255, 0.92);
+  transform: translateY(-1px);
 }
 
 .oa-nav-links {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 8px;
 }
 
 .oa-header-actions {
+  pointer-events: none;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   flex-shrink: 0;
 }
 
 .oa-nav-link {
-  font-size: 14px;
-  font-weight: 500;
-  color: #464c46;
-  padding: 7px 14px;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 15px;
   border-radius: 999px;
-  transition: color 0.15s ease, background-color 0.15s ease;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-strong);
+  background: rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(21, 37, 30, 0.1);
+  box-shadow: 0 4px 14px rgba(15, 25, 20, 0.07);
+  transition: background-color 0.16s ease, color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
 }
 
 .oa-nav-link:hover {
-  color: #17221d;
-  background: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.94);
+  transform: translateY(-1px);
 }
 
 .oa-nav-link[data-active='true'] {
-  color: var(--brand);
-  background: var(--brand-soft);
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+  border-color: rgba(255, 255, 255, 0.2);
   font-weight: 600;
+  box-shadow: 0 6px 18px rgba(15, 25, 20, 0.2);
 }
 
 .oa-lang-switch {
@@ -1133,26 +1161,41 @@ html[data-theme='dark'] .oa-grain {
 }
 
 html[data-theme='dark'] .oa-header {
-  background: rgba(14, 21, 18, 0.9);
-  border-bottom-color: var(--hair);
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: none;
 }
 
 html[data-theme='dark'] .oa-brand {
+  background: rgba(20, 28, 24, 0.78);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
   color: #f2f6f3;
 }
 
+html[data-theme='dark'] .oa-brand:hover {
+  background: rgba(26, 37, 32, 0.92);
+}
+
 html[data-theme='dark'] .oa-nav-link {
-  color: #b7c7bd;
+  background: rgba(20, 28, 24, 0.78);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  color: #e2ebe5;
 }
 
 html[data-theme='dark'] .oa-nav-link:hover {
   color: #f2f6f3;
-  background: rgba(255, 255, 255, 0.07);
+  background: rgba(28, 39, 34, 0.92);
 }
 
 html[data-theme='dark'] .oa-nav-link[data-active='true'] {
-  color: #c2d6cb;
-  background: rgba(142, 179, 160, 0.14);
+  background: #8eb3a0;
+  color: #101513;
+  border-color: transparent;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.34);
 }
 
 html[data-theme='dark'] .oa-control-pill {
@@ -1189,8 +1232,16 @@ html[data-theme='dark'] .oa-theme-btn {
   color: #e8ece6;
 }
 
-html[data-theme='dark'] .oa-nav-link[data-active='true'] {
-  border-color: rgba(255, 255, 255, 0.16);
+html[data-theme='dark'] .oa-desktop-controls,
+html[data-theme='dark'] .oa-menu-btn {
+  background: rgba(20, 28, 24, 0.78);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+  color: #eef3ef;
+}
+
+html[data-theme='dark'] .oa-menu-btn:hover {
+  background: rgba(28, 39, 34, 0.92);
 }
 
 html[data-theme='dark'] .oa-card {
@@ -1622,22 +1673,26 @@ html[data-theme='dark'] .oa-atlas-sticky {
  * Collapsible ☰ Slide-Out Menu Drawer, Dropdown Menu & Disclosure Cards
  * ===================================================================== */
 .oa-menu-btn {
+  pointer-events: auto;
   width: 38px;
   height: 38px;
   border-radius: 999px;
-  border: 1px solid var(--card-border);
-  background: var(--card-bg);
+  border: 1px solid rgba(21, 37, 30, 0.1);
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  box-shadow: 0 4px 14px rgba(15, 25, 20, 0.08);
   color: var(--ink-strong);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background-color 0.14s ease, border-color 0.14s ease;
+  transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
   flex-shrink: 0;
 }
 
 .oa-menu-btn:hover {
-  background: var(--card-soft);
-  border-color: var(--card-border-hover);
+  background: rgba(255, 255, 255, 0.94);
+  transform: translateY(-1px);
 }
 
 .oa-drawer-backdrop {
@@ -1860,20 +1915,25 @@ html[data-theme='dark'] .oa-atlas-sticky {
 }
 
 .oa-desktop-nav {
+  pointer-events: none;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 8px;
 }
 
 .oa-desktop-controls {
+  pointer-events: auto;
   display: inline-flex;
   align-items: center;
   gap: 2px;
   padding: 3px;
   border-radius: 999px;
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  height: 36px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(21, 37, 30, 0.1);
+  box-shadow: 0 4px 14px rgba(15, 25, 20, 0.08);
+  height: 38px;
 }
 
 @media (max-width: 899px) {
@@ -1983,7 +2043,7 @@ html[data-theme='dark'] .oa-tabs-sticky {
 /* Transparent Dynamic-Island floating pill navigation */
 .oa-island-sticky {
   position: sticky;
-  top: 68px;
+  top: 64px;
   z-index: 28;
   background: transparent;
   pointer-events: none;
@@ -2077,7 +2137,7 @@ html[data-theme='dark'] .oa-island-sticky[data-stuck='true'] .oa-island-pill[dat
 
 @media (max-width: 820px) {
   .oa-island-sticky {
-    top: 60px;
+    top: 58px;
   }
 }
 

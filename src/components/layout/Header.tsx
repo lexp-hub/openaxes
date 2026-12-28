@@ -126,8 +126,8 @@ export function Header() {
         <div className="oa-header-inner">
           <Link href="/" className="oa-brand">
             <svg
-              width="24"
-              height="24"
+              width="20"
+              height="20"
               viewBox="0 0 32 32"
               xmlns="http://www.w3.org/2000/svg"
               aria-hidden="true"
@@ -214,7 +214,13 @@ export function Header() {
               <Link
                 href="/evaluate"
                 className="oa-btn oa-btn-primary"
-                style={{ padding: '7px 16px', fontSize: '13px' }}
+                style={{
+                  pointerEvents: 'auto',
+                  height: '38px',
+                  padding: '0 16px',
+                  fontSize: '13px',
+                  boxShadow: '0 4px 14px rgba(15, 25, 20, 0.16)',
+                }}
               >
                 {isIt ? 'Inizia →' : 'Start →'}
               </Link>
