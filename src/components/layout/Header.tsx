@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import {
@@ -70,11 +70,107 @@ export function Header() {
   const t = UI_COPY[locale].nav;
   const isIt = locale === 'it';
   const [menuOpen, setMenuOpen] = useState(false);
+  const [headerHidden, setHeaderHidden] = useState(false);
+  const headerHiddenRef = useRef(false);
+  const lastScrollYRef = useRef(0);
+  const hoverTopRef = useRef(false);
+  const revealedByHoverRef = useRef(false);
+  const focusWithinRef = useRef(false);
 
-  // Close drawer on route change or Escape key
+  const applyHidden = (hidden: boolean) => {
+    headerHiddenRef.current = hidden;
+    setHeaderHidden(hidden);
+  };
+
+  // Close drawer and reveal top bar on route change
   useEffect(() => {
     setMenuOpen(false);
+    applyHidden(false);
+    revealedByHoverRef.current = false;
+    lastScrollYRef.current = typeof window !== 'undefined' ? window.scrollY : 0;
   }, [router.asPath]);
+
+  // Keep header visible when drawer opens
+  useEffect(() => {
+    if (menuOpen) {
+      applyHidden(false);
+      revealedByHoverRef.current = false;
+    }
+  }, [menuOpen]);
+
+  // Sync hidden state to <html> so sticky section pills glide up cleanly
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    document.documentElement.dataset.headerHidden = headerHidden && !menuOpen ? 'true' : 'false';
+    return () => {
+      document.documentElement.dataset.headerHidden = 'false';
+    };
+  }, [headerHidden, menuOpen]);
+
+  // Smart auto-hide on scroll down, reveal on scroll up (desktop + mobile) or top-edge hover (desktop)
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    lastScrollYRef.current = window.scrollY;
+
+    let raf = 0;
+    const onScroll = () => {
+      if (raf) return;
+      raf = window.requestAnimationFrame(() => {
+        raf = 0;
+        const y = window.scrollY;
+        if (y < 72 || menuOpen || focusWithinRef.current) {
+          applyHidden(false);
+          revealedByHoverRef.current = false;
+          lastScrollYRef.current = y;
+          return;
+        }
+        if (hoverTopRef.current) {
+          lastScrollYRef.current = y;
+          return;
+        }
+        const delta = y - lastScrollYRef.current;
+        if (delta > 10) {
+          applyHidden(true);
+          revealedByHoverRef.current = false;
+          lastScrollYRef.current = y;
+        } else if (delta < -10) {
+          applyHidden(false);
+          revealedByHoverRef.current = false;
+          lastScrollYRef.current = y;
+        }
+      });
+    };
+
+    const canHover = window.matchMedia('(hover: hover)').matches;
+    const onMouseMove = (e: MouseEvent) => {
+      if (!canHover) return;
+      if (e.clientY <= 40) {
+        hoverTopRef.current = true;
+        if (headerHiddenRef.current) {
+          revealedByHoverRef.current = true;
+          applyHidden(false);
+        }
+      } else if (hoverTopRef.current && e.clientY > 96) {
+        hoverTopRef.current = false;
+        if (revealedByHoverRef.current && window.scrollY >= 72 && !menuOpen && !focusWithinRef.current) {
+          revealedByHoverRef.current = false;
+          applyHidden(true);
+        }
+      }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    if (canHover) {
+      window.addEventListener('mousemove', onMouseMove, { passive: true });
+    }
+    return () => {
+      if (raf) window.cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', onScroll);
+      if (canHover) {
+        window.removeEventListener('mousemove', onMouseMove);
+      }
+    };
+  }, [menuOpen]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -122,7 +218,19 @@ export function Header() {
 
   return (
     <>
-      <header className="oa-header">
+      <header
+        className="oa-header"
+        data-hidden={headerHidden && !menuOpen}
+        onFocus={() => {
+          focusWithinRef.current = true;
+          applyHidden(false);
+        }}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+            focusWithinRef.current = false;
+          }
+        }}
+      >
         <div className="oa-header-inner">
           <Link href="/" className="oa-brand">
             <svg

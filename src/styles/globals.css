@@ -144,6 +144,17 @@ a:focus-visible {
   -webkit-backdrop-filter: none;
   border-bottom: none;
   pointer-events: none;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+  will-change: transform;
+}
+
+.oa-header[data-hidden='true'] {
+  transform: translateY(-115%);
+  opacity: 0;
+}
+
+.oa-header[data-hidden='true'] * {
+  pointer-events: none !important;
 }
 
 .oa-header-inner {
@@ -1347,6 +1358,10 @@ html[data-theme='dark'] .oa-deck-peek {
   .oa-hero-stagger {
     animation: none;
   }
+  .oa-header,
+  .oa-island-sticky {
+    transition: none;
+  }
   .oa-reveal {
     transition: none;
     opacity: 1 !important;
@@ -2049,6 +2064,11 @@ html[data-theme='dark'] .oa-tabs-sticky {
   pointer-events: none;
   padding: 6px 0;
   margin-bottom: 22px;
+  transition: top 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-header-hidden='true'] .oa-island-sticky {
+  top: 10px;
 }
 
 .oa-island-row {
@@ -2138,6 +2158,9 @@ html[data-theme='dark'] .oa-island-sticky[data-stuck='true'] .oa-island-pill[dat
 @media (max-width: 820px) {
   .oa-island-sticky {
     top: 58px;
+  }
+  html[data-header-hidden='true'] .oa-island-sticky {
+    top: 8px;
   }
 }
 
