@@ -97,15 +97,15 @@ export function SubAxisBadge({
       style={{
         width: `${size}px`,
         height: `${size}px`,
-        borderRadius: `${Math.max(6, Math.round(size * 0.3))}px`,
-        background: color,
+        borderRadius: '10px',
+        background: `${color}18`,
         display: 'inline-flex',
         alignItems: 'center',
         justifyContent: 'center',
         flexShrink: 0,
       }}
     >
-      <SubAxisIcon id={id} size={iconSize} color="#FFFFFF" strokeWidth={2.15} />
+      <SubAxisIcon id={id} size={iconSize} color={color} strokeWidth={2.05} />
     </span>
   );
 }
@@ -185,15 +185,15 @@ export function SpectrumBadge({
       style={{
         width: `${size}px`,
         height: `${size}px`,
-        borderRadius: `${Math.max(6, Math.round(size * 0.3))}px`,
-        background: color,
+        borderRadius: '10px',
+        background: `${color}18`,
         display: 'inline-flex',
         alignItems: 'center',
         justifyContent: 'center',
         flexShrink: 0,
       }}
     >
-      <SpectrumIcon id={id} size={iconSize} color="#FFFFFF" strokeWidth={2.15} />
+      <SpectrumIcon id={id} size={iconSize} color={color} strokeWidth={2.05} />
     </span>
   );
 }
@@ -249,15 +249,15 @@ export function PolicyBadge({
       style={{
         width: `${size}px`,
         height: `${size}px`,
-        borderRadius: `${Math.max(6, Math.round(size * 0.3))}px`,
-        background: color,
+        borderRadius: '10px',
+        background: `${color}18`,
         display: 'inline-flex',
         alignItems: 'center',
         justifyContent: 'center',
         flexShrink: 0,
       }}
     >
-      <PolicyIcon id={id} size={iconSize} color="#FFFFFF" strokeWidth={2.15} />
+      <PolicyIcon id={id} size={iconSize} color={color} strokeWidth={2.05} />
     </span>
   );
 }
@@ -280,14 +280,14 @@ export interface GovCategoryMeta {
 }
 
 export const GOV_CATEGORIES: GovCategoryMeta[] = [
-  { id: 'participatory', label_en: 'Participatory & Direct', label_it: 'Partecipativa e Diretta', color: '#16A34A' },
-  { id: 'constitutional', label_en: 'Constitutional & Parliamentary', label_it: 'Costituzionale e Parlamentare', color: '#2563EB' },
-  { id: 'federal', label_en: 'Federal & Consociational', label_it: 'Federale e Consociativa', color: '#0D9488' },
-  { id: 'monarchic_trad', label_en: 'Monarchic & Traditional', label_it: 'Monarchica e Tradizionale', color: '#B45309' },
-  { id: 'authoritarian', label_en: 'Authoritarian & Sovereignist', label_it: 'Autoritaria e Sovranista', color: '#B91C1C' },
-  { id: 'technocratic', label_en: 'Technocratic & Planned', label_it: 'Tecnocratica e Pianificata', color: '#7C3AED' },
-  { id: 'libertarian', label_en: 'Libertarian & Polycentric', label_it: 'Libertaria e Policentrica', color: '#CA8A04' },
-  { id: 'communitarian_eco', label_en: 'Communitarian & Ecological', label_it: 'Comunitaria ed Ecologica', color: '#15803D' },
+  { id: 'participatory', label_en: 'Participatory & Direct', label_it: 'Partecipativa e Diretta', color: '#46784B' },
+  { id: 'constitutional', label_en: 'Constitutional & Parliamentary', label_it: 'Costituzionale e Parlamentare', color: '#3B6B8C' },
+  { id: 'federal', label_en: 'Federal & Consociational', label_it: 'Federale e Consociativa', color: '#2D6F5B' },
+  { id: 'monarchic_trad', label_en: 'Monarchic & Traditional', label_it: 'Monarchica e Tradizionale', color: '#8C5A3C' },
+  { id: 'authoritarian', label_en: 'Authoritarian & Sovereignist', label_it: 'Autoritaria e Sovranista', color: '#B35243' },
+  { id: 'technocratic', label_en: 'Technocratic & Planned', label_it: 'Tecnocratica e Pianificata', color: '#6B548A' },
+  { id: 'libertarian', label_en: 'Libertarian & Polycentric', label_it: 'Libertaria e Policentrica', color: '#A67632' },
+  { id: 'communitarian_eco', label_en: 'Communitarian & Ecological', label_it: 'Comunitaria ed Ecologica', color: '#5B6D7A' },
 ];
 
 export const GOV_CATEGORY_MAP: Record<GovCategoryId, GovCategoryMeta> = GOV_CATEGORIES.reduce(
@@ -419,15 +419,15 @@ export function GovernmentCategoryBadge({
       style={{
         width: `${size}px`,
         height: `${size}px`,
-        borderRadius: `${Math.max(7, Math.round(size * 0.28))}px`,
-        background: meta.color,
+        borderRadius: '10px',
+        background: `${meta.color}18`,
         display: 'inline-flex',
         alignItems: 'center',
         justifyContent: 'center',
         flexShrink: 0,
       }}
     >
-      <GovernmentCategoryIcon category={category} size={iconSize} color="#FFFFFF" strokeWidth={2.15} />
+      <GovernmentCategoryIcon category={category} size={iconSize} color={meta.color} strokeWidth={2.05} />
     </span>
   );
 }

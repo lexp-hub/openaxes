@@ -249,8 +249,8 @@ export function TreeTopology({
     };
   }, [fullscreen]);
 
-  // Theme-aware canvas & node palette (zero white-on-white in dark mode)
-  const canvasBg = isDark ? '#101915' : '#EEF2EC';
+  // Theme-aware canvas & node palette (harmonized cleanly with --card-bg)
+  const canvasBg = isDark ? '#171F1C' : '#FFFFFF';
   const gutterStroke = isDark ? 'rgba(205, 224, 212, 0.14)' : '#CBD4C7';
   const nodeFillNormal = isDark ? '#1A2B23' : '#FFFFFF';
   const nodeFillGraft = isDark ? '#3B1E15' : '#FCEAE3';
@@ -733,7 +733,7 @@ export function TreeTopology({
           {laidOut.t3Nodes.map((n) => {
             const active = selectedId === n.r.node_id;
             const isGraft = graftByNode.has(n.r.node_id);
-            const accent = isGraft ? '#D97757' : AXIS_COLORS[n.r.category] ?? '#16A34A';
+            const accent = isGraft ? '#B35243' : AXIS_COLORS[n.r.category] ?? '#46784B';
             const fill = isGraft ? nodeFillGraft : nodeFillNormal;
             const stroke = active ? activeStroke : accent;
 

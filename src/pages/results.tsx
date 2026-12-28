@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import {
   ArrowRight,
-  CheckCircle2,
   ChevronDown,
   Compass,
   Download,
@@ -15,7 +14,6 @@ import {
   LayoutGrid,
   Landmark,
   RotateCcw,
-  Scale,
   Shield,
   SlidersHorizontal,
   Sparkles,
@@ -43,6 +41,7 @@ import { ScrollReveal, useInView } from '@/components/ui/ScrollReveal';
 import theoreticalAnchors from '@/data/anchors/theoretical_anchors.json';
 import systemsData from '@/data/countries/systems.json';
 import governmentsData from '@/data/governments/forms_of_government.json';
+import decisionTreeData from '@/data/values/decision_tree.json';
 import { MODE_CONFIGS } from '@/engine/dag/traversal';
 import { CORE_AXES_ORDER, type RecalibrationEvent, type ResponseRecord, type TestMode, type TheoreticalAnchor } from '@/engine/dag/types';
 import { computeAggregateMeanDoubt } from '@/engine/math/doubt';
@@ -58,6 +57,7 @@ import {
   SystemVectorRef,
   classifyAnchorFamily,
   computeIdentityEmblems,
+  matchOpenValuesLeaf,
   rankFormsOfGovernment,
 } from '@/engine/math/projectionsExtended';
 import { vectorToRecord } from '@/engine/math/vector';
@@ -71,13 +71,6 @@ import { buildFullMarkdownReport } from '@/engine/exportReport';
 import { useOpenAxesStore } from '@/engine/state/store';
 import { AXIS_IT, RECAL_IT, UI_COPY } from '@/i18n/translations';
 import { useLocaleStore } from '@/i18n/useLocale';
-
-const RECOMMENDED_ARCHIVE_TESTS = [
-  { id: 'openvalues_tree', href: '/values', accent: '#0F766E', title_en: 'OpenValues', title_it: 'OpenValues', desc_en: 'Fast branching value tree', desc_it: 'Albero decisionale rapido sui valori' },
-  { id: 'econ_architecture', href: '/play?id=econ_architecture', accent: '#DC2626', title_en: 'Economic Architecture', title_it: 'Architettura Economica', desc_en: 'Property, credit, labor & trade', desc_it: 'Proprietà, credito, lavoro e commercio' },
-  { id: 'moral_ethics', href: '/play?id=moral_ethics', accent: '#7C3AED', title_en: 'Moral Foundations & Ethics', title_it: 'Etica e Fondamenti Morali', desc_en: 'Duty, outcomes & virtue', desc_it: 'Dovere, conseguenze e virtù' },
-  { id: 'democracy_design', href: '/play?id=democracy_design', accent: '#2563EB', title_en: 'Democracy & Constitutional Design', title_it: 'Democrazia e Costituzione', desc_en: 'Referenda, sortition & federalism', desc_it: 'Referendum, sorteggio e federalismo' },
-];
 
 const ANCHORS = theoreticalAnchors as TheoreticalAnchor[];
 const SYSTEMS = systemsData as SystemVectorRef[];
@@ -120,7 +113,7 @@ export default function ResultsPage() {
   const [zipBusy, setZipBusy] = useState(false);
   const [activeTab, setActiveTab] = useState<'overview' | 'tree' | 'profile' | 'posters'>('overview');
   const [profileTab, setProfileTab] = useState<
-    'emblems_values' | 'conflicts_policy' | 'government_cabinet' | 'distinction'
+    'emblems_values' | 'government_cabinet' | 'distinction'
   >('emblems_values');
   const [podiumMode, setPodiumMode] = useState<'auto' | 'dual' | string>('auto');
   const [exportOptions, setExportOptions] = useState<ExportOptions>(DEFAULT_EXPORT_OPTIONS);
@@ -316,6 +309,12 @@ export default function ResultsPage() {
     .map((s) => ({ system: s, fitPct: computeVectorMatchPct(positions, doubt, s.vector).fitPct }))
     .sort((a, b) => b.fitPct - a.fitPct)[0];
   const emblems = computeIdentityEmblems(positions);
+  const openValuesMatch = matchOpenValuesLeaf(
+    positions,
+    doubt,
+    decisionTreeData.nodes as unknown as Record<string, { type: string; [k: string]: unknown }>
+  );
+  const conflictAnswerCount = Object.keys(conflictOverrides).length;
 
   const handleExportJson = () => {
     const payload = {
@@ -830,7 +829,7 @@ export default function ResultsPage() {
           <div
             style={{
               padding: '13px 15px',
-              borderRadius: '14px',
+              borderRadius: '10px',
               background: 'var(--card-soft)',
               border: '1px solid var(--card-border)',
               display: 'flex',
@@ -979,9 +978,9 @@ export default function ResultsPage() {
           <SpectraRoseChart positions={positions} doubt={doubt} />
         </div>
 
-        <div className="oa-section-band" style={{ paddingBottom: 0 }}>
-          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'baseline', gap: '12px', marginBottom: '22px' }}>
-            <h2 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 28px)' }}>
+        <div className="oa-card" style={{ display: 'flex', flexDirection: 'column', gap: '22px' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'baseline', gap: '12px' }}>
+            <h2 className="oa-serif" style={{ margin: 0, fontSize: '22px', color: 'var(--ink-strong)' }}>
               {locale === 'it' ? 'Emblemi identitari' : 'Identity emblems'}
             </h2>
             <button
@@ -998,6 +997,59 @@ export default function ResultsPage() {
               <IdentityEmblemBadge key={em.id} emblem={em} locale={locale} />
             ))}
           </div>
+
+          {openValuesMatch && (
+            <div
+              style={{
+                borderTop: '1px solid var(--hair)',
+                paddingTop: '18px',
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '12px',
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0, flex: '1 1 260px' }}>
+                <span
+                  aria-hidden="true"
+                  style={{
+                    width: '36px',
+                    height: '36px',
+                    borderRadius: '10px',
+                    background: 'var(--brand-soft)',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    flexShrink: 0,
+                  }}
+                >
+                  <Compass size={18} color="var(--accent-em)" strokeWidth={2.05} />
+                </span>
+                <div style={{ minWidth: 0 }}>
+                  <div style={{ fontSize: '0.7rem', fontWeight: 600, color: 'var(--quiet)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                    {locale === 'it' ? 'Esito OpenValues derivato' : 'Derived OpenValues Archetype'}
+                  </div>
+                  <div style={{ fontSize: '0.96rem', fontWeight: 600, color: 'var(--ink-strong)' }}>
+                    {locale === 'it' ? openValuesMatch.leaf.title_it : openValuesMatch.leaf.title_en}{' '}
+                    <span className="oa-mono" style={{ fontSize: '0.82rem', color: 'var(--accent-em)', fontWeight: 700 }}>
+                      {openValuesMatch.fitPct}%
+                    </span>
+                  </div>
+                  <div style={{ fontSize: '0.82rem', color: 'var(--quiet)' }}>
+                    {locale === 'it' ? openValuesMatch.leaf.tagline_it : openValuesMatch.leaf.tagline_en}
+                  </div>
+                </div>
+              </div>
+              <Link
+                href="/values"
+                className="oa-btn oa-btn-secondary"
+                style={{ padding: '7px 14px', fontSize: '0.8rem', whiteSpace: 'nowrap' }}
+              >
+                {locale === 'it' ? 'Apri OpenValues →' : 'Open OpenValues →'}
+              </Link>
+            </div>
+          )}
         </div>
       </section>
 
@@ -1141,10 +1193,6 @@ export default function ResultsPage() {
                   ? locale === 'it'
                     ? 'I tuoi 30 valori chiave con logo dedicato e i 12 sotto-assi per area.'
                     : 'Your 30 core values with custom badges and 12 domain sub-axes.'
-                  : profileTab === 'conflicts_policy'
-                  ? locale === 'it'
-                    ? 'Prendi posizione su 18 dilemmi personali, moderni e storici e su 8 temi di policy.'
-                    : 'Review or override 18 personal, modern, and historical dilemmas plus 8 policy issues.'
                   : profileTab === 'government_cabinet'
                   ? locale === 'it'
                     ? 'La forma di governo più affine, il tuo gabinetto ideale e le posizioni più distanti.'
@@ -1159,7 +1207,6 @@ export default function ResultsPage() {
               {(
                 [
                   ['emblems_values', locale === 'it' ? '30 Valori e Sotto-assi' : '30 Values & Sub-Axes', LayoutGrid],
-                  ['conflicts_policy', locale === 'it' ? '18 Conflitti e Policy' : '18 Conflicts & Policy', Scale],
                   ['government_cabinet', locale === 'it' ? 'Governo e Gabinetto' : 'Government & Cabinet', Landmark],
                   ['distinction', locale === 'it' ? 'Distinzione' : 'Distinction', Sparkles],
                 ] as const
@@ -1200,6 +1247,54 @@ export default function ResultsPage() {
             />
           )}
         </div>
+
+        {/* Hidden-by-default Conflicts & Policy Disclosure */}
+        <details className="oa-disclosure">
+          <summary className="oa-disclosure-summary">
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '3px', minWidth: 0 }}>
+              <span style={{ fontSize: '0.98rem', fontWeight: 600, color: 'var(--ink-strong)', display: 'inline-flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                {locale === 'it' ? 'Conflitti e Posizioni di Policy' : 'Conflicts & Policy Stances'}
+                {conflictAnswerCount > 0 && (
+                  <span
+                    className="oa-mono"
+                    style={{
+                      fontSize: '0.7rem',
+                      fontWeight: 600,
+                      padding: '2px 8px',
+                      borderRadius: '999px',
+                      background: 'var(--brand-soft)',
+                      color: 'var(--accent-em)',
+                    }}
+                  >
+                    {conflictAnswerCount} {locale === 'it' ? 'risposte' : 'answered'}
+                  </span>
+                )}
+              </span>
+              <span style={{ fontSize: '0.84rem', color: 'var(--quiet)' }}>
+                {locale === 'it'
+                  ? '18 dilemmi storici, moderni e personali · 8 temi di policy (facoltativi)'
+                  : '18 historical, modern & personal dilemmas · 8 policy issues (optional)'}
+              </span>
+            </div>
+            <ChevronDown size={18} className="oa-disclosure-chevron" aria-hidden="true" />
+          </summary>
+          <div className="oa-disclosure-body">
+            <div style={{ display: 'flex', justifyContent: 'flex-end', paddingTop: '8px' }}>
+              <Link href="/evaluate?step=conflicts" className="oa-btn oa-btn-secondary" style={{ padding: '7px 14px', fontSize: '0.8rem' }}>
+                {locale === 'it' ? 'Rispondi ai 6 dilemmi guidati →' : 'Answer 6 conflict dilemmas →'}
+              </Link>
+            </div>
+            <FullDossierPanel
+              section="conflicts_policy"
+              positions={positions}
+              doubt={doubt}
+              responses={responses}
+              rankedAnchors={effectiveRankedAnchors}
+              conflictOverrides={conflictOverrides}
+              onSetConflictOverride={setConflictOverride}
+            />
+          </div>
+        </details>
       </section>
 
       {/* ZONE 4: Posters & Compare — Export Studio, Reading List, Affinities, More Tests */}
@@ -1239,68 +1334,6 @@ export default function ResultsPage() {
             doubt={doubt}
             rankedAnchors={effectiveRankedAnchors}
           />
-        </div>
-
-        <div id="more-tests" className="oa-section-band" style={{ paddingBottom: 0 }}>
-          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '12px', marginBottom: '20px' }}>
-            <div>
-              <h2 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 26px)', color: 'var(--ink-strong)' }}>
-                {locale === 'it' ? 'Arricchisci i tuoi poster con altri test' : 'Add more tests to your exports'}
-              </h2>
-              <p className="oa-muted" style={{ margin: '4px 0 0', fontSize: '14px' }}>
-                {locale === 'it'
-                  ? 'Ogni test completato viene incluso automaticamente in poster, ZIP e PDF.'
-                  : 'Completed tests are automatically added to your posters, ZIP, and PDF.'}
-              </p>
-            </div>
-            <Link href="/tests" className="oa-btn oa-btn-secondary" style={{ padding: '7px 15px', fontSize: '12.5px' }}>
-              {locale === 'it' ? 'Apri Archivio →' : 'Open Archive →'}
-            </Link>
-          </div>
-
-          <div className="oa-grid-4" style={{ gap: '14px' }}>
-            {RECOMMENDED_ARCHIVE_TESTS.map((rec) => {
-              const done = archiveResults.find((a) => a.testId === rec.id);
-              return (
-                <Link
-                  key={rec.id}
-                  href={rec.href}
-                  className="oa-card-hover"
-                  style={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'space-between',
-                    gap: '12px',
-                    padding: '18px',
-                    borderRadius: '12px',
-                    background: done ? 'var(--brand-soft)' : 'var(--card-soft)',
-                    border: done ? '1px solid var(--accent-em)' : 'none',
-                  }}
-                >
-                  <div>
-                    <strong style={{ display: 'block', fontSize: '14.5px', color: 'var(--ink-strong)', lineHeight: 1.25, marginBottom: '4px' }}>
-                      {locale === 'it' ? rec.title_it : rec.title_en}
-                    </strong>
-                    <div style={{ fontSize: '12.5px', color: 'var(--quiet)', lineHeight: 1.45 }}>
-                      {done
-                        ? locale === 'it'
-                          ? `Esito: ${done.topArchetype.title_it} (${Math.round(done.topArchetype.fitPct)}%)`
-                          : `Result: ${done.topArchetype.title_en} (${Math.round(done.topArchetype.fitPct)}%)`
-                        : locale === 'it'
-                        ? rec.desc_it
-                        : rec.desc_en}
-                    </div>
-                  </div>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '12px', fontWeight: 600, color: 'var(--accent-em)' }}>
-                    {done && <CheckCircle2 size={13} aria-hidden="true" />}
-                    {done
-                      ? locale === 'it' ? 'Incluso nei poster' : 'Included in exports'
-                      : locale === 'it' ? 'Fai il test →' : 'Take test →'}
-                  </span>
-                </Link>
-              );
-            })}
-          </div>
         </div>
       </section>
 

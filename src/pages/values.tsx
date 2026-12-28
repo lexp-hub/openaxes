@@ -28,6 +28,7 @@ import {
   FormOfGovernment,
   computeCoreValues,
   computeIdentityEmblems,
+  matchOpenValuesLeaf,
 } from '@/engine/math/projectionsExtended';
 import { useOpenAxesStore } from '@/engine/state/store';
 import { useLocaleStore } from '@/i18n/useLocale';
@@ -122,11 +123,27 @@ export default function ValuesTreePage() {
   const isIt = locale === 'it';
   const loadProfileFromVector = useOpenAxesStore((s) => s.loadProfileFromVector);
   const startSession = useOpenAxesStore((s) => s.startSession);
+  const hydrateCheckpoint = useOpenAxesStore((s) => s.hydrateCheckpoint);
+  const storePositions = useOpenAxesStore((s) => s.positions);
+  const storeDoubt = useOpenAxesStore((s) => s.doubt);
+  const storeResponses = useOpenAxesStore((s) => s.responses);
 
   const [currentId, setCurrentId] = useState<string>(TREE.root_id);
   const [history, setHistory] = useState<{ nodeId: string; choiceLabel: string }[]>([]);
 
+  useEffect(() => {
+    hydrateCheckpoint();
+  }, [hydrateCheckpoint]);
+
   const node = TREE.nodes[currentId];
+  const autoOpenValuesMatch =
+    storeResponses.length > 0
+      ? matchOpenValuesLeaf(
+          storePositions,
+          storeDoubt,
+          TREE.nodes as unknown as Record<string, { type: string; [k: string]: unknown }>
+        )
+      : null;
 
   useEffect(() => {
     if (!node || node.type !== 'leaf') return;
@@ -251,6 +268,61 @@ export default function ValuesTreePage() {
             }}
           />
         </div>
+
+        {/* Auto-derived match from an existing OpenAxes profile */}
+        {node && node.type === 'question' && autoOpenValuesMatch && (
+          <div
+            className="oa-card"
+            style={{
+              padding: '16px 20px',
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '12px',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0, flex: '1 1 260px' }}>
+              <span
+                aria-hidden="true"
+                style={{
+                  width: '36px',
+                  height: '36px',
+                  borderRadius: '10px',
+                  background: 'var(--brand-soft)',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flexShrink: 0,
+                }}
+              >
+                <Compass size={18} color="var(--accent-em)" strokeWidth={2.05} />
+              </span>
+              <div style={{ minWidth: 0 }}>
+                <div style={{ fontSize: '0.72rem', fontWeight: 600, color: 'var(--accent-em)', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
+                  {isIt ? 'Già derivato dal tuo profilo OpenAxes' : 'Already mapped from your OpenAxes profile'}
+                </div>
+                <div style={{ fontSize: '0.96rem', fontWeight: 600, color: 'var(--ink-strong)' }}>
+                  {isIt ? autoOpenValuesMatch.leaf.title_it : autoOpenValuesMatch.leaf.title_en}{' '}
+                  <span className="oa-mono" style={{ fontSize: '0.82rem', color: 'var(--accent-em)', fontWeight: 700 }}>
+                    {autoOpenValuesMatch.fitPct}%
+                  </span>
+                </div>
+                <div style={{ fontSize: '0.82rem', color: 'var(--quiet)' }}>
+                  {isIt ? autoOpenValuesMatch.leaf.tagline_it : autoOpenValuesMatch.leaf.tagline_en}
+                </div>
+              </div>
+            </div>
+            <button
+              type="button"
+              className="oa-btn oa-btn-primary"
+              style={{ padding: '8px 15px', fontSize: '0.82rem', whiteSpace: 'nowrap' }}
+              onClick={() => setCurrentId(autoOpenValuesMatch.leaf.id)}
+            >
+              {isIt ? 'Vedi risultato →' : 'View derived result →'}
+            </button>
+          </div>
+        )}
 
         {node && node.type === 'question' && (
           <section

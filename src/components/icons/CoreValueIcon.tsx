@@ -111,15 +111,15 @@ export function CoreValueBadge({
       style={{
         width: `${size}px`,
         height: `${size}px`,
-        borderRadius: '999px',
-        background: meta.color,
+        borderRadius: '10px',
+        background: `${meta.color}18`,
         display: 'inline-flex',
         alignItems: 'center',
         justifyContent: 'center',
         flexShrink: 0,
       }}
     >
-      <Icon size={iSize} color="#FFFFFF" strokeWidth={2.05} />
+      <Icon size={iSize} color={meta.color} strokeWidth={2.05} />
     </span>
   );
 }

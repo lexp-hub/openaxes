@@ -1479,3 +1479,49 @@ export function computeReadingList(
   }
   return out;
 }
+
+export interface OpenValuesLeafNode {
+  id: string;
+  type: 'leaf';
+  title_en: string;
+  title_it: string;
+  tagline_en: string;
+  tagline_it: string;
+  summary_en: string;
+  summary_it: string;
+  anchor_id: string;
+  government_id: string;
+  positions: number[];
+  doubt: number[];
+}
+
+export interface OpenValuesLeafMatch {
+  leaf: OpenValuesLeafNode;
+  fitPct: number;
+}
+
+/**
+ * Matches a 6-axis OpenAxes position vector directly to the closest OpenValues
+ * decision-tree outcome using `computeVectorMatchPct` so both tools stay aligned.
+ */
+export function matchOpenValuesLeaf(
+  positions: Float64Array,
+  doubt: Float64Array,
+  nodes: Record<string, { type: string; [k: string]: unknown }>
+): OpenValuesLeafMatch | null {
+  let best: OpenValuesLeafMatch | null = null;
+  for (const raw of Object.values(nodes)) {
+    if (raw.type !== 'leaf') continue;
+    const leaf = raw as unknown as OpenValuesLeafNode;
+    if (!Array.isArray(leaf.positions) || leaf.positions.length < 6) continue;
+    const targetVector: Partial<Record<AxisName, number>> = {};
+    CORE_AXES_ORDER.forEach((axis, idx) => {
+      targetVector[axis] = leaf.positions[idx] ?? 0;
+    });
+    const fitPct = Math.round(computeVectorMatchPct(positions, doubt, targetVector).fitPct);
+    if (!best || fitPct > best.fitPct) {
+      best = { leaf, fitPct };
+    }
+  }
+  return best;
+}

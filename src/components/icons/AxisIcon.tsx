@@ -7,12 +7,12 @@ import { Coins, Landmark, Scale, Sprout, Users, Zap } from 'lucide-react';
 import type { AxisName } from '@/engine/dag/types';
 
 export const AXIS_COLORS: Record<AxisName, string> = {
-  Sovereignty: '#2563EB',
-  Economy: '#DC2626',
-  Culture: '#059669',
-  Progress: '#7C3AED',
-  Ecology: '#16A34A',
-  Justice: '#D97706',
+  Sovereignty: '#3B6B8C',
+  Economy: '#B35243',
+  Culture: '#2D6F5B',
+  Progress: '#6B548A',
+  Ecology: '#46784B',
+  Justice: '#A67632',
 };
 
 /**
@@ -57,7 +57,7 @@ export function AxisIcon({
   color?: string;
   strokeWidth?: number;
 }) {
-  const c = color ?? AXIS_COLORS[axis] ?? '#234739';
+  const c = color ?? AXIS_COLORS[axis] ?? '#2D6F5B';
   switch (axis) {
     case 'Sovereignty':
       return <Landmark size={size} color={c} strokeWidth={strokeWidth} aria-hidden="true" />;
@@ -72,6 +72,38 @@ export function AxisIcon({
     case 'Justice':
       return <Scale size={size} color={c} strokeWidth={strokeWidth} aria-hidden="true" />;
   }
+}
+
+export function AxisBadge({
+  axis,
+  size = 30,
+  iconSize,
+  color,
+}: {
+  axis: AxisName;
+  size?: number;
+  iconSize?: number;
+  color?: string;
+}) {
+  const c = color ?? AXIS_COLORS[axis] ?? '#2D6F5B';
+  const iSize = iconSize ?? Math.round(size * 0.5);
+  return (
+    <span
+      aria-hidden="true"
+      style={{
+        width: `${size}px`,
+        height: `${size}px`,
+        borderRadius: '10px',
+        background: `${c}18`,
+        display: 'inline-flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        flexShrink: 0,
+      }}
+    >
+      <AxisIcon axis={axis} size={iSize} color={c} strokeWidth={2.05} />
+    </span>
+  );
 }
 
 /**

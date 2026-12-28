@@ -1,5 +1,5 @@
 import { RotateCcw, SlidersHorizontal } from 'lucide-react';
-import { AxisIcon } from '@/components/icons/AxisIcon';
+import { AxisBadge } from '@/components/icons/AxisIcon';
 import coreAxes from '@/data/axes/core_axes.json';
 import { AxisDefinition, AxisName, CORE_AXES_ORDER } from '@/engine/dag/types';
 import { useThemeStore } from '@/engine/state/useTheme';
@@ -155,22 +155,8 @@ export function UncertaintyBoundary({
                   marginBottom: '8px',
                 }}
               >
-                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
-                  <span
-                    aria-hidden="true"
-                    style={{
-                      width: '24px',
-                      height: '24px',
-                      borderRadius: '999px',
-                      background: `${color}18`,
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      flexShrink: 0,
-                    }}
-                  >
-                    <AxisIcon axis={axisName} size={13} color={color} strokeWidth={2.05} />
-                  </span>
+                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '9px', minWidth: 0 }}>
+                  <AxisBadge axis={axisName} size={30} iconSize={15} color={color} />
                   <strong style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--ink-strong)' }}>
                     {it ? it.name : axisName}
                   </strong>
