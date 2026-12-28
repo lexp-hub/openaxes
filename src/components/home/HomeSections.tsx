@@ -2,78 +2,26 @@ import { useState } from 'react';
 import Link from 'next/link';
 import {
   BookOpen,
+  ChevronDown,
   Compass,
   GitBranch,
   Globe,
   Landmark,
   Share2,
 } from 'lucide-react';
-import { IdentityEmblemBadge, MiniFlag } from '@/components/canvas/IdentityEmblemBadge';
-import { AXIS_COLORS, AxisIcon } from '@/components/icons/AxisIcon';
-import {
-  GovCategoryId,
-  GovernmentCategoryBadge,
-  SpectrumBadge,
-  SpectrumIcon,
-} from '@/components/icons/SubAxisIcon';
+import { CoreValueBadge } from '@/components/icons/CoreValueIcon';
+import { SpectrumBadge } from '@/components/icons/SubAxisIcon';
 import { staggerStyle, useInView } from '@/components/ui/ScrollReveal';
-import precomputedShowcase from '@/data/home/precomputed_showcase.json';
-import type { AxisName } from '@/engine/dag/types';
+import coreValuesData from '@/data/values/core_values.json';
 import type {
-  IdeologyEmblem,
+  CoreValueDef,
   SpectrumFamilyId,
 } from '@/engine/math/projectionsExtended';
 import { useThemeStore } from '@/engine/state/useTheme';
-import { AXIS_IT, UI_COPY } from '@/i18n/translations';
+import { UI_COPY } from '@/i18n/translations';
 import { useLocaleStore } from '@/i18n/useLocale';
 
-const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
-
-interface PrecomputedShowcaseItem {
-  id: string;
-  label_en: string;
-  label_it: string;
-  positions: number[];
-  anchor: {
-    anchor_id: string;
-    label: string;
-    thinker_name: string;
-    school_of_thought: string;
-    confidenceScore: number;
-  };
-  familyId: SpectrumFamilyId;
-  familyMeta: {
-    id: SpectrumFamilyId;
-    color: string;
-    title_en: string;
-    title_it: string;
-  };
-  gov: {
-    name_en: string;
-    name_it: string;
-    fitPct: number;
-    catId: GovCategoryId;
-    label_en: string;
-    label_it: string;
-  };
-  state: {
-    id: string;
-    flag_colors?: string[];
-    name_en: string;
-    name_it: string;
-    fitPct: number;
-  };
-  topAxes: {
-    axId: string;
-    name: AxisName;
-    positive_pole: string;
-    negative_pole: string;
-    val: number;
-    abs: number;
-    pct: number;
-  }[];
-  emblems: IdeologyEmblem[];
-}
+const CORE_VALUES = coreValuesData as CoreValueDef[];
 
 const UNIQUE_FEATURES = [
   {
@@ -189,292 +137,226 @@ export function HomePortraitSection() {
   );
 }
 
-const SHOWCASE_PROFILES = precomputedShowcase.showcase as PrecomputedShowcaseItem[];
+const OVERVIEW_STATS = [
+  { num: '6', label_en: 'Core axes', label_it: 'Assi principali' },
+  { num: '30', label_en: 'Core values', label_it: 'Valori fondamentali' },
+  { num: '48', label_en: 'Governments', label_it: 'Forme di governo' },
+  { num: '130', label_en: 'Thinkers', label_it: 'Pensatori' },
+];
 
-export function HomeResultShowcase() {
+export function HomeCoreValuesSection() {
   const locale = useLocaleStore((s) => s.locale);
   const isIt = locale === 'it';
-  const [activeIdx, setActiveIdx] = useState(0);
+  const [showAll, setShowAll] = useState(false);
   const { ref, state } = useInView<HTMLElement>();
-  const prof = SHOWCASE_PROFILES[activeIdx]!;
+  const visibleValues = showAll ? CORE_VALUES : CORE_VALUES.slice(0, 12);
+  const remaining = Math.max(0, CORE_VALUES.length - 12);
 
   return (
     <section
       ref={ref}
       data-reveal-group={state}
+      id="values"
       className="oa-home-sec"
-      style={{ padding: '56px 0 64px', borderTop: '1px solid var(--hair)' }}
+      style={{ padding: '56px 0 64px', borderTop: '1px solid var(--hair)', scrollMarginTop: '96px' }}
     >
-      {/* Header + 3-Profile Switcher */}
       <div
         style={{
           display: 'flex',
           flexWrap: 'wrap',
           justifyContent: 'space-between',
           alignItems: 'flex-end',
-          gap: '14px 28px',
-          marginBottom: '26px',
+          gap: '12px 28px',
+          marginBottom: '22px',
         }}
       >
-        <h2
-          className="oa-serif"
-          style={{ margin: 0, fontSize: 'clamp(26px, 3.2vw, 34px)', lineHeight: 1.08 }}
-        >
-          {isIt ? 'Cosa contiene il tuo profilo.' : 'What your profile looks like.'}
-        </h2>
-
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '7px' }}>
-          {SHOWCASE_PROFILES.map((item, idx) => {
-            const active = idx === activeIdx;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setActiveIdx(idx)}
-                aria-pressed={active}
-                style={{
-                  padding: '6px 13px',
-                  borderRadius: '999px',
-                  fontSize: '12.5px',
-                  fontWeight: active ? 700 : 500,
-                  cursor: 'pointer',
-                  border: active ? '1px solid var(--btn-primary-bg)' : '1px solid var(--card-border)',
-                  background: active ? 'var(--btn-primary-bg)' : 'var(--card-bg)',
-                  color: active ? 'var(--btn-primary-fg)' : 'var(--quiet)',
-                  transition: 'background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease',
-                }}
-              >
-                {isIt ? item.label_it : item.label_en}
-              </button>
-            );
-          })}
+        <div style={{ maxWidth: '640px' }}>
+          <h2
+            className="oa-serif"
+            style={{ margin: '0 0 8px', fontSize: 'clamp(26px, 3.2vw, 34px)', lineHeight: 1.08 }}
+          >
+            {isIt ? '30 valori fondamentali mappati.' : '30 core values mapped.'}
+          </h2>
+          <p className="oa-muted" style={{ margin: 0, fontSize: '15px', lineHeight: 1.54 }}>
+            {isIt
+              ? 'Ogni valutazione misura 30 tensioni politiche concrete — da proprietà e governance a ecologia, giustizia e libertà civili — oltre destra e sinistra.'
+              : 'Every evaluation scores 30 concrete political tensions — from property and governance to ecology, justice, and civic liberty — beyond left and right.'}
+          </p>
         </div>
+
+        <Link
+          href="/results?demo=1"
+          style={{
+            fontSize: '14px',
+            fontWeight: 700,
+            color: 'var(--accent-em)',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '4px',
+            whiteSpace: 'nowrap',
+          }}
+        >
+          {isIt ? 'Vedi dossier di esempio →' : 'See sample dossier →'}
+        </Link>
       </div>
 
-      {/* Balanced 2-Column Editorial Spread (matching 12Axes clarity) */}
-      <div className="oa-grid-2" style={{ gap: '18px', alignItems: 'stretch' }}>
-        {/* Left Card: Ideology + 3 Axis Bars */}
-        <article
-          className="oa-card oa-stagger-item"
-          style={staggerStyle(0, {
-            padding: '24px',
-            borderRadius: '18px',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '20px',
-          })}
-        >
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '14px' }}>
-            <div style={{ minWidth: 0, flex: 1 }}>
-              <span
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                  padding: '3px 9px',
-                  borderRadius: '999px',
-                  background: 'var(--card-soft)',
-                  border: '1px solid var(--card-border)',
-                  fontSize: '11.5px',
-                  fontWeight: 600,
-                  color: 'var(--ink-strong)',
-                  marginBottom: '8px',
-                }}
-              >
-                <SpectrumIcon id={prof.familyId} size={12} color={prof.familyMeta.color} />
-                {isIt ? prof.familyMeta.title_it : prof.familyMeta.title_en}
-              </span>
-              <h3 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(22px, 2.5vw, 27px)', lineHeight: 1.12, color: 'var(--ink-strong)' }}>
-                {prof.anchor.label}
-              </h3>
-              <div style={{ fontSize: '13px', color: 'var(--quiet)', marginTop: '4px' }}>
-                {prof.anchor.school_of_thought}
-              </div>
-            </div>
-
-            <div
-              style={{
-                width: '54px',
-                height: '54px',
-                borderRadius: '999px',
-                border: '1.5px solid var(--hair-strong)',
-                background: 'var(--card-soft)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                flexShrink: 0,
-              }}
-            >
-              <span className="oa-mono" style={{ fontSize: '16px', fontWeight: 700, color: 'var(--ink-strong)', lineHeight: 1 }}>
-                {Math.round(prof.anchor.confidenceScore)}%
-              </span>
-            </div>
-          </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', paddingTop: '16px', borderTop: '1px solid var(--hair)' }}>
-            {prof.topAxes.map((item, bIdx) => {
-              const axisIt = isIt ? AXIS_IT[item.name] : null;
-              const pole = item.val >= 0
-                ? (axisIt ? axisIt.positive_pole : item.positive_pole)
-                : (axisIt ? axisIt.negative_pole : item.negative_pole);
-              const axColor = AXIS_COLORS[item.name];
-              return (
-                <div key={item.axId} style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontSize: '13.5px', fontWeight: 600, color: 'var(--ink-strong)' }}>
-                      <AxisIcon axis={item.name} size={15} color={axColor} strokeWidth={2.1} />
-                      <span>{axisIt ? axisIt.name : item.name}</span>
-                      <span style={{ fontSize: '12px', fontWeight: 400, color: 'var(--quiet)' }}>· {pole}</span>
-                    </span>
-                    <span className="oa-mono" style={{ fontSize: '13px', fontWeight: 700, color: 'var(--ink-strong)' }}>
-                      {item.pct}%
-                    </span>
-                  </div>
-                  <div style={{ height: '6px', borderRadius: '999px', background: 'var(--hair-strong)', overflow: 'hidden' }}>
-                    <div
-                      className="oa-antenna-seg"
-                      style={staggerStyle(bIdx, {
-                        width: `${item.pct}%`,
-                        height: '100%',
-                        borderRadius: '999px',
-                        background: axColor,
-                      })}
-                    />
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </article>
-
-        {/* Right Column: Two calm stacked cards (State & Government, Closest Thinker) */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', minWidth: 0 }}>
-          <article
-            className="oa-card oa-stagger-item"
-            style={staggerStyle(1, {
-              padding: '22px',
-              borderRadius: '18px',
+      {/* Calm Database & Framework Overview Strip */}
+      <div
+        className="oa-grid-4 oa-mobile-2col"
+        style={{ gap: '12px', marginBottom: '18px' }}
+      >
+        {OVERVIEW_STATS.map((st, idx) => (
+          <div
+            key={st.label_en}
+            className="oa-stagger-item"
+            style={staggerStyle(idx, {
+              padding: '14px 16px',
+              borderRadius: '10px',
+              background: 'var(--card-soft)',
+              border: '1px solid var(--card-border)',
               display: 'flex',
               flexDirection: 'column',
-              gap: '16px',
-              flex: 1,
+              gap: '2px',
             })}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}>
-              <MiniFlag
-                id={prof.state.id}
-                colors={prof.state.flag_colors}
-                width={46}
-                height={30}
-              />
-              <div style={{ minWidth: 0, flex: 1 }}>
-                <div style={{ fontSize: '11px', fontWeight: 600, color: 'var(--quiet)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                  {isIt ? 'Stato più affine' : 'Closest state'}
-                </div>
-                <strong style={{ display: 'block', fontSize: '15.5px', fontWeight: 700, color: 'var(--ink-strong)', lineHeight: 1.25 }}>
-                  {isIt ? prof.state.name_it : prof.state.name_en}
-                </strong>
-              </div>
-              <span className="oa-mono" style={{ fontSize: '14px', fontWeight: 700, color: 'var(--ink-strong)' }}>
-                {Math.round(prof.state.fitPct)}%
-              </span>
-            </div>
-
-            <div style={{ borderTop: '1px solid var(--hair)', paddingTop: '16px', display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}>
-              <GovernmentCategoryBadge category={prof.gov.catId} size={38} iconSize={18} />
-              <div style={{ minWidth: 0, flex: 1 }}>
-                <div style={{ fontSize: '11px', fontWeight: 600, color: 'var(--quiet)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                  {isIt ? prof.gov.label_it : prof.gov.label_en}
-                </div>
-                <strong style={{ display: 'block', fontSize: '15.5px', fontWeight: 700, color: 'var(--ink-strong)', lineHeight: 1.25 }}>
-                  {isIt ? prof.gov.name_it : prof.gov.name_en}
-                </strong>
-              </div>
-              <span className="oa-mono" style={{ fontSize: '14px', fontWeight: 700, color: 'var(--ink-strong)' }}>
-                {Math.round(prof.gov.fitPct)}%
-              </span>
-            </div>
-          </article>
-
-          <article
-            className="oa-card oa-stagger-item"
-            style={staggerStyle(2, {
-              padding: '22px',
-              borderRadius: '18px',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '14px',
-            })}
-          >
-            <img
-              src={`${BASE_PATH}/portraits/${prof.anchor.anchor_id}.jpg`}
-              alt={prof.anchor.thinker_name}
-              width={54}
-              height={54}
-              style={{
-                width: '54px',
-                height: '54px',
-                borderRadius: '13px',
-                objectFit: 'cover',
-                objectPosition: 'top center',
-                border: '1px solid var(--card-border)',
-                flexShrink: 0,
-              }}
-            />
-            <div style={{ minWidth: 0, flex: 1 }}>
-              <div style={{ fontSize: '11px', fontWeight: 600, color: 'var(--quiet)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                {isIt ? 'Pensatore più affine' : 'Closest thinker'}
-              </div>
-              <strong style={{ display: 'block', fontSize: '16px', fontWeight: 700, color: 'var(--ink-strong)', lineHeight: 1.25 }}>
-                {prof.anchor.thinker_name}
-              </strong>
-              <span style={{ fontSize: '12.5px', color: 'var(--quiet)' }}>
-                {prof.anchor.school_of_thought}
-              </span>
-            </div>
-            <span className="oa-mono" style={{ fontSize: '15px', fontWeight: 700, color: 'var(--ink-strong)' }}>
-              {Math.round(prof.anchor.confidenceScore)}%
+            <span className="oa-mono" style={{ fontSize: '22px', fontWeight: 800, color: 'var(--ink-strong)', lineHeight: 1.15 }}>
+              {st.num}
             </span>
-          </article>
-        </div>
+            <span style={{ fontSize: '12.5px', color: 'var(--quiet)', fontWeight: 500 }}>
+              {isIt ? st.label_it : st.label_en}
+            </span>
+          </div>
+        ))}
       </div>
 
-      {/* Compact Identity Emblems Strip */}
+      {/* Single Unified Card Containing the 30 Core Values */}
       <div
         className="oa-card"
         style={{
-          marginTop: '16px',
-          padding: '18px 22px',
-          borderRadius: '18px',
           display: 'flex',
           flexDirection: 'column',
-          gap: '12px',
+          gap: '18px',
         }}
       >
-        <span className="oa-mono" style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '0.05em', color: 'var(--quiet)', textTransform: 'uppercase' }}>
-          {isIt ? '8 Emblemi di Identità' : '8 Identity Emblems'}
-        </span>
         <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(104px, 1fr))',
-            gap: '14px 10px',
-            alignItems: 'start',
-          }}
+          className="oa-grid-3 oa-mobile-2col"
+          style={{ gap: '10px' }}
         >
-          {prof.emblems.map((em, eIdx) => (
-            <div key={em.id} className="oa-icon-pop" style={staggerStyle(eIdx)}>
-              <IdentityEmblemBadge emblem={em} locale={locale} size={54} />
+          {visibleValues.map((cv) => (
+            <div
+              key={cv.id}
+              style={{
+                background: 'var(--card-soft)',
+                padding: '12px 13px',
+                borderRadius: '10px',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '11px',
+                minWidth: 0,
+              }}
+            >
+              <CoreValueBadge id={cv.id} size={32} />
+              <div style={{ minWidth: 0, flex: 1 }}>
+                <div
+                  style={{
+                    fontSize: '0.88rem',
+                    fontWeight: 600,
+                    lineHeight: 1.24,
+                    color: 'var(--ink-strong)',
+                  }}
+                >
+                  {isIt ? cv.name_it : cv.name_en}
+                </div>
+                <div
+                  style={{
+                    fontSize: '0.74rem',
+                    color: 'var(--quiet)',
+                    lineHeight: 1.32,
+                    marginTop: '2px',
+                  }}
+                >
+                  {isIt
+                    ? `${cv.neg_label_it} ↔ ${cv.pos_label_it}`
+                    : `${cv.neg_label_en} ↔ ${cv.pos_label_en}`}
+                </div>
+              </div>
             </div>
           ))}
         </div>
-      </div>
 
-      {/* Right-aligned CTA */}
-      <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '18px' }}>
-        <Link href="/results?demo=1" className="oa-btn oa-btn-primary">
-          {isIt ? 'Apri il dossier interattivo →' : 'Open full interactive sample →'}
-        </Link>
+        <div style={{ display: 'flex', justifyContent: 'center', paddingTop: '2px' }}>
+          <button
+            type="button"
+            className="oa-btn oa-btn-secondary"
+            onClick={() => setShowAll((prev) => !prev)}
+            aria-expanded={showAll}
+            style={{ fontSize: '13px', padding: '8px 18px' }}
+          >
+            {showAll
+              ? isIt
+                ? 'Mostra meno'
+                : 'Show fewer'
+              : isIt
+              ? `Mostra tutti i ${CORE_VALUES.length} valori (altri ${remaining})`
+              : `Show all ${CORE_VALUES.length} values (${remaining} more)`}
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function HomeFaqSection() {
+  const locale = useLocaleStore((s) => s.locale);
+  const isIt = locale === 'it';
+  const faq = UI_COPY[locale].faqSection;
+  const { ref, state } = useInView<HTMLElement>();
+
+  return (
+    <section
+      ref={ref}
+      data-reveal-group={state}
+      id="faq"
+      className="oa-home-sec"
+      style={{ padding: '56px 0 64px', borderTop: '1px solid var(--hair)', scrollMarginTop: '96px' }}
+    >
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
+          gap: '28px 40px',
+          alignItems: 'start',
+        }}
+      >
+        <div style={{ maxWidth: '380px' }}>
+          <h2
+            className="oa-serif"
+            style={{ margin: '0 0 10px', fontSize: 'clamp(26px, 3.2vw, 34px)', lineHeight: 1.08 }}
+          >
+            {isIt ? 'Domande frequenti.' : 'Frequently asked questions.'}
+          </h2>
+          <p className="oa-muted" style={{ margin: 0, fontSize: '15px', lineHeight: 1.56 }}>
+            {faq.subtitle}
+          </p>
+        </div>
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', minWidth: 0 }}>
+          {faq.items.map((item) => (
+            <details key={item.q} className="oa-disclosure">
+              <summary className="oa-disclosure-summary">
+                <span style={{ fontSize: '0.96rem', fontWeight: 600, color: 'var(--ink-strong)', lineHeight: 1.35 }}>
+                  {item.q}
+                </span>
+                <ChevronDown size={17} className="oa-disclosure-chevron" aria-hidden="true" />
+              </summary>
+              <div className="oa-disclosure-body">
+                <p className="oa-muted" style={{ margin: '10px 0 0', fontSize: '0.92rem', lineHeight: 1.58 }}>
+                  {item.a}
+                </p>
+              </div>
+            </details>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -777,7 +659,7 @@ export function HomeAccuracySection() {
         className="oa-card"
         style={{
           padding: '18px 20px',
-          borderRadius: '20px',
+          borderRadius: 'var(--r-card)',
           border: '1px solid var(--card-border)',
           display: 'flex',
           flexDirection: 'column',

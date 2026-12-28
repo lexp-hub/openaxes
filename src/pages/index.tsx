@@ -6,11 +6,12 @@ import { ArrowRight } from 'lucide-react';
 import { CardStackShowcase } from '@/components/home/CardStackShowcase';
 import {
   HomeAccuracySection,
+  HomeCoreValuesSection,
+  HomeFaqSection,
   HomeHowItWorksBand,
   HomePortraitSection,
-  HomeResultShowcase,
 } from '@/components/home/HomeSections';
-import { AXIS_COLORS, AxisIcon } from '@/components/icons/AxisIcon';
+import { AXIS_COLORS, AxisBadge } from '@/components/icons/AxisIcon';
 import { Shell } from '@/components/layout/Shell';
 import { ScrollReveal, staggerStyle, useInView } from '@/components/ui/ScrollReveal';
 import coreAxes from '@/data/axes/core_axes.json';
@@ -197,8 +198,8 @@ export default function HomePage() {
       {/* Band 2 — What Makes OpenAxes Different (borderless, calm monochrome icons) */}
       <HomePortraitSection />
 
-      {/* Band 3 — Two-Column Editorial Result Showcase */}
-      <HomeResultShowcase />
+      {/* Band 3 — 30 Core Values & Framework Overview (real pre-test content) */}
+      <HomeCoreValuesSection />
 
       {/* Dark Rhythm Band — How It Works (3 steps) */}
       <HomeHowItWorksBand />
@@ -262,7 +263,7 @@ export default function HomePage() {
                 className="oa-card oa-card-hover oa-stagger-item"
                 style={staggerStyle(idx + 1, {
                   padding: '22px',
-                  borderRadius: '18px',
+                  borderRadius: 'var(--r-card)',
                   display: 'flex',
                   flexDirection: 'column',
                   gap: '14px',
@@ -272,19 +273,9 @@ export default function HomePage() {
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}>
                   <span
                     className="oa-icon-pop"
-                    style={staggerStyle(idx + 1, {
-                      width: '38px',
-                      height: '38px',
-                      borderRadius: '10px',
-                      background: 'var(--card-soft)',
-                      border: '1px solid var(--card-border)',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      flexShrink: 0,
-                    })}
+                    style={staggerStyle(idx + 1, { display: 'inline-flex', flexShrink: 0 })}
                   >
-                    <AxisIcon axis={axis.name} size={19} color={AXIS_COLORS[axis.name]} strokeWidth={2} />
+                    <AxisBadge axis={axis.name} size={36} iconSize={18} />
                   </span>
                   <span className="oa-mono" style={{ fontSize: '12px', fontWeight: 600, color: 'var(--quiet)' }}>
                     {String(idx + 1).padStart(2, '0')}
@@ -325,14 +316,17 @@ export default function HomePage() {
       {/* Band 5 — Verified Accuracy Chart */}
       <HomeAccuracySection />
 
-      {/* Band 6 — Interactive Archive Card-Stack Showcase */}
+      {/* Band 7 — Interactive Archive Card-Stack Showcase */}
       <ScrollReveal>
         <section className="oa-home-sec" style={{ padding: '56px 0 64px', borderTop: '1px solid var(--hair)' }}>
           <CardStackShowcase />
         </section>
       </ScrollReveal>
 
-      {/* Band 7 — Single Dedicated Depth Selector Band (flush against dark footer) */}
+      {/* Band 8 — Frequently Asked Questions */}
+      <HomeFaqSection />
+
+      {/* Band 9 — Single Dedicated Depth Selector Band (flush against dark footer) */}
       <section id="depth" ref={depthView.ref} data-reveal-group={depthView.state} className="oa-band-full-dark" style={{ scrollMarginTop: '96px' }}>
         <div className="oa-band-full-inner">
           <h2 className="oa-serif" style={{ fontSize: 'clamp(26px, 3.4vw, 38px)', margin: '0 0 10px', color: '#FFFFFF' }}>
@@ -368,7 +362,7 @@ export default function HomePage() {
                     justifyContent: 'space-between',
                     gap: '22px',
                     padding: '22px',
-                    borderRadius: '18px',
+                    borderRadius: 'var(--r-card)',
                     background: isRec ? '#FFFFFF' : 'rgba(255, 255, 255, 0.06)',
                     color: isRec ? '#17221D' : 'inherit',
                     border: isRec ? '1px solid #FFFFFF' : '1px solid rgba(255, 255, 255, 0.12)',
