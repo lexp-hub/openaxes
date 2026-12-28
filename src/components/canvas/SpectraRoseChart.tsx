@@ -114,12 +114,12 @@ export function SpectraRoseChart({ positions, doubt }: SpectraRoseChartProps) {
     <article
       ref={ref}
       data-reveal-group={state}
+      className="oa-card"
       style={{
-        paddingTop: '28px',
-        borderTop: '1px solid var(--hair)',
         display: 'flex',
         flexDirection: 'column',
         gap: '22px',
+        padding: 'clamp(20px, 2.8vw, 28px)',
       }}
     >
       <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}>

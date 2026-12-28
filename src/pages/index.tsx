@@ -1,11 +1,12 @@
 import { useEffect } from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { ArrowRight } from 'lucide-react';
-import { HeroPreviewCard, type PrecomputedHeroPreview } from '@/components/home/HeroPreviewCard';
 import { CardStackShowcase } from '@/components/home/CardStackShowcase';
 import {
   HomeAccuracySection,
+  HomeHowItWorksBand,
   HomePortraitSection,
   HomeResultShowcase,
 } from '@/components/home/HomeSections';
@@ -13,16 +14,32 @@ import { AXIS_COLORS, AxisIcon } from '@/components/icons/AxisIcon';
 import { Shell } from '@/components/layout/Shell';
 import { ScrollReveal, staggerStyle, useInView } from '@/components/ui/ScrollReveal';
 import coreAxes from '@/data/axes/core_axes.json';
-import precomputedShowcase from '@/data/home/precomputed_showcase.json';
 import { MODE_CONFIGS } from '@/engine/dag/traversal';
 import type { AxisDefinition, TestMode } from '@/engine/dag/types';
 import { useOpenAxesStore } from '@/engine/state/store';
 import { AXIS_IT, MODE_IT, UI_COPY } from '@/i18n/translations';
 import { useLocaleStore } from '@/i18n/useLocale';
 
+const HeroPosterDeck = dynamic(
+  () => import('@/components/home/HeroPosterDeck').then((m) => m.HeroPosterDeck),
+  {
+    ssr: false,
+    loading: () => (
+      <div
+        style={{
+          background: 'var(--card-soft)',
+          border: '1px solid var(--card-border)',
+          borderRadius: '22px',
+          minHeight: '460px',
+        }}
+        aria-hidden="true"
+      />
+    ),
+  }
+);
+
 const AXES = coreAxes as AxisDefinition[];
 const MODES: TestMode[] = ['bodhi', 'irminsul', 'yggdrasil'];
-const HERO_PREVIEW_DATA = precomputedShowcase.hero as PrecomputedHeroPreview;
 
 const FORMAT_META: Record<
   TestMode,
@@ -173,15 +190,18 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Right Showcase Stage — dedicated high-contrast preview card */}
-        <HeroPreviewCard data={HERO_PREVIEW_DATA} />
+        {/* Right Showcase Stage — real swipable Compact ↔ Full posters */}
+        <HeroPosterDeck />
       </section>
 
-      {/* Band 2 — What Makes OpenAxes Different (6 Real Advantages, Borderless 3×2) */}
+      {/* Band 2 — What Makes OpenAxes Different (borderless, calm monochrome icons) */}
       <HomePortraitSection />
 
-      {/* Band 3 — Two-Tier Editorial Result Showcase (only interactive 3-profile switcher) */}
+      {/* Band 3 — Two-Column Editorial Result Showcase */}
       <HomeResultShowcase />
+
+      {/* Dark Rhythm Band — How It Works (3 steps) */}
+      <HomeHowItWorksBand />
 
       {/* Band 4 — The 6 Core Axes / Main Values (Large Icons & Clean Poles) */}
       <section
@@ -212,12 +232,12 @@ export default function HomePage() {
           </Link>
         </div>
 
-        {/* Bold 6-segment telescoping colored bar */}
+        {/* Slim 6-segment color bar */}
         <div
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(6, minmax(0, 1fr))',
-            height: '8px',
+            height: '4px',
             borderRadius: '999px',
             overflow: 'hidden',
             marginBottom: '22px',
@@ -253,19 +273,20 @@ export default function HomePage() {
                   <span
                     className="oa-icon-pop"
                     style={staggerStyle(idx + 1, {
-                      width: '44px',
-                      height: '44px',
-                      borderRadius: '12px',
-                      background: AXIS_COLORS[axis.name],
+                      width: '38px',
+                      height: '38px',
+                      borderRadius: '10px',
+                      background: 'var(--card-soft)',
+                      border: '1px solid var(--card-border)',
                       display: 'inline-flex',
                       alignItems: 'center',
                       justifyContent: 'center',
                       flexShrink: 0,
                     })}
                   >
-                    <AxisIcon axis={axis.name} size={22} color="#FFFFFF" strokeWidth={2.05} />
+                    <AxisIcon axis={axis.name} size={19} color={AXIS_COLORS[axis.name]} strokeWidth={2} />
                   </span>
-                  <span className="oa-mono" style={{ fontSize: '12px', fontWeight: 700, color: 'var(--quiet)' }}>
+                  <span className="oa-mono" style={{ fontSize: '12px', fontWeight: 600, color: 'var(--quiet)' }}>
                     {String(idx + 1).padStart(2, '0')}
                   </span>
                 </div>

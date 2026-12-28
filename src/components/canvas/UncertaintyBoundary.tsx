@@ -38,10 +38,12 @@ export function UncertaintyBoundary({
 
   return (
     <div
+      className="oa-card"
       style={{
         display: 'flex',
         flexDirection: 'column',
         gap: '14px',
+        padding: 'clamp(20px, 2.4vw, 26px)',
       }}
     >
       <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>

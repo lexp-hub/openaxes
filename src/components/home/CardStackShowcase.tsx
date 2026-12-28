@@ -61,8 +61,8 @@ const TAG_MAP: Record<string, { en: string; it: string }> = {
   moral_ethics: { en: 'Ethics & Culture', it: 'Etica e Cultura' },
 };
 
-function DeckIcon({ icon }: { icon: string }) {
-  const props = { size: 22, color: '#FFFFFF', strokeWidth: 2.1, 'aria-hidden': true as const };
+function DeckIcon({ icon, color }: { icon: string; color: string }) {
+  const props = { size: 20, color, strokeWidth: 2, 'aria-hidden': true as const };
   switch (icon) {
     case 'coins':
       return <Coins {...props} />;
@@ -320,17 +320,18 @@ export function CardStackShowcase() {
                     <div style={{ display: 'flex', alignItems: 'center', gap: '14px', minWidth: 0 }}>
                       <span
                         style={{
-                          width: '44px',
-                          height: '44px',
-                          borderRadius: '12px',
-                          background: card.accent,
+                          width: '40px',
+                          height: '40px',
+                          borderRadius: '11px',
+                          background: 'var(--card-soft)',
+                          border: '1px solid var(--card-border)',
                           display: 'inline-flex',
                           alignItems: 'center',
                           justifyContent: 'center',
                           flexShrink: 0,
                         }}
                       >
-                        <DeckIcon icon={card.icon} />
+                        <DeckIcon icon={card.icon} color={card.accent} />
                       </span>
                       <div style={{ minWidth: 0 }}>
                         <span

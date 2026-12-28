@@ -141,43 +141,43 @@ export function HomePortraitSection() {
         </h2>
       </div>
 
-      <div className="oa-grid-3" style={{ gap: '16px' }}>
+      <div className="oa-portrait-grid">
         {UNIQUE_FEATURES.map((feat, idx) => {
           const Icon = feat.Icon;
           return (
             <div
               key={feat.title_en}
-              className="oa-card oa-card-hover oa-stagger-item"
+              className="oa-stagger-item"
               style={staggerStyle(idx, {
-                padding: '22px',
-                borderRadius: '18px',
                 display: 'flex',
                 alignItems: 'flex-start',
-                gap: '14px',
+                gap: '12px',
                 minWidth: 0,
               })}
             >
               <span
                 className="oa-icon-pop"
                 style={staggerStyle(idx, {
-                  width: '44px',
-                  height: '44px',
-                  borderRadius: '12px',
+                  width: '32px',
+                  height: '32px',
+                  borderRadius: '9px',
                   background: 'var(--card-soft)',
-                  color: 'var(--accent-em)',
+                  border: '1px solid var(--card-border)',
+                  color: 'var(--ink-strong)',
                   display: 'inline-flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                   flexShrink: 0,
+                  marginTop: '1px',
                 })}
               >
-                <Icon size={22} strokeWidth={2} aria-hidden="true" />
+                <Icon size={16} strokeWidth={1.9} aria-hidden="true" />
               </span>
               <div style={{ minWidth: 0 }}>
-                <h3 style={{ margin: '0 0 4px', fontSize: '18px', fontWeight: 700, color: 'var(--ink-strong)', lineHeight: 1.2 }}>
+                <h3 style={{ margin: '0 0 3px', fontSize: '16px', fontWeight: 700, color: 'var(--ink-strong)', lineHeight: 1.25 }}>
                   {isIt ? feat.title_it : feat.title_en}
                 </h3>
-                <p className="oa-muted" style={{ margin: 0, fontSize: '13.5px', lineHeight: 1.45 }}>
+                <p className="oa-muted" style={{ margin: 0, fontSize: '13.5px', lineHeight: 1.48 }}>
                   {isIt ? feat.desc_it : feat.desc_en}
                 </p>
               </div>
@@ -251,215 +251,224 @@ export function HomeResultShowcase() {
         </div>
       </div>
 
-      {/* Unified Full-Border Preview Card */}
-      <article
-        className="oa-card oa-stagger-item"
-        style={staggerStyle(0, {
-          padding: '24px',
-          borderRadius: '20px',
-          border: '1px solid var(--card-border)',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '22px',
-        })}
-      >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '16px', flexWrap: 'wrap' }}>
-          <div style={{ minWidth: 0, flex: '1 1 240px' }}>
-            <span
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-                padding: '4px 10px',
-                borderRadius: '999px',
-                background: 'var(--card-soft)',
-                border: '1px solid var(--card-border)',
-                fontSize: '12px',
-                fontWeight: 700,
-                color: 'var(--ink-strong)',
-                marginBottom: '8px',
-              }}
-            >
-              <SpectrumIcon id={prof.familyId} size={13} color={prof.familyMeta.color} />
-              {isIt ? prof.familyMeta.title_it : prof.familyMeta.title_en}
-            </span>
-            <h3 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(24px, 2.8vw, 30px)', lineHeight: 1.1, color: 'var(--ink-strong)' }}>
-              {prof.anchor.label}
-            </h3>
-            <div style={{ fontSize: '13.5px', color: 'var(--quiet)', marginTop: '4px' }}>
-              {prof.anchor.school_of_thought}
-            </div>
-          </div>
-
-          <div
-            style={{
-              width: '60px',
-              height: '60px',
-              borderRadius: '999px',
-              border: '2px solid var(--hair-strong)',
-              background: 'var(--card-soft)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              flexShrink: 0,
-            }}
-          >
-            <span className="oa-mono" style={{ fontSize: '18px', fontWeight: 800, color: 'var(--ink-strong)', lineHeight: 1 }}>
-              {Math.round(prof.anchor.confidenceScore)}%
-            </span>
-          </div>
-        </div>
-
-        {/* 3 Axis Bars */}
-        <div
-          className="oa-grid-3"
-          style={{
-            gap: '18px',
-            paddingTop: '18px',
-            borderTop: '1px solid var(--hair)',
-          }}
-        >
-          {prof.topAxes.map((item, bIdx) => {
-            const axisIt = isIt ? AXIS_IT[item.name] : null;
-            const pole = item.val >= 0
-              ? (axisIt ? axisIt.positive_pole : item.positive_pole)
-              : (axisIt ? axisIt.negative_pole : item.negative_pole);
-            const axColor = AXIS_COLORS[item.name];
-            return (
-              <div key={item.axId} style={{ display: 'flex', flexDirection: 'column', gap: '8px', minWidth: 0 }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontSize: '14px', fontWeight: 700, color: 'var(--ink-strong)', minWidth: 0 }}>
-                    <span
-                      style={{
-                        width: '28px',
-                        height: '28px',
-                        borderRadius: '8px',
-                        background: axColor,
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        flexShrink: 0,
-                      }}
-                    >
-                      <AxisIcon axis={item.name} size={15} color="#FFFFFF" strokeWidth={2.2} />
-                    </span>
-                    <span>{axisIt ? axisIt.name : item.name}</span>
-                  </span>
-                  <span className="oa-mono" style={{ fontSize: '13.5px', fontWeight: 800, color: 'var(--ink-strong)' }}>
-                    {item.pct}%
-                  </span>
-                </div>
-                <div style={{ height: '7px', borderRadius: '999px', background: 'rgba(125, 139, 130, 0.2)', overflow: 'hidden' }}>
-                  <div
-                    className="oa-antenna-seg"
-                    style={staggerStyle(bIdx, {
-                      width: `${item.pct}%`,
-                      height: '100%',
-                      borderRadius: '999px',
-                      background: axColor,
-                    })}
-                  />
-                </div>
-                <span style={{ fontSize: '12.5px', color: 'var(--quiet)' }}>{pole}</span>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* 8 Circular Identity Emblems (incl. Yin-Yang Balance) */}
-        <div
-          style={{
-            paddingTop: '20px',
-            borderTop: '1px solid var(--hair)',
+      {/* Balanced 2-Column Editorial Spread (matching 12Axes clarity) */}
+      <div className="oa-grid-2" style={{ gap: '18px', alignItems: 'stretch' }}>
+        {/* Left Card: Ideology + 3 Axis Bars */}
+        <article
+          className="oa-card oa-stagger-item"
+          style={staggerStyle(0, {
+            padding: '24px',
+            borderRadius: '18px',
             display: 'flex',
             flexDirection: 'column',
-            gap: '14px',
-          }}
+            gap: '20px',
+          })}
         >
-          <span className="oa-mono" style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.06em', color: 'var(--quiet)', textTransform: 'uppercase' }}>
-            {isIt ? '8 Emblemi di Identità' : '8 Identity Emblems'}
-          </span>
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(108px, 1fr))',
-              gap: '16px 10px',
-              alignItems: 'start',
-            }}
-          >
-            {prof.emblems.map((em, eIdx) => (
-              <div key={em.id} className="oa-icon-pop" style={staggerStyle(eIdx)}>
-                <IdentityEmblemBadge emblem={em} locale={locale} size={60} />
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '14px' }}>
+            <div style={{ minWidth: 0, flex: 1 }}>
+              <span
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  padding: '3px 9px',
+                  borderRadius: '999px',
+                  background: 'var(--card-soft)',
+                  border: '1px solid var(--card-border)',
+                  fontSize: '11.5px',
+                  fontWeight: 600,
+                  color: 'var(--ink-strong)',
+                  marginBottom: '8px',
+                }}
+              >
+                <SpectrumIcon id={prof.familyId} size={12} color={prof.familyMeta.color} />
+                {isIt ? prof.familyMeta.title_it : prof.familyMeta.title_en}
+              </span>
+              <h3 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(22px, 2.5vw, 27px)', lineHeight: 1.12, color: 'var(--ink-strong)' }}>
+                {prof.anchor.label}
+              </h3>
+              <div style={{ fontSize: '13px', color: 'var(--quiet)', marginTop: '4px' }}>
+                {prof.anchor.school_of_thought}
               </div>
-            ))}
-          </div>
-        </div>
+            </div>
 
-        {/* Bottom Summary Row inside same card */}
-        <div
-          className="oa-grid-3"
-          style={{
-            gap: '18px',
-            paddingTop: '20px',
-            borderTop: '1px solid var(--hair)',
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}>
-            <GovernmentCategoryBadge category={prof.gov.catId} size={44} iconSize={21} />
-            <div style={{ minWidth: 0 }}>
-              <strong style={{ display: 'block', fontSize: '15.5px', fontWeight: 700, color: 'var(--ink-strong)', lineHeight: 1.2 }}>
-                {isIt ? prof.gov.name_it : prof.gov.name_en}
-              </strong>
-              <span style={{ fontSize: '12.5px', color: 'var(--quiet)' }}>
-                {isIt ? prof.gov.label_it : prof.gov.label_en} · {Math.round(prof.gov.fitPct)}%
+            <div
+              style={{
+                width: '54px',
+                height: '54px',
+                borderRadius: '999px',
+                border: '1.5px solid var(--hair-strong)',
+                background: 'var(--card-soft)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0,
+              }}
+            >
+              <span className="oa-mono" style={{ fontSize: '16px', fontWeight: 700, color: 'var(--ink-strong)', lineHeight: 1 }}>
+                {Math.round(prof.anchor.confidenceScore)}%
               </span>
             </div>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}>
-            <MiniFlag
-              id={prof.state.id}
-              colors={prof.state.flag_colors}
-              width={48}
-              height={32}
-            />
-            <div style={{ minWidth: 0 }}>
-              <strong style={{ display: 'block', fontSize: '15.5px', fontWeight: 700, color: 'var(--ink-strong)', lineHeight: 1.2 }}>
-                {isIt ? prof.state.name_it : prof.state.name_en}
-              </strong>
-              <span style={{ fontSize: '12.5px', color: 'var(--quiet)' }}>
-                {isIt ? 'Stato più affine' : 'Closest state'} · {Math.round(prof.state.fitPct)}%
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', paddingTop: '16px', borderTop: '1px solid var(--hair)' }}>
+            {prof.topAxes.map((item, bIdx) => {
+              const axisIt = isIt ? AXIS_IT[item.name] : null;
+              const pole = item.val >= 0
+                ? (axisIt ? axisIt.positive_pole : item.positive_pole)
+                : (axisIt ? axisIt.negative_pole : item.negative_pole);
+              const axColor = AXIS_COLORS[item.name];
+              return (
+                <div key={item.axId} style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontSize: '13.5px', fontWeight: 600, color: 'var(--ink-strong)' }}>
+                      <AxisIcon axis={item.name} size={15} color={axColor} strokeWidth={2.1} />
+                      <span>{axisIt ? axisIt.name : item.name}</span>
+                      <span style={{ fontSize: '12px', fontWeight: 400, color: 'var(--quiet)' }}>· {pole}</span>
+                    </span>
+                    <span className="oa-mono" style={{ fontSize: '13px', fontWeight: 700, color: 'var(--ink-strong)' }}>
+                      {item.pct}%
+                    </span>
+                  </div>
+                  <div style={{ height: '6px', borderRadius: '999px', background: 'var(--hair-strong)', overflow: 'hidden' }}>
+                    <div
+                      className="oa-antenna-seg"
+                      style={staggerStyle(bIdx, {
+                        width: `${item.pct}%`,
+                        height: '100%',
+                        borderRadius: '999px',
+                        background: axColor,
+                      })}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </article>
+
+        {/* Right Column: Two calm stacked cards (State & Government, Closest Thinker) */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', minWidth: 0 }}>
+          <article
+            className="oa-card oa-stagger-item"
+            style={staggerStyle(1, {
+              padding: '22px',
+              borderRadius: '18px',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '16px',
+              flex: 1,
+            })}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}>
+              <MiniFlag
+                id={prof.state.id}
+                colors={prof.state.flag_colors}
+                width={46}
+                height={30}
+              />
+              <div style={{ minWidth: 0, flex: 1 }}>
+                <div style={{ fontSize: '11px', fontWeight: 600, color: 'var(--quiet)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                  {isIt ? 'Stato più affine' : 'Closest state'}
+                </div>
+                <strong style={{ display: 'block', fontSize: '15.5px', fontWeight: 700, color: 'var(--ink-strong)', lineHeight: 1.25 }}>
+                  {isIt ? prof.state.name_it : prof.state.name_en}
+                </strong>
+              </div>
+              <span className="oa-mono" style={{ fontSize: '14px', fontWeight: 700, color: 'var(--ink-strong)' }}>
+                {Math.round(prof.state.fitPct)}%
               </span>
             </div>
-          </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}>
+            <div style={{ borderTop: '1px solid var(--hair)', paddingTop: '16px', display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}>
+              <GovernmentCategoryBadge category={prof.gov.catId} size={38} iconSize={18} />
+              <div style={{ minWidth: 0, flex: 1 }}>
+                <div style={{ fontSize: '11px', fontWeight: 600, color: 'var(--quiet)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                  {isIt ? prof.gov.label_it : prof.gov.label_en}
+                </div>
+                <strong style={{ display: 'block', fontSize: '15.5px', fontWeight: 700, color: 'var(--ink-strong)', lineHeight: 1.25 }}>
+                  {isIt ? prof.gov.name_it : prof.gov.name_en}
+                </strong>
+              </div>
+              <span className="oa-mono" style={{ fontSize: '14px', fontWeight: 700, color: 'var(--ink-strong)' }}>
+                {Math.round(prof.gov.fitPct)}%
+              </span>
+            </div>
+          </article>
+
+          <article
+            className="oa-card oa-stagger-item"
+            style={staggerStyle(2, {
+              padding: '22px',
+              borderRadius: '18px',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '14px',
+            })}
+          >
             <img
               src={`${BASE_PATH}/portraits/${prof.anchor.anchor_id}.jpg`}
               alt={prof.anchor.thinker_name}
-              width={44}
-              height={44}
+              width={54}
+              height={54}
               style={{
-                width: '44px',
-                height: '44px',
-                borderRadius: '11px',
+                width: '54px',
+                height: '54px',
+                borderRadius: '13px',
                 objectFit: 'cover',
                 objectPosition: 'top center',
                 border: '1px solid var(--card-border)',
                 flexShrink: 0,
               }}
             />
-            <div style={{ minWidth: 0 }}>
-              <strong style={{ display: 'block', fontSize: '15.5px', fontWeight: 700, color: 'var(--ink-strong)', lineHeight: 1.2 }}>
+            <div style={{ minWidth: 0, flex: 1 }}>
+              <div style={{ fontSize: '11px', fontWeight: 600, color: 'var(--quiet)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                {isIt ? 'Pensatore più affine' : 'Closest thinker'}
+              </div>
+              <strong style={{ display: 'block', fontSize: '16px', fontWeight: 700, color: 'var(--ink-strong)', lineHeight: 1.25 }}>
                 {prof.anchor.thinker_name}
               </strong>
               <span style={{ fontSize: '12.5px', color: 'var(--quiet)' }}>
-                {isIt ? 'Pensatore più affine' : 'Closest thinker'} · {Math.round(prof.anchor.confidenceScore)}%
+                {prof.anchor.school_of_thought}
               </span>
             </div>
-          </div>
+            <span className="oa-mono" style={{ fontSize: '15px', fontWeight: 700, color: 'var(--ink-strong)' }}>
+              {Math.round(prof.anchor.confidenceScore)}%
+            </span>
+          </article>
         </div>
-      </article>
+      </div>
+
+      {/* Compact Identity Emblems Strip */}
+      <div
+        className="oa-card"
+        style={{
+          marginTop: '16px',
+          padding: '18px 22px',
+          borderRadius: '18px',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '12px',
+        }}
+      >
+        <span className="oa-mono" style={{ fontSize: '11px', fontWeight: 600, letterSpacing: '0.05em', color: 'var(--quiet)', textTransform: 'uppercase' }}>
+          {isIt ? '8 Emblemi di Identità' : '8 Identity Emblems'}
+        </span>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(104px, 1fr))',
+            gap: '14px 10px',
+            alignItems: 'start',
+          }}
+        >
+          {prof.emblems.map((em, eIdx) => (
+            <div key={em.id} className="oa-icon-pop" style={staggerStyle(eIdx)}>
+              <IdentityEmblemBadge emblem={em} locale={locale} size={54} />
+            </div>
+          ))}
+        </div>
+      </div>
 
       {/* Right-aligned CTA */}
       <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '18px' }}>

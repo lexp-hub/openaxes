@@ -43,9 +43,8 @@ export function DistinctionPanel({
       <div className="oa-grid-2" style={{ gap: '28px 40px', alignItems: 'start' }}>
         {/* Most unusual axis */}
         <article
+          className="oa-card"
           style={{
-            padding: '6px 0 18px',
-            borderBottom: '1px solid var(--hair)',
             display: 'flex',
             flexDirection: 'column',
             gap: '12px',
@@ -135,9 +134,8 @@ export function DistinctionPanel({
 
         {/* Most typical axis */}
         <article
+          className="oa-card"
           style={{
-            padding: '6px 0 18px',
-            borderBottom: '1px solid var(--hair)',
             display: 'flex',
             flexDirection: 'column',
             gap: '12px',
@@ -203,15 +201,14 @@ export function DistinctionPanel({
       {/* Internal tension & graft synthesis strip */}
       {internalTension && (
         <article
+          className="oa-card"
           style={{
-            background: 'var(--card-soft)',
-            borderRadius: '14px',
             display: 'flex',
             flexWrap: 'wrap',
             justifyContent: 'space-between',
             alignItems: 'center',
             gap: '16px 28px',
-            padding: '18px 22px',
+            padding: '20px 24px',
           }}
         >
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>

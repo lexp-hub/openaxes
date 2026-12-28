@@ -127,8 +127,8 @@ const LENGTH_INFO: Record<CatalogLengthMode, { label: string; en: string; it: st
 
 const LENGTH_MODES: CatalogLengthMode[] = ['bodhi', 'irminsul', 'yggdrasil'];
 
-function TestBadgeIcon({ icon }: { icon: string }) {
-  const props = { size: 21, color: '#FFFFFF', strokeWidth: 2, 'aria-hidden': true as const };
+function TestBadgeIcon({ icon, color }: { icon: string; color: string }) {
+  const props = { size: 19, color, strokeWidth: 2, 'aria-hidden': true as const };
   switch (icon) {
     case 'coins':
       return <Coins {...props} />;
@@ -447,10 +447,11 @@ export default function TestsArchivePage() {
                 <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
                   <div
                     style={{
-                      width: '42px',
-                      height: '42px',
-                      borderRadius: '11px',
-                      background: entry.accent,
+                      width: '40px',
+                      height: '40px',
+                      borderRadius: '10px',
+                      background: 'var(--card-soft)',
+                      border: '1px solid var(--card-border)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -458,7 +459,7 @@ export default function TestsArchivePage() {
                       marginTop: '1px',
                     }}
                   >
-                    <TestBadgeIcon icon={entry.icon} />
+                    <TestBadgeIcon icon={entry.icon} color={entry.accent} />
                   </div>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div

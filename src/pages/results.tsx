@@ -840,14 +840,16 @@ export default function ResultsPage() {
         />
 
         <ScrollReveal>
-          <div className="oa-open-split-center" style={{ marginTop: '2.5rem' }}>
+          <div className="oa-open-split" style={{ marginTop: '2rem', alignItems: 'stretch' }}>
             <SpiderTopology positions={positions} doubt={doubt} />
 
             <div
+              className="oa-card"
               style={{
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '1.25rem',
+                height: '100%',
               }}
             >
               <div>
@@ -961,8 +963,8 @@ export default function ResultsPage() {
         <h2 className="oa-serif" style={{ margin: '0 0 24px', fontSize: 'clamp(24px, 3vw, 30px)' }}>
           {locale === 'it' ? 'Bussola e assi principali' : 'Compass and core axes'}
         </h2>
-        <div className="oa-open-split">
-          <CompassProjection positions={positions} doubt={doubt} topAnchors={effectiveRankedAnchors} borderless />
+        <div className="oa-open-split" style={{ alignItems: 'stretch' }}>
+          <CompassProjection positions={positions} doubt={doubt} topAnchors={effectiveRankedAnchors} />
           <UncertaintyBoundary
             positions={positions}
             doubt={doubt}

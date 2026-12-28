@@ -58,14 +58,6 @@ const POLICY_ISSUES = policyIssuesData as PolicyIssueDef[];
 const CONFLICTS = conflictsData as ConflictDef[];
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
-const TILE_COLORS = [
-  '#B91C1C', '#374151', '#B45309', '#1D4ED8', '#047857', '#7E22CE',
-  '#BE185D', '#0F766E', '#4338CA', '#334155', '#DB2777', '#0D9488',
-  '#D97706', '#DC2626', '#6D28D9', '#0284C7', '#15803D', '#9A3412',
-  '#1E40AF', '#7C2D12', '#4D7C0F', '#9F1239', '#0E7490', '#475569',
-  '#6B21A8', '#A16207', '#1D4B3B', '#B91C1C', '#0369A1', '#3F6212',
-];
-
 const DOMAIN_META: Record<SubAxisDomain, { en: string; it: string }> = {
   governance: { en: 'Governance & Power', it: 'Governance e Potere' },
   economy: { en: 'Economy & Property', it: 'Economia e Proprietà' },
@@ -128,8 +120,8 @@ export function FullDossierPanel({
     <div style={{ display: 'flex', flexDirection: 'column', gap: '36px' }}>
       {/* 1. Circular Identity Emblems */}
       {showEmblemsValues && (
-      <section style={{ paddingTop: '8px' }}>
-        <h2 className="oa-serif" style={{ margin: '0 0 1.4rem', fontSize: '24px', color: 'var(--ink-strong)' }}>
+      <section className="oa-card">
+        <h2 className="oa-serif" style={{ margin: '0 0 1.2rem', fontSize: '23px', color: 'var(--ink-strong)' }}>
           {isIt ? `I Tuoi ${emblems.length} Emblemi` : `Your ${emblems.length} Identity Emblems`}
         </h2>
         <div
@@ -148,7 +140,7 @@ export function FullDossierPanel({
 
       {/* 2. Interactive Conflicts & Personal Stances (Pro A / Neutral / Pro B) */}
       {showConflictsPolicy && (
-      <section style={{ paddingTop: '8px' }}>
+      <section className="oa-card">
         <div
           style={{
             display: 'flex',
@@ -408,10 +400,10 @@ export function FullDossierPanel({
       </div>
       )}
 
-      {/* 4. All 16 Solid Colorful Core Values Tiles */}
+      {/* 4. All Core Values (calm editorial cards, zero blinding rainbow blocks) */}
       {showEmblemsValues && (
-      <section style={{ paddingTop: '32px', borderTop: '1px solid var(--hair)' }}>
-        <h2 className="oa-serif" style={{ margin: '0 0 1rem', fontSize: '26px', color: 'var(--ink-strong)' }}>
+      <section className="oa-card">
+        <h2 className="oa-serif" style={{ margin: '0 0 1rem', fontSize: '23px', color: 'var(--ink-strong)' }}>
           {isIt ? `I Tuoi ${coreValues.length} Valori Fondamentali` : `Your ${coreValues.length} Core Values`}
         </h2>
         <div
@@ -420,7 +412,7 @@ export function FullDossierPanel({
             gap: '10px',
           }}
         >
-          {coreValues.map((cv, idx) => {
+          {coreValues.map((cv) => {
             const pos = cv.score >= 0;
             const domPct = pos ? cv.pct : 100 - cv.pct;
             const chosen = pos
@@ -431,10 +423,10 @@ export function FullDossierPanel({
               <div
                 key={cv.def.id}
                 style={{
-                  background: TILE_COLORS[idx % TILE_COLORS.length],
-                  color: '#FFFFFF',
-                  padding: '12px 14px',
-                  borderRadius: '12px',
+                  background: 'var(--card-soft)',
+                  borderLeft: '3px solid var(--accent-em)',
+                  padding: '11px 13px',
+                  borderRadius: '10px',
                   display: 'flex',
                   justifyContent: 'space-between',
                   alignItems: 'center',
@@ -442,14 +434,14 @@ export function FullDossierPanel({
                 }}
               >
                 <div style={{ minWidth: 0 }}>
-                  <div style={{ fontSize: '0.66rem', opacity: 0.84, textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 700 }}>
+                  <div style={{ fontSize: '0.66rem', color: 'var(--quiet)', textTransform: 'uppercase', letterSpacing: '0.04em', fontWeight: 600 }}>
                     {cat}
                   </div>
-                  <div style={{ fontSize: '0.94rem', fontWeight: 700, lineHeight: 1.25 }}>
+                  <div style={{ fontSize: '0.92rem', fontWeight: 600, lineHeight: 1.25, color: 'var(--ink-strong)' }}>
                     {chosen}
                   </div>
                 </div>
-                <span className="oa-mono" style={{ fontSize: '0.86rem', fontWeight: 700, opacity: 0.95 }}>
+                <span className="oa-mono" style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--accent-em)' }}>
                   {domPct}%
                 </span>
               </div>
@@ -461,7 +453,7 @@ export function FullDossierPanel({
 
       {/* 5. 8 Policy Issues Grid */}
       {showConflictsPolicy && (
-      <section style={{ paddingTop: '32px', borderTop: '1px solid var(--hair)' }}>
+      <section className="oa-card">
         <h2 className="oa-serif" style={{ margin: '0 0 1rem', fontSize: '26px', color: 'var(--ink-strong)' }}>
           {isIt ? '8 Temi di Policy' : '8 Policy Issues'}
         </h2>
@@ -504,7 +496,7 @@ export function FullDossierPanel({
         const topGovCat = classifyGovernmentCategory(topGov.government);
         const topGovMeta = GOV_CATEGORY_MAP[topGovCat];
         return (
-        <section style={{ paddingTop: '8px' }}>
+        <section className="oa-card">
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '12px', marginBottom: '1rem' }}>
             <h2 className="oa-serif" style={{ margin: 0, fontSize: '26px', color: 'var(--ink-strong)' }}>
               {isIt ? 'Forma di Governo Ideale' : 'Ideal Form of Government'}
@@ -579,7 +571,7 @@ export function FullDossierPanel({
 
       {/* 7. 12 Analytical Sub-Axes */}
       {showEmblemsValues && (
-      <section style={{ paddingTop: '32px', borderTop: '1px solid var(--hair)' }}>
+      <section className="oa-card">
         <h2 className="oa-serif" style={{ margin: '0 0 1rem', fontSize: '26px', color: 'var(--ink-strong)' }}>
           {isIt ? '12 Sottocategorie per Dominio' : '12 Domain Sub-Axes'}
         </h2>
@@ -623,8 +615,8 @@ export function FullDossierPanel({
       {/* 8. Ideal Cabinet + Opposites */}
       {showGovCabinet && (
       <>
-      <section style={{ paddingTop: '32px', borderTop: '1px solid var(--hair)' }}>
-        <h2 className="oa-serif" style={{ margin: '0 0 1.2rem', fontSize: '24px', color: 'var(--ink-strong)' }}>
+      <section className="oa-card">
+        <h2 className="oa-serif" style={{ margin: '0 0 1.1rem', fontSize: '23px', color: 'var(--ink-strong)' }}>
           {isIt ? 'I 5 Ministeri del Tuo Gabinetto' : 'Your 5-Seat Ideal Cabinet'}
         </h2>
         <div className="oa-grid-5 oa-mobile-2col">
@@ -652,8 +644,8 @@ export function FullDossierPanel({
         </div>
       </section>
 
-      <section style={{ paddingTop: '32px', borderTop: '1px solid var(--hair)' }}>
-        <h2 className="oa-serif" style={{ margin: '0 0 1rem', fontSize: '26px', color: 'var(--ink-strong)' }}>
+      <section className="oa-card">
+        <h2 className="oa-serif" style={{ margin: '0 0 1rem', fontSize: '23px', color: 'var(--ink-strong)' }}>
           {isIt ? 'Posizioni più distanti' : 'Farthest Opposites'}
         </h2>
         <div className="oa-grid-2" style={{ gap: '14px' }}>

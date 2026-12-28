@@ -2040,7 +2040,7 @@ export function ShareResultCard({
 
   if (isWidePoster) {
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+      <div className="oa-card" style={{ display: 'flex', flexDirection: 'column', gap: '24px', padding: 'clamp(20px, 2.8vw, 28px)' }}>
         {controlsBlock}
         <div style={{ display: 'flex', justifyContent: 'center' }}>{canvasElement}</div>
       </div>
@@ -2048,7 +2048,7 @@ export function ShareResultCard({
   }
 
   return (
-    <div className="oa-open-split-center">
+    <div className="oa-card oa-open-split-center" style={{ padding: 'clamp(20px, 2.8vw, 28px)' }}>
       {controlsBlock}
       <div style={{ display: 'flex', justifyContent: 'center' }}>{canvasElement}</div>
     </div>

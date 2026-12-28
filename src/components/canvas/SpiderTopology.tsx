@@ -53,7 +53,7 @@ export function SpiderTopology({ positions, doubt }: SpiderTopologyProps) {
   const lowerFill = isDark ? '#171F1C' : '#FCFDFC';
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+    <div className="oa-card" style={{ display: 'flex', flexDirection: 'column', gap: '10px', height: '100%' }}>
       <div
         style={{
           display: 'flex',
