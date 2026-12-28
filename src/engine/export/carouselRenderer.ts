@@ -57,9 +57,9 @@ const SANS =
   '-apple-system, BlinkMacSystemFont, "Helvetica Neue", "SF Pro Text", "Segoe UI", Roboto, system-ui, sans-serif';
 
 const VALUE_TILE_COLORS = [
-  '#B91C1C', '#374151', '#B45309', '#1D4ED8', '#047857', '#6D28D9',
-  '#BE185D', '#0F766E', '#4338CA', '#334155', '#DB2777', '#0D9488',
-  '#D97706', '#DC2626', '#7E22CE', '#0284C7',
+  '#234739', '#345B7A', '#8C3B38', '#2B625D', '#5C4872', '#3E6642',
+  '#967330', '#3B474D', '#9A5638', '#2E4A6F', '#783B4A', '#4C6B38',
+  '#2A6966', '#424B73', '#7C3F2C', '#28343E',
 ];
 
 export interface CarouselRenderInput {
@@ -161,7 +161,7 @@ function drawPortrait(
     const dh = img.naturalHeight * scale;
     ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) * 0.14, dw, dh);
   } else {
-    ctx.fillStyle = '#1D4B3B';
+    ctx.fillStyle = '#234739';
     ctx.fillRect(x, y, w, h);
     const initials = fallbackName
       .split(/\s+/)
@@ -650,9 +650,9 @@ export async function renderCarouselSlides(
       slides.push({ filename: `${String(pageNum).padStart(2, '0')}-profile-cover.png`, canvas });
     } else if (kind === 'axes') {
       // Crisp sage-canvas + white card slide: 12 Everyday Axes
-      ctx.fillStyle = '#D3D8D1';
+      ctx.fillStyle = '#ECEFE9';
       ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = '#1D4B3B';
+      ctx.fillStyle = '#234739';
       ctx.font = `700 20px ${SANS}`;
       ctx.fillText('OpenAxes', 60, 74);
       ctx.fillStyle = '#17221D';
@@ -698,9 +698,9 @@ export async function renderCarouselSlides(
       drawSlideFooter(ctx, W, H, pageNum, totalPages, false);
       slides.push({ filename: `${String(pageNum).padStart(2, '0')}-12-axes.png`, canvas });
     } else if (kind === 'emblems_values') {
-      ctx.fillStyle = '#D3D8D1';
+      ctx.fillStyle = '#ECEFE9';
       ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = '#1D4B3B';
+      ctx.fillStyle = '#234739';
       ctx.font = `700 20px ${SANS}`;
       ctx.fillText('OpenAxes', 60, 74);
 
@@ -720,7 +720,7 @@ export async function renderCarouselSlides(
         roundRect(ctx, 60, 174, W - 120, emH, 28);
         ctx.fill();
 
-        ctx.fillStyle = '#1D4B3B';
+        ctx.fillStyle = '#234739';
         ctx.font = `700 18px ${SANS}`;
         ctx.fillText(isIt ? '8 EMBLEMI IDENTITARI' : '8 IDENTITY EMBLEMS', 96, 218);
 
@@ -752,7 +752,7 @@ export async function renderCarouselSlides(
         roundRect(ctx, 60, valY, W - 120, valH, 28);
         ctx.fill();
 
-        ctx.fillStyle = '#1D4B3B';
+        ctx.fillStyle = '#234739';
         ctx.font = `700 18px ${SANS}`;
         ctx.fillText(isIt ? '16 VALORI PRINCIPALI' : '16 CORE VALUES', 96, valY + 44);
 
@@ -793,9 +793,9 @@ export async function renderCarouselSlides(
       drawSlideFooter(ctx, W, H, pageNum, totalPages, false);
       slides.push({ filename: `${String(pageNum).padStart(2, '0')}-emblems-and-values.png`, canvas });
     } else if (kind === 'states_gov') {
-      ctx.fillStyle = '#D3D8D1';
+      ctx.fillStyle = '#ECEFE9';
       ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = '#1D4B3B';
+      ctx.fillStyle = '#234739';
       ctx.font = `700 20px ${SANS}`;
       ctx.fillText('OpenAxes', 60, 74);
       ctx.fillStyle = '#17221D';
@@ -812,7 +812,7 @@ export async function renderCarouselSlides(
         ctx.fillStyle = '#FFFFFF';
         roundRect(ctx, 60, cursorY, W - 120, boxH, 28);
         ctx.fill();
-        ctx.fillStyle = '#1D4B3B';
+        ctx.fillStyle = '#234739';
         ctx.font = `700 18px ${SANS}`;
         ctx.fillText(isIt ? 'STATI MODERNI E STORICI' : 'MODERN & HISTORICAL STATES', 96, cursorY + 44);
 
@@ -827,7 +827,7 @@ export async function renderCarouselSlides(
           ctx.font = `700 20px ${SANS}`;
           ctx.fillText(trunc(isIt ? dm.item.name_it : dm.item.name_en, 18), 170, ry + 35);
           ctx.textAlign = 'right';
-          ctx.fillStyle = '#1D4B3B';
+          ctx.fillStyle = '#234739';
           ctx.fillText(`${Math.round(dm.fitPct)}%`, 96 + colW - 16, ry + 35);
           ctx.textAlign = 'left';
         });
@@ -842,7 +842,7 @@ export async function renderCarouselSlides(
           ctx.font = `700 20px ${SANS}`;
           ctx.fillText(trunc(isIt ? dm.item.name_it : dm.item.name_en, 18), rx + 74, ry + 35);
           ctx.textAlign = 'right';
-          ctx.fillStyle = '#1D4B3B';
+          ctx.fillStyle = '#234739';
           ctx.fillText(`${Math.round(dm.fitPct)}%`, rx + colW - 16, ry + 35);
           ctx.textAlign = 'left';
         });
@@ -855,13 +855,13 @@ export async function renderCarouselSlides(
         ctx.fillStyle = '#FFFFFF';
         roundRect(ctx, 60, cursorY, W - 120, boxH, 28);
         ctx.fill();
-        ctx.fillStyle = '#1D4B3B';
+        ctx.fillStyle = '#234739';
         ctx.font = `700 18px ${SANS}`;
         ctx.fillText(isIt ? 'FORMA DI GOVERNO IDEALE' : 'IDEAL FORM OF GOVERNMENT', 96, cursorY + 46);
         ctx.fillStyle = '#17221D';
         ctx.font = `800 34px ${SANS}`;
         ctx.fillText(trunc(isIt ? topGov.government.name_it : topGov.government.name_en, 34), 96, cursorY + 96);
-        ctx.fillStyle = '#1D4B3B';
+        ctx.fillStyle = '#234739';
         ctx.font = `800 28px ${SANS}`;
         ctx.textAlign = 'right';
         ctx.fillText(`${Math.round(topGov.fitPct)}%`, W - 96, cursorY + 96);
@@ -885,7 +885,7 @@ export async function renderCarouselSlides(
         }
         if (line && ly <= cursorY + 210) ctx.fillText(line, 96, ly);
 
-        ctx.fillStyle = '#1D4B3B';
+        ctx.fillStyle = '#234739';
         ctx.font = `700 18px ${SANS}`;
         ctx.fillText(isIt ? 'GABINETTO DI 5 MINISTERI' : '5-SEAT IDEAL CABINET', 96, cursorY + 266);
 
@@ -903,7 +903,7 @@ export async function renderCarouselSlides(
           ctx.font = `700 20px ${SANS}`;
           ctx.fillText(trunc(seat.anchor.thinker_name, 30), 168, ry + 46);
           ctx.textAlign = 'right';
-          ctx.fillStyle = '#1D4B3B';
+          ctx.fillStyle = '#234739';
           ctx.font = `800 22px ${SANS}`;
           ctx.fillText(`${Math.round(seat.confidenceScore)}%`, W - 116, ry + 36);
           ctx.textAlign = 'left';
@@ -913,9 +913,9 @@ export async function renderCarouselSlides(
       drawSlideFooter(ctx, W, H, pageNum, totalPages, false);
       slides.push({ filename: `${String(pageNum).padStart(2, '0')}-states-and-government.png`, canvas });
     } else if (kind === 'archive') {
-      ctx.fillStyle = '#D3D8D1';
+      ctx.fillStyle = '#ECEFE9';
       ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = '#1D4B3B';
+      ctx.fillStyle = '#234739';
       ctx.font = `700 20px ${SANS}`;
       ctx.fillText('OpenAxes', 60, 74);
       ctx.fillStyle = '#17221D';
@@ -930,7 +930,7 @@ export async function renderCarouselSlides(
         roundRect(ctx, 60, cy, W - 120, cardH, 22);
         ctx.fill();
 
-        ctx.fillStyle = entry.accent || '#1D4B3B';
+        ctx.fillStyle = entry.accent || '#234739';
         roundRect(ctx, 60, cy, 12, cardH, 6);
         ctx.fill();
 
@@ -948,7 +948,7 @@ export async function renderCarouselSlides(
           98,
           cy + 80
         );
-        ctx.fillStyle = '#1D4B3B';
+        ctx.fillStyle = '#234739';
         ctx.font = `800 32px ${SANS}`;
         ctx.textAlign = 'right';
         ctx.fillText(`${Math.round(entry.topArchetype.fitPct)}%`, W - 96, cy + 78);
@@ -964,7 +964,7 @@ export async function renderCarouselSlides(
           ctx.fillStyle = '#E6EAE4';
           roundRect(ctx, axX, axY + 8, 360, 10, 5);
           ctx.fill();
-          ctx.fillStyle = ax.color || '#1D4B3B';
+          ctx.fillStyle = ax.color || '#234739';
           roundRect(ctx, axX, axY + 8, Math.max(10, (360 * ax.pct) / 100), 10, 5);
           ctx.fill();
         });

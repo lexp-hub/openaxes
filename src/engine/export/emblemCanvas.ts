@@ -1,243 +1,166 @@
 /**
  * @fileoverview Pure HTML5 Canvas vector renderer for all 8 circular
  * Identity Emblems (shared across Compact/Horizontal/Vertical posters and
- * Carousel ZIP / PDF slides).
+ * Carousel ZIP / PDF slides). Uses the exact Lucide 24×24 vector geometry
+ * at the same 0.44× diameter ratio as IdentityEmblemBadge.tsx.
  */
 import type { EmblemIcon, IdeologyEmblem } from '@/engine/math/projectionsExtended';
+
+interface LucideShape {
+  readonly paths: readonly string[];
+  readonly circles?: readonly (readonly [number, number, number])[];
+}
+
+const LUCIDE_SHAPES: Record<Exclude<EmblemIcon, 'yin'>, LucideShape> = {
+  scales: {
+    paths: [
+      'M12 3v18',
+      'm19 8 3 8a5 5 0 0 1-6 0zV7',
+      'M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1',
+      'm5 8 3 8a5 5 0 0 1-6 0zV7',
+      'M7 21h10',
+    ],
+  },
+  sprout: {
+    paths: [
+      'M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3',
+      'M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4',
+      'M5 21h14',
+    ],
+  },
+  crown: {
+    paths: [
+      'M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z',
+      'M5 21h14',
+    ],
+  },
+  cog: {
+    paths: [
+      'M11 10.27 7 3.34',
+      'm11 13.73-4 6.93',
+      'M12 22v-2',
+      'M12 2v2',
+      'M14 12h8',
+      'm17 20.66-1-1.73',
+      'm17 3.34-1 1.73',
+      'M2 12h2',
+      'm20.66 17-1.73-1',
+      'm20.66 7-1.73 1',
+      'm3.34 17 1.73-1',
+      'm3.34 7 1.73 1',
+    ],
+    circles: [
+      [12, 12, 2],
+      [12, 12, 8],
+    ],
+  },
+  globe: {
+    paths: [
+      'M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20',
+      'M2 12h20',
+    ],
+    circles: [[12, 12, 10]],
+  },
+  flag: {
+    paths: [
+      'M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528',
+    ],
+  },
+  shield: {
+    paths: [
+      'M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z',
+    ],
+  },
+  handshake: {
+    paths: [
+      'm11 17 2 2a1 1 0 1 0 3-3',
+      'm14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4',
+      'm21 3 1 11h-2',
+      'M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3',
+      'M3 4h8',
+    ],
+  },
+  landmark: {
+    paths: [
+      'M10 18v-7',
+      'M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z',
+      'M14 18v-7',
+      'M18 18v-7',
+      'M3 22h18',
+      'M6 18v-7',
+    ],
+  },
+  zap: {
+    paths: [
+      'M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z',
+    ],
+  },
+  compass: {
+    paths: [
+      'm16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z',
+    ],
+    circles: [[12, 12, 10]],
+  },
+  users: {
+    paths: [
+      'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2',
+      'M16 3.128a4 4 0 0 1 0 7.744',
+      'M22 21v-2a4 4 0 0 0-3-3.87',
+    ],
+    circles: [[9, 7, 4]],
+  },
+  hexagon: {
+    paths: [
+      'M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16',
+    ],
+  },
+  sparkles: {
+    paths: [
+      'M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z',
+      'M20 2v4',
+      'M22 4h-4',
+    ],
+    circles: [[4, 20, 2]],
+  },
+  coins: {
+    paths: [
+      'M13.744 17.736a6 6 0 1 1-7.48-7.48',
+      'M15 6h1v4',
+      'm6.134 14.768.866-.5 2 3.464',
+    ],
+    circles: [[16, 8, 6]],
+  },
+  trending: {
+    paths: ['M16 7h6v6', 'm22 7-8.5 8.5-5-5L2 17'],
+  },
+  flame: {
+    paths: [
+      'M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4',
+    ],
+  },
+};
 
 function drawIconStrokes(
   ctx: CanvasRenderingContext2D,
   icon: EmblemIcon,
   color: string
 ): void {
+  if (icon === 'yin') return;
+  const shape = LUCIDE_SHAPES[icon];
   ctx.strokeStyle = color;
-  ctx.fillStyle = color;
   ctx.lineWidth = 2.1;
   ctx.lineCap = 'round';
   ctx.lineJoin = 'round';
 
-  switch (icon) {
-    case 'shield':
+  for (const d of shape.paths) {
+    ctx.stroke(new Path2D(d));
+  }
+  if (shape.circles) {
+    for (const [cx, cy, cr] of shape.circles) {
       ctx.beginPath();
-      ctx.moveTo(12, 2.5);
-      ctx.lineTo(20, 5.5);
-      ctx.lineTo(20, 12);
-      ctx.quadraticCurveTo(20, 18.2, 12, 21.8);
-      ctx.quadraticCurveTo(4, 18.2, 4, 12);
-      ctx.lineTo(4, 5.5);
-      ctx.closePath();
+      ctx.arc(cx, cy, cr, 0, Math.PI * 2);
       ctx.stroke();
-      break;
-    case 'scales':
-      ctx.beginPath();
-      ctx.moveTo(12, 3);
-      ctx.lineTo(12, 20);
-      ctx.moveTo(8, 20);
-      ctx.lineTo(16, 20);
-      ctx.moveTo(4, 7.5);
-      ctx.lineTo(20, 7.5);
-      ctx.moveTo(6, 7.5);
-      ctx.lineTo(3.5, 13.5);
-      ctx.lineTo(8.5, 13.5);
-      ctx.closePath();
-      ctx.moveTo(18, 7.5);
-      ctx.lineTo(15.5, 13.5);
-      ctx.lineTo(20.5, 13.5);
-      ctx.closePath();
-      ctx.stroke();
-      break;
-    case 'sprout':
-      ctx.beginPath();
-      ctx.moveTo(12, 21);
-      ctx.lineTo(12, 9);
-      ctx.moveTo(12, 14);
-      ctx.quadraticCurveTo(5, 14, 5, 7);
-      ctx.quadraticCurveTo(12, 7, 12, 14);
-      ctx.moveTo(12, 11);
-      ctx.quadraticCurveTo(19, 11, 19, 4);
-      ctx.quadraticCurveTo(12, 4, 12, 11);
-      ctx.stroke();
-      break;
-    case 'flag':
-      ctx.beginPath();
-      ctx.moveTo(5, 21);
-      ctx.lineTo(5, 4);
-      ctx.lineTo(19, 4);
-      ctx.lineTo(16, 9);
-      ctx.lineTo(19, 14);
-      ctx.lineTo(5, 14);
-      ctx.stroke();
-      break;
-    case 'cog':
-      ctx.beginPath();
-      ctx.arc(12, 12, 3.6, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(12, 12, 7.4, 0, Math.PI * 2);
-      ctx.stroke();
-      for (let i = 0; i < 6; i++) {
-        const a = (Math.PI / 3) * i;
-        ctx.beginPath();
-        ctx.moveTo(12 + Math.cos(a) * 7.4, 12 + Math.sin(a) * 7.4);
-        ctx.lineTo(12 + Math.cos(a) * 10, 12 + Math.sin(a) * 10);
-        ctx.stroke();
-      }
-      break;
-    case 'crown':
-      ctx.beginPath();
-      ctx.moveTo(3, 18);
-      ctx.lineTo(5, 8);
-      ctx.lineTo(9.5, 13);
-      ctx.lineTo(12, 6);
-      ctx.lineTo(14.5, 13);
-      ctx.lineTo(19, 8);
-      ctx.lineTo(21, 18);
-      ctx.closePath();
-      ctx.stroke();
-      break;
-    case 'globe':
-      ctx.beginPath();
-      ctx.arc(12, 12, 9, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.ellipse(12, 12, 4.2, 9, 0, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(3, 12);
-      ctx.lineTo(21, 12);
-      ctx.stroke();
-      break;
-    case 'handshake':
-      ctx.beginPath();
-      ctx.moveTo(3.5, 12);
-      ctx.lineTo(8, 7.5);
-      ctx.lineTo(12, 11.5);
-      ctx.lineTo(16, 7.5);
-      ctx.lineTo(20.5, 12);
-      ctx.moveTo(8, 14.5);
-      ctx.lineTo(12, 18.5);
-      ctx.lineTo(16, 14.5);
-      ctx.stroke();
-      break;
-    case 'landmark':
-      ctx.beginPath();
-      ctx.moveTo(12, 3);
-      ctx.lineTo(21, 8);
-      ctx.lineTo(3, 8);
-      ctx.closePath();
-      ctx.moveTo(6, 10.5);
-      ctx.lineTo(6, 17);
-      ctx.moveTo(10, 10.5);
-      ctx.lineTo(10, 17);
-      ctx.moveTo(14, 10.5);
-      ctx.lineTo(14, 17);
-      ctx.moveTo(18, 10.5);
-      ctx.lineTo(18, 17);
-      ctx.moveTo(3, 20);
-      ctx.lineTo(21, 20);
-      ctx.stroke();
-      break;
-    case 'zap':
-      ctx.beginPath();
-      ctx.moveTo(13, 2.5);
-      ctx.lineTo(4.5, 13.5);
-      ctx.lineTo(11.5, 13.5);
-      ctx.lineTo(10.5, 21.5);
-      ctx.lineTo(19.5, 10.5);
-      ctx.lineTo(12.5, 10.5);
-      ctx.closePath();
-      ctx.stroke();
-      break;
-    case 'compass':
-      ctx.beginPath();
-      ctx.arc(12, 12, 9, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(16.2, 7.8);
-      ctx.lineTo(10, 10);
-      ctx.lineTo(7.8, 16.2);
-      ctx.lineTo(14, 14);
-      ctx.closePath();
-      ctx.stroke();
-      break;
-    case 'users':
-      // Front person (left-center, x in 3..15)
-      ctx.beginPath();
-      ctx.arc(9, 7.5, 3.2, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(3, 20);
-      ctx.lineTo(3, 18.2);
-      ctx.arc(9, 18.2, 6, Math.PI, 0, false);
-      ctx.lineTo(15, 20);
-      ctx.stroke();
-      // Back person (strictly to the right of front person — zero overlap)
-      ctx.beginPath();
-      ctx.arc(16.2, 7.8, 2.5, -Math.PI * 0.48, Math.PI * 0.48, false);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(17.5, 14.3);
-      ctx.quadraticCurveTo(21, 15.2, 21, 18.4);
-      ctx.lineTo(21, 20);
-      ctx.stroke();
-      break;
-    case 'coins':
-      ctx.beginPath();
-      ctx.arc(9.5, 10, 5.8, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(15.2, 14.8, 5.2, -Math.PI * 0.52, Math.PI * 0.96, false);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(9.5, 7.2);
-      ctx.lineTo(9.5, 12.8);
-      ctx.stroke();
-      break;
-    case 'trending':
-      ctx.beginPath();
-      ctx.moveTo(3, 17);
-      ctx.lineTo(9.5, 10.5);
-      ctx.lineTo(13.5, 14.5);
-      ctx.lineTo(21, 7);
-      ctx.moveTo(15.5, 7);
-      ctx.lineTo(21, 7);
-      ctx.lineTo(21, 12.5);
-      ctx.stroke();
-      break;
-    case 'flame':
-      ctx.beginPath();
-      ctx.moveTo(12, 2.5);
-      ctx.bezierCurveTo(17.5, 8.2, 19.5, 12.8, 17.5, 17);
-      ctx.arc(12, 15.6, 5.6, 0.25, Math.PI - 0.25, false);
-      ctx.bezierCurveTo(4.5, 12.8, 6.5, 8.2, 12, 2.5);
-      ctx.stroke();
-      break;
-    case 'hexagon':
-      ctx.beginPath();
-      ctx.moveTo(12, 3);
-      ctx.lineTo(20, 7.5);
-      ctx.lineTo(20, 16.5);
-      ctx.lineTo(12, 21);
-      ctx.lineTo(4, 16.5);
-      ctx.lineTo(4, 7.5);
-      ctx.closePath();
-      ctx.stroke();
-      break;
-    case 'sparkles':
-      ctx.beginPath();
-      ctx.moveTo(12, 3);
-      ctx.lineTo(14.2, 9.8);
-      ctx.lineTo(21, 12);
-      ctx.lineTo(14.2, 14.2);
-      ctx.lineTo(12, 21);
-      ctx.lineTo(9.8, 14.2);
-      ctx.lineTo(3, 12);
-      ctx.lineTo(9.8, 9.8);
-      ctx.closePath();
-      ctx.stroke();
-      break;
-    case 'yin':
-      break;
+    }
   }
 }
 
@@ -291,7 +214,8 @@ export function drawEmblemCanvas(
       ctx.fill();
     }
 
-    const scale = (r * 0.94) / 12;
+    // Exact 1:1 match with IdentityEmblemBadge.tsx: iconSize = diameter * 0.44
+    const scale = (r * 0.44) / 12;
     ctx.translate(cx - 12 * scale, cy - 12 * scale);
     ctx.scale(scale, scale);
     drawIconStrokes(ctx, emblem.icon, emblem.accent);

@@ -85,8 +85,9 @@ const SOFT_SANS =
   '-apple-system, BlinkMacSystemFont, "Helvetica Neue", "SF Pro Text", "Segoe UI", Roboto, sans-serif';
 
 const TILE_COLORS = [
-  '#B91C1C', '#374151', '#B45309', '#1D4ED8', '#047857', '#7E22CE',
-  '#BE185D', '#0F766E', '#4338CA', '#334155', '#DB2777', '#0D9488',
+  '#234739', '#345B7A', '#8C3B38', '#2B625D', '#5C4872', '#3E6642',
+  '#967330', '#3B474D', '#9A5638', '#2E4A6F', '#783B4A', '#4C6B38',
+  '#2A6966', '#424B73', '#7C3F2C', '#28343E',
 ];
 
 function trunc(text: string, max: number): string {
