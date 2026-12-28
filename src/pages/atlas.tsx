@@ -17,6 +17,7 @@ import {
 import { AtlasWebNode, AtlasWebView } from '@/components/canvas/AtlasWebView';
 import { MiniFlag } from '@/components/canvas/IdentityEmblemBadge';
 import { AXIS_COLORS, AxisIcon } from '@/components/icons/AxisIcon';
+import { CoreValueBadge } from '@/components/icons/CoreValueIcon';
 import {
   DomainIcon,
   GOV_CATEGORIES,
@@ -1239,10 +1240,17 @@ export default function AtlasPage() {
               </h2>
               <div className="oa-atlas-grid">
                 {CORE_VALUES.map((cv) => (
-                  <div key={cv.id} className="oa-card oa-card-hover" style={{ padding: '18px' }}>
-                    <strong style={{ color: 'var(--ink-strong)', fontSize: '0.96rem' }}>{isIt ? cv.name_it : cv.name_en}</strong>
-                    <div className="oa-mono" style={{ fontSize: '0.7rem', color: 'var(--quiet)', margin: '4px 0 6px' }}>
-                      {isIt ? `${cv.neg_label_it} ↔ ${cv.pos_label_it}` : `${cv.neg_label_en} ↔ ${cv.pos_label_en}`}
+                  <div key={cv.id} className="oa-card oa-card-hover" style={{ padding: '18px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '11px' }}>
+                      <CoreValueBadge id={cv.id} size={34} />
+                      <div style={{ minWidth: 0 }}>
+                        <strong style={{ color: 'var(--ink-strong)', fontSize: '0.95rem', display: 'block', lineHeight: 1.22 }}>
+                          {isIt ? cv.name_it : cv.name_en}
+                        </strong>
+                        <div className="oa-mono" style={{ fontSize: '0.69rem', color: 'var(--quiet)', marginTop: '2px' }}>
+                          {isIt ? `${cv.neg_label_it} ↔ ${cv.pos_label_it}` : `${cv.neg_label_en} ↔ ${cv.pos_label_en}`}
+                        </div>
+                      </div>
                     </div>
                     <p className="oa-muted" style={{ margin: 0, fontSize: '0.83rem', lineHeight: 1.48 }}>
                       {isIt ? cv.desc_it : cv.desc_en}

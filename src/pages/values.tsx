@@ -1,7 +1,21 @@
 import { useEffect, useState } from 'react';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
+import {
+  Briefcase,
+  Coins,
+  Compass,
+  Cpu,
+  Globe,
+  Landmark,
+  MapPin,
+  Scale,
+  Shield,
+  Sprout,
+  Users,
+} from 'lucide-react';
 import { IdentityEmblemBadge } from '@/components/canvas/IdentityEmblemBadge';
+import { CoreValueBadge } from '@/components/icons/CoreValueIcon';
 import { Shell } from '@/components/layout/Shell';
 import theoreticalAnchors from '@/data/anchors/theoretical_anchors.json';
 import governmentsData from '@/data/governments/forms_of_government.json';
@@ -35,6 +49,20 @@ const QUESTION_TOPIC_LABELS: Record<string, { en: string; it: string }> = {
   Q_MKT_TECH: { en: 'Progress & Society', it: 'Progresso e Società' },
   Q_MKT_ORDER: { en: 'Authority & Order', it: 'Autorità e Ordine' },
 };
+
+function ValuesTopicIcon({ nodeId }: { nodeId: string }) {
+  const props = { size: 14, color: 'var(--accent-em)', strokeWidth: 2.1, 'aria-hidden': true as const };
+  if (nodeId === 'Q_ECON' || nodeId === 'Q_MIX_WELFARE' || nodeId === 'Q_MIX_RULES' || nodeId === 'Q_MIX_HETERO') return <Coins {...props} />;
+  if (nodeId === 'Q_COM_JUST') return <Scale {...props} />;
+  if (nodeId === 'Q_COM_ECO') return <Sprout {...props} />;
+  if (nodeId === 'Q_COM_SOV' || nodeId === 'Q_MIX_GOV') return <Landmark {...props} />;
+  if (nodeId === 'Q_COM_AUTON') return <MapPin {...props} />;
+  if (nodeId === 'Q_COM_CORP') return <Briefcase {...props} />;
+  if (nodeId === 'Q_COM_FOCUS' || nodeId === 'Q_MIX_CIVIC') return <Users {...props} />;
+  if (nodeId === 'Q_MKT_TECH') return <Cpu {...props} />;
+  if (nodeId === 'Q_MKT_SOV' || nodeId === 'Q_MKT_ORDER') return <Shield {...props} />;
+  return nodeId.includes('WORLD') ? <Globe {...props} /> : <Compass {...props} />;
+}
 
 function getQuestionTopic(nodeId: string, isIt: boolean): string {
   const entry = QUESTION_TOPIC_LABELS[nodeId];
@@ -237,7 +265,23 @@ export default function ValuesTreePage() {
           >
             <div className="oa-kicker" style={{ justifyContent: 'space-between', width: '100%' }}>
               <span>{isIt ? `Passaggio ${history.length + 1}` : `Step ${history.length + 1}`}</span>
-              <span>{getQuestionTopic(node.id, isIt)}</span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: 'var(--ink-strong)' }}>
+                <span
+                  aria-hidden="true"
+                  style={{
+                    width: '24px',
+                    height: '24px',
+                    borderRadius: '7px',
+                    background: 'var(--brand-soft)',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  <ValuesTopicIcon nodeId={node.id} />
+                </span>
+                {getQuestionTopic(node.id, isIt)}
+              </span>
             </div>
 
             <h2 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(22px, 3vw, 30px)', lineHeight: 1.25 }}>
@@ -383,19 +427,22 @@ export default function ValuesTreePage() {
                       <div
                         key={cv.def.id}
                         style={{
-                          padding: '0.65rem 0.9rem',
+                          padding: '0.7rem 0.9rem',
                           borderRadius: '12px',
                           background: 'var(--card-soft)',
                           display: 'flex',
-                          justifyContent: 'space-between',
-                          gap: '8px',
+                          alignItems: 'center',
+                          gap: '10px',
                           fontSize: '0.86rem',
                         }}
                       >
-                        <strong>{isIt ? cv.def.name_it : cv.def.name_en}</strong>
-                        <span className="oa-mono" style={{ fontWeight: 700, color: 'var(--quiet)' }}>
-                          {pct}% {lbl}
-                        </span>
+                        <CoreValueBadge id={cv.def.id} size={32} />
+                        <div style={{ flex: 1, minWidth: 0 }}>
+                          <strong style={{ display: 'block', lineHeight: 1.25 }}>{isIt ? cv.def.name_it : cv.def.name_en}</strong>
+                          <span className="oa-mono" style={{ fontSize: '0.76rem', fontWeight: 600, color: 'var(--accent-em)' }}>
+                            {pct}% {lbl}
+                          </span>
+                        </div>
                       </div>
                     );
                   })}

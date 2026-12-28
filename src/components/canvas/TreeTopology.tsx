@@ -156,7 +156,7 @@ function resolveRowOverlaps<T extends { x: number }>(
   return sorted;
 }
 
-const LEFT_GUTTER = 122;
+const LEFT_GUTTER = 24;
 const T1_W = 156;
 const T1_H = 66;
 const T1_GAP = 172;
@@ -251,7 +251,6 @@ export function TreeTopology({
 
   // Theme-aware canvas & node palette (zero white-on-white in dark mode)
   const canvasBg = isDark ? '#101915' : '#EEF2EC';
-  const gutterBg = isDark ? '#15221C' : '#E3E9DF';
   const gutterStroke = isDark ? 'rgba(205, 224, 212, 0.14)' : '#CBD4C7';
   const nodeFillNormal = isDark ? '#1A2B23' : '#FFFFFF';
   const nodeFillGraft = isDark ? '#3B1E15' : '#FCEAE3';
@@ -523,39 +522,6 @@ export function TreeTopology({
           role="img"
           aria-label={isIt ? 'Albero del ragionamento' : 'Reasoning tree'}
         >
-          {/* Dedicated left label gutter — guaranteed never covered by any card */}
-          <rect x="0" y="0" width={LEFT_GUTTER - 6} height={laidOut.H} fill={gutterBg} />
-          <line
-            x1={LEFT_GUTTER - 6}
-            y1="0"
-            x2={LEFT_GUTTER - 6}
-            y2={laidOut.H}
-            stroke={gutterStroke}
-            strokeWidth="1.5"
-          />
-          <text x="16" y="64" fill={nodeTextSub} fontSize="10.5" fontFamily='-apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, sans-serif' fontWeight="700">
-            {isIt ? 'ORIGINE' : 'ORIGIN'}
-          </text>
-          <text x="16" y="194" fill={isDark ? '#8EB3A0' : '#234739'} fontSize="10.5" fontFamily="var(--sans)" fontWeight="700">
-            {isIt ? 'RADICI · T1' : 'ROOTS · T1'}
-          </text>
-          {laidOut.hasT2 && (
-            <text x="16" y="318" fill={nodeTextSub} fontSize="10.5" fontFamily='-apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, sans-serif' fontWeight="700">
-              {isIt ? 'RAMI · T2' : 'BRANCHES · T2'}
-            </text>
-          )}
-          {laidOut.hasT3 && (
-            <text
-              x="16"
-              y={laidOut.hasT2 ? 434 : 318}
-              fill={nodeTextSub}
-              fontSize="10.5"
-              fontFamily='-apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, sans-serif'
-              fontWeight="700"
-            >
-              {isIt ? 'CHIOMA · T3' : 'CANOPY · T3'}
-            </text>
-          )}
 
           {/* Connectors: Root -> Tier 1 */}
           {laidOut.t1Nodes.map((n) => {

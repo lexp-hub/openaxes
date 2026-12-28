@@ -13,14 +13,18 @@ import {
   GitBranch,
   Image as ImageIcon,
   LayoutGrid,
+  Landmark,
   RotateCcw,
+  Scale,
   Shield,
   SlidersHorizontal,
+  Sparkles,
 } from 'lucide-react';
 import { AXIS_COLORS, AxisIcon } from '@/components/icons/AxisIcon';
 import {
   GOV_CATEGORY_MAP,
   GovernmentCategoryBadge,
+  SpectrumIcon,
   classifyGovernmentCategory,
 } from '@/components/icons/SubAxisIcon';
 import { CompassProjection } from '@/components/canvas/CompassProjection';
@@ -518,17 +522,7 @@ export default function ResultsPage() {
           {/* Left Column: Iconic Editorial Verdict */}
           <div style={{ minWidth: 0 }}>
             <div className="oa-kicker" style={{ marginBottom: '12px', flexWrap: 'wrap' }}>
-              <span
-                style={{
-                  width: '8px',
-                  height: '8px',
-                  borderRadius: '999px',
-                  background: topFamily.color,
-                  display: 'inline-block',
-                  flexShrink: 0,
-                }}
-                aria-hidden="true"
-              />
+              <SpectrumIcon id={topFamily.id} size={14} color={topFamily.color} />
               <span>{locale === 'it' ? topFamily.title_it : topFamily.title_en}</span>
               <span aria-hidden="true" style={{ opacity: 0.45 }}>·</span>
               <span>
@@ -1136,29 +1130,52 @@ export default function ResultsPage() {
           scrollMarginTop: '132px',
         }}
       >
-        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
-          <h2 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 28px)' }}>
-            {locale === 'it' ? 'Profilo approfondito' : 'Deep profile'}
-          </h2>
-          <div className="oa-segmented" style={{ flexWrap: 'wrap' }}>
-            {(
-              [
-                ['emblems_values', locale === 'it' ? 'Valori e Sotto-assi' : 'Values & Sub-Axes'],
-                ['conflicts_policy', locale === 'it' ? 'Conflitti e Policy' : 'Conflicts & Policy'],
-                ['government_cabinet', locale === 'it' ? 'Governo e Gabinetto' : 'Government & Cabinet'],
-                ['distinction', locale === 'it' ? 'Distinzione' : 'Distinction'],
-              ] as const
-            ).map(([tabKey, tabLabel]) => (
-              <button
-                key={tabKey}
-                type="button"
-                className="oa-seg-btn"
-                data-active={profileTab === tabKey}
-                onClick={() => setProfileTab(tabKey)}
-              >
-                {tabLabel}
-              </button>
-            ))}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
+            <div>
+              <h2 className="oa-serif" style={{ margin: '0 0 4px', fontSize: 'clamp(22px, 2.6vw, 28px)' }}>
+                {locale === 'it' ? 'Profilo approfondito' : 'Deep profile'}
+              </h2>
+              <p className="oa-muted" style={{ margin: 0, fontSize: '0.88rem' }}>
+                {profileTab === 'emblems_values'
+                  ? locale === 'it'
+                    ? 'I tuoi 30 valori chiave con logo dedicato e i 12 sotto-assi per area.'
+                    : 'Your 30 core values with custom badges and 12 domain sub-axes.'
+                  : profileTab === 'conflicts_policy'
+                  ? locale === 'it'
+                    ? 'Prendi posizione su 18 dilemmi personali, moderni e storici e su 8 temi di policy.'
+                    : 'Review or override 18 personal, modern, and historical dilemmas plus 8 policy issues.'
+                  : profileTab === 'government_cabinet'
+                  ? locale === 'it'
+                    ? 'La forma di governo più affine, il tuo gabinetto ideale e le posizioni più distanti.'
+                    : 'Your closest form of government, 5-seat ideal cabinet, and farthest opposites.'
+                  : locale === 'it'
+                  ? 'Quali assi ti distinguono di più rispetto al centro statistico.'
+                  : 'Which axes set your profile furthest apart from the baseline.'}
+              </p>
+            </div>
+
+            <div className="oa-segmented" style={{ flexWrap: 'wrap' }}>
+              {(
+                [
+                  ['emblems_values', locale === 'it' ? '30 Valori e Sotto-assi' : '30 Values & Sub-Axes', LayoutGrid],
+                  ['conflicts_policy', locale === 'it' ? '18 Conflitti e Policy' : '18 Conflicts & Policy', Scale],
+                  ['government_cabinet', locale === 'it' ? 'Governo e Gabinetto' : 'Government & Cabinet', Landmark],
+                  ['distinction', locale === 'it' ? 'Distinzione' : 'Distinction', Sparkles],
+                ] as const
+              ).map(([tabKey, tabLabel, Icon]) => (
+                <button
+                  key={tabKey}
+                  type="button"
+                  className="oa-seg-btn"
+                  data-active={profileTab === tabKey}
+                  onClick={() => setProfileTab(tabKey)}
+                >
+                  <Icon size={13} aria-hidden="true" />
+                  <span>{tabLabel}</span>
+                </button>
+              ))}
+            </div>
           </div>
         </div>
 

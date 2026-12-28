@@ -176,18 +176,22 @@ export function QuestionCard({
             gap: '8px',
           }}
         >
-          <div className="oa-kicker" style={{ gap: '7px' }}>
+          <div className="oa-kicker" style={{ gap: '8px' }}>
             <span
               style={{
-                width: '7px',
-                height: '7px',
-                borderRadius: '999px',
-                background: axisColor,
-                display: 'inline-block',
+                width: '26px',
+                height: '26px',
+                borderRadius: '8px',
+                background: `${axisColor}18`,
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
                 flexShrink: 0,
               }}
               aria-hidden="true"
-            />
+            >
+              <AxisIcon axis={node.category} size={14} color={axisColor} strokeWidth={2.1} />
+            </span>
             <span style={{ color: 'var(--ink-strong)' }}>{categoryName}</span>
             <span aria-hidden="true" style={{ opacity: 0.45 }}>·</span>
             <span>{tierLabel}</span>

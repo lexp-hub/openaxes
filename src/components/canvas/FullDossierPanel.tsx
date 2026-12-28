@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { CoreValueBadge } from '@/components/icons/CoreValueIcon';
 import {
   DomainIcon,
   GOV_CATEGORY_MAP,
@@ -118,8 +119,8 @@ export function FullDossierPanel({
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '36px' }}>
-      {/* 1. Circular Identity Emblems */}
-      {showEmblemsValues && (
+      {/* 1. Circular Identity Emblems (only in 'all' view; Overview already displays them) */}
+      {section === 'all' && (
       <section className="oa-card">
         <h2 className="oa-serif" style={{ margin: '0 0 1.2rem', fontSize: '23px', color: 'var(--ink-strong)' }}>
           {isIt ? `I Tuoi ${emblems.length} Emblemi` : `Your ${emblems.length} Identity Emblems`}
@@ -417,24 +418,23 @@ export function FullDossierPanel({
                 key={cv.def.id}
                 style={{
                   background: 'var(--card-soft)',
-                  borderLeft: '3px solid var(--accent-em)',
-                  padding: '11px 13px',
-                  borderRadius: '10px',
+                  padding: '12px 13px',
+                  borderRadius: '12px',
                   display: 'flex',
-                  justifyContent: 'space-between',
                   alignItems: 'center',
-                  gap: '10px',
+                  gap: '11px',
                 }}
               >
-                <div style={{ minWidth: 0 }}>
+                <CoreValueBadge id={cv.def.id} size={34} />
+                <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ fontSize: '0.66rem', color: 'var(--quiet)', textTransform: 'uppercase', letterSpacing: '0.04em', fontWeight: 600 }}>
                     {cat}
                   </div>
-                  <div style={{ fontSize: '0.92rem', fontWeight: 600, lineHeight: 1.25, color: 'var(--ink-strong)' }}>
+                  <div style={{ fontSize: '0.9rem', fontWeight: 600, lineHeight: 1.24, color: 'var(--ink-strong)' }}>
                     {chosen}
                   </div>
                 </div>
-                <span className="oa-mono" style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--accent-em)' }}>
+                <span className="oa-mono" style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--accent-em)', flexShrink: 0 }}>
                   {domPct}%
                 </span>
               </div>

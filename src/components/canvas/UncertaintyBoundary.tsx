@@ -155,8 +155,22 @@ export function UncertaintyBoundary({
                   marginBottom: '8px',
                 }}
               >
-                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', minWidth: 0 }}>
-                  <AxisIcon axis={axisName} size={14} color="var(--quiet)" strokeWidth={1.85} />
+                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      width: '24px',
+                      height: '24px',
+                      borderRadius: '999px',
+                      background: `${color}18`,
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      flexShrink: 0,
+                    }}
+                  >
+                    <AxisIcon axis={axisName} size={13} color={color} strokeWidth={2.05} />
+                  </span>
                   <strong style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--ink-strong)' }}>
                     {it ? it.name : axisName}
                   </strong>

@@ -97,25 +97,38 @@ export function CompassProjection({
     ctx.fillStyle = isDark ? '#171F1C' : '#F4F6F2';
     ctx.fillRect(pad, pad, inner, inner);
 
-    // Whisper-soft muted quadrant washes (~4% opacity)
+    // Distinct, refined 4-quadrant political washes
     const half = inner / 2;
     const washes = isDark
       ? [
-          [pad, pad, 'rgba(179, 82, 67, 0.055)'],
-          [pad + half, pad, 'rgba(59, 107, 140, 0.055)'],
-          [pad, pad + half, 'rgba(70, 120, 75, 0.06)'],
-          [pad + half, pad + half, 'rgba(166, 118, 50, 0.055)'],
+          [pad, pad, 'rgba(214, 96, 86, 0.22)'],
+          [pad + half, pad, 'rgba(82, 148, 210, 0.22)'],
+          [pad, pad + half, 'rgba(74, 172, 124, 0.23)'],
+          [pad + half, pad + half, 'rgba(220, 168, 66, 0.23)'],
         ] as const
       : [
-          [pad, pad, 'rgba(179, 82, 67, 0.045)'],
-          [pad + half, pad, 'rgba(59, 107, 140, 0.045)'],
-          [pad, pad + half, 'rgba(45, 111, 91, 0.05)'],
-          [pad + half, pad + half, 'rgba(166, 118, 50, 0.045)'],
+          [pad, pad, 'rgba(182, 74, 66, 0.19)'],
+          [pad + half, pad, 'rgba(52, 114, 174, 0.19)'],
+          [pad, pad + half, 'rgba(42, 136, 92, 0.20)'],
+          [pad + half, pad + half, 'rgba(198, 144, 42, 0.20)'],
         ] as const;
     for (const [qx, qy, fill] of washes) {
       ctx.fillStyle = fill;
       ctx.fillRect(qx, qy, half, half);
     }
+
+    // Subtle quadrant corner labels so all 4 poles read at a glance
+    ctx.font = '700 8.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillStyle = isDark ? 'rgba(255, 198, 192, 0.68)' : 'rgba(128, 38, 32, 0.65)';
+    ctx.fillText(isIt ? 'AUT · SIN' : 'AUTH-LEFT', pad + 8, pad + 14);
+    ctx.fillStyle = isDark ? 'rgba(192, 232, 210, 0.68)' : 'rgba(24, 92, 58, 0.65)';
+    ctx.fillText(isIt ? 'LIB · SIN' : 'LIB-LEFT', pad + 8, pad + inner - 8);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = isDark ? 'rgba(192, 222, 250, 0.68)' : 'rgba(26, 72, 120, 0.65)';
+    ctx.fillText(isIt ? 'AUT · DES' : 'AUTH-RIGHT', pad + inner - 8, pad + 14);
+    ctx.fillStyle = isDark ? 'rgba(248, 226, 176, 0.68)' : 'rgba(128, 86, 14, 0.68)';
+    ctx.fillText(isIt ? 'LIB · DES' : 'LIB-RIGHT', pad + inner - 8, pad + inner - 8);
     ctx.restore();
 
     // Crisp hairline gridlines at -50 / +50

@@ -2,7 +2,21 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { ArrowLeft, Clock, RotateCcw } from 'lucide-react';
+import {
+  ArrowLeft,
+  Clock,
+  Coins,
+  Compass,
+  Cpu,
+  Flame,
+  Globe,
+  Landmark,
+  RotateCcw,
+  Scale,
+  Shield,
+  Sprout,
+  Users,
+} from 'lucide-react';
 import { Shell } from '@/components/layout/Shell';
 import { GlossaryText, GlossaryTooltip } from '@/components/questionnaire/GlossaryText';
 import theoreticalAnchors from '@/data/anchors/theoretical_anchors.json';
@@ -59,6 +73,21 @@ function shuffleIds(ids: readonly string[]): string[] {
     arr[j] = tmp;
   }
   return arr;
+}
+
+function TestTopicIcon({ icon, category, color }: { icon?: string; category?: string; color: string }) {
+  const key = (icon || category || '').toLowerCase();
+  const props = { size: 14, color, strokeWidth: 2.1, 'aria-hidden': true as const };
+  if (key.includes('econ') || key.includes('coin')) return <Coins {...props} />;
+  if (key.includes('ethic') || key.includes('moral') || key.includes('scale') || key.includes('just')) return <Scale {...props} />;
+  if (key.includes('geo') || key.includes('globe') || key.includes('world') || key.includes('euro')) return <Globe {...props} />;
+  if (key.includes('tech') || key.includes('cpu') || key.includes('ai')) return <Cpu {...props} />;
+  if (key.includes('eco') || key.includes('sprout') || key.includes('planet')) return <Sprout {...props} />;
+  if (key.includes('dem') || key.includes('state') || key.includes('landmark') || key.includes('gov')) return <Landmark {...props} />;
+  if (key.includes('cult') || key.includes('user') || key.includes('left') || key.includes('right')) return <Users {...props} />;
+  if (key.includes('shield') || key.includes('lib')) return <Shield {...props} />;
+  if (key.includes('flame') || key.includes('change') || key.includes('scen')) return <Flame {...props} />;
+  return <Compass {...props} />;
 }
 
 export default function PlayCatalogTestPage() {
@@ -528,10 +557,24 @@ export default function PlayCatalogTestPage() {
               }}
             >
               <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
-                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px' }}>
-                  <span className="oa-mono" style={{ fontSize: '0.74rem', fontWeight: 700, color: test.accent }}>
-                    {LENGTH_META[lengthMode].label.toUpperCase()} ·{' '}
-                    {isIt ? `${answeredCount} / ${totalCount}` : `${answeredCount} / ${totalCount}`}
+                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px' }}>
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      width: '26px',
+                      height: '26px',
+                      borderRadius: '8px',
+                      background: `${test.accent}18`,
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      flexShrink: 0,
+                    }}
+                  >
+                    <TestTopicIcon icon={test.icon} category={test.category} color={test.accent} />
+                  </span>
+                  <span className="oa-mono" style={{ fontSize: '0.74rem', fontWeight: 700, color: 'var(--ink-strong)' }}>
+                    {LENGTH_META[lengthMode].label.toUpperCase()} · {answeredCount} / {totalCount}
                   </span>
                   {deferredIds.length > 0 && (
                     <span
