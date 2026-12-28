@@ -18,9 +18,10 @@ export function staggerStyle(index: number, extra?: CSSProperties): CSSPropertie
 }
 
 /**
- * Lightweight one-shot IntersectionObserver hook for crisp entrance motion.
- * Never re-hides or blurs elements that have already entered the viewport, and
- * falls back cleanly on scroll so tall sections never stay stuck hidden.
+ * Bidirectional IntersectionObserver hook that replays crisp entrances both
+ * scrolling down and scrolling back up. Strict off-screen-only reset guarantees
+ * tall sections never disappear while any part remains in the viewport, and
+ * a rAF-throttled scroll listener catches fast anchor jumps immediately.
  */
 export function useInView<T extends HTMLElement = HTMLElement>(options?: {
   threshold?: number;
@@ -28,18 +29,18 @@ export function useInView<T extends HTMLElement = HTMLElement>(options?: {
 }): { ref: React.RefObject<T | null>; state: RevealState } {
   const ref = useRef<T | null>(null);
   const [state, setState] = useState<RevealState>('ready');
-  const revealedRef = useRef<boolean>(false);
-  const threshold = options?.threshold ?? 0.01;
-  const rootMargin = options?.rootMargin ?? '0px 0px 80px 0px';
+  const lastStateRef = useRef<RevealState>('ready');
+  const threshold = options?.threshold ?? 0;
+  const rootMargin = options?.rootMargin ?? '-20px 0px -40px 0px';
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || typeof window === 'undefined' || revealedRef.current) return;
+    if (!el || typeof window === 'undefined') return;
 
-    const reveal = () => {
-      if (!revealedRef.current) {
-        revealedRef.current = true;
-        setState('revealed-down');
+    const commit = (next: RevealState) => {
+      if (lastStateRef.current !== next) {
+        lastStateRef.current = next;
+        setState(next);
       }
     };
 
@@ -47,25 +48,34 @@ export function useInView<T extends HTMLElement = HTMLElement>(options?: {
       typeof window.matchMedia === 'function' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced || typeof IntersectionObserver === 'undefined') {
-      reveal();
+      commit('revealed-down');
       return;
     }
 
-    const rect = el.getBoundingClientRect();
-    if (rect.top <= window.innerHeight + 40) {
-      reveal();
-      return;
-    }
+    const syncFromRect = (rect: DOMRect) => {
+      const vh = window.innerHeight;
+      if (rect.top >= vh - 8) {
+        commit('pending-down');
+      } else if (rect.bottom <= 8) {
+        commit('pending-up');
+      } else {
+        commit(lastStateRef.current === 'pending-up' ? 'revealed-up' : 'revealed-down');
+      }
+    };
 
-    setState('pending-down');
+    syncFromRect(el.getBoundingClientRect());
 
     const obs = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight + 40) {
-            reveal();
-            obs.disconnect();
-            break;
+          const rect = entry.boundingClientRect;
+          const vh = window.innerHeight;
+          if (entry.isIntersecting || (rect.bottom > 12 && rect.top < vh - 12)) {
+            commit(lastStateRef.current === 'pending-up' ? 'revealed-up' : 'revealed-down');
+          } else if (rect.top >= vh - 8) {
+            commit('pending-down');
+          } else if (rect.bottom <= 8) {
+            commit('pending-up');
           }
         }
       },
@@ -73,19 +83,24 @@ export function useInView<T extends HTMLElement = HTMLElement>(options?: {
     );
     obs.observe(el);
 
-    const onScrollCheck = () => {
-      if (revealedRef.current) return;
-      const r = el.getBoundingClientRect();
-      if (r.top <= window.innerHeight + 60) {
-        reveal();
-        obs.disconnect();
-      }
+    let rafId: number | null = null;
+    const onScroll = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = null;
+        const rect = el.getBoundingClientRect();
+        const vh = window.innerHeight;
+        if (rect.bottom > 12 && rect.top < vh - 12) {
+          commit(lastStateRef.current === 'pending-up' ? 'revealed-up' : 'revealed-down');
+        }
+      });
     };
-    window.addEventListener('scroll', onScrollCheck, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
 
     return () => {
       obs.disconnect();
-      window.removeEventListener('scroll', onScrollCheck);
+      window.removeEventListener('scroll', onScroll);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
     };
   }, [threshold, rootMargin]);
 

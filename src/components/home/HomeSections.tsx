@@ -867,25 +867,32 @@ export function HomeAccuracySection() {
             const xNorm = centerX - barW / 2;
             const xExact = centerX + (barW / 2 + gap);
 
+            const baselineY = plotTop + plotH;
             const drawBar = (
               key: string,
               x: number,
               pct: number,
               fill: string,
-              textColor: string
+              textColor: string,
+              barIdx: number
             ) => {
               const y = yFor(pct);
-              const h = Math.max(2, plotTop + plotH - y);
+              const h = Math.max(2, baselineY - y);
               return (
                 <g key={key}>
-                  <rect
-                    x={x}
-                    y={y}
-                    width={barW}
-                    height={h}
-                    rx={6}
-                    fill={fill}
-                  />
+                  <g
+                    className="oa-bar-rise"
+                    style={staggerStyle(barIdx, { transformOrigin: `0px ${baselineY}px` })}
+                  >
+                    <rect
+                      x={x}
+                      y={y}
+                      width={barW}
+                      height={h}
+                      rx={6}
+                      fill={fill}
+                    />
+                  </g>
                   <text
                     x={x + barW / 2}
                     y={y - 8}
@@ -903,9 +910,9 @@ export function HomeAccuracySection() {
 
             return (
               <g key={row.mode}>
-                {drawBar(`${row.mode}-raw`, xRaw, row.rawTop3, cRaw, cRawText)}
-                {drawBar(`${row.mode}-norm`, xNorm, row.normTop3, cNorm, cNormText)}
-                {drawBar(`${row.mode}-exact`, xExact, row.exactTop1, cExact, cExactText)}
+                {drawBar(`${row.mode}-raw`, xRaw, row.rawTop3, cRaw, cRawText, idx * 3)}
+                {drawBar(`${row.mode}-norm`, xNorm, row.normTop3, cNorm, cNormText, idx * 3 + 1)}
+                {drawBar(`${row.mode}-exact`, xExact, row.exactTop1, cExact, cExactText, idx * 3 + 2)}
                 <text
                   x={centerX}
                   y={plotTop + plotH + 26}

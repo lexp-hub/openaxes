@@ -239,6 +239,7 @@ export default function TestsArchivePage() {
             position: 'relative',
             overflow: 'hidden',
             isolation: 'isolate',
+            clipPath: 'inset(0 round 22px)',
           }}
         >
           {/* Spectrum top accent ribbon */}
@@ -257,10 +258,11 @@ export default function TestsArchivePage() {
               overflow: 'hidden',
             }}
           >
-            {['#2563EB', '#DC2626', '#16A34A', '#7C3AED', '#0D9488', '#D97706'].map((col) => (
+            {['#2563EB', '#DC2626', '#16A34A', '#7C3AED', '#0D9488', '#D97706'].map((col, idx) => (
               <span
                 key={col}
-                style={{ background: col, display: 'block', height: '100%' }}
+                className="oa-antenna-seg"
+                style={staggerStyle(idx, { background: col, display: 'block', height: '100%' })}
               />
             ))}
           </div>

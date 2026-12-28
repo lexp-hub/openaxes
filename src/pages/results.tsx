@@ -381,6 +381,7 @@ export default function ResultsPage() {
           position: 'relative',
           overflow: 'hidden',
           isolation: 'isolate',
+          clipPath: 'inset(0 round 22px)',
         }}
       >
         {/* 6-Axis Signature Top Accent Ribbon */}
@@ -402,7 +403,8 @@ export default function ResultsPage() {
           {Object.values(AXIS_COLORS).map((col, idx) => (
             <span
               key={idx}
-              style={{ background: col, display: 'block', height: '100%' }}
+              className="oa-antenna-seg"
+              style={staggerStyle(idx, { background: col, display: 'block', height: '100%' })}
             />
           ))}
         </div>

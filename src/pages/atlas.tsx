@@ -503,6 +503,7 @@ export default function AtlasPage() {
             position: 'relative',
             overflow: 'hidden',
             isolation: 'isolate',
+            clipPath: 'inset(0 round 22px)',
           }}
         >
           <div
@@ -520,10 +521,11 @@ export default function AtlasPage() {
               overflow: 'hidden',
             }}
           >
-            {GOV_CATEGORIES.map((c) => (
+            {GOV_CATEGORIES.map((c, idx) => (
               <span
                 key={c.id}
-                style={{ background: c.color, display: 'block', height: '100%' }}
+                className="oa-antenna-seg"
+                style={staggerStyle(idx, { background: c.color, display: 'block', height: '100%' })}
               />
             ))}
           </div>

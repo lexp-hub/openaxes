@@ -603,122 +603,172 @@ a:focus-visible {
 }
 
 .oa-reveal {
-  transition: opacity 0.34s cubic-bezier(0.16, 1, 0.3, 1), transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
 
 .oa-reveal[data-state='pending-down'] {
   opacity: 0;
-  transform: translateY(10px);
+  transform: translateY(22px) scale(0.985);
+  transition: none;
 }
 
 .oa-reveal[data-state='pending-up'] {
   opacity: 0;
-  transform: translateY(-10px);
+  transform: translateY(-22px) scale(0.985);
+  transition: none;
 }
 
 .oa-reveal[data-state='revealed-down'],
 .oa-reveal[data-state='revealed-up'],
 .oa-reveal[data-state='ready'] {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
+  transition: opacity 0.52s cubic-bezier(0.16, 1, 0.3, 1), transform 0.52s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* =====================================================================
- * Crisp One-Shot Scroll Choreography (zero blur, never re-hides):
- * staggered cards, telescoping color bars, line draws, and icon pops
+ * Crisp Bidirectional Scroll Choreography (zero blur, off-screen reset):
+ * staggered cards, telescoping color bars, line draws, rising chart bars,
+ * and icon pops
  * ===================================================================== */
 [data-reveal-group='pending-down'] .oa-stagger-item {
   opacity: 0;
-  transform: translateY(12px);
+  transform: translateY(26px) scale(0.97);
+  transition: none;
 }
 
 [data-reveal-group='pending-up'] .oa-stagger-item {
   opacity: 0;
-  transform: translateY(-12px);
+  transform: translateY(-24px) scale(0.97);
+  transition: none;
 }
 
 [data-reveal-group='revealed-down'] .oa-stagger-item,
-[data-reveal-group='revealed-up'] .oa-stagger-item,
+[data-reveal-group='revealed-up'] .oa-stagger-item {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition: opacity 0.54s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.54s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--oa-i, 0) * 55ms);
+}
+
 [data-reveal-group='ready'] .oa-stagger-item {
   opacity: 1;
-  transform: translateY(0);
-  transition: opacity 0.34s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
-  transition-delay: calc(var(--oa-i, 0) * 40ms);
+  transform: translateY(0) scale(1);
 }
 
 [data-reveal-group='pending-down'] .oa-antenna-seg {
   transform: scaleX(0);
-  opacity: 0.28;
+  opacity: 0.25;
   transform-origin: left center;
+  transition: none;
 }
 
 [data-reveal-group='pending-up'] .oa-antenna-seg {
   transform: scaleX(0);
-  opacity: 0.28;
+  opacity: 0.25;
   transform-origin: right center;
+  transition: none;
 }
 
-[data-reveal-group='revealed-down'] .oa-antenna-seg,
-[data-reveal-group='ready'] .oa-antenna-seg {
+[data-reveal-group='revealed-down'] .oa-antenna-seg {
   transform: scaleX(1);
   opacity: 1;
   transform-origin: left center;
-  transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease;
-  transition-delay: calc(var(--oa-i, 0) * 45ms);
+  transition: transform 0.52s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.32s ease;
+  transition-delay: calc(var(--oa-i, 0) * 65ms);
 }
 
 [data-reveal-group='revealed-up'] .oa-antenna-seg {
   transform: scaleX(1);
   opacity: 1;
   transform-origin: right center;
-  transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease;
-  transition-delay: calc(var(--oa-i, 0) * 45ms);
+  transition: transform 0.52s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.32s ease;
+  transition-delay: calc(var(--oa-i, 0) * 65ms);
+}
+
+[data-reveal-group='ready'] .oa-antenna-seg {
+  transform: scaleX(1);
+  opacity: 1;
 }
 
 [data-reveal-group='pending-down'] .oa-line-draw {
   transform: scaleX(0);
   transform-origin: left center;
+  transition: none;
 }
 
 [data-reveal-group='pending-up'] .oa-line-draw {
   transform: scaleX(0);
   transform-origin: right center;
+  transition: none;
 }
 
-[data-reveal-group='revealed-down'] .oa-line-draw,
-[data-reveal-group='ready'] .oa-line-draw {
+[data-reveal-group='revealed-down'] .oa-line-draw {
   transform: scaleX(1);
   transform-origin: left center;
-  transition: transform 0.48s cubic-bezier(0.16, 1, 0.3, 1);
-  transition-delay: calc(var(--oa-i, 0) * 80ms);
+  transition: transform 0.58s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--oa-i, 0) * 95ms);
 }
 
 [data-reveal-group='revealed-up'] .oa-line-draw {
   transform: scaleX(1);
   transform-origin: right center;
-  transition: transform 0.48s cubic-bezier(0.16, 1, 0.3, 1);
-  transition-delay: calc(var(--oa-i, 0) * 80ms);
+  transition: transform 0.58s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--oa-i, 0) * 95ms);
+}
+
+[data-reveal-group='ready'] .oa-line-draw {
+  transform: scaleX(1);
+}
+
+.oa-bar-rise {
+  transform-box: view-box;
+}
+
+[data-reveal-group='pending-down'] .oa-bar-rise,
+[data-reveal-group='pending-up'] .oa-bar-rise {
+  transform: scaleY(0);
+  opacity: 0;
+  transition: none;
+}
+
+[data-reveal-group='revealed-down'] .oa-bar-rise,
+[data-reveal-group='revealed-up'] .oa-bar-rise {
+  transform: scaleY(1);
+  opacity: 1;
+  transition: transform 0.62s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease;
+  transition-delay: calc(var(--oa-i, 0) * 55ms);
+}
+
+[data-reveal-group='ready'] .oa-bar-rise {
+  transform: scaleY(1);
+  opacity: 1;
 }
 
 [data-reveal-group='pending-down'] .oa-icon-pop {
-  transform: scale(0.84);
+  transform: scale(0.6) rotate(-6deg);
   opacity: 0;
+  transition: none;
 }
 
 [data-reveal-group='pending-up'] .oa-icon-pop {
-  transform: scale(0.84);
+  transform: scale(0.6) rotate(6deg);
   opacity: 0;
+  transition: none;
 }
 
 [data-reveal-group='revealed-down'] .oa-icon-pop,
-[data-reveal-group='revealed-up'] .oa-icon-pop,
-[data-reveal-group='ready'] .oa-icon-pop {
-  transform: scale(1);
+[data-reveal-group='revealed-up'] .oa-icon-pop {
+  transform: scale(1) rotate(0deg);
   opacity: 1;
-  transition: transform 0.38s cubic-bezier(0.34, 1.4, 0.64, 1), opacity 0.28s ease;
-  transition-delay: calc(var(--oa-i, 0) * 35ms + 50ms);
+  transition: transform 0.52s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+  transition-delay: calc(var(--oa-i, 0) * 50ms + 70ms);
+}
+
+[data-reveal-group='ready'] .oa-icon-pop {
+  transform: scale(1) rotate(0deg);
+  opacity: 1;
 }
 
 .oa-band-dark {
@@ -1260,6 +1310,7 @@ html[data-theme='dark'] .oa-deck-peek {
   .oa-stagger-item,
   .oa-antenna-seg,
   .oa-line-draw,
+  .oa-bar-rise,
   .oa-icon-pop {
     transition: none !important;
     opacity: 1 !important;
