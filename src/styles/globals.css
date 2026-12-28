@@ -2059,18 +2059,18 @@ html[data-theme='dark'] .oa-island-sticky[data-stuck='true'] .oa-island-pill {
 
 .oa-island-pill[data-active='true'],
 .oa-island-sticky[data-stuck='true'] .oa-island-pill[data-active='true'] {
-  background: #182620;
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.18);
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+  border-color: rgba(255, 255, 255, 0.22);
   font-weight: 600;
-  box-shadow: 0 6px 20px rgba(15, 25, 20, 0.22);
+  box-shadow: 0 6px 20px rgba(15, 25, 20, 0.24);
 }
 
 html[data-theme='dark'] .oa-island-pill[data-active='true'],
 html[data-theme='dark'] .oa-island-sticky[data-stuck='true'] .oa-island-pill[data-active='true'] {
-  background: #e6eee8;
+  background: #8eb3a0;
   color: #101513;
-  border-color: transparent;
+  border-color: rgba(255, 255, 255, 0.16);
   font-weight: 600;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.36);
 }

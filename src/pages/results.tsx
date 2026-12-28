@@ -203,9 +203,16 @@ export default function ResultsPage() {
     { key: 'posters' as const, en: 'Posters & Compare', it: 'Poster e Confronto', Icon: ImageIcon },
   ];
 
-  // Hash-aware tab routing so links like #compass, #reasoning-tree, #deep-profile, #posters still work
+  // Hash-aware initial jump + live scroll-spy across all 4 zones
   useEffect(() => {
     if (typeof window === 'undefined') return;
+    const zones: Array<{ id: string; key: 'overview' | 'tree' | 'profile' | 'posters' }> = [
+      { id: 'compass', key: 'overview' },
+      { id: 'reasoning-tree', key: 'tree' },
+      { id: 'deep-profile', key: 'profile' },
+      { id: 'posters', key: 'posters' },
+    ];
+
     const applyHash = () => {
       const h = window.location.hash;
       if (h === '#reasoning-tree') setActiveTab('tree');
@@ -214,28 +221,67 @@ export default function ResultsPage() {
       else if (h === '#distinction') {
         setActiveTab('profile');
         setProfileTab('distinction');
+        const target = document.getElementById('deep-profile');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
       } else if (h === '#compass') {
         setActiveTab('overview');
       }
+      if (h) {
+        const el = document.getElementById(h.slice(1));
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     };
+
+    let raf = 0;
+    const updateActiveZone = () => {
+      raf = 0;
+      const nearBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+      if (nearBottom) {
+        setActiveTab('posters');
+        return;
+      }
+      let current: 'overview' | 'tree' | 'profile' | 'posters' = 'overview';
+      for (const z of zones) {
+        const el = document.getElementById(z.id);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= 185) {
+          current = z.key;
+        }
+      }
+      setActiveTab(current);
+    };
+
+    const onScroll = () => {
+      if (!raf) raf = window.requestAnimationFrame(updateActiveZone);
+    };
+
     applyHash();
+    updateActiveZone();
     window.addEventListener('hashchange', applyHash);
-    return () => window.removeEventListener('hashchange', applyHash);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      if (raf) window.cancelAnimationFrame(raf);
+      window.removeEventListener('hashchange', applyHash);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
   }, []);
 
   const selectMainTab = (next: 'overview' | 'tree' | 'profile' | 'posters') => {
     setActiveTab(next);
     if (typeof window !== 'undefined') {
       const hashMap = {
-        overview: '#compass',
-        tree: '#reasoning-tree',
-        profile: '#deep-profile',
-        posters: '#posters',
+        overview: 'compass',
+        tree: 'reasoning-tree',
+        profile: 'deep-profile',
+        posters: 'posters',
       } as const;
-      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}${hashMap[next]}`);
-      if (navStuck) {
-        sentinelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+      const targetId = hashMap[next];
+      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#${targetId}`);
+      document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
 
@@ -892,7 +938,7 @@ export default function ResultsPage() {
         data-stuck={navStuck}
         aria-label={locale === 'it' ? 'Sezioni del risultato' : 'Result sections'}
       >
-        <div className="oa-island-row" role="tablist">
+        <div className="oa-island-row">
           {mainTabs.map((tab) => {
             const active = activeTab === tab.key;
             const Icon = tab.Icon;
@@ -900,8 +946,7 @@ export default function ResultsPage() {
               <button
                 key={tab.key}
                 type="button"
-                role="tab"
-                aria-selected={active}
+                aria-current={active ? 'location' : undefined}
                 data-active={active}
                 onClick={() => selectMainTab(tab.key)}
                 className="oa-island-pill"
@@ -914,311 +959,333 @@ export default function ResultsPage() {
         </div>
       </nav>
 
-      {/* TAB 1: Overview — Full-Width 2-Col 6 Axes, Compass + Spectra, Identity Emblems */}
-      {activeTab === 'overview' && (
-        <div key="tab-overview" className="oa-card-enter" style={{ display: 'flex', flexDirection: 'column', gap: '36px' }}>
-          <section id="compass">
-            <UncertaintyBoundary
-              columns={2}
-              positions={positions}
-              doubt={doubt}
-              simulating={simulating}
-              onToggleSimulate={handleToggleSimulate}
-              onChangeAxis={handleChangeSimAxis}
-              onResetSimulation={handleResetSimulation}
-            />
-          </section>
+      {/* ZONE 1: Overview — Full-Width 2-Col 6 Axes, Compass + Spectra, Identity Emblems */}
+      <section
+        id="compass"
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '36px',
+          scrollMarginTop: '132px',
+          paddingBottom: '48px',
+        }}
+      >
+        <UncertaintyBoundary
+          columns={2}
+          positions={positions}
+          doubt={doubt}
+          simulating={simulating}
+          onToggleSimulate={handleToggleSimulate}
+          onChangeAxis={handleChangeSimAxis}
+          onResetSimulation={handleResetSimulation}
+        />
 
-          <section className="oa-section-band">
-            <div className="oa-open-split" style={{ alignItems: 'stretch' }}>
-              <CompassProjection positions={positions} doubt={doubt} topAnchors={effectiveRankedAnchors} />
-              <SpectraRoseChart positions={positions} doubt={doubt} />
-            </div>
-          </section>
-
-          <section className="oa-section-band">
-            <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'baseline', gap: '12px', marginBottom: '22px' }}>
-              <h2 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 28px)' }}>
-                {locale === 'it' ? 'Emblemi identitari' : 'Identity emblems'}
-              </h2>
-              <button
-                type="button"
-                className="oa-ghost-btn"
-                style={{ color: 'var(--accent-em)', fontWeight: 600 }}
-                onClick={() => selectMainTab('profile')}
-              >
-                {locale === 'it' ? 'Esplora profilo completo →' : 'Open full profile →'}
-              </button>
-            </div>
-            <div className="oa-grid-4 oa-mobile-2col" style={{ gap: '24px 18px', justifyItems: 'center' }}>
-              {emblems.map((em) => (
-                <IdentityEmblemBadge key={em.id} emblem={em} locale={locale} />
-              ))}
-            </div>
-          </section>
+        <div className="oa-open-split" style={{ alignItems: 'stretch' }}>
+          <CompassProjection positions={positions} doubt={doubt} topAnchors={effectiveRankedAnchors} />
+          <SpectraRoseChart positions={positions} doubt={doubt} />
         </div>
-      )}
 
-      {/* TAB 2: Reasoning Tree — Full-width Tree + 6-Axis Radar & Revisions */}
-      {activeTab === 'tree' && (
-        <div key="tab-tree" className="oa-card-enter" style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
-          <section id="reasoning-tree">
-            <div style={{ marginBottom: '16px' }}>
-              <h2 className="oa-serif" style={{ margin: '0 0 4px', fontSize: 'clamp(22px, 2.6vw, 28px)' }}>
-                {locale === 'it' ? 'Albero delle risposte' : 'Reasoning tree'}
-              </h2>
-              <p className="oa-muted" style={{ margin: 0, fontSize: '0.9rem' }}>
-                {locale === 'it'
-                  ? 'Clicca un nodo o usa lo zoom per ispezionare ogni ramo e revisione.'
-                  : 'Click any node or use zoom to inspect each branch and revision.'}
-              </p>
-            </div>
-
-            <TreeTopology
-              responses={responses}
-              recalibrationEvents={recalibrationEvents}
-              positions={positions}
-              doubt={doubt}
-            />
-          </section>
-
-          <section className="oa-open-split" style={{ alignItems: 'stretch' }}>
-            <SpiderTopology positions={positions} doubt={doubt} />
-
-            <div
-              className="oa-card"
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '1.25rem',
-                height: '100%',
-              }}
-            >
-              <div>
-                <h3 className="oa-serif" style={{ margin: '0 0 0.65rem', fontSize: '20px' }}>
-                  {locale === 'it' ? 'Revisioni e Correzioni' : 'Revisions & Self-Corrections'}
-                </h3>
-                {recalibrationEvents.length === 0 ? (
-                  <p className="oa-muted" style={{ margin: 0, fontSize: '0.9rem' }}>
-                    {t.noGrafts}
-                  </p>
-                ) : (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                    {recalibrationEvents.map((ev) => (
-                      <div
-                        key={ev.rule_id}
-                        style={{
-                          padding: '0.6rem 0 0.6rem 1rem',
-                          borderLeft: '3px solid var(--accent-crimson)',
-                        }}
-                      >
-                        <div style={{ fontSize: '0.86rem', fontWeight: 600, color: 'var(--accent-crimson)' }}>
-                          {t.triggeredBy} “{ev.triggered_by_choice}”
-                        </div>
-                        <p style={{ margin: '0.25rem 0', fontSize: '0.88rem', lineHeight: 1.5 }}>
-                          {locale === 'it' ? RECAL_IT[ev.rule_id] ?? ev.description : ev.description}
-                        </p>
-                        <div className="oa-mono" style={{ fontSize: '0.75rem', color: 'var(--quiet)' }}>
-                          {ev.applied_updates
-                            .map(
-                              (u) =>
-                                `${u.axis}: ${(u.recalibration_factor * 100).toFixed(0)}, +${u.uncertainty_penalty.toFixed(0)}% ${locale === 'it' ? 'dubbio' : 'doubt'}`
-                            )
-                            .join(' | ')}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              {/* Balanced 6-Axis Certainty Breakdown */}
-              <div style={{ borderTop: '1px solid var(--hair)', paddingTop: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '8px' }}>
-                  <span style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--ink-strong)' }}>
-                    {locale === 'it' ? 'Certezza sui 6 assi' : '6-Axis Certainty Breakdown'}
-                  </span>
-                  <span className="oa-mono" style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--accent-em)' }}>
-                    {Math.round(coherence)}% {locale === 'it' ? 'media' : 'avg'}
-                  </span>
-                </div>
-                {CORE_AXES_ORDER.map((axisName, idx) => {
-                  const certainty = Math.max(0, Math.min(100, Math.round(100 - (doubt[idx] ?? 0))));
-                  const pos = Math.round(positions[idx] ?? 0);
-                  const color = AXIS_COLORS[axisName];
-                  const label = locale === 'it' ? AXIS_IT[axisName].name : axisName;
-                  return (
-                    <div key={axisName} style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', fontSize: '0.84rem' }}>
-                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', color: 'var(--ink-strong)', fontWeight: 500 }}>
-                          <AxisIcon axis={axisName} size={14} color="var(--quiet)" />
-                          {label}
-                        </span>
-                        <span className="oa-mono" style={{ fontSize: '0.76rem', color: 'var(--quiet)' }}>
-                          {pos > 0 ? `+${pos}` : pos} · {certainty}%
-                        </span>
-                      </div>
-                      <div style={{ height: '5px', borderRadius: '999px', background: 'var(--hair-strong)', overflow: 'hidden' }}>
-                        <div style={{ width: `${certainty}%`, height: '100%', borderRadius: '999px', background: color }} />
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </section>
-        </div>
-      )}
-
-      {/* TAB 3: Deep Profile — Clean Segmented Sub-Sections */}
-      {activeTab === 'profile' && (
-        <section id="deep-profile" key="tab-profile" className="oa-card-enter" style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
+        <div className="oa-section-band" style={{ paddingBottom: 0 }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'baseline', gap: '12px', marginBottom: '22px' }}>
             <h2 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 28px)' }}>
-              {locale === 'it' ? 'Profilo approfondito' : 'Deep profile'}
+              {locale === 'it' ? 'Emblemi identitari' : 'Identity emblems'}
             </h2>
-            <div className="oa-segmented" style={{ flexWrap: 'wrap' }}>
-              {(
-                [
-                  ['emblems_values', locale === 'it' ? 'Valori e Sotto-assi' : 'Values & Sub-Axes'],
-                  ['conflicts_policy', locale === 'it' ? 'Conflitti e Policy' : 'Conflicts & Policy'],
-                  ['government_cabinet', locale === 'it' ? 'Governo e Gabinetto' : 'Government & Cabinet'],
-                  ['distinction', locale === 'it' ? 'Distinzione' : 'Distinction'],
-                ] as const
-              ).map(([tabKey, tabLabel]) => (
-                <button
-                  key={tabKey}
-                  type="button"
-                  className="oa-seg-btn"
-                  data-active={profileTab === tabKey}
-                  onClick={() => setProfileTab(tabKey)}
-                >
-                  {tabLabel}
-                </button>
-              ))}
-            </div>
+            <button
+              type="button"
+              className="oa-ghost-btn"
+              style={{ color: 'var(--accent-em)', fontWeight: 600 }}
+              onClick={() => selectMainTab('profile')}
+            >
+              {locale === 'it' ? 'Esplora profilo completo →' : 'Open full profile →'}
+            </button>
+          </div>
+          <div className="oa-grid-4 oa-mobile-2col" style={{ gap: '24px 18px', justifyItems: 'center' }}>
+            {emblems.map((em) => (
+              <IdentityEmblemBadge key={em.id} emblem={em} locale={locale} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ZONE 2: Reasoning Tree — Full-width Tree + 6-Axis Radar & Revisions */}
+      <section
+        id="reasoning-tree"
+        className="oa-section-band"
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '32px',
+          scrollMarginTop: '132px',
+        }}
+      >
+        <div>
+          <div style={{ marginBottom: '16px' }}>
+            <h2 className="oa-serif" style={{ margin: '0 0 4px', fontSize: 'clamp(22px, 2.6vw, 28px)' }}>
+              {locale === 'it' ? 'Albero delle risposte' : 'Reasoning tree'}
+            </h2>
+            <p className="oa-muted" style={{ margin: 0, fontSize: '0.9rem' }}>
+              {locale === 'it'
+                ? 'Clicca un nodo o usa lo zoom per ispezionare ogni ramo e revisione.'
+                : 'Click any node or use zoom to inspect each branch and revision.'}
+            </p>
           </div>
 
-          <div key={profileTab} className="oa-card-enter">
-            {profileTab === 'distinction' ? (
-              <div id="distinction">
-                <DistinctionPanel
-                  positions={positions}
-                  doubt={doubt}
-                  recalibrationEvents={recalibrationEvents}
-                />
-              </div>
-            ) : (
-              <FullDossierPanel
-                section={profileTab}
-                positions={positions}
-                doubt={doubt}
-                responses={responses}
-                rankedAnchors={effectiveRankedAnchors}
-                conflictOverrides={conflictOverrides}
-                onSetConflictOverride={setConflictOverride}
-              />
-            )}
-          </div>
-        </section>
-      )}
+          <TreeTopology
+            responses={responses}
+            recalibrationEvents={recalibrationEvents}
+            positions={positions}
+            doubt={doubt}
+          />
+        </div>
 
-      {/* TAB 4: Posters & Compare — Export Studio, Reading List, Affinities, More Tests */}
-      {activeTab === 'posters' && (
-        <div key="tab-posters" className="oa-card-enter" style={{ display: 'flex', flexDirection: 'column', gap: '36px' }}>
-          <section id="posters">
-            <ShareResultCard
-              modeLabel={modeCfg.label}
-              positions={positions}
-              doubt={doubt}
-              rankedAnchors={effectiveRankedAnchors}
-              graftCount={recalibrationEvents.length}
-              responses={responses}
-              recalibrationEvents={recalibrationEvents}
-              conflictOverrides={conflictOverrides}
-              archiveResults={archiveResults}
-              exportOptions={exportOptions}
-              onToggleOption={toggleExportOption}
-              onDownloadCarouselZip={() => void handleExportCarouselZip()}
-              zipBusy={zipBusy}
-              defaultFormat="compact"
-              headlineOverride={headlineOverride}
-            />
-          </section>
+        <div className="oa-open-split" style={{ alignItems: 'stretch' }}>
+          <SpiderTopology positions={positions} doubt={doubt} />
 
-          <section className="oa-section-band" style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
-            <ReadingListPanel rankedAnchors={effectiveRankedAnchors} limit={4} />
-            <ExploreAffinities
-              mode={modeCfg.label}
-              positions={positions}
-              doubt={doubt}
-              rankedAnchors={effectiveRankedAnchors}
-            />
-          </section>
-
-          <section id="more-tests" className="oa-section-band">
-            <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '12px', marginBottom: '20px' }}>
-              <div>
-                <h2 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 26px)', color: 'var(--ink-strong)' }}>
-                  {locale === 'it' ? 'Arricchisci i tuoi poster con altri test' : 'Add more tests to your exports'}
-                </h2>
-                <p className="oa-muted" style={{ margin: '4px 0 0', fontSize: '14px' }}>
-                  {locale === 'it'
-                    ? 'Ogni test completato viene incluso automaticamente in poster, ZIP e PDF.'
-                    : 'Completed tests are automatically added to your posters, ZIP, and PDF.'}
+          <div
+            className="oa-card"
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '1.25rem',
+              height: '100%',
+            }}
+          >
+            <div>
+              <h3 className="oa-serif" style={{ margin: '0 0 0.65rem', fontSize: '20px' }}>
+                {locale === 'it' ? 'Revisioni e Correzioni' : 'Revisions & Self-Corrections'}
+              </h3>
+              {recalibrationEvents.length === 0 ? (
+                <p className="oa-muted" style={{ margin: 0, fontSize: '0.9rem' }}>
+                  {t.noGrafts}
                 </p>
-              </div>
-              <Link href="/tests" className="oa-btn oa-btn-secondary" style={{ padding: '7px 15px', fontSize: '12.5px' }}>
-                {locale === 'it' ? 'Apri Archivio →' : 'Open Archive →'}
-              </Link>
-            </div>
-
-            <div className="oa-grid-4" style={{ gap: '14px' }}>
-              {RECOMMENDED_ARCHIVE_TESTS.map((rec) => {
-                const done = archiveResults.find((a) => a.testId === rec.id);
-                return (
-                  <Link
-                    key={rec.id}
-                    href={rec.href}
-                    className="oa-card-hover"
-                    style={{
-                      display: 'flex',
-                      flexDirection: 'column',
-                      justifyContent: 'space-between',
-                      gap: '12px',
-                      padding: '18px',
-                      borderRadius: '12px',
-                      background: done ? 'var(--brand-soft)' : 'var(--card-soft)',
-                      border: done ? '1px solid var(--accent-em)' : 'none',
-                    }}
-                  >
-                    <div>
-                      <strong style={{ display: 'block', fontSize: '14.5px', color: 'var(--ink-strong)', lineHeight: 1.25, marginBottom: '4px' }}>
-                        {locale === 'it' ? rec.title_it : rec.title_en}
-                      </strong>
-                      <div style={{ fontSize: '12.5px', color: 'var(--quiet)', lineHeight: 1.45 }}>
-                        {done
-                          ? locale === 'it'
-                            ? `Esito: ${done.topArchetype.title_it} (${Math.round(done.topArchetype.fitPct)}%)`
-                            : `Result: ${done.topArchetype.title_en} (${Math.round(done.topArchetype.fitPct)}%)`
-                          : locale === 'it'
-                          ? rec.desc_it
-                          : rec.desc_en}
+              ) : (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                  {recalibrationEvents.map((ev) => (
+                    <div
+                      key={ev.rule_id}
+                      style={{
+                        padding: '0.6rem 0 0.6rem 1rem',
+                        borderLeft: '3px solid var(--accent-crimson)',
+                      }}
+                    >
+                      <div style={{ fontSize: '0.86rem', fontWeight: 600, color: 'var(--accent-crimson)' }}>
+                        {t.triggeredBy} “{ev.triggered_by_choice}”
+                      </div>
+                      <p style={{ margin: '0.25rem 0', fontSize: '0.88rem', lineHeight: 1.5 }}>
+                        {locale === 'it' ? RECAL_IT[ev.rule_id] ?? ev.description : ev.description}
+                      </p>
+                      <div className="oa-mono" style={{ fontSize: '0.75rem', color: 'var(--quiet)' }}>
+                        {ev.applied_updates
+                          .map(
+                            (u) =>
+                              `${u.axis}: ${(u.recalibration_factor * 100).toFixed(0)}, +${u.uncertainty_penalty.toFixed(0)}% ${locale === 'it' ? 'dubbio' : 'doubt'}`
+                          )
+                          .join(' | ')}
                       </div>
                     </div>
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '12px', fontWeight: 600, color: 'var(--accent-em)' }}>
-                      {done && <CheckCircle2 size={13} aria-hidden="true" />}
-                      {done
-                        ? locale === 'it' ? 'Incluso nei poster' : 'Included in exports'
-                        : locale === 'it' ? 'Fai il test →' : 'Take test →'}
-                    </span>
-                  </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Balanced 6-Axis Certainty Breakdown */}
+            <div style={{ borderTop: '1px solid var(--hair)', paddingTop: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '8px' }}>
+                <span style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--ink-strong)' }}>
+                  {locale === 'it' ? 'Certezza sui 6 assi' : '6-Axis Certainty Breakdown'}
+                </span>
+                <span className="oa-mono" style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--accent-em)' }}>
+                  {Math.round(coherence)}% {locale === 'it' ? 'media' : 'avg'}
+                </span>
+              </div>
+              {CORE_AXES_ORDER.map((axisName, idx) => {
+                const certainty = Math.max(0, Math.min(100, Math.round(100 - (doubt[idx] ?? 0))));
+                const pos = Math.round(positions[idx] ?? 0);
+                const color = AXIS_COLORS[axisName];
+                const label = locale === 'it' ? AXIS_IT[axisName].name : axisName;
+                return (
+                  <div key={axisName} style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', fontSize: '0.84rem' }}>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', color: 'var(--ink-strong)', fontWeight: 500 }}>
+                        <AxisIcon axis={axisName} size={14} color="var(--quiet)" />
+                        {label}
+                      </span>
+                      <span className="oa-mono" style={{ fontSize: '0.76rem', color: 'var(--quiet)' }}>
+                        {pos > 0 ? `+${pos}` : pos} · {certainty}%
+                      </span>
+                    </div>
+                    <div style={{ height: '5px', borderRadius: '999px', background: 'var(--hair-strong)', overflow: 'hidden' }}>
+                      <div style={{ width: `${certainty}%`, height: '100%', borderRadius: '999px', background: color }} />
+                    </div>
+                  </div>
                 );
               })}
             </div>
-          </section>
+          </div>
         </div>
-      )}
+      </section>
+
+      {/* ZONE 3: Deep Profile — Clean Segmented Sub-Sections */}
+      <section
+        id="deep-profile"
+        className="oa-section-band"
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '24px',
+          scrollMarginTop: '132px',
+        }}
+      >
+        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
+          <h2 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 28px)' }}>
+            {locale === 'it' ? 'Profilo approfondito' : 'Deep profile'}
+          </h2>
+          <div className="oa-segmented" style={{ flexWrap: 'wrap' }}>
+            {(
+              [
+                ['emblems_values', locale === 'it' ? 'Valori e Sotto-assi' : 'Values & Sub-Axes'],
+                ['conflicts_policy', locale === 'it' ? 'Conflitti e Policy' : 'Conflicts & Policy'],
+                ['government_cabinet', locale === 'it' ? 'Governo e Gabinetto' : 'Government & Cabinet'],
+                ['distinction', locale === 'it' ? 'Distinzione' : 'Distinction'],
+              ] as const
+            ).map(([tabKey, tabLabel]) => (
+              <button
+                key={tabKey}
+                type="button"
+                className="oa-seg-btn"
+                data-active={profileTab === tabKey}
+                onClick={() => setProfileTab(tabKey)}
+              >
+                {tabLabel}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div key={profileTab} className="oa-card-enter">
+          {profileTab === 'distinction' ? (
+            <div id="distinction">
+              <DistinctionPanel
+                positions={positions}
+                doubt={doubt}
+                recalibrationEvents={recalibrationEvents}
+              />
+            </div>
+          ) : (
+            <FullDossierPanel
+              section={profileTab}
+              positions={positions}
+              doubt={doubt}
+              responses={responses}
+              rankedAnchors={effectiveRankedAnchors}
+              conflictOverrides={conflictOverrides}
+              onSetConflictOverride={setConflictOverride}
+            />
+          )}
+        </div>
+      </section>
+
+      {/* ZONE 4: Posters & Compare — Export Studio, Reading List, Affinities, More Tests */}
+      <section
+        id="posters"
+        className="oa-section-band"
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '36px',
+          scrollMarginTop: '132px',
+        }}
+      >
+        <ShareResultCard
+          modeLabel={modeCfg.label}
+          positions={positions}
+          doubt={doubt}
+          rankedAnchors={effectiveRankedAnchors}
+          graftCount={recalibrationEvents.length}
+          responses={responses}
+          recalibrationEvents={recalibrationEvents}
+          conflictOverrides={conflictOverrides}
+          archiveResults={archiveResults}
+          exportOptions={exportOptions}
+          onToggleOption={toggleExportOption}
+          onDownloadCarouselZip={() => void handleExportCarouselZip()}
+          zipBusy={zipBusy}
+          defaultFormat="compact"
+          headlineOverride={headlineOverride}
+        />
+
+        <div className="oa-section-band" style={{ display: 'flex', flexDirection: 'column', gap: '24px', paddingBottom: 0 }}>
+          <ReadingListPanel rankedAnchors={effectiveRankedAnchors} limit={4} />
+          <ExploreAffinities
+            mode={modeCfg.label}
+            positions={positions}
+            doubt={doubt}
+            rankedAnchors={effectiveRankedAnchors}
+          />
+        </div>
+
+        <div id="more-tests" className="oa-section-band" style={{ paddingBottom: 0 }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '12px', marginBottom: '20px' }}>
+            <div>
+              <h2 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 26px)', color: 'var(--ink-strong)' }}>
+                {locale === 'it' ? 'Arricchisci i tuoi poster con altri test' : 'Add more tests to your exports'}
+              </h2>
+              <p className="oa-muted" style={{ margin: '4px 0 0', fontSize: '14px' }}>
+                {locale === 'it'
+                  ? 'Ogni test completato viene incluso automaticamente in poster, ZIP e PDF.'
+                  : 'Completed tests are automatically added to your posters, ZIP, and PDF.'}
+              </p>
+            </div>
+            <Link href="/tests" className="oa-btn oa-btn-secondary" style={{ padding: '7px 15px', fontSize: '12.5px' }}>
+              {locale === 'it' ? 'Apri Archivio →' : 'Open Archive →'}
+            </Link>
+          </div>
+
+          <div className="oa-grid-4" style={{ gap: '14px' }}>
+            {RECOMMENDED_ARCHIVE_TESTS.map((rec) => {
+              const done = archiveResults.find((a) => a.testId === rec.id);
+              return (
+                <Link
+                  key={rec.id}
+                  href={rec.href}
+                  className="oa-card-hover"
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'space-between',
+                    gap: '12px',
+                    padding: '18px',
+                    borderRadius: '12px',
+                    background: done ? 'var(--brand-soft)' : 'var(--card-soft)',
+                    border: done ? '1px solid var(--accent-em)' : 'none',
+                  }}
+                >
+                  <div>
+                    <strong style={{ display: 'block', fontSize: '14.5px', color: 'var(--ink-strong)', lineHeight: 1.25, marginBottom: '4px' }}>
+                      {locale === 'it' ? rec.title_it : rec.title_en}
+                    </strong>
+                    <div style={{ fontSize: '12.5px', color: 'var(--quiet)', lineHeight: 1.45 }}>
+                      {done
+                        ? locale === 'it'
+                          ? `Esito: ${done.topArchetype.title_it} (${Math.round(done.topArchetype.fitPct)}%)`
+                          : `Result: ${done.topArchetype.title_en} (${Math.round(done.topArchetype.fitPct)}%)`
+                        : locale === 'it'
+                        ? rec.desc_it
+                        : rec.desc_en}
+                    </div>
+                  </div>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '12px', fontWeight: 600, color: 'var(--accent-em)' }}>
+                    {done && <CheckCircle2 size={13} aria-hidden="true" />}
+                    {done
+                      ? locale === 'it' ? 'Incluso nei poster' : 'Included in exports'
+                      : locale === 'it' ? 'Fai il test →' : 'Take test →'}
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
 
       {/* Bottom Full-Bleed Dark Forest Band (flush above dark footer) */}
       <ScrollReveal>
