@@ -15,11 +15,11 @@ interface CompassProjectionProps {
 }
 
 /**
- * Modern 4-corner gradient Political Compass card with:
+ * Calm Economist/NYT-inspired Cartesian coordinate plane:
  * - Standard orientation (Centralized / Authority TOP, Distributed / Liberty BOTTOM)
- * - Top-6 ideological anchor dots with crisp readable pill labels
- * - 3 companion vertical spectrum bars (Trad/Prog, Coll/Mkt, Ind/Eco)
- * - 3 tinted ideological summary pills
+ * - Soft botanical canvas with whisper-subtle quadrant washes & hairline gridlines
+ * - Top-6 ideological anchor dots with collision-avoided labels
+ * - Clean solid user dot without outer halo circle
  */
 export function CompassProjection({
   positions,
@@ -87,48 +87,39 @@ export function CompassProjection({
 
     ctx.clearRect(0, 0, size, size);
 
-    // Smooth 4-corner color gradient matching the poster compass
-    const steps = 18;
-    const cw = inner / steps;
-    const tl: [number, number, number] = [235, 92, 118]; // Auth-Left
-    const tr: [number, number, number] = [88, 152, 235]; // Auth-Right
-    const bl: [number, number, number] = [104, 206, 134]; // Lib-Left
-    const br: [number, number, number] = [245, 208, 92]; // Lib-Right
-
+    // Calm Economist/NYT-inspired Cartesian plane surface
     ctx.save();
     ctx.beginPath();
     ctx.roundRect(pad, pad, inner, inner, 10);
     ctx.clip();
-    for (let iy = 0; iy < steps; iy++) {
-      const ty = iy / (steps - 1);
-      for (let ix = 0; ix < steps; ix++) {
-        const tx = ix / (steps - 1);
-        const r = Math.round(
-          (1 - tx) * (1 - ty) * tl[0] +
-            tx * (1 - ty) * tr[0] +
-            (1 - tx) * ty * bl[0] +
-            tx * ty * br[0]
-        );
-        const g = Math.round(
-          (1 - tx) * (1 - ty) * tl[1] +
-            tx * (1 - ty) * tr[1] +
-            (1 - tx) * ty * bl[1] +
-            tx * ty * br[1]
-        );
-        const b = Math.round(
-          (1 - tx) * (1 - ty) * tl[2] +
-            tx * (1 - ty) * tr[2] +
-            (1 - tx) * ty * bl[2] +
-            tx * ty * br[2]
-        );
-        ctx.fillStyle = `rgb(${r},${g},${b})`;
-        ctx.fillRect(pad + ix * cw, pad + iy * cw, cw + 0.8, cw + 0.8);
-      }
+
+    // Base surface
+    ctx.fillStyle = isDark ? '#171F1C' : '#F4F6F2';
+    ctx.fillRect(pad, pad, inner, inner);
+
+    // Whisper-soft muted quadrant washes (~4% opacity)
+    const half = inner / 2;
+    const washes = isDark
+      ? [
+          [pad, pad, 'rgba(179, 82, 67, 0.055)'],
+          [pad + half, pad, 'rgba(59, 107, 140, 0.055)'],
+          [pad, pad + half, 'rgba(70, 120, 75, 0.06)'],
+          [pad + half, pad + half, 'rgba(166, 118, 50, 0.055)'],
+        ] as const
+      : [
+          [pad, pad, 'rgba(179, 82, 67, 0.045)'],
+          [pad + half, pad, 'rgba(59, 107, 140, 0.045)'],
+          [pad, pad + half, 'rgba(45, 111, 91, 0.05)'],
+          [pad + half, pad + half, 'rgba(166, 118, 50, 0.045)'],
+        ] as const;
+    for (const [qx, qy, fill] of washes) {
+      ctx.fillStyle = fill;
+      ctx.fillRect(qx, qy, half, half);
     }
     ctx.restore();
 
-    // Subtle gridlines
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.36)';
+    // Crisp hairline gridlines at -50 / +50
+    ctx.strokeStyle = isDark ? 'rgba(220, 232, 225, 0.08)' : 'rgba(21, 37, 30, 0.07)';
     ctx.lineWidth = 1;
     for (const tick of [-50, 50]) {
       const gx = toPx(tick);
@@ -141,9 +132,9 @@ export function CompassProjection({
       ctx.stroke();
     }
 
-    // Center axes
-    ctx.strokeStyle = 'rgba(17, 24, 39, 0.42)';
-    ctx.lineWidth = 1.4;
+    // Center axes at 0
+    ctx.strokeStyle = isDark ? 'rgba(220, 232, 225, 0.28)' : 'rgba(21, 37, 30, 0.28)';
+    ctx.lineWidth = 1.25;
     ctx.beginPath();
     ctx.moveTo(toPx(0), pad);
     ctx.lineTo(toPx(0), pad + inner);
@@ -151,9 +142,9 @@ export function CompassProjection({
     ctx.lineTo(pad + inner, toPy(0));
     ctx.stroke();
 
-    // Border
-    ctx.strokeStyle = 'rgba(17, 24, 39, 0.25)';
-    ctx.lineWidth = 1.25;
+    // Clean outer frame
+    ctx.strokeStyle = isDark ? 'rgba(220, 232, 225, 0.14)' : 'rgba(21, 37, 30, 0.14)';
+    ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.roundRect(pad, pad, inner, inner, 10);
     ctx.stroke();
@@ -166,11 +157,15 @@ export function CompassProjection({
     for (const { match, ax, ay } of plottedAnchors) {
       const id = match.anchor.anchor_id;
       const active = id === hoveredId || id === selectedId;
-      ctx.fillStyle = active ? '#182620' : '#FFFFFF';
-      ctx.strokeStyle = active ? '#FFFFFF' : 'rgba(17, 24, 39, 0.65)';
-      ctx.lineWidth = active ? 2.1 : 1.3;
+      ctx.fillStyle = active
+        ? isDark ? '#DCE7E0' : '#182620'
+        : isDark ? '#93A69B' : '#FFFFFF';
+      ctx.strokeStyle = active
+        ? isDark ? '#101513' : '#FFFFFF'
+        : isDark ? '#171F1C' : 'rgba(21, 37, 30, 0.55)';
+      ctx.lineWidth = active ? 2 : 1.3;
       ctx.beginPath();
-      ctx.arc(ax, ay, active ? 5.5 : 4, 0, Math.PI * 2);
+      ctx.arc(ax, ay, active ? 5.2 : 3.8, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
     }
@@ -264,52 +259,60 @@ export function CompassProjection({
       const nearX = Math.max(chosen.x, Math.min(ax, chosen.x + chosen.w));
       const nearY = Math.max(chosen.y, Math.min(ay, chosen.y + chosen.h));
       if (Math.hypot(nearX - ax, nearY - ay) > 8) {
-        ctx.strokeStyle = active ? 'rgba(17, 24, 39, 0.78)' : 'rgba(17, 24, 39, 0.45)';
-        ctx.lineWidth = active ? 1.2 : 0.9;
+        ctx.strokeStyle = active
+          ? isDark ? 'rgba(220, 232, 225, 0.65)' : 'rgba(24, 38, 32, 0.6)'
+          : isDark ? 'rgba(220, 232, 225, 0.25)' : 'rgba(24, 38, 32, 0.28)';
+        ctx.lineWidth = active ? 1.1 : 0.85;
         ctx.beginPath();
         ctx.moveTo(ax, ay);
         ctx.lineTo(nearX, nearY);
         ctx.stroke();
       }
 
-      ctx.fillStyle = active ? '#182620' : 'rgba(255, 255, 255, 0.92)';
-      ctx.strokeStyle = active ? '#FFFFFF' : 'rgba(17, 24, 39, 0.25)';
-      ctx.lineWidth = active ? 1.3 : 0.8;
+      ctx.fillStyle = active
+        ? isDark ? '#DCE7E0' : '#182620'
+        : isDark ? 'rgba(23, 31, 28, 0.94)' : 'rgba(255, 255, 255, 0.94)';
+      ctx.strokeStyle = active
+        ? isDark ? '#DCE7E0' : '#182620'
+        : isDark ? 'rgba(220, 232, 225, 0.16)' : 'rgba(21, 37, 30, 0.15)';
+      ctx.lineWidth = active ? 1.1 : 0.8;
       ctx.beginPath();
       ctx.roundRect(chosen.x, chosen.y, chosen.w, chosen.h, 4);
       ctx.fill();
       ctx.stroke();
-      ctx.fillStyle = active ? '#FFFFFF' : '#111827';
+      ctx.fillStyle = active
+        ? isDark ? '#101513' : '#FFFFFF'
+        : isDark ? '#DCE7E0' : '#182620';
       ctx.textAlign = 'left';
       ctx.fillText(shortLbl, chosen.x + 5, chosen.y + 10.6);
     }
 
-    // Respondent dot (clean marker without outer halo circle)
-    ctx.fillStyle = '#111827';
+    // Respondent marker (single crisp solid dot, zero outer halo)
+    ctx.fillStyle = isDark ? '#8EB3A0' : '#234739';
     ctx.beginPath();
-    ctx.arc(ux, uy, 7.5, 0, Math.PI * 2);
+    ctx.arc(ux, uy, 6.5, 0, Math.PI * 2);
     ctx.fill();
-    ctx.strokeStyle = '#FFFFFF';
-    ctx.lineWidth = 2.4;
+    ctx.strokeStyle = isDark ? '#101513' : '#FFFFFF';
+    ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.arc(ux, uy, 7.5, 0, Math.PI * 2);
+    ctx.arc(ux, uy, 6.5, 0, Math.PI * 2);
     ctx.stroke();
 
-    // Outer labels
-    ctx.fillStyle = isDark ? '#CBD7D0' : '#374151';
-    ctx.font = '700 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    // Outer edge labels
+    ctx.fillStyle = isDark ? '#93A69B' : '#56635B';
+    ctx.font = '600 10px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText(isIt ? 'CENTRALIZZATO / AUTORITÀ' : 'AUTHORITY / CENTRALIZED', size / 2, 18);
-    ctx.fillText(isIt ? 'DISTRIBUITO / LIBERTÀ' : 'LIBERTY / DISTRIBUTED', size / 2, size - 11);
+    ctx.fillText(isIt ? 'AUTORITÀ' : 'AUTHORITY', size / 2, 18);
+    ctx.fillText(isIt ? 'LIBERTÀ' : 'LIBERTY', size / 2, size - 11);
     ctx.save();
     ctx.translate(15, size / 2);
     ctx.rotate(-Math.PI / 2);
-    ctx.fillText(isIt ? 'COMUNI (-X)' : 'COMMONS (-X)', 0, 0);
+    ctx.fillText(isIt ? 'SINISTRA' : 'LEFT', 0, 0);
     ctx.restore();
     ctx.save();
     ctx.translate(size - 12, size / 2);
     ctx.rotate(-Math.PI / 2);
-    ctx.fillText(isIt ? 'MERCATI (+X)' : 'MARKETS (+X)', 0, 0);
+    ctx.fillText(isIt ? 'DESTRA' : 'RIGHT', 0, 0);
     ctx.restore();
   }, [point.x, point.y, plottedAnchors, hoveredId, selectedId, isIt, isDark]);
 
@@ -332,75 +335,55 @@ export function CompassProjection({
     return bestId;
   };
 
-  const vBars = [
-    { val: positions[2] ?? 0, topLbl: 'TRAD', botLbl: 'PROG', topC: '#3B82F6', botC: '#10B981' },
-    { val: positions[1] ?? 0, topLbl: 'COLL', botLbl: 'MKT', topC: '#EF4444', botC: '#0EA5E9' },
-    { val: positions[4] ?? 0, topLbl: 'IND', botLbl: 'ECO', topC: '#6B7280', botC: '#22C55E' },
-  ];
-
-  const econVal = positions[1] ?? 0;
-  const cultVal = positions[2] ?? 0;
   const familyLabel =
     point.x < 0 && point.y >= 0
       ? isIt ? 'Comuni Distribuiti' : 'Distributed Commons'
       : point.x < 0 && point.y < 0
-      ? isIt ? 'Sinistra Central.' : 'Centralized Left'
+      ? isIt ? 'Sinistra Centralizzata' : 'Centralized Left'
       : point.x >= 0 && point.y >= 0
-      ? isIt ? 'Mercato Libero' : 'Distributed Markets'
-      : isIt ? 'Ordine Mercato' : 'Centralized Markets';
+      ? isIt ? 'Mercati Distribuiti' : 'Distributed Markets'
+      : isIt ? 'Mercati Centralizzati' : 'Centralized Markets';
 
   return (
     <div
       className={embedded || borderless ? undefined : 'oa-card'}
       style={
         borderless
-          ? {
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '14px',
-            }
+          ? { display: 'flex', flexDirection: 'column', gap: '14px' }
           : embedded
           ? {
               display: 'flex',
               flexDirection: 'column',
               height: '100%',
               padding: '1rem 1.1rem',
-              borderRadius: '16px',
+              borderRadius: '14px',
               background: 'var(--card-bg)',
               border: '1px solid var(--card-border)',
             }
           : {
               display: 'flex',
               flexDirection: 'column',
-              gap: '12px',
+              gap: '14px',
+              height: '100%',
+              justifyContent: 'space-between',
             }
       }
     >
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          gap: '0.5rem',
-        }}
-      >
-        <h3 style={{ margin: 0, fontSize: '1.08rem', color: 'var(--ink-strong)' }}>{t.compassTitle}</h3>
-        <span
-          className="oa-mono"
-          style={{
-            fontSize: '0.78rem',
-            fontWeight: 700,
-            padding: '4px 10px',
-            borderRadius: '999px',
-            background: 'var(--card-soft)',
-            color: 'var(--ink-strong)',
-          }}
-        >
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '10px' }}>
+        <div style={{ minWidth: 0 }}>
+          <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 600, color: 'var(--ink-strong)' }}>
+            {t.compassTitle}
+          </h3>
+          <div style={{ fontSize: '0.82rem', color: 'var(--quiet)', marginTop: '2px' }}>
+            {familyLabel}
+          </div>
+        </div>
+        <span className="oa-mono" style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--quiet)', flexShrink: 0 }}>
           ({point.x.toFixed(0)}, {point.y.toFixed(0)})
         </span>
       </div>
 
-      <div className="oa-compass-row">
+      <div style={{ display: 'flex', justifyContent: 'center' }}>
         <canvas
           ref={canvasRef}
           onMouseMove={(e) => setHoveredId(hitTestAnchor(e.clientX, e.clientY))}
@@ -411,75 +394,33 @@ export function CompassProjection({
           }}
           style={{
             width: '100%',
-            maxWidth: borderless ? '410px' : '370px',
+            maxWidth: '380px',
             height: 'auto',
             aspectRatio: '1 / 1',
             display: 'block',
-            flex: '1 1 auto',
-            minWidth: 0,
             cursor: hoveredId ? 'pointer' : 'crosshair',
           }}
         />
-
-        {/* Companion vertical spectrum bars */}
-        <div className="oa-compass-vbars">
-          {vBars.map((vb) => {
-            const pct = ((vb.val + 100) / 200) * 100;
-            return (
-              <div key={vb.topLbl} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px' }}>
-                <span className="oa-mono" style={{ fontSize: '9px', fontWeight: 700, color: 'var(--quiet)' }}>
-                  {vb.topLbl}
-                </span>
-                <div
-                  className="oa-compass-vbar-track"
-                  style={{
-                    borderRadius: '999px',
-                    background: `linear-gradient(to bottom, ${vb.topC}, ${vb.botC})`,
-                    position: 'relative',
-                  }}
-                >
-                  <div
-                    style={{
-                      position: 'absolute',
-                      left: '-3px',
-                      right: '-3px',
-                      top: `calc(${pct}% - 2px)`,
-                      height: '4px',
-                      borderRadius: '2px',
-                      background: '#111827',
-                      boxShadow: '0 0 0 1.5px #FFFFFF',
-                    }}
-                  />
-                </div>
-                <span className="oa-mono" style={{ fontSize: '9px', fontWeight: 700, color: 'var(--quiet)' }}>
-                  {vb.botLbl}
-                </span>
-              </div>
-            );
-          })}
-        </div>
       </div>
 
-      {/* Interactive Thinker Tooltip / Hint */}
+      {/* Quiet single-line interactive thinker inspector */}
       <div
         style={{
-          minHeight: '34px',
+          minHeight: '28px',
+          paddingTop: '10px',
+          borderTop: '1px solid var(--hair)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
           gap: '8px',
-          padding: '6px 10px',
-          borderRadius: '10px',
-          background: 'var(--card-soft)',
-          border: '1px solid var(--card-border)',
-          fontSize: '0.78rem',
+          fontSize: '0.82rem',
           color: activeAnchorMatch ? 'var(--ink-strong)' : 'var(--quiet)',
         }}
       >
         {activeAnchorMatch ? (
           <>
             <span style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-              <strong>{activeAnchorMatch.anchor.thinker_name}</strong> — {activeAnchorMatch.anchor.label}
+              <strong>{activeAnchorMatch.anchor.thinker_name}</strong> · {activeAnchorMatch.anchor.label}
             </span>
             <span className="oa-mono" style={{ fontWeight: 700, color: 'var(--accent-em)', flexShrink: 0 }}>
               {Math.round(activeAnchorMatch.confidenceScore)}%
@@ -488,42 +429,10 @@ export function CompassProjection({
         ) : (
           <span>
             {isIt
-              ? 'Passa il mouse o clicca un pallino bianco per ispezionare il pensatore.'
-              : 'Hover or tap any white dot to inspect the thinker.'}
+              ? 'Passa il mouse o clicca un punto per ispezionare il pensatore.'
+              : 'Hover or tap any dot to inspect the thinker.'}
           </span>
         )}
-      </div>
-
-      {/* 3 Tinted summary pills */}
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
-          gap: '8px',
-        }}
-      >
-        <div style={{ padding: '8px 10px', borderRadius: '10px', background: 'var(--card-soft)' }}>
-          <div className="oa-mono" style={{ fontSize: '9px', color: 'var(--quiet)', fontWeight: 700 }}>
-            {isIt ? 'POLITICA' : 'POLITICALLY'}
-          </div>
-          <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--ink-strong)' }}>{familyLabel}</div>
-        </div>
-        <div style={{ padding: '8px 10px', borderRadius: '10px', background: isDark ? 'rgba(220, 38, 38, 0.14)' : '#FEE2E2' }}>
-          <div className="oa-mono" style={{ fontSize: '9px', color: isDark ? '#FCA5A5' : '#991B1B', fontWeight: 700 }}>
-            {isIt ? 'ECONOMIA' : 'ECONOMICALLY'}
-          </div>
-          <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--ink-strong)' }}>
-            {econVal < -25 ? (isIt ? 'Collettivo' : 'Collective') : econVal > 25 ? (isIt ? 'Mercato' : 'Market') : (isIt ? 'Misto' : 'Mixed')}
-          </div>
-        </div>
-        <div style={{ padding: '8px 10px', borderRadius: '10px', background: isDark ? 'rgba(14, 165, 233, 0.14)' : '#E0F2FE' }}>
-          <div className="oa-mono" style={{ fontSize: '9px', color: isDark ? '#7DD3FC' : '#0369A1', fontWeight: 700 }}>
-            {isIt ? 'SOCIETÀ' : 'SOCIALLY'}
-          </div>
-          <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--ink-strong)' }}>
-            {cultVal > 20 ? (isIt ? 'Pluralista' : 'Pluralist') : cultVal < -20 ? (isIt ? 'Tradizione' : 'Traditional') : (isIt ? 'Equilibrato' : 'Balanced')}
-          </div>
-        </div>
       </div>
     </div>
   );

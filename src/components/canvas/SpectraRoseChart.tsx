@@ -1,6 +1,5 @@
 import { useRef } from 'react';
 import { Download } from 'lucide-react';
-import { SpectrumBadge } from '@/components/icons/SubAxisIcon';
 import { staggerStyle, useInView } from '@/components/ui/ScrollReveal';
 import theoreticalAnchors from '@/data/anchors/theoretical_anchors.json';
 import type { TheoreticalAnchor } from '@/engine/dag/types';
@@ -70,21 +69,22 @@ export function SpectraRoseChart({ positions, doubt }: SpectraRoseChartProps) {
       URL.revokeObjectURL(url);
 
       let y = 122;
-      for (const row of breakdown) {
+      breakdown.forEach((row, idx) => {
         const label = isIt ? row.family.title_it : row.family.title_en;
-        ctx.fillStyle = row.family.color;
-        ctx.fillRect(452, y - 11, 12, 12);
+        const barCol = idx === 0 ? '#234739' : '#94A39B';
+        ctx.fillStyle = barCol;
+        ctx.fillRect(452, y - 10, 8, 8);
         ctx.fillStyle = '#17221D';
-        ctx.font = '600 16px -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif';
-        ctx.fillText(label, 474, y);
+        ctx.font = `${idx === 0 ? 700 : 500} 16px -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif`;
+        ctx.fillText(label, 468, y);
         ctx.fillStyle = '#5A625C';
         ctx.font = '400 13px -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif';
-        ctx.fillText(row.topAnchor.anchor.label, 474, y + 18);
+        ctx.fillText(row.topAnchor.anchor.label, 468, y + 18);
 
         ctx.fillStyle = '#E5E7EB';
-        ctx.fillRect(452, y + 26, 420, 5);
-        ctx.fillStyle = row.family.color;
-        ctx.fillRect(452, y + 26, (420 * row.scorePct) / 100, 5);
+        ctx.fillRect(452, y + 26, 420, 4);
+        ctx.fillStyle = barCol;
+        ctx.fillRect(452, y + 26, (420 * row.scorePct) / 100, 4);
 
         ctx.fillStyle = '#17221D';
         ctx.font = '700 15px -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif';
@@ -92,7 +92,7 @@ export function SpectraRoseChart({ positions, doubt }: SpectraRoseChartProps) {
         ctx.fillText(`${row.scorePct}%`, 916, y);
         ctx.textAlign = 'left';
         y += 50;
-      }
+      });
 
       const a = document.createElement('a');
       a.href = canvas.toDataURL('image/png');
@@ -122,60 +122,77 @@ export function SpectraRoseChart({ positions, doubt }: SpectraRoseChartProps) {
         padding: 'clamp(20px, 2.8vw, 28px)',
       }}
     >
-      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-start', gap: '10px' }}>
         <div>
-          <h3 className="oa-serif" style={{ margin: 0, fontSize: '21px', color: 'var(--ink-strong)' }}>
+          <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 600, color: 'var(--ink-strong)' }}>
             {isIt ? 'Spettri politici' : 'Political spectra'}
           </h3>
-          <p className="oa-muted" style={{ margin: '2px 0 0', fontSize: '0.84rem' }}>
+          <p className="oa-muted" style={{ margin: '2px 0 0', fontSize: '0.82rem' }}>
             {isIt
-              ? 'La tua affinità media e la corrente più vicina in ciascuna delle 8 famiglie.'
-              : 'Your proximity and closest tradition inside each of the 8 political families.'}
+              ? 'Affinità media con le 8 famiglie politiche.'
+              : 'Average proximity across the 8 political families.'}
           </p>
         </div>
 
         <button
           type="button"
-          className="oa-btn oa-btn-secondary"
-          style={{ padding: '6px 12px', fontSize: '12.5px', display: 'inline-flex', alignItems: 'center', gap: '5px' }}
+          className="oa-ghost-btn"
+          style={{ padding: '5px 10px', border: '1px solid var(--card-border)' }}
           onClick={handleExportPng}
         >
           <Download size={13} aria-hidden="true" />
-          {isIt ? 'Esporta PNG' : 'Export PNG'}
+          PNG
         </button>
       </div>
 
       <div
-        className="oa-open-split-center"
         style={{
-          gap: 'clamp(24px, 4vw, 48px)',
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))',
+          gap: '24px',
+          alignItems: 'center',
         }}
       >
         <div style={{ display: 'flex', justifyContent: 'center' }}>
           <svg
             ref={svgRef}
             viewBox="0 0 280 280"
-            width="280"
-            height="280"
+            width="240"
+            height="240"
             style={{ maxWidth: '100%', height: 'auto', display: 'block' }}
             role="img"
             aria-label={isIt ? 'Grafico a rosa degli spettri politici' : 'Political spectra polar rose chart'}
           >
+            {/* Subtle concentric guide rings */}
+            {[0.25, 0.5, 0.75, 1].map((t) => {
+              const ringR = innerR + (maxR - innerR) * t;
+              return (
+                <circle
+                  key={t}
+                  cx={cx}
+                  cy={cy}
+                  r={ringR}
+                  fill="none"
+                  stroke={isDark ? 'rgba(220,232,225,0.1)' : 'rgba(21,37,30,0.08)'}
+                  strokeWidth="1"
+                />
+              );
+            })}
             {breakdown.map((entry, idx) => {
               const startDeg = idx * step + gap / 2;
               const endDeg = (idx + 1) * step - gap / 2;
               const rVal = innerR + ((maxR - innerR) * Math.max(8, entry.scorePct)) / 100;
+              const alpha = idx === 0 ? 1 : Math.max(0.18, 0.52 - idx * 0.05);
+              const wedgeFill = isDark
+                ? idx === 0 ? '#8EB3A0' : `rgba(142, 179, 160, ${alpha.toFixed(2)})`
+                : idx === 0 ? '#234739' : `rgba(35, 71, 57, ${alpha.toFixed(2)})`;
               return (
                 <g key={entry.family.id}>
                   <path
                     d={wedgePath(cx, cy, innerR, maxR, startDeg, endDeg)}
-                    fill={entry.family.color}
-                    opacity={0.14}
+                    fill={isDark ? 'rgba(220,232,225,0.04)' : 'rgba(21,37,30,0.035)'}
                   />
-                  <path
-                    d={wedgePath(cx, cy, innerR, rVal, startDeg, endDeg)}
-                    fill={entry.family.color}
-                  >
+                  <path d={wedgePath(cx, cy, innerR, rVal, startDeg, endDeg)} fill={wedgeFill}>
                     <title>
                       {`${isIt ? entry.family.title_it : entry.family.title_en}: ${entry.scorePct}% (${entry.topAnchor.anchor.label})`}
                     </title>
@@ -183,13 +200,13 @@ export function SpectraRoseChart({ positions, doubt }: SpectraRoseChartProps) {
                 </g>
               );
             })}
-            <circle cx={cx} cy={cy} r={innerR - 3} fill={isDark ? '#15201B' : '#FCFDFC'} stroke={isDark ? 'rgba(214,232,222,0.16)' : 'rgba(23,34,29,0.08)'} />
+            <circle cx={cx} cy={cy} r={innerR - 2} fill={isDark ? '#171F1C' : '#FFFFFF'} stroke={isDark ? 'rgba(220,232,225,0.14)' : 'rgba(21,37,30,0.09)'} />
             <text
               x={cx}
-              y={cy - 4}
+              y={cy - 3}
               textAnchor="middle"
               fontSize="24"
-              fontWeight="800"
+              fontWeight="700"
               fill={isDark ? '#F2F6F3' : '#15211C'}
             >
               {top.scorePct}%
@@ -198,7 +215,7 @@ export function SpectraRoseChart({ positions, doubt }: SpectraRoseChartProps) {
               x={cx}
               y={cy + 14}
               textAnchor="middle"
-              fontSize="10.5"
+              fontSize="10"
               fontWeight="600"
               fill={isDark ? '#93A69B' : '#56635B'}
             >
@@ -207,18 +224,32 @@ export function SpectraRoseChart({ positions, doubt }: SpectraRoseChartProps) {
           </svg>
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+        <div style={{ display: 'flex', flexDirection: 'column' }}>
           {breakdown.map((row, idx) => (
-            <div key={row.family.id} style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+            <div
+              key={row.family.id}
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '5px',
+                padding: '7px 0',
+                borderBottom: idx === breakdown.length - 1 ? 'none' : '1px solid var(--hair)',
+              }}
+            >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '8px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
-                  <SpectrumBadge id={row.family.id} color={row.family.color} size={22} iconSize={12} />
-                  <strong style={{ fontSize: '0.86rem', color: 'var(--ink-strong)' }}>
+                <div style={{ display: 'flex', alignItems: 'baseline', gap: '7px', minWidth: 0 }}>
+                  <strong
+                    style={{
+                      fontSize: '0.84rem',
+                      fontWeight: idx === 0 ? 700 : 500,
+                      color: idx === 0 ? 'var(--accent-em)' : 'var(--ink-strong)',
+                    }}
+                  >
                     {isIt ? row.family.title_it : row.family.title_en}
                   </strong>
                   <span
                     style={{
-                      fontSize: '0.78rem',
+                      fontSize: '0.75rem',
                       color: 'var(--quiet)',
                       whiteSpace: 'nowrap',
                       overflow: 'hidden',
@@ -228,18 +259,19 @@ export function SpectraRoseChart({ positions, doubt }: SpectraRoseChartProps) {
                     {row.topAnchor.anchor.label}
                   </span>
                 </div>
-                <span className="oa-mono" style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--ink-strong)', flexShrink: 0 }}>
+                <span className="oa-mono" style={{ fontSize: '0.82rem', fontWeight: idx === 0 ? 700 : 500, color: idx === 0 ? 'var(--accent-em)' : 'var(--ink-strong)', flexShrink: 0 }}>
                   {row.scorePct}%
                 </span>
               </div>
-              <div style={{ height: '5px', borderRadius: '999px', background: 'rgba(125, 139, 130, 0.18)', overflow: 'hidden' }}>
+              <div style={{ height: '4px', borderRadius: '999px', background: 'var(--hair-strong)', overflow: 'hidden' }}>
                 <div
                   className="oa-antenna-seg"
                   style={staggerStyle(idx, {
                     width: `${row.scorePct}%`,
                     height: '100%',
                     borderRadius: '999px',
-                    background: row.family.color,
+                    background: idx === 0 ? 'var(--accent-em)' : 'var(--quiet)',
+                    opacity: idx === 0 ? 1 : 0.45,
                   })}
                 />
               </div>

@@ -1,13 +1,24 @@
 import { RotateCcw, SlidersHorizontal } from 'lucide-react';
-import { AXIS_COLORS, AxisIcon } from '@/components/icons/AxisIcon';
+import { AxisIcon } from '@/components/icons/AxisIcon';
 import coreAxes from '@/data/axes/core_axes.json';
-import { AxisDefinition, CORE_AXES_ORDER } from '@/engine/dag/types';
+import { AxisDefinition, AxisName, CORE_AXES_ORDER } from '@/engine/dag/types';
+import { useThemeStore } from '@/engine/state/useTheme';
 import { AXIS_IT, UI_COPY } from '@/i18n/translations';
 import { useLocaleStore } from '@/i18n/useLocale';
+
+const HARMONIZED_AXIS_COLORS: Record<AxisName, { light: string; dark: string }> = {
+  Sovereignty: { light: '#3B6B8C', dark: '#7CA8C7' },
+  Economy: { light: '#B35243', dark: '#D68375' },
+  Culture: { light: '#2D6F5B', dark: '#7FB3A1' },
+  Progress: { light: '#6B548A', dark: '#A690C4' },
+  Ecology: { light: '#46784B', dark: '#88BA8D' },
+  Justice: { light: '#A67632', dark: '#D4A968' },
+};
 
 interface UncertaintyBoundaryProps {
   positions: Float64Array;
   doubt: Float64Array;
+  columns?: 1 | 2;
   simulating?: boolean;
   onToggleSimulate?: () => void;
   onChangeAxis?: (axisIdx: number, value: number) => void;
@@ -27,12 +38,14 @@ const AXES_BY_NAME = new Map<string, AxisDefinition>(
 export function UncertaintyBoundary({
   positions,
   doubt,
+  columns = 2,
   simulating = false,
   onToggleSimulate,
   onChangeAxis,
   onResetSimulation,
 }: UncertaintyBoundaryProps) {
   const locale = useLocaleStore((s) => s.locale);
+  const isDark = useThemeStore((s) => s.theme) === 'dark';
   const isIt = locale === 'it';
   const t = UI_COPY[locale].results;
 
@@ -93,18 +106,30 @@ export function UncertaintyBoundary({
         </p>
       )}
 
-      <div style={{ display: 'flex', flexDirection: 'column' }}>
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns:
+            columns === 2
+              ? 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))'
+              : '1fr',
+          gap: columns === 2 ? '18px 36px' : '0',
+        }}
+      >
         {CORE_AXES_ORDER.map((axisName, idx) => {
           const def = AXES_BY_NAME.get(axisName);
           const it = isIt ? AXIS_IT[axisName] : null;
           const pos = positions[idx] ?? 0;
           const d = doubt[idx] ?? 100;
           const posPct = ((pos + 100) / 200) * 100;
-          const domPct = Math.round(((Math.abs(pos) + 100) / 200) * 100);
+          const rightPct = Math.round(posPct);
+          const leftPct = 100 - rightPct;
+          const domPct = Math.max(leftPct, rightPct);
           const halfBandPct = (d / 200) * 45;
           const bandLeft = Math.max(0, posPct - halfBandPct);
           const bandWidth = Math.min(100 - bandLeft, halfBandPct * 2);
-          const color = AXIS_COLORS[axisName] ?? AXIS_COLORS.Sovereignty;
+          const palette = HARMONIZED_AXIS_COLORS[axisName];
+          const color = isDark ? palette.dark : palette.light;
           const domPole =
             pos >= 0
               ? it?.positive_pole ?? def?.positive_pole
@@ -114,9 +139,11 @@ export function UncertaintyBoundary({
             <div
               key={axisName}
               style={{
-                padding: '13px 0',
-                borderTop: idx === 0 ? '1px solid var(--hair)' : 'none',
-                borderBottom: idx === CORE_AXES_ORDER.length - 1 ? 'none' : '1px solid var(--hair)',
+                padding: columns === 2 ? '12px 0' : '13px 0',
+                borderBottom:
+                  columns === 1 && idx === CORE_AXES_ORDER.length - 1
+                    ? 'none'
+                    : '1px solid var(--hair)',
               }}
             >
               <div
@@ -128,25 +155,20 @@ export function UncertaintyBoundary({
                   marginBottom: '8px',
                 }}
               >
-                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
-                  <AxisIcon axis={axisName} size={15} color="var(--quiet)" strokeWidth={1.85} />
+                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', minWidth: 0 }}>
+                  <AxisIcon axis={axisName} size={14} color="var(--quiet)" strokeWidth={1.85} />
                   <strong style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--ink-strong)' }}>
                     {it ? it.name : axisName}
                   </strong>
                 </div>
 
                 <div style={{ display: 'inline-flex', alignItems: 'baseline', gap: '6px', flexShrink: 0, textAlign: 'right' }}>
-                  <span style={{ fontSize: '0.82rem', fontWeight: 500, color: 'var(--quiet)' }}>
+                  <span style={{ fontSize: '0.8rem', fontWeight: 500, color: 'var(--quiet)' }}>
                     {domPole}
                   </span>
                   <span className="oa-mono" style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--ink-strong)' }}>
                     {domPct}%
                   </span>
-                  {(simulating || d > 25) && (
-                    <span className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--quiet)' }}>
-                      ±{Math.round(d * 0.25)}
-                    </span>
-                  )}
                 </div>
               </div>
 
@@ -221,16 +243,27 @@ export function UncertaintyBoundary({
 
               {def && (
                 <div
+                  className="oa-mono"
                   style={{
                     display: 'flex',
                     justifyContent: 'space-between',
-                    fontSize: '0.73rem',
+                    fontSize: '0.74rem',
                     color: 'var(--quiet)',
                     marginTop: '6px',
                   }}
                 >
-                  <span>{it ? it.negative_pole : def.negative_pole}</span>
-                  <span>{it ? it.positive_pole : def.positive_pole}</span>
+                  <span>
+                    <strong style={{ fontWeight: leftPct >= rightPct ? 600 : 400, color: leftPct >= rightPct ? 'var(--ink-strong)' : 'var(--quiet)' }}>
+                      {leftPct}%
+                    </strong>{' '}
+                    {it ? it.negative_pole : def.negative_pole}
+                  </span>
+                  <span>
+                    {it ? it.positive_pole : def.positive_pole}{' '}
+                    <strong style={{ fontWeight: rightPct > leftPct ? 600 : 400, color: rightPct > leftPct ? 'var(--ink-strong)' : 'var(--quiet)' }}>
+                      {rightPct}%
+                    </strong>
+                  </span>
                 </div>
               )}
             </div>

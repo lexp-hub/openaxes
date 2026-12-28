@@ -27,7 +27,7 @@ import { CompassProjection } from '@/components/canvas/CompassProjection';
 import { DistinctionPanel } from '@/components/canvas/DistinctionPanel';
 import { ExploreAffinities } from '@/components/canvas/ExploreAffinities';
 import { FullDossierPanel } from '@/components/canvas/FullDossierPanel';
-import { IdentityEmblemBadge } from '@/components/canvas/IdentityEmblemBadge';
+import { IdentityEmblemBadge, MiniFlag } from '@/components/canvas/IdentityEmblemBadge';
 import { ReadingListPanel } from '@/components/canvas/ReadingListPanel';
 import { ShareResultCard } from '@/components/canvas/ShareResultCard';
 import { SpectraRoseChart } from '@/components/canvas/SpectraRoseChart';
@@ -37,18 +37,21 @@ import { UncertaintyBoundary } from '@/components/canvas/UncertaintyBoundary';
 import { Shell } from '@/components/layout/Shell';
 import { ScrollReveal, useInView } from '@/components/ui/ScrollReveal';
 import theoreticalAnchors from '@/data/anchors/theoretical_anchors.json';
+import systemsData from '@/data/countries/systems.json';
 import governmentsData from '@/data/governments/forms_of_government.json';
 import { MODE_CONFIGS } from '@/engine/dag/traversal';
 import { CORE_AXES_ORDER, type RecalibrationEvent, type ResponseRecord, type TestMode, type TheoreticalAnchor } from '@/engine/dag/types';
 import { computeAggregateMeanDoubt } from '@/engine/math/doubt';
 import {
   computePodiumResolution,
+  computeVectorMatchPct,
   projectToCompass,
   rankTheoreticalAnchors,
 } from '@/engine/math/projection';
 import {
   FormOfGovernment,
   SPECTRUM_FAMILIES,
+  SystemVectorRef,
   classifyAnchorFamily,
   computeIdentityEmblems,
   rankFormsOfGovernment,
@@ -73,6 +76,7 @@ const RECOMMENDED_ARCHIVE_TESTS = [
 ];
 
 const ANCHORS = theoreticalAnchors as TheoreticalAnchor[];
+const SYSTEMS = systemsData as SystemVectorRef[];
 const GOVERNMENTS = governmentsData as FormOfGovernment[];
 
 /** Non-destructive sample profile used when visiting /results?demo=1 */
@@ -238,6 +242,9 @@ export default function ResultsPage() {
   const topGov = rankFormsOfGovernment(positions, doubt, GOVERNMENTS)[0];
   const topGovCat = topGov ? classifyGovernmentCategory(topGov.government) : null;
   const topGovMeta = topGovCat ? GOV_CATEGORY_MAP[topGovCat] : null;
+  const topCountry = SYSTEMS.filter((s) => (s.era ?? 'modern') !== 'historical')
+    .map((s) => ({ system: s, fitPct: computeVectorMatchPct(positions, doubt, s.vector).fitPct }))
+    .sort((a, b) => b.fitPct - a.fitPct)[0];
   const emblems = computeIdentityEmblems(positions);
 
   const handleExportJson = () => {
@@ -441,16 +448,9 @@ export default function ResultsPage() {
           </div>
         )}
 
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
-            gap: '22px 32px',
-            alignItems: 'center',
-          }}
-        >
-          {/* Left Hero Column */}
-          <div>
+        <div className="oa-verdict-stage">
+          {/* Left Column: Iconic Editorial Verdict */}
+          <div style={{ minWidth: 0 }}>
             <div className="oa-kicker" style={{ marginBottom: '12px', flexWrap: 'wrap' }}>
               <span
                 style={{
@@ -468,55 +468,155 @@ export default function ResultsPage() {
               <span>
                 {isDemo
                   ? locale === 'it' ? 'Profilo esempio' : 'Sample profile'
-                  : modeCfg.label} · {responses.length} {locale === 'it' ? 'domande' : 'questions'}
+                  : modeCfg.label}{' '}
+                · {responses.length} {locale === 'it' ? 'domande' : 'questions'}
               </span>
             </div>
 
             <h1
               className="oa-serif"
-              style={{ margin: '0 0 16px', fontSize: 'clamp(30px, 4.2vw, 46px)', lineHeight: 1.06, color: 'var(--ink-strong)' }}
+              style={{
+                margin: '0 0 10px',
+                fontSize: 'clamp(32px, 4.4vw, 50px)',
+                lineHeight: 1.04,
+                color: 'var(--ink-strong)',
+              }}
             >
               {headlineOverride ?? (topAnchor ? topAnchor.anchor.label : `${t.titleStart}${t.titleEm}.`)}
             </h1>
 
             {topAnchor && (
-              <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '20px' }}>
-                <img
-                  src={`${basePath}/portraits/${topAnchor.anchor.anchor_id}.jpg`}
-                  alt={topAnchor.anchor.thinker_name}
-                  width={48}
-                  height={48}
-                  style={{
-                    width: '48px',
-                    height: '48px',
-                    borderRadius: '10px',
-                    objectFit: 'cover',
-                    objectPosition: 'top center',
-                    border: '1px solid var(--card-border)',
-                    flexShrink: 0,
-                  }}
-                />
-                <div style={{ fontSize: '0.92rem', lineHeight: 1.32 }}>
-                  <div style={{ fontWeight: 600, color: 'var(--ink-strong)', display: 'flex', alignItems: 'baseline', gap: '8px', flexWrap: 'wrap' }}>
-                    <span>{topAnchor.anchor.thinker_name}</span>
-                    <span className="oa-mono" style={{ fontSize: '0.82rem', color: 'var(--accent-em)', fontWeight: 700 }}>
-                      {topThinkerPct}%
-                    </span>
-                  </div>
-                  <div style={{ color: 'var(--quiet)', fontSize: '0.82rem', marginTop: '1px' }}>{topAnchor.anchor.school_of_thought}</div>
-                </div>
-              </div>
+              <p className="oa-muted" style={{ margin: '0 0 22px', fontSize: '0.98rem', lineHeight: 1.48, maxWidth: '580px' }}>
+                {topAnchor.anchor.school_of_thought} · {topAnchor.anchor.thinker_role}
+              </p>
             )}
 
-            {/* Calm Primary Action + Collapsible Export Menu */}
+            {/* 2 Crisp Side-by-Side Match Cards */}
+            <div className="oa-grid-2" style={{ gap: '12px', marginBottom: '22px' }}>
+              {topAnchor && (
+                <div
+                  className="oa-card"
+                  style={{
+                    padding: '15px 16px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '13px',
+                  }}
+                >
+                  <img
+                    src={`${basePath}/portraits/${topAnchor.anchor.anchor_id}.jpg`}
+                    alt={topAnchor.anchor.thinker_name}
+                    width={52}
+                    height={52}
+                    style={{
+                      width: '52px',
+                      height: '52px',
+                      borderRadius: '10px',
+                      objectFit: 'cover',
+                      objectPosition: 'top center',
+                      border: '1px solid var(--card-border)',
+                      flexShrink: 0,
+                    }}
+                  />
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <span className="oa-kicker" style={{ fontSize: '10px', marginBottom: '2px' }}>
+                      {locale === 'it' ? 'Pensatore più affine' : 'Closest Thinker'}
+                    </span>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '8px' }}>
+                      <strong style={{ fontSize: '0.96rem', color: 'var(--ink-strong)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                        {topAnchor.anchor.thinker_name}
+                      </strong>
+                      <span className="oa-mono" style={{ fontSize: '0.88rem', fontWeight: 700, color: 'var(--accent-em)', flexShrink: 0 }}>
+                        {topThinkerPct}%
+                      </span>
+                    </div>
+                    {topAnchor.anchor.primary_texts[0] && (
+                      <div style={{ fontSize: '0.78rem', color: 'var(--quiet)', marginTop: '2px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                        {topAnchor.anchor.primary_texts[0]}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {(topCountry || topGov) && (
+                <div
+                  className="oa-card"
+                  style={{
+                    padding: '15px 16px',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'center',
+                    gap: '10px',
+                  }}
+                >
+                  {topCountry && (
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                      <MiniFlag id={topCountry.system.id} colors={topCountry.system.flag_colors} width={28} height={19} />
+                      <div style={{ flex: 1, minWidth: 0 }}>
+                        <span className="oa-kicker" style={{ fontSize: '10px', display: 'block', lineHeight: 1.1 }}>
+                          {locale === 'it' ? 'Stato più affine' : 'Closest State'}
+                        </span>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '6px' }}>
+                          <strong style={{ fontSize: '0.92rem', color: 'var(--ink-strong)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                            {locale === 'it' ? topCountry.system.name_it : topCountry.system.name_en}
+                          </strong>
+                          <span className="oa-mono" style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--ink-strong)', flexShrink: 0 }}>
+                            {Math.round(topCountry.fitPct)}%
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {topGov && topGovCat && (
+                    <div
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '10px',
+                        paddingTop: topCountry ? '10px' : 0,
+                        borderTop: topCountry ? '1px solid var(--hair)' : 'none',
+                      }}
+                    >
+                      <GovernmentCategoryBadge category={topGovCat} size={26} iconSize={13} />
+                      <div style={{ flex: 1, minWidth: 0 }}>
+                        <span className="oa-kicker" style={{ fontSize: '10px', display: 'block', lineHeight: 1.1 }}>
+                          {locale === 'it' ? 'Governo ideale' : 'Ideal Government'}
+                        </span>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '6px' }}>
+                          <strong style={{ fontSize: '0.9rem', color: 'var(--ink-strong)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                            {locale === 'it' ? topGov.government.name_it : topGov.government.name_en}
+                          </strong>
+                          <span className="oa-mono" style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--ink-strong)', flexShrink: 0 }}>
+                            {Math.round(topGov.fitPct)}%
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+
+            {/* Clean Action Row */}
             <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
+              <button
+                type="button"
+                className="oa-btn oa-btn-primary"
+                style={{ padding: '9px 18px', fontSize: '13.5px' }}
+                onClick={() => selectMainTab('posters')}
+              >
+                {locale === 'it' ? 'Personalizza Poster →' : 'Customize Poster →'}
+              </button>
+
               <div className="oa-dropdown-wrap">
                 <button
                   type="button"
-                  className="oa-btn oa-btn-primary"
+                  className="oa-btn oa-btn-secondary"
                   aria-expanded={exportMenuOpen}
                   aria-haspopup="menu"
-                  style={{ padding: '9px 16px', fontSize: '13px' }}
+                  style={{ padding: '9px 15px', fontSize: '13px' }}
                   onClick={() => setExportMenuOpen((prev) => !prev)}
                 >
                   <Download size={14} aria-hidden="true" />
@@ -582,111 +682,86 @@ export default function ResultsPage() {
 
               <Link
                 href="/"
-                className="oa-btn oa-btn-secondary"
-                style={{ padding: '9px 15px', fontSize: '13px' }}
+                className="oa-ghost-btn"
+                style={{ padding: '9px 12px', fontSize: '13px' }}
                 onClick={() => resetSession()}
               >
                 {t.newEval}
               </Link>
             </div>
-          </div>
-
-          {/* Right Hero Column: Open Metrics Strip (hairline separators, zero nested boxes) */}
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-            <div className="oa-stat-row">
-              <div className="oa-stat-item">
-                <span className="oa-mono" style={{ fontSize: 'clamp(28px, 3.4vw, 36px)', fontWeight: 700, color: 'var(--accent-em)', lineHeight: 1.05 }}>
-                  {topThinkerPct}%
-                </span>
-                <span style={{ fontSize: '0.78rem', color: 'var(--quiet)' }}>
-                  {locale === 'it' ? 'Affinità' : 'Match'}
-                </span>
-              </div>
-              <span className="oa-stat-sep" aria-hidden="true" />
-              <div className="oa-stat-item">
-                <span className="oa-mono" style={{ fontSize: 'clamp(28px, 3.4vw, 36px)', fontWeight: 700, color: 'var(--ink-strong)', lineHeight: 1.05 }}>
-                  {coherence.toFixed(0)}%
-                </span>
-                <span style={{ fontSize: '0.78rem', color: 'var(--quiet)' }}>
-                  {locale === 'it' ? 'Certezza' : 'Certainty'}
-                </span>
-              </div>
-              <span className="oa-stat-sep" aria-hidden="true" />
-              <div className="oa-stat-item">
-                <span className="oa-mono" style={{ fontSize: 'clamp(28px, 3.4vw, 36px)', fontWeight: 700, color: 'var(--ink-strong)', lineHeight: 1.05 }}>
-                  {recalibrationEvents.length}
-                </span>
-                <span style={{ fontSize: '0.78rem', color: 'var(--quiet)' }}>
-                  {locale === 'it' ? 'Revisioni' : 'Revisions'}
-                </span>
-              </div>
-            </div>
-
-            {topGov && topGovCat && topGovMeta && (
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '12px',
-                  paddingTop: '16px',
-                  borderTop: '1px solid var(--hair)',
-                }}
-              >
-                <GovernmentCategoryBadge category={topGovCat} size={36} iconSize={18} />
-                <div style={{ flex: 1, minWidth: 0 }}>
-                  <div className="oa-mono" style={{ fontSize: '0.68rem', color: 'var(--quiet)', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
-                    {locale === 'it' ? 'Forma di governo ideale' : 'Ideal government'}
-                  </div>
-                  <strong style={{ display: 'block', fontSize: '0.96rem', color: 'var(--ink-strong)', lineHeight: 1.25 }}>
-                    {locale === 'it' ? topGov.government.name_it : topGov.government.name_en}
-                  </strong>
-                  <span style={{ fontSize: '0.78rem', color: 'var(--quiet)' }}>
-                    {locale === 'it' ? topGovMeta.label_it : topGovMeta.label_en}
-                  </span>
-                </div>
-                <span className="oa-mono" style={{ fontSize: '0.92rem', fontWeight: 700, color: 'var(--ink-strong)' }}>
-                  {Math.round(topGov.fitPct)}%
-                </span>
-              </div>
-            )}
 
             {nextExtendMode && (
-              <div style={{ paddingTop: '14px', borderTop: '1px solid var(--hair)', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '8px' }}>
-                  <span style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--ink-strong)' }}>
-                    {locale === 'it'
-                      ? `Estendi a ${MODE_CONFIGS[nextExtendMode].label}`
-                      : `Extend to ${MODE_CONFIGS[nextExtendMode].label}`}
-                  </span>
-                  <span className="oa-mono" style={{ fontSize: '0.76rem', color: 'var(--accent-em)', fontWeight: 600 }}>
-                    {responses.length}/{MODE_CONFIGS[nextExtendMode].targetNodes}
-                  </span>
-                </div>
-                <div style={{ height: '5px', borderRadius: '999px', background: 'var(--hair-strong)', overflow: 'hidden' }}>
-                  <div
-                    style={{
-                      width: `${Math.min(100, Math.round((responses.length / MODE_CONFIGS[nextExtendMode].targetNodes) * 100))}%`,
-                      height: '100%',
-                      background: 'var(--accent-em)',
-                      borderRadius: '999px',
-                    }}
-                  />
-                </div>
+              <div style={{ marginTop: '18px', paddingTop: '14px', borderTop: '1px solid var(--hair)', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px' }}>
+                <span style={{ fontSize: '0.84rem', color: 'var(--quiet)' }}>
+                  {locale === 'it'
+                    ? `Prossimo livello: ${MODE_CONFIGS[nextExtendMode].label} (${responses.length}/${MODE_CONFIGS[nextExtendMode].targetNodes})`
+                    : `Next depth: ${MODE_CONFIGS[nextExtendMode].label} (${responses.length}/${MODE_CONFIGS[nextExtendMode].targetNodes})`}
+                </span>
                 <button
                   type="button"
-                  className="oa-btn oa-btn-primary"
-                  style={{ fontSize: '12.5px', padding: '8px 14px', justifyContent: 'space-between', alignSelf: 'flex-start' }}
+                  className="oa-ghost-btn"
+                  style={{ color: 'var(--accent-em)', fontWeight: 600, padding: '4px 8px' }}
                   onClick={() => handleExtend(nextExtendMode)}
                 >
-                  <span>
-                    {locale === 'it'
-                      ? `Continua (${MODE_CONFIGS[nextExtendMode].targetNodes} domande)`
-                      : `Continue (${MODE_CONFIGS[nextExtendMode].targetNodes} questions)`}
-                  </span>
-                  <ArrowRight size={14} aria-hidden="true" />
+                  <span>{locale === 'it' ? 'Continua il test' : 'Extend evaluation'}</span>
+                  <ArrowRight size={13} aria-hidden="true" />
                 </button>
               </div>
             )}
+          </div>
+
+          {/* Right Column: Real Live Compact Poster Preview */}
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px', width: '100%', maxWidth: '330px', margin: '0 auto' }}>
+            <div
+              role="button"
+              tabIndex={0}
+              onClick={() => selectMainTab('posters')}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  selectMainTab('posters');
+                }
+              }}
+              aria-label={locale === 'it' ? 'Apri studio poster' : 'Open poster studio'}
+              style={{ width: '100%', cursor: 'pointer' }}
+            >
+              <ShareResultCard
+                previewOnly
+                modeLabel={modeCfg.label}
+                positions={positions}
+                doubt={doubt}
+                rankedAnchors={effectiveRankedAnchors}
+                graftCount={recalibrationEvents.length}
+                responses={responses}
+                recalibrationEvents={recalibrationEvents}
+                conflictOverrides={conflictOverrides}
+                archiveResults={archiveResults}
+                exportOptions={exportOptions}
+                defaultFormat="compact"
+                headlineOverride={headlineOverride}
+              />
+            </div>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '0.8rem', color: 'var(--quiet)' }}>
+              <button
+                type="button"
+                className="oa-ghost-btn"
+                style={{ fontSize: '0.8rem', color: 'var(--accent-em)', fontWeight: 600, padding: '3px 6px' }}
+                onClick={() => selectMainTab('posters')}
+              >
+                {locale === 'it' ? 'Apri studio poster →' : 'Open full studio →'}
+              </button>
+              <span aria-hidden="true" style={{ opacity: 0.4 }}>·</span>
+              <button
+                type="button"
+                className="oa-ghost-btn"
+                style={{ fontSize: '0.8rem', padding: '3px 6px' }}
+                disabled={zipBusy}
+                onClick={() => void handleExportCarouselZip()}
+              >
+                {zipBusy ? 'ZIP…' : locale === 'it' ? 'Carosello ZIP' : 'Carousel ZIP'}
+              </button>
+            </div>
           </div>
         </div>
 
@@ -817,11 +892,12 @@ export default function ResultsPage() {
         </div>
       </nav>
 
-      {/* TAB 1: Overview — 6 Core Axes + Compass, Emblems, Spectra & Export callout */}
+      {/* TAB 1: Overview — Full-Width 2-Col 6 Axes, Compass + Spectra, Identity Emblems */}
       {activeTab === 'overview' && (
         <div key="tab-overview" className="oa-card-enter" style={{ display: 'flex', flexDirection: 'column', gap: '36px' }}>
-          <section id="compass" className="oa-open-split" style={{ alignItems: 'stretch' }}>
+          <section id="compass">
             <UncertaintyBoundary
+              columns={2}
               positions={positions}
               doubt={doubt}
               simulating={simulating}
@@ -829,7 +905,13 @@ export default function ResultsPage() {
               onChangeAxis={handleChangeSimAxis}
               onResetSimulation={handleResetSimulation}
             />
-            <CompassProjection positions={positions} doubt={doubt} topAnchors={effectiveRankedAnchors} />
+          </section>
+
+          <section className="oa-section-band">
+            <div className="oa-open-split" style={{ alignItems: 'stretch' }}>
+              <CompassProjection positions={positions} doubt={doubt} topAnchors={effectiveRankedAnchors} />
+              <SpectraRoseChart positions={positions} doubt={doubt} />
+            </div>
           </section>
 
           <section className="oa-section-band">
@@ -850,59 +932,6 @@ export default function ResultsPage() {
               {emblems.map((em) => (
                 <IdentityEmblemBadge key={em.id} emblem={em} locale={locale} />
               ))}
-            </div>
-          </section>
-
-          <section className="oa-section-band">
-            <SpectraRoseChart positions={positions} doubt={doubt} />
-          </section>
-
-          <section
-            className="oa-section-band"
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              gap: '16px',
-            }}
-          >
-            <div>
-              <h3 className="oa-serif" style={{ margin: '0 0 4px', fontSize: '20px' }}>
-                {locale === 'it' ? 'Condividi o confronta il profilo' : 'Share or compare your profile'}
-              </h3>
-              <p className="oa-muted" style={{ margin: 0, fontSize: '0.9rem' }}>
-                {locale === 'it'
-                  ? 'Apri lo studio poster per scaricare immagini PNG, carosello ZIP, PDF o confrontare un amico.'
-                  : 'Open Poster Studio to download PNG posters, carousel ZIP, PDF, or compare with a friend.'}
-              </p>
-            </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-              <button
-                type="button"
-                className="oa-btn oa-btn-primary"
-                onClick={() => selectMainTab('posters')}
-              >
-                {locale === 'it' ? 'Apri Poster e Confronto →' : 'Open Poster Studio →'}
-              </button>
-              <button
-                type="button"
-                className="oa-btn oa-btn-secondary"
-                disabled={pdfBusy}
-                onClick={() => void handleExportPdf()}
-              >
-                <FileDown size={14} aria-hidden="true" />
-                {pdfBusy ? 'PDF…' : 'PDF'}
-              </button>
-              <button
-                type="button"
-                className="oa-btn oa-btn-secondary"
-                disabled={zipBusy}
-                onClick={() => void handleExportCarouselZip()}
-              >
-                <FolderArchive size={14} aria-hidden="true" />
-                {zipBusy ? 'ZIP…' : 'ZIP'}
-              </button>
             </div>
           </section>
         </div>
