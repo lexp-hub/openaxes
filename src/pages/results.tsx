@@ -68,6 +68,7 @@ import {
 import { exportBinaryPdf, exportCarouselZip } from '@/engine/export/carouselRenderer';
 import { DEFAULT_EXPORT_OPTIONS, ExportOptions } from '@/engine/export/types';
 import { buildFullMarkdownReport } from '@/engine/exportReport';
+import { clearAllSiteData } from '@/engine/state/clearSiteData';
 import { useOpenAxesStore } from '@/engine/state/store';
 import { AXIS_IT, RECAL_IT, UI_COPY } from '@/i18n/translations';
 import { useLocaleStore } from '@/i18n/useLocale';
@@ -119,9 +120,29 @@ export default function ResultsPage() {
   const [exportOptions, setExportOptions] = useState<ExportOptions>(DEFAULT_EXPORT_OPTIONS);
   const [exportMenuOpen, setExportMenuOpen] = useState(false);
   const [simPositions, setSimPositions] = useState<Float64Array | null>(null);
+  const [confirmReset, setConfirmReset] = useState(false);
   const [navStuck, setNavStuck] = useState(false);
   const sentinelRef = useRef<HTMLDivElement | null>(null);
   const heroView = useInView<HTMLDivElement>();
+
+  useEffect(() => {
+    if (!confirmReset) return;
+    const timer = window.setTimeout(() => setConfirmReset(false), 4000);
+    return () => window.clearTimeout(timer);
+  }, [confirmReset]);
+
+  const handleResetAll = () => {
+    if (!confirmReset) {
+      setConfirmReset(true);
+      return;
+    }
+    clearAllSiteData();
+    setArchiveResults([]);
+    setSimPositions(null);
+    setManualDemo(false);
+    setConfirmReset(false);
+    void router.push('/evaluate');
+  };
 
   useEffect(() => {
     const el = sentinelRef.current;
@@ -739,14 +760,27 @@ export default function ResultsPage() {
                 )}
               </div>
 
-              <Link
-                href="/"
+              <button
+                type="button"
                 className="oa-ghost-btn"
-                style={{ padding: '9px 12px', fontSize: '13px' }}
-                onClick={() => resetSession()}
+                style={{
+                  padding: '9px 12px',
+                  fontSize: '13px',
+                  color: confirmReset ? 'var(--accent-crimson)' : undefined,
+                  fontWeight: confirmReset ? 600 : undefined,
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                }}
+                onClick={handleResetAll}
               >
-                {t.newEval}
-              </Link>
+                <RotateCcw size={13} aria-hidden="true" />
+                <span>
+                  {confirmReset
+                    ? locale === 'it' ? 'Conferma azzeramento' : 'Confirm reset'
+                    : locale === 'it' ? 'Azzera test e dati' : 'Reset all data'}
+                </span>
+              </button>
             </div>
 
             {nextExtendMode && (

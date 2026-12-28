@@ -10,10 +10,12 @@ import {
   LayoutGrid,
   Menu,
   Moon,
+  RotateCcw,
   Shield,
   Sun,
   X,
 } from 'lucide-react';
+import { clearAllSiteData } from '@/engine/state/clearSiteData';
 import { useThemeStore } from '@/engine/state/useTheme';
 import { UI_COPY } from '@/i18n/translations';
 import { useLocaleStore } from '@/i18n/useLocale';
@@ -70,9 +72,15 @@ export function Header() {
   const t = UI_COPY[locale].nav;
   const isIt = locale === 'it';
   const [menuOpen, setMenuOpen] = useState(false);
+  const [confirmReset, setConfirmReset] = useState(false);
   const [headerHidden, setHeaderHidden] = useState(false);
   const headerHiddenRef = useRef(false);
+  const menuOpenRef = useRef(false);
   const lastScrollYRef = useRef(0);
+  const lastScrollTimeRef = useRef(0);
+  const lastScrollEventTimeRef = useRef(0);
+  const upAccumRef = useRef(0);
+  const downAccumRef = useRef(0);
   const hoverTopRef = useRef(false);
   const revealedByHoverRef = useRef(false);
   const focusWithinRef = useRef(false);
@@ -85,18 +93,43 @@ export function Header() {
   // Close drawer and reveal top bar on route change
   useEffect(() => {
     setMenuOpen(false);
+    setConfirmReset(false);
     applyHidden(false);
     revealedByHoverRef.current = false;
+    upAccumRef.current = 0;
+    downAccumRef.current = 0;
     lastScrollYRef.current = typeof window !== 'undefined' ? window.scrollY : 0;
+    lastScrollTimeRef.current = typeof performance !== 'undefined' ? performance.now() : 0;
   }, [router.asPath]);
 
-  // Keep header visible when drawer opens
+  // Keep menuOpenRef synced and reset confirm state when closing drawer
   useEffect(() => {
+    menuOpenRef.current = menuOpen;
     if (menuOpen) {
       applyHidden(false);
       revealedByHoverRef.current = false;
+    } else {
+      setConfirmReset(false);
     }
   }, [menuOpen]);
+
+  // Auto-disarm two-step reset confirmation after 4 seconds
+  useEffect(() => {
+    if (!confirmReset) return;
+    const timer = window.setTimeout(() => setConfirmReset(false), 4000);
+    return () => window.clearTimeout(timer);
+  }, [confirmReset]);
+
+  const handleResetAllSiteData = () => {
+    if (!confirmReset) {
+      setConfirmReset(true);
+      return;
+    }
+    clearAllSiteData();
+    setConfirmReset(false);
+    setMenuOpen(false);
+    void router.push('/evaluate');
+  };
 
   // Sync hidden state to <html> so sticky section pills glide up cleanly
   useEffect(() => {
@@ -107,10 +140,11 @@ export function Header() {
     };
   }, [headerHidden, menuOpen]);
 
-  // Smart auto-hide on scroll down, reveal on scroll up (desktop + mobile) or top-edge hover (desktop)
+  // Smart auto-hide: requires deliberate sustained upward scroll or a fast flick to reveal
   useEffect(() => {
     if (typeof window === 'undefined') return;
     lastScrollYRef.current = window.scrollY;
+    lastScrollTimeRef.current = performance.now();
 
     let raf = 0;
     const onScroll = () => {
@@ -118,25 +152,43 @@ export function Header() {
       raf = window.requestAnimationFrame(() => {
         raf = 0;
         const y = window.scrollY;
-        if (y < 72 || menuOpen || focusWithinRef.current) {
-          applyHidden(false);
-          revealedByHoverRef.current = false;
-          lastScrollYRef.current = y;
-          return;
-        }
-        if (hoverTopRef.current) {
-          lastScrollYRef.current = y;
-          return;
-        }
+        const now = performance.now();
+        const dt = Math.max(8, now - lastScrollTimeRef.current);
         const delta = y - lastScrollYRef.current;
-        if (delta > 10) {
-          applyHidden(true);
-          revealedByHoverRef.current = false;
-          lastScrollYRef.current = y;
-        } else if (delta < -10) {
+
+        lastScrollYRef.current = y;
+        lastScrollTimeRef.current = now;
+        lastScrollEventTimeRef.current = now;
+
+        if (y <= 56 || menuOpenRef.current || focusWithinRef.current) {
+          upAccumRef.current = 0;
+          downAccumRef.current = 0;
           applyHidden(false);
           revealedByHoverRef.current = false;
-          lastScrollYRef.current = y;
+          return;
+        }
+
+        if (delta === 0 || hoverTopRef.current) {
+          return;
+        }
+
+        if (delta > 0) {
+          upAccumRef.current = 0;
+          downAccumRef.current += delta;
+          if (y > 96 && downAccumRef.current >= 28) {
+            applyHidden(true);
+            revealedByHoverRef.current = false;
+            downAccumRef.current = 0;
+          }
+        } else {
+          downAccumRef.current = 0;
+          upAccumRef.current += Math.abs(delta);
+          const velocity = Math.abs(delta) / dt;
+          if (upAccumRef.current >= 160 || (velocity >= 2.2 && upAccumRef.current >= 55)) {
+            applyHidden(false);
+            revealedByHoverRef.current = false;
+            upAccumRef.current = 0;
+          }
         }
       });
     };
@@ -144,15 +196,16 @@ export function Header() {
     const canHover = window.matchMedia('(hover: hover)').matches;
     const onMouseMove = (e: MouseEvent) => {
       if (!canHover) return;
-      if (e.clientY <= 40) {
+      if (e.clientY <= 14) {
+        if (performance.now() - lastScrollEventTimeRef.current < 260) return;
         hoverTopRef.current = true;
         if (headerHiddenRef.current) {
           revealedByHoverRef.current = true;
           applyHidden(false);
         }
-      } else if (hoverTopRef.current && e.clientY > 96) {
+      } else if (hoverTopRef.current && e.clientY > 84) {
         hoverTopRef.current = false;
-        if (revealedByHoverRef.current && window.scrollY >= 72 && !menuOpen && !focusWithinRef.current) {
+        if (revealedByHoverRef.current && window.scrollY > 96 && !menuOpenRef.current && !focusWithinRef.current) {
           revealedByHoverRef.current = false;
           applyHidden(true);
         }
@@ -170,7 +223,7 @@ export function Header() {
         window.removeEventListener('mousemove', onMouseMove);
       }
     };
-  }, [menuOpen]);
+  }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -492,6 +545,34 @@ export function Header() {
             </div>
 
             <div className="oa-drawer-section" style={{ marginTop: 'auto', paddingTop: '14px', borderTop: '1px solid var(--hair)' }}>
+              <span className="oa-drawer-label">{isIt ? 'Dati e Test' : 'Test & Data'}</span>
+              <button
+                type="button"
+                className="oa-drawer-link"
+                onClick={handleResetAllSiteData}
+                style={{
+                  width: '100%',
+                  textAlign: 'left',
+                  background: confirmReset ? 'rgba(143, 71, 50, 0.12)' : 'transparent',
+                  border: confirmReset ? '1px solid var(--accent-crimson)' : '1px solid transparent',
+                  color: confirmReset ? 'var(--accent-crimson)' : 'var(--ink-strong)',
+                  fontWeight: confirmReset ? 600 : 500,
+                }}
+              >
+                <RotateCcw size={16} strokeWidth={1.9} aria-hidden="true" />
+                <span>
+                  {confirmReset
+                    ? isIt
+                      ? 'Clicca di nuovo per azzerare tutto'
+                      : 'Click again to wipe all data'
+                    : isIt
+                    ? 'Azzera test e cache'
+                    : 'Reset test & site data'}
+                </span>
+              </button>
+            </div>
+
+            <div className="oa-drawer-section" style={{ paddingTop: '14px', borderTop: '1px solid var(--hair)' }}>
               <span className="oa-drawer-label">{isIt ? 'Progetto' : 'Project'}</span>
               <Link href="/legal#privacy" className="oa-drawer-link" onClick={() => setMenuOpen(false)}>
                 <span>Privacy</span>

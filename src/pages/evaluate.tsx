@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
-import { Clock, Scale } from 'lucide-react';
+import { Clock, RotateCcw, Scale } from 'lucide-react';
 import { AXIS_COLORS, AxisIcon } from '@/components/icons/AxisIcon';
 import { Shell } from '@/components/layout/Shell';
 import { BranchIndicator } from '@/components/questionnaire/BranchIndicator';
@@ -12,6 +12,7 @@ import { MODE_CONFIGS } from '@/engine/dag/traversal';
 import { AxisName, CORE_AXES_ORDER } from '@/engine/dag/types';
 import { computeAggregateMeanDoubt } from '@/engine/math/doubt';
 import type { ConflictDef, ConflictSide } from '@/engine/math/projectionsExtended';
+import { clearAllSiteData } from '@/engine/state/clearSiteData';
 import { useOpenAxesStore } from '@/engine/state/store';
 import { AXIS_IT, UI_COPY } from '@/i18n/translations';
 import { useLocaleStore } from '@/i18n/useLocale';
@@ -61,7 +62,26 @@ export default function EvaluatePage() {
   const [asideOpen, setAsideOpen] = useState(false);
   const [showConflictsStep, setShowConflictsStep] = useState(false);
   const [conflictIdx, setConflictIdx] = useState(0);
+  const [confirmReset, setConfirmReset] = useState(false);
   const prevStatusRef = useRef(status);
+
+  useEffect(() => {
+    if (!confirmReset) return;
+    const timer = window.setTimeout(() => setConfirmReset(false), 4000);
+    return () => window.clearTimeout(timer);
+  }, [confirmReset]);
+
+  const handleResetTest = () => {
+    if (!confirmReset) {
+      setConfirmReset(true);
+      return;
+    }
+    clearAllSiteData();
+    setShowConflictsStep(false);
+    setAsideOpen(false);
+    setConflictIdx(0);
+    setConfirmReset(false);
+  };
 
   useEffect(() => {
     hydrateCheckpoint();
@@ -375,6 +395,27 @@ export default function EvaluatePage() {
             </button>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
+              {visitedNodeIds.length > 0 && (
+                <button
+                  type="button"
+                  className="oa-btn oa-btn-secondary"
+                  style={{
+                    fontSize: '0.82rem',
+                    padding: '7px 13px',
+                    borderColor: confirmReset ? 'var(--accent-crimson)' : undefined,
+                    color: confirmReset ? 'var(--accent-crimson)' : undefined,
+                    fontWeight: confirmReset ? 600 : undefined,
+                  }}
+                  onClick={handleResetTest}
+                >
+                  <RotateCcw size={13} aria-hidden="true" />
+                  <span>
+                    {confirmReset
+                      ? isIt ? 'Conferma azzeramento' : 'Confirm reset'
+                      : isIt ? 'Azzera test' : 'Reset test'}
+                  </span>
+                </button>
+              )}
               {asideOpen && (
                 <Link href="/results" className="oa-btn oa-btn-secondary" style={{ fontSize: '0.82rem', padding: '7px 14px' }}>
                   {t.viewTree}
