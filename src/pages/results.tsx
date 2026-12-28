@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
@@ -122,7 +122,24 @@ export default function ResultsPage() {
   const [exportOptions, setExportOptions] = useState<ExportOptions>(DEFAULT_EXPORT_OPTIONS);
   const [exportMenuOpen, setExportMenuOpen] = useState(false);
   const [simPositions, setSimPositions] = useState<Float64Array | null>(null);
+  const [navStuck, setNavStuck] = useState(false);
+  const sentinelRef = useRef<HTMLDivElement | null>(null);
   const heroView = useInView<HTMLDivElement>();
+
+  useEffect(() => {
+    const el = sentinelRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        setNavStuck(!entry.isIntersecting);
+      },
+      { rootMargin: '-68px 0px 0px 0px', threshold: 0 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
 
   const toggleExportOption = (key: keyof ExportOptions) => {
     setExportOptions((prev) => ({ ...prev, [key]: !prev[key] }));
@@ -216,6 +233,9 @@ export default function ResultsPage() {
         posters: '#posters',
       } as const;
       window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}${hashMap[next]}`);
+      if (navStuck) {
+        sentinelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     }
   };
 
@@ -865,12 +885,14 @@ export default function ResultsPage() {
         )}
       </header>
 
-      {/* Flush Sticky Underline Tab Navigation */}
+      {/* Transparent Dynamic-Island Floating Pill Navigation */}
+      <div ref={sentinelRef} aria-hidden="true" style={{ height: '1px', marginBottom: '-1px', scrollMarginTop: '68px' }} />
       <nav
-        className="oa-tabs-sticky"
+        className="oa-island-sticky"
+        data-stuck={navStuck}
         aria-label={locale === 'it' ? 'Sezioni del risultato' : 'Result sections'}
       >
-        <div className="oa-tabs-bar" role="tablist">
+        <div className="oa-island-row" role="tablist">
           {mainTabs.map((tab) => {
             const active = activeTab === tab.key;
             const Icon = tab.Icon;
@@ -882,7 +904,7 @@ export default function ResultsPage() {
                 aria-selected={active}
                 data-active={active}
                 onClick={() => selectMainTab(tab.key)}
-                className="oa-tab-btn"
+                className="oa-island-pill"
               >
                 <Icon size={14} aria-hidden="true" />
                 <span>{locale === 'it' ? tab.it : tab.en}</span>

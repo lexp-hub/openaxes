@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import Head from 'next/head';
 import {
   BookOpen,
@@ -159,7 +159,24 @@ export default function AtlasPage() {
   const [visibleLimit, setVisibleLimit] = useState(PAGE_SIZE);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [detailItem, setDetailItem] = useState<DetailItem>(null);
+  const [navStuck, setNavStuck] = useState(false);
+  const sentinelRef = useRef<HTMLDivElement | null>(null);
   const heroView = useInView<HTMLElement>();
+
+  useEffect(() => {
+    const el = sentinelRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        setNavStuck(!entry.isIntersecting);
+      },
+      { rootMargin: '-68px 0px 0px 0px', threshold: 0 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
 
   useEffect(() => {
     hydrateCheckpoint();
@@ -557,9 +574,10 @@ export default function AtlasPage() {
           </p>
         </section>
 
-        {/* Flush Sticky Underline Tabs + Slim Control Bar */}
-        <div className="oa-tabs-sticky" style={{ marginBottom: '12px' }}>
-          <div className="oa-tabs-bar" role="tablist" aria-label={isIt ? 'Sezioni dell’Atlante' : 'Atlas sections'}>
+        {/* Transparent Dynamic-Island Floating Category Pill Tabs */}
+        <div ref={sentinelRef} aria-hidden="true" style={{ height: '1px', marginBottom: '-1px', scrollMarginTop: '68px' }} />
+        <div className="oa-island-sticky" data-stuck={navStuck} style={{ marginBottom: '4px' }}>
+          <div className="oa-island-row" role="tablist" aria-label={isIt ? 'Sezioni dell’Atlante' : 'Atlas sections'}>
             {tabs.map((item) => {
               const active = tab === item.key;
               return (
@@ -569,19 +587,27 @@ export default function AtlasPage() {
                   role="tab"
                   aria-selected={active}
                   data-active={active}
-                  onClick={() => setTab(item.key)}
-                  className="oa-tab-btn"
+                  onClick={() => {
+                    setTab(item.key);
+                    if (navStuck) {
+                      sentinelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                  }}
+                  className="oa-island-pill"
                 >
                   {item.icon}
                   <span>{item.label}</span>
-                  <span className="oa-mono" style={{ opacity: 0.55, fontSize: '11.5px' }}>{item.count}</span>
+                  <span className="oa-mono" style={{ opacity: 0.65, fontSize: '11.5px' }}>{item.count}</span>
                 </button>
               );
             })}
           </div>
+        </div>
 
+        {/* Normal-flow Search, Sort, Grid/Web & Collapsible Filters */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '8px' }}>
           {tab !== 'values' && (
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center', justifyContent: 'space-between', padding: '12px 0 8px' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center', justifyContent: 'space-between', padding: '6px 0' }}>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center', flex: '1 1 220px' }}>
                 <div style={{ position: 'relative', flex: '1 1 180px', maxWidth: '280px' }}>
                   <Search
