@@ -401,7 +401,7 @@ export function TreeTopology({
             }
           : {
               position: 'relative',
-              borderRadius: '14px',
+              borderRadius: '18px',
               background: canvasBg,
               border: '1px solid var(--card-border)',
               overflow: 'hidden',
@@ -459,9 +459,9 @@ export function TreeTopology({
               type="button"
               style={{
                 ...btnStyle,
-                background: allExpanded ? '#1D4B3B' : 'var(--card-bg)',
-                color: allExpanded ? '#FFFFFF' : 'var(--ink-strong)',
-                borderColor: allExpanded ? '#1D4B3B' : 'var(--card-border)',
+                background: allExpanded ? 'var(--btn-primary-bg)' : 'var(--card-bg)',
+                color: allExpanded ? 'var(--btn-primary-fg)' : 'var(--ink-strong)',
+                borderColor: allExpanded ? 'var(--btn-primary-bg)' : 'var(--card-border)',
                 padding: '0 10px',
               }}
               onClick={handleToggleExpandAll}
@@ -483,9 +483,9 @@ export function TreeTopology({
             type="button"
             style={{
               ...btnStyle,
-              background: fullscreen ? '#1D4B3B' : 'var(--card-bg)',
-              color: fullscreen ? '#FFFFFF' : 'var(--ink-strong)',
-              borderColor: fullscreen ? '#1D4B3B' : 'var(--card-border)',
+              background: fullscreen ? 'var(--btn-primary-bg)' : 'var(--card-bg)',
+              color: fullscreen ? 'var(--btn-primary-fg)' : 'var(--ink-strong)',
+              borderColor: fullscreen ? 'var(--btn-primary-bg)' : 'var(--card-border)',
               padding: '0 10px',
             }}
             onClick={() => setFullscreen((f) => !f)}
@@ -639,7 +639,7 @@ export function TreeTopology({
             const isGraft = graftByNode.has(n.r.node_id);
             const idxAxis = AXIS_INDEX_MAP[n.r.category];
             const axisDoubt = isPreview ? 20 : idxAxis !== undefined ? doubt[idxAxis] ?? 30 : 30;
-            const accent = AXIS_COLORS[n.r.category] ?? '#1D4B3B';
+            const accent = AXIS_COLORS[n.r.category] ?? '#234739';
             const fill = isGraft ? nodeFillGraft : axisDoubt > 45 ? nodeFillDoubt : nodeFillNormal;
             const stroke = isGraft ? '#D97757' : active ? activeStroke : accent;
             const childCount = childrenCountByAxis.get(n.r.category) ?? 0;
@@ -700,12 +700,12 @@ export function TreeTopology({
                       width="28"
                       height="18"
                       rx="9"
-                      fill={isExpanded ? '#1D4B3B' : badgeBgOff}
+                      fill={isExpanded ? (isDark ? '#8EB3A0' : '#234739') : badgeBgOff}
                     />
                     <text
                       y="3.5"
                       textAnchor="middle"
-                      fill={isExpanded ? '#FFFFFF' : badgeFgOff}
+                      fill={isExpanded ? (isDark ? '#101513' : '#FFFFFF') : badgeFgOff}
                       fontSize="9.5"
                       fontWeight="700"
                       fontFamily='-apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, sans-serif'
@@ -722,7 +722,7 @@ export function TreeTopology({
           {laidOut.t2Nodes.map((n) => {
             const active = selectedId === n.r.node_id;
             const isGraft = graftByNode.has(n.r.node_id);
-            const accent = isGraft ? '#D97757' : AXIS_COLORS[n.r.category] ?? '#1D4B3B';
+            const accent = isGraft ? '#D97757' : AXIS_COLORS[n.r.category] ?? '#234739';
             const fill = isGraft ? nodeFillGraft : nodeFillNormal;
             const stroke = active ? activeStroke : accent;
 

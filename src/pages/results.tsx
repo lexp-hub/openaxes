@@ -357,9 +357,9 @@ export default function ResultsPage() {
           style={{
             marginBottom: '1rem',
             padding: '11px 16px',
-            background: '#1D4B3B',
+            background: 'var(--dark-band)',
             color: '#FFFFFF',
-            border: 'none',
+            border: '1px solid rgba(255,255,255,0.12)',
             borderRadius: '14px',
             display: 'flex',
             flexWrap: 'wrap',
@@ -376,7 +376,7 @@ export default function ResultsPage() {
           <button
             type="button"
             className="oa-btn"
-            style={{ padding: '5px 12px', fontSize: '12px', background: '#FFFFFF', color: '#15251E', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '5px' }}
+            style={{ padding: '5px 12px', fontSize: '12px', background: '#FFFFFF', color: '#182620', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '5px' }}
             onClick={() => setSimPositions(null)}
           >
             <RotateCcw size={12} aria-hidden="true" />
@@ -1118,7 +1118,7 @@ export default function ResultsPage() {
                   padding: '18px',
                   borderRadius: '14px',
                   background: done ? 'var(--brand-soft)' : 'var(--card-soft)',
-                  border: done ? '1px solid var(--accent-em)' : '1px solid var(--card-border)',
+                  border: done ? '1px solid var(--accent-em)' : 'none',
                 }}
               >
                 <div>
@@ -1172,7 +1172,7 @@ export default function ResultsPage() {
             <button
               type="button"
               className="oa-btn"
-              style={{ background: '#FFFFFF', color: '#15251E', fontWeight: 700 }}
+              style={{ background: '#FFFFFF', color: '#182620', fontWeight: 700 }}
               onClick={() => {
                 resetSession();
                 void router.push('/evaluate');

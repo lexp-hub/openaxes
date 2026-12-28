@@ -198,9 +198,9 @@ export function ExploreAffinities({
                 style={{
                   padding: '6px 14px',
                   fontSize: '13px',
-                  background: active ? '#1D4B3B' : 'var(--card-soft)',
-                  color: active ? '#FFFFFF' : 'var(--ink-strong)',
-                  borderColor: active ? '#1D4B3B' : 'var(--card-border)',
+                  background: active ? 'var(--btn-primary-bg)' : 'var(--card-soft)',
+                  color: active ? 'var(--btn-primary-fg)' : 'var(--ink-strong)',
+                  borderColor: active ? 'var(--btn-primary-bg)' : 'var(--card-border)',
                 }}
               >
                 {item.label}
@@ -220,7 +220,7 @@ export function ExploreAffinities({
                 padding: '0.85rem',
                 borderRadius: '14px',
                 background: 'var(--card-soft)',
-                border: idx === 0 ? '1.5px solid var(--accent-em)' : '1px solid var(--card-border)',
+                border: idx === 0 ? '1.5px solid var(--accent-em)' : 'none',
                 display: 'flex',
                 gap: '0.9rem',
                 alignItems: 'center',
@@ -271,7 +271,7 @@ export function ExploreAffinities({
                 padding: '0.95rem 1.05rem',
                 borderRadius: '14px',
                 background: 'var(--card-soft)',
-                border: idx === 0 ? '1.5px solid var(--accent-em)' : '1px solid var(--card-border)',
+                border: idx === 0 ? '1.5px solid var(--accent-em)' : 'none',
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
@@ -339,7 +339,7 @@ export function ExploreAffinities({
                   padding: '0.95rem 1.05rem',
                   borderRadius: '14px',
                   background: 'var(--card-soft)',
-                  border: idx === 0 ? '1.5px solid var(--accent-em)' : '1px solid var(--card-border)',
+                  border: idx === 0 ? '1.5px solid var(--accent-em)' : 'none',
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
@@ -369,7 +369,6 @@ export function ExploreAffinities({
               padding: '14px 16px',
               borderRadius: '14px',
               background: 'var(--card-soft)',
-              border: '1px solid var(--card-border)',
               display: 'flex',
               flexDirection: 'column',
               gap: '12px',
@@ -448,7 +447,6 @@ export function ExploreAffinities({
                           padding: '0.75rem 0.9rem',
                           borderRadius: '12px',
                           background: 'var(--card-bg)',
-                          border: '1px solid var(--card-border)',
                           display: 'flex',
                           justifyContent: 'space-between',
                           fontSize: '0.84rem',
@@ -474,7 +472,6 @@ export function ExploreAffinities({
               padding: '14px 16px',
               borderRadius: '14px',
               background: 'var(--card-soft)',
-              border: '1px solid var(--card-border)',
               display: 'flex',
               flexDirection: 'column',
               gap: '10px',
@@ -519,8 +516,8 @@ export function ExploreAffinities({
                     }}
                     style={{
                       cursor: 'pointer',
-                      background: catalogTargetId === item.id ? '#1D4B3B' : 'var(--card-bg)',
-                      color: catalogTargetId === item.id ? '#FFFFFF' : 'var(--ink)',
+                      background: catalogTargetId === item.id ? 'var(--btn-primary-bg)' : 'var(--card-bg)',
+                      color: catalogTargetId === item.id ? 'var(--btn-primary-fg)' : 'var(--ink)',
                     }}
                   >
                     {item.label} <span style={{ opacity: 0.65, fontSize: '0.7rem' }}>· {item.type}</span>
@@ -537,7 +534,7 @@ export function ExploreAffinities({
                     <strong style={{ fontSize: '0.94rem', color: 'var(--ink-strong)' }}>
                       {selectedCatalog.label}
                     </strong>
-                    <span className="oa-pill" style={{ background: '#1D4B3B', borderColor: '#1D4B3B', color: '#FFFFFF', fontWeight: 700 }}>
+                    <span className="oa-pill" style={{ background: 'var(--btn-primary-bg)', borderColor: 'var(--btn-primary-bg)', color: 'var(--btn-primary-fg)', fontWeight: 700 }}>
                       {Math.round(overall.fitPct)}% {isIt ? 'affinità' : 'match'}
                     </span>
                   </div>

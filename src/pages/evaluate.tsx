@@ -102,7 +102,6 @@ export default function EvaluatePage() {
             textAlign: 'center',
             background: 'var(--card-bg)',
             border: '1px solid var(--card-border)',
-            boxShadow: 'var(--shadow-card)',
             display: 'flex',
             flexDirection: 'column',
             gap: '1.1rem',
@@ -129,7 +128,7 @@ export default function EvaluatePage() {
             }}
           >
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
-              <RotateCcw size={14} color="#92400E" aria-hidden="true" />
+              <RotateCcw size={14} color="var(--accent-em)" aria-hidden="true" />
               {isIt ? 'Rimanda in fondo le domande difficili' : 'Send tricky cards to the back'}
             </span>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
@@ -137,7 +136,7 @@ export default function EvaluatePage() {
               {isIt ? 'Tocca i termini sottolineati per la spiegazione' : 'Tap underlined terms for plain definitions'}
             </span>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
-              <Check size={14} color="#16A34A" aria-hidden="true" />
+              <Check size={14} color="var(--accent-em)" aria-hidden="true" />
               {isIt ? 'Mazzo mescolato e salvato in automatico' : 'Shuffled deck & auto-saved progress'}
             </span>
           </div>

@@ -65,7 +65,7 @@ export function QuestionCard({
 
   const itNode = isIt ? NODES_IT[node.node_id] : undefined;
   const categoryName = isIt ? AXIS_IT[node.category].name : node.category;
-  const axisColor = AXIS_COLORS[node.category] ?? '#1D4B3B';
+  const axisColor = AXIS_COLORS[node.category] ?? '#234739';
   const plainGuide = isIt ? AXIS_PLAIN_GUIDE[node.category].it : AXIS_PLAIN_GUIDE[node.category].en;
   const tierLabel = t.tierLabels[node.tier];
   const promptText = itNode?.prompt ?? node.prompt;
@@ -564,13 +564,14 @@ export function QuestionCard({
               style={{
                 padding: '12px 14px',
                 borderRadius: '12px',
-                background: '#15251E',
-                color: '#E8ECE6',
+                background: 'var(--card-soft)',
+                color: 'var(--ink-strong)',
+                borderTop: '1px solid var(--hair)',
                 fontSize: '0.82rem',
                 lineHeight: 1.48,
               }}
             >
-              <strong style={{ color: '#B8CFC2' }}>
+              <strong style={{ color: 'var(--accent-em)' }}>
                 {isIt ? 'Da ricordare: ' : 'Worth remembering: '}
               </strong>
               {isIt

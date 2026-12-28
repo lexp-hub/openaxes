@@ -325,7 +325,7 @@ export function AtlasWebView({ nodes, userPoint, query }: AtlasWebViewProps) {
     // User marker
     if (userPoint) {
       const up = toPx(userPoint.x, userPoint.y);
-      ctx.fillStyle = isDark ? '#34D399' : '#1D4B3B';
+      ctx.fillStyle = isDark ? '#8EB3A0' : '#234739';
       ctx.strokeStyle = '#FFFFFF';
       ctx.lineWidth = 2.5;
       ctx.beginPath();
@@ -335,7 +335,7 @@ export function AtlasWebView({ nodes, userPoint, query }: AtlasWebViewProps) {
 
       ctx.font = '700 11px -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillStyle = isDark ? '#A7F3D0' : '#1D4B3B';
+      ctx.fillStyle = isDark ? '#C6D8CE' : '#234739';
       ctx.fillText(isIt ? 'Tu' : 'You', up.px, up.py - 13);
     }
   }, [dims, edges, hoveredId, isIt, legend, nodes, query, selectedId, theme, userPoint]);

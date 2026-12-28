@@ -706,8 +706,8 @@ export default function AtlasPage() {
                       fontSize: '12px',
                       fontWeight: 600,
                       cursor: 'pointer',
-                      background: viewMode === 'list' ? '#1D4B3B' : 'transparent',
-                      color: viewMode === 'list' ? '#FFFFFF' : 'var(--ink-strong)',
+                      background: viewMode === 'list' ? 'var(--btn-primary-bg)' : 'transparent',
+                      color: viewMode === 'list' ? 'var(--btn-primary-fg)' : 'var(--ink-strong)',
                     }}
                   >
                     <LayoutGrid size={12} aria-hidden="true" />
@@ -781,9 +781,9 @@ export default function AtlasPage() {
                       style={{
                         flexShrink: 0,
                         cursor: 'pointer',
-                        background: spectrumFilter === 'all' ? '#1D4B3B' : 'var(--card-bg)',
-                        color: spectrumFilter === 'all' ? '#FFFFFF' : 'var(--ink-strong)',
-                        borderColor: spectrumFilter === 'all' ? '#1D4B3B' : 'var(--card-border)',
+                        background: spectrumFilter === 'all' ? 'var(--btn-primary-bg)' : 'var(--card-bg)',
+                        color: spectrumFilter === 'all' ? 'var(--btn-primary-fg)' : 'var(--ink-strong)',
+                        borderColor: spectrumFilter === 'all' ? 'var(--btn-primary-bg)' : 'var(--card-border)',
                         fontWeight: spectrumFilter === 'all' ? 700 : 500,
                         padding: '4px 10px',
                         fontSize: '12px',
@@ -832,9 +832,9 @@ export default function AtlasPage() {
                       style={{
                         flexShrink: 0,
                         cursor: 'pointer',
-                        background: govCategory === 'all' ? '#1D4B3B' : 'var(--card-bg)',
-                        color: govCategory === 'all' ? '#FFFFFF' : 'var(--ink-strong)',
-                        borderColor: govCategory === 'all' ? '#1D4B3B' : 'var(--card-border)',
+                        background: govCategory === 'all' ? 'var(--btn-primary-bg)' : 'var(--card-bg)',
+                        color: govCategory === 'all' ? 'var(--btn-primary-fg)' : 'var(--ink-strong)',
+                        borderColor: govCategory === 'all' ? 'var(--btn-primary-bg)' : 'var(--card-border)',
                         fontWeight: govCategory === 'all' ? 700 : 500,
                         padding: '4px 10px',
                         fontSize: '12px',
@@ -891,9 +891,9 @@ export default function AtlasPage() {
                           flexShrink: 0,
                           cursor: 'pointer',
                           fontWeight: active ? 700 : 500,
-                          background: active ? '#1D4B3B' : 'var(--card-bg)',
-                          color: active ? '#FFFFFF' : 'var(--ink-strong)',
-                          borderColor: active ? '#1D4B3B' : 'var(--card-border)',
+                          background: active ? 'var(--btn-primary-bg)' : 'var(--card-bg)',
+                          color: active ? 'var(--btn-primary-fg)' : 'var(--ink-strong)',
+                          borderColor: active ? 'var(--btn-primary-bg)' : 'var(--card-border)',
                           padding: '4px 11px',
                           fontSize: '12px',
                         }}
@@ -921,9 +921,9 @@ export default function AtlasPage() {
                           flexShrink: 0,
                           cursor: 'pointer',
                           fontWeight: active ? 700 : 500,
-                          background: active ? '#1D4B3B' : 'var(--card-bg)',
-                          color: active ? '#FFFFFF' : 'var(--ink-strong)',
-                          borderColor: active ? '#1D4B3B' : 'var(--card-border)',
+                          background: active ? 'var(--btn-primary-bg)' : 'var(--card-bg)',
+                          color: active ? 'var(--btn-primary-fg)' : 'var(--ink-strong)',
+                          borderColor: active ? 'var(--btn-primary-bg)' : 'var(--card-border)',
                           padding: '4px 11px',
                           fontSize: '12px',
                         }}
@@ -1539,7 +1539,7 @@ export default function AtlasPage() {
             {/* Modal Body */}
             {detailItem.kind === 'anchor' && (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                <div style={{ padding: '12px 14px', borderRadius: '12px', background: 'var(--card-soft)', border: '1px solid var(--card-border)', fontSize: '0.88rem' }}>
+                <div style={{ padding: '12px 14px', borderRadius: '12px', background: 'var(--card-soft)', fontSize: '0.88rem' }}>
                   <span className="oa-mono" style={{ display: 'block', fontSize: '0.66rem', color: 'var(--quiet)', marginBottom: '3px' }}>
                     {isIt ? 'SCUOLA DI PENSIERO' : 'SCHOOL OF THOUGHT'}
                   </span>
@@ -1566,7 +1566,7 @@ export default function AtlasPage() {
                 <p className="oa-muted" style={{ margin: 0, fontSize: '0.92rem', lineHeight: 1.55 }}>
                   {isIt ? detailItem.data.g.summary_it : detailItem.data.g.summary_en}
                 </p>
-                <div style={{ background: 'var(--card-soft)', border: '1px solid var(--card-border)', borderRadius: '12px', padding: '12px 14px', display: 'flex', flexDirection: 'column', gap: '9px', fontSize: '0.85rem' }}>
+                <div style={{ background: 'var(--card-soft)', borderRadius: '12px', padding: '12px 14px', display: 'flex', flexDirection: 'column', gap: '9px', fontSize: '0.85rem' }}>
                   <div>
                     <span className="oa-mono" style={{ fontSize: '0.66rem', color: 'var(--quiet)', display: 'block' }}>{isIt ? 'ISTITUZIONI' : 'INSTITUTIONS'}</span>
                     <span style={{ color: 'var(--ink-strong)' }}>{isIt ? detailItem.data.g.institutions_it : detailItem.data.g.institutions_en}</span>
@@ -1584,7 +1584,7 @@ export default function AtlasPage() {
             )}
 
             {detailItem.kind === 'sys' && (
-              <div style={{ background: 'var(--card-soft)', border: '1px solid var(--card-border)', borderRadius: '12px', padding: '12px 14px', display: 'flex', flexDirection: 'column', gap: '9px', fontSize: '0.86rem' }}>
+              <div style={{ background: 'var(--card-soft)', borderRadius: '12px', padding: '12px 14px', display: 'flex', flexDirection: 'column', gap: '9px', fontSize: '0.86rem' }}>
                 <div>
                   <span className="oa-mono" style={{ fontSize: '0.66rem', color: 'var(--quiet)', display: 'block' }}>{isIt ? 'ALLINEAMENTO' : 'ALIGNMENT'}</span>
                   <span style={{ color: 'var(--ink-strong)' }}>{isIt ? detailItem.data.s.alignment_it : detailItem.data.s.alignment_en}</span>

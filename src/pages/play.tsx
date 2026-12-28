@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import Head from 'next/head';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { ArrowLeft, Clock, RotateCcw } from 'lucide-react';
@@ -444,6 +445,16 @@ export default function PlayCatalogTestPage() {
 
   return (
     <Shell>
+      <Head>
+        <title key="title">
+          {`${isIt ? test.title_it : test.title_en} — OpenAxes`}
+        </title>
+        <meta
+          key="og:title"
+          property="og:title"
+          content={`${isIt ? test.title_it : test.title_en} — OpenAxes`}
+        />
+      </Head>
       <canvas ref={canvasRef} style={{ display: 'none' }} />
       <div style={{ maxWidth: '800px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
         {/* Header Bar */}
@@ -486,9 +497,9 @@ export default function PlayCatalogTestPage() {
                 className="oa-pill"
                 style={{
                   cursor: 'pointer',
-                  background: active ? test.accent : 'var(--card-bg)',
-                  color: active ? '#FFFFFF' : 'var(--ink-strong)',
-                  borderColor: active ? test.accent : 'var(--card-border)',
+                  background: active ? 'var(--btn-primary-bg)' : 'var(--card-bg)',
+                  color: active ? 'var(--btn-primary-fg)' : 'var(--ink-strong)',
+                  borderColor: active ? 'var(--btn-primary-bg)' : 'var(--card-border)',
                   fontWeight: active ? 700 : 500,
                 }}
               >
@@ -513,8 +524,7 @@ export default function PlayCatalogTestPage() {
               className={`oa-card oa-deck-front${isDeferring ? ' oa-card-deferring' : ''}`}
               style={{
                 background: 'var(--card-bg)',
-                border: isCurrentDeferred ? '1.5px solid #D97706' : '1px solid var(--hair-strong)',
-                boxShadow: '0 10px 28px rgba(23, 34, 29, 0.06)',
+                border: isCurrentDeferred ? '1.5px solid #D97706' : '1px solid var(--card-border)',
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '0.95rem',
@@ -682,9 +692,11 @@ export default function PlayCatalogTestPage() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
             {/* Hero Archetype Card */}
             <section
+              className="oa-card"
               style={{
-                background: test.accent,
-                color: '#FFFFFF',
+                background: 'var(--card-bg)',
+                border: '1px solid var(--card-border)',
+                borderTop: `3px solid ${test.accent}`,
                 borderRadius: '20px',
                 padding: 'clamp(22px, 4vw, 34px)',
                 display: 'flex',
@@ -692,13 +704,13 @@ export default function PlayCatalogTestPage() {
                 gap: '10px',
               }}
             >
-              <span className="oa-mono" style={{ fontSize: '0.72rem', letterSpacing: '0.08em', opacity: 0.88 }}>
-                {LENGTH_META[lengthMode].label.toUpperCase()} · {activeQuestions.length} {isIt ? 'DOMANDE' : 'QUESTIONS'} · {isIt ? 'PROFILO PIÙ AFFINE' : 'CLOSEST ARCHETYPE MATCH'} · {Math.round(topArchetype.fitPct)}%
+              <span className="oa-mono" style={{ fontSize: '0.72rem', letterSpacing: '0.08em', color: 'var(--quiet)' }}>
+                {LENGTH_META[lengthMode].label.toUpperCase()} · {activeQuestions.length} {isIt ? 'DOMANDE' : 'QUESTIONS'} · {isIt ? 'PROFILO PIÙ AFFINE' : 'CLOSEST ARCHETYPE MATCH'} · <strong style={{ color: 'var(--accent-em)' }}>{Math.round(topArchetype.fitPct)}%</strong>
               </span>
-              <h2 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(28px, 4vw, 40px)', color: '#FFFFFF' }}>
+              <h2 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(28px, 4vw, 40px)', color: 'var(--ink-strong)' }}>
                 {isIt ? topArchetype.archetype.title_it : topArchetype.archetype.title_en}
               </h2>
-              <p style={{ margin: 0, fontSize: '1rem', color: 'rgba(255,255,255,0.92)', lineHeight: 1.55 }}>
+              <p style={{ margin: 0, fontSize: '1rem', color: 'var(--quiet)', lineHeight: 1.55 }}>
                 {isIt ? topArchetype.archetype.summary_it : topArchetype.archetype.summary_en}
               </p>
             </section>
@@ -831,7 +843,7 @@ export default function PlayCatalogTestPage() {
                       padding: '12px 14px',
                       borderRadius: '12px',
                       background: isWinner ? 'var(--brand-soft)' : 'var(--card-soft)',
-                      border: isWinner ? `1.5px solid ${test.accent}` : '1px solid var(--card-border)',
+                      border: isWinner ? '1.5px solid var(--accent-em)' : 'none',
                       display: 'flex',
                       flexDirection: 'column',
                       gap: '6px',
@@ -872,7 +884,6 @@ export default function PlayCatalogTestPage() {
                       padding: '10px',
                       borderRadius: '12px',
                       background: 'var(--card-soft)',
-                      border: '1px solid var(--card-border)',
                     }}
                   >
                     <img
@@ -909,7 +920,6 @@ export default function PlayCatalogTestPage() {
                       padding: '12px 14px',
                       borderRadius: '12px',
                       background: 'var(--card-soft)',
-                      border: '1px solid var(--card-border)',
                     }}
                   >
                     <strong style={{ display: 'block', fontSize: '0.92rem', color: 'var(--ink-strong)' }}>

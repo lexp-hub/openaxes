@@ -213,7 +213,6 @@ export function FullDossierPanel({
                   padding: '0.95rem 1.05rem',
                   borderRadius: '14px',
                   background: 'var(--card-soft)',
-                  border: '1px solid var(--card-border)',
                   display: 'flex',
                   flexDirection: 'column',
                   gap: '8px',
@@ -468,7 +467,7 @@ export function FullDossierPanel({
               ? isIt ? is.def.pos_stance_it : is.def.pos_stance_en
               : isIt ? is.def.neg_stance_it : is.def.neg_stance_en;
             return (
-              <div key={is.def.id} style={{ padding: '0.85rem 1rem', borderRadius: '12px', background: 'var(--card-soft)', border: '1px solid var(--card-border)' }}>
+              <div key={is.def.id} style={{ padding: '0.85rem 1rem', borderRadius: '12px', background: 'var(--card-soft)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
                   <PolicyBadge id={is.def.id} color={is.def.color} size={24} iconSize={13} />
                   <span className="oa-mono" style={{ fontSize: '0.68rem', color: 'var(--quiet)', lineHeight: 1.2 }}>
@@ -550,7 +549,7 @@ export function FullDossierPanel({
               const cat = classifyGovernmentCategory(item.government);
               const meta = GOV_CATEGORY_MAP[cat];
               return (
-                <div key={item.government.id} style={{ padding: '0.85rem 1rem', borderRadius: '14px', background: 'var(--card-soft)', border: '1px solid var(--card-border)', display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <div key={item.government.id} style={{ padding: '0.85rem 1rem', borderRadius: '14px', background: 'var(--card-soft)', display: 'flex', alignItems: 'center', gap: '10px' }}>
                   <GovernmentCategoryBadge category={cat} size={28} iconSize={14} />
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', alignItems: 'baseline' }}>
@@ -579,7 +578,7 @@ export function FullDossierPanel({
           {DOMAINS.map((domain) => {
             const items = subAxes.filter((s) => s.def.domain === domain);
             return (
-              <div key={domain} style={{ padding: '1rem', borderRadius: '16px', background: 'var(--card-soft)', border: '1px solid var(--card-border)', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              <div key={domain} style={{ padding: '1rem', borderRadius: '16px', background: 'var(--card-soft)', display: 'flex', flexDirection: 'column', gap: '12px' }}>
                 <div className="oa-mono" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.72rem', fontWeight: 700, color: 'var(--quiet)' }}>
                   <DomainIcon domain={domain} size={13} color="var(--accent-em)" />
                   {isIt ? DOMAIN_META[domain].it.toUpperCase() : DOMAIN_META[domain].en.toUpperCase()}
@@ -621,7 +620,7 @@ export function FullDossierPanel({
         </h2>
         <div className="oa-grid-5 oa-mobile-2col">
           {cabinet.map((seat) => (
-            <div key={seat.seat_id} style={{ padding: '0.9rem', borderRadius: '14px', background: 'var(--card-soft)', border: '1px solid var(--card-border)', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            <div key={seat.seat_id} style={{ padding: '0.9rem', borderRadius: '14px', background: 'var(--card-soft)', display: 'flex', flexDirection: 'column', gap: '8px' }}>
               <div className="oa-mono" style={{ fontSize: '0.66rem', color: 'var(--quiet)' }}>
                 {isIt ? seat.title_it.toUpperCase() : seat.title_en.toUpperCase()}
               </div>
@@ -650,7 +649,7 @@ export function FullDossierPanel({
         </h2>
         <div className="oa-grid-2" style={{ gap: '14px' }}>
           {opposites.anchor && (
-            <div style={{ padding: '1rem', borderRadius: '14px', background: oppBg, borderLeft: '3px solid #B91C1C' }}>
+            <div style={{ padding: '1rem', borderRadius: '14px', background: oppBg, borderLeft: '3px solid var(--accent-crimson)' }}>
               <div className="oa-mono" style={{ fontSize: '0.68rem', color: oppLabel }}>{isIt ? 'IDEOLOGIA PIÙ LONTANA' : 'FARTHEST IDEOLOGY'}</div>
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', marginTop: '4px' }}>
                 <strong style={{ color: 'var(--ink-strong)' }}>{opposites.anchor.anchor.label} ({opposites.anchor.anchor.thinker_name})</strong>
@@ -662,7 +661,7 @@ export function FullDossierPanel({
             </div>
           )}
           {opposites.system && (
-            <div style={{ padding: '1rem', borderRadius: '14px', background: oppBg, borderLeft: '3px solid #B91C1C' }}>
+            <div style={{ padding: '1rem', borderRadius: '14px', background: oppBg, borderLeft: '3px solid var(--accent-crimson)' }}>
               <div className="oa-mono" style={{ fontSize: '0.68rem', color: oppLabel }}>{isIt ? 'SISTEMA PIÙ LONTANO' : 'FARTHEST SYSTEM'}</div>
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', marginTop: '4px' }}>
                 <strong style={{ color: 'var(--ink-strong)' }}>{isIt ? opposites.system.entry.name_it : opposites.system.entry.name_en}</strong>

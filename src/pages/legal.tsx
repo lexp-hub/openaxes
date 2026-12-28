@@ -50,7 +50,7 @@ export default function LegalPage() {
       </Head>
       <div style={{ maxWidth: '860px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
         {/* Header */}
-        <header>
+        <header style={{ paddingBottom: '18px', borderBottom: '1px solid var(--hair)' }}>
           <h1
             className="oa-serif"
             style={{ margin: '0 0 10px', fontSize: 'clamp(30px, 4.2vw, 44px)', lineHeight: 1.08 }}
@@ -78,8 +78,8 @@ export default function LegalPage() {
           className="oa-card"
           style={{ background: 'var(--card-bg)', border: '1px solid var(--card-border)', scrollMarginTop: '92px' }}
         >
-          <span className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--accent-em)', fontWeight: 700 }}>
-            01 · {isIt ? 'PRIVACY & GARANZIA ZERO DATI' : 'PRIVACY & ZERO-DATA GUARANTEE'}
+          <span className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--quiet)', fontWeight: 600 }}>
+            {isIt ? 'Privacy' : 'Privacy'}
           </span>
           <h2 className="oa-serif" style={{ margin: '4px 0 10px', fontSize: '24px' }}>
             {isIt ? 'Nessuna raccolta dati, nessuna profilazione' : 'Zero data collection, zero profiling'}
@@ -109,8 +109,8 @@ export default function LegalPage() {
           className="oa-card"
           style={{ background: 'var(--card-bg)', border: '1px solid var(--card-border)', scrollMarginTop: '92px' }}
         >
-          <span className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--accent-em)', fontWeight: 700 }}>
-            02 · {isIt ? 'MEMORIA LOCALE DEL BROWSER' : 'LOCAL BROWSER STORAGE'}
+          <span className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--quiet)', fontWeight: 600 }}>
+            {isIt ? 'Memoria locale' : 'Local storage'}
           </span>
           <h2 className="oa-serif" style={{ margin: '4px 0 10px', fontSize: '24px' }}>
             {isIt ? 'Cosa resta sul tuo dispositivo' : 'What stays on your device'}
@@ -149,8 +149,8 @@ export default function LegalPage() {
           className="oa-card"
           style={{ background: 'var(--card-bg)', border: '1px solid var(--card-border)', scrollMarginTop: '92px' }}
         >
-          <span className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--accent-em)', fontWeight: 700 }}>
-            03 · {isIt ? 'TERMINI DI SERVIZIO' : 'TERMS OF SERVICE'}
+          <span className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--quiet)', fontWeight: 600 }}>
+            {isIt ? 'Termini' : 'Terms'}
           </span>
           <h2 className="oa-serif" style={{ margin: '4px 0 10px', fontSize: '24px' }}>
             {isIt ? 'Uso educativo, gratuito e senza garanzie' : 'Free educational tool, provided “as is”'}
@@ -180,8 +180,8 @@ export default function LegalPage() {
           className="oa-card"
           style={{ background: 'var(--card-bg)', border: '1px solid var(--card-border)', scrollMarginTop: '92px' }}
         >
-          <span className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--accent-em)', fontWeight: 700 }}>
-            04 · {isIt ? 'OPEN SOURCE & ATTRIBUZIONI' : 'OPEN SOURCE & ATTRIBUTIONS'}
+          <span className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--quiet)', fontWeight: 600 }}>
+            {isIt ? 'Open Source' : 'Open Source'}
           </span>
           <h2 className="oa-serif" style={{ margin: '4px 0 10px', fontSize: '24px' }}>
             {isIt ? 'Codice verificabile pubblicamente' : 'Publicly auditable source code'}
@@ -207,8 +207,8 @@ export default function LegalPage() {
           className="oa-card"
           style={{ background: 'var(--card-bg)', border: '1px solid var(--card-border)', scrollMarginTop: '92px' }}
         >
-          <span className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--accent-em)', fontWeight: 700 }}>
-            05 · {isIt ? 'HOSTING STATICO' : 'STATIC HOSTING NOTICE'}
+          <span className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--quiet)', fontWeight: 600 }}>
+            {isIt ? 'Hosting' : 'Hosting'}
           </span>
           <h2 className="oa-serif" style={{ margin: '4px 0 10px', fontSize: '24px' }}>
             {isIt ? 'Distribuzione tramite GitHub Pages' : 'Served via GitHub Pages'}

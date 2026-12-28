@@ -190,9 +190,14 @@ export default function ValuesTreePage() {
       <div style={{ maxWidth: '820px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '12px' }}>
           <div>
-            <h1 className="oa-serif" style={{ margin: '4px 0 0', fontSize: 'clamp(28px, 4vw, 40px)' }}>
+            <h1 className="oa-serif" style={{ margin: '4px 0 6px', fontSize: 'clamp(28px, 4vw, 40px)' }}>
               Open<em>Values</em>
             </h1>
+            <p className="oa-muted" style={{ margin: 0, fontSize: '0.94rem', lineHeight: 1.5 }}>
+              {isIt
+                ? 'Percorso decisionale rapido per scoprire l’esito e gli emblemi più affini.'
+                : 'Quick branching flowchart mapping your closest ideological outcome and emblems.'}
+            </p>
           </div>
 
           <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
@@ -226,8 +231,7 @@ export default function ValuesTreePage() {
               flexDirection: 'column',
               gap: '1.1rem',
               background: 'var(--card-bg)',
-              border: '1px solid var(--hair-strong)',
-              boxShadow: '0 10px 28px rgba(23, 34, 29, 0.06)',
+              border: '1px solid var(--card-border)',
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
@@ -257,7 +261,7 @@ export default function ValuesTreePage() {
                     padding: '1rem 1.2rem',
                     borderRadius: '14px',
                     background: 'var(--card-soft)',
-                    border: '1px solid var(--hair-strong)',
+                    border: '1px solid var(--card-border)',
                     color: 'var(--ink)',
                     display: 'flex',
                     flexDirection: 'column',
@@ -304,7 +308,7 @@ export default function ValuesTreePage() {
                       objectFit: 'cover',
                       objectPosition: 'top center',
                       flexShrink: 0,
-                      border: '1.5px solid var(--hair-strong)',
+                      border: '1px solid var(--card-border)',
                     }}
                   />
                 )}
@@ -350,8 +354,7 @@ export default function ValuesTreePage() {
                   style={{
                     padding: '0.9rem 1.1rem',
                     borderRadius: '14px',
-                    background: 'var(--bg-elevated)',
-                    border: '1px solid var(--hair)',
+                    background: 'var(--card-soft)',
                   }}
                 >
                   <div className="oa-mono" style={{ fontSize: '0.7rem', color: 'var(--quiet)' }}>
@@ -383,8 +386,7 @@ export default function ValuesTreePage() {
                         style={{
                           padding: '0.65rem 0.9rem',
                           borderRadius: '12px',
-                          background: 'var(--bg-elevated)',
-                          border: '1px solid var(--hair)',
+                          background: 'var(--card-soft)',
                           display: 'flex',
                           justifyContent: 'space-between',
                           gap: '8px',

@@ -394,7 +394,7 @@ export default function HomePage() {
                             fontWeight: 700,
                             padding: '3px 9px',
                             borderRadius: '999px',
-                            background: '#1D4B3B',
+                            background: '#234739',
                             color: '#FFFFFF',
                             letterSpacing: '0.04em',
                             flexShrink: 0,
@@ -410,7 +410,7 @@ export default function HomePage() {
                         fontSize: '13px',
                         fontWeight: 600,
                         marginBottom: '10px',
-                        color: isRec ? '#1D4B3B' : '#A7F3D0',
+                        color: isRec ? '#234739' : '#B8CFC2',
                       }}
                     >
                       {cfg.label} · {cfg.targetNodes} {isIt ? 'domande' : 'questions'}
@@ -431,8 +431,8 @@ export default function HomePage() {
                     type="button"
                     className="oa-btn"
                     style={{
-                      background: isRec ? '#1D4B3B' : '#FFFFFF',
-                      color: isRec ? '#FFFFFF' : '#15251E',
+                      background: isRec ? '#234739' : '#FFFFFF',
+                      color: isRec ? '#FFFFFF' : '#182620',
                       fontWeight: 700,
                     }}
                     onClick={() => handleLaunch(cfg.mode)}

@@ -67,7 +67,7 @@ const FLAGSHIP_ENTRIES: ArchiveEntry[] = [
   {
     id: 'openaxes_core',
     subcategory: 'ideologies',
-    accent: '#1D4B3B',
+    accent: '#234739',
     icon: 'compass',
     title_en: 'OpenAxes',
     title_it: 'OpenAxes',
@@ -345,12 +345,12 @@ export default function TestsArchivePage() {
                   style={{
                     padding: '7px 13px',
                     fontSize: '13px',
-                    background: active ? '#1D4B3B' : 'var(--card-bg)',
-                    color: active ? '#FFFFFF' : 'var(--ink-strong)',
-                    borderColor: active ? '#1D4B3B' : 'var(--card-border)',
+                    background: active ? 'var(--btn-primary-bg)' : 'var(--card-bg)',
+                    color: active ? 'var(--btn-primary-fg)' : 'var(--ink-strong)',
+                    borderColor: active ? 'var(--btn-primary-bg)' : 'var(--card-border)',
                   }}
                 >
-                  <ArchiveSubcatIcon subcat={c.key} size={13} color={active ? '#FFFFFF' : 'var(--quiet)'} />
+                  <ArchiveSubcatIcon subcat={c.key} size={13} color={active ? 'var(--btn-primary-fg)' : 'var(--quiet)'} />
                   <span>{c.label}</span>
                   <span className="oa-mono" style={{ opacity: 0.72, fontSize: '11px' }}>
                     {count}
@@ -386,9 +386,9 @@ export default function TestsArchivePage() {
                   onClick={() => setLengthMode(m)}
                   style={{
                     cursor: 'pointer',
-                    background: active ? '#1D4B3B' : 'var(--card-soft)',
-                    color: active ? '#FFFFFF' : 'var(--ink-strong)',
-                    borderColor: active ? '#1D4B3B' : 'var(--card-border)',
+                    background: active ? 'var(--btn-primary-bg)' : 'var(--card-soft)',
+                    color: active ? 'var(--btn-primary-fg)' : 'var(--ink-strong)',
+                    borderColor: active ? 'var(--btn-primary-bg)' : 'var(--card-border)',
                     fontWeight: active ? 700 : 500,
                   }}
                 >
@@ -498,9 +498,9 @@ export default function TestsArchivePage() {
                             textTransform: 'uppercase',
                             padding: '2px 7px',
                             borderRadius: '999px',
-                            background: `${entry.accent}18`,
-                            color: isDark ? '#A7F3D0' : entry.accent,
-                            border: `1px solid ${entry.accent}44`,
+                            background: 'var(--brand-soft)',
+                            color: 'var(--accent-em)',
+                            border: '1px solid var(--card-border)',
                           }}
                         >
                           {isIt ? 'Principale' : 'Flagship'}

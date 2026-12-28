@@ -29,7 +29,7 @@ export function ReadingListPanel({ rankedAnchors, limit = 4 }: ReadingListPanelP
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-        <BookOpen size={18} color="#1D4B3B" aria-hidden="true" />
+        <BookOpen size={18} color="var(--accent-em)" aria-hidden="true" />
         <h3 className="oa-serif" style={{ margin: 0, fontSize: '21px', color: 'var(--ink-strong)' }}>
           {isIt ? 'Letture consigliate' : 'Further reading'}
         </h3>
@@ -45,7 +45,6 @@ export function ReadingListPanel({ rankedAnchors, limit = 4 }: ReadingListPanelP
               padding: '13px 14px',
               borderRadius: '14px',
               background: 'var(--card-soft)',
-              border: '1px solid var(--card-border)',
               alignItems: 'flex-start',
             }}
           >

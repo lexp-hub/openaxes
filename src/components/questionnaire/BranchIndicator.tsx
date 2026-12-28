@@ -152,7 +152,7 @@ export function BranchIndicator({
                 width: '6px',
                 height: '6px',
                 borderRadius: '999px',
-                background: '#16A34A',
+                background: 'var(--accent-em)',
                 display: 'inline-block',
               }}
             />
@@ -186,7 +186,7 @@ export function BranchIndicator({
           const countPct = Math.min(100, Math.round((answeredForAxis / perAxisTarget) * 100));
           const certaintyPct = doubt ? Math.min(100, Math.max(0, Math.round(100 - (doubt[idx] ?? 100)))) : 0;
           const fillPct = axisCounts ? Math.max(countPct, certaintyPct * 0.25) : progressPct;
-          const color = AXIS_COLORS[axis] ?? '#1D4B3B';
+          const color = AXIS_COLORS[axis] ?? '#234739';
           const label = isIt ? AXIS_IT[axis].name : axis;
           return (
             <div
