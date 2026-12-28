@@ -490,17 +490,13 @@ export default function AtlasPage() {
   return (
     <Shell>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
-        {/* Calm Theme-Native Header Banner */}
+        {/* Open Editorial Masthead */}
         <section
           ref={heroView.ref}
           data-reveal-group={heroView.state}
-          className="oa-card"
           style={{
-            background: 'var(--card-bg)',
-            color: 'var(--ink)',
-            border: '1px solid var(--card-border)',
-            borderRadius: '20px',
-            padding: 'clamp(24px, 3.6vw, 36px)',
+            padding: '8px 0 22px',
+            borderBottom: '1px solid var(--hair)',
             display: 'flex',
             flexDirection: 'column',
             gap: '10px',

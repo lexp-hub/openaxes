@@ -53,17 +53,16 @@ export function SpiderTopology({ positions, doubt }: SpiderTopologyProps) {
   const lowerFill = isDark ? '#171F1C' : '#FCFDFC';
 
   return (
-    <div className="oa-card">
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
       <div
         style={{
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
           gap: '8px',
-          marginBottom: '0.75rem',
         }}
       >
-        <h3 style={{ margin: 0, fontSize: '1.08rem', color: 'var(--ink-strong)' }}>{t.polarTitle}</h3>
+        <h3 style={{ margin: 0, fontSize: '1.12rem', color: 'var(--ink-strong)' }}>{t.polarTitle}</h3>
         <span
           className="oa-mono"
           style={{
@@ -72,7 +71,7 @@ export function SpiderTopology({ positions, doubt }: SpiderTopologyProps) {
             borderRadius: '999px',
             background: 'var(--brand-soft)',
             color: 'var(--accent-em)',
-            fontWeight: 700,
+            fontWeight: 600,
           }}
         >
           {t.polarSub}

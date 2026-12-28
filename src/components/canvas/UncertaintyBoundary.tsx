@@ -38,17 +38,14 @@ export function UncertaintyBoundary({
 
   return (
     <div
-      className="oa-card"
       style={{
-        background: 'var(--card-bg)',
-        border: simulating ? '1.5px solid #1D4B3B' : '1px solid var(--card-border)',
         display: 'flex',
         flexDirection: 'column',
         gap: '14px',
       }}
     >
       <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
-        <h3 style={{ margin: 0, fontSize: '1.08rem', color: 'var(--ink-strong)' }}>
+        <h3 style={{ margin: 0, fontSize: '1.12rem', color: 'var(--ink-strong)' }}>
           {t.dualStateTitle}
         </h3>
         {onToggleSimulate && (
@@ -66,14 +63,11 @@ export function UncertaintyBoundary({
             )}
             <button
               type="button"
-              className="oa-btn"
+              className={simulating ? 'oa-btn oa-btn-primary' : 'oa-btn oa-btn-secondary'}
               style={{
-                padding: '4px 11px',
-                fontSize: '0.74rem',
+                padding: '5px 12px',
+                fontSize: '0.76rem',
                 fontWeight: 600,
-                background: simulating ? '#1D4B3B' : 'var(--card-soft)',
-                borderColor: simulating ? '#1D4B3B' : 'var(--hair-strong)',
-                color: simulating ? '#FFFFFF' : 'var(--ink-strong)',
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '5px',
@@ -90,14 +84,14 @@ export function UncertaintyBoundary({
       </div>
 
       {simulating && (
-        <p style={{ margin: '-6px 0 0', fontSize: '0.78rem', color: 'var(--brand)', fontWeight: 500 }}>
+        <p style={{ margin: '-6px 0 0', fontSize: '0.8rem', color: 'var(--accent-em)', fontWeight: 500 }}>
           {isIt
             ? 'Trascina gli slider per vedere aggiornarsi in tempo reale ideologia, pensatori, spettri e poster.'
             : 'Drag any slider to watch ideology matches, thinkers, spectra, and posters update live.'}
         </p>
       )}
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+      <div style={{ display: 'flex', flexDirection: 'column' }}>
         {CORE_AXES_ORDER.map((axisName, idx) => {
           const def = AXES_BY_NAME.get(axisName);
           const it = isIt ? AXIS_IT[axisName] : null;
@@ -118,10 +112,9 @@ export function UncertaintyBoundary({
             <div
               key={axisName}
               style={{
-                padding: '10px 12px',
-                borderRadius: '12px',
-                background: 'var(--card-soft)',
-                border: '1px solid var(--card-border)',
+                padding: '13px 0',
+                borderTop: idx === 0 ? '1px solid var(--hair)' : 'none',
+                borderBottom: '1px solid var(--hair)',
               }}
             >
               <div

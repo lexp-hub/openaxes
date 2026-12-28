@@ -1866,119 +1866,97 @@ export function ShareResultCard({
     );
   }
 
-  return (
-    <div
-      className="oa-card"
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        gap: '18px',
-        background: 'var(--card-bg)',
-        border: '1px solid var(--card-border)',
-        borderRadius: '20px',
-        padding: 'clamp(18px, 2.8vw, 26px)',
-      }}
-    >
-      <div
-        style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          gap: '14px',
-        }}
-      >
-        <div style={{ minWidth: 0 }}>
-          <h3 className="oa-serif" style={{ margin: 0, fontSize: '22px', color: 'var(--ink-strong)' }}>
-            {t.shareTitle}
-          </h3>
-          <span className="oa-muted" style={{ fontSize: '13.5px', display: 'block', marginTop: '2px' }}>
-            {t.shareDesc}
-          </span>
-        </div>
+  const isWidePoster = format === 'horizontal';
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center' }}>
-          <div
-            role="tablist"
-            aria-label={locale === 'it' ? 'Formato poster' : 'Poster format'}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '2px',
-              padding: '4px',
-              borderRadius: '999px',
-              background: 'var(--card-soft)',
-              border: '1px solid var(--card-border)',
-            }}
-          >
-            {(
-              [
-                ['horizontal', locale === 'it' ? 'Orizzontale' : 'Horizontal'],
-                ['vertical', locale === 'it' ? 'Verticale' : 'Vertical'],
-                ['compact', locale === 'it' ? 'Compatto' : 'Compact'],
-              ] as const
-            ).map(([key, label]) => {
-              const active = format === key;
-              return (
-                <button
-                  key={key}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setFormat(key)}
-                  style={{
-                    border: 'none',
-                    borderRadius: '999px',
-                    padding: '6px 14px',
-                    fontSize: '12.5px',
-                    fontWeight: active ? 700 : 500,
-                    background: active ? 'var(--card-bg)' : 'transparent',
-                    color: active ? 'var(--ink-strong)' : 'var(--quiet)',
-                    boxShadow: active ? '0 1px 3px rgba(0, 0, 0, 0.16)' : 'none',
-                    cursor: 'pointer',
-                    transition: 'background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease',
-                  }}
-                >
-                  {label}
-                </button>
-              );
-            })}
-          </div>
-
-          <button
-            type="button"
-            className="oa-btn oa-btn-primary"
-            disabled={!ready}
-            onClick={handleDownloadPng}
-            style={{ padding: '8px 18px', fontSize: '13px', fontWeight: 600 }}
-          >
-            {t.exportPng}
-          </button>
-
-          {onDownloadCarouselZip && (
-            <button
-              type="button"
-              className="oa-btn oa-btn-secondary"
-              disabled={zipBusy}
-              onClick={onDownloadCarouselZip}
-              style={{
-                padding: '8px 16px',
-                fontSize: '13px',
-                fontWeight: 600,
-                background: 'var(--card-soft)',
-                borderColor: 'var(--card-border)',
-                color: 'var(--ink-strong)',
-              }}
-            >
-              {zipBusy
-                ? locale === 'it' ? 'Creazione ZIP…' : 'Building ZIP…'
-                : locale === 'it' ? 'Carosello ZIP ↓' : 'Carousel ZIP ↓'}
-            </button>
-          )}
-        </div>
+  const controlsBlock = (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', minWidth: 0 }}>
+      <div>
+        <h2 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(24px, 3vw, 30px)', color: 'var(--ink-strong)', lineHeight: 1.1 }}>
+          {t.shareTitle}
+        </h2>
+        <p className="oa-muted" style={{ fontSize: '14.5px', lineHeight: 1.5, margin: '6px 0 0', maxWidth: '520px' }}>
+          {t.shareDesc}
+        </p>
       </div>
 
-      {/* Collapsible Customize Toggle (collapsed by default to keep posters calm) */}
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center' }}>
+        <div
+          role="tablist"
+          aria-label={locale === 'it' ? 'Formato poster' : 'Poster format'}
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '2px',
+            padding: '4px',
+            borderRadius: '999px',
+            background: 'var(--card-soft)',
+            border: '1px solid var(--card-border)',
+          }}
+        >
+          {(
+            [
+              ['horizontal', locale === 'it' ? 'Orizzontale' : 'Horizontal'],
+              ['vertical', locale === 'it' ? 'Verticale' : 'Vertical'],
+              ['compact', locale === 'it' ? 'Compatto' : 'Compact'],
+            ] as const
+          ).map(([key, label]) => {
+            const active = format === key;
+            return (
+              <button
+                key={key}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setFormat(key)}
+                style={{
+                  border: 'none',
+                  borderRadius: '999px',
+                  padding: '6px 14px',
+                  fontSize: '12.5px',
+                  fontWeight: active ? 700 : 500,
+                  background: active ? 'var(--card-bg)' : 'transparent',
+                  color: active ? 'var(--ink-strong)' : 'var(--quiet)',
+                  boxShadow: active ? '0 1px 3px rgba(0, 0, 0, 0.12)' : 'none',
+                  cursor: 'pointer',
+                  transition: 'background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease',
+                }}
+              >
+                {label}
+              </button>
+            );
+          })}
+        </div>
+
+        <button
+          type="button"
+          className="oa-btn oa-btn-primary"
+          disabled={!ready}
+          onClick={handleDownloadPng}
+          style={{ padding: '8px 18px', fontSize: '13px', fontWeight: 600 }}
+        >
+          {t.exportPng}
+        </button>
+
+        {onDownloadCarouselZip && (
+          <button
+            type="button"
+            className="oa-btn oa-btn-secondary"
+            disabled={zipBusy}
+            onClick={onDownloadCarouselZip}
+            style={{
+              padding: '8px 16px',
+              fontSize: '13px',
+              fontWeight: 600,
+            }}
+          >
+            {zipBusy
+              ? locale === 'it' ? 'Creazione ZIP…' : 'Building ZIP…'
+              : locale === 'it' ? 'Carosello ZIP ↓' : 'Carousel ZIP ↓'}
+          </button>
+        )}
+      </div>
+
+      {/* Inline toggle pills — open and scannable, collapsible on demand */}
       {onToggleOption && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', paddingTop: '12px', borderTop: '1px solid var(--hair)' }}>
           <button
@@ -1995,7 +1973,7 @@ export function ShareResultCard({
               padding: '6px 13px',
               fontSize: '12.5px',
               fontWeight: 600,
-              background: customizeOpen ? 'var(--brand-soft)' : 'var(--card-soft)',
+              background: customizeOpen ? 'var(--brand-soft)' : 'transparent',
               color: customizeOpen ? 'var(--accent-em)' : 'var(--ink-strong)',
               cursor: 'pointer',
             }}
@@ -2041,31 +2019,38 @@ export function ShareResultCard({
           )}
         </div>
       )}
+    </div>
+  );
 
-      <div
-        style={{
-          background: 'var(--card-soft)',
-          borderRadius: '16px',
-          padding: 'clamp(14px, 2.5vw, 24px)',
-          border: '1px solid var(--card-border)',
-          display: 'flex',
-          justifyContent: 'center',
-        }}
-      >
-        <canvas
-          ref={canvasRef}
-          style={{
-            width: '100%',
-            maxWidth: format === 'compact' ? '440px' : format === 'vertical' ? '560px' : '100%',
-            aspectRatio: format === 'compact' ? '900 / 1350' : format === 'vertical' ? '1080 / 1980' : '1600 / 1280',
-            background: '#1C2229',
-            height: 'auto',
-            borderRadius: '12px',
-            boxShadow: '0 14px 36px rgba(23, 34, 29, 0.14)',
-            display: 'block',
-          }}
-        />
+  const canvasElement = (
+    <canvas
+      ref={canvasRef}
+      style={{
+        width: '100%',
+        maxWidth: format === 'compact' ? '420px' : format === 'vertical' ? '460px' : '100%',
+        aspectRatio: format === 'compact' ? '900 / 1350' : format === 'vertical' ? '1080 / 1980' : '1600 / 1280',
+        background: '#1C2229',
+        height: 'auto',
+        borderRadius: '14px',
+        boxShadow: '0 16px 40px rgba(15, 25, 20, 0.16)',
+        display: 'block',
+      }}
+    />
+  );
+
+  if (isWidePoster) {
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+        {controlsBlock}
+        <div style={{ display: 'flex', justifyContent: 'center' }}>{canvasElement}</div>
       </div>
+    );
+  }
+
+  return (
+    <div className="oa-open-split-center">
+      {controlsBlock}
+      <div style={{ display: 'flex', justifyContent: 'center' }}>{canvasElement}</div>
     </div>
   );
 }

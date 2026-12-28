@@ -17,6 +17,7 @@ import {
   Scale,
   Shield,
   SlidersHorizontal,
+  Sparkles,
   Users,
 } from 'lucide-react';
 import { AXIS_COLORS, AxisIcon } from '@/components/icons/AxisIcon';
@@ -179,13 +180,14 @@ export default function ResultsPage() {
     { href: '#reasoning-tree', en: 'Tree', it: 'Albero', Icon: GitBranch },
     { href: '#posters', en: 'Posters', it: 'Poster', Icon: ImageIcon },
     { href: '#compass', en: 'Compass', it: 'Bussola', Icon: Compass },
+    { href: '#distinction', en: 'Distinction', it: 'Distinzione', Icon: Sparkles },
     { href: '#deep-profile', en: 'Profile', it: 'Profilo', Icon: Shield },
   ];
 
   // Scrollspy for sticky horizontal subnav
   useEffect(() => {
     if (typeof window === 'undefined' || typeof IntersectionObserver === 'undefined') return;
-    const ids = ['#reasoning-tree', '#posters', '#compass', '#deep-profile'];
+    const ids = ['#reasoning-tree', '#posters', '#compass', '#distinction', '#deep-profile'];
     const els = ids.map((sel) => document.querySelector(sel)).filter((el): el is Element => Boolean(el));
     if (els.length === 0) return;
 
@@ -362,22 +364,11 @@ export default function ResultsPage() {
         </div>
       )}
 
-      {/* Calm Theme-Native Results Hero Card */}
-      <div
+      {/* Open, Breathable Editorial Results Masthead */}
+      <header
         ref={heroView.ref}
         data-reveal-group={heroView.state}
-        className="oa-card"
-        style={{
-          marginBottom: '1.25rem',
-          padding: 'clamp(22px, 3.2vw, 32px)',
-          background: 'var(--card-bg)',
-          color: 'var(--ink)',
-          border: '1px solid var(--card-border)',
-          borderRadius: '20px',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '18px',
-        }}
+        className="oa-results-hero"
       >
         {isDemo && (
           <div
@@ -573,42 +564,34 @@ export default function ResultsPage() {
             </div>
           </div>
 
-          {/* Right Hero Column: Calm Soft Summary Tile */}
-          <div
-            style={{
-              padding: '18px 20px',
-              borderRadius: '16px',
-              background: 'var(--card-soft)',
-              border: '1px solid var(--card-border)',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '14px',
-            }}
-          >
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px', textAlign: 'center' }}>
-              <div style={{ padding: '10px 6px', borderRadius: '12px', background: 'var(--card-bg)', border: '1px solid var(--card-border)' }}>
-                <div className="oa-mono" style={{ fontSize: '20px', fontWeight: 700, color: 'var(--accent-em)', lineHeight: 1.1 }}>
+          {/* Right Hero Column: Open Metrics Strip (hairline separators, zero nested boxes) */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+            <div className="oa-stat-row">
+              <div className="oa-stat-item">
+                <span className="oa-mono" style={{ fontSize: 'clamp(28px, 3.4vw, 36px)', fontWeight: 700, color: 'var(--accent-em)', lineHeight: 1.05 }}>
                   {topThinkerPct}%
-                </div>
-                <div style={{ fontSize: '0.7rem', color: 'var(--quiet)', marginTop: '3px' }}>
+                </span>
+                <span style={{ fontSize: '0.78rem', color: 'var(--quiet)' }}>
                   {locale === 'it' ? 'Affinità' : 'Match'}
-                </div>
+                </span>
               </div>
-              <div style={{ padding: '10px 6px', borderRadius: '12px', background: 'var(--card-bg)', border: '1px solid var(--card-border)' }}>
-                <div className="oa-mono" style={{ fontSize: '20px', fontWeight: 700, color: 'var(--ink-strong)', lineHeight: 1.1 }}>
+              <span className="oa-stat-sep" aria-hidden="true" />
+              <div className="oa-stat-item">
+                <span className="oa-mono" style={{ fontSize: 'clamp(28px, 3.4vw, 36px)', fontWeight: 700, color: 'var(--ink-strong)', lineHeight: 1.05 }}>
                   {coherence.toFixed(0)}%
-                </div>
-                <div style={{ fontSize: '0.7rem', color: 'var(--quiet)', marginTop: '3px' }}>
+                </span>
+                <span style={{ fontSize: '0.78rem', color: 'var(--quiet)' }}>
                   {locale === 'it' ? 'Certezza' : 'Certainty'}
-                </div>
+                </span>
               </div>
-              <div style={{ padding: '10px 6px', borderRadius: '12px', background: 'var(--card-bg)', border: '1px solid var(--card-border)' }}>
-                <div className="oa-mono" style={{ fontSize: '20px', fontWeight: 700, color: 'var(--ink-strong)', lineHeight: 1.1 }}>
+              <span className="oa-stat-sep" aria-hidden="true" />
+              <div className="oa-stat-item">
+                <span className="oa-mono" style={{ fontSize: 'clamp(28px, 3.4vw, 36px)', fontWeight: 700, color: 'var(--ink-strong)', lineHeight: 1.05 }}>
                   {recalibrationEvents.length}
-                </div>
-                <div style={{ fontSize: '0.7rem', color: 'var(--quiet)', marginTop: '3px' }}>
+                </span>
+                <span style={{ fontSize: '0.78rem', color: 'var(--quiet)' }}>
                   {locale === 'it' ? 'Revisioni' : 'Revisions'}
-                </div>
+                </span>
               </div>
             </div>
 
@@ -618,37 +601,37 @@ export default function ResultsPage() {
                   display: 'flex',
                   alignItems: 'center',
                   gap: '12px',
-                  paddingTop: '12px',
+                  paddingTop: '16px',
                   borderTop: '1px solid var(--hair)',
                 }}
               >
-                <GovernmentCategoryBadge category={topGovCat} size={34} iconSize={17} />
+                <GovernmentCategoryBadge category={topGovCat} size={36} iconSize={18} />
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <div className="oa-mono" style={{ fontSize: '0.66rem', color: 'var(--quiet)', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
-                    {locale === 'it' ? 'Forma di governo' : 'Ideal government'}
+                  <div className="oa-mono" style={{ fontSize: '0.68rem', color: 'var(--quiet)', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
+                    {locale === 'it' ? 'Forma di governo ideale' : 'Ideal government'}
                   </div>
-                  <strong style={{ display: 'block', fontSize: '0.9rem', color: 'var(--ink-strong)', lineHeight: 1.2 }}>
+                  <strong style={{ display: 'block', fontSize: '0.96rem', color: 'var(--ink-strong)', lineHeight: 1.25 }}>
                     {locale === 'it' ? topGov.government.name_it : topGov.government.name_en}
                   </strong>
-                  <span style={{ fontSize: '0.74rem', color: 'var(--quiet)' }}>
+                  <span style={{ fontSize: '0.78rem', color: 'var(--quiet)' }}>
                     {locale === 'it' ? topGovMeta.label_it : topGovMeta.label_en}
                   </span>
                 </div>
-                <span className="oa-mono" style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--ink-strong)' }}>
+                <span className="oa-mono" style={{ fontSize: '0.92rem', fontWeight: 700, color: 'var(--ink-strong)' }}>
                   {Math.round(topGov.fitPct)}%
                 </span>
               </div>
             )}
 
             {nextExtendMode && (
-              <div style={{ paddingTop: '12px', borderTop: '1px solid var(--hair)', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              <div style={{ paddingTop: '14px', borderTop: '1px solid var(--hair)', display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '8px' }}>
-                  <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--ink-strong)' }}>
+                  <span style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--ink-strong)' }}>
                     {locale === 'it'
                       ? `Estendi a ${MODE_CONFIGS[nextExtendMode].label}`
                       : `Extend to ${MODE_CONFIGS[nextExtendMode].label}`}
                   </span>
-                  <span className="oa-mono" style={{ fontSize: '0.74rem', color: 'var(--accent-em)', fontWeight: 600 }}>
+                  <span className="oa-mono" style={{ fontSize: '0.76rem', color: 'var(--accent-em)', fontWeight: 600 }}>
                     {responses.length}/{MODE_CONFIGS[nextExtendMode].targetNodes}
                   </span>
                 </div>
@@ -665,7 +648,7 @@ export default function ResultsPage() {
                 <button
                   type="button"
                   className="oa-btn oa-btn-primary"
-                  style={{ fontSize: '12.5px', padding: '8px 14px', justifyContent: 'space-between' }}
+                  style={{ fontSize: '12.5px', padding: '8px 14px', justifyContent: 'space-between', alignSelf: 'flex-start' }}
                   onClick={() => handleExtend(nextExtendMode)}
                 >
                   <span>
@@ -778,7 +761,7 @@ export default function ResultsPage() {
             </div>
           </div>
         )}
-      </div>
+      </header>
 
       {/* Floating Frosted Sticky Horizontal Sub-Navigation Bar */}
       <nav
@@ -834,115 +817,101 @@ export default function ResultsPage() {
         />
 
         <ScrollReveal>
-          <div className="oa-grid-2" style={{ alignItems: 'stretch', marginTop: '1.5rem' }}>
+          <div className="oa-open-split-center" style={{ marginTop: '2.5rem' }}>
             <SpiderTopology positions={positions} doubt={doubt} />
 
-          <div
-            className="oa-card"
-            style={{
-              background: 'var(--card-bg)',
-              border: '1px solid var(--card-border)',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '1rem',
-              height: '100%',
-            }}
-          >
-            <div>
-              <h3 className="oa-serif" style={{ margin: '0 0 0.65rem', fontSize: '21px' }}>
-                {locale === 'it' ? 'Revisioni e Correzioni' : 'Revisions & Self-Corrections'}
-              </h3>
-              {recalibrationEvents.length === 0 ? (
-                <p className="oa-muted" style={{ margin: 0, fontSize: '0.88rem' }}>
-                  {t.noGrafts}
-                </p>
-              ) : (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
-                  {recalibrationEvents.map((ev) => (
-                    <div
-                      key={ev.rule_id}
-                      style={{
-                        padding: '0.8rem 0.95rem',
-                        borderRadius: '12px',
-                        background: 'var(--card-soft)',
-                        borderLeft: '3px solid var(--accent-crimson)',
-                      }}
-                    >
+            <div
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '1.25rem',
+              }}
+            >
+              <div>
+                <h3 className="oa-serif" style={{ margin: '0 0 0.65rem', fontSize: '21px' }}>
+                  {locale === 'it' ? 'Revisioni e Correzioni' : 'Revisions & Self-Corrections'}
+                </h3>
+                {recalibrationEvents.length === 0 ? (
+                  <p className="oa-muted" style={{ margin: 0, fontSize: '0.9rem' }}>
+                    {t.noGrafts}
+                  </p>
+                ) : (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                    {recalibrationEvents.map((ev) => (
                       <div
+                        key={ev.rule_id}
                         style={{
-                          fontSize: '0.84rem',
-                          fontWeight: 700,
-                          color: 'var(--accent-crimson)',
+                          padding: '0.6rem 0 0.6rem 1rem',
+                          borderLeft: '3px solid var(--accent-crimson)',
                         }}
                       >
-                        {t.triggeredBy} “{ev.triggered_by_choice}”
+                        <div
+                          style={{
+                            fontSize: '0.86rem',
+                            fontWeight: 700,
+                            color: 'var(--accent-crimson)',
+                          }}
+                        >
+                          {t.triggeredBy} “{ev.triggered_by_choice}”
+                        </div>
+                        <p style={{ margin: '0.25rem 0', fontSize: '0.88rem', lineHeight: 1.5 }}>
+                          {locale === 'it' ? RECAL_IT[ev.rule_id] ?? ev.description : ev.description}
+                        </p>
+                        <div className="oa-mono" style={{ fontSize: '0.75rem', color: 'var(--quiet)' }}>
+                          {ev.applied_updates
+                            .map(
+                              (u) =>
+                                `${u.axis}: ${(u.recalibration_factor * 100).toFixed(0)}, +${u.uncertainty_penalty.toFixed(0)}% ${locale === 'it' ? 'dubbio' : 'doubt'}`
+                            )
+                            .join(' | ')}
+                        </div>
                       </div>
-                      <p style={{ margin: '0.25rem 0', fontSize: '0.86rem' }}>
-                        {locale === 'it' ? RECAL_IT[ev.rule_id] ?? ev.description : ev.description}
-                      </p>
-                      <div className="oa-mono" style={{ fontSize: '0.74rem', color: 'var(--quiet)' }}>
-                        {ev.applied_updates
-                          .map(
-                            (u) =>
-                              `${u.axis}: ${(u.recalibration_factor * 100).toFixed(0)}, +${u.uncertainty_penalty.toFixed(0)}% ${locale === 'it' ? 'dubbio' : 'doubt'}`
-                          )
-                          .join(' | ')}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {/* Balanced 6-Axis Certainty & Direction Breakdown */}
-            <div style={{ borderTop: '1px solid var(--hair)', paddingTop: '0.9rem', display: 'flex', flexDirection: 'column', gap: '0.65rem', marginTop: 'auto' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '8px' }}>
-                <span style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--ink-strong)' }}>
-                  {locale === 'it' ? 'Certezza sui 6 assi' : '6-Axis Certainty Breakdown'}
-                </span>
-                <span className="oa-mono" style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--accent-em)' }}>
-                  {Math.round(coherence)}% {locale === 'it' ? 'media' : 'avg'}
-                </span>
-              </div>
-              {CORE_AXES_ORDER.map((axisName, idx) => {
-                const certainty = Math.max(0, Math.min(100, Math.round(100 - (doubt[idx] ?? 0))));
-                const pos = Math.round(positions[idx] ?? 0);
-                const color = AXIS_COLORS[axisName];
-                const label = locale === 'it' ? AXIS_IT[axisName].name : axisName;
-                return (
-                  <div key={axisName} style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', fontSize: '0.8rem' }}>
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: 'var(--ink-strong)', fontWeight: 600 }}>
-                        <AxisIcon axis={axisName} size={13} color={color} />
-                        {label}
-                      </span>
-                      <span className="oa-mono" style={{ fontSize: '0.74rem', color: 'var(--quiet)' }}>
-                        {pos > 0 ? `+${pos}` : pos} · {certainty}%
-                      </span>
-                    </div>
-                    <div style={{ height: '6px', borderRadius: '999px', background: 'var(--card-soft)', overflow: 'hidden' }}>
-                      <div style={{ width: `${certainty}%`, height: '100%', borderRadius: '999px', background: color }} />
-                    </div>
+                    ))}
                   </div>
-                );
-              })}
+                )}
+              </div>
+
+              {/* Balanced 6-Axis Certainty Breakdown (open rows) */}
+              <div style={{ borderTop: '1px solid var(--hair)', paddingTop: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '8px' }}>
+                  <span style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--ink-strong)' }}>
+                    {locale === 'it' ? 'Certezza sui 6 assi' : '6-Axis Certainty Breakdown'}
+                  </span>
+                  <span className="oa-mono" style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--accent-em)' }}>
+                    {Math.round(coherence)}% {locale === 'it' ? 'media' : 'avg'}
+                  </span>
+                </div>
+                {CORE_AXES_ORDER.map((axisName, idx) => {
+                  const certainty = Math.max(0, Math.min(100, Math.round(100 - (doubt[idx] ?? 0))));
+                  const pos = Math.round(positions[idx] ?? 0);
+                  const color = AXIS_COLORS[axisName];
+                  const label = locale === 'it' ? AXIS_IT[axisName].name : axisName;
+                  return (
+                    <div key={axisName} style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', fontSize: '0.84rem' }}>
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', color: 'var(--ink-strong)', fontWeight: 600 }}>
+                          <AxisIcon axis={axisName} size={14} color={color} />
+                          {label}
+                        </span>
+                        <span className="oa-mono" style={{ fontSize: '0.76rem', color: 'var(--quiet)' }}>
+                          {pos > 0 ? `+${pos}` : pos} · {certainty}%
+                        </span>
+                      </div>
+                      <div style={{ height: '6px', borderRadius: '999px', background: 'var(--hair-strong)', overflow: 'hidden' }}>
+                        <div style={{ width: `${certainty}%`, height: '100%', borderRadius: '999px', background: color }} />
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </div>
-        </div>
         </ScrollReveal>
       </section>
 
       {/* 2. Shareable Posters & Export Customizer */}
       <ScrollReveal>
-      <section
-        id="posters"
-        style={{
-          paddingTop: '32px',
-          borderTop: '1px solid var(--hair)',
-          marginBottom: '3rem',
-          scrollMarginTop: '132px',
-        }}
-      >
+      <section id="posters" className="oa-section-band">
         <ShareResultCard
           modeLabel={modeCfg.label}
           positions={positions}
@@ -963,22 +932,14 @@ export default function ResultsPage() {
       </section>
       </ScrollReveal>
 
-      {/* 3. Core Quantitative Snapshot: Compass + 6 Axes (with Simulate Freely) */}
+      {/* 3. Core Quantitative Snapshot: Compass + 6 Axes (open balanced split) */}
       <ScrollReveal>
-      <section
-        id="compass"
-        style={{
-          paddingTop: '32px',
-          borderTop: '1px solid var(--hair)',
-          marginBottom: '2.5rem',
-          scrollMarginTop: '132px',
-        }}
-      >
-        <h2 className="oa-serif" style={{ margin: '0 0 18px', fontSize: 'clamp(24px, 3vw, 30px)' }}>
+      <section id="compass" className="oa-section-band">
+        <h2 className="oa-serif" style={{ margin: '0 0 24px', fontSize: 'clamp(24px, 3vw, 30px)' }}>
           {locale === 'it' ? 'Bussola e assi principali' : 'Compass and core axes'}
         </h2>
-        <div className="oa-grid-2" style={{ alignItems: 'stretch' }}>
-          <CompassProjection positions={positions} doubt={doubt} topAnchors={effectiveRankedAnchors} />
+        <div className="oa-open-split">
+          <CompassProjection positions={positions} doubt={doubt} topAnchors={effectiveRankedAnchors} borderless />
           <UncertaintyBoundary
             positions={positions}
             doubt={doubt}
@@ -991,23 +952,13 @@ export default function ResultsPage() {
       </section>
       </ScrollReveal>
 
-      {/* 4. Collapsible: What Sets You Apart & Political Spectra Rose */}
+      {/* 4. Open Band: What Sets You Apart & Political Spectra Rose */}
       <ScrollReveal>
-      <details id="distinction" className="oa-disclosure" style={{ marginBottom: '2.5rem', scrollMarginTop: '132px' }}>
-        <summary className="oa-disclosure-summary">
-          <div>
-            <strong style={{ display: 'block', fontSize: '17px', color: 'var(--ink-strong)' }}>
-              {locale === 'it' ? 'Cosa ti distingue e spettri politici' : 'What sets you apart & political spectra'}
-            </strong>
-            <span className="oa-muted" style={{ fontSize: '13px' }}>
-              {locale === 'it'
-                ? 'Apri per vedere i tratti più rari e la rosa degli spettri.'
-                : 'Expand to inspect standout traits and the spectra rose chart.'}
-            </span>
-          </div>
-          <ChevronDown size={18} className="oa-disclosure-chevron" aria-hidden="true" />
-        </summary>
-        <div className="oa-disclosure-body" style={{ paddingTop: '16px' }}>
+      <section id="distinction" className="oa-section-band">
+        <h2 className="oa-serif" style={{ margin: '0 0 22px', fontSize: 'clamp(24px, 3vw, 30px)' }}>
+          {locale === 'it' ? 'Cosa ti distingue e spettri politici' : 'What sets you apart & political spectra'}
+        </h2>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
           <DistinctionPanel
             positions={positions}
             doubt={doubt}
@@ -1015,20 +966,12 @@ export default function ResultsPage() {
           />
           <SpectraRoseChart positions={positions} doubt={doubt} />
         </div>
-      </details>
+      </section>
       </ScrollReveal>
 
-      {/* 5. Unified Tabbed Deep Profile */}
+      {/* 5. Open Tabbed Deep Profile */}
       <ScrollReveal>
-      <section
-        id="deep-profile"
-        style={{
-          paddingTop: '32px',
-          borderTop: '1px solid var(--hair)',
-          marginBottom: '2.5rem',
-          scrollMarginTop: '132px',
-        }}
-      >
+      <section id="deep-profile" className="oa-section-band">
         <div
           style={{
             display: 'flex',
@@ -1115,73 +1058,69 @@ export default function ResultsPage() {
       </section>
       </ScrollReveal>
 
-      {/* 6. Collapsible: Enrich posters with additional Archive & OpenValues tests */}
+      {/* 6. Open Strip: Enrich posters with additional Archive & OpenValues tests */}
       <ScrollReveal>
-      <details id="more-tests" className="oa-disclosure" style={{ scrollMarginTop: '132px' }}>
-        <summary className="oa-disclosure-summary">
+      <section id="more-tests" className="oa-section-band">
+        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-end', gap: '12px', marginBottom: '20px' }}>
           <div>
-            <strong style={{ display: 'block', fontSize: '17px', color: 'var(--ink-strong)' }}>
+            <h2 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(22px, 2.8vw, 28px)', color: 'var(--ink-strong)' }}>
               {locale === 'it' ? 'Arricchisci i tuoi poster con altri test' : 'Add more tests to your exports'}
-            </strong>
-            <span className="oa-muted" style={{ fontSize: '13px' }}>
+            </h2>
+            <p className="oa-muted" style={{ margin: '4px 0 0', fontSize: '14px' }}>
               {locale === 'it'
                 ? 'Ogni test completato viene incluso automaticamente in poster, ZIP e PDF.'
                 : 'Completed tests are automatically added to your posters, ZIP, and PDF.'}
-            </span>
+            </p>
           </div>
-          <ChevronDown size={18} className="oa-disclosure-chevron" aria-hidden="true" />
-        </summary>
-        <div className="oa-disclosure-body" style={{ paddingTop: '16px' }}>
-          <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-            <Link href="/tests" className="oa-btn oa-btn-secondary" style={{ padding: '7px 14px', fontSize: '12.5px', background: 'var(--card-soft)' }}>
-              {locale === 'it' ? 'Apri Archivio →' : 'Open Archive →'}
-            </Link>
-          </div>
-          <div className="oa-grid-4" style={{ gap: '12px' }}>
-            {RECOMMENDED_ARCHIVE_TESTS.map((rec) => {
-              const done = archiveResults.find((a) => a.testId === rec.id);
-              return (
-                <Link
-                  key={rec.id}
-                  href={rec.href}
-                  className="oa-card-hover"
-                  style={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'space-between',
-                    gap: '10px',
-                    padding: '16px',
-                    borderRadius: '14px',
-                    background: done ? 'var(--brand-soft)' : 'var(--card-soft)',
-                    border: done ? '1px solid var(--accent-em)' : '1px solid var(--card-border)',
-                  }}
-                >
-                  <div>
-                    <strong style={{ display: 'block', fontSize: '14px', color: 'var(--ink-strong)', lineHeight: 1.25, marginBottom: '4px' }}>
-                      {locale === 'it' ? rec.title_it : rec.title_en}
-                    </strong>
-                    <div style={{ fontSize: '12px', color: 'var(--quiet)', lineHeight: 1.42 }}>
-                      {done
-                        ? locale === 'it'
-                          ? `Esito: ${done.topArchetype.title_it} (${Math.round(done.topArchetype.fitPct)}%)`
-                          : `Result: ${done.topArchetype.title_en} (${Math.round(done.topArchetype.fitPct)}%)`
-                        : locale === 'it'
-                        ? rec.desc_it
-                        : rec.desc_en}
-                    </div>
-                  </div>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '11.5px', fontWeight: 600, color: 'var(--accent-em)' }}>
-                    {done && <CheckCircle2 size={13} aria-hidden="true" />}
-                    {done
-                      ? locale === 'it' ? 'Incluso nei poster' : 'Included in exports'
-                      : locale === 'it' ? 'Fai il test →' : 'Take test →'}
-                  </span>
-                </Link>
-              );
-            })}
-          </div>
+          <Link href="/tests" className="oa-btn oa-btn-secondary" style={{ padding: '7px 15px', fontSize: '12.5px' }}>
+            {locale === 'it' ? 'Apri Archivio →' : 'Open Archive →'}
+          </Link>
         </div>
-      </details>
+
+        <div className="oa-grid-4" style={{ gap: '14px' }}>
+          {RECOMMENDED_ARCHIVE_TESTS.map((rec) => {
+            const done = archiveResults.find((a) => a.testId === rec.id);
+            return (
+              <Link
+                key={rec.id}
+                href={rec.href}
+                className="oa-card-hover"
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'space-between',
+                  gap: '12px',
+                  padding: '18px',
+                  borderRadius: '14px',
+                  background: done ? 'var(--brand-soft)' : 'var(--card-soft)',
+                  border: done ? '1px solid var(--accent-em)' : '1px solid var(--card-border)',
+                }}
+              >
+                <div>
+                  <strong style={{ display: 'block', fontSize: '14.5px', color: 'var(--ink-strong)', lineHeight: 1.25, marginBottom: '4px' }}>
+                    {locale === 'it' ? rec.title_it : rec.title_en}
+                  </strong>
+                  <div style={{ fontSize: '12.5px', color: 'var(--quiet)', lineHeight: 1.45 }}>
+                    {done
+                      ? locale === 'it'
+                        ? `Esito: ${done.topArchetype.title_it} (${Math.round(done.topArchetype.fitPct)}%)`
+                        : `Result: ${done.topArchetype.title_en} (${Math.round(done.topArchetype.fitPct)}%)`
+                      : locale === 'it'
+                      ? rec.desc_it
+                      : rec.desc_en}
+                  </div>
+                </div>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '12px', fontWeight: 600, color: 'var(--accent-em)' }}>
+                  {done && <CheckCircle2 size={13} aria-hidden="true" />}
+                  {done
+                    ? locale === 'it' ? 'Incluso nei poster' : 'Included in exports'
+                    : locale === 'it' ? 'Fai il test →' : 'Take test →'}
+                </span>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
       </ScrollReveal>
 
       {/* Bottom Full-Bleed Dark Forest Band (flush above dark footer) */}

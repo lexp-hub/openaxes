@@ -11,12 +11,13 @@ interface CompassProjectionProps {
   doubt: Float64Array;
   topAnchors: AnchorMatch[];
   embedded?: boolean;
+  borderless?: boolean;
 }
 
 /**
  * Modern 4-corner gradient Political Compass card with:
  * - Standard orientation (Centralized / Authority TOP, Distributed / Liberty BOTTOM)
- * - Top-5 ideological anchor dots with crisp readable pill labels
+ * - Top-6 ideological anchor dots with crisp readable pill labels
  * - 3 companion vertical spectrum bars (Trad/Prog, Coll/Mkt, Ind/Eco)
  * - 3 tinted ideological summary pills
  */
@@ -25,6 +26,7 @@ export function CompassProjection({
   doubt,
   topAnchors,
   embedded = false,
+  borderless = false,
 }: CompassProjectionProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
@@ -349,9 +351,15 @@ export function CompassProjection({
 
   return (
     <div
-      className={embedded ? undefined : 'oa-card'}
+      className={embedded || borderless ? undefined : 'oa-card'}
       style={
-        embedded
+        borderless
+          ? {
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '14px',
+            }
+          : embedded
           ? {
               display: 'flex',
               flexDirection: 'column',
@@ -403,7 +411,7 @@ export function CompassProjection({
           }}
           style={{
             width: '100%',
-            maxWidth: '370px',
+            maxWidth: borderless ? '410px' : '370px',
             height: 'auto',
             aspectRatio: '1 / 1',
             display: 'block',

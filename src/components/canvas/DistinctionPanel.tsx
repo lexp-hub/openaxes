@@ -39,14 +39,13 @@ export function DistinctionPanel({
       : Math.max(1, 100 - mostUnusual.percentile);
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-      <div className="oa-grid-2" style={{ gap: '14px', alignItems: 'stretch' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+      <div className="oa-grid-2" style={{ gap: '28px 40px', alignItems: 'start' }}>
         {/* Most unusual axis */}
         <article
-          className="oa-card"
           style={{
-            background: 'var(--card-bg)',
-            border: '1px solid var(--card-border)',
+            padding: '6px 0 18px',
+            borderBottom: '1px solid var(--hair)',
             display: 'flex',
             flexDirection: 'column',
             gap: '12px',
@@ -136,10 +135,9 @@ export function DistinctionPanel({
 
         {/* Most typical axis */}
         <article
-          className="oa-card"
           style={{
-            background: 'var(--card-bg)',
-            border: '1px solid var(--card-border)',
+            padding: '6px 0 18px',
+            borderBottom: '1px solid var(--hair)',
             display: 'flex',
             flexDirection: 'column',
             gap: '12px',
@@ -202,19 +200,18 @@ export function DistinctionPanel({
         </article>
       </div>
 
-      {/* Internal tension & graft synthesis card */}
+      {/* Internal tension & graft synthesis strip */}
       {internalTension && (
         <article
-          className="oa-card"
           style={{
             background: 'var(--card-soft)',
-            border: '1px solid var(--card-border)',
+            borderRadius: '14px',
             display: 'flex',
             flexWrap: 'wrap',
             justifyContent: 'space-between',
             alignItems: 'center',
-            gap: '14px',
-            padding: '16px 20px',
+            gap: '16px 28px',
+            padding: '18px 22px',
           }}
         >
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>

@@ -224,17 +224,13 @@ export default function TestsArchivePage() {
   return (
     <Shell>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-        {/* Calm Theme-Native Archive Header */}
+        {/* Open Editorial Archive Masthead */}
         <section
           ref={heroView.ref}
           data-reveal-group={heroView.state}
-          className="oa-card"
           style={{
-            background: 'var(--card-bg)',
-            color: 'var(--ink)',
-            border: '1px solid var(--card-border)',
-            borderRadius: '20px',
-            padding: 'clamp(22px, 3.6vw, 34px)',
+            padding: '8px 0 22px',
+            borderBottom: '1px solid var(--hair)',
             display: 'flex',
             flexDirection: 'column',
             gap: '14px',
