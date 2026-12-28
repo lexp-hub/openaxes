@@ -62,12 +62,12 @@ export function Shell({ children, flushBottom = false, wide = false }: ShellProp
                     </defs>
                     <path
                       d="M5.5 26.5C5.5 13.2 13.8 4.8 27 4C26.2 17.2 17.8 26.5 5.5 26.5Z"
-                      fill="#A7F3D0"
+                      fill="#A8C4B5"
                       mask="url(#oa-footer-leaf-cutout)"
                     />
                     <path
                       d="M4.2 27.8L7.2 24.8"
-                      stroke="#A7F3D0"
+                      stroke="#A8C4B5"
                       strokeWidth="2.2"
                       strokeLinecap="round"
                     />

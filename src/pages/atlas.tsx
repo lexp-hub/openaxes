@@ -8,6 +8,7 @@ import {
   LayoutGrid,
   Network,
   Search,
+  SlidersHorizontal,
   Sparkles,
   Users,
   X,
@@ -154,6 +155,7 @@ export default function AtlasPage() {
   const [region, setRegion] = useState<'all' | 'italia_eu' | 'global' | 'historical'>('all');
   const [era, setEra] = useState<'all' | 'modern' | 'historical'>('all');
   const [visibleLimit, setVisibleLimit] = useState(PAGE_SIZE);
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [detailItem, setDetailItem] = useState<DetailItem>(null);
   const heroView = useInView<HTMLElement>();
 
@@ -488,48 +490,22 @@ export default function AtlasPage() {
   return (
     <Shell>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
-        {/* Slim Single Editorial Hero Banner */}
+        {/* Calm Theme-Native Header Banner */}
         <section
           ref={heroView.ref}
           data-reveal-group={heroView.state}
+          className="oa-card"
           style={{
-            background: 'var(--dark-band)',
-            color: '#FFFFFF',
-            borderRadius: '22px',
-            padding: 'clamp(28px, 4.5vw, 44px) clamp(24px, 4vw, 38px)',
+            background: 'var(--card-bg)',
+            color: 'var(--ink)',
+            border: '1px solid var(--card-border)',
+            borderRadius: '20px',
+            padding: 'clamp(24px, 3.6vw, 36px)',
             display: 'flex',
             flexDirection: 'column',
-            gap: '14px',
-            position: 'relative',
-            overflow: 'hidden',
-            isolation: 'isolate',
-            clipPath: 'inset(0 round 22px)',
+            gap: '10px',
           }}
         >
-          <div
-            aria-hidden="true"
-            style={{
-              position: 'absolute',
-              top: 0,
-              left: 0,
-              right: 0,
-              height: '4px',
-              display: 'grid',
-              gridTemplateColumns: 'repeat(8, 1fr)',
-              borderTopLeftRadius: '22px',
-              borderTopRightRadius: '22px',
-              overflow: 'hidden',
-            }}
-          >
-            {GOV_CATEGORIES.map((c, idx) => (
-              <span
-                key={c.id}
-                className="oa-antenna-seg"
-                style={staggerStyle(idx, { background: c.color, display: 'block', height: '100%' })}
-              />
-            ))}
-          </div>
-
           <span
             className="oa-mono"
             style={{
@@ -537,34 +513,32 @@ export default function AtlasPage() {
               alignItems: 'center',
               alignSelf: 'flex-start',
               gap: '6px',
-              fontSize: '11px',
-              letterSpacing: '0.05em',
-              textTransform: 'uppercase',
+              fontSize: '11.5px',
+              fontWeight: 600,
+              letterSpacing: '0.03em',
               padding: '4px 11px',
               borderRadius: '999px',
-              background: 'rgba(255, 255, 255, 0.08)',
-              color: '#DCE7E0',
-              border: '1px solid rgba(255, 255, 255, 0.14)',
+              background: 'var(--card-soft)',
+              color: 'var(--quiet)',
+              border: '1px solid var(--card-border)',
             }}
           >
             <Compass size={12} aria-hidden="true" />
             {ANCHORS.length} {isIt ? 'pensatori' : 'thinkers'} · {GOVERNMENTS.length} {isIt ? 'governi' : 'governments'} · {SYSTEMS.length} {isIt ? 'stati' : 'states'} · {MOVEMENTS.length} {isIt ? 'movimenti' : 'movements'}
           </span>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-            <h1 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(30px, 4.4vw, 44px)', color: '#FFFFFF', lineHeight: 1.06 }}>
-              {isIt ? 'Atlante OpenAxes' : 'Universal Atlas'}
-            </h1>
-            <p style={{ margin: 0, maxWidth: '660px', color: '#DCE7E0', fontSize: '0.98rem', lineHeight: 1.56 }}>
-              {hasProfile
-                ? isIt
-                  ? 'Ogni scheda mostra la compatibilità sul tuo profilo e apre il dettaglio completo al clic.'
-                  : 'Every card shows live fit against your profile and opens full details on click.'
-                : isIt
-                  ? 'Clicca una scheda per aprire testi, istituzioni e profilo sui 6 assi.'
-                  : 'Click any card to inspect primary texts, institutions, and its 6-axis profile.'}
-            </p>
-          </div>
+          <h1 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(28px, 4vw, 40px)', color: 'var(--ink-strong)', lineHeight: 1.08 }}>
+            {isIt ? 'Atlante OpenAxes' : 'Universal Atlas'}
+          </h1>
+          <p className="oa-muted" style={{ margin: 0, maxWidth: '640px', fontSize: '0.96rem', lineHeight: 1.55 }}>
+            {hasProfile
+              ? isIt
+                ? 'Ogni scheda mostra la compatibilità sul tuo profilo e apre il dettaglio completo al clic.'
+                : 'Every card shows live fit against your profile and opens full details on click.'
+              : isIt
+                ? 'Clicca una scheda per aprire testi, istituzioni e profilo sui 6 assi.'
+                : 'Click any card to inspect primary texts, institutions, and its 6-axis profile.'}
+          </p>
         </section>
 
         {/* Sticky Compact Search & Filter Toolbar (non-colliding rows on desktop, static flow on mobile) */}
@@ -711,20 +685,49 @@ export default function AtlasPage() {
                       fontSize: '12px',
                       fontWeight: 600,
                       cursor: 'pointer',
-                      background: viewMode === 'web' ? '#1D4B3B' : 'transparent',
-                      color: viewMode === 'web' ? '#FFFFFF' : 'var(--ink-strong)',
+                      background: viewMode === 'web' ? 'var(--btn-primary-bg)' : 'transparent',
+                      color: viewMode === 'web' ? 'var(--btn-primary-fg)' : 'var(--ink-strong)',
                     }}
                   >
                     <Network size={12} aria-hidden="true" />
                     {isIt ? 'Rete' : 'Web'}
                   </button>
                 </div>
+
+                <button
+                  type="button"
+                  onClick={() => setFiltersOpen((prev) => !prev)}
+                  aria-expanded={filtersOpen}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    padding: '6px 12px',
+                    borderRadius: '999px',
+                    border:
+                      filtersOpen ||
+                      (tab === 'ideologies' && spectrumFilter !== 'all') ||
+                      (tab === 'governments' && govCategory !== 'all') ||
+                      (tab === 'countries' && era !== 'all') ||
+                      (tab === 'movements' && region !== 'all')
+                        ? '1px solid var(--accent-em)'
+                        : '1px solid var(--card-border)',
+                    background: filtersOpen ? 'var(--brand-soft)' : 'var(--card-bg)',
+                    color: filtersOpen ? 'var(--accent-em)' : 'var(--ink-strong)',
+                    fontSize: '12.5px',
+                    fontWeight: 600,
+                    cursor: 'pointer',
+                  }}
+                >
+                  <SlidersHorizontal size={13} aria-hidden="true" />
+                  <span>{isIt ? 'Filtri' : 'Filters'}</span>
+                </button>
               </div>
             )}
           </div>
 
-          {/* Row 2: Sub-Category Filter Strip (wrap on desktop, scroll + fade on mobile) + Visible Count */}
-          {tab !== 'values' && (
+          {/* Collapsible Row 2: Sub-Category Filter Strip (collapsed by default) */}
+          {tab !== 'values' && filtersOpen && (
             <div className="oa-atlas-row-filters">
               <div className="oa-scroll-fade-wrap">
                 <div className="oa-atlas-chips">

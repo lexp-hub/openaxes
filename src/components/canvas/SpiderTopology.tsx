@@ -44,13 +44,13 @@ export function SpiderTopology({ positions, doubt }: SpiderTopologyProps) {
 
   const ringValues = [-100, -50, 0, 50, 100];
 
-  const outerFill = isDark ? '#1A2721' : '#F6F8F5';
-  const gridStroke = isDark ? 'rgba(214,232,222,0.14)' : '#E2E7E0';
-  const zeroStroke = isDark ? 'rgba(214,232,222,0.34)' : '#94A097';
-  const labelFill = isDark ? '#E8F0EB' : '#1F2937';
-  const polyFill = isDark ? 'rgba(110, 231, 183, 0.22)' : 'rgba(29, 75, 59, 0.2)';
-  const polyStroke = isDark ? '#6EE7B7' : '#1D4B3B';
-  const lowerFill = isDark ? '#15201B' : '#FCFDFC';
+  const outerFill = isDark ? '#1A2320' : '#F4F6F2';
+  const gridStroke = isDark ? 'rgba(220,232,225,0.12)' : '#E2E7E0';
+  const zeroStroke = isDark ? 'rgba(220,232,225,0.28)' : '#94A097';
+  const labelFill = isDark ? '#E3EBE6' : '#1F2937';
+  const polyFill = isDark ? 'rgba(142, 179, 160, 0.2)' : 'rgba(35, 71, 57, 0.16)';
+  const polyStroke = isDark ? '#8EB3A0' : '#234739';
+  const lowerFill = isDark ? '#171F1C' : '#FCFDFC';
 
   return (
     <div className="oa-card">
@@ -114,7 +114,7 @@ export function SpiderTopology({ positions, doubt }: SpiderTopologyProps) {
                   fill={labelFill}
                   fontSize="11"
                   fontWeight="700"
-                  fontFamily='-apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, sans-serif'
+                  fontFamily="var(--sans)"
                   textAnchor="middle"
                   dominantBaseline="middle"
                 >

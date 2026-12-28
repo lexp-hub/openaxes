@@ -364,6 +364,7 @@ export function ShareResultCard({
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [ready, setReady] = useState(false);
   const [format, setFormat] = useState<'horizontal' | 'vertical' | 'compact'>(defaultFormat);
+  const [customizeOpen, setCustomizeOpen] = useState(false);
   const locale = useLocaleStore((s) => s.locale);
   const t = UI_COPY[locale].results;
 
@@ -1977,52 +1978,67 @@ export function ShareResultCard({
         </div>
       </div>
 
-      {/* Customize included data toggle pills */}
+      {/* Collapsible Customize Toggle (collapsed by default to keep posters calm) */}
       {onToggleOption && (
-        <div
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'center',
-            gap: '6px',
-            paddingTop: '12px',
-            borderTop: '1px solid var(--hair)',
-          }}
-        >
-          <span style={{ fontSize: '12px', fontWeight: 600, color: 'var(--quiet)', marginRight: '4px' }}>
-            {locale === 'it' ? 'Mostra:' : 'Include:'}
-          </span>
-          {EXPORT_OPTION_LIST.map((opt) => {
-            const on = exportOptions[opt.key];
-            const label =
-              opt.key === 'showArchiveTests'
-                ? `${locale === 'it' ? opt.label_it : opt.label_en} (${archiveResults.length})`
-                : locale === 'it'
-                ? opt.label_it
-                : opt.label_en;
-            return (
-              <button
-                key={opt.key}
-                type="button"
-                aria-pressed={on}
-                onClick={() => onToggleOption(opt.key)}
-                style={{
-                  border: on ? '1px solid var(--accent-em)' : '1px solid var(--card-border)',
-                  borderRadius: '999px',
-                  padding: '4px 11px',
-                  fontSize: '12px',
-                  fontWeight: on ? 600 : 500,
-                  background: on ? 'var(--brand-soft)' : 'var(--card-soft)',
-                  color: on ? 'var(--accent-em)' : 'var(--quiet)',
-                  cursor: 'pointer',
-                  transition: 'background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease',
-                }}
-              >
-                {on ? '✓ ' : '+ '}
-                {label}
-              </button>
-            );
-          })}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', paddingTop: '12px', borderTop: '1px solid var(--hair)' }}>
+          <button
+            type="button"
+            onClick={() => setCustomizeOpen((prev) => !prev)}
+            aria-expanded={customizeOpen}
+            style={{
+              alignSelf: 'flex-start',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '7px',
+              border: '1px solid var(--card-border)',
+              borderRadius: '999px',
+              padding: '6px 13px',
+              fontSize: '12.5px',
+              fontWeight: 600,
+              background: customizeOpen ? 'var(--brand-soft)' : 'var(--card-soft)',
+              color: customizeOpen ? 'var(--accent-em)' : 'var(--ink-strong)',
+              cursor: 'pointer',
+            }}
+          >
+            <span>{locale === 'it' ? 'Personalizza contenuti' : 'Customize sections'}</span>
+            <span aria-hidden="true" style={{ fontSize: '10px' }}>{customizeOpen ? '▴' : '▾'}</span>
+          </button>
+
+          {customizeOpen && (
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px' }}>
+              {EXPORT_OPTION_LIST.map((opt) => {
+                const on = exportOptions[opt.key];
+                const label =
+                  opt.key === 'showArchiveTests'
+                    ? `${locale === 'it' ? opt.label_it : opt.label_en} (${archiveResults.length})`
+                    : locale === 'it'
+                    ? opt.label_it
+                    : opt.label_en;
+                return (
+                  <button
+                    key={opt.key}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => onToggleOption(opt.key)}
+                    style={{
+                      border: on ? '1px solid var(--accent-em)' : '1px solid var(--card-border)',
+                      borderRadius: '999px',
+                      padding: '4px 11px',
+                      fontSize: '12px',
+                      fontWeight: on ? 600 : 500,
+                      background: on ? 'var(--brand-soft)' : 'var(--card-soft)',
+                      color: on ? 'var(--accent-em)' : 'var(--quiet)',
+                      cursor: 'pointer',
+                      transition: 'background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease',
+                    }}
+                  >
+                    {on ? '✓ ' : '+ '}
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
       )}
 

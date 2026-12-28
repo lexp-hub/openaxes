@@ -561,7 +561,7 @@ export function QuestionCard({
                 lineHeight: 1.48,
               }}
             >
-              <strong style={{ color: '#A7F3D0' }}>
+              <strong style={{ color: '#B8CFC2' }}>
                 {isIt ? 'Da ricordare: ' : 'Worth remembering: '}
               </strong>
               {isIt

@@ -536,7 +536,7 @@ export function TreeTopology({
           <text x="16" y="64" fill={nodeTextSub} fontSize="10.5" fontFamily='-apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, sans-serif' fontWeight="700">
             {isIt ? 'ORIGINE' : 'ORIGIN'}
           </text>
-          <text x="16" y="194" fill={isDark ? '#6EE7B7' : '#1D4B3B'} fontSize="10.5" fontFamily='-apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, sans-serif' fontWeight="700">
+          <text x="16" y="194" fill={isDark ? '#8EB3A0' : '#234739'} fontSize="10.5" fontFamily="var(--sans)" fontWeight="700">
             {isIt ? 'RADICI · T1' : 'ROOTS · T1'}
           </text>
           {laidOut.hasT2 && (
@@ -621,14 +621,14 @@ export function TreeTopology({
               width="284"
               height="56"
               rx="14"
-              fill="#1D4B3B"
-              stroke={isDark ? '#34D399' : '#14372B'}
+              fill="#234739"
+              stroke={isDark ? '#5E8372' : '#19352A'}
               strokeWidth={isDark ? 1.5 : 2}
             />
-            <text y="-4" textAnchor="middle" fill="#FFFFFF" fontSize="13.5" fontWeight="700" fontFamily='-apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, sans-serif'>
+            <text y="-4" textAnchor="middle" fill="#FFFFFF" fontSize="13.5" fontWeight="700" fontFamily="var(--sans)">
               {isIt ? 'Radice Epistemica' : 'Epistemic Root'}
             </text>
-            <text y="14" textAnchor="middle" fill="#A7F3D0" fontSize="10.5" fontFamily='-apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, sans-serif'>
+            <text y="14" textAnchor="middle" fill="#C6D8CE" fontSize="10.5" fontFamily="var(--sans)">
               {Math.round(coherence)}% {isIt ? 'Coerenza' : 'Coherence'} · {activeResponses.length} {isIt ? 'nodi' : 'nodes'}
             </text>
           </g>

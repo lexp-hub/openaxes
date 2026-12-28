@@ -224,49 +224,22 @@ export default function TestsArchivePage() {
   return (
     <Shell>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-        {/* Editorial Archive Hero Banner */}
+        {/* Calm Theme-Native Archive Header */}
         <section
           ref={heroView.ref}
           data-reveal-group={heroView.state}
+          className="oa-card"
           style={{
-            background: 'var(--dark-band)',
-            color: '#FFFFFF',
-            borderRadius: '22px',
-            padding: 'clamp(22px, 4vw, 34px)',
+            background: 'var(--card-bg)',
+            color: 'var(--ink)',
+            border: '1px solid var(--card-border)',
+            borderRadius: '20px',
+            padding: 'clamp(22px, 3.6vw, 34px)',
             display: 'flex',
             flexDirection: 'column',
-            gap: '15px',
-            position: 'relative',
-            overflow: 'hidden',
-            isolation: 'isolate',
-            clipPath: 'inset(0 round 22px)',
+            gap: '14px',
           }}
         >
-          {/* Spectrum top accent ribbon */}
-          <div
-            aria-hidden="true"
-            style={{
-              position: 'absolute',
-              top: 0,
-              left: 0,
-              right: 0,
-              height: '4px',
-              display: 'grid',
-              gridTemplateColumns: 'repeat(6, 1fr)',
-              borderTopLeftRadius: '22px',
-              borderTopRightRadius: '22px',
-              overflow: 'hidden',
-            }}
-          >
-            {['#2563EB', '#DC2626', '#16A34A', '#7C3AED', '#0D9488', '#D97706'].map((col, idx) => (
-              <span
-                key={col}
-                className="oa-antenna-seg"
-                style={staggerStyle(idx, { background: col, display: 'block', height: '100%' })}
-              />
-            ))}
-          </div>
-
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
             <span
               className="oa-mono"
@@ -274,14 +247,14 @@ export default function TestsArchivePage() {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '6px',
-                fontSize: '11px',
-                letterSpacing: '0.06em',
-                textTransform: 'uppercase',
-                padding: '4px 10px',
+                fontSize: '11.5px',
+                fontWeight: 600,
+                letterSpacing: '0.03em',
+                padding: '4px 11px',
                 borderRadius: '999px',
-                background: 'rgba(255, 255, 255, 0.08)',
-                color: '#DCE7E0',
-                border: '1px solid rgba(255, 255, 255, 0.14)',
+                background: 'var(--card-soft)',
+                color: 'var(--quiet)',
+                border: '1px solid var(--card-border)',
               }}
             >
               {ALL_ENTRIES.length} {isIt ? 'Test' : 'Tests'} · 3 {isIt ? 'Lunghezze' : 'Depths'} · {isIt ? 'IT / EN' : 'EN / IT'}
@@ -289,18 +262,17 @@ export default function TestsArchivePage() {
           </div>
 
           <div>
-            <h1 className="oa-serif" style={{ margin: '0 0 6px', fontSize: 'clamp(30px, 4.5vw, 44px)', color: '#FFFFFF' }}>
-              {isIt ? 'Archivio ' : 'Test '}
-              <em style={{ color: '#A7F3D0' }}>{isIt ? 'Test' : 'Archive'}</em>
+            <h1 className="oa-serif" style={{ margin: '0 0 6px', fontSize: 'clamp(28px, 4vw, 40px)', color: 'var(--ink-strong)', lineHeight: 1.08 }}>
+              {isIt ? 'Archivio Test' : 'Test Archive'}
             </h1>
-            <p style={{ margin: 0, maxWidth: '640px', color: '#DCE7E0', fontSize: '0.96rem', lineHeight: 1.55 }}>
+            <p className="oa-muted" style={{ margin: 0, maxWidth: '640px', fontSize: '0.96rem', lineHeight: 1.55 }}>
               {isIt
                 ? `${ALL_ENTRIES.length} test divisi per categoria. Ogni test si può avviare in modalità Bodhi (breve), Irminsul (standard) o Yggdrasil (lunga).`
                 : `${ALL_ENTRIES.length} tests organized by topic. Every test supports Bodhi (short), Irminsul (standard), and Yggdrasil (deep).`}
             </p>
           </div>
 
-          <div style={{ position: 'relative', width: '100%', maxWidth: '520px' }}>
+          <div style={{ position: 'relative', width: '100%', maxWidth: '480px' }}>
             <Search
               size={16}
               aria-hidden="true"
@@ -309,7 +281,7 @@ export default function TestsArchivePage() {
                 left: '14px',
                 top: '50%',
                 transform: 'translateY(-50%)',
-                color: isDark ? '#A7BDB0' : '#55655C',
+                color: 'var(--quiet)',
                 pointerEvents: 'none',
               }}
             />
@@ -327,11 +299,11 @@ export default function TestsArchivePage() {
               }
               style={{
                 width: '100%',
-                padding: '11px 16px 11px 40px',
+                padding: '10px 16px 10px 40px',
                 borderRadius: '999px',
-                border: isDark ? '1px solid rgba(255, 255, 255, 0.16)' : '1px solid rgba(255, 255, 255, 0.45)',
-                background: isDark ? 'rgba(255, 255, 255, 0.08)' : '#FFFFFF',
-                color: isDark ? '#F3F7F4' : '#17221D',
+                border: '1px solid var(--card-border-hover)',
+                background: 'var(--card-soft)',
+                color: 'var(--ink-strong)',
                 fontSize: '14px',
                 outline: 'none',
               }}
@@ -573,8 +545,8 @@ export default function TestsArchivePage() {
                     <button
                       type="button"
                       onClick={() => handleLaunch(entry)}
-                      className="oa-btn"
-                      style={{ width: '100%', background: entry.accent, color: '#FFFFFF', fontWeight: 700, padding: '10px 14px' }}
+                      className="oa-btn oa-btn-primary"
+                      style={{ width: '100%', fontWeight: 600, padding: '10px 14px' }}
                     >
                       {isIt ? 'Avvia OpenValues →' : 'Start OpenValues →'}
                     </button>
@@ -597,9 +569,9 @@ export default function TestsArchivePage() {
                             style={{
                               padding: '5px 4px',
                               borderRadius: '9px',
-                              border: isSel ? `1px solid ${entry.accent}` : '1px solid var(--card-border)',
-                              background: isSel ? `${entry.accent}1A` : 'var(--card-soft)',
-                              color: isSel ? (isDark ? '#A7F3D0' : entry.accent) : 'var(--quiet)',
+                              border: isSel ? '1px solid var(--accent-em)' : '1px solid var(--card-border)',
+                              background: isSel ? 'var(--brand-soft)' : 'var(--card-soft)',
+                              color: isSel ? 'var(--accent-em)' : 'var(--quiet)',
                               fontSize: '11px',
                               fontWeight: isSel ? 700 : 500,
                               cursor: 'pointer',
@@ -616,8 +588,8 @@ export default function TestsArchivePage() {
                     <button
                       type="button"
                       onClick={() => handleLaunch(entry, lengthMode)}
-                      className="oa-btn"
-                      style={{ width: '100%', background: entry.accent, color: '#FFFFFF', fontWeight: 700, padding: '10px 14px' }}
+                      className="oa-btn oa-btn-primary"
+                      style={{ width: '100%', fontWeight: 600, padding: '10px 14px' }}
                     >
                       {isIt
                         ? `Avvia ${LENGTH_INFO[lengthMode].label} (${getQuestionCount(entry, lengthMode)} Q) →`

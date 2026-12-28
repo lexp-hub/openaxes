@@ -4,7 +4,9 @@ import { useRouter } from 'next/router';
 import {
   ArrowRight,
   CheckCircle2,
+  ChevronDown,
   Compass,
+  Download,
   FileDown,
   FolderArchive,
   GitBranch,
@@ -15,7 +17,6 @@ import {
   Scale,
   Shield,
   SlidersHorizontal,
-  Sparkles,
   Users,
 } from 'lucide-react';
 import { AXIS_COLORS, AxisIcon } from '@/components/icons/AxisIcon';
@@ -115,6 +116,7 @@ export default function ResultsPage() {
   >('emblems_values');
   const [podiumMode, setPodiumMode] = useState<'auto' | 'dual' | string>('auto');
   const [exportOptions, setExportOptions] = useState<ExportOptions>(DEFAULT_EXPORT_OPTIONS);
+  const [exportMenuOpen, setExportMenuOpen] = useState(false);
   const [simPositions, setSimPositions] = useState<Float64Array | null>(null);
   const heroView = useInView<HTMLDivElement>();
 
@@ -174,18 +176,16 @@ export default function ResultsPage() {
   };
 
   const tocSections = [
-    { href: '#reasoning-tree', en: 'Reasoning Tree', it: 'Albero & Revisioni', Icon: GitBranch },
-    { href: '#posters', en: 'Posters & Export', it: 'Poster & Export', Icon: ImageIcon },
-    { href: '#compass', en: 'Compass & Axes', it: 'Bussola & Assi', Icon: Compass },
-    { href: '#distinction', en: 'Distinction & Spectra', it: 'Distinzione & Spettri', Icon: Sparkles },
-    { href: '#deep-profile', en: 'Deep Profile', it: 'Profilo Completo', Icon: Shield },
-    { href: '#more-tests', en: 'More Tests', it: 'Altri Test', Icon: LayoutGrid },
+    { href: '#reasoning-tree', en: 'Tree', it: 'Albero', Icon: GitBranch },
+    { href: '#posters', en: 'Posters', it: 'Poster', Icon: ImageIcon },
+    { href: '#compass', en: 'Compass', it: 'Bussola', Icon: Compass },
+    { href: '#deep-profile', en: 'Profile', it: 'Profilo', Icon: Shield },
   ];
 
   // Scrollspy for sticky horizontal subnav
   useEffect(() => {
     if (typeof window === 'undefined' || typeof IntersectionObserver === 'undefined') return;
-    const ids = ['#reasoning-tree', '#posters', '#compass', '#distinction', '#deep-profile', '#more-tests'];
+    const ids = ['#reasoning-tree', '#posters', '#compass', '#deep-profile'];
     const els = ids.map((sel) => document.querySelector(sel)).filter((el): el is Element => Boolean(el));
     if (els.length === 0) return;
 
@@ -362,53 +362,23 @@ export default function ResultsPage() {
         </div>
       )}
 
-      {/* Renewed Editorial Dark Pine Hero Card */}
+      {/* Calm Theme-Native Results Hero Card */}
       <div
         ref={heroView.ref}
         data-reveal-group={heroView.state}
         className="oa-card"
-        data-tone="dark"
         style={{
-          marginBottom: '1rem',
-          padding: 'clamp(24px, 3.6vw, 36px)',
-          background: '#15251E',
-          color: '#FFFFFF',
-          border: '1px solid rgba(255, 255, 255, 0.1)',
-          borderRadius: '22px',
+          marginBottom: '1.25rem',
+          padding: 'clamp(22px, 3.2vw, 32px)',
+          background: 'var(--card-bg)',
+          color: 'var(--ink)',
+          border: '1px solid var(--card-border)',
+          borderRadius: '20px',
           display: 'flex',
           flexDirection: 'column',
-          gap: '20px',
-          position: 'relative',
-          overflow: 'hidden',
-          isolation: 'isolate',
-          clipPath: 'inset(0 round 22px)',
+          gap: '18px',
         }}
       >
-        {/* 6-Axis Signature Top Accent Ribbon */}
-        <div
-          aria-hidden="true"
-          style={{
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            right: 0,
-            height: '4px',
-            display: 'grid',
-            gridTemplateColumns: 'repeat(6, 1fr)',
-            borderTopLeftRadius: '22px',
-            borderTopRightRadius: '22px',
-            overflow: 'hidden',
-          }}
-        >
-          {Object.values(AXIS_COLORS).map((col, idx) => (
-            <span
-              key={idx}
-              className="oa-antenna-seg"
-              style={staggerStyle(idx, { background: col, display: 'block', height: '100%' })}
-            />
-          ))}
-        </div>
-
         {isDemo && (
           <div
             style={{
@@ -417,14 +387,14 @@ export default function ResultsPage() {
               justifyContent: 'space-between',
               alignItems: 'center',
               gap: '8px',
-              paddingBottom: '14px',
-              borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
+              paddingBottom: '12px',
+              borderBottom: '1px solid var(--hair)',
               fontSize: '0.84rem',
-              color: '#C7D3CA',
+              color: 'var(--quiet)',
             }}
           >
             <span>
-              <strong style={{ color: '#FFFFFF' }}>{locale === 'it' ? 'Anteprima di esempio:' : 'Sample preview:'}</strong>{' '}
+              <strong style={{ color: 'var(--ink-strong)' }}>{locale === 'it' ? 'Anteprima di esempio:' : 'Sample preview:'}</strong>{' '}
               {locale === 'it'
                 ? 'profilo dimostrativo per esplorare la pagina prima di fare il test.'
                 : 'sample profile so you can explore the results page before taking the test.'}
@@ -433,8 +403,8 @@ export default function ResultsPage() {
               {!queryDemo && storeResponses.length > 0 && (
                 <button
                   type="button"
-                  className="oa-btn"
-                  style={{ padding: '5px 12px', fontSize: '12px', background: 'rgba(255,255,255,0.12)', color: '#FFFFFF' }}
+                  className="oa-btn oa-btn-secondary"
+                  style={{ padding: '5px 12px', fontSize: '12px' }}
                   onClick={() => setManualDemo(false)}
                 >
                   {locale === 'it' ? 'Torna al mio risultato' : 'Back to my result'}
@@ -442,8 +412,8 @@ export default function ResultsPage() {
               )}
               <Link
                 href="/evaluate"
-                className="oa-btn"
-                style={{ padding: '5px 14px', fontSize: '12px', background: '#A7F3D0', color: '#15251E', fontWeight: 700 }}
+                className="oa-btn oa-btn-primary"
+                style={{ padding: '5px 14px', fontSize: '12px' }}
               >
                 {locale === 'it' ? 'Fai il tuo test →' : 'Take your own test →'}
               </Link>
@@ -454,150 +424,148 @@ export default function ResultsPage() {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 310px), 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
             gap: '22px 32px',
             alignItems: 'center',
           }}
         >
           {/* Left Hero Column */}
           <div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px', marginBottom: '10px' }}>
               <span
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '6px',
-                  padding: '4px 11px',
+                  padding: '4px 10px',
                   borderRadius: '999px',
-                  background: topFamily.color,
-                  color: '#FFFFFF',
+                  background: 'var(--card-soft)',
+                  border: '1px solid var(--card-border)',
+                  color: 'var(--ink-strong)',
                   fontSize: '0.73rem',
-                  fontWeight: 700,
+                  fontWeight: 600,
                 }}
               >
-                <SpectrumIcon id={topFamily.id} size={13} color="#FFFFFF" />
+                <SpectrumIcon id={topFamily.id} size={13} color={topFamily.color} />
                 {locale === 'it' ? topFamily.title_it : topFamily.title_en}
               </span>
-              <span className="oa-mono" style={{ fontSize: '0.76rem', color: '#B0BCB3' }}>
+              <span className="oa-mono" style={{ fontSize: '0.76rem', color: 'var(--quiet)' }}>
                 {modeCfg.label} · {responses.length} {locale === 'it' ? 'domande' : 'questions'}
               </span>
             </div>
 
             <h1
               className="oa-serif"
-              style={{ margin: '0 0 14px', fontSize: 'clamp(32px, 4.2vw, 48px)', lineHeight: 1.04, color: '#FFFFFF' }}
+              style={{ margin: '0 0 14px', fontSize: 'clamp(30px, 4vw, 44px)', lineHeight: 1.05, color: 'var(--ink-strong)' }}
             >
               {headlineOverride ?? (topAnchor ? topAnchor.anchor.label : `${t.titleStart}${t.titleEm}.`)}
             </h1>
 
             {topAnchor && (
-              <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '20px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '18px' }}>
                 <img
                   src={`${basePath}/portraits/${topAnchor.anchor.anchor_id}.jpg`}
                   alt={topAnchor.anchor.thinker_name}
-                  width={56}
-                  height={56}
+                  width={52}
+                  height={52}
                   style={{
-                    width: '56px',
-                    height: '56px',
-                    borderRadius: '14px',
+                    width: '52px',
+                    height: '52px',
+                    borderRadius: '13px',
                     objectFit: 'cover',
                     objectPosition: 'top center',
-                    border: '1px solid rgba(255, 255, 255, 0.22)',
+                    border: '1px solid var(--card-border)',
                     flexShrink: 0,
                   }}
                 />
-                <div style={{ fontSize: '0.94rem', lineHeight: 1.32 }}>
-                  <div style={{ fontWeight: 700, color: '#F4F7F5', display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                <div style={{ fontSize: '0.92rem', lineHeight: 1.32 }}>
+                  <div style={{ fontWeight: 600, color: 'var(--ink-strong)', display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                     <span>{topAnchor.anchor.thinker_name}</span>
-                    <span className="oa-mono" style={{ fontSize: '0.74rem', padding: '2px 8px', borderRadius: '999px', background: 'rgba(255, 255, 255, 0.12)', color: '#E8ECE6' }}>
+                    <span className="oa-mono" style={{ fontSize: '0.74rem', padding: '2px 8px', borderRadius: '999px', background: 'var(--brand-soft)', color: 'var(--accent-em)', fontWeight: 600 }}>
                       {topThinkerPct}%
                     </span>
                   </div>
-                  <div style={{ color: '#B0BCB3', fontSize: '0.82rem', marginTop: '2px' }}>{topAnchor.anchor.school_of_thought}</div>
+                  <div style={{ color: 'var(--quiet)', fontSize: '0.82rem', marginTop: '2px' }}>{topAnchor.anchor.school_of_thought}</div>
                 </div>
               </div>
             )}
 
-            {/* Export Action Row */}
+            {/* Calm Primary Action + Collapsible Export Menu */}
             <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
-              <button
-                type="button"
-                className="oa-btn"
-                style={{
-                  background: '#FFFFFF',
-                  color: '#15251E',
-                  padding: '9px 16px',
-                  fontSize: '12.5px',
-                  fontWeight: 700,
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                }}
-                onClick={() => void handleExportPdf()}
-                disabled={pdfBusy}
-              >
-                <FileDown size={14} aria-hidden="true" />
-                {pdfBusy ? 'PDF…' : 'PDF'}
-              </button>
-              <button
-                type="button"
-                className="oa-btn"
-                style={{
-                  background: 'rgba(255,255,255,0.12)',
-                  color: '#FFFFFF',
-                  border: '1px solid rgba(255,255,255,0.2)',
-                  padding: '9px 15px',
-                  fontSize: '12.5px',
-                  fontWeight: 600,
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                }}
-                onClick={() => void handleExportCarouselZip()}
-                disabled={zipBusy}
-              >
-                <FolderArchive size={14} aria-hidden="true" />
-                {zipBusy ? 'ZIP…' : locale === 'it' ? 'Carosello ZIP' : 'Carousel ZIP'}
-              </button>
-              <button
-                type="button"
-                className="oa-btn"
-                style={{
-                  background: 'rgba(255,255,255,0.08)',
-                  color: '#E8ECE6',
-                  border: '1px solid rgba(255,255,255,0.16)',
-                  padding: '9px 13px',
-                  fontSize: '12.5px',
-                }}
-                onClick={handleExportReport}
-              >
-                Markdown
-              </button>
-              <button
-                type="button"
-                className="oa-btn"
-                style={{
-                  background: 'rgba(255,255,255,0.08)',
-                  color: '#E8ECE6',
-                  border: '1px solid rgba(255,255,255,0.16)',
-                  padding: '9px 13px',
-                  fontSize: '12.5px',
-                }}
-                onClick={handleExportJson}
-              >
-                JSON
-              </button>
+              <div className="oa-dropdown-wrap">
+                <button
+                  type="button"
+                  className="oa-btn oa-btn-primary"
+                  aria-expanded={exportMenuOpen}
+                  aria-haspopup="menu"
+                  style={{ padding: '9px 16px', fontSize: '13px' }}
+                  onClick={() => setExportMenuOpen((prev) => !prev)}
+                >
+                  <Download size={14} aria-hidden="true" />
+                  <span>{locale === 'it' ? 'Esporta' : 'Export'}</span>
+                  <ChevronDown size={14} aria-hidden="true" />
+                </button>
+
+                {exportMenuOpen && (
+                  <div className="oa-dropdown-menu" role="menu">
+                    <button
+                      type="button"
+                      role="menuitem"
+                      className="oa-dropdown-item"
+                      disabled={pdfBusy}
+                      onClick={() => {
+                        setExportMenuOpen(false);
+                        void handleExportPdf();
+                      }}
+                    >
+                      <FileDown size={15} aria-hidden="true" />
+                      <span>{pdfBusy ? 'PDF…' : locale === 'it' ? 'Report PDF' : 'PDF Report'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      role="menuitem"
+                      className="oa-dropdown-item"
+                      disabled={zipBusy}
+                      onClick={() => {
+                        setExportMenuOpen(false);
+                        void handleExportCarouselZip();
+                      }}
+                    >
+                      <FolderArchive size={15} aria-hidden="true" />
+                      <span>{zipBusy ? 'ZIP…' : locale === 'it' ? 'Carosello ZIP' : 'Carousel ZIP'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      role="menuitem"
+                      className="oa-dropdown-item"
+                      onClick={() => {
+                        setExportMenuOpen(false);
+                        handleExportReport();
+                      }}
+                    >
+                      <FileDown size={15} aria-hidden="true" />
+                      <span>Markdown (.md)</span>
+                    </button>
+                    <button
+                      type="button"
+                      role="menuitem"
+                      className="oa-dropdown-item"
+                      onClick={() => {
+                        setExportMenuOpen(false);
+                        handleExportJson();
+                      }}
+                    >
+                      <LayoutGrid size={15} aria-hidden="true" />
+                      <span>JSON</span>
+                    </button>
+                  </div>
+                )}
+              </div>
+
               <Link
                 href="/"
-                className="oa-btn"
-                style={{
-                  background: 'transparent',
-                  color: '#B0BCB3',
-                  border: '1px solid rgba(255,255,255,0.16)',
-                  padding: '9px 13px',
-                  fontSize: '12.5px',
-                }}
+                className="oa-btn oa-btn-secondary"
+                style={{ padding: '9px 15px', fontSize: '13px' }}
                 onClick={() => resetSession()}
               >
                 {t.newEval}
@@ -605,40 +573,40 @@ export default function ResultsPage() {
             </div>
           </div>
 
-          {/* Right Hero Column: At-a-Glance Summary Card */}
+          {/* Right Hero Column: Calm Soft Summary Tile */}
           <div
             style={{
               padding: '18px 20px',
-              borderRadius: '18px',
-              background: 'rgba(255, 255, 255, 0.05)',
-              border: '1px solid rgba(255, 255, 255, 0.12)',
+              borderRadius: '16px',
+              background: 'var(--card-soft)',
+              border: '1px solid var(--card-border)',
               display: 'flex',
               flexDirection: 'column',
               gap: '14px',
             }}
           >
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px', textAlign: 'center' }}>
-              <div style={{ padding: '10px 6px', borderRadius: '12px', background: 'rgba(255,255,255,0.05)' }}>
-                <div className="oa-mono" style={{ fontSize: '20px', fontWeight: 800, color: '#A7F3D0', lineHeight: 1.1 }}>
+              <div style={{ padding: '10px 6px', borderRadius: '12px', background: 'var(--card-bg)', border: '1px solid var(--card-border)' }}>
+                <div className="oa-mono" style={{ fontSize: '20px', fontWeight: 700, color: 'var(--accent-em)', lineHeight: 1.1 }}>
                   {topThinkerPct}%
                 </div>
-                <div style={{ fontSize: '0.68rem', color: '#B0BCB3', marginTop: '3px' }}>
+                <div style={{ fontSize: '0.7rem', color: 'var(--quiet)', marginTop: '3px' }}>
                   {locale === 'it' ? 'Affinità' : 'Match'}
                 </div>
               </div>
-              <div style={{ padding: '10px 6px', borderRadius: '12px', background: 'rgba(255,255,255,0.05)' }}>
-                <div className="oa-mono" style={{ fontSize: '20px', fontWeight: 800, color: '#FFFFFF', lineHeight: 1.1 }}>
+              <div style={{ padding: '10px 6px', borderRadius: '12px', background: 'var(--card-bg)', border: '1px solid var(--card-border)' }}>
+                <div className="oa-mono" style={{ fontSize: '20px', fontWeight: 700, color: 'var(--ink-strong)', lineHeight: 1.1 }}>
                   {coherence.toFixed(0)}%
                 </div>
-                <div style={{ fontSize: '0.68rem', color: '#B0BCB3', marginTop: '3px' }}>
+                <div style={{ fontSize: '0.7rem', color: 'var(--quiet)', marginTop: '3px' }}>
                   {locale === 'it' ? 'Certezza' : 'Certainty'}
                 </div>
               </div>
-              <div style={{ padding: '10px 6px', borderRadius: '12px', background: 'rgba(255,255,255,0.05)' }}>
-                <div className="oa-mono" style={{ fontSize: '20px', fontWeight: 800, color: '#FFFFFF', lineHeight: 1.1 }}>
+              <div style={{ padding: '10px 6px', borderRadius: '12px', background: 'var(--card-bg)', border: '1px solid var(--card-border)' }}>
+                <div className="oa-mono" style={{ fontSize: '20px', fontWeight: 700, color: 'var(--ink-strong)', lineHeight: 1.1 }}>
                   {recalibrationEvents.length}
                 </div>
-                <div style={{ fontSize: '0.68rem', color: '#B0BCB3', marginTop: '3px' }}>
+                <div style={{ fontSize: '0.7rem', color: 'var(--quiet)', marginTop: '3px' }}>
                   {locale === 'it' ? 'Revisioni' : 'Revisions'}
                 </div>
               </div>
@@ -651,60 +619,53 @@ export default function ResultsPage() {
                   alignItems: 'center',
                   gap: '12px',
                   paddingTop: '12px',
-                  borderTop: '1px solid rgba(255, 255, 255, 0.1)',
+                  borderTop: '1px solid var(--hair)',
                 }}
               >
-                <GovernmentCategoryBadge category={topGovCat} size={36} iconSize={18} />
+                <GovernmentCategoryBadge category={topGovCat} size={34} iconSize={17} />
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <div className="oa-mono" style={{ fontSize: '0.64rem', color: '#A7F3D0', letterSpacing: '0.05em' }}>
-                    {locale === 'it' ? 'FORMA DI GOVERNO' : 'IDEAL GOVERNMENT'}
+                  <div className="oa-mono" style={{ fontSize: '0.66rem', color: 'var(--quiet)', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
+                    {locale === 'it' ? 'Forma di governo' : 'Ideal government'}
                   </div>
-                  <strong style={{ display: 'block', fontSize: '0.9rem', color: '#FFFFFF', lineHeight: 1.2 }}>
+                  <strong style={{ display: 'block', fontSize: '0.9rem', color: 'var(--ink-strong)', lineHeight: 1.2 }}>
                     {locale === 'it' ? topGov.government.name_it : topGov.government.name_en}
                   </strong>
-                  <span style={{ fontSize: '0.73rem', color: '#B0BCB3' }}>
+                  <span style={{ fontSize: '0.74rem', color: 'var(--quiet)' }}>
                     {locale === 'it' ? topGovMeta.label_it : topGovMeta.label_en}
                   </span>
                 </div>
-                <span className="oa-mono" style={{ fontSize: '0.84rem', fontWeight: 700, color: '#FFFFFF' }}>
+                <span className="oa-mono" style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--ink-strong)' }}>
                   {Math.round(topGov.fitPct)}%
                 </span>
               </div>
             )}
 
             {nextExtendMode && (
-              <div style={{ paddingTop: '12px', borderTop: '1px solid rgba(255, 255, 255, 0.1)', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              <div style={{ paddingTop: '12px', borderTop: '1px solid var(--hair)', display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '8px' }}>
-                  <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#FFFFFF' }}>
+                  <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--ink-strong)' }}>
                     {locale === 'it'
                       ? `Estendi a ${MODE_CONFIGS[nextExtendMode].label}`
                       : `Extend to ${MODE_CONFIGS[nextExtendMode].label}`}
                   </span>
-                  <span className="oa-mono" style={{ fontSize: '0.74rem', color: '#A7F3D0', fontWeight: 700 }}>
+                  <span className="oa-mono" style={{ fontSize: '0.74rem', color: 'var(--accent-em)', fontWeight: 600 }}>
                     {responses.length}/{MODE_CONFIGS[nextExtendMode].targetNodes}
                   </span>
                 </div>
-                <div style={{ height: '5px', borderRadius: '999px', background: 'rgba(255,255,255,0.14)', overflow: 'hidden' }}>
+                <div style={{ height: '5px', borderRadius: '999px', background: 'var(--hair-strong)', overflow: 'hidden' }}>
                   <div
                     style={{
                       width: `${Math.min(100, Math.round((responses.length / MODE_CONFIGS[nextExtendMode].targetNodes) * 100))}%`,
                       height: '100%',
-                      background: '#34D399',
+                      background: 'var(--accent-em)',
                       borderRadius: '999px',
                     }}
                   />
                 </div>
                 <button
                   type="button"
-                  className="oa-btn"
-                  style={{
-                    background: '#A7F3D0',
-                    color: '#15251E',
-                    fontWeight: 700,
-                    fontSize: '12.5px',
-                    padding: '8px 14px',
-                    justifyContent: 'space-between',
-                  }}
+                  className="oa-btn oa-btn-primary"
+                  style={{ fontSize: '12.5px', padding: '8px 14px', justifyContent: 'space-between' }}
                   onClick={() => handleExtend(nextExtendMode)}
                 >
                   <span>
@@ -725,20 +686,20 @@ export default function ResultsPage() {
             style={{
               padding: '13px 15px',
               borderRadius: '14px',
-              background: 'rgba(255, 255, 255, 0.05)',
-              border: '1px solid rgba(255, 255, 255, 0.14)',
+              background: 'var(--card-soft)',
+              border: '1px solid var(--card-border)',
               display: 'flex',
               flexDirection: 'column',
               gap: '9px',
             }}
           >
             <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'baseline', gap: '6px' }}>
-              <span style={{ fontSize: '0.8rem', fontWeight: 700, color: '#A7F3D0' }}>
+              <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--ink-strong)' }}>
                 {locale === 'it'
                   ? 'Podio ravvicinato — scegli la corrente più vicina a te o combinale'
                   : 'Close podium match — choose your closest tradition or show both'}
               </span>
-              <span className="oa-mono" style={{ fontSize: '0.72rem', color: '#B0BCB3' }}>
+              <span className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--quiet)' }}>
                 {locale === 'it' ? `Δ ${podium.gapPct.toFixed(1)}% tra #1 e #2` : `Δ ${podium.gapPct.toFixed(1)}% between #1 & #2`}
               </span>
             </div>
@@ -766,25 +727,25 @@ export default function ResultsPage() {
                       padding: '6px 11px',
                       borderRadius: '10px',
                       fontSize: '0.78rem',
-                      fontWeight: active ? 700 : 500,
-                      border: active ? '1px solid rgba(255,255,255,0.45)' : '1px solid rgba(255,255,255,0.14)',
-                      background: active ? 'rgba(255, 255, 255, 0.14)' : 'rgba(255,255,255,0.04)',
-                      color: active ? '#FFFFFF' : '#D5DFD8',
+                      fontWeight: active ? 600 : 500,
+                      border: active ? '1px solid var(--accent-em)' : '1px solid var(--card-border)',
+                      background: active ? 'var(--brand-soft)' : 'var(--card-bg)',
+                      color: active ? 'var(--ink-strong)' : 'var(--quiet)',
                       cursor: 'pointer',
                     }}
                   >
                     <span className="oa-mono" style={{ opacity: 0.72 }}>#{c.rank}</span>
                     <span>{c.match.anchor.label}</span>
-                    <span className="oa-mono" style={{ color: '#A7F3D0', fontWeight: 700 }}>
+                    <span className="oa-mono" style={{ color: 'var(--accent-em)', fontWeight: 700 }}>
                       {Math.round(c.match.confidenceScore)}%
                     </span>
                     <span
                       style={{
-                        fontSize: '0.66rem',
+                        fontSize: '0.68rem',
                         padding: '1px 6px',
                         borderRadius: '999px',
-                        background: 'rgba(255,255,255,0.1)',
-                        color: '#C7D3CA',
+                        background: 'var(--card-soft)',
+                        color: 'var(--quiet)',
                       }}
                     >
                       {prevTag} · ~{c.likelihoodPct}% prob.
@@ -804,10 +765,10 @@ export default function ResultsPage() {
                     padding: '6px 11px',
                     borderRadius: '10px',
                     fontSize: '0.78rem',
-                    fontWeight: 700,
-                    border: podiumMode === 'dual' ? '1px solid #FFFFFF' : '1px solid rgba(255, 255, 255, 0.24)',
-                    background: podiumMode === 'dual' ? '#FFFFFF' : 'transparent',
-                    color: podiumMode === 'dual' ? '#15251E' : '#A7F3D0',
+                    fontWeight: 600,
+                    border: podiumMode === 'dual' ? '1px solid var(--btn-primary-bg)' : '1px solid var(--card-border-hover)',
+                    background: podiumMode === 'dual' ? 'var(--btn-primary-bg)' : 'transparent',
+                    color: podiumMode === 'dual' ? 'var(--btn-primary-fg)' : 'var(--accent-em)',
                     cursor: 'pointer',
                   }}
                 >
@@ -854,42 +815,15 @@ export default function ResultsPage() {
           scrollMarginTop: '138px',
         }}
       >
-        <div
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            justifyContent: 'space-between',
-            alignItems: 'flex-end',
-            gap: '12px',
-            marginBottom: '18px',
-          }}
-        >
-          <div>
-            <span className="oa-mono" style={{ display: 'block', fontSize: '11px', fontWeight: 700, color: 'var(--accent-em)', letterSpacing: '0.07em', marginBottom: '4px' }}>
-              01 · {locale === 'it' ? 'ALBERO DEL RAGIONAMENTO' : 'REASONING TREE'}
-            </span>
-            <h2 className="oa-serif" style={{ margin: '0 0 4px', fontSize: 'clamp(26px, 3vw, 34px)' }}>
-              {locale === 'it' ? 'Il tuo albero di risposte' : 'Your reasoning tree'}
-            </h2>
-            <p className="oa-muted" style={{ margin: 0, fontSize: '0.9rem' }}>
-              {locale === 'it'
-                ? 'Usa lo zoom o apri a schermo intero per esplorare ogni ramo e correzione.'
-                : 'Use zoom or open fullscreen to inspect every branch and self-correction.'}
-            </p>
-          </div>
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              gap: '14px',
-              fontSize: '0.8rem',
-              color: 'var(--quiet)',
-            }}
-          >
-            <span><span style={{ color: '#26694E' }}>●</span> {t.confirmed}</span>
-            <span><span style={{ color: '#D97757' }}>●</span> {t.revisedGraft}</span>
-            <span><span style={{ color: '#D69E36' }}>●</span> {t.openTension}</span>
-          </div>
+        <div style={{ marginBottom: '18px' }}>
+          <h2 className="oa-serif" style={{ margin: '0 0 4px', fontSize: 'clamp(24px, 3vw, 30px)' }}>
+            {locale === 'it' ? 'Albero delle risposte' : 'Reasoning tree'}
+          </h2>
+          <p className="oa-muted" style={{ margin: 0, fontSize: '0.9rem' }}>
+            {locale === 'it'
+              ? 'Clicca un nodo o usa lo zoom per ispezionare ogni ramo e revisione.'
+              : 'Click any node or use zoom to inspect each branch and revision.'}
+          </p>
         </div>
 
         <TreeTopology
@@ -1003,15 +937,12 @@ export default function ResultsPage() {
       <section
         id="posters"
         style={{
-          paddingTop: '36px',
+          paddingTop: '32px',
           borderTop: '1px solid var(--hair)',
-          marginBottom: '3.25rem',
-          scrollMarginTop: '138px',
+          marginBottom: '3rem',
+          scrollMarginTop: '132px',
         }}
       >
-        <span className="oa-mono" style={{ display: 'block', fontSize: '11px', fontWeight: 700, color: 'var(--accent-em)', letterSpacing: '0.07em', marginBottom: '12px' }}>
-          02 · {locale === 'it' ? 'POSTER & CONDIVISIONE' : 'POSTERS & EXPORT'}
-        </span>
         <ShareResultCard
           modeLabel={modeCfg.label}
           positions={positions}
@@ -1037,16 +968,13 @@ export default function ResultsPage() {
       <section
         id="compass"
         style={{
-          paddingTop: '36px',
+          paddingTop: '32px',
           borderTop: '1px solid var(--hair)',
-          marginBottom: '3.25rem',
-          scrollMarginTop: '138px',
+          marginBottom: '2.5rem',
+          scrollMarginTop: '132px',
         }}
       >
-        <span className="oa-mono" style={{ display: 'block', fontSize: '11px', fontWeight: 700, color: 'var(--accent-em)', letterSpacing: '0.07em', marginBottom: '4px' }}>
-          03 · {locale === 'it' ? 'BUSSOLA & ASSI' : 'COMPASS & AXES'}
-        </span>
-        <h2 className="oa-serif" style={{ margin: '0 0 18px', fontSize: 'clamp(24px, 3vw, 32px)' }}>
+        <h2 className="oa-serif" style={{ margin: '0 0 18px', fontSize: 'clamp(24px, 3vw, 30px)' }}>
           {locale === 'it' ? 'Bussola e assi principali' : 'Compass and core axes'}
         </h2>
         <div className="oa-grid-2" style={{ alignItems: 'stretch' }}>
@@ -1063,46 +991,42 @@ export default function ResultsPage() {
       </section>
       </ScrollReveal>
 
-      {/* 4. What Sets You Apart & Political Spectra Rose */}
+      {/* 4. Collapsible: What Sets You Apart & Political Spectra Rose */}
       <ScrollReveal>
-      <section
-        id="distinction"
-        style={{
-          paddingTop: '36px',
-          borderTop: '1px solid var(--hair)',
-          marginBottom: '3.25rem',
-          scrollMarginTop: '138px',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '18px',
-        }}
-      >
-        <div>
-          <span className="oa-mono" style={{ display: 'block', fontSize: '11px', fontWeight: 700, color: 'var(--accent-em)', letterSpacing: '0.07em', marginBottom: '4px' }}>
-            04 · {locale === 'it' ? 'DISTINZIONE & SPETTRI' : 'DISTINCTION & SPECTRA'}
-          </span>
-          <h2 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(24px, 3vw, 32px)' }}>
-            {locale === 'it' ? 'Cosa ti distingue e spettri politici' : 'What sets you apart & political spectra'}
-          </h2>
+      <details id="distinction" className="oa-disclosure" style={{ marginBottom: '2.5rem', scrollMarginTop: '132px' }}>
+        <summary className="oa-disclosure-summary">
+          <div>
+            <strong style={{ display: 'block', fontSize: '17px', color: 'var(--ink-strong)' }}>
+              {locale === 'it' ? 'Cosa ti distingue e spettri politici' : 'What sets you apart & political spectra'}
+            </strong>
+            <span className="oa-muted" style={{ fontSize: '13px' }}>
+              {locale === 'it'
+                ? 'Apri per vedere i tratti più rari e la rosa degli spettri.'
+                : 'Expand to inspect standout traits and the spectra rose chart.'}
+            </span>
+          </div>
+          <ChevronDown size={18} className="oa-disclosure-chevron" aria-hidden="true" />
+        </summary>
+        <div className="oa-disclosure-body" style={{ paddingTop: '16px' }}>
+          <DistinctionPanel
+            positions={positions}
+            doubt={doubt}
+            recalibrationEvents={recalibrationEvents}
+          />
+          <SpectraRoseChart positions={positions} doubt={doubt} />
         </div>
-        <DistinctionPanel
-          positions={positions}
-          doubt={doubt}
-          recalibrationEvents={recalibrationEvents}
-        />
-        <SpectraRoseChart positions={positions} doubt={doubt} />
-      </section>
+      </details>
       </ScrollReveal>
 
-      {/* 5. Unified Tabbed Deep Profile (zero duplicate thinkers/states/movements!) */}
+      {/* 5. Unified Tabbed Deep Profile */}
       <ScrollReveal>
       <section
         id="deep-profile"
         style={{
-          paddingTop: '36px',
+          paddingTop: '32px',
           borderTop: '1px solid var(--hair)',
-          marginBottom: '3.25rem',
-          scrollMarginTop: '138px',
+          marginBottom: '2.5rem',
+          scrollMarginTop: '132px',
         }}
       >
         <div
@@ -1115,14 +1039,9 @@ export default function ResultsPage() {
             marginBottom: '20px',
           }}
         >
-          <div>
-            <span className="oa-mono" style={{ display: 'block', fontSize: '11px', fontWeight: 700, color: 'var(--accent-em)', letterSpacing: '0.07em', marginBottom: '4px' }}>
-              05 · {locale === 'it' ? 'ANALISI COMPLETA' : 'DEEP PROFILE'}
-            </span>
-            <h2 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(24px, 3vw, 32px)' }}>
-              {locale === 'it' ? 'Profilo approfondito' : 'Deep profile'}
-            </h2>
-          </div>
+          <h2 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(24px, 3vw, 30px)' }}>
+            {locale === 'it' ? 'Profilo approfondito' : 'Deep profile'}
+          </h2>
           <div
             style={{
               display: 'inline-flex',
@@ -1196,91 +1115,73 @@ export default function ResultsPage() {
       </section>
       </ScrollReveal>
 
-      {/* 6. Enrich posters with additional Archive & OpenValues tests */}
+      {/* 6. Collapsible: Enrich posters with additional Archive & OpenValues tests */}
       <ScrollReveal>
-      <section
-        id="more-tests"
-        className="oa-card"
-        style={{
-          background: 'var(--card-bg)',
-          border: '1px solid var(--card-border)',
-          borderRadius: '20px',
-          padding: 'clamp(20px, 2.8vw, 26px)',
-          scrollMarginTop: '138px',
-        }}
-      >
-        <div
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            justifyContent: 'space-between',
-            alignItems: 'flex-end',
-            gap: '10px',
-            marginBottom: '16px',
-          }}
-        >
+      <details id="more-tests" className="oa-disclosure" style={{ scrollMarginTop: '132px' }}>
+        <summary className="oa-disclosure-summary">
           <div>
-            <span className="oa-mono" style={{ display: 'block', fontSize: '11px', fontWeight: 700, color: 'var(--accent-em)', letterSpacing: '0.07em', marginBottom: '4px' }}>
-              06 · {locale === 'it' ? 'ALTRI TEST' : 'MORE TESTS'}
-            </span>
-            <h3 className="oa-serif" style={{ margin: 0, fontSize: '23px', color: 'var(--ink-strong)' }}>
+            <strong style={{ display: 'block', fontSize: '17px', color: 'var(--ink-strong)' }}>
               {locale === 'it' ? 'Arricchisci i tuoi poster con altri test' : 'Add more tests to your exports'}
-            </h3>
-            <p className="oa-muted" style={{ margin: '3px 0 0', fontSize: '13.5px' }}>
+            </strong>
+            <span className="oa-muted" style={{ fontSize: '13px' }}>
               {locale === 'it'
-                ? 'Ogni test completato viene aggiunto automaticamente a poster, carosello ZIP e PDF.'
-                : 'Every completed test is automatically added to your posters, Carousel ZIP, and PDF.'}
-            </p>
+                ? 'Ogni test completato viene incluso automaticamente in poster, ZIP e PDF.'
+                : 'Completed tests are automatically added to your posters, ZIP, and PDF.'}
+            </span>
           </div>
-          <Link href="/tests" className="oa-btn oa-btn-secondary" style={{ padding: '7px 14px', fontSize: '12.5px', background: 'var(--card-soft)' }}>
-            {locale === 'it' ? 'Apri Archivio →' : 'Open Archive →'}
-          </Link>
-        </div>
-
-        <div className="oa-grid-4" style={{ gap: '12px' }}>
-          {RECOMMENDED_ARCHIVE_TESTS.map((rec) => {
-            const done = archiveResults.find((a) => a.testId === rec.id);
-            return (
-              <Link
-                key={rec.id}
-                href={rec.href}
-                className="oa-card-hover"
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'space-between',
-                  gap: '10px',
-                  padding: '16px',
-                  borderRadius: '14px',
-                  background: done ? 'var(--brand-soft)' : 'var(--card-soft)',
-                  border: done ? '1px solid var(--accent-em)' : '1px solid var(--card-border)',
-                }}
-              >
-                <div>
-                  <strong style={{ display: 'block', fontSize: '14px', color: 'var(--ink-strong)', lineHeight: 1.25, marginBottom: '4px' }}>
-                    {locale === 'it' ? rec.title_it : rec.title_en}
-                  </strong>
-                  <div style={{ fontSize: '12px', color: 'var(--quiet)', lineHeight: 1.42 }}>
-                    {done
-                      ? locale === 'it'
-                        ? `Esito: ${done.topArchetype.title_it} (${Math.round(done.topArchetype.fitPct)}%)`
-                        : `Result: ${done.topArchetype.title_en} (${Math.round(done.topArchetype.fitPct)}%)`
-                      : locale === 'it'
-                      ? rec.desc_it
-                      : rec.desc_en}
+          <ChevronDown size={18} className="oa-disclosure-chevron" aria-hidden="true" />
+        </summary>
+        <div className="oa-disclosure-body" style={{ paddingTop: '16px' }}>
+          <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+            <Link href="/tests" className="oa-btn oa-btn-secondary" style={{ padding: '7px 14px', fontSize: '12.5px', background: 'var(--card-soft)' }}>
+              {locale === 'it' ? 'Apri Archivio →' : 'Open Archive →'}
+            </Link>
+          </div>
+          <div className="oa-grid-4" style={{ gap: '12px' }}>
+            {RECOMMENDED_ARCHIVE_TESTS.map((rec) => {
+              const done = archiveResults.find((a) => a.testId === rec.id);
+              return (
+                <Link
+                  key={rec.id}
+                  href={rec.href}
+                  className="oa-card-hover"
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'space-between',
+                    gap: '10px',
+                    padding: '16px',
+                    borderRadius: '14px',
+                    background: done ? 'var(--brand-soft)' : 'var(--card-soft)',
+                    border: done ? '1px solid var(--accent-em)' : '1px solid var(--card-border)',
+                  }}
+                >
+                  <div>
+                    <strong style={{ display: 'block', fontSize: '14px', color: 'var(--ink-strong)', lineHeight: 1.25, marginBottom: '4px' }}>
+                      {locale === 'it' ? rec.title_it : rec.title_en}
+                    </strong>
+                    <div style={{ fontSize: '12px', color: 'var(--quiet)', lineHeight: 1.42 }}>
+                      {done
+                        ? locale === 'it'
+                          ? `Esito: ${done.topArchetype.title_it} (${Math.round(done.topArchetype.fitPct)}%)`
+                          : `Result: ${done.topArchetype.title_en} (${Math.round(done.topArchetype.fitPct)}%)`
+                        : locale === 'it'
+                        ? rec.desc_it
+                        : rec.desc_en}
+                    </div>
                   </div>
-                </div>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '11.5px', fontWeight: 700, color: 'var(--accent-em)' }}>
-                  {done && <CheckCircle2 size={13} aria-hidden="true" />}
-                  {done
-                    ? locale === 'it' ? 'Incluso nei poster' : 'Included in exports'
-                    : locale === 'it' ? 'Fai il test →' : 'Take test →'}
-                </span>
-              </Link>
-            );
-          })}
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '11.5px', fontWeight: 600, color: 'var(--accent-em)' }}>
+                    {done && <CheckCircle2 size={13} aria-hidden="true" />}
+                    {done
+                      ? locale === 'it' ? 'Incluso nei poster' : 'Included in exports'
+                      : locale === 'it' ? 'Fai il test →' : 'Take test →'}
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
         </div>
-      </section>
+      </details>
       </ScrollReveal>
 
       {/* Bottom Full-Bleed Dark Forest Band (flush above dark footer) */}

@@ -744,16 +744,16 @@ export function HomeAccuracySection() {
   const isDark = theme === 'dark';
   const isIt = locale === 'it';
 
-  const cGrid = isDark ? 'rgba(214, 232, 222, 0.12)' : '#E5E7EB';
-  const cBase = isDark ? 'rgba(214, 232, 222, 0.32)' : '#6B7280';
-  const cTick = isDark ? '#93A69B' : '#6B7280';
-  const cTitle = isDark ? '#F2F6F3' : '#15211C';
-  const cRaw = isDark ? '#64748B' : '#9CA3AF';
-  const cRawText = isDark ? '#94A3B8' : '#6B7280';
-  const cNorm = isDark ? '#6EE7B7' : '#1D4B3B';
-  const cNormText = isDark ? '#A7F3D0' : '#1D4B3B';
-  const cExact = isDark ? '#34D399' : '#10B981';
-  const cExactText = isDark ? '#6EE7B7' : '#047857';
+  const cGrid = isDark ? 'rgba(220, 232, 225, 0.1)' : '#E5E7EB';
+  const cBase = isDark ? 'rgba(220, 232, 225, 0.28)' : '#6B7280';
+  const cTick = isDark ? '#93A399' : '#6B7280';
+  const cTitle = isDark ? '#EDF2EE' : '#15211C';
+  const cRaw = isDark ? '#5A6760' : '#A6AFA9';
+  const cRawText = isDark ? '#96A39B' : '#6B7280';
+  const cNorm = isDark ? '#8EB3A0' : '#234739';
+  const cNormText = isDark ? '#C6D9CE' : '#234739';
+  const cExact = isDark ? '#5E8C76' : '#4E7C66';
+  const cExactText = isDark ? '#9EC0AF' : '#2F5E48';
 
   // Full-canvas SVG chart geometry with left-side percentage ticks (viewBox 900×314)
   const plotLeft = 44;
@@ -851,7 +851,7 @@ export function HomeAccuracySection() {
                   textAnchor="end"
                   fontSize="11.5"
                   fill={cTick}
-                  fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
+                  fontFamily="var(--sans)"
                 >
                   {tick}%
                 </text>
@@ -900,7 +900,7 @@ export function HomeAccuracySection() {
                     fontSize="12"
                     fontWeight="700"
                     fill={textColor}
-                    fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
+                    fontFamily="var(--sans)"
                   >
                     {pct}%
                   </text>
@@ -929,7 +929,7 @@ export function HomeAccuracySection() {
                   textAnchor="middle"
                   fontSize="11.5"
                   fill={cTick}
-                  fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
+                  fontFamily="var(--sans)"
                 >
                   {row.nodes} {isIt ? 'domande' : 'questions'}
                 </text>
