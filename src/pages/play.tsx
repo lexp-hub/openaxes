@@ -18,6 +18,7 @@ import {
   Users,
 } from 'lucide-react';
 import { Shell } from '@/components/layout/Shell';
+import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import { GlossaryText, GlossaryTooltip } from '@/components/questionnaire/GlossaryText';
 import theoreticalAnchors from '@/data/anchors/theoretical_anchors.json';
 import catalogData from '@/data/catalog/tests.json';
@@ -728,6 +729,7 @@ export default function PlayCatalogTestPage() {
         {completed && result && topArchetype && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
             {/* Hero Archetype Card */}
+            <ScrollReveal>
             <section
               className="oa-card"
               style={{
@@ -751,9 +753,11 @@ export default function PlayCatalogTestPage() {
                 {isIt ? topArchetype.archetype.summary_it : topArchetype.archetype.summary_en}
               </p>
             </section>
+            </ScrollReveal>
 
             {/* In Practice / Key Tensions */}
             {strongestAxis && mostBalancedAxis && (
+              <ScrollReveal>
               <section className="oa-grid-2" style={{ gap: '12px' }}>
                 <div className="oa-card" style={{ background: 'var(--card-bg)', border: '1px solid var(--card-border)' }}>
                   <div style={{ fontSize: '0.78rem', color: 'var(--accent-em)', fontWeight: 700 }}>
@@ -819,9 +823,11 @@ export default function PlayCatalogTestPage() {
                   </p>
                 </div>
               </section>
+              </ScrollReveal>
             )}
 
             {/* Plain-Language Axis Breakdown */}
+            <ScrollReveal>
             <section className="oa-card" style={{ background: 'var(--card-bg)', border: '1px solid var(--card-border)', display: 'flex', flexDirection: 'column', gap: '18px' }}>
               <h3 style={{ margin: 0, fontSize: '1.1rem', color: 'var(--ink-strong)' }}>
                 {isIt ? 'I Tuoi Assi Spiegati in Breve' : 'Your Axes in Plain Language'}
@@ -864,8 +870,10 @@ export default function PlayCatalogTestPage() {
                 );
               })}
             </section>
+            </ScrollReveal>
 
             {/* Full Archetype Ranking */}
+            <ScrollReveal>
             <section className="oa-card" style={{ background: 'var(--card-bg)', border: '1px solid var(--card-border)', display: 'flex', flexDirection: 'column', gap: '12px' }}>
               <h3 style={{ margin: 0, fontSize: '1.1rem', color: 'var(--ink-strong)' }}>
                 {isIt ? 'Classifica Completa dei Profili' : 'Full Archetype Spectrum'}
@@ -904,8 +912,10 @@ export default function PlayCatalogTestPage() {
                 );
               })}
             </section>
+            </ScrollReveal>
 
             {/* Related Thinkers */}
+            <ScrollReveal>
             <section className="oa-card" style={{ background: 'var(--card-bg)', border: '1px solid var(--card-border)' }}>
               <h3 style={{ margin: '0 0 12px', fontSize: '1.05rem', color: 'var(--ink-strong)' }}>
                 {isIt ? 'Autori da approfondire su questo tema' : 'Thinkers to explore on this topic'}
@@ -940,8 +950,10 @@ export default function PlayCatalogTestPage() {
                 ))}
               </div>
             </section>
+            </ScrollReveal>
 
             {/* Next Recommended Tests */}
+            <ScrollReveal>
             <section className="oa-card" style={{ background: 'var(--card-bg)', border: '1px solid var(--card-border)' }}>
               <h3 style={{ margin: '0 0 10px', fontSize: '1.02rem', color: 'var(--ink-strong)' }}>
                 {isIt ? 'Prossimi test consigliati' : 'Suggested next tests'}
@@ -969,6 +981,7 @@ export default function PlayCatalogTestPage() {
                 ))}
               </div>
             </section>
+            </ScrollReveal>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
               <button type="button" className="oa-btn oa-btn-primary" onClick={handleDownloadPng}>

@@ -804,6 +804,19 @@ a:focus-visible {
   opacity: 1;
 }
 
+@media print {
+  .oa-reveal,
+  .oa-stagger-item,
+  .oa-antenna-seg,
+  .oa-line-draw,
+  .oa-bar-rise,
+  .oa-icon-pop {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
 .oa-band-dark {
   background: var(--dark-band);
   color: var(--dark-ink);

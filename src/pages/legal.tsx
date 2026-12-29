@@ -3,6 +3,7 @@ import Head from 'next/head';
 import Link from 'next/link';
 import { Trash2 } from 'lucide-react';
 import { Shell } from '@/components/layout/Shell';
+import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import { clearArchiveTestResults } from '@/engine/catalog/history';
 import { CHECKPOINT_STORAGE_KEY, useOpenAxesStore } from '@/engine/state/store';
 import { useLocaleStore } from '@/i18n/useLocale';
@@ -73,6 +74,7 @@ export default function LegalPage() {
         </header>
 
         {/* 1. Privacy & Zero Data Guarantee */}
+        <ScrollReveal>
         <section
           id="privacy"
           className="oa-card"
@@ -102,8 +104,10 @@ export default function LegalPage() {
             )}
           </ul>
         </section>
+        </ScrollReveal>
 
         {/* 2. Local Browser Storage */}
+        <ScrollReveal>
         <section
           id="storage"
           className="oa-card"
@@ -142,8 +146,10 @@ export default function LegalPage() {
             )}
           </div>
         </section>
+        </ScrollReveal>
 
         {/* 3. Terms of Service */}
+        <ScrollReveal>
         <section
           id="terms"
           className="oa-card"
@@ -173,8 +179,10 @@ export default function LegalPage() {
             </p>
           </div>
         </section>
+        </ScrollReveal>
 
         {/* 4. Open Source & Attributions */}
+        <ScrollReveal>
         <section
           id="opensource"
           className="oa-card"
@@ -200,8 +208,10 @@ export default function LegalPage() {
             github.com/lexp-hub/openaxes ↗
           </a>
         </section>
+        </ScrollReveal>
 
         {/* 5. Static Hosting Notice */}
+        <ScrollReveal>
         <section
           id="hosting"
           className="oa-card"
@@ -219,6 +229,7 @@ export default function LegalPage() {
               : 'Static files (HTML, CSS, JS, and images) are delivered via GitHub Pages. As with any web host, the hosting provider may process standard HTTP connection metadata (such as IP address) strictly to serve the static files under the GitHub Privacy Statement. OpenAxes has no access to those logs and never receives your test answers.'}
           </p>
         </section>
+        </ScrollReveal>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', paddingBottom: '12px' }}>
           <Link href="/" className="oa-btn oa-btn-primary">

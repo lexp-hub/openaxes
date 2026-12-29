@@ -242,10 +242,11 @@ export function HomeCoreValuesSection() {
           className="oa-grid-3 oa-mobile-2col"
           style={{ gap: '10px' }}
         >
-          {visibleValues.map((cv) => (
+          {visibleValues.map((cv, idx) => (
             <div
               key={cv.id}
-              style={{
+              className="oa-stagger-item"
+              style={staggerStyle(idx % 6, {
                 background: 'var(--card-soft)',
                 padding: '12px 13px',
                 borderRadius: '10px',
@@ -253,7 +254,7 @@ export function HomeCoreValuesSection() {
                 alignItems: 'center',
                 gap: '11px',
                 minWidth: 0,
-              }}
+              })}
             >
               <CoreValueBadge id={cv.id} size={32} />
               <div style={{ minWidth: 0, flex: 1 }}>
@@ -341,8 +342,12 @@ export function HomeFaqSection() {
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', minWidth: 0 }}>
-          {faq.items.map((item) => (
-            <details key={item.q} className="oa-disclosure">
+          {faq.items.map((item, idx) => (
+            <details
+              key={item.q}
+              className="oa-disclosure oa-stagger-item"
+              style={staggerStyle(idx % 6)}
+            >
               <summary className="oa-disclosure-summary">
                 <span style={{ fontSize: '0.96rem', fontWeight: 600, color: 'var(--ink-strong)', lineHeight: 1.35 }}>
                   {item.q}

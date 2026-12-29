@@ -8,6 +8,7 @@ import {
   SubAxisBadge,
   classifyGovernmentCategory,
 } from '@/components/icons/SubAxisIcon';
+import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import { useThemeStore } from '@/engine/state/useTheme';
 import theoreticalAnchors from '@/data/anchors/theoretical_anchors.json';
 import systemsData from '@/data/countries/systems.json';
@@ -120,6 +121,7 @@ export function FullDossierPanel({
     <div style={{ display: 'flex', flexDirection: 'column', gap: '36px' }}>
       {/* 1. Circular Identity Emblems (only in 'all' view; Overview already displays them) */}
       {section === 'all' && (
+      <ScrollReveal>
       <section className="oa-card">
         <h2 className="oa-serif" style={{ margin: '0 0 1.2rem', fontSize: '23px', color: 'var(--ink-strong)' }}>
           {isIt ? `I Tuoi ${emblems.length} Emblemi` : `Your ${emblems.length} Identity Emblems`}
@@ -136,10 +138,12 @@ export function FullDossierPanel({
           ))}
         </div>
       </section>
+      </ScrollReveal>
       )}
 
       {/* 2. Interactive Conflicts & Personal Stances (Pro A / Neutral / Pro B) */}
       {showConflictsPolicy && (
+      <ScrollReveal>
       <section className="oa-card">
         <div
           style={{
@@ -291,10 +295,12 @@ export function FullDossierPanel({
           })}
         </div>
       </section>
+      </ScrollReveal>
       )}
 
       {/* 3. Modern & Historical States + 5 Leaders & Movements */}
       {showStatesLeaders && (
+      <ScrollReveal>
       <div className="oa-grid-2" style={{ gap: '1.25rem', alignItems: 'stretch' }}>
         <section className="oa-card" style={{ background: 'var(--card-bg)', border: '1px solid var(--card-border)', display: 'flex', flexDirection: 'column', gap: '14px' }}>
           <h3 className="oa-serif" style={{ margin: 0, fontSize: '23px', color: 'var(--ink-strong)' }}>
@@ -391,10 +397,12 @@ export function FullDossierPanel({
           ))}
         </section>
       </div>
+      </ScrollReveal>
       )}
 
       {/* 4. All Core Values (calm editorial cards, zero blinding rainbow blocks) */}
       {showEmblemsValues && (
+      <ScrollReveal>
       <section className="oa-card">
         <h2 className="oa-serif" style={{ margin: '0 0 1rem', fontSize: '22px', color: 'var(--ink-strong)' }}>
           {isIt ? `I Tuoi ${coreValues.length} Valori Fondamentali` : `Your ${coreValues.length} Core Values`}
@@ -441,10 +449,12 @@ export function FullDossierPanel({
           })}
         </div>
       </section>
+      </ScrollReveal>
       )}
 
       {/* 5. 8 Policy Issues Grid */}
       {showConflictsPolicy && (
+      <ScrollReveal>
       <section className="oa-card">
         <h2 className="oa-serif" style={{ margin: '0 0 1rem', fontSize: '22px', color: 'var(--ink-strong)' }}>
           {isIt ? '8 Temi di Policy' : '8 Policy Issues'}
@@ -481,6 +491,7 @@ export function FullDossierPanel({
           })}
         </div>
       </section>
+      </ScrollReveal>
       )}
 
       {/* 6. Ideal Form of Government */}
@@ -488,6 +499,7 @@ export function FullDossierPanel({
         const topGovCat = classifyGovernmentCategory(topGov.government);
         const topGovMeta = GOV_CATEGORY_MAP[topGovCat];
         return (
+        <ScrollReveal>
         <section className="oa-card">
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '12px', marginBottom: '1rem' }}>
             <h2 className="oa-serif" style={{ margin: 0, fontSize: '22px', color: 'var(--ink-strong)' }}>
@@ -558,11 +570,13 @@ export function FullDossierPanel({
             })}
           </div>
         </section>
+        </ScrollReveal>
         );
       })()}
 
       {/* 7. 12 Analytical Sub-Axes */}
       {showEmblemsValues && (
+      <ScrollReveal>
       <section className="oa-card">
         <h2 className="oa-serif" style={{ margin: '0 0 1rem', fontSize: '22px', color: 'var(--ink-strong)' }}>
           {isIt ? '12 Sottocategorie per Dominio' : '12 Domain Sub-Axes'}
@@ -602,11 +616,13 @@ export function FullDossierPanel({
           })}
         </div>
       </section>
+      </ScrollReveal>
       )}
 
       {/* 8. Ideal Cabinet + Opposites */}
       {showGovCabinet && (
       <>
+      <ScrollReveal>
       <section className="oa-card">
         <h2 className="oa-serif" style={{ margin: '0 0 1.1rem', fontSize: '22px', color: 'var(--ink-strong)' }}>
           {isIt ? 'I 5 Ministeri del Tuo Gabinetto' : 'Your 5-Seat Ideal Cabinet'}
@@ -635,7 +651,9 @@ export function FullDossierPanel({
           ))}
         </div>
       </section>
+      </ScrollReveal>
 
+      <ScrollReveal>
       <section className="oa-card">
         <h2 className="oa-serif" style={{ margin: '0 0 1rem', fontSize: '22px', color: 'var(--ink-strong)' }}>
           {isIt ? 'Posizioni più distanti' : 'Farthest Opposites'}
@@ -667,6 +685,7 @@ export function FullDossierPanel({
           )}
         </div>
       </section>
+      </ScrollReveal>
       </>
       )}
     </div>

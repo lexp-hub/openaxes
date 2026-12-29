@@ -17,6 +17,7 @@ import {
 import { IdentityEmblemBadge } from '@/components/canvas/IdentityEmblemBadge';
 import { CoreValueBadge } from '@/components/icons/CoreValueIcon';
 import { Shell } from '@/components/layout/Shell';
+import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import theoreticalAnchors from '@/data/anchors/theoretical_anchors.json';
 import governmentsData from '@/data/governments/forms_of_government.json';
 import coreValuesData from '@/data/values/core_values.json';
@@ -271,6 +272,7 @@ export default function ValuesTreePage() {
 
         {/* Auto-derived match from an existing OpenAxes profile */}
         {node && node.type === 'question' && autoOpenValuesMatch && (
+          <ScrollReveal>
           <div
             className="oa-card"
             style={{
@@ -322,6 +324,7 @@ export default function ValuesTreePage() {
               {isIt ? 'Vedi risultato →' : 'View derived result →'}
             </button>
           </div>
+          </ScrollReveal>
         )}
 
         {node && node.type === 'question' && (
@@ -408,6 +411,7 @@ export default function ValuesTreePage() {
           const emblems = computeIdentityEmblems(new Float64Array(node.positions));
 
           return (
+            <ScrollReveal>
             <section className="oa-card" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.25rem', alignItems: 'center' }}>
                 {anchor && (
@@ -545,6 +549,7 @@ export default function ValuesTreePage() {
                 </button>
               </div>
             </section>
+            </ScrollReveal>
           );
         })()}
       </div>

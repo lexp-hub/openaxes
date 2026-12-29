@@ -18,9 +18,10 @@ export function staggerStyle(index: number, extra?: CSSProperties): CSSPropertie
 }
 
 /**
- * One-shot IntersectionObserver hook for crisp, reliable entrance animations.
- * Once a section enters the viewport it stays visible forever — preventing
- * disappearing charts/bands on fast jumps, short screens, or print/PDF export.
+ * Bidirectional two-way IntersectionObserver hook for smooth entrance animations
+ * on both scroll-down and scroll-up. Resets ONLY when an element is completely
+ * outside the viewport (`bottom <= 0` or `top >= window.innerHeight`), so tall
+ * sections and partially visible cards never disappear mid-screen.
  */
 export function useInView<T extends HTMLElement = HTMLElement>(options?: {
   threshold?: number;
@@ -28,18 +29,18 @@ export function useInView<T extends HTMLElement = HTMLElement>(options?: {
 }): { ref: React.RefObject<T | null>; state: RevealState } {
   const ref = useRef<T | null>(null);
   const [state, setState] = useState<RevealState>('ready');
-  const revealedRef = useRef<boolean>(false);
-  const threshold = options?.threshold ?? 0.01;
-  const rootMargin = options?.rootMargin ?? '0px 0px -28px 0px';
+  const stateRef = useRef<RevealState>('ready');
+  const threshold = options?.threshold ?? 0;
+  const rootMargin = options?.rootMargin ?? '0px';
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || typeof window === 'undefined' || revealedRef.current) return;
+    if (!el || typeof window === 'undefined') return;
 
-    const reveal = () => {
-      if (!revealedRef.current) {
-        revealedRef.current = true;
-        setState('revealed-down');
+    const updateState = (next: RevealState) => {
+      if (stateRef.current !== next) {
+        stateRef.current = next;
+        setState(next);
       }
     };
 
@@ -47,25 +48,34 @@ export function useInView<T extends HTMLElement = HTMLElement>(options?: {
       typeof window.matchMedia === 'function' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced || typeof IntersectionObserver === 'undefined') {
-      reveal();
+      updateState('ready');
       return;
     }
 
     const rect = el.getBoundingClientRect();
-    if (rect.top <= window.innerHeight + 20) {
-      reveal();
-      return;
+    if (rect.bottom <= 0) {
+      updateState('pending-up');
+    } else if (rect.top >= window.innerHeight) {
+      updateState('pending-down');
+    } else {
+      updateState('ready');
     }
-
-    setState('pending-down');
 
     const obs = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight + 20) {
-            reveal();
-            obs.disconnect();
-            break;
+          if (entry.isIntersecting) {
+            if (stateRef.current === 'pending-up') {
+              updateState('revealed-up');
+            } else if (stateRef.current === 'pending-down') {
+              updateState('revealed-down');
+            }
+          } else {
+            if (entry.boundingClientRect.bottom <= 0) {
+              updateState('pending-up');
+            } else if (entry.boundingClientRect.top >= window.innerHeight) {
+              updateState('pending-down');
+            }
           }
         }
       },
@@ -73,25 +83,8 @@ export function useInView<T extends HTMLElement = HTMLElement>(options?: {
     );
     obs.observe(el);
 
-    let rafId: number | null = null;
-    const onScroll = () => {
-      if (revealedRef.current || rafId !== null) return;
-      rafId = window.requestAnimationFrame(() => {
-        rafId = null;
-        if (revealedRef.current) return;
-        const r = el.getBoundingClientRect();
-        if (r.top <= window.innerHeight + 20) {
-          reveal();
-          obs.disconnect();
-        }
-      });
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-
     return () => {
       obs.disconnect();
-      window.removeEventListener('scroll', onScroll);
-      if (rafId !== null) window.cancelAnimationFrame(rafId);
     };
   }, [threshold, rootMargin]);
 
@@ -106,7 +99,7 @@ interface ScrollRevealProps {
 }
 
 /**
- * Single-block one-shot scroll reveal wrapper (crisp opacity + subtle lift, zero blur).
+ * Bidirectional two-way scroll reveal wrapper (replays smoothly on scroll down and up).
  */
 export function ScrollReveal({ children, delayMs = 0, className, style }: ScrollRevealProps) {
   const { ref, state } = useInView<HTMLDivElement>();

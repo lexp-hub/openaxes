@@ -997,21 +997,26 @@ export default function ResultsPage() {
           paddingBottom: '48px',
         }}
       >
-        <UncertaintyBoundary
-          columns={2}
-          positions={positions}
-          doubt={doubt}
-          simulating={simulating}
-          onToggleSimulate={handleToggleSimulate}
-          onChangeAxis={handleChangeSimAxis}
-          onResetSimulation={handleResetSimulation}
-        />
+        <ScrollReveal>
+          <UncertaintyBoundary
+            columns={2}
+            positions={positions}
+            doubt={doubt}
+            simulating={simulating}
+            onToggleSimulate={handleToggleSimulate}
+            onChangeAxis={handleChangeSimAxis}
+            onResetSimulation={handleResetSimulation}
+          />
+        </ScrollReveal>
 
-        <div className="oa-open-split" style={{ alignItems: 'stretch' }}>
-          <CompassProjection positions={positions} doubt={doubt} topAnchors={effectiveRankedAnchors} />
-          <SpectraRoseChart positions={positions} doubt={doubt} />
-        </div>
+        <ScrollReveal>
+          <div className="oa-open-split" style={{ alignItems: 'stretch' }}>
+            <CompassProjection positions={positions} doubt={doubt} topAnchors={effectiveRankedAnchors} />
+            <SpectraRoseChart positions={positions} doubt={doubt} />
+          </div>
+        </ScrollReveal>
 
+        <ScrollReveal>
         <div className="oa-card" style={{ display: 'flex', flexDirection: 'column', gap: '22px' }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'baseline', gap: '12px' }}>
             <h2 className="oa-serif" style={{ margin: 0, fontSize: '22px', color: 'var(--ink-strong)' }}>
@@ -1085,6 +1090,7 @@ export default function ResultsPage() {
             </div>
           )}
         </div>
+        </ScrollReveal>
       </section>
 
       {/* ZONE 2: Reasoning Tree — Full-width Tree + 6-Axis Radar & Revisions */}
@@ -1098,6 +1104,7 @@ export default function ResultsPage() {
           scrollMarginTop: '132px',
         }}
       >
+        <ScrollReveal>
         <div>
           <div style={{ marginBottom: '16px' }}>
             <h2 className="oa-serif" style={{ margin: '0 0 4px', fontSize: 'clamp(22px, 2.6vw, 28px)' }}>
@@ -1117,7 +1124,9 @@ export default function ResultsPage() {
             doubt={doubt}
           />
         </div>
+        </ScrollReveal>
 
+        <ScrollReveal>
         <div className="oa-open-split" style={{ alignItems: 'stretch' }}>
           <SpiderTopology positions={positions} doubt={doubt} />
 
@@ -1203,6 +1212,7 @@ export default function ResultsPage() {
             </div>
           </div>
         </div>
+        </ScrollReveal>
       </section>
 
       {/* ZONE 3: Deep Profile — Clean Segmented Sub-Sections */}
@@ -1216,6 +1226,7 @@ export default function ResultsPage() {
           scrollMarginTop: '132px',
         }}
       >
+        <ScrollReveal>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
             <div>
@@ -1259,6 +1270,7 @@ export default function ResultsPage() {
             </div>
           </div>
         </div>
+        </ScrollReveal>
 
         <div key={profileTab} className="oa-card-enter">
           {profileTab === 'distinction' ? (
@@ -1283,6 +1295,7 @@ export default function ResultsPage() {
         </div>
 
         {/* Hidden-by-default Conflicts & Policy Disclosure */}
+        <ScrollReveal>
         <details className="oa-disclosure">
           <summary className="oa-disclosure-summary">
             <div style={{ display: 'flex', flexDirection: 'column', gap: '3px', minWidth: 0 }}>
@@ -1329,6 +1342,7 @@ export default function ResultsPage() {
             />
           </div>
         </details>
+        </ScrollReveal>
       </section>
 
       {/* ZONE 4: Posters & Compare — Export Studio, Reading List, Affinities, More Tests */}
@@ -1342,32 +1356,38 @@ export default function ResultsPage() {
           scrollMarginTop: '132px',
         }}
       >
-        <ShareResultCard
-          modeLabel={modeCfg.label}
-          positions={positions}
-          doubt={doubt}
-          rankedAnchors={effectiveRankedAnchors}
-          graftCount={recalibrationEvents.length}
-          responses={responses}
-          recalibrationEvents={recalibrationEvents}
-          conflictOverrides={conflictOverrides}
-          archiveResults={archiveResults}
-          exportOptions={exportOptions}
-          onToggleOption={toggleExportOption}
-          onDownloadCarouselZip={() => void handleExportCarouselZip()}
-          zipBusy={zipBusy}
-          defaultFormat="compact"
-          headlineOverride={headlineOverride}
-        />
-
-        <div className="oa-section-band" style={{ display: 'flex', flexDirection: 'column', gap: '24px', paddingBottom: 0 }}>
-          <ReadingListPanel rankedAnchors={effectiveRankedAnchors} limit={4} />
-          <ExploreAffinities
-            mode={modeCfg.label}
+        <ScrollReveal>
+          <ShareResultCard
+            modeLabel={modeCfg.label}
             positions={positions}
             doubt={doubt}
             rankedAnchors={effectiveRankedAnchors}
+            graftCount={recalibrationEvents.length}
+            responses={responses}
+            recalibrationEvents={recalibrationEvents}
+            conflictOverrides={conflictOverrides}
+            archiveResults={archiveResults}
+            exportOptions={exportOptions}
+            onToggleOption={toggleExportOption}
+            onDownloadCarouselZip={() => void handleExportCarouselZip()}
+            zipBusy={zipBusy}
+            defaultFormat="compact"
+            headlineOverride={headlineOverride}
           />
+        </ScrollReveal>
+
+        <div className="oa-section-band" style={{ display: 'flex', flexDirection: 'column', gap: '24px', paddingBottom: 0 }}>
+          <ScrollReveal>
+            <ReadingListPanel rankedAnchors={effectiveRankedAnchors} limit={4} />
+          </ScrollReveal>
+          <ScrollReveal>
+            <ExploreAffinities
+              mode={modeCfg.label}
+              positions={positions}
+              doubt={doubt}
+              rankedAnchors={effectiveRankedAnchors}
+            />
+          </ScrollReveal>
         </div>
       </section>
 
