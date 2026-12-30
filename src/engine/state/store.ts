@@ -146,7 +146,7 @@ export interface OpenAxesState {
   /** Reshuffles the active deck ONLY if no answers have been submitted yet. */
   reshuffleIfUnstarted: () => void;
   /** Records a choice, updates dual-state vectors, advances the DAG, and saves a checkpoint. */
-  submitChoice: (choiceId: string) => void;
+  submitChoice: (choiceId: string, subjectiveConfidence?: 1 | 2 | 3) => void;
   /** Sends the current card to the back of the deck to be revisited after all other cards. */
   deferCurrentNode: () => void;
   /** Reverts to the previous card and state before the last answer. */
@@ -296,7 +296,7 @@ export const useOpenAxesStore = create<OpenAxesState>((set, get) => ({
     });
   },
 
-  submitChoice: (choiceId) => {
+  submitChoice: (choiceId, subjectiveConfidence) => {
     const t0 = typeof performance !== 'undefined' ? performance.now() : Date.now();
     const state = get();
     if (state.status !== 'in_progress' || !state.currentNodeId) return;
@@ -356,6 +356,7 @@ export const useOpenAxesStore = create<OpenAxesState>((set, get) => ({
         choice_label: choice.label,
         timestamp: Date.now(),
         triggered_route: choice.next_node_id,
+        ...(subjectiveConfidence ? { subjective_confidence: subjectiveConfidence } : {}),
       },
     ];
 

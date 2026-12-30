@@ -3,7 +3,7 @@ import { ArrowLeft, HelpCircle, Info, RotateCcw, X, Zap } from 'lucide-react';
 import { AXIS_COLORS, AXIS_PLAIN_GUIDE, AxisIcon } from '@/components/icons/AxisIcon';
 import { GlossaryText, GlossaryTooltip } from '@/components/questionnaire/GlossaryText';
 import type { GlossaryEntry } from '@/data/glossary/terms';
-import type { QuestionNode } from '@/engine/dag/types';
+import type { QuestionNode, SubjectiveConfidence } from '@/engine/dag/types';
 import nodesItRaw from '@/i18n/nodes_it.json';
 import { AXIS_IT, UI_COPY } from '@/i18n/translations';
 import { useLocaleStore } from '@/i18n/useLocale';
@@ -11,7 +11,7 @@ import { useThemeStore } from '@/engine/state/useTheme';
 
 interface QuestionCardProps {
   node: QuestionNode;
-  onSubmit: (choiceId: string) => void;
+  onSubmit: (choiceId: string, subjectiveConfidence?: SubjectiveConfidence) => void;
   onDefer?: () => void;
   onUndo?: () => void;
   canDefer?: boolean;
@@ -39,6 +39,7 @@ export function QuestionCard({
   isDeferredReview = false,
 }: QuestionCardProps) {
   const [selectedChoiceId, setSelectedChoiceId] = useState<string | null>(null);
+  const [confidence, setConfidence] = useState<SubjectiveConfidence | undefined>(undefined);
   const [showContext, setShowContext] = useState(false);
   const [activeTerm, setActiveTerm] = useState<GlossaryEntry | null>(null);
   const [largeText, setLargeText] = useState(false);
@@ -55,6 +56,7 @@ export function QuestionCard({
   // Reset per-card transient states whenever the active node changes
   useEffect(() => {
     setSelectedChoiceId(null);
+    setConfidence(undefined);
     setActiveTerm(null);
     setIsDeferring(false);
     setShowUnderstand(false);
@@ -75,9 +77,9 @@ export function QuestionCard({
     (choiceId: string) => {
       if (timerRef.current) clearTimeout(timerRef.current);
       setSelectedChoiceId(choiceId);
-      onSubmit(choiceId);
+      onSubmit(choiceId, confidence);
     },
-    [onSubmit]
+    [onSubmit, confidence]
   );
 
   const handleOptionClick = useCallback(
@@ -87,11 +89,11 @@ export function QuestionCard({
       if (instantAdvance) {
         if (timerRef.current) clearTimeout(timerRef.current);
         timerRef.current = setTimeout(() => {
-          onSubmit(choiceId);
+          onSubmit(choiceId, confidence);
         }, 110);
       }
     },
-    [instantAdvance, isDeferring, onSubmit]
+    [instantAdvance, isDeferring, onSubmit, confidence]
   );
 
   const handleDefer = useCallback(() => {
@@ -379,6 +381,53 @@ export function QuestionCard({
               </div>
             );
           })}
+        </div>
+
+        {/* Optional self-reported subjective certainty (separate from response coherence) */}
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '8px',
+            paddingTop: '0.5rem',
+            fontSize: '0.78rem',
+            color: 'var(--quiet)',
+          }}
+        >
+          <span>{isIt ? 'Quanto sei sicuro? (opzionale)' : 'How sure are you? (optional)'}</span>
+          <div style={{ display: 'inline-flex', gap: '5px' }} role="group" aria-label={isIt ? 'Sicurezza soggettiva' : 'Subjective certainty'}>
+            {(
+              [
+                [1, isIt ? 'Poco' : 'Low'],
+                [2, isIt ? 'Media' : 'Medium'],
+                [3, isIt ? 'Alta' : 'High'],
+              ] as [SubjectiveConfidence, string][]
+            ).map(([level, lbl]) => {
+              const active = confidence === level;
+              return (
+                <button
+                  key={level}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setConfidence((prev) => (prev === level ? undefined : level))}
+                  style={{
+                    padding: '3px 9px',
+                    borderRadius: '999px',
+                    fontSize: '0.74rem',
+                    fontWeight: active ? 600 : 500,
+                    border: active ? '1px solid var(--accent-em)' : '1px solid var(--card-border)',
+                    background: active ? 'var(--brand-soft)' : 'var(--card-soft)',
+                    color: active ? 'var(--accent-em)' : 'var(--quiet)',
+                    cursor: 'pointer',
+                  }}
+                >
+                  {lbl}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {/* Deck Action Footer: Back / Defer to Back of Deck / Manual Confirm */}

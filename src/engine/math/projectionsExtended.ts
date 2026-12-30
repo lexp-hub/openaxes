@@ -1525,3 +1525,232 @@ export function matchOpenValuesLeaf(
   }
   return best;
 }
+
+export type EconomicDimensionId =
+  | 'market_coordination'
+  | 'productive_ownership'
+  | 'ownership_pluralism'
+  | 'entrepreneurial_access'
+  | 'competition'
+  | 'labour_autonomy';
+
+export interface EconomicDimensionResult {
+  id: EconomicDimensionId;
+  name_en: string;
+  name_it: string;
+  neg_pole_en: string;
+  neg_pole_it: string;
+  pos_pole_en: string;
+  pos_pole_it: string;
+  score: number;
+  pct: number;
+  signalCount: number;
+}
+
+type EconNudge = Partial<Record<EconomicDimensionId, number>>;
+
+const ECON_PREMISE_NUDGES: Record<string, Record<string, EconNudge>> = {
+  ECO_ROOT_002: {
+    A: { market_coordination: -48, productive_ownership: -30, ownership_pluralism: -35, entrepreneurial_access: -25, competition: -25, labour_autonomy: -18 },
+    B: { market_coordination: 8, ownership_pluralism: 18, entrepreneurial_access: 8, competition: 10 },
+    C: { market_coordination: 12, productive_ownership: 38, ownership_pluralism: 36, entrepreneurial_access: 22, competition: 18, labour_autonomy: 42 },
+    D: { market_coordination: 45, entrepreneurial_access: 24, competition: 22, labour_autonomy: 10 },
+  },
+  ECO_AX_008: {
+    A: { market_coordination: 30, entrepreneurial_access: 18, competition: 12 },
+    B: { market_coordination: 26, productive_ownership: 22, ownership_pluralism: 20, competition: 28 },
+    C: { productive_ownership: 18, labour_autonomy: 18 },
+  },
+  ECO_PROP_014: {
+    A: { market_coordination: 15, productive_ownership: -18, competition: -10, labour_autonomy: -14 },
+    B: { market_coordination: 28, ownership_pluralism: 24, entrepreneurial_access: 22, labour_autonomy: 24 },
+    C: { productive_ownership: 24, ownership_pluralism: 22, labour_autonomy: 22 },
+  },
+  ECO_PLAN_015: {
+    A: { market_coordination: -45, ownership_pluralism: -30, entrepreneurial_access: -22, competition: -24 },
+    B: { market_coordination: 16, productive_ownership: 28, ownership_pluralism: 30, entrepreneurial_access: 20, competition: 16, labour_autonomy: 24 },
+    C: { market_coordination: 36, entrepreneurial_access: 24, competition: 24 },
+  },
+  ECO_LAND_020: {
+    A: { productive_ownership: -18, competition: -10 },
+    B: { market_coordination: 18, productive_ownership: 26, ownership_pluralism: 18, entrepreneurial_access: 26, competition: 28 },
+    C: { productive_ownership: 24, ownership_pluralism: 22, labour_autonomy: 16 },
+  },
+  ECO_PAT_026: {
+    A: { competition: -22, entrepreneurial_access: -18 },
+    B: { competition: 20, entrepreneurial_access: 20, ownership_pluralism: 16 },
+    C: { market_coordination: 14, competition: 28, entrepreneurial_access: 26, ownership_pluralism: 22 },
+  },
+  ECO_CYB_033: {
+    A: { market_coordination: -42, ownership_pluralism: -24, entrepreneurial_access: -20 },
+    B: { market_coordination: 40, entrepreneurial_access: 22, competition: 22 },
+    C: { market_coordination: -8, ownership_pluralism: 18 },
+  },
+  YGG_ECO_046: {
+    A: { market_coordination: 18, entrepreneurial_access: 14, competition: 18 },
+    B: { productive_ownership: 26, ownership_pluralism: 26, labour_autonomy: 24 },
+    C: { productive_ownership: 18, ownership_pluralism: 20, labour_autonomy: 20 },
+  },
+  EX_T2_051: {
+    A: { labour_autonomy: -28, ownership_pluralism: -20, competition: -16 },
+    B: { labour_autonomy: 24, ownership_pluralism: 16 },
+    C: { labour_autonomy: 22, ownership_pluralism: 24, productive_ownership: 16 },
+    D: { market_coordination: 24, entrepreneurial_access: 18, labour_autonomy: 8 },
+  },
+  EX_T2_054: {
+    A: { productive_ownership: 42, ownership_pluralism: 30, entrepreneurial_access: 30, competition: 30, labour_autonomy: 24 },
+    B: { market_coordination: 20, competition: 28, entrepreneurial_access: 18 },
+    C: { productive_ownership: 18, ownership_pluralism: 20, labour_autonomy: 22 },
+    D: { market_coordination: 26, productive_ownership: -22, competition: -12 },
+  },
+  EX_T2_055: {
+    A: { ownership_pluralism: 18, labour_autonomy: 20 },
+    B: { ownership_pluralism: 12 },
+    C: { market_coordination: 22, entrepreneurial_access: 28, competition: 26 },
+    D: { entrepreneurial_access: -18, competition: -16 },
+  },
+  EX_T2_056: {
+    A: { productive_ownership: 34, competition: 22, entrepreneurial_access: 18 },
+    B: { productive_ownership: 18, entrepreneurial_access: 12 },
+    C: { productive_ownership: 22, ownership_pluralism: 16 },
+    D: { productive_ownership: -28, entrepreneurial_access: -14 },
+  },
+  EX_T2_057: {
+    A: { productive_ownership: 32, ownership_pluralism: 24, labour_autonomy: 26, competition: 16 },
+    B: { market_coordination: 16, productive_ownership: 22, competition: 22 },
+    C: { productive_ownership: 14, market_coordination: -26 },
+    D: { market_coordination: 26, productive_ownership: -24 },
+  },
+  EX_T2_058: {
+    A: { productive_ownership: 18, ownership_pluralism: 18 },
+    B: { market_coordination: 22, productive_ownership: 30, ownership_pluralism: 32, entrepreneurial_access: 34, competition: 26, labour_autonomy: 28 },
+    C: { market_coordination: -22, entrepreneurial_access: -8 },
+    D: { market_coordination: 28, competition: 16 },
+  },
+  EX_T2_059: {
+    A: { market_coordination: 24, productive_ownership: 28, ownership_pluralism: 26, entrepreneurial_access: 24, competition: 28, labour_autonomy: 30 },
+    B: { market_coordination: -36, labour_autonomy: 10 },
+    C: { market_coordination: 38, competition: 20 },
+  },
+};
+
+const ECON_DIM_META: Array<{
+  id: EconomicDimensionId;
+  name_en: string;
+  name_it: string;
+  neg_pole_en: string;
+  neg_pole_it: string;
+  pos_pole_en: string;
+  pos_pole_it: string;
+}> = [
+  {
+    id: 'market_coordination',
+    name_en: 'Market Coordination',
+    name_it: 'Coordinamento economico',
+    neg_pole_en: 'Planning',
+    neg_pole_it: 'Pianificazione',
+    pos_pole_en: 'Markets & prices',
+    pos_pole_it: 'Mercato e prezzi',
+  },
+  {
+    id: 'productive_ownership',
+    name_en: 'Productive Ownership',
+    name_it: 'Proprietà produttiva',
+    neg_pole_en: 'Concentrated',
+    neg_pole_it: 'Concentrata',
+    pos_pole_en: 'Diffused / Co-op',
+    pos_pole_it: 'Diffusa / Cooperativa',
+  },
+  {
+    id: 'ownership_pluralism',
+    name_en: 'Ownership Pluralism',
+    name_it: 'Pluralismo proprietario',
+    neg_pole_en: 'Single model',
+    neg_pole_it: 'Modello unico',
+    pos_pole_en: 'Plural forms',
+    pos_pole_it: 'Forme plurali',
+  },
+  {
+    id: 'entrepreneurial_access',
+    name_en: 'Entrepreneurial Access',
+    name_it: 'Accesso imprenditoriale',
+    neg_pole_en: 'High barriers',
+    neg_pole_it: 'Alte barriere',
+    pos_pole_en: 'Open entry',
+    pos_pole_it: 'Libero accesso',
+  },
+  {
+    id: 'competition',
+    name_en: 'Competition',
+    name_it: 'Concorrenza',
+    neg_pole_en: 'Monopoly power',
+    neg_pole_it: 'Potere monopolistico',
+    pos_pole_en: 'Effective rivalry',
+    pos_pole_it: 'Concorrenza effettiva',
+  },
+  {
+    id: 'labour_autonomy',
+    name_en: 'Labour Autonomy',
+    name_it: 'Autonomia del lavoro',
+    neg_pole_en: 'Subordinate wage',
+    neg_pole_it: 'Dipendenza lavorativa',
+    pos_pole_en: 'Productive autonomy',
+    pos_pole_it: 'Autonomia produttiva',
+  },
+];
+
+/**
+ * Separates the broad `Economy` axis into 6 distinct analytical dimensions
+ * combining baseline 6-axis projections with direct premise-level signals from
+ * economic DAG nodes so hybrid models (liberal mutualism, distributism,
+ * market socialism, ordoliberalism) are never collapsed into a single line.
+ */
+export function computeEconomicProfile(
+  positions: Float64Array,
+  _doubt: Float64Array,
+  responses: readonly ResponseRecord[]
+): EconomicDimensionResult[] {
+  const sov = positions[AXIS_INDEX_MAP['Sovereignty']] ?? 0;
+  const eco = positions[AXIS_INDEX_MAP['Economy']] ?? 0;
+  const jus = positions[AXIS_INDEX_MAP['Justice']] ?? 0;
+  const prg = positions[AXIS_INDEX_MAP['Progress']] ?? 0;
+
+  const scores: Record<EconomicDimensionId, number> = {
+    market_coordination: eco * 0.85 + sov * 0.15,
+    productive_ownership: sov * 0.45 - eco * 0.25 + jus * 0.15,
+    ownership_pluralism: sov * 0.4 + jus * 0.15,
+    entrepreneurial_access: sov * 0.35 + eco * 0.25 + prg * 0.15,
+    competition: sov * 0.3 + eco * 0.2 + jus * 0.1,
+    labour_autonomy: sov * 0.55 - eco * 0.15 + jus * 0.2,
+  };
+
+  const counts: Record<EconomicDimensionId, number> = {
+    market_coordination: 0,
+    productive_ownership: 0,
+    ownership_pluralism: 0,
+    entrepreneurial_access: 0,
+    competition: 0,
+    labour_autonomy: 0,
+  };
+
+  for (const r of responses) {
+    const nodeNudges = ECON_PREMISE_NUDGES[r.node_id];
+    if (!nodeNudges) continue;
+    const nudge = nodeNudges[r.choice_id];
+    if (!nudge) continue;
+    for (const [dimId, delta] of Object.entries(nudge) as [EconomicDimensionId, number][]) {
+      scores[dimId] = (scores[dimId] ?? 0) + delta * 0.55;
+      counts[dimId] = (counts[dimId] ?? 0) + 1;
+    }
+  }
+
+  return ECON_DIM_META.map((meta) => {
+    const score = clamp(scores[meta.id], -100, 100);
+    return {
+      ...meta,
+      score,
+      pct: Math.round(((score + 100) / 200) * 100),
+      signalCount: counts[meta.id],
+    };
+  });
+}

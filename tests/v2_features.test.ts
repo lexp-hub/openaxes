@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import theoreticalAnchors from '../src/data/anchors/theoretical_anchors.json';
-import type { TheoreticalAnchor } from '../src/engine/dag/types';
+import recalibrationsData from '../src/data/rules/recalibrations.json';
+import type { RecalibrationRule, ResponseRecord, TheoreticalAnchor } from '../src/engine/dag/types';
+import { evaluateRecalibrations } from '../src/engine/dag/traversal';
+import { computeSubjectiveCertainty } from '../src/engine/math/doubt';
 import {
   computePodiumResolution,
   rankTheoreticalAnchors,
@@ -9,6 +12,7 @@ import {
   SPECTRUM_FAMILIES,
   classifyAnchorFamily,
   computeDistinctionProfile,
+  computeEconomicProfile,
   computeReadingList,
   computeSpectrumBreakdown,
 } from '../src/engine/math/projectionsExtended';
@@ -198,5 +202,74 @@ describe('Bayesian prevalence prior & close-match podium resolution', () => {
     expect(clearPodium.isCloseCall).toBe(false);
     expect(clearPodium.contenders).toHaveLength(1);
     expect(clearPodium.dualLabel).toBeNull();
+  });
+
+  it('distinguishes hybrid market-mutualist economy from centralized planning across 6 economic dimensions', () => {
+    const pos = new Float64Array([60, 10, 40, 20, 40, 40]);
+    const doubt = new Float64Array([20, 20, 20, 20, 20, 20]);
+
+    const mutualistResponses: ResponseRecord[] = [
+      { node_id: 'ECO_ROOT_002', tier: 1, category: 'Economy', choice_id: 'C', choice_label: 'Worker & community cooperatives', timestamp: 1 },
+      { node_id: 'EX_T2_054', tier: 2, category: 'Economy', choice_id: 'A', choice_label: 'Widespread small ownership', timestamp: 2 },
+      { node_id: 'EX_T2_058', tier: 2, category: 'Economy', choice_id: 'B', choice_label: 'Free mutual credit banks', timestamp: 3 },
+      { node_id: 'ECO_PAT_026', tier: 2, category: 'Economy', choice_id: 'C', choice_label: 'Prize funds instead of monopolies', timestamp: 4 },
+    ];
+    const plannerResponses: ResponseRecord[] = [
+      { node_id: 'ECO_ROOT_002', tier: 1, category: 'Economy', choice_id: 'A', choice_label: 'Public planning boards', timestamp: 1 },
+      { node_id: 'ECO_PLAN_015', tier: 2, category: 'Economy', choice_id: 'A', choice_label: 'Binding state quotas', timestamp: 2 },
+      { node_id: 'ECO_CYB_033', tier: 3, category: 'Economy', choice_id: 'A', choice_label: 'Compute physical inputs directly', timestamp: 3 },
+    ];
+
+    const mut = computeEconomicProfile(pos, doubt, mutualistResponses);
+    const plan = computeEconomicProfile(pos, doubt, plannerResponses);
+    expect(mut).toHaveLength(6);
+    expect(plan).toHaveLength(6);
+
+    const byId = (arr: typeof mut, id: string) => arr.find((d) => d.id === id)!;
+    expect(byId(mut, 'market_coordination').score).toBeGreaterThan(byId(plan, 'market_coordination').score);
+    expect(byId(mut, 'productive_ownership').score).toBeGreaterThan(byId(plan, 'productive_ownership').score);
+    expect(byId(mut, 'ownership_pluralism').score).toBeGreaterThan(byId(plan, 'ownership_pluralism').score);
+    expect(byId(mut, 'competition').score).toBeGreaterThan(byId(plan, 'competition').score);
+  });
+
+  it('aggregates optional self-reported subjective certainty separately from model doubt', () => {
+    const empty = computeSubjectiveCertainty([]);
+    expect(empty.overallPct).toBeNull();
+    expect(empty.ratedCount).toBe(0);
+
+    const rated = computeSubjectiveCertainty([
+      { node_id: 'N1', tier: 1, category: 'Economy', choice_id: 'A', choice_label: 'A', timestamp: 1, subjective_confidence: 3 },
+      { node_id: 'N2', tier: 1, category: 'Economy', choice_id: 'B', choice_label: 'B', timestamp: 2, subjective_confidence: 1 },
+      { node_id: 'N3', tier: 1, category: 'Sovereignty', choice_id: 'C', choice_label: 'C', timestamp: 3, subjective_confidence: 2 },
+    ]);
+    expect(rated.ratedCount).toBe(3);
+    expect(rated.overallPct).toBe(67);
+    expect(rated.perAxis.Economy).toBe(65);
+    expect(rated.perAxis.Sovereignty).toBe(70);
+  });
+
+  it('assigns a valid tension_type to all 15 recalibration rules and propagates it to events', () => {
+    const rules = recalibrationsData as RecalibrationRule[];
+    const valid = new Set([
+      'institutional_tradeoff',
+      'normative_tension',
+      'potential_inconsistency',
+      'logical_contradiction',
+    ]);
+    expect(rules).toHaveLength(15);
+    for (const r of rules) {
+      expect(valid.has(r.tension_type ?? '')).toBe(true);
+    }
+
+    const events = evaluateRecalibrations(
+      'irminsul',
+      rules,
+      [
+        { node_id: 'ECO_PLAN_015', tier: 2, category: 'Economy', choice_id: 'A', choice_label: 'Enforce binding state quotas', timestamp: 1 },
+      ],
+      new Set()
+    );
+    expect(events).toHaveLength(1);
+    expect(events[0]!.tension_type).toBe('institutional_tradeoff');
   });
 });

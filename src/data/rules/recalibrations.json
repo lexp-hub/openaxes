@@ -1,6 +1,7 @@
 [
   {
     "rule_id": "GRAFT_PROP_SOV_01",
+    "tension_type": "institutional_tradeoff",
     "description": "Grafts Sovereignty toward Centralized Authority when market property claims rely on state police and emergency injunctions.",
     "antecedent_conditions": {
       "node_id": "ECO_PROP_014",
@@ -23,6 +24,7 @@
   },
   {
     "rule_id": "GRAFT_PLAN_SOV_02",
+    "tension_type": "institutional_tradeoff",
     "description": "Grafts Sovereignty toward Centralized Authority when egalitarian distribution relies on binding national quotas.",
     "antecedent_conditions": {
       "node_id": "ECO_PLAN_015",
@@ -40,6 +42,7 @@
   },
   {
     "rule_id": "GRAFT_GEO_ECL_03",
+    "tension_type": "normative_tension",
     "description": "Revises Ecology toward Human Utility when climate solutions rely on unilateral geoengineering megaprojects.",
     "antecedent_conditions": {
       "node_id": "PRG_GEO_022",
@@ -62,6 +65,7 @@
   },
   {
     "rule_id": "GRAFT_REST_JUS_04",
+    "tension_type": "logical_contradiction",
     "description": "Revises Justice toward Retributive Deterrence when restorative rhetoric still endorses indefinite preventive detention.",
     "antecedent_conditions": {
       "node_id": "JUS_PREV_038",
@@ -79,6 +83,7 @@
   },
   {
     "rule_id": "GRAFT_CUL_SOV_05",
+    "tension_type": "normative_tension",
     "description": "Adjusts Sovereignty toward Centralized Authority when cultural preservation requires state-enforced assimilation.",
     "antecedent_conditions": {
       "node_id": "CUL_ASSIM_028",
@@ -96,6 +101,7 @@
   },
   {
     "rule_id": "GRAFT_CORP_SOV_06",
+    "tension_type": "institutional_tradeoff",
     "description": "Revises Sovereignty toward Centralized Authority when vertical syndicates replace independent strikes with binding state labor courts.",
     "antecedent_conditions": {
       "node_id": "EX_T3_081",
@@ -113,6 +119,7 @@
   },
   {
     "rule_id": "GRAFT_PARTY_CUL_07",
+    "tension_type": "normative_tension",
     "description": "Shifts Culture toward Inherited Tradition and Sovereignty downward when replacing multi-party pluralism with organic corporate chambers.",
     "antecedent_conditions": {
       "node_id": "EX_T3_083",
@@ -135,6 +142,7 @@
   },
   {
     "rule_id": "GRAFT_MUT_ECON_08",
+    "tension_type": "institutional_tradeoff",
     "description": "Refines Economy toward mixed reciprocity when occupancy-and-use land rules rely on neighborhood arbitration councils.",
     "antecedent_conditions": {
       "node_id": "EX_T3_090",
@@ -152,6 +160,7 @@
   },
   {
     "rule_id": "GRAFT_GEO_TAX_09",
+    "tension_type": "institutional_tradeoff",
     "description": "Adjusts Justice toward Restorative Repair when Georgist land rent funds an unconditional citizen dividend.",
     "antecedent_conditions": {
       "node_id": "EX_T3_091",
@@ -169,6 +178,7 @@
   },
   {
     "rule_id": "GRAFT_GESELL_SOV_10",
+    "tension_type": "potential_inconsistency",
     "description": "Increases doubt on Economy when demurrage currency is mandated outside voluntary local communities.",
     "antecedent_conditions": {
       "node_id": "EX_T3_092",
@@ -186,6 +196,7 @@
   },
   {
     "rule_id": "GRAFT_ECOCOM_PROG_11",
+    "tension_type": "institutional_tradeoff",
     "description": "Revises Progress toward Precautionary Restraint when luxury bans override consumer choice for ecological budgets.",
     "antecedent_conditions": {
       "node_id": "EX_T3_096",
@@ -208,6 +219,7 @@
   },
   {
     "rule_id": "GRAFT_ECOMOD_SOV_12",
+    "tension_type": "institutional_tradeoff",
     "description": "Adjusts Sovereignty slightly downward when high-density nuclear ecomodernism relies on centralized infrastructure.",
     "antecedent_conditions": {
       "node_id": "EX_T2_078",
@@ -225,6 +237,7 @@
   },
   {
     "rule_id": "GRAFT_EXC_JUS_13",
+    "tension_type": "normative_tension",
     "description": "Strongly revises Justice toward Retributive Deterrence when emergency executive exception bypasses judicial oversight.",
     "antecedent_conditions": {
       "node_id": "EX_T2_072",
@@ -247,6 +260,7 @@
   },
   {
     "rule_id": "GRAFT_EXIT_SOV_14",
+    "tension_type": "institutional_tradeoff",
     "description": "Reinforces Distributed Autonomy when unconditional right of exit anchors political legitimacy.",
     "antecedent_conditions": {
       "node_id": "EX_T3_137",
@@ -264,6 +278,7 @@
   },
   {
     "rule_id": "GRAFT_EGO_CUL_15",
+    "tension_type": "normative_tension",
     "description": "Shifts Culture toward Emancipatory Pluralism when voluntary unions of egoists replace abstract moral duties.",
     "antecedent_conditions": {
       "node_id": "EX_T2_061",

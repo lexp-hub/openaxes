@@ -9,7 +9,12 @@
  *
  * Coherence (%) shown in the UI is simply `100 - mean(D_i)`.
  */
-import { RecalibrationTargetUpdate, VectorImpact } from '../dag/types';
+import {
+  AxisName,
+  RecalibrationTargetUpdate,
+  ResponseRecord,
+  VectorImpact,
+} from '../dag/types';
 import { AXIS_COUNT, AXIS_INDEX_MAP, clamp, cloneVector } from './vector';
 
 export const DEFAULT_DECAY_RATE = 0.24;
@@ -82,4 +87,51 @@ export function computeAggregateMeanDoubt(doubt: Float64Array): number {
     sum += doubt[i] ?? 0;
   }
   return sum / doubt.length;
+}
+
+export interface SubjectiveCertaintySummary {
+  overallPct: number | null;
+  ratedCount: number;
+  perAxis: Partial<Record<AxisName, number>>;
+}
+
+const CONFIDENCE_PCT_MAP: Record<1 | 2 | 3, number> = {
+  1: 30,
+  2: 70,
+  3: 100,
+};
+
+/**
+ * Aggregates self-reported subjective certainty separately from model-estimated
+ * response coherence doubt so the two signals are never conflated.
+ */
+export function computeSubjectiveCertainty(
+  responses: readonly ResponseRecord[]
+): SubjectiveCertaintySummary {
+  let total = 0;
+  let ratedCount = 0;
+  const axisSum = new Map<AxisName, number>();
+  const axisCount = new Map<AxisName, number>();
+
+  for (const r of responses) {
+    if (!r.subjective_confidence) continue;
+    const pct = CONFIDENCE_PCT_MAP[r.subjective_confidence];
+    if (pct === undefined) continue;
+    total += pct;
+    ratedCount += 1;
+    axisSum.set(r.category, (axisSum.get(r.category) ?? 0) + pct);
+    axisCount.set(r.category, (axisCount.get(r.category) ?? 0) + 1);
+  }
+
+  const perAxis: Partial<Record<AxisName, number>> = {};
+  for (const [axis, sum] of axisSum.entries()) {
+    const cnt = axisCount.get(axis) ?? 1;
+    perAxis[axis] = Math.round(sum / cnt);
+  }
+
+  return {
+    overallPct: ratedCount > 0 ? Math.round(total / ratedCount) : null,
+    ratedCount,
+    perAxis,
+  };
 }

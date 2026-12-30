@@ -43,8 +43,8 @@ import systemsData from '@/data/countries/systems.json';
 import governmentsData from '@/data/governments/forms_of_government.json';
 import decisionTreeData from '@/data/values/decision_tree.json';
 import { MODE_CONFIGS } from '@/engine/dag/traversal';
-import { CORE_AXES_ORDER, type RecalibrationEvent, type ResponseRecord, type TestMode, type TheoreticalAnchor } from '@/engine/dag/types';
-import { computeAggregateMeanDoubt } from '@/engine/math/doubt';
+import { CORE_AXES_ORDER, type RecalibrationEvent, type ResponseRecord, type TensionType, type TestMode, type TheoreticalAnchor } from '@/engine/dag/types';
+import { computeAggregateMeanDoubt, computeSubjectiveCertainty } from '@/engine/math/doubt';
 import {
   computePodiumResolution,
   computeVectorMatchPct,
@@ -95,6 +95,7 @@ const DEMO_RESPONSES: ResponseRecord[] = [
 const DEMO_GRAFTS: RecalibrationEvent[] = [
   {
     rule_id: 'GRAFT_PLAN_SOV_02',
+    tension_type: 'institutional_tradeoff',
     description: 'Adjusts Sovereignty toward Centralized Authority when egalitarian distribution relies on binding national quotas.',
     triggered_by_node: 'ECO_PLAN_015',
     triggered_by_choice: 'Enforce binding state quotas',
@@ -103,6 +104,13 @@ const DEMO_GRAFTS: RecalibrationEvent[] = [
     ],
   },
 ];
+
+const TENSION_TYPE_LABELS: Record<TensionType, { en: string; it: string }> = {
+  institutional_tradeoff: { en: 'Institutional trade-off', it: 'Compromesso istituzionale' },
+  normative_tension: { en: 'Normative tension', it: 'Tensione normativa' },
+  potential_inconsistency: { en: 'Potential inconsistency', it: 'Possibile incoerenza' },
+  logical_contradiction: { en: 'Logical contradiction', it: 'Contraddizione logica' },
+};
 
 export default function ResultsPage() {
   const router = useRouter();
@@ -317,6 +325,7 @@ export default function ResultsPage() {
     podiumMode === 'dual' && podium.dualLabel ? podium.dualLabel : undefined;
   const meanDoubt = computeAggregateMeanDoubt(doubt);
   const coherence = Math.max(0, 100 - meanDoubt);
+  const subjectiveCertainty = computeSubjectiveCertainty(responses);
   const compass = projectToCompass(positions);
   const modeCfg = MODE_CONFIGS[mode];
   const topAnchor = effectiveRankedAnchors[0];
@@ -878,7 +887,9 @@ export default function ResultsPage() {
                   : 'Close podium match — choose your closest tradition or show both'}
               </span>
               <span className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--quiet)' }}>
-                {locale === 'it' ? `Δ ${podium.gapPct.toFixed(1)}% tra #1 e #2` : `Δ ${podium.gapPct.toFixed(1)}% between #1 & #2`}
+                {locale === 'it'
+                  ? `Margine Δ ${podium.classificationMargin.toFixed(1)} pt tra #1 e #2`
+                  : `Margin Δ ${podium.classificationMargin.toFixed(1)} pt between #1 & #2`}
               </span>
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '7px' }}>
@@ -926,7 +937,9 @@ export default function ResultsPage() {
                         color: 'var(--quiet)',
                       }}
                     >
-                      {prevTag} · ~{c.likelihoodPct}% prob.
+                      {prevTag} · {locale === 'it'
+                        ? `Sim. ${Math.round(c.rawSimilarityPct)}% · ${c.relativeSharePct}% quota podio`
+                        : `Sim. ${Math.round(c.rawSimilarityPct)}% · ${c.relativeSharePct}% podium share`}
                     </span>
                   </button>
                 );
@@ -1157,8 +1170,27 @@ export default function ResultsPage() {
                         borderLeft: '3px solid var(--accent-crimson)',
                       }}
                     >
-                      <div style={{ fontSize: '0.86rem', fontWeight: 600, color: 'var(--accent-crimson)' }}>
-                        {t.triggeredBy} “{ev.triggered_by_choice}”
+                      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px', marginBottom: '2px' }}>
+                        <span style={{ fontSize: '0.86rem', fontWeight: 600, color: 'var(--accent-crimson)' }}>
+                          {t.triggeredBy} “{ev.triggered_by_choice}”
+                        </span>
+                        {ev.tension_type && (
+                          <span
+                            className="oa-mono"
+                            style={{
+                              fontSize: '0.68rem',
+                              fontWeight: 600,
+                              padding: '2px 8px',
+                              borderRadius: '999px',
+                              background: 'var(--card-soft)',
+                              color: 'var(--quiet)',
+                            }}
+                          >
+                            {locale === 'it'
+                              ? TENSION_TYPE_LABELS[ev.tension_type].it
+                              : TENSION_TYPE_LABELS[ev.tension_type].en}
+                          </span>
+                        )}
                       </div>
                       <p style={{ margin: '0.25rem 0', fontSize: '0.88rem', lineHeight: 1.5 }}>
                         {locale === 'it' ? RECAL_IT[ev.rule_id] ?? ev.description : ev.description}
@@ -1181,12 +1213,37 @@ export default function ResultsPage() {
             <div style={{ borderTop: '1px solid var(--hair)', paddingTop: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '8px' }}>
                 <span style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--ink-strong)' }}>
-                  {locale === 'it' ? 'Certezza sui 6 assi' : '6-Axis Certainty Breakdown'}
+                  {locale === 'it'
+                    ? 'Coerenza stimata delle risposte (6 assi)'
+                    : 'Model-estimated response coherence (6 axes)'}
                 </span>
                 <span className="oa-mono" style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--accent-em)' }}>
                   {Math.round(coherence)}% {locale === 'it' ? 'media' : 'avg'}
                 </span>
               </div>
+              {subjectiveCertainty.ratedCount > 0 && subjectiveCertainty.overallPct !== null && (
+                <div
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    gap: '8px',
+                    padding: '8px 11px',
+                    borderRadius: '10px',
+                    background: 'var(--card-soft)',
+                    fontSize: '0.8rem',
+                  }}
+                >
+                  <span style={{ color: 'var(--quiet)' }}>
+                    {locale === 'it'
+                      ? `Certezza soggettiva dichiarata (${subjectiveCertainty.ratedCount} risposte)`
+                      : `Self-reported subjective certainty (${subjectiveCertainty.ratedCount} rated)`}
+                  </span>
+                  <span className="oa-mono" style={{ fontWeight: 700, color: 'var(--ink-strong)' }}>
+                    {subjectiveCertainty.overallPct}%
+                  </span>
+                </div>
+              )}
               {CORE_AXES_ORDER.map((axisName, idx) => {
                 const certainty = Math.max(0, Math.min(100, Math.round(100 - (doubt[idx] ?? 0))));
                 const pos = Math.round(positions[idx] ?? 0);

@@ -236,12 +236,18 @@ export interface PodiumContender {
   rank: number;
   match: AnchorMatch;
   prevalence: AnchorPrevalence;
+  /** Raw similarity % before prevalence lift (0..100). */
+  rawSimilarityPct: number;
+  /** Normalized relative share across podium contenders (sums to 100%; not a calibrated population probability). */
+  relativeSharePct: number;
+  /** Alias kept for backwards compatibility; equals `relativeSharePct`. */
   likelihoodPct: number;
 }
 
 export interface PodiumResolution {
   isCloseCall: boolean;
   gapPct: number;
+  classificationMargin: number;
   contenders: PodiumContender[];
   dualLabel: string | null;
 }
@@ -258,7 +264,7 @@ export function computePodiumResolution(
 ): PodiumResolution {
   const first = rankedAnchors[0];
   if (!first) {
-    return { isCloseCall: false, gapPct: 0, contenders: [], dualLabel: null };
+    return { isCloseCall: false, gapPct: 0, classificationMargin: 0, contenders: [], dualLabel: null };
   }
 
   const closeMatches = rankedAnchors
@@ -289,19 +295,24 @@ export function computePodiumResolution(
     remainder--;
   }
 
-  const contenders: PodiumContender[] = closeMatches.map((match, idx) => ({
-    rank: idx + 1,
-    match,
-    prevalence: match.anchor.prevalence ?? 'niche',
-    likelihoodPct: rounded[idx] ?? 0,
-  }));
+  const contenders: PodiumContender[] = closeMatches.map((match, idx) => {
+    const share = rounded[idx] ?? 0;
+    return {
+      rank: idx + 1,
+      match,
+      prevalence: match.anchor.prevalence ?? 'niche',
+      rawSimilarityPct: match.rawSimilarityPct ?? match.confidenceScore,
+      relativeSharePct: share,
+      likelihoodPct: share,
+    };
+  });
 
   const dualLabel =
     isCloseCall && closeMatches[1]
       ? `${first.anchor.label} × ${closeMatches[1].anchor.label}`
       : null;
 
-  return { isCloseCall, gapPct, contenders, dualLabel };
+  return { isCloseCall, gapPct, classificationMargin: gapPct, contenders, dualLabel };
 }
 
 export function computeVectorMatchPct(

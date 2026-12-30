@@ -40,6 +40,7 @@ import {
   computeDimensionalLeaders,
   computeDimensionalMovements,
   computeDimensionalStates,
+  computeEconomicProfile,
   computeFarthestOpposites,
   computeIdentityEmblems,
   computePolicyIssues,
@@ -114,6 +115,7 @@ export function FullDossierPanel({
   const emblems = computeIdentityEmblems(positions);
   const cabinet = buildIdealCabinet(positions, doubt, ANCHORS);
   const opposites = computeFarthestOpposites(positions, doubt, ANCHORS, SYSTEMS);
+  const econProfile = computeEconomicProfile(positions, doubt, responses);
 
   const visibleConflicts = conflicts.filter((c) => c.def.category === conflictTab);
 
@@ -573,6 +575,79 @@ export function FullDossierPanel({
         </ScrollReveal>
         );
       })()}
+
+      {/* 6b. 6-Dimension Economic Architecture (separates coordination from ownership) */}
+      {showEmblemsValues && (
+      <ScrollReveal>
+      <section className="oa-card">
+        <div style={{ marginBottom: '1rem' }}>
+          <h2 className="oa-serif" style={{ margin: '0 0 4px', fontSize: '22px', color: 'var(--ink-strong)' }}>
+            {isIt ? 'Architettura economica (6 dimensioni)' : 'Economic Architecture (6 Dimensions)'}
+          </h2>
+          <p className="oa-muted" style={{ margin: 0, fontSize: '0.86rem', lineHeight: 1.45 }}>
+            {isIt
+              ? 'Separa il coordinamento di mercato dalla distribuzione e dal pluralismo della proprietà produttiva.'
+              : 'Separates market coordination from the distribution and pluralism of productive ownership.'}
+          </p>
+        </div>
+        <div className="oa-grid-2" style={{ gap: '12px' }}>
+          {econProfile.map((dim) => {
+            const isPos = dim.score >= 0;
+            const barColor = isPos ? '#2D6F5B' : '#B35243';
+            return (
+              <div
+                key={dim.id}
+                style={{
+                  padding: '0.9rem 1rem',
+                  borderRadius: '10px',
+                  background: 'var(--card-soft)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '6px',
+                }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '8px' }}>
+                  <strong style={{ fontSize: '0.88rem', color: 'var(--ink-strong)' }}>
+                    {isIt ? dim.name_it : dim.name_en}
+                  </strong>
+                  <span className="oa-mono" style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--ink-strong)' }}>
+                    {dim.score >= 0 ? `+${Math.round(dim.score)}` : Math.round(dim.score)}
+                    {dim.signalCount > 0 ? (isIt ? ` · ${dim.signalCount} seg.` : ` · ${dim.signalCount} sig.`) : ''}
+                  </span>
+                </div>
+                <div style={{ height: '6px', borderRadius: '999px', background: 'rgba(125, 139, 130, 0.22)', position: 'relative', overflow: 'hidden' }}>
+                  <div
+                    style={{
+                      position: 'absolute',
+                      top: 0,
+                      bottom: 0,
+                      left: isPos ? '50%' : `${dim.pct}%`,
+                      width: `${Math.abs(dim.pct - 50)}%`,
+                      background: barColor,
+                    }}
+                  />
+                  <div
+                    style={{
+                      position: 'absolute',
+                      left: '50%',
+                      top: 0,
+                      bottom: 0,
+                      width: '1px',
+                      background: isDark ? 'rgba(241,245,242,0.35)' : 'rgba(17,24,39,0.35)',
+                    }}
+                  />
+                </div>
+                <div className="oa-mono" style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.68rem', color: 'var(--quiet)' }}>
+                  <span>{isIt ? dim.neg_pole_it : dim.neg_pole_en}</span>
+                  <span>{isIt ? dim.pos_pole_it : dim.pos_pole_en}</span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+      </ScrollReveal>
+      )}
 
       {/* 7. 12 Analytical Sub-Axes */}
       {showEmblemsValues && (

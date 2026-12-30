@@ -40,11 +40,13 @@ $$\lambda_{\text{eff}} = \text{clamp}(\lambda_{\text{decay}} \cdot m,\; 0,\; 0.9
 
 $$D_i \leftarrow \text{clamp}\!\left(D_i \cdot (1 - \lambda_{\text{eff}} \cdot \text{strength}) + \psi_{\text{contradiction}} \cdot |\text{sign}(\Delta v_i) - \text{sign}(\bar{P}_i)|,\; 0,\; 100\right)$$
 
-The contradiction term applies only when $\bar{P}_i \neq 0$ and $\Delta v_i \neq 0$. Overall **Coherence (%)** displayed in the UI is $100 - \bar{D}$, where $\bar{D} = \frac{1}{6}\sum_{i=0}^{5} D_i$.
+The contradiction term applies only when $\bar{P}_i \neq 0$ and $\Delta v_i \neq 0$. Overall **Model-Estimated Response Coherence (%)** displayed in the UI is $100 - \bar{D}$, where $\bar{D} = \frac{1}{6}\sum_{i=0}^{5} D_i$.
 
-### Retroactive Revision Grafts
+Separately, optional self-reported user certainty (`subjective_confidence` $\in \{1, 2, 3\} \mapsto \{30\%, 70\%, 100\%\}$) is aggregated independently via `computeSubjectiveCertainty(responses)`.
 
-When a rule in `src/data/rules/recalibrations.json` triggers, each target update shifts position and uncertainty:
+### Retroactive Revision Grafts &amp; Tension Taxonomy
+
+When a rule in `src/data/rules/recalibrations.json` triggers, each target update shifts position and uncertainty and carries an explicit `tension_type` (`institutional_tradeoff`, `normative_tension`, `potential_inconsistency`, or `logical_contradiction`):
 
 $$P_i \leftarrow \text{clamp}(P_i + \text{recalibration\_factor} \cdot 100,\; -100,\; 100)$$
 
@@ -89,7 +91,7 @@ To break statistical near-ties cleanly while letting genuinely closer niche matc
 
 $$\text{confidenceScore} = \text{clamp}\!\left(\text{rawSim} + \frac{\text{lift} \cdot \text{rawSim}}{100},\; 0,\; 100\right)$$
 
-When top contenders finish close together, `computePodiumResolution` surfaces contenders with posterior likelihood shares and offers a combined `#1 × #2` label.
+When top contenders finish close together, `computePodiumResolution` reports each contender's `rawSimilarityPct`, the score `classificationMargin` (`gapPct` between #1 and #2), and a normalized `relativeSharePct` across podium contenders summing to `100%` (aliased as `likelihoodPct` for backwards compatibility). These shares are **relative similarity weights, not calibrated statistical population probabilities**.
 
 ---
 
@@ -97,6 +99,7 @@ When top contenders finish close together, `computePodiumResolution` surfaces co
 
 All secondary views derive purely from $(P, D)$ (plus optional user overrides / response nudges):
 
+- `computeEconomicProfile(positions, doubt, responses)` — Separates the broad `Economy` axis into 6 distinct analytical dimensions (*Market Coordination*, *Productive Ownership*, *Ownership Pluralism*, *Entrepreneurial Access*, *Competition*, *Labour Autonomy*) using baseline vector projections plus direct premise-level nudges from economic DAG nodes.
 - `matchOpenValuesLeaf(positions, doubt, nodes)` — Matches $P$ against all 36 leaf vectors in `decision_tree.json` via `computeVectorMatchPct`.
 - `rankFormsOfGovernment` — Ranks all 48 institutional forms of government.
 - `computeCoreValues` — Projects onto 30 weighted core value tensions.

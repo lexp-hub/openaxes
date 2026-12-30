@@ -235,6 +235,7 @@ export function evaluateRecalibrations(
       triggered.push({
         rule_id: rule.rule_id,
         description: rule.description,
+        tension_type: rule.tension_type,
         triggered_by_node: node_id,
         triggered_by_choice: match.choice_label,
         applied_updates: rule.target_updates,

@@ -67,8 +67,9 @@ See [`docs/MATHEMATICAL_MODELS.md`](docs/MATHEMATICAL_MODELS.md) for full deriva
 - **6D Dual-State Buffers**: `[Sovereignty, Economy, Culture, Progress, Ecology, Justice]` stored in `Float64Array(6)`.
 - **Tier Depth Weights**: Tier 1 (Root Axioms) `1.0x`, Tier 2 (Thematic Branches) `1.15x`, Tier 3 (Deep Edge Cases) `1.30x`.
 - **Directional Exposure Normalization**: Divides each axis's accumulated weighted delta by `max(55, maxReachableDirectionalDelta)` and multiplies by `104`, clamped to `[-100, +100]`, before applying retroactive revision grafts.
-- **Doubt Decay &amp; Surges**: Initializes every axis to `100%` doubt; decays with `λ = 0.24` scaled by impact strength and `doubt_modifier`, and adds `ψ = 12.0 * |sign(Δv) - sign(P̄)|` when opposing established direction.
-- **Prevalence-Aware Matching &amp; Podium Resolver**: Applies a gentle lift (`+2.0%` mainstream, `+0.8%` established, `0%` niche) on similarity `%` and exposes a close-call selector when top traditions finish close together.
+- **Doubt Decay, Response Coherence &amp; Subjective Certainty**: Initializes every axis to `100%` model-estimated uncertainty; decays with `λ = 0.24` scaled by impact strength and `doubt_modifier`, and adds `ψ = 12.0 * |sign(Δv) - sign(P̄)|` when opposing established direction. This measures **model-estimated response coherence**, NOT raw user certainty. Separately, `QuestionCard` offers an optional 3-level subjective certainty toggle (`1/2/3`), aggregated by `computeSubjectiveCertainty(responses)`.
+- **6-Dimension Economic Architecture**: `computeEconomicProfile(positions, doubt, responses)` separates the broad `Economy` axis into **Market Coordination**, **Productive Ownership**, **Ownership Pluralism**, **Entrepreneurial Access**, **Competition**, and **Labour Autonomy** so hybrid models (liberal mutualism, distributism, market socialism, ordoliberalism) are never compressed into a single line.
+- **Similarity Score, Classification Margin &amp; Relative Podium Share**: Applies a gentle prevalence lift (`+2.0%` mainstream, `+0.8%` established, `0%` niche) on raw similarity `%` and surfaces a close-call selector reporting `rawSimilarityPct`, `classificationMargin` (`Δ` score gap between #1 and #2), and `relativeSharePct` (normalized podium weight summing to `100%`, **not** a calibrated statistical population probability).
 - **OpenValues Auto-Mapping**: `matchOpenValuesLeaf(positions, doubt, nodes)` finds the closest `decision_tree.json` leaf via `computeVectorMatchPct`.
 
 ---
@@ -76,13 +77,12 @@ See [`docs/MATHEMATICAL_MODELS.md`](docs/MATHEMATICAL_MODELS.md) for full deriva
 ## 5. DAG Traversal &amp; Revision Grafts (`src/engine/dag/traversal.ts`)
 
 1. **Index Construction**: `buildDagIndex` maps nodes by `node_id` and populates a base queue filtered to `node.tier <= modeConfig.maxDepth`.
-2. **Conditional Routing**: After each premise choice, `findMatchingRoute` checks inclusive trigger ranges and pushes matched unvisited nodes onto the front of `branchQueue`.
+2. **Branch Prioritization + Balanced Reserve Coverage**: After each premise choice, `findMatchingRoute` checks inclusive trigger ranges and pushes matched unvisited follow-ups onto the front of `branchQueue`. When `branchQueue` is empty, the engine falls back to `baseQueue` picking the least-explored category so profiles stay balanced (hybrid *branch prioritization*, rather than strictly exclusive branching).
 3. **Defer &amp; Undo**: Users can defer tricky questions to the back of the queue or undo the previous choice with full state restoration.
 4. **Cycle Prevention**: `visitedNodeIds` guarantees every node is visited at most once.
-5. **Revision Grafts** (`15` rules in `src/data/rules/recalibrations.json`):
-   - **Bodhi**: Disabled (30 foundational probes).
-   - **Irminsul**: Evaluated on session completion (72 probes).
-   - **Yggdrasil**: Evaluated continuously after every choice (135 probes).
+5. **Revision Grafts &amp; Tension Taxonomy** (`15` rules in `src/data/rules/recalibrations.json`):
+   - Every rule carries an explicit `tension_type`: `institutional_tradeoff`, `normative_tension`, `potential_inconsistency`, or `logical_contradiction` (avoiding treating every theoretical trade-off as a logical error).
+   - **Bodhi** (`30`), **Irminsul** (`72`), and **Yggdrasil** (`135`) all evaluate recalibration rules transparently when antecedent choices match.
 
 ---
 

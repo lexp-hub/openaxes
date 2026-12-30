@@ -54,9 +54,18 @@ export interface RecalibrationTargetUpdate {
   uncertainty_penalty: number;
 }
 
+export type TensionType =
+  | 'institutional_tradeoff'
+  | 'normative_tension'
+  | 'potential_inconsistency'
+  | 'logical_contradiction';
+
+export type SubjectiveConfidence = 1 | 2 | 3;
+
 export interface RecalibrationRule {
   rule_id: string;
   description: string;
+  tension_type?: TensionType;
   antecedent_conditions: RecalibrationAntecedent;
   target_updates: RecalibrationTargetUpdate[];
 }
@@ -83,11 +92,13 @@ export interface ResponseRecord {
   choice_label: string;
   timestamp: number;
   triggered_route?: string;
+  subjective_confidence?: SubjectiveConfidence;
 }
 
 export interface RecalibrationEvent {
   rule_id: string;
   description: string;
+  tension_type?: TensionType;
   triggered_by_node: string;
   triggered_by_choice: string;
   applied_updates: RecalibrationTargetUpdate[];
