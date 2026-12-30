@@ -33,9 +33,9 @@ There is no backend, no account requirement, no cookies, and zero remote telemet
 
 | Mode | Questions | Duration | Branching &amp; Revisions | Benchmark (Top-3 / Top-1) |
 | :--- | :---: | :---: | :--- | :---: |
-| **Bodhi** *(Quick)* | `30` | ~5 min | Tier 1 foundational baseline (5 per axis) | `80%` / `60%` |
+| **Bodhi** *(Quick)* | `30` | ~5 min | Tier 1 foundational baseline (5 per axis) | `80%` / `50%` |
 | **Irminsul** *(Standard · Recommended)* | `72` | ~12 min | Tier 1–2 conditional routing + all 15 revision grafts | `100%` / `80%` |
-| **Yggdrasil** *(Deep)* | `135` | ~25 min | Exhaustive Tier 1–3 DAG + continuous revision grafts | `100%` / `70%` |
+| **Yggdrasil** *(Deep)* | `135` | ~25 min | Exhaustive Tier 1–3 DAG + continuous revision grafts | `100%` / `80%` |
 
 At the end of the evaluation on `/evaluate`, an **optional 6-dilemma Conflicts step** lets you record stances on curated modern and historical conflicts (`mod_trade`, `mod_ai_open`, `mod_energy`, `hist_french_rev`, `hist_spain_1936`, `hist_industrial`). You can skip directly to Results anytime.
 

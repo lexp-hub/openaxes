@@ -70,6 +70,15 @@ describe('Vector Math & Dual-State Scoring (6 Axes)', () => {
       1.0
     );
     expect(afterContradiction[AXIS_INDEX_MAP['Sovereignty']]!).toBeGreaterThan(afterFirst);
+
+    // Small secondary nudges (|delta| < 6) must NOT trigger a false contradiction surge
+    const afterMinorNudge = updateDoubtVector(
+      doubt,
+      pos,
+      [{ axis: 'Sovereignty', delta: -4 }],
+      1.0
+    );
+    expect(afterMinorNudge[AXIS_INDEX_MAP['Sovereignty']]!).toBeLessThan(afterFirst);
   });
 
   it('normalizes projection weights so sum(|w_i|) = 1 and projects cleanly', () => {

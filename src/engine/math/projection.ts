@@ -188,8 +188,8 @@ export function computeSimilarityPct(
  * still takes #1 cleanly.
  */
 const PREVALENCE_PRIOR_LIFT: Record<AnchorPrevalence, number> = {
-  mainstream: 2.0,
-  established: 0.8,
+  mainstream: 1.4,
+  established: 0.6,
   niche: 0.0,
 };
 

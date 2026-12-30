@@ -605,9 +605,9 @@ export function HomeSpectrumSection() {
 }
 
 const BENCHMARK_ROWS = [
-  { mode: 'Bodhi', nodes: 30, rawTop3: 60, normTop3: 80, familyTop1: 70, exactTop1: 60 },
+  { mode: 'Bodhi', nodes: 30, rawTop3: 60, normTop3: 80, familyTop1: 70, exactTop1: 50 },
   { mode: 'Irminsul', nodes: 72, rawTop3: 50, normTop3: 100, familyTop1: 90, exactTop1: 80 },
-  { mode: 'Yggdrasil', nodes: 135, rawTop3: 40, normTop3: 100, familyTop1: 90, exactTop1: 70 },
+  { mode: 'Yggdrasil', nodes: 135, rawTop3: 40, normTop3: 100, familyTop1: 90, exactTop1: 80 },
 ];
 
 export function HomeAccuracySection() {

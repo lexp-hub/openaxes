@@ -164,8 +164,11 @@ export function computeNormalizedPositionVector(
   let base: Float64Array = new Float64Array(AXIS_COUNT);
   for (let i = 0; i < AXIS_COUNT; i++) {
     const s = sum[i] ?? 0;
-    const cap = s >= 0 ? (posCap[i] ?? 0) : (negCap[i] ?? 0);
-    const denom = Math.max(55, cap);
+    const pCap = posCap[i] ?? 0;
+    const nCap = negCap[i] ?? 0;
+    const dirCap = s >= 0 ? pCap : nCap;
+    const symCap = 0.5 * (pCap + nCap);
+    const denom = Math.max(55, dirCap, 0.9 * symCap);
     base[i] = clamp((s / denom) * 104, -100, 100);
   }
 

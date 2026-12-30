@@ -52,10 +52,16 @@ export function updateDoubtVector(
     const historicalSign = Math.sign(pBar);
     const strength = clamp(Math.abs(impact.delta) / 25, 0.25, 1.0);
 
-    const contradictionDelta =
-      historicalSign !== 0 && effectiveDirection !== 0
-        ? contradictionPenalty * Math.abs(effectiveDirection - historicalSign)
-        : 0;
+    const isMeaningfulOpposition =
+      Math.abs(pBar) >= 10 &&
+      Math.abs(impact.delta) >= 6 &&
+      historicalSign !== 0 &&
+      effectiveDirection !== 0 &&
+      effectiveDirection !== historicalSign;
+
+    const contradictionDelta = isMeaningfulOpposition
+      ? contradictionPenalty * strength * Math.abs(effectiveDirection - historicalSign)
+      : 0;
 
     const decayed = currentDoubt * (1 - effectiveDecay * strength);
     next[idx] = clamp(decayed + contradictionDelta, 0, 100);

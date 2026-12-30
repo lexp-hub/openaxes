@@ -26,7 +26,9 @@ $$P_i \leftarrow \text{clamp}\!\left(P_i + \Delta v_i \cdot w_{\text{depth}},\; 
 
 To prevent additive clipping as session length grows (`30`, `72`, `135` questions), OpenAxes tracks each axis's accumulated weighted sum $s_i$ alongside the maximum reachable weighted delta in the positive ($\text{posCap}_i$) and negative ($\text{negCap}_i$) directions across all answered nodes:
 
-$$\text{cap}_i = \begin{cases} \text{posCap}_i & s_i \ge 0 \\ \text{negCap}_i & s_i < 0 \end{cases}, \qquad P_i^{\text{norm}} = \text{clamp}\!\left(\frac{s_i}{\max(55,\; \text{cap}_i)} \cdot 104,\; -100,\; 100\right)$$
+$$\text{dirCap}_i = \begin{cases} \text{posCap}_i & s_i \ge 0 \\ \text{negCap}_i & s_i < 0 \end{cases}, \qquad \text{symCap}_i = \frac{\text{posCap}_i + \text{negCap}_i}{2}$$
+
+$$P_i^{\text{norm}} = \text{clamp}\!\left(\frac{s_i}{\max(55,\; \text{dirCap}_i,\; 0.9 \cdot \text{symCap}_i)} \cdot 104,\; -100,\; 100\right)$$
 
 Retroactive revision grafts are applied on top of $P^{\text{norm}}$.
 
@@ -38,9 +40,9 @@ With base decay rate $\lambda_{\text{decay}} = 0.24$, node `doubt_modifier` $m \
 
 $$\lambda_{\text{eff}} = \text{clamp}(\lambda_{\text{decay}} \cdot m,\; 0,\; 0.95), \qquad \text{strength} = \text{clamp}\!\left(\frac{|\Delta v_i|}{25},\; 0.25,\; 1.0\right)$$
 
-$$D_i \leftarrow \text{clamp}\!\left(D_i \cdot (1 - \lambda_{\text{eff}} \cdot \text{strength}) + \psi_{\text{contradiction}} \cdot |\text{sign}(\Delta v_i) - \text{sign}(\bar{P}_i)|,\; 0,\; 100\right)$$
+$$D_i \leftarrow \text{clamp}\!\left(D_i \cdot (1 - \lambda_{\text{eff}} \cdot \text{strength}) + \mathbb{I}_{|\bar{P}_i|\ge 10 \land |\Delta v_i|\ge 6} \cdot \psi_{\text{contradiction}} \cdot \text{strength} \cdot |\text{sign}(\Delta v_i) - \text{sign}(\bar{P}_i)|,\; 0,\; 100\right)$$
 
-The contradiction term applies only when $\bar{P}_i \neq 0$ and $\Delta v_i \neq 0$. Overall **Model-Estimated Response Coherence (%)** displayed in the UI is $100 - \bar{D}$, where $\bar{D} = \frac{1}{6}\sum_{i=0}^{5} D_i$.
+The contradiction term applies only on meaningful opposition ($|\bar{P}_i| \ge 10$ and $|\Delta v_i| \ge 6$), preventing tiny secondary nudges from artificially suppressing coherence. Overall **Model-Estimated Response Coherence (%)** displayed in the UI is $100 - \bar{D}$, where $\bar{D} = \frac{1}{6}\sum_{i=0}^{5} D_i$.
 
 Separately, optional self-reported user certainty (`subjective_confidence` $\in \{1, 2, 3\} \mapsto \{30\%, 70\%, 100\%\}$) is aggregated independently via `computeSubjectiveCertainty(responses)`.
 
@@ -85,8 +87,8 @@ To break statistical near-ties cleanly while letting genuinely closer niche matc
 
 | Prevalence | Prior Lift (at 100% rawSim) | Posterior Weight |
 | :--- | :---: | :---: |
-| `mainstream` | `+2.0%` | `1.35` |
-| `established` | `+0.8%` | `1.00` |
+| `mainstream` | `+1.4%` | `1.35` |
+| `established` | `+0.6%` | `1.00` |
 | `niche` | `+0.0%` | `0.72` |
 
 $$\text{confidenceScore} = \text{clamp}\!\left(\text{rawSim} + \frac{\text{lift} \cdot \text{rawSim}}{100},\; 0,\; 100\right)$$
@@ -116,6 +118,6 @@ Verified via `tests/ideology_accuracy_benchmark.test.ts` across 10 reference ide
 
 | Mode | Questions | Baseline Top-3 | Calibrated Top-3 | Exact #1 |
 | :--- | :---: | :---: | :---: | :---: |
-| **Bodhi** | `30` | `60%` | `80%` | `60%` |
+| **Bodhi** | `30` | `60%` | `80%` | `50%` |
 | **Irminsul** | `72` | `50%` | `100%` | `80%` |
-| **Yggdrasil** | `135` | `40%` | `100%` | `70%` |
+| **Yggdrasil** | `135` | `40%` | `100%` | `80%` |
