@@ -1,33 +1,118 @@
 # Mathematical Models
 
+All core scoring lives in `src/engine/math/` using native `Float64Array(6)` buffers over:
+
+$$[0:\text{Sovereignty},\; 1:\text{Economy},\; 2:\text{Culture},\; 3:\text{Progress},\; 4:\text{Ecology},\; 5:\text{Justice}]$$
+
+---
+
 ## 1. Dual-State Axis Tracking
 
-For each of the 10 core axes $i \in \{1, \dots, 10\}$, OpenAxes maintains:
-- Position $P_i \in [-100, +100]$, initialized to $0$.
-- Epistemic Doubt $D_i \in [0, 100]$, initialized to $100$.
+For each axis $i \in \{0, \dots, 5\}$:
+- Position $P_i \in [-100, +100]$, initialized to `0`.
+- Epistemic Doubt $D_i \in [0, 100]$, initialized to `100`.
 
-### Position Update
-Given response magnitude $r \in [-1, +1]$, node impact $\Delta v_i$, and tier depth weight $w_{\text{depth}} \in \{1.0, 1.15, 1.30\}$:
+### Tier Depth Weights (`vector.ts`)
 
-$$P_i \leftarrow \text{clamp}(P_i + r \cdot \Delta v_i \cdot w_{\text{depth}}, -100, 100)$$
+$$w_{\text{depth}}(\text{tier}) = \begin{cases} 1.00 & \text{Tier 1 (Root Axioms)} \\ 1.15 & \text{Tier 2 (Thematic Branches)} \\ 1.30 & \text{Tier 3 (Deep Edge Cases)} \end{cases}$$
 
-### Epistemic Doubt Decay & Surge
-With decay rate $\lambda_{\text{decay}} = 0.22$ scaled by the node's `doubt_modifier`, and contradiction penalty $\psi_{\text{contradiction}} = 12.0$:
+### Incremental Position Update
 
-$$D_i \leftarrow \text{clamp}\left(D_i \cdot (1 - \lambda_{\text{eff}} \cdot |r|) + \psi_{\text{contradiction}} \cdot |\text{sign}(r \cdot \Delta v_i) - \text{sign}(\bar{P}_i)|,\; 0,\; 100\right)$$
+Given a premise choice's vector impacts $\Delta v_i$:
 
-The contradiction term is evaluated only when $\bar{P}_i \neq 0$ and $r \neq 0$.
+$$P_i \leftarrow \text{clamp}\!\left(P_i + \Delta v_i \cdot w_{\text{depth}},\; -100,\; 100\right)$$
 
-## 2. Tree-to-Compass Linear Projection
+### Directional Exposure Normalization (`computeNormalizedPositionVector`)
 
-For 2D orthogonal visualization from $V \in \mathbb{R}^{10}$:
+To prevent additive clipping as session length grows (`30`, `72`, `135` questions), OpenAxes tracks each axis's accumulated weighted sum $s_i$ alongside the maximum reachable weighted delta in the positive ($\text{posCap}_i$) and negative ($\text{negCap}_i$) directions across all answered nodes:
 
-$$X_{\text{proj}} = \sum_{i=1}^{10} w_{x,i} V_i, \qquad Y_{\text{proj}} = \sum_{i=1}^{10} w_{y,i} V_i$$
+$$\text{cap}_i = \begin{cases} \text{posCap}_i & s_i \ge 0 \\ \text{negCap}_i & s_i < 0 \end{cases}, \qquad P_i^{\text{norm}} = \text{clamp}\!\left(\frac{s_i}{\max(55,\; \text{cap}_i)} \cdot 104,\; -100,\; 100\right)$$
 
-subject to $\sum_{i=1}^{10} |w_{x,i}| = 1$ and $\sum_{i=1}^{10} |w_{y,i}| = 1$.
+Retroactive revision grafts are applied on top of $P^{\text{norm}}$.
 
-## 3. Doubt-Penalized Anchor Proximity
+---
 
-$$\text{Distance}(V, \text{Anchor}_k) = \sqrt{\sum_{i \in S_k} \hat{w}_i (V_i - \text{Anchor}_{k,i})^2} \cdot \left(1 + \frac{\bar{D}}{100}\right)$$
+## 2. Epistemic Doubt Decay &amp; Surges (`doubt.ts`)
 
-where $S_k$ is the set of axes specified by $\text{Anchor}_k$, $\sum_{i \in S_k} \hat{w}_i = 1$, and $\bar{D}$ is the mean doubt across all 10 axes.
+With base decay rate $\lambda_{\text{decay}} = 0.24$, node `doubt_modifier` $m \in [0.2, 2.0]$, and contradiction penalty $\psi_{\text{contradiction}} = 12.0$:
+
+$$\lambda_{\text{eff}} = \text{clamp}(\lambda_{\text{decay}} \cdot m,\; 0,\; 0.95), \qquad \text{strength} = \text{clamp}\!\left(\frac{|\Delta v_i|}{25},\; 0.25,\; 1.0\right)$$
+
+$$D_i \leftarrow \text{clamp}\!\left(D_i \cdot (1 - \lambda_{\text{eff}} \cdot \text{strength}) + \psi_{\text{contradiction}} \cdot |\text{sign}(\Delta v_i) - \text{sign}(\bar{P}_i)|,\; 0,\; 100\right)$$
+
+The contradiction term applies only when $\bar{P}_i \neq 0$ and $\Delta v_i \neq 0$. Overall **Coherence (%)** displayed in the UI is $100 - \bar{D}$, where $\bar{D} = \frac{1}{6}\sum_{i=0}^{5} D_i$.
+
+### Retroactive Revision Grafts
+
+When a rule in `src/data/rules/recalibrations.json` triggers, each target update shifts position and uncertainty:
+
+$$P_i \leftarrow \text{clamp}(P_i + \text{recalibration\_factor} \cdot 100,\; -100,\; 100)$$
+
+$$D_i \leftarrow \text{clamp}(D_i + \text{uncertainty\_penalty},\; 0,\; 100)$$
+
+---
+
+## 3. 2D Orthogonal Compass Projection (`projection.ts`)
+
+`projectToCompass` maps $P \in \mathbb{R}^6$ onto a 2D plane using L1-normalized weights ($\sum |w_{x,i}| = \sum |w_{y,i}| = 1$):
+
+- **X-axis (Material &amp; Ecological Allocation)**: Economy `0.75`, Progress `0.10`, Ecology `-0.15` (all others `0`).
+  - `X < 0`: Collective / Commons · `X > 0`: Market / Individual
+- **Y-axis (Sovereignty &amp; Social Autonomy)**: Sovereignty `0.60`, Culture `0.20`, Justice `0.20` (all others `0`).
+  - `Y < 0`: Centralized / Authority · `Y > 0`: Distributed / Autonomy
+
+$$X_{\text{proj}} = \text{clamp}\!\left(\sum_{i=0}^{5} w_{x,i} P_i,\; -100,\; 100\right), \qquad Y_{\text{proj}} = \text{clamp}\!\left(\sum_{i=0}^{5} w_{y,i} P_i,\; -100,\; 100\right)$$
+
+---
+
+## 4. Anchor Distance, Similarity &amp; Prevalence Prior (`projection.ts`)
+
+### Doubt-Penalized Weighted Euclidean Distance
+
+$$\text{Distance}(P, \text{Anchor}_k) = \sqrt{\sum_{i \in S_k} \hat{w}_i (P_i - \text{Anchor}_{k,i})^2} \cdot \left(1 + \frac{\bar{D}}{100}\right)$$
+
+### Linear-Normalized Similarity Percentage
+
+With weighted root-mean-square gap $\text{rms} = \sqrt{\sum_{i \in S_k} \hat{w}_i (P_i - \text{Anchor}_{k,i})^2}$ and weighted doubt $D_w$:
+
+$$\text{rawSim} = \text{clamp}\!\left(100 \cdot \left(1 - \frac{\text{rms}}{200}\right),\; 0,\; 100\right), \qquad \text{sim} = \text{clamp}\!\left(\text{rawSim} \cdot \left(1 - 0.15 \cdot \frac{D_w}{100}\right),\; 0,\; 100\right)$$
+
+### Prevalence Prior Lift &amp; Podium Resolution
+
+To break statistical near-ties cleanly while letting genuinely closer niche matches win:
+
+| Prevalence | Prior Lift (at 100% rawSim) | Posterior Weight |
+| :--- | :---: | :---: |
+| `mainstream` | `+2.0%` | `1.35` |
+| `established` | `+0.8%` | `1.00` |
+| `niche` | `+0.0%` | `0.72` |
+
+$$\text{confidenceScore} = \text{clamp}\!\left(\text{rawSim} + \frac{\text{lift} \cdot \text{rawSim}}{100},\; 0,\; 100\right)$$
+
+When top contenders finish close together, `computePodiumResolution` surfaces contenders with posterior likelihood shares and offers a combined `#1 × #2` label.
+
+---
+
+## 5. Downstream Projections (`projectionsExtended.ts`)
+
+All secondary views derive purely from $(P, D)$ (plus optional user overrides / response nudges):
+
+- `matchOpenValuesLeaf(positions, doubt, nodes)` — Matches $P$ against all 36 leaf vectors in `decision_tree.json` via `computeVectorMatchPct`.
+- `rankFormsOfGovernment` — Ranks all 48 institutional forms of government.
+- `computeCoreValues` — Projects onto 30 weighted core value tensions.
+- `computeSubAxes` — Computes 12 domain sub-axes across Governance, Economy, Society, and Future &amp; Planet.
+- `computePolicyIssues` — Projects 8 concrete policy stances.
+- `computeConflictStances` — Projects 18 conflicts (modern, historical, personal) merged with user `conflictOverrides`.
+- `computeIdentityEmblems`, `buildIdealCabinet`, `computeFarthestOpposites`, `computeReadingList`.
+
+---
+
+## 6. Automated Accuracy Benchmark
+
+Verified via `tests/ideology_accuracy_benchmark.test.ts` across 10 reference ideologies (*Social Democracy*, *Classical Liberalism*, *Einaudi Liberal-Conservatism*, *Ordoliberalism*, *Chesterton Distributism*, *National Syndicalism*, *Mutualism*, *Libertarian Socialism*, *Eco-Communism*, *Anarcho-Capitalism*):
+
+| Mode | Questions | Baseline Top-3 | Calibrated Top-3 | Exact #1 |
+| :--- | :---: | :---: | :---: | :---: |
+| **Bodhi** | `30` | `60%` | `80%` | `60%` |
+| **Irminsul** | `72` | `50%` | `100%` | `80%` |
+| **Yggdrasil** | `135` | `40%` | `100%` | `70%` |
