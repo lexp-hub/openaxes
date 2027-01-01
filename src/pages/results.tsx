@@ -640,7 +640,7 @@ export default function ResultsPage() {
                           {locale === 'it' ? 'Stato più affine' : 'Closest State'}
                         </span>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '6px' }}>
-                          <strong style={{ fontSize: '0.92rem', color: 'var(--ink-strong)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                          <strong style={{ fontSize: '0.92rem', color: 'var(--ink-strong)', lineHeight: 1.25, overflowWrap: 'break-word' }}>
                             {locale === 'it' ? topCountry.system.name_it : topCountry.system.name_en}
                           </strong>
                           <span className="oa-mono" style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--ink-strong)', flexShrink: 0 }}>
@@ -667,7 +667,7 @@ export default function ResultsPage() {
                           {locale === 'it' ? 'Governo ideale' : 'Ideal Government'}
                         </span>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '6px' }}>
-                          <strong style={{ fontSize: '0.9rem', color: 'var(--ink-strong)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                          <strong style={{ fontSize: '0.9rem', color: 'var(--ink-strong)', lineHeight: 1.25, overflowWrap: 'break-word' }}>
                             {locale === 'it' ? topGov.government.name_it : topGov.government.name_en}
                           </strong>
                           <span className="oa-mono" style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--ink-strong)', flexShrink: 0 }}>
@@ -682,7 +682,7 @@ export default function ResultsPage() {
             </div>
 
             {/* Clean Action Row */}
-            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
+            <div className="oa-results-actions">
               <button
                 type="button"
                 className="oa-btn oa-btn-primary"
@@ -999,6 +999,7 @@ export default function ResultsPage() {
           gap: '36px',
           scrollMarginTop: '132px',
           paddingBottom: '48px',
+          minWidth: 0,
         }}
       >
         <ScrollReveal>
@@ -1106,6 +1107,7 @@ export default function ResultsPage() {
           flexDirection: 'column',
           gap: '32px',
           scrollMarginTop: '132px',
+          minWidth: 0,
         }}
       >
         <ScrollReveal>
@@ -1263,6 +1265,7 @@ export default function ResultsPage() {
           flexDirection: 'column',
           gap: '24px',
           scrollMarginTop: '132px',
+          minWidth: 0,
         }}
       >
         <ScrollReveal>
@@ -1378,6 +1381,7 @@ export default function ResultsPage() {
           flexDirection: 'column',
           gap: '36px',
           scrollMarginTop: '132px',
+          minWidth: 0,
         }}
       >
         <ScrollReveal>

@@ -125,14 +125,10 @@ export function QuestionCard({
     <>
       <article
         key={node.node_id}
-        className={`oa-card oa-card-enter${isDeferring ? ' oa-card-deferring' : ''}`}
+        className={`oa-card oa-quiz-card oa-card-enter${isDeferring ? ' oa-card-deferring' : ''}`}
         style={{
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '1.15rem',
           background: 'var(--card-bg)',
           border: isDeferredReview ? '1.5px solid var(--accent-em)' : '1px solid var(--card-border)',
-          padding: 'clamp(22px, 3vw, 32px)',
         }}
       >
         {/* 1. Clean Category Indicator right above the question */}
@@ -152,22 +148,12 @@ export function QuestionCard({
         </div>
 
         {/* 2. Question Prompt */}
-        <h2
-          style={{
-            margin: 0,
-            fontSize: 'clamp(21px, 2.7vw, 27px)',
-            fontWeight: 600,
-            letterSpacing: '-0.02em',
-            lineHeight: 1.32,
-            overflowWrap: 'break-word',
-            color: 'var(--ink-strong)',
-          }}
-        >
+        <h2 className="oa-quiz-prompt">
           <GlossaryText text={promptText} locale={locale} onSelectTerm={setActiveTerm} />
         </h2>
 
         {/* 3. Understand trigger directly beneath the question */}
-        <div style={{ marginTop: '-6px' }}>
+        <div style={{ marginTop: '-4px' }}>
           <button
             type="button"
             className="oa-ghost-btn"
@@ -247,11 +233,11 @@ export function QuestionCard({
                 >
                   {idx + 1}
                 </span>
-                <div style={{ position: 'relative', zIndex: 1, pointerEvents: 'none', flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
-                  <strong style={{ fontSize: '0.97rem', color: 'var(--ink-strong)' }}>
+                <div style={{ position: 'relative', zIndex: 1, pointerEvents: 'none', flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '0.18rem' }}>
+                  <strong className="oa-quiz-opt-title">
                     <GlossaryText text={labelText} locale={locale} onSelectTerm={setActiveTerm} />
                   </strong>
-                  <span style={{ fontSize: '0.88rem', color: 'var(--quiet)', lineHeight: 1.45 }}>
+                  <span className="oa-quiz-opt-desc">
                     <GlossaryText text={reasoningText} locale={locale} onSelectTerm={setActiveTerm} />
                   </span>
                 </div>
@@ -261,20 +247,7 @@ export function QuestionCard({
         </div>
 
         {/* 5. Subjective certainty selector right below the answer choices */}
-        <div
-          style={{
-            padding: '10px 14px',
-            borderRadius: '10px',
-            background: 'var(--card-soft)',
-            border: '1px solid var(--card-border)',
-            display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '10px',
-            fontSize: '0.86rem',
-          }}
-        >
+        <div className="oa-quiz-sure">
           <span style={{ color: 'var(--ink-strong)', fontWeight: 600 }}>
             {isIt ? 'Quanto sei sicuro?' : 'How sure are you?'}
           </span>

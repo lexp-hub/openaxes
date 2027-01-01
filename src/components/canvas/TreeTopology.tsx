@@ -243,6 +243,16 @@ export function TreeTopology({
     return grafted?.node_id ?? activeResponses[0]?.node_id ?? null;
   });
   const [fullscreen, setFullscreen] = useState<boolean>(false);
+  const [isCompactMobile, setIsCompactMobile] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mq = window.matchMedia('(max-width: 600px)');
+    const sync = () => setIsCompactMobile(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
 
   const theme = useThemeStore((s) => s.theme);
   const isDark = theme === 'dark';
@@ -302,20 +312,47 @@ export function TreeTopology({
       ? NODES_IT[r.node_id]?.prompt ?? NODES_EN.get(r.node_id)?.prompt ?? ''
       : NODES_EN.get(r.node_id)?.prompt ?? '';
 
-  // Compute vertical SVG mind-map layout
+  // Compute vertical SVG mind-map layout (desktop 760px symmetric, mobile 360px single-column flowchart)
   const mapLayout = useMemo(() => {
-    const count = populatedAxes.length;
-    const totalAxesW = count * AXIS_W + Math.max(0, count - 1) * AXIS_GAP;
-    const firstAxisCx = SPINE_X - totalAxesW / 2 + AXIS_W / 2;
+    const W = isCompactMobile ? 360 : SVG_W;
+    const rootCx = W / 2;
+    const rootW = isCompactMobile ? 236 : 250;
+    const rootH = isCompactMobile ? 46 : ROOT_H;
+    const axW = isCompactMobile ? 108 : AXIS_W;
+    const axH = isCompactMobile ? 48 : AXIS_H;
+    const spineX = isCompactMobile ? 20 : SPINE_X;
 
-    const axisBoxes = populatedAxes.map((ax, i) => ({
-      axis: ax,
-      x: firstAxisCx + i * (AXIS_W + AXIS_GAP),
-      y: AXIS_Y,
-      accent: AXIS_COLORS[ax] ?? '#234739',
-      count: byAxis.get(ax)?.length ?? 0,
-      grafts: graftCountByAxis.get(ax) ?? 0,
-    }));
+    const axisBoxes = populatedAxes.map((ax, i) => {
+      if (isCompactMobile) {
+        const col = i % 3;
+        const row = Math.floor(i / 3);
+        const totalRowW = 3 * axW + 2 * 8;
+        const startX = (W - totalRowW) / 2 + axW / 2;
+        return {
+          axis: ax,
+          x: startX + col * (axW + 8),
+          y: row === 0 ? 114 : 172,
+          w: axW,
+          h: axH,
+          accent: AXIS_COLORS[ax] ?? '#234739',
+          count: byAxis.get(ax)?.length ?? 0,
+          grafts: graftCountByAxis.get(ax) ?? 0,
+        };
+      }
+      const count = populatedAxes.length;
+      const totalAxesW = count * AXIS_W + Math.max(0, count - 1) * AXIS_GAP;
+      const firstAxisCx = SPINE_X - totalAxesW / 2 + AXIS_W / 2;
+      return {
+        axis: ax,
+        x: firstAxisCx + i * (AXIS_W + AXIS_GAP),
+        y: AXIS_Y,
+        w: AXIS_W,
+        h: AXIS_H,
+        accent: AXIS_COLORS[ax] ?? '#234739',
+        count: byAxis.get(ax)?.length ?? 0,
+        grafts: graftCountByAxis.get(ax) ?? 0,
+      };
+    });
 
     const visibleAxes = showAllAxes
       ? populatedAxes
@@ -326,18 +363,18 @@ export function TreeTopology({
     const spines: SpineSeg[] = [];
     const emptyMsgs: { key: string; y: number; text: string }[] = [];
 
-    let curY = AXIS_Y + AXIS_H / 2 + 44; // ~203
+    let curY = isCompactMobile ? 228 : AXIS_Y + AXIS_H / 2 + 44;
     let prevAnchorY = 0;
 
-    // Curve from focused axis down to central vertical spine (single-axis view)
+    // Curve from focused axis down to vertical spine (single-axis view)
     if (!showAllAxes && visibleAxes[0]) {
       const box = axisBoxes.find((b) => b.axis === visibleAxes[0]);
       if (box) {
         spines.push({
           key: `focus-drop-${box.axis}`,
-          x1: box.x,
-          y1: box.y + AXIS_H / 2,
-          x2: SPINE_X,
+          x1: isCompactMobile ? rootCx : box.x,
+          y1: isCompactMobile ? 196 : box.y + box.h / 2,
+          x2: spineX,
           y2: curY,
           stroke: box.accent,
           width: 2.2,
@@ -346,12 +383,11 @@ export function TreeTopology({
         prevAnchorY = curY;
       }
     } else if (showAllAxes) {
-      // Short vertical drop from axis bar center to first axis header
       spines.push({
         key: 'all-drop',
-        x1: SPINE_X,
-        y1: AXIS_Y + AXIS_H / 2,
-        x2: SPINE_X,
+        x1: rootCx,
+        y1: isCompactMobile ? 196 : AXIS_Y + AXIS_H / 2,
+        x2: spineX,
         y2: curY,
         stroke: isDark ? '#5E8372' : '#4C6B5C',
         width: 2,
@@ -367,12 +403,12 @@ export function TreeTopology({
 
       if (showAllAxes) {
         if (axIdx > 0) {
-          const nextY = curY + 28;
+          const nextY = curY + 24;
           spines.push({
             key: `spine-gap-${ax}`,
-            x1: SPINE_X,
+            x1: spineX,
             y1: prevAnchorY,
-            x2: SPINE_X,
+            x2: spineX,
             y2: nextY,
             stroke: isDark ? '#5E8372' : '#7E9C8B',
             width: 1.8,
@@ -382,29 +418,42 @@ export function TreeTopology({
         }
         const headerH = 38;
         const headerCy = curY + headerH / 2;
+        const hdrW = isCompactMobile ? 312 : 244;
         pills.push({
           key: `axis-hdr-${ax}`,
           label: getAxisLabel(ax),
-          x: SPINE_X,
+          x: isCompactMobile ? 192 : SPINE_X,
           y: headerCy,
-          w: 244,
+          w: hdrW,
           h: headerH,
           accent,
           kind: 'axis',
           axis: ax,
           count: rows.length,
         });
-        prevAnchorY = headerCy + headerH / 2;
-        curY = prevAnchorY + 24;
+        if (isCompactMobile) {
+          spines.push({
+            key: `mob-ax-in-${ax}`,
+            x1: spineX,
+            y1: prevAnchorY,
+            x2: spineX,
+            y2: headerCy + 10,
+            stroke: accent,
+            width: 2,
+            opacity: 0.72,
+          });
+        }
+        prevAnchorY = headerCy + (isCompactMobile ? 10 : headerH / 2);
+        curY = headerCy + headerH / 2 + 18;
       }
 
       if (rows.length === 0) {
-        const msgY = curY + 24;
+        const msgY = curY + 22;
         spines.push({
           key: `empty-${ax}`,
-          x1: SPINE_X,
+          x1: spineX,
           y1: prevAnchorY,
-          x2: SPINE_X,
+          x2: spineX,
           y2: msgY - 12,
           stroke: accent,
           width: 1.8,
@@ -415,8 +464,8 @@ export function TreeTopology({
           y: msgY,
           text: isIt ? 'Nessuna revisione in questo asse.' : 'No revisions on this axis.',
         });
-        prevAnchorY = msgY + 12;
-        curY = msgY + 28;
+        prevAnchorY = msgY + 10;
+        curY = msgY + 26;
         return;
       }
 
@@ -429,12 +478,13 @@ export function TreeTopology({
       tiers.forEach((tg) => {
         const pillH = 24;
         const pillCy = curY + pillH / 2;
+        const pillW = isCompactMobile ? 160 : 168;
         spines.push({
           key: `to-pill-${ax}-t${tg.tier}`,
-          x1: SPINE_X,
+          x1: spineX,
           y1: prevAnchorY,
-          x2: SPINE_X,
-          y2: pillCy - pillH / 2,
+          x2: spineX,
+          y2: isCompactMobile ? pillCy : pillCy - pillH / 2,
           stroke: accent,
           width: 2,
           opacity: 0.72,
@@ -442,84 +492,112 @@ export function TreeTopology({
         pills.push({
           key: `pill-${ax}-t${tg.tier}`,
           label: `${tg.label} (${tg.items.length})`,
-          x: SPINE_X,
+          x: isCompactMobile ? 36 + pillW / 2 : SPINE_X,
           y: pillCy,
-          w: 168,
+          w: pillW,
           h: pillH,
           accent,
           kind: 'tier',
         });
-        prevAnchorY = pillCy + pillH / 2;
-        curY = prevAnchorY + 18;
+        prevAnchorY = isCompactMobile ? pillCy : pillCy + pillH / 2;
+        curY = pillCy + pillH / 2 + 14;
 
-        // Pair nodes symmetrically left/right around the vertical spine; odd single node centers cleanly on spine
-        for (let i = 0; i < tg.items.length; i += 2) {
-          const leftRec = tg.items[i]!;
-          const rightRec = tg.items[i + 1];
-          const rowCy = curY + NODE_H / 2;
-
-          if (!rightRec) {
+        if (isCompactMobile) {
+          tg.items.forEach((rec) => {
+            const rowCy = curY + NODE_H / 2;
+            const branchY = Math.max(prevAnchorY, rowCy - 24);
             spines.push({
-              key: `center-in-${leftRec.node_id}`,
-              x1: SPINE_X,
+              key: `mob-spine-${rec.node_id}`,
+              x1: spineX,
               y1: prevAnchorY,
-              x2: SPINE_X,
-              y2: rowCy - NODE_H / 2,
-              stroke: accent,
-              width: 2,
-              opacity: 0.7,
-            });
-            nodes.push({
-              r: leftRec,
-              x: SPINE_X,
-              y: rowCy,
-              w: SINGLE_W,
-              side: 'center',
-              branchFromY: prevAnchorY,
-              accent,
-            });
-            prevAnchorY = rowCy + NODE_H / 2;
-          } else {
-            const branchY = Math.max(prevAnchorY, rowCy - 30);
-            spines.push({
-              key: `spine-row-${leftRec.node_id}`,
-              x1: SPINE_X,
-              y1: prevAnchorY,
-              x2: SPINE_X,
-              y2: rowCy + 6,
+              x2: spineX,
+              y2: rowCy + 2,
               stroke: accent,
               width: 2,
               opacity: 0.65,
             });
             nodes.push({
-              r: leftRec,
-              x: LEFT_CX,
+              r: rec,
+              x: 192,
               y: rowCy,
-              w: PAIR_W,
-              side: 'left',
-              branchFromY: branchY,
-              accent,
-            });
-            nodes.push({
-              r: rightRec,
-              x: RIGHT_CX,
-              y: rowCy,
-              w: PAIR_W,
+              w: 312,
               side: 'right',
               branchFromY: branchY,
               accent,
             });
-            prevAnchorY = rowCy + 6;
+            prevAnchorY = rowCy + 2;
+            curY += ROW_STEP - 4;
+          });
+        } else {
+          // Pair nodes symmetrically left/right around the vertical spine; odd single node centers cleanly on spine
+          for (let i = 0; i < tg.items.length; i += 2) {
+            const leftRec = tg.items[i]!;
+            const rightRec = tg.items[i + 1];
+            const rowCy = curY + NODE_H / 2;
+
+            if (!rightRec) {
+              spines.push({
+                key: `center-in-${leftRec.node_id}`,
+                x1: SPINE_X,
+                y1: prevAnchorY,
+                x2: SPINE_X,
+                y2: rowCy - NODE_H / 2,
+                stroke: accent,
+                width: 2,
+                opacity: 0.7,
+              });
+              nodes.push({
+                r: leftRec,
+                x: SPINE_X,
+                y: rowCy,
+                w: SINGLE_W,
+                side: 'center',
+                branchFromY: prevAnchorY,
+                accent,
+              });
+              prevAnchorY = rowCy + NODE_H / 2;
+            } else {
+              const branchY = Math.max(prevAnchorY, rowCy - 30);
+              spines.push({
+                key: `spine-row-${leftRec.node_id}`,
+                x1: SPINE_X,
+                y1: prevAnchorY,
+                x2: SPINE_X,
+                y2: rowCy + 6,
+                stroke: accent,
+                width: 2,
+                opacity: 0.65,
+              });
+              nodes.push({
+                r: leftRec,
+                x: LEFT_CX,
+                y: rowCy,
+                w: PAIR_W,
+                side: 'left',
+                branchFromY: branchY,
+                accent,
+              });
+              nodes.push({
+                r: rightRec,
+                x: RIGHT_CX,
+                y: rowCy,
+                w: PAIR_W,
+                side: 'right',
+                branchFromY: branchY,
+                accent,
+              });
+              prevAnchorY = rowCy + 6;
+            }
+            curY += ROW_STEP;
           }
-          curY += ROW_STEP;
         }
         curY += 6;
       });
     });
 
-    const totalH = Math.max(280, Math.max(curY, prevAnchorY) + 26);
-    return { axisBoxes, nodes, pills, spines, emptyMsgs, totalH };
-  }, [populatedAxes, showAllAxes, focusedAxis, byAxis, graftCountByAxis, onlyRevisions, graftByNode, isDark, isIt]);
+    const totalH = Math.max(280, Math.max(curY, prevAnchorY) + 22);
+    return { W, rootCx, rootW, rootH, spineX, axisBoxes, nodes, pills, spines, emptyMsgs, totalH };
+  }, [isCompactMobile, populatedAxes, showAllAxes, focusedAxis, byAxis, graftCountByAxis, onlyRevisions, graftByNode, isDark, isIt]);
 
   const selectedRecord = activeResponses.find((r) => r.node_id === selectedId) ?? null;
   const selectedGraft = selectedRecord ? graftByNode.get(selectedRecord.node_id) : undefined;
@@ -651,20 +729,19 @@ export function TreeTopology({
         style={{
           flex: fullscreen ? 1 : undefined,
           minHeight: 0,
-          overflowX: 'auto',
+          overflowX: 'hidden',
           overflowY: fullscreen ? 'auto' : undefined,
           WebkitOverflowScrolling: 'touch',
           overscrollBehavior: fullscreen ? 'contain' : undefined,
           background: canvasFill,
-          padding: '12px 10px',
+          padding: isCompactMobile ? '10px 6px' : '12px 10px',
         }}
       >
         <svg
-          viewBox={`0 0 ${SVG_W} ${mapLayout.totalH}`}
+          viewBox={`0 0 ${mapLayout.W} ${mapLayout.totalH}`}
           style={{
             width: '100%',
-            minWidth: '580px',
-            maxWidth: '880px',
+            maxWidth: isCompactMobile ? '100%' : '880px',
             height: 'auto',
             display: 'block',
             margin: '0 auto',
@@ -675,19 +752,20 @@ export function TreeTopology({
           {/* Root -> 6 Axis Bezier Curves */}
           {mapLayout.axisBoxes.map((b) => {
             const active = showAllAxes || focusedAxis === b.axis;
+            if (isCompactMobile && b.y > 140) return null;
             return (
               <path
                 key={`root-to-${b.axis}`}
-                d={vCurve(SPINE_X, ROOT_Y + ROOT_H / 2, b.x, b.y - AXIS_H / 2)}
+                d={vCurve(mapLayout.rootCx, ROOT_Y + mapLayout.rootH / 2, b.x, b.y - b.h / 2)}
                 fill="none"
                 stroke={b.accent}
-                strokeWidth={active ? 2.2 : 1.5}
-                strokeOpacity={active ? 0.92 : 0.34}
+                strokeWidth={active ? 2 : 1.3}
+                strokeOpacity={active ? 0.9 : 0.34}
               />
             );
           })}
 
-          {/* Central Vertical Spine Segments */}
+          {/* Central / Left-Edge Vertical Spine Segments */}
           {mapLayout.spines.map((seg) => (
             <path
               key={seg.key}
@@ -700,7 +778,7 @@ export function TreeTopology({
             />
           ))}
 
-          {/* Mind-Map Curved Left/Right Branches into Nodes */}
+          {/* Mind-Map Curved Branches into Nodes */}
           {mapLayout.nodes.map((n) => {
             if (n.side === 'center') return null;
             const isGraft = graftByNode.has(n.r.node_id);
@@ -709,7 +787,7 @@ export function TreeTopology({
             return (
               <path
                 key={`br-${n.r.node_id}`}
-                d={branchCurveSide(SPINE_X, n.branchFromY, edgeX, n.y)}
+                d={branchCurveSide(mapLayout.spineX, n.branchFromY, edgeX, n.y)}
                 fill="none"
                 stroke={stroke}
                 strokeWidth={isGraft ? 2.2 : 1.8}
@@ -721,12 +799,12 @@ export function TreeTopology({
           })}
 
           {/* Root Node */}
-          <g transform={`translate(${SPINE_X}, ${ROOT_Y})`}>
+          <g transform={`translate(${mapLayout.rootCx}, ${ROOT_Y})`}>
             <rect
-              x={-125}
-              y={-ROOT_H / 2}
-              width={250}
-              height={ROOT_H}
+              x={-mapLayout.rootW / 2}
+              y={-mapLayout.rootH / 2}
+              width={mapLayout.rootW}
+              height={mapLayout.rootH}
               rx="14"
               fill="#234739"
               stroke={isDark ? '#5E8372' : '#19352A'}
@@ -756,41 +834,41 @@ export function TreeTopology({
                 style={{ cursor: 'pointer' }}
               >
                 <rect
-                  x={-AXIS_W / 2}
-                  y={-AXIS_H / 2}
-                  width={AXIS_W}
-                  height={AXIS_H}
+                  x={-b.w / 2}
+                  y={-b.h / 2}
+                  width={b.w}
+                  height={b.h}
                   rx="11"
                   fill={active ? (isDark ? '#1D2E27' : '#EFF4F0') : nodeFillNormal}
                   stroke={active ? b.accent : pillStroke}
                   strokeWidth={active ? 2.2 : 1.2}
                 />
-                <rect x={-AXIS_W / 2 + 10} y={-14} width={22} height={22} rx="6" fill={b.accent} />
-                <AxisSvgGlyph axis={b.axis} x={-AXIS_W / 2 + 21} y={-3} size={13} color="#FFFFFF" />
+                <rect x={-b.w / 2 + 9} y={-14} width={20} height={20} rx="6" fill={b.accent} />
+                <AxisSvgGlyph axis={b.axis} x={-b.w / 2 + 19} y={-4} size={12} color="#FFFFFF" />
                 <text
-                  x={-AXIS_W / 2 + 38}
-                  y={0}
+                  x={-b.w / 2 + 34}
+                  y={-1}
                   textAnchor="start"
                   fill={nodeTextMain}
-                  fontSize="10.2"
+                  fontSize={isCompactMobile ? '9.6' : '10.2'}
                   fontWeight="700"
                   fontFamily={SANS}
                 >
-                  {trunc(getAxisLabel(b.axis), 10)}
+                  {trunc(getAxisLabel(b.axis), isCompactMobile ? 10 : 10)}
                 </text>
                 <text
                   x={0}
-                  y={18}
+                  y={isCompactMobile ? 16 : 18}
                   textAnchor="middle"
                   fill={nodeTextSub}
-                  fontSize="9.2"
+                  fontSize="9"
                   fontWeight="600"
                   fontFamily={SANS}
                 >
                   {b.count} {isIt ? 'risp.' : 'ans.'}
                 </text>
                 {b.grafts > 0 && (
-                  <circle cx={AXIS_W / 2 - 10} cy={-AXIS_H / 2 + 10} r="4.2" fill="#D97757" />
+                  <circle cx={b.w / 2 - 9} cy={-b.h / 2 + 9} r="4" fill="#D97757" />
                 )}
               </g>
             );
@@ -868,7 +946,7 @@ export function TreeTopology({
           {mapLayout.emptyMsgs.map((em) => (
             <text
               key={em.key}
-              x={SPINE_X}
+              x={mapLayout.W / 2}
               y={em.y}
               textAnchor="middle"
               fill={nodeTextSub}
@@ -1037,7 +1115,7 @@ export function TreeTopology({
       : null;
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem', minWidth: 0, maxWidth: '100%' }}>
       {isPreview && (
         <div
           className="oa-mono"
