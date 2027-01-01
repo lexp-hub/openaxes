@@ -13,7 +13,7 @@ const HERO_DOUBT = new Float64Array([14, 18, 16, 26, 20, 14]);
 const HERO_RANKED = rankTheoreticalAnchors(HERO_POSITIONS, HERO_DOUBT, ANCHORS);
 
 type SlideFormat = 'compact' | 'horizontal';
-const SLIDES: SlideFormat[] = ['compact', 'horizontal'];
+const SLIDES: SlideFormat[] = ['horizontal', 'compact'];
 
 /**
  * Real swipable Hero preview stage rendering the actual exported OpenAxes
@@ -88,8 +88,8 @@ export function HeroPosterDeck() {
         >
           {(
             [
-              ['compact', isIt ? 'Compatto' : 'Compact'],
               ['horizontal', isIt ? 'Completo' : 'Full'],
+              ['compact', isIt ? 'Compatto' : 'Compact'],
             ] as const
           ).map(([key, label], sIdx) => {
             const active = format === key;
@@ -141,7 +141,7 @@ export function HeroPosterDeck() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          minHeight: '340px',
+          minHeight: '280px',
           touchAction: 'pan-y',
           cursor: 'grab',
           userSelect: 'none',

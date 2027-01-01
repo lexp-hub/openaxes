@@ -805,8 +805,8 @@ export default function ResultsPage() {
             )}
           </div>
 
-          {/* Right Column: Real Live Compact Poster Preview */}
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px', width: '100%', maxWidth: '330px', margin: '0 auto' }}>
+          {/* Right Column: Real Live Full Poster Preview */}
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px', width: '100%', maxWidth: '500px', margin: '0 auto' }}>
             <div
               role="button"
               tabIndex={0}
@@ -832,7 +832,7 @@ export default function ResultsPage() {
                 conflictOverrides={conflictOverrides}
                 archiveResults={archiveResults}
                 exportOptions={exportOptions}
-                defaultFormat="compact"
+                defaultFormat="horizontal"
                 headlineOverride={headlineOverride}
               />
             </div>
@@ -1395,7 +1395,7 @@ export default function ResultsPage() {
             onToggleOption={toggleExportOption}
             onDownloadCarouselZip={() => void handleExportCarouselZip()}
             zipBusy={zipBusy}
-            defaultFormat="compact"
+            defaultFormat="horizontal"
             headlineOverride={headlineOverride}
           />
         </ScrollReveal>
