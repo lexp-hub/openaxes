@@ -135,7 +135,23 @@ export function QuestionCard({
           padding: 'clamp(22px, 3vw, 32px)',
         }}
       >
-        {/* 1. Question Prompt */}
+        {/* 1. Clean Category Indicator right above the question */}
+        <div
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '8px',
+            marginBottom: '-4px',
+            fontSize: '0.88rem',
+            fontWeight: 600,
+            color: 'var(--quiet)',
+          }}
+        >
+          <AxisIcon axis={node.category} size={16} color={axisColor} strokeWidth={2.1} />
+          <span>{categoryName}</span>
+        </div>
+
+        {/* 2. Question Prompt */}
         <h2
           style={{
             margin: 0,
@@ -149,22 +165,6 @@ export function QuestionCard({
         >
           <GlossaryText text={promptText} locale={locale} onSelectTerm={setActiveTerm} />
         </h2>
-
-        {/* 2. Clean Category Indicator right beneath the question */}
-        <div
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '8px',
-            marginTop: '-6px',
-            fontSize: '0.88rem',
-            fontWeight: 600,
-            color: 'var(--quiet)',
-          }}
-        >
-          <AxisIcon axis={node.category} size={16} color={axisColor} strokeWidth={2.1} />
-          <span>{categoryName}</span>
-        </div>
 
         {/* 3. Inline context-aware Glossary Definition */}
         {activeTerm && (

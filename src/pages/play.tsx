@@ -561,6 +561,11 @@ export default function PlayCatalogTestPage() {
               padding: 'clamp(22px, 3vw, 32px)',
             }}
           >
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', marginBottom: '-4px', fontSize: '0.88rem', fontWeight: 600, color: 'var(--quiet)' }}>
+              <TestTopicIcon icon={test.icon} category={test.category} color={test.accent} />
+              <span>{isIt ? test.title_it : test.title_en}</span>
+            </div>
+
             <h2
               className="oa-serif"
               style={{
@@ -576,11 +581,6 @@ export default function PlayCatalogTestPage() {
                 onSelectTerm={setActiveTerm}
               />
             </h2>
-
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', marginTop: '-6px', fontSize: '0.88rem', fontWeight: 600, color: 'var(--quiet)' }}>
-              <TestTopicIcon icon={test.icon} category={test.category} color={test.accent} />
-              <span>{isIt ? test.title_it : test.title_en}</span>
-            </div>
 
             {activeTerm && (
               <GlossaryTooltip entry={activeTerm} locale={locale} onClose={() => setActiveTerm(null)} />
