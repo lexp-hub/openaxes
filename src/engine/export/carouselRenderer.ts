@@ -397,7 +397,7 @@ function drawSlideFooter(
 ): void {
   ctx.fillStyle = dark ? 'rgba(232,236,230,0.12)' : 'rgba(23,34,29,0.12)';
   ctx.fillRect(60, H - 78, W - 120, 1.5);
-  ctx.fillStyle = dark ? '#A7B8AE' : '#5A625C';
+  ctx.fillStyle = dark ? '#98A89E' : '#5A625C';
   ctx.font = `600 17px ${SANS}`;
   ctx.textAlign = 'left';
   ctx.fillText('OpenAxes · lexp-hub.github.io/openaxes', 60, H - 40);
@@ -494,24 +494,24 @@ export async function renderCarouselSlides(
     if (!ctx) return;
 
     if (kind === 'cover') {
-      // Dark forest cover slide
-      ctx.fillStyle = '#15251E';
+      // Calm botanical dark cover slide
+      ctx.fillStyle = '#101513';
       ctx.fillRect(0, 0, W, H);
 
-      drawLeaf(ctx, 60, 52, 38, '#A7F3D0', '#15251E');
+      drawLeaf(ctx, 60, 52, 38, '#8EB3A0', '#101513');
       ctx.fillStyle = '#FFFFFF';
       ctx.font = `700 30px ${SANS}`;
       ctx.fillText('OpenAxes', 110, 81);
-      ctx.fillStyle = '#A7F3D0';
+      ctx.fillStyle = '#8EB3A0';
       ctx.font = `700 18px ${SANS}`;
       ctx.textAlign = 'right';
       ctx.fillText(modeLabel.toUpperCase(), W - 60, 78);
       ctx.textAlign = 'left';
 
-      ctx.fillStyle = 'rgba(232,236,230,0.14)';
+      ctx.fillStyle = 'rgba(226,234,229,0.12)';
       ctx.fillRect(60, 112, W - 120, 1.5);
 
-      ctx.fillStyle = '#A7F3D0';
+      ctx.fillStyle = '#8EB3A0';
       ctx.font = `700 18px ${SANS}`;
       ctx.fillText(
         (top?.anchor.school_of_thought ?? (isIt ? 'Profilo Politico' : 'Political Profile')).toUpperCase(),
@@ -526,12 +526,12 @@ export async function renderCarouselSlides(
       // Hero portrait + % block
       const heroY = 272;
       const heroH = 440;
-      ctx.fillStyle = 'rgba(255,255,255,0.06)';
-      roundRect(ctx, 60, heroY, W - 120, heroH, 28);
+      ctx.fillStyle = '#171F1C';
+      roundRect(ctx, 60, heroY, W - 120, heroH, 20);
       ctx.fill();
-      ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+      ctx.strokeStyle = 'rgba(226,234,229,0.1)';
       ctx.lineWidth = 1.5;
-      roundRect(ctx, 60, heroY, W - 120, heroH, 28);
+      roundRect(ctx, 60, heroY, W - 120, heroH, 20);
       ctx.stroke();
 
       drawPortrait(
@@ -542,13 +542,13 @@ export async function renderCarouselSlides(
         heroY + 26,
         340,
         heroH - 52,
-        22
+        16
       );
 
-      ctx.fillStyle = '#A7F3D0';
+      ctx.fillStyle = '#8EB3A0';
       ctx.font = `800 92px ${SANS}`;
       ctx.fillText(`${Math.round(top?.confidenceScore ?? 0)}%`, 464, heroY + 132);
-      ctx.fillStyle = '#A7B8AE';
+      ctx.fillStyle = '#98A89E';
       ctx.font = `700 17px ${SANS}`;
       ctx.fillText(isIt ? 'PENSATORE PIÙ AFFINE' : 'CLOSEST THINKER', 464, heroY + 172);
       ctx.fillStyle = '#FFFFFF';
@@ -557,7 +557,7 @@ export async function renderCarouselSlides(
       ctx.fillStyle = '#CFD7D1';
       ctx.font = `500 22px ${SANS}`;
       ctx.fillText(trunc(top?.anchor.thinker_role ?? '', 34), 464, heroY + 268);
-      ctx.fillStyle = '#A7B8AE';
+      ctx.fillStyle = '#98A89E';
       ctx.font = `600 19px ${SANS}`;
       ctx.fillText(
         `${Math.round(coherence)}% ${isIt ? 'coerenza' : 'coherence'} · (${compass.x >= 0 ? '+' : ''}${compass.x.toFixed(0)}, ${compass.y >= 0 ? '+' : ''}${compass.y.toFixed(0)})`,
@@ -570,10 +570,14 @@ export async function renderCarouselSlides(
       const lowerH = 442;
       if (options.showThinkersStates && options.showCompass) {
         // Left: Top 3 Thinkers + Top 3 Modern States
-        ctx.fillStyle = 'rgba(255,255,255,0.06)';
+        ctx.fillStyle = '#171F1C';
         roundRect(ctx, 60, lowerY, 470, lowerH, 24);
         ctx.fill();
-        ctx.fillStyle = '#A7F3D0';
+        ctx.strokeStyle = 'rgba(226,234,229,0.1)';
+        ctx.lineWidth = 1.2;
+        roundRect(ctx, 60, lowerY, 470, lowerH, 24);
+        ctx.stroke();
+        ctx.fillStyle = '#8EB3A0';
         ctx.font = `700 16px ${SANS}`;
         ctx.fillText(isIt ? 'ALTRI PENSATORI' : 'CLOSEST THINKERS', 88, lowerY + 42);
         rankedAnchors.slice(1, 4).forEach((m, i) => {
@@ -583,12 +587,12 @@ export async function renderCarouselSlides(
           ctx.font = `700 20px ${SANS}`;
           ctx.fillText(trunc(m.anchor.thinker_name, 22), 144, ry + 28);
           ctx.textAlign = 'right';
-          ctx.fillStyle = '#A7F3D0';
+          ctx.fillStyle = '#8EB3A0';
           ctx.fillText(`${Math.round(m.confidenceScore)}%`, 502, ry + 28);
           ctx.textAlign = 'left';
         });
 
-        ctx.fillStyle = '#A7F3D0';
+        ctx.fillStyle = '#8EB3A0';
         ctx.font = `700 16px ${SANS}`;
         ctx.fillText(isIt ? 'PAESI PIÙ AFFINI' : 'CLOSEST COUNTRIES', 88, lowerY + 260);
         dimStates.modern.slice(0, 3).forEach((dm, i) => {
@@ -598,29 +602,41 @@ export async function renderCarouselSlides(
           ctx.font = `700 20px ${SANS}`;
           ctx.fillText(trunc(isIt ? dm.item.name_it : dm.item.name_en, 20), 144, ry + 26);
           ctx.textAlign = 'right';
-          ctx.fillStyle = '#A7F3D0';
+          ctx.fillStyle = '#8EB3A0';
           ctx.fillText(`${Math.round(dm.fitPct)}%`, 502, ry + 26);
           ctx.textAlign = 'left';
         });
 
         // Right: Compass
-        ctx.fillStyle = 'rgba(255,255,255,0.06)';
+        ctx.fillStyle = '#171F1C';
         roundRect(ctx, 558, lowerY, 462, lowerH, 24);
         ctx.fill();
-        ctx.fillStyle = '#A7F3D0';
+        ctx.strokeStyle = 'rgba(226,234,229,0.1)';
+        ctx.lineWidth = 1.2;
+        roundRect(ctx, 558, lowerY, 462, lowerH, 24);
+        ctx.stroke();
+        ctx.fillStyle = '#8EB3A0';
         ctx.font = `700 16px ${SANS}`;
         ctx.fillText(isIt ? 'BUSSOLA POLITICA' : 'POLITICAL COMPASS', 586, lowerY + 42);
         drawCompassBlock(ctx, 646, lowerY + 90, 286, compass.x, compass.y, isIt, true);
       } else if (options.showCompass) {
-        ctx.fillStyle = 'rgba(255,255,255,0.06)';
+        ctx.fillStyle = '#171F1C';
         roundRect(ctx, 60, lowerY, W - 120, lowerH, 24);
         ctx.fill();
+        ctx.strokeStyle = 'rgba(226,234,229,0.1)';
+        ctx.lineWidth = 1.2;
+        roundRect(ctx, 60, lowerY, W - 120, lowerH, 24);
+        ctx.stroke();
         drawCompassBlock(ctx, W / 2 - 150, lowerY + 72, 300, compass.x, compass.y, isIt, true);
       } else if (options.showThinkersStates) {
-        ctx.fillStyle = 'rgba(255,255,255,0.06)';
+        ctx.fillStyle = '#171F1C';
         roundRect(ctx, 60, lowerY, W - 120, lowerH, 24);
         ctx.fill();
-        ctx.fillStyle = '#A7F3D0';
+        ctx.strokeStyle = 'rgba(226,234,229,0.1)';
+        ctx.lineWidth = 1.2;
+        roundRect(ctx, 60, lowerY, W - 120, lowerH, 24);
+        ctx.stroke();
+        ctx.fillStyle = '#8EB3A0';
         ctx.font = `700 18px ${SANS}`;
         ctx.fillText(isIt ? 'PENSATORI E PAESI PIÙ AFFINI' : 'CLOSEST THINKERS & COUNTRIES', 96, lowerY + 48);
         rankedAnchors.slice(1, 4).forEach((m, i) => {
@@ -630,7 +646,7 @@ export async function renderCarouselSlides(
           ctx.font = `700 24px ${SANS}`;
           ctx.fillText(trunc(m.anchor.thinker_name, 26), 168, ry + 34);
           ctx.textAlign = 'right';
-          ctx.fillStyle = '#A7F3D0';
+          ctx.fillStyle = '#8EB3A0';
           ctx.fillText(`${Math.round(m.confidenceScore)}%`, 510, ry + 34);
           ctx.textAlign = 'left';
         });
@@ -641,7 +657,7 @@ export async function renderCarouselSlides(
           ctx.font = `700 24px ${SANS}`;
           ctx.fillText(trunc(isIt ? dm.item.name_it : dm.item.name_en, 18), 640, ry + 26);
           ctx.textAlign = 'right';
-          ctx.fillStyle = '#A7F3D0';
+          ctx.fillStyle = '#8EB3A0';
           ctx.fillText(`${Math.round(dm.fitPct)}%`, W - 96, ry + 26);
           ctx.textAlign = 'left';
         });
@@ -664,8 +680,12 @@ export async function renderCarouselSlides(
       ctx.fillText(isIt ? 'I tuoi 12 Assi' : 'Your 12 Axes', 60, 134);
 
       ctx.fillStyle = '#FFFFFF';
-      roundRect(ctx, 60, 174, W - 120, 1054, 28);
+      roundRect(ctx, 60, 174, W - 120, 1054, 20);
       ctx.fill();
+      ctx.strokeStyle = '#DCDFD9';
+      ctx.lineWidth = 1.5;
+      roundRect(ctx, 60, 174, W - 120, 1054, 20);
+      ctx.stroke();
 
       everyday12.forEach((ax, i) => {
         const ry = 222 + i * 82;
@@ -713,8 +733,12 @@ export async function renderCarouselSlides(
       ctx.fillText(isIt ? 'I tuoi 8 Emblemi' : 'Your 8 Identity Emblems', 60, 134);
 
       ctx.fillStyle = '#FFFFFF';
-      roundRect(ctx, 60, 174, W - 120, 980, 28);
+      roundRect(ctx, 60, 174, W - 120, 980, 20);
       ctx.fill();
+      ctx.strokeStyle = '#DCDFD9';
+      ctx.lineWidth = 1.5;
+      roundRect(ctx, 60, 174, W - 120, 980, 20);
+      ctx.stroke();
 
       ctx.fillStyle = '#234739';
       ctx.font = `700 18px ${SANS}`;
@@ -765,8 +789,12 @@ export async function renderCarouselSlides(
       );
 
       ctx.fillStyle = '#FFFFFF';
-      roundRect(ctx, 60, 174, W - 120, 1054, 28);
+      roundRect(ctx, 60, 174, W - 120, 1054, 20);
       ctx.fill();
+      ctx.strokeStyle = '#DCDFD9';
+      ctx.lineWidth = 1.5;
+      roundRect(ctx, 60, 174, W - 120, 1054, 20);
+      ctx.stroke();
 
       ctx.fillStyle = '#234739';
       ctx.font = `700 18px ${SANS}`;
@@ -788,8 +816,15 @@ export async function renderCarouselSlides(
         const row = Math.floor(i / cols);
         const tx = 96 + col * (tw + gapX);
         const ty = 248 + row * (th + gapY);
+        ctx.fillStyle = '#F4F6F2';
+        roundRect(ctx, tx, ty, tw, th, 14);
+        ctx.fill();
+        ctx.strokeStyle = '#E2E6DF';
+        ctx.lineWidth = 1.5;
+        roundRect(ctx, tx, ty, tw, th, 14);
+        ctx.stroke();
         ctx.fillStyle = VALUE_TILE_COLORS[(start + i) % VALUE_TILE_COLORS.length]!;
-        roundRect(ctx, tx, ty, tw, th, 16);
+        roundRect(ctx, tx, ty, 6, th, 3);
         ctx.fill();
 
         const pos = cv.score >= 0;
@@ -799,14 +834,15 @@ export async function renderCarouselSlides(
           : isIt ? cv.def.neg_label_it : cv.def.neg_label_en;
         const cat = (isIt ? cv.def.name_it : cv.def.name_en).split(' vs.')[0] ?? '';
 
-        ctx.fillStyle = 'rgba(255,255,255,0.82)';
+        ctx.fillStyle = '#5A625C';
         ctx.font = `700 12.5px ${SANS}`;
-        ctx.fillText(trunc(cat.toUpperCase(), 24), tx + 20, ty + 38);
-        ctx.fillStyle = '#FFFFFF';
+        ctx.fillText(trunc(cat.toUpperCase(), 24), tx + 24, ty + 38);
+        ctx.fillStyle = '#17221D';
         ctx.font = `800 22px ${SANS}`;
-        ctx.fillText(trunc(label, 19), tx + 20, ty + 88);
+        ctx.fillText(trunc(label, 18), tx + 24, ty + 88);
+        ctx.fillStyle = '#234739';
         ctx.font = `800 32px ${SANS}`;
-        ctx.fillText(`${domPct}%`, tx + 20, ty + 140);
+        ctx.fillText(`${domPct}%`, tx + 24, ty + 140);
       });
 
       drawSlideFooter(ctx, W, H, pageNum, totalPages, false);
@@ -949,11 +985,15 @@ export async function renderCarouselSlides(
       shown.forEach((entry, i) => {
         const cy = 178 + i * (cardH + 18);
         ctx.fillStyle = '#FFFFFF';
-        roundRect(ctx, 60, cy, W - 120, cardH, 22);
+        roundRect(ctx, 60, cy, W - 120, cardH, 20);
         ctx.fill();
+        ctx.strokeStyle = '#DCDFD9';
+        ctx.lineWidth = 1.5;
+        roundRect(ctx, 60, cy, W - 120, cardH, 20);
+        ctx.stroke();
 
         ctx.fillStyle = entry.accent || '#234739';
-        roundRect(ctx, 60, cy, 12, cardH, 6);
+        roundRect(ctx, 60, cy, 8, cardH, 4);
         ctx.fill();
 
         ctx.fillStyle = '#5A625C';

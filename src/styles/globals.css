@@ -1608,17 +1608,34 @@ html[data-theme='dark'] .oa-atlas-sticky {
   backdrop-filter: blur(5px);
 }
 
+.oa-tree-axes-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (max-width: 900px) {
+  .oa-tree-axes-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .oa-tree-axes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .oa-tree-fullscreen {
   position: fixed;
   inset: 16px;
+  height: calc(100dvh - 32px);
   z-index: 121;
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  border-radius: 20px;
-  padding: 18px 20px;
+  border-radius: 16px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
   overflow: hidden;
   box-shadow: 0 24px 72px rgba(0, 0, 0, 0.45);
 }
@@ -1626,7 +1643,7 @@ html[data-theme='dark'] .oa-atlas-sticky {
 @media (max-width: 640px) {
   .oa-tree-fullscreen {
     inset: 8px;
-    padding: 12px;
+    height: calc(100dvh - 16px);
     border-radius: 14px;
   }
 }

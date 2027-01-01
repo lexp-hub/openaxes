@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Expand, Layers, Minimize2, X } from 'lucide-react';
 import { AXIS_COLORS, AxisBadge, AxisIcon } from '@/components/icons/AxisIcon';
 import yggdrasilNodesRaw from '@/data/nodes/yggdrasil.json';
@@ -325,7 +326,7 @@ export function TreeTopology({
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 220px), 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
             gap: '8px',
           }}
         >
@@ -521,22 +522,19 @@ export function TreeTopology({
       {/* Scrollable clean vertical body */}
       <div
         style={{
-          padding: fullscreen ? '20px' : '16px',
+          padding: fullscreen ? '16px' : '14px 16px',
           display: 'flex',
           flexDirection: 'column',
-          gap: '18px',
+          gap: '16px',
           flex: fullscreen ? 1 : undefined,
+          minHeight: 0,
           overflowY: fullscreen ? 'auto' : undefined,
+          WebkitOverflowScrolling: 'touch',
+          overscrollBehavior: fullscreen ? 'contain' : undefined,
         }}
       >
         {/* 6 Axis Root Cards */}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 155px), 1fr))',
-            gap: '8px',
-          }}
-        >
+        <div className="oa-tree-axes-grid">
           {populatedAxes.map((ax) => {
             const arr = byAxis.get(ax) ?? [];
             const grafts = graftCountByAxis.get(ax) ?? 0;
@@ -679,8 +677,76 @@ export function TreeTopology({
           })}
         </div>
       </div>
+
+      {/* Docked Inspector bar (works identically inline and in mobile fullscreen) */}
+      <div
+        style={{
+          flexShrink: 0,
+          padding: '12px 16px',
+          borderTop: '1px solid var(--hair)',
+          background: selectedGraft ? nodeFillGraft : 'var(--card-soft)',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '5px',
+        }}
+      >
+        {selectedRecord ? (
+          <>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+              <strong style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.9rem', color: 'var(--ink-strong)', flexWrap: 'wrap' }}>
+                <AxisIcon axis={selectedRecord.category} size={15} />
+                <span>
+                  {getAxisLabel(selectedRecord.category)} · {getSubdomainLabel(selectedRecord)} (T{selectedRecord.tier})
+                  {selectedGraft ? ` · ${t.revisedGraft}` : ''}
+                </span>
+              </strong>
+              <button
+                type="button"
+                onClick={() => setSelectedId(null)}
+                className="oa-mono"
+                style={{ border: 'none', background: 'transparent', color: 'var(--quiet)', fontSize: '0.74rem', cursor: 'pointer', flexShrink: 0 }}
+              >
+                {t.clear} ×
+              </button>
+            </div>
+            {getPromptText(selectedRecord) && (
+              <div style={{ fontSize: '0.86rem', color: 'var(--ink-strong)', lineHeight: 1.4 }}>
+                {getPromptText(selectedRecord)}
+              </div>
+            )}
+            <div style={{ fontSize: '0.84rem', color: 'var(--quiet)' }}>
+              <strong>{t.chosenPremise}</strong> {getChoiceText(selectedRecord)}
+            </div>
+            {selectedGraft && (
+              <div style={{ fontSize: '0.82rem', color: nodeTextGraft, marginTop: '1px' }}>
+                <strong>{t.retroactive}</strong>{' '}
+                {isIt ? RECAL_IT[selectedGraft.rule_id] ?? selectedGraft.description : selectedGraft.description}
+              </div>
+            )}
+          </>
+        ) : (
+          <p className="oa-muted" style={{ margin: 0, fontSize: '0.82rem' }}>
+            {t.selectBadge}
+          </p>
+        )}
+      </div>
     </div>
   );
+
+  const fullscreenOverlay =
+    fullscreen && typeof document !== 'undefined'
+      ? createPortal(
+          <div
+            className="oa-tree-backdrop"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setFullscreen(false);
+            }}
+          >
+            {treeViewport}
+          </div>,
+          document.body
+        )
+      : null;
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
@@ -704,67 +770,23 @@ export function TreeTopology({
 
       {fullscreen ? (
         <div
-          className="oa-tree-backdrop"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setFullscreen(false);
+          style={{
+            padding: '28px 16px',
+            borderRadius: '16px',
+            background: 'var(--card-soft)',
+            border: '1px dashed var(--card-border)',
+            textAlign: 'center',
+            fontSize: '0.85rem',
+            color: 'var(--quiet)',
           }}
         >
-          {treeViewport}
+          {isIt ? 'Albero aperto a schermo intero.' : 'Reasoning tree open in fullscreen.'}
         </div>
       ) : (
         treeViewport
       )}
 
-      {/* Inspector card */}
-      {selectedRecord ? (
-        <div
-          style={{
-            padding: '1rem 1.15rem',
-            borderRadius: '12px',
-            background: 'var(--card-bg)',
-            border: selectedGraft ? '1.5px solid #D97757' : '1px solid var(--card-border)',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '6px',
-          }}
-        >
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
-            <strong style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.94rem', color: 'var(--ink-strong)', flexWrap: 'wrap' }}>
-              <AxisIcon axis={selectedRecord.category} size={16} />
-              <span>
-                {getAxisLabel(selectedRecord.category)} · {getSubdomainLabel(selectedRecord)} (T{selectedRecord.tier})
-                {selectedGraft ? ` · ${t.revisedGraft}` : ''}
-              </span>
-            </strong>
-            <button
-              type="button"
-              onClick={() => setSelectedId(null)}
-              className="oa-mono"
-              style={{ border: 'none', background: 'transparent', color: 'var(--quiet)', fontSize: '0.74rem', cursor: 'pointer' }}
-            >
-              {t.clear} ×
-            </button>
-          </div>
-          {getPromptText(selectedRecord) && (
-            <div style={{ fontSize: '0.9rem', color: 'var(--ink-strong)', lineHeight: 1.45 }}>
-              {getPromptText(selectedRecord)}
-            </div>
-          )}
-          <div style={{ fontSize: '0.88rem', color: 'var(--quiet)' }}>
-            <strong>{t.chosenPremise}</strong> {getChoiceText(selectedRecord)}
-          </div>
-          {selectedGraft && (
-            <div style={{ fontSize: '0.86rem', color: nodeTextGraft, marginTop: '2px' }}>
-              <strong>{t.retroactive}</strong>{' '}
-              {isIt ? RECAL_IT[selectedGraft.rule_id] ?? selectedGraft.description : selectedGraft.description}
-            </div>
-          )}
-        </div>
-      ) : (
-        <p className="oa-muted" style={{ margin: 0, fontSize: '0.84rem', textAlign: 'center' }}>
-          {t.selectBadge}
-        </p>
-      )}
+      {fullscreenOverlay}
     </div>
   );
 }

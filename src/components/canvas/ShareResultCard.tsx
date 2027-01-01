@@ -461,41 +461,33 @@ export function ShareResultCard({
       ctx.save();
       drawRoundedRect(ctx, 0, 0, W, bannerH, 18);
       ctx.clip();
-      ctx.fillStyle = bannerHex;
+      ctx.fillStyle = '#17251F';
       ctx.fillRect(0, 0, W, bannerH);
+      ctx.fillStyle = '#8EB3A0';
+      ctx.fillRect(0, 0, W, 4);
       ctx.restore();
 
       ctx.fillStyle = '#FFFFFF';
       ctx.font = `700 22px ${SOFT_SANS}`;
       ctx.textAlign = 'left';
-      ctx.fillText('OpenAxes', 36, 42);
-      ctx.fillStyle = 'rgba(255,255,255,0.82)';
-      ctx.font = `500 12px ${SOFT_SANS}`;
-      ctx.textAlign = 'center';
+      ctx.fillText('OpenAxes', 36, 44);
+      ctx.fillStyle = '#9CBAA9';
+      ctx.font = `600 12px ${SOFT_SANS}`;
+      ctx.textAlign = 'right';
       ctx.fillText(
-        `v2 · ${modeLabel} · ${ANCHORS.length} ${isIt ? 'pensatori' : 'thinkers'} · ${SYSTEMS.length} ${isIt ? 'stati' : 'states'} · ${Math.round(coherence)}% ${isIt ? 'coerenza' : 'coherence'}`,
-        W / 2,
-        40
+        `${modeLabel} · ${Math.round(coherence)}% ${isIt ? 'coerenza' : 'coherence'}`,
+        W - 36,
+        42
       );
-      ctx.fillStyle = '#FFFFFF';
-      drawRoundedRect(ctx, W - 126, 22, 90, 26, 6);
-      ctx.fill();
-      ctx.fillStyle = bannerHex;
-      ctx.font = `700 11.5px ${SOFT_SANS}`;
-      ctx.textAlign = 'center';
-      ctx.fillText(isIt ? 'Risultato' : 'My result', W - 81, 39);
-
-      ctx.fillStyle = 'rgba(255,255,255,0.22)';
-      drawRoundedRect(ctx, 36, 60, 178, 22, 6);
-      ctx.fill();
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = `600 11px ${SOFT_SANS}`;
       ctx.textAlign = 'left';
-      ctx.fillText(familyLabel, 46, 75);
+
+      ctx.fillStyle = '#8EB3A0';
+      ctx.font = `700 11.5px ${SOFT_SANS}`;
+      ctx.fillText(familyLabel.toUpperCase(), 36, 76);
 
       ctx.fillStyle = '#FFFFFF';
       ctx.font = `800 ${W > 1200 ? 46 : 40}px ${SOFT_SANS}`;
-      ctx.fillText(trunc(headlineOverride || top.anchor.label, W > 1200 ? 38 : 30), 36, 130);
+      ctx.fillText(trunc(headlineOverride || top.anchor.label, W > 1200 ? 38 : 30), 36, 128);
     };
 
     const drawAxesGrid = (x: number, y: number, w: number, h: number) => {
@@ -555,21 +547,25 @@ export function ShareResultCard({
           ? (isIt ? cv.def.pos_label_it : cv.def.pos_label_en)
           : (isIt ? cv.def.neg_label_it : cv.def.neg_label_en);
         const cat = (isIt ? cv.def.name_it : cv.def.name_en).split(' vs.')[0];
+        ctx.fillStyle = '#F4F6F2';
+        drawRoundedRect(ctx, tx, ty, tileW, tileH, 8);
+        ctx.fill();
+        ctx.strokeStyle = '#E2E6DF';
+        ctx.lineWidth = 1;
+        drawRoundedRect(ctx, tx, ty, tileW, tileH, 8);
+        ctx.stroke();
         ctx.fillStyle = TILE_COLORS[i % TILE_COLORS.length]!;
-        drawRoundedRect(ctx, tx, ty, tileW, tileH, 7);
+        drawRoundedRect(ctx, tx, ty, 3.5, tileH, 2);
         ctx.fill();
-        ctx.fillStyle = 'rgba(255,255,255,0.28)';
-        ctx.beginPath();
-        ctx.arc(tx + 12, ty + tileH / 2, 4, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = 'rgba(255,255,255,0.82)';
+        ctx.fillStyle = '#5A625C';
         ctx.font = `700 7.5px ${SOFT_SANS}`;
         ctx.textAlign = 'left';
-        ctx.fillText(trunc((cat ?? '').toUpperCase(), cols >= 5 ? 24 : 26), tx + 22, ty + tileH * 0.36);
-        ctx.fillStyle = '#FFFFFF';
+        ctx.fillText(trunc((cat ?? '').toUpperCase(), cols >= 5 ? 24 : 26), tx + 11, ty + tileH * 0.36);
+        ctx.fillStyle = '#17221D';
         ctx.font = `700 10.5px ${SOFT_SANS}`;
-        ctx.fillText(trunc(chosen, cols >= 5 ? 22 : 24), tx + 22, ty + tileH * 0.78);
+        ctx.fillText(trunc(chosen, cols >= 5 ? 22 : 24), tx + 11, ty + tileH * 0.78);
         ctx.textAlign = 'right';
+        ctx.fillStyle = '#234739';
         ctx.font = `700 10.5px ${SOFT_SANS}`;
         ctx.fillText(`${domPct}%`, tx + tileW - 9, ty + tileH * 0.6);
         ctx.textAlign = 'left';
@@ -1358,11 +1354,11 @@ export function ShareResultCard({
       ctx.restore();
     };
 
-    const drawCompactPanel = (x: number, y: number, w: number, h: number, r = 20) => {
-      ctx.fillStyle = '#24352D';
+    const drawCompactPanel = (x: number, y: number, w: number, h: number, r = 14) => {
+      ctx.fillStyle = '#171F1C';
       drawRoundedRect(ctx, x, y, w, h, r);
       ctx.fill();
-      ctx.strokeStyle = 'rgba(232,236,230,0.1)';
+      ctx.strokeStyle = 'rgba(226,234,229,0.09)';
       ctx.lineWidth = 1;
       drawRoundedRect(ctx, x, y, w, h, r);
       ctx.stroke();
@@ -1410,13 +1406,13 @@ export function ShareResultCard({
       canvas.width = W;
       canvas.height = H;
 
-      // Signature OpenAxes pine-charcoal outer card
-      ctx.fillStyle = '#192720';
-      drawRoundedRect(ctx, 0, 0, W, H, 30);
+      // Calm botanical dark outer card
+      ctx.fillStyle = '#101513';
+      drawRoundedRect(ctx, 0, 0, W, H, 20);
       ctx.fill();
-      ctx.strokeStyle = 'rgba(167,243,208,0.16)';
+      ctx.strokeStyle = 'rgba(226,234,229,0.12)';
       ctx.lineWidth = 1.5;
-      drawRoundedRect(ctx, 1, 1, W - 2, H - 2, 30);
+      drawRoundedRect(ctx, 1, 1, W - 2, H - 2, 20);
       ctx.stroke();
 
       // Compact Header
@@ -1426,7 +1422,7 @@ export function ShareResultCard({
       ctx.textAlign = 'left';
       ctx.fillText('OpenAxes', 78, 48);
 
-      ctx.fillStyle = '#A7F3D0';
+      ctx.fillStyle = '#8EB3A0';
       ctx.font = `700 12px ${SOFT_SANS}`;
       ctx.textAlign = 'right';
       ctx.fillText(isIt ? 'IL MIO RISULTATO' : 'MY RESULT', W - 44, 46);
@@ -1435,7 +1431,7 @@ export function ShareResultCard({
       ctx.fillStyle = 'rgba(232,236,230,0.12)';
       ctx.fillRect(44, 66, W - 88, 1);
 
-      ctx.fillStyle = '#A7F3D0';
+      ctx.fillStyle = '#8EB3A0';
       ctx.font = `700 12.5px ${SOFT_SANS}`;
       ctx.fillText(familyLabel.toUpperCase(), 44, 96);
 
@@ -1461,11 +1457,11 @@ export function ShareResultCard({
         ctx.fillRect(44, midY + portH - 110, leftW, 110);
         ctx.restore();
 
-        ctx.fillStyle = '#A7F3D0';
+        ctx.fillStyle = '#8EB3A0';
         ctx.font = `800 46px ${SOFT_SANS}`;
         ctx.fillText(`${Math.round(top.confidenceScore)}%`, 64, midY + portH + 38);
 
-        ctx.fillStyle = '#B9C7BF';
+        ctx.fillStyle = '#98A89E';
         ctx.font = `700 11px ${SOFT_SANS}`;
         ctx.fillText(isIt ? 'PIÙ COMPATIBILE' : 'MOST COMPATIBLE', 64, midY + portH + 60);
 
@@ -1481,7 +1477,7 @@ export function ShareResultCard({
         ctx.fillText(line1, 64, midY + portH + 92);
         if (line2) ctx.fillText(trunc(line2, 18), 64, midY + portH + 118);
 
-        ctx.fillStyle = '#B9C7BF';
+        ctx.fillStyle = '#98A89E';
         ctx.font = `500 12.5px ${SOFT_SANS}`;
         ctx.fillText(trunc(top.anchor.thinker_role, 34), 64, midY + portH + (line2 ? 144 : 118));
         ctx.fillText(
@@ -1494,7 +1490,7 @@ export function ShareResultCard({
         const rightX = 44 + leftW + 16;
         const rightW = W - rightX - 44;
         drawCompactPanel(rightX, midY, rightW, midH, 20);
-        ctx.fillStyle = '#A7F3D0';
+        ctx.fillStyle = '#8EB3A0';
         ctx.font = `700 11.5px ${SOFT_SANS}`;
         ctx.fillText(isIt ? 'I TUOI 12 ASSI' : 'YOUR 12 AXES', rightX + 20, midY + 29);
 
@@ -1537,10 +1533,10 @@ export function ShareResultCard({
         // Expanded horizontal hero card when 12 Axes is toggled OFF
         const heroImg = portraitMap.get(top.anchor.anchor_id) ?? null;
         drawPortraitCover(ctx, heroImg, 64, midY + 24, 250, midH - 48, 18);
-        ctx.fillStyle = '#A7F3D0';
+        ctx.fillStyle = '#8EB3A0';
         ctx.font = `800 68px ${SOFT_SANS}`;
         ctx.fillText(`${Math.round(top.confidenceScore)}%`, 346, midY + 112);
-        ctx.fillStyle = '#B9C7BF';
+        ctx.fillStyle = '#98A89E';
         ctx.font = `700 13px ${SOFT_SANS}`;
         ctx.fillText(isIt ? 'PENSATORE PIÙ COMPATIBILE' : 'MOST COMPATIBLE THINKER', 346, midY + 144);
         ctx.fillStyle = '#FFFFFF';
@@ -1555,7 +1551,7 @@ export function ShareResultCard({
       // 8 Identity Emblems Strip (includes exact 2-color Yin-Yang Taijitu!)
       if (hasEmblems) {
         drawCompactPanel(44, embY, W - 88, embH, 20);
-        ctx.fillStyle = '#A7F3D0';
+        ctx.fillStyle = '#8EB3A0';
         ctx.font = `700 11.5px ${SOFT_SANS}`;
         ctx.fillText(isIt ? 'I TUOI 8 EMBLEMI IDENTITARI' : 'YOUR 8 IDENTITY EMBLEMS', 64, embY + 28);
 
@@ -1568,7 +1564,7 @@ export function ShareResultCard({
           ctx.font = `700 10.5px ${SOFT_SANS}`;
           ctx.textAlign = 'center';
           ctx.fillText(trunc(isIt ? em.label_it : em.label_en, 13), cx, embY + 116);
-          ctx.fillStyle = '#9FB0A6';
+          ctx.fillStyle = '#98A89E';
           ctx.font = `500 9px ${SOFT_SANS}`;
           ctx.fillText(trunc(isIt ? em.slot_it : em.slot_en, 13), cx, embY + 131);
           ctx.textAlign = 'left';
@@ -1581,7 +1577,7 @@ export function ShareResultCard({
         if (hasThinkers && hasCompass) {
           // Left Top: Thinkers
           drawCompactPanel(44, lowY, lowLeftW, 170, 20);
-          ctx.fillStyle = '#A7F3D0';
+          ctx.fillStyle = '#8EB3A0';
           ctx.font = `700 11.5px ${SOFT_SANS}`;
           ctx.fillText(isIt ? 'PERSONALITÀ' : 'THINKERS', 64, lowY + 29);
 
@@ -1592,7 +1588,7 @@ export function ShareResultCard({
             ctx.font = `700 14px ${SOFT_SANS}`;
             ctx.fillText(trunc(m.anchor.thinker_name, 26), 108, ry + 21);
             ctx.textAlign = 'right';
-            ctx.fillStyle = '#A7F3D0';
+            ctx.fillStyle = '#8EB3A0';
             ctx.fillText(`${Math.round(m.confidenceScore)}%`, 44 + lowLeftW - 20, ry + 21);
             ctx.textAlign = 'left';
           });
@@ -1600,7 +1596,7 @@ export function ShareResultCard({
           // Left Bottom: Countries
           const countriesY = lowY + 184;
           drawCompactPanel(44, countriesY, lowLeftW, 172, 20);
-          ctx.fillStyle = '#A7F3D0';
+          ctx.fillStyle = '#8EB3A0';
           ctx.font = `700 11.5px ${SOFT_SANS}`;
           ctx.fillText(isIt ? 'PAESI PIÙ AFFINI' : 'CLOSEST COUNTRIES', 64, countriesY + 29);
 
@@ -1611,13 +1607,13 @@ export function ShareResultCard({
             ctx.font = `700 14px ${SOFT_SANS}`;
             ctx.fillText(trunc(isIt ? entry.item.name_it : entry.item.name_en, 24), 110, ry + 18);
             ctx.textAlign = 'right';
-            ctx.fillStyle = '#A7F3D0';
+            ctx.fillStyle = '#8EB3A0';
             ctx.fillText(`${Math.round(entry.fitPct)}%`, 44 + lowLeftW - 20, ry + 18);
             ctx.textAlign = 'left';
           });
         } else if (hasThinkers) {
           drawCompactPanel(44, lowY, W - 88, lowerH, 20);
-          ctx.fillStyle = '#A7F3D0';
+          ctx.fillStyle = '#8EB3A0';
           ctx.font = `700 12px ${SOFT_SANS}`;
           ctx.fillText(isIt ? 'PENSATORI E PAESI PIÙ AFFINI' : 'CLOSEST THINKERS & COUNTRIES', 64, lowY + 32);
           rankedAnchors.slice(1, 4).forEach((m, i) => {
@@ -1627,7 +1623,7 @@ export function ShareResultCard({
             ctx.font = `700 15.5px ${SOFT_SANS}`;
             ctx.fillText(trunc(m.anchor.thinker_name, 26), 118, ry + 26);
             ctx.textAlign = 'right';
-            ctx.fillStyle = '#A7F3D0';
+            ctx.fillStyle = '#8EB3A0';
             ctx.fillText(`${Math.round(m.confidenceScore)}%`, 430, ry + 26);
             ctx.textAlign = 'left';
           });
@@ -1638,7 +1634,7 @@ export function ShareResultCard({
             ctx.font = `700 15.5px ${SOFT_SANS}`;
             ctx.fillText(trunc(isIt ? entry.item.name_it : entry.item.name_en, 22), 522, ry + 18);
             ctx.textAlign = 'right';
-            ctx.fillStyle = '#A7F3D0';
+            ctx.fillStyle = '#8EB3A0';
             ctx.fillText(`${Math.round(entry.fitPct)}%`, W - 64, ry + 18);
             ctx.textAlign = 'left';
           });
@@ -1648,7 +1644,7 @@ export function ShareResultCard({
           const lowRightX = hasThinkers ? 44 + lowLeftW + 16 : 44;
           const lowRightW = W - lowRightX - 44;
           drawCompactPanel(lowRightX, lowY, lowRightW, lowerH, 20);
-          ctx.fillStyle = '#A7F3D0';
+          ctx.fillStyle = '#8EB3A0';
           ctx.font = `700 11.5px ${SOFT_SANS}`;
           ctx.fillText(isIt ? 'BUSSOLA POLITICA' : 'POLITICAL COMPASS', lowRightX + 22, lowY + 29);
 
@@ -1741,7 +1737,7 @@ export function ShareResultCard({
       // Optional All 30 Core Values panel (3 × 10 compact dark pills)
       if (hasValues) {
         drawCompactPanel(44, valY, W - 88, valH, 20);
-        ctx.fillStyle = '#A7F3D0';
+        ctx.fillStyle = '#8EB3A0';
         ctx.font = `700 11.5px ${SOFT_SANS}`;
         ctx.fillText(
           isIt ? `I TUOI ${CORE_VALUES.length} VALORI` : `YOUR ${CORE_VALUES.length} CORE VALUES`,
@@ -1763,18 +1759,18 @@ export function ShareResultCard({
           const chosen = domPos
             ? (isIt ? cv.def.pos_label_it : cv.def.pos_label_en)
             : (isIt ? cv.def.neg_label_it : cv.def.neg_label_en);
-          ctx.fillStyle = 'rgba(255,255,255,0.06)';
+          ctx.fillStyle = '#1D2723';
           drawRoundedRect(ctx, tx, ty, tw, th, 7);
           ctx.fill();
           ctx.fillStyle = TILE_COLORS[i % TILE_COLORS.length]!;
-          drawRoundedRect(ctx, tx, ty, 4, th, 2);
+          drawRoundedRect(ctx, tx, ty, 3.5, th, 2);
           ctx.fill();
           ctx.fillStyle = '#FFFFFF';
           ctx.font = `600 10.5px ${SOFT_SANS}`;
           ctx.textAlign = 'left';
           ctx.fillText(trunc(chosen, 23), tx + 11, ty + 18);
           ctx.textAlign = 'right';
-          ctx.fillStyle = '#A7F3D0';
+          ctx.fillStyle = '#8EB3A0';
           ctx.font = `700 10.5px ${SOFT_SANS}`;
           ctx.fillText(`${domPct}%`, tx + tw - 8, ty + 18);
           ctx.textAlign = 'left';
@@ -1784,7 +1780,7 @@ export function ShareResultCard({
       // Optional Completed Archive Tests Strip
       if (hasArchive) {
         drawCompactPanel(44, archY, W - 88, archH, 20);
-        ctx.fillStyle = '#A7F3D0';
+        ctx.fillStyle = '#8EB3A0';
         ctx.font = `700 11.5px ${SOFT_SANS}`;
         ctx.fillText(
           isIt ? `ALTRI TEST COMPLETATI (${activeArchive.length})` : `COMPLETED ARCHIVE TESTS (${activeArchive.length})`,
@@ -1803,14 +1799,14 @@ export function ShareResultCard({
           ctx.fillStyle = tr.accent || '#34D399';
           drawRoundedRect(ctx, tx, ty, 6, 56, 3);
           ctx.fill();
-          ctx.fillStyle = '#9FB0A6';
+          ctx.fillStyle = '#98A89E';
           ctx.font = `700 10px ${SOFT_SANS}`;
           ctx.fillText(trunc(isIt ? tr.title_it : tr.title_en, 34), tx + 16, ty + 20);
           ctx.fillStyle = '#FFFFFF';
           ctx.font = `700 13.5px ${SOFT_SANS}`;
           ctx.fillText(trunc(isIt ? tr.topArchetype.title_it : tr.topArchetype.title_en, 28), tx + 16, ty + 42);
           ctx.textAlign = 'right';
-          ctx.fillStyle = '#A7F3D0';
+          ctx.fillStyle = '#8EB3A0';
           ctx.font = `800 14px ${SOFT_SANS}`;
           ctx.fillText(`${Math.round(tr.topArchetype.fitPct)}%`, tx + tw - 14, ty + 42);
           ctx.textAlign = 'left';
@@ -1818,14 +1814,14 @@ export function ShareResultCard({
       }
 
       // Clean Footer with optional scannable QR code
-      ctx.fillStyle = '#9FB0A6';
+      ctx.fillStyle = '#98A89E';
       ctx.font = `600 12px ${SOFT_SANS}`;
       ctx.textAlign = 'left';
       ctx.fillText(isIt ? 'SCOPRI IL TUO PROFILO' : 'DISCOVER YOUR PROFILE', 44, footerY + 30);
       ctx.fillStyle = '#FFFFFF';
       ctx.font = `700 16px ${SOFT_SANS}`;
       ctx.fillText('LEXP-HUB.GITHUB.IO/OPENAXES ↗', 44, footerY + 56);
-      ctx.fillStyle = '#9FB0A6';
+      ctx.fillStyle = '#98A89E';
       ctx.font = `500 11px ${SOFT_SANS}`;
       ctx.fillText(scaleNote, 44, footerY + 78);
 

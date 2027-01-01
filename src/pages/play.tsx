@@ -358,18 +358,24 @@ export default function PlayCatalogTestPage() {
       ctx.closePath();
     };
 
-    // Dark matte slate card
-    ctx.fillStyle = '#2F353E';
-    round(0, 0, W, H, 28);
+    // Calm botanical dark matte card
+    ctx.fillStyle = '#101513';
+    round(0, 0, W, H, 20);
     ctx.fill();
+    ctx.strokeStyle = 'rgba(226, 234, 229, 0.12)';
+    ctx.lineWidth = 1.5;
+    round(0.75, 0.75, W - 1.5, H - 1.5, 20);
+    ctx.stroke();
 
     // Accent top stripe
     ctx.save();
-    round(0, 0, W, 178, 28);
+    round(0, 0, W, 178, 20);
     ctx.clip();
-    ctx.fillStyle = test.accent;
+    ctx.fillStyle = '#17251F';
     ctx.fillRect(0, 0, W, 178);
-    ctx.fillStyle = 'rgba(0,0,0,0.16)';
+    ctx.fillStyle = test.accent;
+    ctx.fillRect(0, 0, W, 5);
+    ctx.fillStyle = 'rgba(226, 234, 229, 0.06)';
     ctx.fillRect(0, 146, W, 32);
     ctx.restore();
 
@@ -399,10 +405,14 @@ export default function PlayCatalogTestPage() {
     ctx.fillText(summary.length > 98 ? `${summary.slice(0, 97)}…` : summary, 40, 168);
 
     // Axis Breakdown card
-    ctx.fillStyle = '#3A414C';
-    round(40, 206, W - 80, 320, 18);
+    ctx.fillStyle = '#171F1C';
+    round(40, 206, W - 80, 320, 14);
     ctx.fill();
-    ctx.fillStyle = '#C5CCD4';
+    ctx.strokeStyle = 'rgba(226, 234, 229, 0.09)';
+    ctx.lineWidth = 1;
+    round(40, 206, W - 80, 320, 14);
+    ctx.stroke();
+    ctx.fillStyle = '#8EB3A0';
     ctx.font = `700 12px ${sans}`;
     ctx.fillText(isIt ? 'I TUOI ASSI' : 'YOUR AXES', 64, 238);
 
@@ -430,10 +440,14 @@ export default function PlayCatalogTestPage() {
     });
 
     // Runner-up archetypes panel
-    ctx.fillStyle = '#3A414C';
-    round(40, 550, W - 80, 146, 18);
+    ctx.fillStyle = '#171F1C';
+    round(40, 550, W - 80, 146, 14);
     ctx.fill();
-    ctx.fillStyle = '#C5CCD4';
+    ctx.strokeStyle = 'rgba(226, 234, 229, 0.09)';
+    ctx.lineWidth = 1;
+    round(40, 550, W - 80, 146, 14);
+    ctx.stroke();
+    ctx.fillStyle = '#8EB3A0';
     ctx.font = `700 12px ${sans}`;
     ctx.fillText(isIt ? 'CLASSIFICA PROFILI' : 'ARCHETYPE RANKING', 64, 582);
 
@@ -441,10 +455,10 @@ export default function PlayCatalogTestPage() {
     const chipW = (W - 128 - 16 * (runnerCols - 1)) / runnerCols;
     result.rankedArchetypes.slice(1, 1 + runnerCols).forEach((m, i) => {
       const cx = 64 + i * (chipW + 16);
-      ctx.fillStyle = '#2F353E';
-      round(cx, 602, chipW, 70, 12);
+      ctx.fillStyle = '#1D2723';
+      round(cx, 602, chipW, 70, 10);
       ctx.fill();
-      ctx.fillStyle = '#C5CCD4';
+      ctx.fillStyle = '#98A89E';
       ctx.font = `700 11px ${sans}`;
       ctx.fillText(`#${i + 2}`, cx + 16, 628);
       ctx.fillStyle = '#FFFFFF';
@@ -452,14 +466,14 @@ export default function PlayCatalogTestPage() {
       const lbl = isIt ? m.archetype.title_it : m.archetype.title_en;
       ctx.fillText(lbl.length > 22 ? `${lbl.slice(0, 21)}…` : lbl, cx + 16, 652);
       ctx.textAlign = 'right';
-      ctx.fillStyle = test.accent;
+      ctx.fillStyle = '#8EB3A0';
       ctx.font = `800 16px ${sans}`;
       ctx.fillText(`${Math.round(m.fitPct)}%`, cx + chipW - 16, 632);
       ctx.textAlign = 'left';
     });
 
     // Footer
-    ctx.fillStyle = '#C5CCD4';
+    ctx.fillStyle = '#98A89E';
     ctx.font = `700 13px ${sans}`;
     ctx.fillText('LEXP-HUB.GITHUB.IO/OPENAXES ↗', 40, H - 30);
     ctx.textAlign = 'right';
