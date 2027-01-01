@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Expand, Layers, Minimize2, X } from 'lucide-react';
-import { AXIS_COLORS, AxisBadge, AxisIcon } from '@/components/icons/AxisIcon';
+import { Expand, Layers, X } from 'lucide-react';
+import { AXIS_COLORS, AxisIcon, AxisSvgGlyph } from '@/components/icons/AxisIcon';
 import yggdrasilNodesRaw from '@/data/nodes/yggdrasil.json';
 import {
   AxisName,
@@ -26,6 +26,9 @@ const NODES_IT = nodesItRaw as Record<string, NodeTranslation>;
 const NODES_EN = new Map<string, QuestionNode>(
   (yggdrasilNodesRaw as unknown as QuestionNode[]).map((n) => [n.node_id, n])
 );
+
+const SANS =
+  '-apple-system, BlinkMacSystemFont, "Helvetica Neue", "SF Pro Text", "Segoe UI", Roboto, sans-serif';
 
 interface TreeTopologyProps {
   responses: readonly ResponseRecord[];
@@ -127,6 +130,71 @@ const PREVIEW_GRAFTS: RecalibrationEvent[] = [
   },
 ];
 
+function trunc(text: string, maxLen: number): string {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  return clean.length > maxLen ? `${clean.slice(0, maxLen - 1)}…` : clean;
+}
+
+function vCurve(x1: number, y1: number, x2: number, y2: number): string {
+  const midY = y1 + (y2 - y1) * 0.5;
+  return `M ${x1} ${y1} C ${x1} ${midY}, ${x2} ${midY}, ${x2} ${y2}`;
+}
+
+function branchCurveSide(spineX: number, startY: number, edgeX: number, nodeY: number): string {
+  const cpY = startY + (nodeY - startY) * 0.65;
+  return `M ${spineX} ${startY} C ${spineX} ${cpY}, ${spineX + (edgeX - spineX) * 0.45} ${nodeY}, ${edgeX} ${nodeY}`;
+}
+
+// Mind-map SVG geometry constants
+const SVG_W = 760;
+const SPINE_X = SVG_W / 2; // 380
+const ROOT_Y = 38;
+const ROOT_H = 48;
+const AXIS_Y = 132;
+const AXIS_W = 114;
+const AXIS_H = 54;
+const AXIS_GAP = 8;
+const PAIR_W = 324;
+const SINGLE_W = 420;
+const NODE_H = 66;
+const LEFT_CX = 180; // edge right = 342
+const RIGHT_CX = 580; // edge left = 418
+const ROW_STEP = 82;
+
+interface PlacedNode {
+  r: ResponseRecord;
+  x: number; // center x
+  y: number; // center y
+  w: number;
+  side: 'left' | 'right' | 'center';
+  branchFromY: number;
+  accent: string;
+}
+
+interface PlacedPill {
+  key: string;
+  label: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  accent: string;
+  kind: 'axis' | 'tier';
+  axis?: AxisName;
+  count?: number;
+}
+
+interface SpineSeg {
+  key: string;
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+  stroke: string;
+  opacity?: number;
+  width?: number;
+}
+
 export function TreeTopology({
   responses,
   recalibrationEvents,
@@ -146,9 +214,7 @@ export function TreeTopology({
 
   const byAxis = useMemo(() => {
     const map = new Map<AxisName, ResponseRecord[]>();
-    for (const axis of CORE_AXES_ORDER) {
-      map.set(axis, []);
-    }
+    for (const axis of CORE_AXES_ORDER) map.set(axis, []);
     for (const r of activeResponses) {
       const arr = map.get(r.category);
       if (arr) arr.push(r);
@@ -210,19 +276,10 @@ export function TreeTopology({
   const graftCountByAxis = useMemo(() => {
     const counts = new Map<AxisName, number>();
     for (const ax of CORE_AXES_ORDER) {
-      const arr = byAxis.get(ax) ?? [];
-      counts.set(
-        ax,
-        arr.filter((r) => graftByNode.has(r.node_id)).length
-      );
+      counts.set(ax, (byAxis.get(ax) ?? []).filter((r) => graftByNode.has(r.node_id)).length);
     }
     return counts;
   }, [byAxis, graftByNode]);
-
-  const visibleAxes = showAllAxes ? populatedAxes : [focusedAxis].filter((ax) => populatedAxes.includes(ax));
-
-  const selectedRecord = activeResponses.find((r) => r.node_id === selectedId) ?? null;
-  const selectedGraft = selectedRecord ? graftByNode.get(selectedRecord.node_id) : undefined;
 
   const getAxisLabel = (cat: AxisName) => (isIt ? AXIS_IT[cat].name : cat);
 
@@ -245,8 +302,238 @@ export function TreeTopology({
       ? NODES_IT[r.node_id]?.prompt ?? NODES_EN.get(r.node_id)?.prompt ?? ''
       : NODES_EN.get(r.node_id)?.prompt ?? '';
 
-  const nodeFillGraft = isDark ? 'rgba(217, 119, 87, 0.14)' : '#FDF1EC';
+  // Compute vertical SVG mind-map layout
+  const mapLayout = useMemo(() => {
+    const count = populatedAxes.length;
+    const totalAxesW = count * AXIS_W + Math.max(0, count - 1) * AXIS_GAP;
+    const firstAxisCx = SPINE_X - totalAxesW / 2 + AXIS_W / 2;
+
+    const axisBoxes = populatedAxes.map((ax, i) => ({
+      axis: ax,
+      x: firstAxisCx + i * (AXIS_W + AXIS_GAP),
+      y: AXIS_Y,
+      accent: AXIS_COLORS[ax] ?? '#234739',
+      count: byAxis.get(ax)?.length ?? 0,
+      grafts: graftCountByAxis.get(ax) ?? 0,
+    }));
+
+    const visibleAxes = showAllAxes
+      ? populatedAxes
+      : [focusedAxis].filter((ax) => populatedAxes.includes(ax));
+
+    const nodes: PlacedNode[] = [];
+    const pills: PlacedPill[] = [];
+    const spines: SpineSeg[] = [];
+    const emptyMsgs: { key: string; y: number; text: string }[] = [];
+
+    let curY = AXIS_Y + AXIS_H / 2 + 44; // ~203
+    let prevAnchorY = 0;
+
+    // Curve from focused axis down to central vertical spine (single-axis view)
+    if (!showAllAxes && visibleAxes[0]) {
+      const box = axisBoxes.find((b) => b.axis === visibleAxes[0]);
+      if (box) {
+        spines.push({
+          key: `focus-drop-${box.axis}`,
+          x1: box.x,
+          y1: box.y + AXIS_H / 2,
+          x2: SPINE_X,
+          y2: curY,
+          stroke: box.accent,
+          width: 2.2,
+          opacity: 0.9,
+        });
+        prevAnchorY = curY;
+      }
+    } else if (showAllAxes) {
+      // Short vertical drop from axis bar center to first axis header
+      spines.push({
+        key: 'all-drop',
+        x1: SPINE_X,
+        y1: AXIS_Y + AXIS_H / 2,
+        x2: SPINE_X,
+        y2: curY,
+        stroke: isDark ? '#5E8372' : '#4C6B5C',
+        width: 2,
+        opacity: 0.65,
+      });
+      prevAnchorY = curY;
+    }
+
+    visibleAxes.forEach((ax, axIdx) => {
+      const accent = AXIS_COLORS[ax] ?? '#234739';
+      const raw = byAxis.get(ax) ?? [];
+      const rows = onlyRevisions ? raw.filter((r) => graftByNode.has(r.node_id)) : raw;
+
+      if (showAllAxes) {
+        if (axIdx > 0) {
+          const nextY = curY + 28;
+          spines.push({
+            key: `spine-gap-${ax}`,
+            x1: SPINE_X,
+            y1: prevAnchorY,
+            x2: SPINE_X,
+            y2: nextY,
+            stroke: isDark ? '#5E8372' : '#7E9C8B',
+            width: 1.8,
+            opacity: 0.45,
+          });
+          curY = nextY;
+        }
+        const headerH = 38;
+        const headerCy = curY + headerH / 2;
+        pills.push({
+          key: `axis-hdr-${ax}`,
+          label: getAxisLabel(ax),
+          x: SPINE_X,
+          y: headerCy,
+          w: 244,
+          h: headerH,
+          accent,
+          kind: 'axis',
+          axis: ax,
+          count: rows.length,
+        });
+        prevAnchorY = headerCy + headerH / 2;
+        curY = prevAnchorY + 24;
+      }
+
+      if (rows.length === 0) {
+        const msgY = curY + 24;
+        spines.push({
+          key: `empty-${ax}`,
+          x1: SPINE_X,
+          y1: prevAnchorY,
+          x2: SPINE_X,
+          y2: msgY - 12,
+          stroke: accent,
+          width: 1.8,
+          opacity: 0.45,
+        });
+        emptyMsgs.push({
+          key: `empty-msg-${ax}`,
+          y: msgY,
+          text: isIt ? 'Nessuna revisione in questo asse.' : 'No revisions on this axis.',
+        });
+        prevAnchorY = msgY + 12;
+        curY = msgY + 28;
+        return;
+      }
+
+      const tiers: { tier: 1 | 2 | 3; label: string; items: ResponseRecord[] }[] = [
+        { tier: 1 as const, label: isIt ? 'Base · T1' : 'Core · T1', items: rows.filter((r) => r.tier === 1) },
+        { tier: 2 as const, label: isIt ? 'Approfondimenti · T2' : 'Follow-ups · T2', items: rows.filter((r) => r.tier === 2) },
+        { tier: 3 as const, label: isIt ? 'Casi limite · T3' : 'Deep trade-offs · T3', items: rows.filter((r) => r.tier === 3) },
+      ].filter((tg) => tg.items.length > 0);
+
+      tiers.forEach((tg) => {
+        const pillH = 24;
+        const pillCy = curY + pillH / 2;
+        spines.push({
+          key: `to-pill-${ax}-t${tg.tier}`,
+          x1: SPINE_X,
+          y1: prevAnchorY,
+          x2: SPINE_X,
+          y2: pillCy - pillH / 2,
+          stroke: accent,
+          width: 2,
+          opacity: 0.72,
+        });
+        pills.push({
+          key: `pill-${ax}-t${tg.tier}`,
+          label: `${tg.label} (${tg.items.length})`,
+          x: SPINE_X,
+          y: pillCy,
+          w: 168,
+          h: pillH,
+          accent,
+          kind: 'tier',
+        });
+        prevAnchorY = pillCy + pillH / 2;
+        curY = prevAnchorY + 18;
+
+        // Pair nodes symmetrically left/right around the vertical spine; odd single node centers cleanly on spine
+        for (let i = 0; i < tg.items.length; i += 2) {
+          const leftRec = tg.items[i]!;
+          const rightRec = tg.items[i + 1];
+          const rowCy = curY + NODE_H / 2;
+
+          if (!rightRec) {
+            spines.push({
+              key: `center-in-${leftRec.node_id}`,
+              x1: SPINE_X,
+              y1: prevAnchorY,
+              x2: SPINE_X,
+              y2: rowCy - NODE_H / 2,
+              stroke: accent,
+              width: 2,
+              opacity: 0.7,
+            });
+            nodes.push({
+              r: leftRec,
+              x: SPINE_X,
+              y: rowCy,
+              w: SINGLE_W,
+              side: 'center',
+              branchFromY: prevAnchorY,
+              accent,
+            });
+            prevAnchorY = rowCy + NODE_H / 2;
+          } else {
+            const branchY = Math.max(prevAnchorY, rowCy - 30);
+            spines.push({
+              key: `spine-row-${leftRec.node_id}`,
+              x1: SPINE_X,
+              y1: prevAnchorY,
+              x2: SPINE_X,
+              y2: rowCy + 6,
+              stroke: accent,
+              width: 2,
+              opacity: 0.65,
+            });
+            nodes.push({
+              r: leftRec,
+              x: LEFT_CX,
+              y: rowCy,
+              w: PAIR_W,
+              side: 'left',
+              branchFromY: branchY,
+              accent,
+            });
+            nodes.push({
+              r: rightRec,
+              x: RIGHT_CX,
+              y: rowCy,
+              w: PAIR_W,
+              side: 'right',
+              branchFromY: branchY,
+              accent,
+            });
+            prevAnchorY = rowCy + 6;
+          }
+          curY += ROW_STEP;
+        }
+        curY += 6;
+      });
+    });
+
+    const totalH = Math.max(280, Math.max(curY, prevAnchorY) + 26);
+    return { axisBoxes, nodes, pills, spines, emptyMsgs, totalH };
+  }, [populatedAxes, showAllAxes, focusedAxis, byAxis, graftCountByAxis, onlyRevisions, graftByNode, isDark, isIt]);
+
+  const selectedRecord = activeResponses.find((r) => r.node_id === selectedId) ?? null;
+  const selectedGraft = selectedRecord ? graftByNode.get(selectedRecord.node_id) : undefined;
+
+  // Theme-aware SVG palette
+  const nodeFillNormal = isDark ? '#1A2B23' : '#FFFFFF';
+  const nodeFillGraft = isDark ? '#3B1E15' : '#FCEAE3';
+  const nodeTextMain = isDark ? '#F1F5F2' : '#15211C';
   const nodeTextGraft = isDark ? '#FDBA9C' : '#9A3412';
+  const nodeTextSub = isDark ? '#A3B5AA' : '#4B5563';
+  const activeStroke = isDark ? '#F1F5F2' : '#15211C';
+  const pillFill = isDark ? '#1D2923' : '#EEF2ED';
+  const pillStroke = isDark ? 'rgba(205, 224, 212, 0.22)' : '#CBD4C7';
+  const canvasFill = isDark ? '#141C19' : '#FAFBF9';
 
   const pillBtnStyle = (active: boolean) => ({
     display: 'inline-flex',
@@ -267,159 +554,13 @@ export function TreeTopology({
 
   const handleSelectAxis = (ax: AxisName) => {
     setFocusedAxis(ax);
+    setShowAllAxes(false);
     const axisRows = byAxis.get(ax) ?? [];
     const target =
       (onlyRevisions ? axisRows.find((r) => graftByNode.has(r.node_id)) : undefined) ??
       axisRows.find((r) => graftByNode.has(r.node_id)) ??
       axisRows[0];
     if (target) setSelectedId(target.node_id);
-  };
-
-  const renderTierGroup = (
-    axis: AxisName,
-    accent: string,
-    tier: 1 | 2 | 3,
-    label: string,
-    items: ResponseRecord[]
-  ) => {
-    if (items.length === 0) return null;
-    return (
-      <div
-        key={`${axis}-t${tier}`}
-        style={{
-          position: 'relative',
-          paddingLeft: '20px',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '8px',
-        }}
-      >
-        {/* Horizontal branch connector tick */}
-        <span
-          aria-hidden="true"
-          style={{
-            position: 'absolute',
-            left: '-2px',
-            top: '11px',
-            width: '16px',
-            height: '2px',
-            borderRadius: '2px',
-            background: `${accent}88`,
-          }}
-        />
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '8px',
-            fontSize: '0.76rem',
-            fontWeight: 700,
-            color: 'var(--quiet)',
-          }}
-        >
-          <span>{label}</span>
-          <span className="oa-mono" style={{ fontSize: '0.72rem', opacity: 0.72 }}>
-            {items.length}
-          </span>
-        </div>
-
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
-            gap: '8px',
-          }}
-        >
-          {items.map((r) => {
-            const active = selectedId === r.node_id;
-            const isGraft = graftByNode.has(r.node_id);
-            const borderCol = active
-              ? 'var(--ink-strong)'
-              : isGraft
-              ? '#D97757'
-              : 'var(--card-border)';
-
-            return (
-              <button
-                key={r.node_id}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setSelectedId(active ? null : r.node_id)}
-                style={{
-                  textAlign: 'left',
-                  padding: '10px 12px',
-                  borderRadius: '10px',
-                  background: isGraft ? nodeFillGraft : 'var(--card-soft)',
-                  border: active ? `1.5px solid ${borderCol}` : `1px solid ${borderCol}`,
-                  borderLeft: `3px solid ${isGraft ? '#D97757' : accent}`,
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '4px',
-                  cursor: 'pointer',
-                  minWidth: 0,
-                  transition: 'border-color 0.14s ease, background-color 0.14s ease',
-                }}
-              >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px' }}>
-                  <span
-                    style={{
-                      fontSize: '0.8rem',
-                      fontWeight: 700,
-                      color: isGraft ? nodeTextGraft : 'var(--ink-strong)',
-                      whiteSpace: 'nowrap',
-                      overflow: 'hidden',
-                      textOverflow: 'ellipsis',
-                    }}
-                  >
-                    {getSubdomainLabel(r)}
-                  </span>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', flexShrink: 0 }}>
-                    {isGraft && (
-                      <span
-                        className="oa-mono"
-                        style={{
-                          fontSize: '0.68rem',
-                          fontWeight: 700,
-                          color: nodeTextGraft,
-                          padding: '1px 6px',
-                          borderRadius: '999px',
-                          background: isDark ? 'rgba(217, 119, 87, 0.22)' : 'rgba(217, 119, 87, 0.16)',
-                        }}
-                      >
-                        {isIt ? 'Rev' : 'Rev'}
-                      </span>
-                    )}
-                    <span
-                      className="oa-mono"
-                      style={{
-                        fontSize: '0.68rem',
-                        color: 'var(--quiet)',
-                        fontWeight: 600,
-                      }}
-                    >
-                      T{r.tier}
-                    </span>
-                  </span>
-                </div>
-                <span
-                  style={{
-                    fontSize: '0.82rem',
-                    color: 'var(--quiet)',
-                    lineHeight: 1.35,
-                    display: '-webkit-box',
-                    WebkitLineClamp: 2,
-                    WebkitBoxOrient: 'vertical',
-                    overflow: 'hidden',
-                  }}
-                >
-                  {getChoiceText(r)}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-    );
   };
 
   const treeViewport = (
@@ -451,30 +592,16 @@ export function TreeTopology({
           flexWrap: 'wrap',
           justifyContent: 'space-between',
           alignItems: 'center',
-          gap: '10px',
-          padding: '12px 16px',
+          gap: '8px',
+          padding: '11px 14px',
           borderBottom: '1px solid var(--hair)',
           background: 'var(--card-soft)',
+          flexShrink: 0,
         }}
       >
-        <div
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '8px',
-            padding: '5px 12px',
-            borderRadius: '999px',
-            background: '#234739',
-            color: '#FFFFFF',
-            fontSize: '0.82rem',
-            fontWeight: 700,
-          }}
-        >
-          <span>{isIt ? 'Inizio' : 'Start'}</span>
-          <span className="oa-mono" style={{ fontSize: '0.74rem', fontWeight: 500, color: '#C6D8CE' }}>
-            {Math.round(coherence)}% · {activeResponses.length} {isIt ? 'domande' : 'questions'}
-          </span>
-        </div>
+        <span className="oa-mono" style={{ fontSize: '0.75rem', color: 'var(--quiet)', fontWeight: 600 }}>
+          {Math.round(coherence)}% {isIt ? 'coerenza' : 'coherence'} · {activeResponses.length} {isIt ? 'domande' : 'questions'}
+        </span>
 
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
           {activeGrafts.length > 0 && (
@@ -519,163 +646,324 @@ export function TreeTopology({
         </div>
       </div>
 
-      {/* Scrollable clean vertical body */}
+      {/* Vertical SVG Mind-Map Scrollable Body */}
       <div
         style={{
-          padding: fullscreen ? '16px' : '14px 16px',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '16px',
           flex: fullscreen ? 1 : undefined,
           minHeight: 0,
+          overflowX: 'auto',
           overflowY: fullscreen ? 'auto' : undefined,
           WebkitOverflowScrolling: 'touch',
           overscrollBehavior: fullscreen ? 'contain' : undefined,
+          background: canvasFill,
+          padding: '12px 10px',
         }}
       >
-        {/* 6 Axis Root Cards */}
-        <div className="oa-tree-axes-grid">
-          {populatedAxes.map((ax) => {
-            const arr = byAxis.get(ax) ?? [];
-            const grafts = graftCountByAxis.get(ax) ?? 0;
-            const accent = AXIS_COLORS[ax] ?? '#234739';
-            const isSelected = showAllAxes || focusedAxis === ax;
-            const firstT1 = arr.find((r) => r.tier === 1) ?? arr[0];
-
+        <svg
+          viewBox={`0 0 ${SVG_W} ${mapLayout.totalH}`}
+          style={{
+            width: '100%',
+            minWidth: '580px',
+            maxWidth: '880px',
+            height: 'auto',
+            display: 'block',
+            margin: '0 auto',
+          }}
+          role="img"
+          aria-label={isIt ? 'Mappa mentale verticale delle risposte' : 'Vertical mind-map reasoning tree'}
+        >
+          {/* Root -> 6 Axis Bezier Curves */}
+          {mapLayout.axisBoxes.map((b) => {
+            const active = showAllAxes || focusedAxis === b.axis;
             return (
-              <button
-                key={ax}
-                type="button"
-                onClick={() => handleSelectAxis(ax)}
-                style={{
-                  textAlign: 'left',
-                  padding: '10px 11px',
-                  borderRadius: '10px',
-                  background: isSelected ? 'var(--brand-soft)' : 'var(--card-soft)',
-                  border: isSelected ? `1.5px solid ${accent}` : '1px solid var(--card-border)',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '6px',
-                  cursor: 'pointer',
-                  minWidth: 0,
-                  transition: 'border-color 0.14s ease, background-color 0.14s ease',
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px' }}>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', minWidth: 0 }}>
-                    <AxisBadge axis={ax} size={24} iconSize={12} />
-                    <strong style={{ fontSize: '0.84rem', color: 'var(--ink-strong)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                      {getAxisLabel(ax)}
-                    </strong>
-                  </span>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', flexShrink: 0 }}>
-                    {grafts > 0 && (
-                      <span
-                        className="oa-mono"
-                        title={isIt ? `${grafts} revisioni` : `${grafts} revisions`}
-                        style={{
-                          width: '7px',
-                          height: '7px',
-                          borderRadius: '50%',
-                          background: '#D97757',
-                          display: 'inline-block',
-                        }}
-                      />
-                    )}
-                    <span className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--quiet)', fontWeight: 600 }}>
-                      {arr.length}
-                    </span>
-                  </span>
-                </div>
-                {firstT1 && (
-                  <span
-                    style={{
-                      fontSize: '0.76rem',
-                      color: 'var(--quiet)',
-                      whiteSpace: 'nowrap',
-                      overflow: 'hidden',
-                      textOverflow: 'ellipsis',
-                    }}
-                  >
-                    {getChoiceText(firstT1)}
-                  </span>
-                )}
-              </button>
+              <path
+                key={`root-to-${b.axis}`}
+                d={vCurve(SPINE_X, ROOT_Y + ROOT_H / 2, b.x, b.y - AXIS_H / 2)}
+                fill="none"
+                stroke={b.accent}
+                strokeWidth={active ? 2.2 : 1.5}
+                strokeOpacity={active ? 0.92 : 0.34}
+              />
             );
           })}
-        </div>
 
-        {/* Expanded Vertical Axis Branches */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-          {visibleAxes.map((ax) => {
-            const raw = byAxis.get(ax) ?? [];
-            const rows = onlyRevisions ? raw.filter((r) => graftByNode.has(r.node_id)) : raw;
-            const accent = AXIS_COLORS[ax] ?? '#234739';
-            const t1 = rows.filter((r) => r.tier === 1);
-            const t2 = rows.filter((r) => r.tier === 2);
-            const t3 = rows.filter((r) => r.tier === 3);
+          {/* Central Vertical Spine Segments */}
+          {mapLayout.spines.map((seg) => (
+            <path
+              key={seg.key}
+              d={seg.x1 === seg.x2 ? `M ${seg.x1} ${seg.y1} L ${seg.x2} ${seg.y2}` : vCurve(seg.x1, seg.y1, seg.x2, seg.y2)}
+              fill="none"
+              stroke={seg.stroke}
+              strokeWidth={seg.width ?? 2}
+              strokeOpacity={seg.opacity ?? 0.72}
+              strokeLinecap="round"
+            />
+          ))}
 
+          {/* Mind-Map Curved Left/Right Branches into Nodes */}
+          {mapLayout.nodes.map((n) => {
+            if (n.side === 'center') return null;
+            const isGraft = graftByNode.has(n.r.node_id);
+            const edgeX = n.side === 'left' ? n.x + n.w / 2 : n.x - n.w / 2;
+            const stroke = isGraft ? '#D97757' : n.accent;
             return (
-              <div
-                key={ax}
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '12px',
-                  paddingTop: showAllAxes ? '14px' : '4px',
-                  borderTop: showAllAxes ? '1px solid var(--hair)' : 'none',
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
-                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-                    <AxisIcon axis={ax} size={16} color={accent} />
-                    <strong style={{ fontSize: '0.96rem', color: 'var(--ink-strong)' }}>
-                      {getAxisLabel(ax)}
-                    </strong>
-                    <span className="oa-mono" style={{ fontSize: '0.76rem', color: 'var(--quiet)' }}>
-                      {rows.length} {isIt ? (rows.length === 1 ? 'risposta' : 'risposte') : (rows.length === 1 ? 'answer' : 'answers')}
-                    </span>
-                  </div>
-                  {showAllAxes && (
-                    <button
-                      type="button"
-                      className="oa-ghost-btn"
-                      style={{ fontSize: '0.76rem', padding: '2px 8px' }}
-                      onClick={() => {
-                        setFocusedAxis(ax);
-                        setShowAllAxes(false);
-                      }}
-                    >
-                      <Minimize2 size={12} aria-hidden="true" />
-                      <span>{isIt ? 'Focus' : 'Focus'}</span>
-                    </button>
-                  )}
-                </div>
-
-                {rows.length === 0 ? (
-                  <p className="oa-muted" style={{ margin: '0 0 0 4px', fontSize: '0.84rem' }}>
-                    {isIt ? 'Nessuna revisione in questo asse.' : 'No revisions on this axis.'}
-                  </p>
-                ) : (
-                  <div
-                    style={{
-                      marginLeft: '7px',
-                      borderLeft: `2px solid ${accent}66`,
-                      display: 'flex',
-                      flexDirection: 'column',
-                      gap: '16px',
-                      paddingBottom: '4px',
-                    }}
-                  >
-                    {renderTierGroup(ax, accent, 1, isIt ? 'Base' : 'Core', t1)}
-                    {renderTierGroup(ax, accent, 2, isIt ? 'Approfondimenti' : 'Follow-ups', t2)}
-                    {renderTierGroup(ax, accent, 3, isIt ? 'Casi limite' : 'Deep trade-offs', t3)}
-                  </div>
-                )}
-              </div>
+              <path
+                key={`br-${n.r.node_id}`}
+                d={branchCurveSide(SPINE_X, n.branchFromY, edgeX, n.y)}
+                fill="none"
+                stroke={stroke}
+                strokeWidth={isGraft ? 2.2 : 1.8}
+                strokeOpacity={isGraft ? 0.95 : 0.7}
+                strokeDasharray={isGraft ? '4 4' : undefined}
+                strokeLinecap="round"
+              />
             );
           })}
-        </div>
+
+          {/* Root Node */}
+          <g transform={`translate(${SPINE_X}, ${ROOT_Y})`}>
+            <rect
+              x={-125}
+              y={-ROOT_H / 2}
+              width={250}
+              height={ROOT_H}
+              rx="14"
+              fill="#234739"
+              stroke={isDark ? '#5E8372' : '#19352A'}
+              strokeWidth={isDark ? 1.4 : 1.8}
+            />
+            <text y="-3" textAnchor="middle" fill="#FFFFFF" fontSize="13.5" fontWeight="700" fontFamily={SANS}>
+              {isIt ? 'Inizio' : 'Start'}
+            </text>
+            <text y="13" textAnchor="middle" fill="#C6D8CE" fontSize="10.2" fontFamily={SANS}>
+              {Math.round(coherence)}% {isIt ? 'Coerenza' : 'Coherence'} · {activeResponses.length} {isIt ? 'domande' : 'questions'}
+            </text>
+          </g>
+
+          {/* 6 Axis Root Selector Nodes */}
+          {mapLayout.axisBoxes.map((b) => {
+            const active = showAllAxes || focusedAxis === b.axis;
+            return (
+              <g
+                key={`ax-${b.axis}`}
+                transform={`translate(${b.x}, ${b.y})`}
+                onClick={() => handleSelectAxis(b.axis)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') handleSelectAxis(b.axis);
+                }}
+                style={{ cursor: 'pointer' }}
+              >
+                <rect
+                  x={-AXIS_W / 2}
+                  y={-AXIS_H / 2}
+                  width={AXIS_W}
+                  height={AXIS_H}
+                  rx="11"
+                  fill={active ? (isDark ? '#1D2E27' : '#EFF4F0') : nodeFillNormal}
+                  stroke={active ? b.accent : pillStroke}
+                  strokeWidth={active ? 2.2 : 1.2}
+                />
+                <rect x={-AXIS_W / 2 + 10} y={-14} width={22} height={22} rx="6" fill={b.accent} />
+                <AxisSvgGlyph axis={b.axis} x={-AXIS_W / 2 + 21} y={-3} size={13} color="#FFFFFF" />
+                <text
+                  x={-AXIS_W / 2 + 38}
+                  y={0}
+                  textAnchor="start"
+                  fill={nodeTextMain}
+                  fontSize="10.2"
+                  fontWeight="700"
+                  fontFamily={SANS}
+                >
+                  {trunc(getAxisLabel(b.axis), 10)}
+                </text>
+                <text
+                  x={0}
+                  y={18}
+                  textAnchor="middle"
+                  fill={nodeTextSub}
+                  fontSize="9.2"
+                  fontWeight="600"
+                  fontFamily={SANS}
+                >
+                  {b.count} {isIt ? 'risp.' : 'ans.'}
+                </text>
+                {b.grafts > 0 && (
+                  <circle cx={AXIS_W / 2 - 10} cy={-AXIS_H / 2 + 10} r="4.2" fill="#D97757" />
+                )}
+              </g>
+            );
+          })}
+
+          {/* Axis Headers & Tier Pills on the Vertical Spine */}
+          {mapLayout.pills.map((p) => {
+            if (p.kind === 'axis' && p.axis) {
+              return (
+                <g key={p.key} transform={`translate(${p.x}, ${p.y})`}>
+                  <rect
+                    x={-p.w / 2}
+                    y={-p.h / 2}
+                    width={p.w}
+                    height={p.h}
+                    rx="12"
+                    fill={nodeFillNormal}
+                    stroke={p.accent}
+                    strokeWidth="1.8"
+                  />
+                  <rect x={-p.w / 2 + 10} y={-11} width={22} height={22} rx="6" fill={p.accent} />
+                  <AxisSvgGlyph axis={p.axis} x={-p.w / 2 + 21} y={0} size={13} color="#FFFFFF" />
+                  <text
+                    x={-p.w / 2 + 40}
+                    y={4}
+                    textAnchor="start"
+                    fill={nodeTextMain}
+                    fontSize="12"
+                    fontWeight="700"
+                    fontFamily={SANS}
+                  >
+                    {p.label}
+                  </text>
+                  <text
+                    x={p.w / 2 - 14}
+                    y={4}
+                    textAnchor="end"
+                    fill={nodeTextSub}
+                    fontSize="10"
+                    fontWeight="600"
+                    fontFamily={SANS}
+                  >
+                    {p.count}
+                  </text>
+                </g>
+              );
+            }
+            return (
+              <g key={p.key} transform={`translate(${p.x}, ${p.y})`}>
+                <rect
+                  x={-p.w / 2}
+                  y={-p.h / 2}
+                  width={p.w}
+                  height={p.h}
+                  rx="12"
+                  fill={pillFill}
+                  stroke={pillStroke}
+                  strokeWidth="1"
+                />
+                <text
+                  y={4}
+                  textAnchor="middle"
+                  fill={nodeTextSub}
+                  fontSize="9.8"
+                  fontWeight="700"
+                  fontFamily={SANS}
+                >
+                  {p.label}
+                </text>
+              </g>
+            );
+          })}
+
+          {/* Empty filtered axis hint */}
+          {mapLayout.emptyMsgs.map((em) => (
+            <text
+              key={em.key}
+              x={SPINE_X}
+              y={em.y}
+              textAnchor="middle"
+              fill={nodeTextSub}
+              fontSize="11.5"
+              fontFamily={SANS}
+            >
+              {em.text}
+            </text>
+          ))}
+
+          {/* Mind-Map Flowchart Node Boxes */}
+          {mapLayout.nodes.map((n) => {
+            const active = selectedId === n.r.node_id;
+            const isGraft = graftByNode.has(n.r.node_id);
+            const stroke = active ? activeStroke : isGraft ? '#D97757' : n.accent;
+            const fill = isGraft ? nodeFillGraft : nodeFillNormal;
+            const maxTitle = n.side === 'center' ? 38 : 26;
+            const maxChoice = n.side === 'center' ? 56 : 42;
+            const leftX = -n.w / 2;
+
+            return (
+              <g
+                key={n.r.node_id}
+                transform={`translate(${n.x}, ${n.y})`}
+                onClick={() => setSelectedId(active ? null : n.r.node_id)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') setSelectedId(active ? null : n.r.node_id);
+                }}
+                style={{ cursor: 'pointer' }}
+              >
+                <rect
+                  x={leftX}
+                  y={-NODE_H / 2}
+                  width={n.w}
+                  height={NODE_H}
+                  rx="12"
+                  fill={fill}
+                  stroke={stroke}
+                  strokeWidth={active ? 2.6 : 1.5}
+                />
+                {/* Accent icon badge */}
+                <rect x={leftX + 11} y={-21} width={22} height={22} rx="6" fill={isGraft ? '#B85D3B' : n.accent} />
+                <AxisSvgGlyph axis={n.r.category} x={leftX + 22} y={-10} size={13} color="#FFFFFF" />
+
+                {/* Subdomain title */}
+                <text
+                  x={leftX + 41}
+                  y={-7}
+                  textAnchor="start"
+                  fill={isGraft ? nodeTextGraft : nodeTextMain}
+                  fontSize="11.5"
+                  fontWeight="700"
+                  fontFamily={SANS}
+                >
+                  {trunc(getSubdomainLabel(n.r), maxTitle)}
+                </text>
+
+                {/* Right-side Tier / Revision badges */}
+                {isGraft && (
+                  <g transform={`translate(${n.w / 2 - 46}, -10)`}>
+                    <rect x={-16} y={-9} width={32} height={17} rx="8.5" fill={isDark ? 'rgba(217,119,87,0.28)' : 'rgba(217,119,87,0.18)'} />
+                    <text y={3} textAnchor="middle" fill={nodeTextGraft} fontSize="8.5" fontWeight="700" fontFamily={SANS}>
+                      Rev
+                    </text>
+                  </g>
+                )}
+                <text
+                  x={n.w / 2 - 12}
+                  y={-7}
+                  textAnchor="end"
+                  fill={nodeTextSub}
+                  fontSize="9.5"
+                  fontWeight="700"
+                  fontFamily={SANS}
+                >
+                  T{n.r.tier}
+                </text>
+
+                {/* Choice label */}
+                <text
+                  x={leftX + 12}
+                  y={16}
+                  textAnchor="start"
+                  fill={nodeTextSub}
+                  fontSize="10.5"
+                  fontFamily={SANS}
+                >
+                  {trunc(getChoiceText(n.r), maxChoice)}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
       </div>
 
       {/* Docked Inspector bar (works identically inline and in mobile fullscreen) */}
