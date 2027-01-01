@@ -537,193 +537,129 @@ export default function PlayCatalogTestPage() {
         </div>
 
         {/* Thin Progress Rail */}
-        <div className="oa-progress-rail">
-          <div style={{ width: `${progressPct}%`, height: '100%', background: 'var(--accent-em)', transition: 'width 0.2s ease' }} />
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+          <div className="oa-progress-rail">
+            <div style={{ width: `${progressPct}%`, height: '100%', background: 'var(--accent-em)', transition: 'width 0.2s ease' }} />
+          </div>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.88rem', fontWeight: 600, color: 'var(--ink-strong)' }}>
+            <span className="oa-mono">
+              {Math.min(totalCount, answeredCount + 1)} / {totalCount}
+            </span>
+          </div>
         </div>
 
         {!completed && currentQuestion && (
-          <div className="oa-deck-wrap">
-            {deckQueue.length > 2 && <div className="oa-deck-peek oa-deck-peek-2" aria-hidden="true" />}
-            {deckQueue.length > 1 && <div className="oa-deck-peek oa-deck-peek-1" aria-hidden="true" />}
-
-            <section
-              key={currentQuestion.id}
-              className={`oa-card oa-deck-front${isDeferring ? ' oa-card-deferring' : ''}`}
+          <section
+            key={currentQuestion.id}
+            className={`oa-card oa-card-enter${isDeferring ? ' oa-card-deferring' : ''}`}
+            style={{
+              background: 'var(--card-bg)',
+              border: isCurrentDeferred ? '1.5px solid var(--accent-em)' : '1px solid var(--card-border)',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '1rem',
+              padding: 'clamp(22px, 3vw, 32px)',
+            }}
+          >
+            <h2
+              className="oa-serif"
               style={{
-                background: 'var(--card-bg)',
-                border: isCurrentDeferred ? '1.5px solid #D97706' : '1px solid var(--card-border)',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '0.95rem',
+                margin: 0,
+                fontSize: 'clamp(21px, 2.8vw, 27px)',
+                lineHeight: 1.28,
+                color: 'var(--ink-strong)',
               }}
             >
-              <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
-                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px' }}>
-                  <span
-                    aria-hidden="true"
+              <GlossaryText
+                text={isIt ? currentQuestion.prompt_it : currentQuestion.prompt_en}
+                locale={locale}
+                onSelectTerm={setActiveTerm}
+              />
+            </h2>
+
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', marginTop: '-6px', fontSize: '0.88rem', fontWeight: 600, color: 'var(--quiet)' }}>
+              <TestTopicIcon icon={test.icon} category={test.category} color={test.accent} />
+              <span>{isIt ? test.title_it : test.title_en}</span>
+            </div>
+
+            {activeTerm && (
+              <GlossaryTooltip entry={activeTerm} locale={locale} onClose={() => setActiveTerm(null)} />
+            )}
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '2px' }}>
+              {currentQuestion.choices.map((ch) => {
+                const selected = answers[currentQuestion.id] === ch.id;
+                const chLabel = isIt ? ch.label_it : ch.label_en;
+                return (
+                  <div
+                    key={ch.id}
+                    className="oa-card-hover oa-option-btn"
                     style={{
-                      width: '26px',
-                      height: '26px',
-                      borderRadius: '8px',
-                      background: `${test.accent}18`,
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      flexShrink: 0,
+                      position: 'relative',
+                      textAlign: 'left',
+                      borderRadius: '10px',
+                      background: selected ? 'var(--brand-soft)' : 'var(--card-soft)',
+                      border: selected ? `1.5px solid ${test.accent}` : '1px solid var(--card-border)',
+                      color: 'var(--ink-strong)',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '3px',
                     }}
                   >
-                    <TestTopicIcon icon={test.icon} category={test.category} color={test.accent} />
-                  </span>
-                  <span className="oa-mono" style={{ fontSize: '0.74rem', fontWeight: 700, color: 'var(--ink-strong)' }}>
-                    {LENGTH_META[lengthMode].label.toUpperCase()} · {answeredCount} / {totalCount}
-                  </span>
-                  {deferredIds.length > 0 && (
-                    <span
-                      className="oa-pill"
-                      style={{
-                        background: isDark ? 'rgba(245, 158, 11, 0.16)' : '#FEF3C7',
-                        borderColor: isDark ? 'rgba(245, 158, 11, 0.45)' : '#F59E0B',
-                        color: isDark ? '#FCD34D' : '#92400E',
-                        fontWeight: 700,
-                      }}
-                    >
-                      {deferredIds.length} {isIt ? 'rimandate' : 'deferred'}
-                    </span>
-                  )}
-                </div>
-
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '0.74rem', color: 'var(--quiet)' }}>
-                    <Clock size={12} aria-hidden="true" />
-                    {deckQueue.length <= 3 ? '< 1 min' : `~${estMinutes} min`}
-                  </span>
-                  <button
-                    type="button"
-                    className="oa-btn oa-btn-secondary"
-                    style={{ padding: '0.26rem 0.62rem', fontSize: '0.74rem', fontWeight: largeText ? 700 : 500 }}
-                    onClick={() => setLargeText((v) => !v)}
-                  >
-                    {largeText ? 'A−' : 'A+'}
-                  </button>
-                </div>
-              </div>
-
-              <h2
-                className="oa-serif"
-                style={{
-                  margin: 0,
-                  fontSize: largeText ? 'clamp(24px, 3.2vw, 31px)' : 'clamp(21px, 2.8vw, 27px)',
-                  lineHeight: 1.25,
-                  color: 'var(--ink-strong)',
-                }}
-              >
-                <GlossaryText
-                  text={isIt ? currentQuestion.prompt_it : currentQuestion.prompt_en}
-                  locale={locale}
-                  onSelectTerm={setActiveTerm}
-                />
-              </h2>
-
-              <p style={{ margin: 0, fontSize: largeText ? '1rem' : '0.92rem', color: 'var(--quiet)', lineHeight: 1.48 }}>
-                <GlossaryText
-                  text={isIt ? currentQuestion.context_it : currentQuestion.context_en}
-                  locale={locale}
-                  onSelectTerm={setActiveTerm}
-                />
-              </p>
-
-              {activeTerm && (
-                <GlossaryTooltip entry={activeTerm} locale={locale} onClose={() => setActiveTerm(null)} />
-              )}
-
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '2px' }}>
-                {currentQuestion.choices.map((ch) => {
-                  const selected = answers[currentQuestion.id] === ch.id;
-                  const chLabel = isIt ? ch.label_it : ch.label_en;
-                  return (
-                    <div
-                      key={ch.id}
-                      className="oa-card-hover oa-option-btn"
-                      style={{
-                        position: 'relative',
-                        textAlign: 'left',
-                        borderRadius: '12px',
-                        background: selected ? 'var(--brand-soft)' : 'var(--card-soft)',
-                        border: selected ? `2px solid ${test.accent}` : '1px solid var(--card-border)',
-                        color: 'var(--ink-strong)',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        gap: '3px',
-                      }}
-                    >
-                      <button
-                        type="button"
-                        className="oa-option-hit"
-                        aria-pressed={selected}
-                        aria-label={chLabel}
-                        onClick={() => handleSelect(ch.id)}
-                      />
-                      <div style={{ position: 'relative', zIndex: 1, pointerEvents: 'none', display: 'flex', flexDirection: 'column', gap: '3px' }}>
-                        <strong style={{ fontSize: largeText ? '1.08rem' : '0.98rem' }}>
-                          <GlossaryText
-                            text={chLabel}
-                            locale={locale}
-                            onSelectTerm={setActiveTerm}
-                          />
-                        </strong>
-                        <span style={{ fontSize: largeText ? '0.96rem' : '0.86rem', color: 'var(--quiet)', lineHeight: 1.45 }}>
-                          <GlossaryText
-                            text={isIt ? ch.reasoning_it : ch.reasoning_en}
-                            locale={locale}
-                            onSelectTerm={setActiveTerm}
-                          />
-                        </span>
-                      </div>
+                    <button
+                      type="button"
+                      className="oa-option-hit"
+                      aria-pressed={selected}
+                      aria-label={chLabel}
+                      onClick={() => handleSelect(ch.id)}
+                    />
+                    <div style={{ position: 'relative', zIndex: 1, pointerEvents: 'none', display: 'flex', flexDirection: 'column', gap: '3px' }}>
+                      <strong style={{ fontSize: '0.97rem' }}>
+                        <GlossaryText
+                          text={chLabel}
+                          locale={locale}
+                          onSelectTerm={setActiveTerm}
+                        />
+                      </strong>
+                      <span style={{ fontSize: '0.88rem', color: 'var(--quiet)', lineHeight: 1.45 }}>
+                        <GlossaryText
+                          text={isIt ? ch.reasoning_it : ch.reasoning_en}
+                          locale={locale}
+                          onSelectTerm={setActiveTerm}
+                        />
+                      </span>
                     </div>
-                  );
-                })}
-              </div>
+                  </div>
+                );
+              })}
+            </div>
 
-              <div
-                style={{
-                  display: 'flex',
-                  flexWrap: 'wrap',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  gap: '8px',
-                  paddingTop: '0.55rem',
-                  borderTop: '1px solid var(--hair)',
-                }}
-              >
-                {deckQueue.length > 1 ? (
-                  <button
-                    type="button"
-                    className="oa-btn oa-btn-secondary"
-                    style={{
-                      padding: '0.46rem 0.9rem',
-                      fontSize: '0.8rem',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '5px',
-                      fontWeight: 500,
-                    }}
-                    onClick={handleDefer}
-                  >
-                    <RotateCcw size={13} aria-hidden="true" />
-                    {isIt ? 'Rimanda in fondo' : 'Send to back'}
-                  </button>
-                ) : (
-                  <span style={{ fontSize: '0.76rem', color: 'var(--quiet)' }}>
-                    {isIt ? 'Ultima carta rimasta' : 'Last remaining card'}
-                  </span>
-                )}
-
-                <span className="oa-hide-mobile" style={{ fontSize: '0.74rem', color: 'var(--quiet)' }}>
-                  {isIt ? 'Tocca le parole sottolineate per il significato' : 'Tap underlined terms for plain meanings'}
-                </span>
-              </div>
-            </section>
-          </div>
+            <div
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                gap: '8px',
+                paddingTop: '0.6rem',
+                borderTop: '1px solid var(--hair)',
+              }}
+            >
+              {deckQueue.length > 1 ? (
+                <button
+                  type="button"
+                  className="oa-btn oa-btn-secondary"
+                  style={{ padding: '0.46rem 0.9rem', fontSize: '0.84rem' }}
+                  onClick={handleDefer}
+                >
+                  <RotateCcw size={13} aria-hidden="true" />
+                  {isIt ? 'Rimanda' : 'Skip'}
+                </button>
+              ) : (
+                <span />
+              )}
+            </div>
+          </section>
         )}
 
         {completed && result && topArchetype && (

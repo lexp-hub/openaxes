@@ -1,20 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
-import Link from 'next/link';
 import { Clock, RotateCcw, Scale } from 'lucide-react';
-import { AXIS_COLORS, AxisIcon } from '@/components/icons/AxisIcon';
 import { Shell } from '@/components/layout/Shell';
 import { BranchIndicator } from '@/components/questionnaire/BranchIndicator';
 import { QuestionCard } from '@/components/questionnaire/QuestionCard';
 import conflictsData from '@/data/values/conflicts.json';
 import { MODE_CONFIGS } from '@/engine/dag/traversal';
-import { AxisName, CORE_AXES_ORDER } from '@/engine/dag/types';
-import { computeAggregateMeanDoubt } from '@/engine/math/doubt';
 import type { ConflictDef, ConflictSide } from '@/engine/math/projectionsExtended';
 import { clearAllSiteData } from '@/engine/state/clearSiteData';
 import { useOpenAxesStore } from '@/engine/state/store';
-import { AXIS_IT, UI_COPY } from '@/i18n/translations';
+import { UI_COPY } from '@/i18n/translations';
 import { useLocaleStore } from '@/i18n/useLocale';
 
 const CURATED_CONFLICT_IDS = [
@@ -39,16 +35,11 @@ export default function EvaluatePage() {
   const {
     mode,
     status,
-    positions,
-    doubt,
     dag,
     currentNodeId,
     visitedNodeIds,
-    branchQueue,
     deferredNodeIds,
     historyStack,
-    responses,
-    recalibrationEvents,
     conflictOverrides,
     setConflictOverride,
     startSession,
@@ -59,7 +50,6 @@ export default function EvaluatePage() {
     finishEarly,
     hydrateCheckpoint,
   } = useOpenAxesStore();
-  const [asideOpen, setAsideOpen] = useState(false);
   const [showConflictsStep, setShowConflictsStep] = useState(false);
   const [conflictIdx, setConflictIdx] = useState(0);
   const [confirmReset, setConfirmReset] = useState(false);
@@ -78,7 +68,6 @@ export default function EvaluatePage() {
     }
     clearAllSiteData();
     setShowConflictsStep(false);
-    setAsideOpen(false);
     setConflictIdx(0);
     setConfirmReset(false);
   };
@@ -135,7 +124,6 @@ export default function EvaluatePage() {
   };
 
   const currentNode = currentNodeId ? dag.nodeMap.get(currentNodeId) : undefined;
-  const coherence = Math.max(0, 100 - computeAggregateMeanDoubt(doubt));
   const targetNodes = MODE_CONFIGS[mode].targetNodes;
   const remainingCount = Math.max(1, targetNodes - visitedNodeIds.length);
   const canDefer = remainingCount > 1;
@@ -146,11 +134,6 @@ export default function EvaluatePage() {
   );
   const reviewingDeferred =
     deferredNodeIds.length > 0 && nonDeferredRemaining === 0 && Boolean(currentNodeId);
-
-  const axisCounts: Partial<Record<AxisName, number>> = {};
-  for (const r of responses) {
-    axisCounts[r.category] = (axisCounts[r.category] ?? 0) + 1;
-  }
 
   return (
     <Shell>
@@ -339,26 +322,13 @@ export default function EvaluatePage() {
               </button>
             ))}
           </div>
-
-          <p className="oa-muted" style={{ margin: 0, fontSize: '0.82rem' }}>
-            {isIt
-              ? 'Mazzo mescolato e salvato sul dispositivo · puoi rimandare le domande difficili in fondo.'
-              : 'Shuffled deck saved on your device · send tricky questions to the back anytime.'}
-          </p>
         </div>
       ) : (
         <div style={{ maxWidth: '700px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '1.1rem' }}>
           <BranchIndicator
             mode={mode}
-            tier={currentNode.tier}
             visitedCount={visitedNodeIds.length}
-            branchQueueLength={branchQueue.length}
-            recalibrationCount={recalibrationEvents.length}
-            deferredCount={deferredNodeIds.length}
-            remainingCount={remainingCount}
             isReviewingDeferred={reviewingDeferred}
-            axisCounts={axisCounts}
-            doubt={doubt}
           />
 
           <QuestionCard
@@ -368,43 +338,27 @@ export default function EvaluatePage() {
             onUndo={undoLastChoice}
             canDefer={canDefer}
             canUndo={historyStack.length > 0}
-            remainingCount={remainingCount}
             isDeferredReview={reviewingDeferred}
           />
 
-          {/* Quiet utility row: Live Readout toggle + Finish Early button */}
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              gap: '10px',
-            }}
-          >
-            <button
-              type="button"
-              className="oa-btn oa-btn-secondary"
-              onClick={() => setAsideOpen((v) => !v)}
-              style={{ fontSize: '0.82rem', padding: '7px 14px' }}
+          {(visitedNodeIds.length > 0 || visitedNodeIds.length >= 12) && (
+            <div
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                gap: '10px',
+              }}
             >
-              <span>{t.liveTitle}</span>
-              <span className="oa-mono" style={{ fontSize: '0.76rem', color: 'var(--accent-em)', fontWeight: 700 }}>
-                {coherence.toFixed(0)}% {asideOpen ? '▾' : '▸'}
-              </span>
-            </button>
-
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
-              {visitedNodeIds.length > 0 && (
+              {visitedNodeIds.length > 0 ? (
                 <button
                   type="button"
-                  className="oa-btn oa-btn-secondary"
+                  className="oa-ghost-btn"
                   style={{
                     fontSize: '0.82rem',
-                    padding: '7px 13px',
-                    borderColor: confirmReset ? 'var(--accent-crimson)' : undefined,
-                    color: confirmReset ? 'var(--accent-crimson)' : undefined,
-                    fontWeight: confirmReset ? 600 : undefined,
+                    color: confirmReset ? 'var(--accent-crimson)' : 'var(--quiet)',
+                    fontWeight: confirmReset ? 600 : 500,
                   }}
                   onClick={handleResetTest}
                 >
@@ -415,12 +369,10 @@ export default function EvaluatePage() {
                       : isIt ? 'Azzera test' : 'Reset test'}
                   </span>
                 </button>
+              ) : (
+                <span />
               )}
-              {asideOpen && (
-                <Link href="/results" className="oa-btn oa-btn-secondary" style={{ fontSize: '0.82rem', padding: '7px 14px' }}>
-                  {t.viewTree}
-                </Link>
-              )}
+
               {visitedNodeIds.length >= 12 && (
                 <button
                   type="button"
@@ -428,45 +380,10 @@ export default function EvaluatePage() {
                   style={{ fontSize: '0.82rem', padding: '7px 15px' }}
                   onClick={finishEarly}
                 >
-                  {isIt
-                    ? `Vai al risultato ora (${visitedNodeIds.length} risp.) →`
-                    : `View result now (${visitedNodeIds.length} ans.) →`}
+                  {isIt ? 'Termina ora →' : 'Finish now →'}
                 </button>
               )}
             </div>
-          </div>
-
-          {asideOpen && (
-            <aside className="oa-card" style={{ padding: '1rem 1.2rem' }}>
-              <div className="oa-grid-2" style={{ gap: '0.55rem 1.25rem' }}>
-                {CORE_AXES_ORDER.map((axis, idx) => {
-                  const p = positions[idx] ?? 0;
-                  const d = doubt[idx] ?? 100;
-                  const axisLabel = isIt ? AXIS_IT[axis].name : axis;
-                  return (
-                    <div
-                      key={axis}
-                      style={{
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        fontSize: '0.82rem',
-                        borderBottom: '1px solid var(--card-border)',
-                        paddingBottom: '0.35rem',
-                      }}
-                    >
-                      <span className="oa-muted" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                        <AxisIcon axis={axis} size={14} color={AXIS_COLORS[axis]} />
-                        {axisLabel}
-                      </span>
-                      <span className="oa-mono">
-                        {p >= 0 ? `+${p.toFixed(0)}` : p.toFixed(0)}{' '}
-                        <span style={{ color: 'var(--quiet)' }}>({d.toFixed(0)}% {t.doubt})</span>
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
-            </aside>
           )}
         </div>
       )}

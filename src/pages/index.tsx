@@ -162,10 +162,6 @@ export default function HomePage() {
               <ArrowRight size={17} aria-hidden="true" />
             </button>
 
-            <span style={{ fontSize: '13px', color: 'var(--quiet)' }}>
-              {isIt ? '72 domande · Nessun account richiesto' : '72 questions · No account required'}
-            </span>
-
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px 22px', alignItems: 'center', marginTop: '4px' }}>
               <a
                 href="#depth"
@@ -277,9 +273,6 @@ export default function HomePage() {
                   >
                     <AxisBadge axis={axis.name} size={36} iconSize={18} />
                   </span>
-                  <span className="oa-mono" style={{ fontSize: '12px', fontWeight: 600, color: 'var(--quiet)' }}>
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
                 </div>
 
                 <div>
@@ -329,7 +322,7 @@ export default function HomePage() {
       {/* Band 9 — Single Dedicated Depth Selector Band (flush against dark footer) */}
       <section id="depth" ref={depthView.ref} data-reveal-group={depthView.state} className="oa-band-full-dark" style={{ scrollMarginTop: '96px' }}>
         <div className="oa-band-full-inner">
-          <h2 className="oa-serif" style={{ fontSize: 'clamp(26px, 3.4vw, 38px)', margin: '0 0 10px', color: '#FFFFFF' }}>
+          <h2 className="oa-serif" style={{ fontSize: 'clamp(26px, 3.4vw, 38px)', margin: '0 0 28px', color: '#FFFFFF' }}>
             {isIt ? (
               <>
                 Scegli la tua <em>profondità</em>.
@@ -340,11 +333,6 @@ export default function HomePage() {
               </>
             )}
           </h2>
-          <p className="oa-muted" style={{ margin: '0 0 32px', maxWidth: '520px', fontSize: '15.5px' }}>
-            {isIt
-              ? 'Le stesse tre durate valgono per OpenAxes e per ogni test dell’Archivio.'
-              : 'The same three lengths apply to OpenAxes and every test in the Archive.'}
-          </p>
 
           <div className="oa-grid-3">
             {MODES.map((modeKey, idx) => {

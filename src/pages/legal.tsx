@@ -80,10 +80,7 @@ export default function LegalPage() {
           className="oa-card"
           style={{ background: 'var(--card-bg)', border: '1px solid var(--card-border)', scrollMarginTop: '92px' }}
         >
-          <span className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--quiet)', fontWeight: 600 }}>
-            {isIt ? 'Privacy' : 'Privacy'}
-          </span>
-          <h2 className="oa-serif" style={{ margin: '4px 0 10px', fontSize: '24px' }}>
+          <h2 className="oa-serif" style={{ margin: '0 0 10px', fontSize: '24px' }}>
             {isIt ? 'Nessuna raccolta dati, nessuna profilazione' : 'Zero data collection, zero profiling'}
           </h2>
           <ul style={{ margin: 0, paddingLeft: '1.2rem', display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '14.5px', lineHeight: 1.55, color: 'var(--quiet)' }}>
@@ -113,10 +110,7 @@ export default function LegalPage() {
           className="oa-card"
           style={{ background: 'var(--card-bg)', border: '1px solid var(--card-border)', scrollMarginTop: '92px' }}
         >
-          <span className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--quiet)', fontWeight: 600 }}>
-            {isIt ? 'Memoria locale' : 'Local storage'}
-          </span>
-          <h2 className="oa-serif" style={{ margin: '4px 0 10px', fontSize: '24px' }}>
+          <h2 className="oa-serif" style={{ margin: '0 0 10px', fontSize: '24px' }}>
             {isIt ? 'Cosa resta sul tuo dispositivo' : 'What stays on your device'}
           </h2>
           <p style={{ margin: '0 0 12px', fontSize: '14.5px', lineHeight: 1.55, color: 'var(--quiet)' }}>
@@ -155,10 +149,7 @@ export default function LegalPage() {
           className="oa-card"
           style={{ background: 'var(--card-bg)', border: '1px solid var(--card-border)', scrollMarginTop: '92px' }}
         >
-          <span className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--quiet)', fontWeight: 600 }}>
-            {isIt ? 'Termini' : 'Terms'}
-          </span>
-          <h2 className="oa-serif" style={{ margin: '4px 0 10px', fontSize: '24px' }}>
+          <h2 className="oa-serif" style={{ margin: '0 0 10px', fontSize: '24px' }}>
             {isIt ? 'Uso educativo, gratuito e senza garanzie' : 'Free educational tool, provided “as is”'}
           </h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '14.5px', lineHeight: 1.55, color: 'var(--quiet)' }}>
@@ -188,10 +179,7 @@ export default function LegalPage() {
           className="oa-card"
           style={{ background: 'var(--card-bg)', border: '1px solid var(--card-border)', scrollMarginTop: '92px' }}
         >
-          <span className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--quiet)', fontWeight: 600 }}>
-            {isIt ? 'Open Source' : 'Open Source'}
-          </span>
-          <h2 className="oa-serif" style={{ margin: '4px 0 10px', fontSize: '24px' }}>
+          <h2 className="oa-serif" style={{ margin: '0 0 10px', fontSize: '24px' }}>
             {isIt ? 'Codice verificabile pubblicamente' : 'Publicly auditable source code'}
           </h2>
           <p style={{ margin: '0 0 10px', fontSize: '14.5px', lineHeight: 1.55, color: 'var(--quiet)' }}>
@@ -217,10 +205,7 @@ export default function LegalPage() {
           className="oa-card"
           style={{ background: 'var(--card-bg)', border: '1px solid var(--card-border)', scrollMarginTop: '92px' }}
         >
-          <span className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--quiet)', fontWeight: 600 }}>
-            {isIt ? 'Hosting' : 'Hosting'}
-          </span>
-          <h2 className="oa-serif" style={{ margin: '4px 0 10px', fontSize: '24px' }}>
+          <h2 className="oa-serif" style={{ margin: '0 0 10px', fontSize: '24px' }}>
             {isIt ? 'Distribuzione tramite GitHub Pages' : 'Served via GitHub Pages'}
           </h2>
           <p style={{ margin: 0, fontSize: '14.5px', lineHeight: 1.55, color: 'var(--quiet)' }}>

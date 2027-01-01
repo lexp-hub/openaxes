@@ -255,9 +255,6 @@ export default function TestsArchivePage() {
             gap: '8px',
           }}
         >
-          <span className="oa-kicker">
-            {ALL_ENTRIES.length} {isIt ? 'Test' : 'Tests'} · 3 {isIt ? 'Lunghezze' : 'Depths'}
-          </span>
           <h1 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(28px, 4vw, 42px)', color: 'var(--ink-strong)', lineHeight: 1.06 }}>
             {isIt ? 'Archivio Test' : 'Test Archive'}
           </h1>

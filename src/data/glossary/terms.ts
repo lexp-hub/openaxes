@@ -7,6 +7,8 @@
  * plain-language explanation on click/tap.
  */
 
+import type { AxisName } from '@/engine/dag/types';
+
 export interface GlossaryEntry {
   id: string;
   term_en: string;
@@ -15,6 +17,7 @@ export interface GlossaryEntry {
   patterns_it: string[];
   plain_en: string;
   plain_it: string;
+  byAxis?: Partial<Record<AxisName, { en: string; it: string }>>;
 }
 
 export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
@@ -26,6 +29,20 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     patterns_it: ['federalismo', 'federale', 'federali'],
     plain_en: 'Power is shared between a national government and autonomous regions or states, each with its own protected rules.',
     plain_it: 'Il potere è diviso tra uno Stato centrale e regioni o Stati autonomi, ciascuno con regole proprie garantite.',
+    byAxis: {
+      Sovereignty: {
+        en: 'Political power is shared between a national union and autonomous regions or states, each with protected self-rule.',
+        it: 'Il potere politico è diviso tra un’unione nazionale e regioni o Stati autonomi con competenze garantite.',
+      },
+      Economy: {
+        en: 'Economic rules and budgets are distributed across local markets, guilds, and regional enterprises instead of one central ministry.',
+        it: 'Le scelte economiche e fiscali restano distribuite tra mercati locali, territori e imprese regionali anziché in un solo ministero.',
+      },
+      Ecology: {
+        en: 'Environmental decisions follow natural regions and watersheds rather than uniform national decrees.',
+        it: 'La gestione ambientale segue territori e bacini naturali anziché un unico decreto centrale uniforme.',
+      },
+    },
   },
   {
     id: 'confederalism',
@@ -44,6 +61,20 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     patterns_it: ['sussidiarietà'],
     plain_en: 'Problems should be solved at the smallest, closest level possible (family, town) before moving up to the state.',
     plain_it: 'Le decisioni vanno prese al livello più vicino ai cittadini (famiglia, comune) prima di salire allo Stato.',
+    byAxis: {
+      Sovereignty: {
+        en: 'Political authority belongs first to families, neighborhoods, and towns; higher tiers act only when local capacity falls short.',
+        it: 'L’autorità politica parte da famiglie, quartieri e comuni; i livelli superiori intervengono solo quando necessario.',
+      },
+      Economy: {
+        en: 'Production, credit, and ownership stay close to local households and small firms instead of distant conglomerates.',
+        it: 'Produzione, credito e proprietà restano vicini a famiglie e piccole imprese invece che a grandi concentrazioni lontane.',
+      },
+      Ecology: {
+        en: 'Local communities steward nearby ecosystems first, escalating only cross-border problems to wider agreements.',
+        it: 'Le comunità locali curano per prime il proprio territorio, salendo di scala solo per problemi condivisi oltre confine.',
+      },
+    },
   },
   {
     id: 'mutualism',
@@ -53,6 +84,24 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     patterns_it: ['mutualismo', 'mutualista', 'mutualistiche', 'credito mutualistico', 'casse mutue'],
     plain_en: 'A market of independent workers and co-ops without absentee landlords or interest-charging banks.',
     plain_it: 'Un’economia di lavoratori autonomi e cooperative, senza rendite assenteiste né banche basate sull’interesse.',
+    byAxis: {
+      Economy: {
+        en: 'A competitive market of independent producers, cooperatives, and zero-interest mutual credit without absentee rent.',
+        it: 'In economia: un mercato di produttori indipendenti, cooperative e credito mutuo senza rendite assenteiste né monopoli.',
+      },
+      Sovereignty: {
+        en: 'Voluntary federated compacts and mutual-aid agreements between local communities without central coercion.',
+        it: 'Nella politica e governance: patti federali volontari e accordi di mutuo aiuto tra comunità locali senza imposizione centrale.',
+      },
+      Ecology: {
+        en: 'Reciprocal local stewardship where communities share and maintain natural resources equitably.',
+        it: 'In ecologia: cura reciproca del territorio in cui le comunità condividono e tutelano insieme le risorse naturali.',
+      },
+      Justice: {
+        en: 'Community-based mediation and mutual accountability instead of relying solely on state policing.',
+        it: 'Nella giustizia: mediazione diretta e responsabilità reciproca nella comunità invece del solo apparato statale.',
+      },
+    },
   },
   {
     id: 'distributism',
@@ -224,6 +273,20 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     patterns_it: ['beni comuni', 'bene comune'],
     plain_en: 'Resources (water, parks, open code, land) shared and cared for by everyone rather than owned for private profit.',
     plain_it: 'Risorse (acqua, parchi, software aperto, conoscenza) condivise e gestite per tutti anziché per il profitto privato.',
+    byAxis: {
+      Economy: {
+        en: 'Productive land, credit, or essential services held collectively rather than as private for-profit capital.',
+        it: 'In economia: terra, credito o servizi essenziali gestiti collettivamente invece che come capitale privato a scopo di profitto.',
+      },
+      Ecology: {
+        en: 'Shared rivers, forests, and planetary limits stewarded as living trusts for present and future generations.',
+        it: 'In ecologia: fiumi, foreste ed ecosistemi tutelati come patrimonio comune per le generazioni presenti e future.',
+      },
+      Progress: {
+        en: 'Open-source code, public science, and shared knowledge free from restrictive monopoly patents.',
+        it: 'Nel progresso tecnologico: codice aperto, ricerca pubblica e conoscenza condivisa libera da brevetti monopolistici.',
+      },
+    },
   },
   {
     id: 'intellectual_property',
@@ -305,6 +368,20 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     patterns_it: ['pluralismo', 'pluralista'],
     plain_en: 'Welcoming multiple cultures, faiths, and viewpoints to coexist equally under shared basic rights.',
     plain_it: 'Consentire a culture, fedi e visioni diverse di convivere con pari diritti dentro regole comuni.',
+    byAxis: {
+      Culture: {
+        en: 'Equal coexistence of diverse cultures, faiths, and identities under shared basic civil rights.',
+        it: 'Nella cultura: convivenza paritaria di culture, fedi e identità diverse dentro diritti civili comuni.',
+      },
+      Economy: {
+        en: 'Coexistence of private firms, worker cooperatives, and public utilities instead of one single ownership model.',
+        it: 'In economia: coesistenza di imprese private, cooperative e servizi pubblici anziché un unico modello proprietario.',
+      },
+      Sovereignty: {
+        en: 'Multiple independent civic institutions and checks on power rather than a single monopoly authority.',
+        it: 'Nella governance: più istituzioni civiche indipendenti e contrappesi invece di un’unica autorità monopolistica.',
+      },
+    },
   },
   {
     id: 'anarcho_capitalism',
@@ -317,12 +394,30 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
   },
   {
     id: 'cooperative',
-    term_en: 'Worker cooperative',
-    term_it: 'Cooperativa',
-    patterns_en: ['cooperatives', 'cooperative', 'co-ops', 'co-op'],
-    patterns_it: ['cooperative', 'cooperativa', 'cooperativo'],
+    term_en: 'Cooperative / Cooperation',
+    term_it: 'Cooperativa / Cooperazione',
+    patterns_en: ['cooperatives', 'cooperative', 'cooperation', 'co-ops', 'co-op'],
+    patterns_it: ['cooperative', 'cooperativa', 'cooperativo', 'cooperazione'],
     plain_en: 'A business owned and democratically run by its workers instead of outside shareholders.',
     plain_it: 'Un’impresa posseduta e gestita democraticamente da chi ci lavora invece che da azionisti esterni.',
+    byAxis: {
+      Economy: {
+        en: 'An enterprise owned and democratically run by its workers or members instead of outside shareholders.',
+        it: 'In economia: un’impresa posseduta e gestita democraticamente da chi ci lavora o dai soci, non da azionisti esterni.',
+      },
+      Sovereignty: {
+        en: 'Horizontal voluntary coordination among towns, assemblies, or regions without top-down command.',
+        it: 'Nella governance: coordinamento volontario e paritario tra comuni, assemblee o regioni senza comandi dall’alto.',
+      },
+      Culture: {
+        en: 'Civic solidarity and shared everyday institutions bridging diverse social groups.',
+        it: 'Nella cultura: solidarietà civica e spazi comuni che uniscono gruppi e identità diverse.',
+      },
+      Ecology: {
+        en: 'Shared local stewardship of land, water, or community-owned renewable energy.',
+        it: 'In ecologia: gestione locale condivisa di acqua, terreni o comunità energetiche rinnovabili.',
+      },
+    },
   },
   {
     id: 'right_of_exit',
@@ -397,6 +492,24 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     plain_it: 'Bisogni essenziali (acqua, sanità, trasporti) garantiti gratuitamente o a prezzo minimo a ogni cittadino.',
   },
 ];
+
+export function getGlossaryExplanation(
+  entry: GlossaryEntry,
+  locale: 'en' | 'it',
+  axis?: AxisName
+): { text: string; contextual: boolean } {
+  const ctx = axis ? entry.byAxis?.[axis] : undefined;
+  if (ctx) {
+    return {
+      text: locale === 'it' ? ctx.it : ctx.en,
+      contextual: true,
+    };
+  }
+  return {
+    text: locale === 'it' ? entry.plain_it : entry.plain_en,
+    contextual: false,
+  };
+}
 
 export interface GlossaryMatch {
   start: number;

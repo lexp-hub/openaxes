@@ -541,25 +541,20 @@ export default function AtlasPage() {
             gap: '8px',
           }}
         >
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center' }}>
-            <span className="oa-kicker">
-              {ANCHORS.length} {isIt ? 'pensatori' : 'thinkers'} · {GOVERNMENTS.length} {isIt ? 'governi' : 'governments'} · {SYSTEMS.length} {isIt ? 'stati' : 'states'} · {MOVEMENTS.length} {isIt ? 'movimenti' : 'movements'}
+          {isPartialProfile && (
+            <span
+              className="oa-mono"
+              style={{
+                fontSize: '0.8rem',
+                fontWeight: 600,
+                color: 'var(--accent-em)',
+              }}
+            >
+              {isIt
+                ? `Profilo parziale (${visitedNodeIds.length} risp.)`
+                : `Partial profile (${visitedNodeIds.length} ans.)`}
             </span>
-            {isPartialProfile && (
-              <span
-                className="oa-mono"
-                style={{
-                  fontSize: '11.5px',
-                  fontWeight: 600,
-                  color: 'var(--accent-em)',
-                }}
-              >
-                · {isIt
-                  ? `Profilo parziale (${visitedNodeIds.length} risp.)`
-                  : `Partial profile (${visitedNodeIds.length} ans.)`}
-              </span>
-            )}
-          </div>
+          )}
 
           <h1 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(28px, 4vw, 42px)', color: 'var(--ink-strong)', lineHeight: 1.06 }}>
             {isIt ? 'Atlante OpenAxes' : 'Universal Atlas'}
@@ -1489,15 +1484,15 @@ export default function AtlasPage() {
                 </p>
                 <div style={{ background: 'var(--card-soft)', borderRadius: '12px', padding: '12px 14px', display: 'flex', flexDirection: 'column', gap: '9px', fontSize: '0.85rem' }}>
                   <div>
-                    <span className="oa-mono" style={{ fontSize: '0.66rem', color: 'var(--quiet)', display: 'block' }}>{isIt ? 'ISTITUZIONI' : 'INSTITUTIONS'}</span>
+                    <span className="oa-mono" style={{ fontSize: '0.76rem', color: 'var(--quiet)', display: 'block' }}>{isIt ? 'ISTITUZIONI' : 'INSTITUTIONS'}</span>
                     <span style={{ color: 'var(--ink-strong)' }}>{isIt ? detailItem.data.g.institutions_it : detailItem.data.g.institutions_en}</span>
                   </div>
                   <div style={{ borderTop: '1px solid var(--hair)', paddingTop: '8px' }}>
-                    <span className="oa-mono" style={{ fontSize: '0.66rem', color: 'var(--quiet)', display: 'block' }}>{isIt ? 'CONTRAPPESI' : 'CHECKS & LIMITS'}</span>
+                    <span className="oa-mono" style={{ fontSize: '0.76rem', color: 'var(--quiet)', display: 'block' }}>{isIt ? 'CONTRAPPESI' : 'CHECKS & LIMITS'}</span>
                     <span style={{ color: 'var(--ink-strong)' }}>{isIt ? detailItem.data.g.checks_it : detailItem.data.g.checks_en}</span>
                   </div>
                   <div style={{ borderTop: '1px solid var(--hair)', paddingTop: '8px' }}>
-                    <span className="oa-mono" style={{ fontSize: '0.66rem', color: 'var(--quiet)', display: 'block' }}>{isIt ? 'ESEMPI' : 'EXAMPLES'}</span>
+                    <span className="oa-mono" style={{ fontSize: '0.76rem', color: 'var(--quiet)', display: 'block' }}>{isIt ? 'ESEMPI' : 'EXAMPLES'}</span>
                     <span style={{ color: 'var(--quiet)' }}>{isIt ? detailItem.data.g.examples_it : detailItem.data.g.examples_en}</span>
                   </div>
                 </div>
@@ -1507,11 +1502,11 @@ export default function AtlasPage() {
             {detailItem.kind === 'sys' && (
               <div style={{ background: 'var(--card-soft)', borderRadius: '12px', padding: '12px 14px', display: 'flex', flexDirection: 'column', gap: '9px', fontSize: '0.86rem' }}>
                 <div>
-                  <span className="oa-mono" style={{ fontSize: '0.66rem', color: 'var(--quiet)', display: 'block' }}>{isIt ? 'ALLINEAMENTO' : 'ALIGNMENT'}</span>
+                  <span className="oa-mono" style={{ fontSize: '0.76rem', color: 'var(--quiet)', display: 'block' }}>{isIt ? 'ALLINEAMENTO' : 'ALIGNMENT'}</span>
                   <span style={{ color: 'var(--ink-strong)' }}>{isIt ? detailItem.data.s.alignment_it : detailItem.data.s.alignment_en}</span>
                 </div>
                 <div style={{ borderTop: '1px solid var(--hair)', paddingTop: '8px' }}>
-                  <span className="oa-mono" style={{ fontSize: '0.66rem', color: 'var(--quiet)', display: 'block' }}>{isIt ? 'ATTRITO' : 'FRICTION'}</span>
+                  <span className="oa-mono" style={{ fontSize: '0.76rem', color: 'var(--quiet)', display: 'block' }}>{isIt ? 'ATTRITO' : 'FRICTION'}</span>
                   <span style={{ color: 'var(--quiet)' }}>{isIt ? detailItem.data.s.friction_it : detailItem.data.s.friction_en}</span>
                 </div>
               </div>

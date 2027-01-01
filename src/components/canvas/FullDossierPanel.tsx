@@ -318,7 +318,7 @@ export function FullDossierPanel({
                 <div key={`mod-${dm.role}`} style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '8px 10px', borderRadius: '10px', background: 'var(--card-soft)' }}>
                   <MiniFlag id={dm.item.id} colors={dm.item.flag_colors} width={28} height={18} />
                   <div style={{ flex: 1, minWidth: 0 }}>
-                    <div className="oa-mono" style={{ fontSize: '0.64rem', color: 'var(--quiet)' }}>{dm.role.toUpperCase()}</div>
+                    <div className="oa-mono" style={{ fontSize: '0.76rem', color: 'var(--quiet)' }}>{dm.role.toUpperCase()}</div>
                     <strong style={{ fontSize: '0.9rem', color: 'var(--ink-strong)' }}>{isIt ? dm.item.name_it : dm.item.name_en}</strong>
                   </div>
                   <span className="oa-mono" style={{ fontWeight: 700, fontSize: '0.88rem', color: 'var(--ink-strong)' }}>{Math.round(dm.fitPct)}%</span>
@@ -336,7 +336,7 @@ export function FullDossierPanel({
                 <div key={`hist-${dm.role}`} style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '8px 10px', borderRadius: '10px', background: 'var(--card-soft)' }}>
                   <MiniFlag id={dm.item.id} colors={dm.item.flag_colors} width={28} height={18} />
                   <div style={{ flex: 1, minWidth: 0 }}>
-                    <div className="oa-mono" style={{ fontSize: '0.64rem', color: 'var(--quiet)' }}>{dm.role.toUpperCase()}</div>
+                    <div className="oa-mono" style={{ fontSize: '0.76rem', color: 'var(--quiet)' }}>{dm.role.toUpperCase()}</div>
                     <strong style={{ fontSize: '0.9rem', color: 'var(--ink-strong)' }}>{isIt ? dm.item.name_it : dm.item.name_en}</strong>
                   </div>
                   <span className="oa-mono" style={{ fontWeight: 700, fontSize: '0.88rem', color: 'var(--ink-strong)' }}>{Math.round(dm.fitPct)}%</span>
@@ -537,15 +537,15 @@ export function FullDossierPanel({
             </p>
             <div className="oa-grid-3" style={{ gap: '12px', fontSize: '0.84rem' }}>
               <div>
-                <div className="oa-mono" style={{ fontSize: '0.68rem', color: 'var(--quiet)' }}>{isIt ? 'ISTITUZIONI' : 'INSTITUTIONS'}</div>
+                <div className="oa-mono" style={{ fontSize: '0.76rem', color: 'var(--quiet)' }}>{isIt ? 'ISTITUZIONI' : 'INSTITUTIONS'}</div>
                 {isIt ? topGov.government.institutions_it : topGov.government.institutions_en}
               </div>
               <div>
-                <div className="oa-mono" style={{ fontSize: '0.68rem', color: 'var(--quiet)' }}>{isIt ? 'CONTRAPPESI' : 'CHECKS & LIMITS'}</div>
+                <div className="oa-mono" style={{ fontSize: '0.76rem', color: 'var(--quiet)' }}>{isIt ? 'CONTRAPPESI' : 'CHECKS & LIMITS'}</div>
                 {isIt ? topGov.government.checks_it : topGov.government.checks_en}
               </div>
               <div>
-                <div className="oa-mono" style={{ fontSize: '0.68rem', color: 'var(--quiet)' }}>{isIt ? 'RIFERIMENTI' : 'EXAMPLES'}</div>
+                <div className="oa-mono" style={{ fontSize: '0.76rem', color: 'var(--quiet)' }}>{isIt ? 'RIFERIMENTI' : 'EXAMPLES'}</div>
                 {isIt ? topGov.government.examples_it : topGov.government.examples_en}
               </div>
             </div>
@@ -610,9 +610,8 @@ export function FullDossierPanel({
                   <strong style={{ fontSize: '0.88rem', color: 'var(--ink-strong)' }}>
                     {isIt ? dim.name_it : dim.name_en}
                   </strong>
-                  <span className="oa-mono" style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--ink-strong)' }}>
+                  <span className="oa-mono" style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--ink-strong)' }}>
                     {dim.score >= 0 ? `+${Math.round(dim.score)}` : Math.round(dim.score)}
-                    {dim.signalCount > 0 ? (isIt ? ` · ${dim.signalCount} seg.` : ` · ${dim.signalCount} sig.`) : ''}
                   </span>
                 </div>
                 <div style={{ height: '6px', borderRadius: '999px', background: 'rgba(125, 139, 130, 0.22)', position: 'relative', overflow: 'hidden' }}>
@@ -637,7 +636,7 @@ export function FullDossierPanel({
                     }}
                   />
                 </div>
-                <div className="oa-mono" style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.68rem', color: 'var(--quiet)' }}>
+                <div className="oa-mono" style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.76rem', color: 'var(--quiet)' }}>
                   <span>{isIt ? dim.neg_pole_it : dim.neg_pole_en}</span>
                   <span>{isIt ? dim.pos_pole_it : dim.pos_pole_en}</span>
                 </div>
@@ -680,7 +679,7 @@ export function FullDossierPanel({
                       <div style={{ position: 'absolute', top: 0, bottom: 0, left: sa.score >= 0 ? '50%' : `${sa.pct}%`, width: `${Math.abs(sa.pct - 50)}%`, background: sa.def.color }} />
                       <div style={{ position: 'absolute', left: '50%', top: 0, bottom: 0, width: '1px', background: isDark ? 'rgba(241,245,242,0.35)' : 'rgba(17,24,39,0.35)' }} />
                     </div>
-                    <div className="oa-mono" style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.66rem', color: 'var(--quiet)', marginTop: '2px' }}>
+                    <div className="oa-mono" style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.76rem', color: 'var(--quiet)', marginTop: '3px' }}>
                       <span>{isIt ? sa.def.neg_pole_it : sa.def.neg_pole_en}</span>
                       <span>{isIt ? sa.def.pos_pole_it : sa.def.pos_pole_en}</span>
                     </div>
@@ -705,7 +704,7 @@ export function FullDossierPanel({
         <div className="oa-grid-5 oa-mobile-2col">
           {cabinet.map((seat) => (
             <div key={seat.seat_id} style={{ padding: '0.9rem', borderRadius: '10px', background: 'var(--card-soft)', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <div className="oa-mono" style={{ fontSize: '0.66rem', color: 'var(--quiet)' }}>
+              <div className="oa-mono" style={{ fontSize: '0.76rem', color: 'var(--quiet)' }}>
                 {isIt ? seat.title_it.toUpperCase() : seat.title_en.toUpperCase()}
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
@@ -736,7 +735,7 @@ export function FullDossierPanel({
         <div className="oa-grid-2" style={{ gap: '14px' }}>
           {opposites.anchor && (
             <div style={{ padding: '1rem', borderRadius: '10px', background: 'var(--card-soft)', borderLeft: '3px solid var(--accent-crimson)' }}>
-              <div className="oa-mono" style={{ fontSize: '0.68rem', color: oppLabel }}>{isIt ? 'IDEOLOGIA PIÙ LONTANA' : 'FARTHEST IDEOLOGY'}</div>
+              <div className="oa-mono" style={{ fontSize: '0.76rem', color: oppLabel }}>{isIt ? 'IDEOLOGIA PIÙ LONTANA' : 'FARTHEST IDEOLOGY'}</div>
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', marginTop: '4px' }}>
                 <strong style={{ color: 'var(--ink-strong)' }}>{opposites.anchor.anchor.label} ({opposites.anchor.anchor.thinker_name})</strong>
                 <span className="oa-mono" style={{ fontWeight: 700, color: oppPct }}>{opposites.anchorDivergencePct}%</span>
@@ -748,7 +747,7 @@ export function FullDossierPanel({
           )}
           {opposites.system && (
             <div style={{ padding: '1rem', borderRadius: '10px', background: 'var(--card-soft)', borderLeft: '3px solid var(--accent-crimson)' }}>
-              <div className="oa-mono" style={{ fontSize: '0.68rem', color: oppLabel }}>{isIt ? 'SISTEMA PIÙ LONTANO' : 'FARTHEST SYSTEM'}</div>
+              <div className="oa-mono" style={{ fontSize: '0.76rem', color: oppLabel }}>{isIt ? 'SISTEMA PIÙ LONTANO' : 'FARTHEST SYSTEM'}</div>
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', marginTop: '4px' }}>
                 <strong style={{ color: 'var(--ink-strong)' }}>{isIt ? opposites.system.entry.name_it : opposites.system.entry.name_en}</strong>
                 <span className="oa-mono" style={{ fontWeight: 700, color: oppPct }}>{opposites.systemDivergencePct}%</span>

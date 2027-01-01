@@ -5,7 +5,7 @@
   --surface-hover: #ffffff;
   --ink: #24302a;
   --ink-strong: #15211c;
-  --quiet: #56635b;
+  --quiet: #46534b;
   --hair: rgba(21, 37, 30, 0.09);
   --hair-strong: rgba(21, 37, 30, 0.18);
   --dark-band: #182620;
@@ -1147,7 +1147,7 @@ html[data-theme='dark'] {
   --card-border-hover: rgba(232, 240, 235, 0.16);
   --ink: #d5ded8;
   --ink-strong: #edf2ee;
-  --quiet: #93a399;
+  --quiet: #a9bbb0;
   --hair: rgba(232, 240, 235, 0.08);
   --hair-strong: rgba(232, 240, 235, 0.15);
   --brand: #8eb3a0;

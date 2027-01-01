@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import { HelpCircle, X } from 'lucide-react';
-import { GlossaryEntry, findGlossaryTerms } from '@/data/glossary/terms';
+import { GlossaryEntry, findGlossaryTerms, getGlossaryExplanation } from '@/data/glossary/terms';
+import type { AxisName } from '@/engine/dag/types';
+import { AXIS_IT } from '@/i18n/translations';
 import type { Locale } from '@/i18n/useLocale';
 
 interface GlossaryTextProps {
@@ -69,18 +71,22 @@ export function GlossaryText({ text, locale, onSelectTerm }: GlossaryTextProps) 
 export function GlossaryTooltip({
   entry,
   locale,
+  axis,
   onClose,
 }: {
   entry: GlossaryEntry;
   locale: Locale;
+  axis?: AxisName;
   onClose: () => void;
 }) {
   const isIt = locale === 'it';
+  const { text, contextual } = getGlossaryExplanation(entry, locale, axis);
+  const axisLabel = axis ? (isIt ? AXIS_IT[axis].name : axis) : null;
   return (
     <div
       role="status"
       style={{
-        padding: '0.75rem 0.95rem',
+        padding: '0.8rem 1rem',
         borderRadius: '10px',
         background: 'var(--brand-soft)',
         border: '1px solid var(--accent-em)',
@@ -88,18 +94,19 @@ export function GlossaryTooltip({
         alignItems: 'flex-start',
         justifyContent: 'space-between',
         gap: '10px',
-        fontSize: '0.86rem',
+        fontSize: '0.88rem',
         color: 'var(--ink-strong)',
         animation: 'oa-fade-in 0.16s ease both',
       }}
     >
-      <div style={{ display: 'flex', gap: '8px', alignItems: 'flex-start', lineHeight: 1.45 }}>
+      <div style={{ display: 'flex', gap: '8px', alignItems: 'flex-start', lineHeight: 1.48 }}>
         <HelpCircle size={16} style={{ flexShrink: 0, marginTop: '2px', color: 'var(--accent-em)' }} aria-hidden="true" />
         <div>
           <strong style={{ display: 'inline', marginRight: '6px', color: 'var(--accent-em)' }}>
-            {isIt ? entry.term_it : entry.term_en}:
+            {isIt ? entry.term_it : entry.term_en}
+            {contextual && axisLabel ? ` · ${axisLabel}` : ''}:
           </strong>
-          <span>{isIt ? entry.plain_it : entry.plain_en}</span>
+          <span>{text}</span>
         </div>
       </div>
       <button

@@ -550,16 +550,9 @@ export default function ResultsPage() {
         <div className="oa-verdict-stage">
           {/* Left Column: Iconic Editorial Verdict */}
           <div style={{ minWidth: 0 }}>
-            <div className="oa-kicker" style={{ marginBottom: '12px', flexWrap: 'wrap' }}>
+            <div className="oa-kicker" style={{ marginBottom: '12px', flexWrap: 'wrap', fontSize: '0.78rem' }}>
               <SpectrumIcon id={topFamily.id} size={14} color={topFamily.color} />
               <span>{locale === 'it' ? topFamily.title_it : topFamily.title_en}</span>
-              <span aria-hidden="true" style={{ opacity: 0.45 }}>·</span>
-              <span>
-                {isDemo
-                  ? locale === 'it' ? 'Profilo esempio' : 'Sample profile'
-                  : modeCfg.label}{' '}
-                · {responses.length} {locale === 'it' ? 'domande' : 'questions'}
-              </span>
             </div>
 
             <h1
@@ -608,7 +601,7 @@ export default function ResultsPage() {
                     }}
                   />
                   <div style={{ flex: 1, minWidth: 0 }}>
-                    <span className="oa-kicker" style={{ fontSize: '10px', marginBottom: '2px' }}>
+                    <span className="oa-kicker" style={{ fontSize: '0.76rem', marginBottom: '2px' }}>
                       {locale === 'it' ? 'Pensatore più affine' : 'Closest Thinker'}
                     </span>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '8px' }}>
@@ -643,7 +636,7 @@ export default function ResultsPage() {
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                       <MiniFlag id={topCountry.system.id} colors={topCountry.system.flag_colors} width={28} height={19} />
                       <div style={{ flex: 1, minWidth: 0 }}>
-                        <span className="oa-kicker" style={{ fontSize: '10px', display: 'block', lineHeight: 1.1 }}>
+                        <span className="oa-kicker" style={{ fontSize: '0.76rem', display: 'block', lineHeight: 1.15 }}>
                           {locale === 'it' ? 'Stato più affine' : 'Closest State'}
                         </span>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '6px' }}>
@@ -670,7 +663,7 @@ export default function ResultsPage() {
                     >
                       <GovernmentCategoryBadge category={topGovCat} size={26} iconSize={13} />
                       <div style={{ flex: 1, minWidth: 0 }}>
-                        <span className="oa-kicker" style={{ fontSize: '10px', display: 'block', lineHeight: 1.1 }}>
+                        <span className="oa-kicker" style={{ fontSize: '0.76rem', display: 'block', lineHeight: 1.15 }}>
                           {locale === 'it' ? 'Governo ideale' : 'Ideal Government'}
                         </span>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '6px' }}>
@@ -886,7 +879,7 @@ export default function ResultsPage() {
                   ? 'Podio ravvicinato — scegli la corrente più vicina a te o combinale'
                   : 'Close podium match — choose your closest tradition or show both'}
               </span>
-              <span className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--quiet)' }}>
+              <span className="oa-mono" style={{ fontSize: '0.78rem', color: 'var(--quiet)' }}>
                 {locale === 'it'
                   ? `Margine Δ ${podium.classificationMargin.toFixed(1)} pt tra #1 e #2`
                   : `Margin Δ ${podium.classificationMargin.toFixed(1)} pt between #1 & #2`}
@@ -930,8 +923,8 @@ export default function ResultsPage() {
                     </span>
                     <span
                       style={{
-                        fontSize: '0.68rem',
-                        padding: '1px 6px',
+                        fontSize: '0.76rem',
+                        padding: '2px 7px',
                         borderRadius: '999px',
                         background: 'var(--card-soft)',
                         color: 'var(--quiet)',
@@ -1119,16 +1112,9 @@ export default function ResultsPage() {
       >
         <ScrollReveal>
         <div>
-          <div style={{ marginBottom: '16px' }}>
-            <h2 className="oa-serif" style={{ margin: '0 0 4px', fontSize: 'clamp(22px, 2.6vw, 28px)' }}>
-              {locale === 'it' ? 'Albero delle risposte' : 'Reasoning tree'}
-            </h2>
-            <p className="oa-muted" style={{ margin: 0, fontSize: '0.9rem' }}>
-              {locale === 'it'
-                ? 'Clicca un nodo o usa lo zoom per ispezionare ogni ramo e revisione.'
-                : 'Click any node or use zoom to inspect each branch and revision.'}
-            </p>
-          </div>
+          <h2 className="oa-serif" style={{ margin: '0 0 14px', fontSize: 'clamp(22px, 2.6vw, 28px)' }}>
+            {locale === 'it' ? 'Albero delle risposte' : 'Reasoning tree'}
+          </h2>
 
           <TreeTopology
             responses={responses}
@@ -1178,7 +1164,7 @@ export default function ResultsPage() {
                           <span
                             className="oa-mono"
                             style={{
-                              fontSize: '0.68rem',
+                              fontSize: '0.75rem',
                               fontWeight: 600,
                               padding: '2px 8px',
                               borderRadius: '999px',
@@ -1286,24 +1272,9 @@ export default function ResultsPage() {
         <ScrollReveal>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
-            <div>
-              <h2 className="oa-serif" style={{ margin: '0 0 4px', fontSize: 'clamp(22px, 2.6vw, 28px)' }}>
-                {locale === 'it' ? 'Profilo approfondito' : 'Deep profile'}
-              </h2>
-              <p className="oa-muted" style={{ margin: 0, fontSize: '0.88rem' }}>
-                {profileTab === 'emblems_values'
-                  ? locale === 'it'
-                    ? 'I tuoi 30 valori chiave con logo dedicato e i 12 sotto-assi per area.'
-                    : 'Your 30 core values with custom badges and 12 domain sub-axes.'
-                  : profileTab === 'government_cabinet'
-                  ? locale === 'it'
-                    ? 'La forma di governo più affine, il tuo gabinetto ideale e le posizioni più distanti.'
-                    : 'Your closest form of government, 5-seat ideal cabinet, and farthest opposites.'
-                  : locale === 'it'
-                  ? 'Quali assi ti distinguono di più rispetto al centro statistico.'
-                  : 'Which axes set your profile furthest apart from the baseline.'}
-              </p>
-            </div>
+            <h2 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 28px)' }}>
+              {locale === 'it' ? 'Profilo approfondito' : 'Deep profile'}
+            </h2>
 
             <div className="oa-segmented" style={{ flexWrap: 'wrap' }}>
               {(

@@ -137,13 +137,6 @@ export function HomePortraitSection() {
   );
 }
 
-const OVERVIEW_STATS = [
-  { num: '6', label_en: 'Core axes', label_it: 'Assi principali' },
-  { num: '30', label_en: 'Core values', label_it: 'Valori fondamentali' },
-  { num: '48', label_en: 'Governments', label_it: 'Forme di governo' },
-  { num: '130', label_en: 'Thinkers', label_it: 'Pensatori' },
-];
-
 export function HomeCoreValuesSection() {
   const locale = useLocaleStore((s) => s.locale);
   const isIt = locale === 'it';
@@ -173,15 +166,10 @@ export function HomeCoreValuesSection() {
         <div style={{ maxWidth: '640px' }}>
           <h2
             className="oa-serif"
-            style={{ margin: '0 0 8px', fontSize: 'clamp(26px, 3.2vw, 34px)', lineHeight: 1.08 }}
+            style={{ margin: 0, fontSize: 'clamp(26px, 3.2vw, 34px)', lineHeight: 1.08 }}
           >
             {isIt ? '30 valori fondamentali mappati.' : '30 core values mapped.'}
           </h2>
-          <p className="oa-muted" style={{ margin: 0, fontSize: '15px', lineHeight: 1.54 }}>
-            {isIt
-              ? 'Ogni valutazione misura 30 tensioni politiche concrete — da proprietà e governance a ecologia, giustizia e libertà civili — oltre destra e sinistra.'
-              : 'Every evaluation scores 30 concrete political tensions — from property and governance to ecology, justice, and civic liberty — beyond left and right.'}
-          </p>
         </div>
 
         <Link
@@ -198,35 +186,6 @@ export function HomeCoreValuesSection() {
         >
           {isIt ? 'Vedi dossier di esempio →' : 'See sample dossier →'}
         </Link>
-      </div>
-
-      {/* Calm Database & Framework Overview Strip */}
-      <div
-        className="oa-grid-4 oa-mobile-2col"
-        style={{ gap: '12px', marginBottom: '18px' }}
-      >
-        {OVERVIEW_STATS.map((st, idx) => (
-          <div
-            key={st.label_en}
-            className="oa-stagger-item"
-            style={staggerStyle(idx, {
-              padding: '14px 16px',
-              borderRadius: '10px',
-              background: 'var(--card-soft)',
-              border: '1px solid var(--card-border)',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '2px',
-            })}
-          >
-            <span className="oa-mono" style={{ fontSize: '22px', fontWeight: 800, color: 'var(--ink-strong)', lineHeight: 1.15 }}>
-              {st.num}
-            </span>
-            <span style={{ fontSize: '12.5px', color: 'var(--quiet)', fontWeight: 500 }}>
-              {isIt ? st.label_it : st.label_en}
-            </span>
-          </div>
-        ))}
       </div>
 
       {/* Single Unified Card Containing the 30 Core Values */}
@@ -652,10 +611,10 @@ export function HomeAccuracySection() {
         >
           {isIt ? 'Accuratezza verificata.' : 'Verified accuracy.'}
         </h2>
-        <p className="oa-muted" style={{ margin: 0, maxWidth: '680px', fontSize: '14px', lineHeight: 1.5 }}>
+        <p className="oa-muted" style={{ margin: 0, maxWidth: '580px', fontSize: '14.5px', lineHeight: 1.5 }}>
           {isIt
-            ? 'Test automatico su 10 ideologie di riferimento: Base = Top-3 senza calibrazione (cala aggiungendo domande più fini), Calibrato = Top-3 con punteggio normalizzato, #1 esatto = corrispondenza perfetta al primo posto.'
-            : 'Automated benchmark across 10 reference ideologies: Baseline = uncalibrated Top-3 (drops as finer branching questions separate close schools), Calibrated = normalized Top-3, Exact #1 = first-place match rate.'}
+            ? 'Verificato su 10 ideologie di riferimento su tutte e tre le durate.'
+            : 'Tested across 10 reference ideologies on all three test lengths.'}
         </p>
       </div>
 
