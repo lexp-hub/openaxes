@@ -29,9 +29,9 @@ export const MODE_CONFIGS: Record<TestMode, ModeConfig> = {
     maxDepth: 2,
     recalibrationMode: 'axiomatic',
     recalibrationLabel: 'Active (Axiomatic Check)',
-    epistemicTarget: 'Foundational Roots & Early Grafts',
+    epistemicTarget: 'Core positions & early checks',
     description:
-      'Focused 30-node tree that maps your core axioms and immediately tests key tensions.',
+      '30 balanced questions across all six axes.',
   },
   irminsul: {
     mode: 'irminsul',
@@ -40,9 +40,9 @@ export const MODE_CONFIGS: Record<TestMode, ModeConfig> = {
     maxDepth: 3,
     recalibrationMode: 'single-tier',
     recalibrationLabel: 'Active (Branch Pass)',
-    epistemicTarget: 'Thematic Branches & Coherence',
+    epistemicTarget: 'Follow-up branches & coherence',
     description:
-      'Balanced 72-node exploration following your chosen premises into deeper thematic branches.',
+      '72 questions with tailored follow-ups and coherence checks.',
   },
   yggdrasil: {
     mode: 'yggdrasil',
@@ -51,9 +51,9 @@ export const MODE_CONFIGS: Record<TestMode, ModeConfig> = {
     maxDepth: 3,
     recalibrationMode: 'continuous',
     recalibrationLabel: 'Active (Continuous Grafts)',
-    epistemicTarget: 'Full Canopy & Deep Revision Grafts',
+    epistemicTarget: 'Full depth & edge cases',
     description:
-      'Complete 135-node diagnostic covering heterodox schools, third-tier edge cases, and continuous retroactive grafts.',
+      '135 questions covering edge cases and niche traditions.',
   },
 };
 

@@ -101,8 +101,8 @@ export function UncertaintyBoundary({
       {simulating && (
         <p style={{ margin: '-6px 0 0', fontSize: '0.8rem', color: 'var(--accent-em)', fontWeight: 500 }}>
           {isIt
-            ? 'Trascina gli slider per vedere aggiornarsi in tempo reale ideologia, pensatori, spettri e poster.'
-            : 'Drag any slider to watch ideology matches, thinkers, spectra, and posters update live.'}
+            ? 'Trascina gli slider per simulare in tempo reale.'
+            : 'Drag sliders to preview live changes.'}
         </p>
       )}
 

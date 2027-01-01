@@ -59,19 +59,7 @@ export function SpiderTopology({ positions, doubt }: SpiderTopologyProps) {
 
   return (
     <div className="oa-card" style={{ display: 'flex', flexDirection: 'column', gap: '10px', height: '100%' }}>
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          gap: '8px',
-        }}
-      >
-        <h3 style={{ margin: 0, fontSize: '1.08rem', fontWeight: 600, color: 'var(--ink-strong)' }}>{t.polarTitle}</h3>
-        <span className="oa-kicker" style={{ fontSize: '10.5px' }}>
-          {t.polarSub}
-        </span>
-      </div>
+      <h3 style={{ margin: 0, fontSize: '1.08rem', fontWeight: 600, color: 'var(--ink-strong)' }}>{t.polarTitle}</h3>
 
       <div style={{ display: 'flex', justifyContent: 'center', flex: 1, alignItems: 'center' }}>
         <svg

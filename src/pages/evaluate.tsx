@@ -146,8 +146,8 @@ export default function EvaluatePage() {
           name="description"
           content={
             isIt
-              ? 'Rispondi al percorso ramificato OpenAxes sui sei assi politici con innesti di revisione.'
-              : 'Take the branching OpenAxes evaluation across six political axes with revision grafts.'
+              ? 'Rispondi al percorso ramificato OpenAxes sui sei assi politici e albero delle risposte.'
+              : 'Take the branching OpenAxes evaluation across six political axes and reasoning tree.'
           }
         />
         <meta
@@ -201,14 +201,9 @@ export default function EvaluatePage() {
                 <div className="oa-mono" style={{ fontSize: '0.72rem', fontWeight: 600, color: 'var(--quiet)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '6px' }}>
                   {catLabel}
                 </div>
-                <h1 className="oa-serif" style={{ margin: '0 0 8px', fontSize: 'clamp(24px, 3.4vw, 32px)', lineHeight: 1.18 }}>
+                <h1 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(24px, 3.4vw, 32px)', lineHeight: 1.18 }}>
                   {isIt ? currentConflict.title_it : currentConflict.title_en}
                 </h1>
-                <p className="oa-muted" style={{ margin: 0, fontSize: '0.94rem', lineHeight: 1.5 }}>
-                  {isIt
-                    ? 'Scegli la posizione più vicina alla tua visione. Le risposte aggiornano subito la sezione Conflitti e i poster esportabili.'
-                    : 'Choose the stance closest to your view. Your answers update both the Conflicts section and your exported posters.'}
-                </p>
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>

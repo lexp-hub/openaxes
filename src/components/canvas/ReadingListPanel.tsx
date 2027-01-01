@@ -36,14 +36,14 @@ export function ReadingListPanel({ rankedAnchors, limit = 4 }: ReadingListPanelP
       </div>
 
       <div className="oa-grid-2" style={{ gap: '12px' }}>
-        {entries.map((entry, idx) => (
+        {entries.map((entry) => (
           <div
             key={entry.anchor.anchor_id}
             style={{
               display: 'flex',
               gap: '12px',
               padding: '13px 14px',
-              borderRadius: '14px',
+              borderRadius: '10px',
               background: 'var(--card-soft)',
               alignItems: 'flex-start',
             }}
@@ -56,7 +56,7 @@ export function ReadingListPanel({ rankedAnchors, limit = 4 }: ReadingListPanelP
               style={{
                 width: '52px',
                 height: '52px',
-                borderRadius: '12px',
+                borderRadius: '10px',
                 objectFit: 'cover',
                 objectPosition: 'top center',
                 flexShrink: 0,
@@ -64,12 +64,12 @@ export function ReadingListPanel({ rankedAnchors, limit = 4 }: ReadingListPanelP
             />
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '6px' }}>
-                <span className="oa-mono" style={{ fontSize: '11px', fontWeight: 700, color: 'var(--brand)' }}>
-                  0{idx + 1} · {Math.round(entry.confidenceScore)}%
+                <span className="oa-mono" style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--brand)' }}>
+                  {Math.round(entry.confidenceScore)}%
                 </span>
                 <span
                   style={{
-                    fontSize: '11px',
+                    fontSize: '0.78rem',
                     color: 'var(--quiet)',
                     whiteSpace: 'nowrap',
                     overflow: 'hidden',

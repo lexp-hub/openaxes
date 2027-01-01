@@ -592,10 +592,10 @@ export function TreeTopology({
               strokeWidth={isDark ? 1.5 : 2}
             />
             <text y="-4" textAnchor="middle" fill="#FFFFFF" fontSize="13.5" fontWeight="700" fontFamily="var(--sans)">
-              {isIt ? 'Radice Epistemica' : 'Epistemic Root'}
+              {isIt ? 'Inizio' : 'Start'}
             </text>
             <text y="14" textAnchor="middle" fill="#C6D8CE" fontSize="10.5" fontFamily="var(--sans)">
-              {Math.round(coherence)}% {isIt ? 'Coerenza' : 'Coherence'} · {activeResponses.length} {isIt ? 'nodi' : 'nodes'}
+              {Math.round(coherence)}% {isIt ? 'Coerenza' : 'Coherence'} · {activeResponses.length} {isIt ? 'domande' : 'questions'}
             </text>
           </g>
 

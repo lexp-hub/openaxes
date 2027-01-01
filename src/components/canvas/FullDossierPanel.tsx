@@ -185,12 +185,6 @@ export function FullDossierPanel({
           </div>
         </div>
 
-        <p className="oa-muted" style={{ margin: '0 0 1rem', fontSize: '0.88rem' }}>
-          {isIt
-            ? 'Ogni posizione è stimata dal tuo profilo con la relativa percentuale. Puoi cliccare Pro A, Neutrale o Pro B per personalizzare la tua scelta anche nel poster esportabile.'
-            : 'Each stance is projected from your profile with a confidence percentage. Toggle Pro A, Neutral, or Pro B to override any stance directly on your exported poster.'}
-        </p>
-
         <div className="oa-grid-2" style={{ gap: '12px' }}>
           {visibleConflicts.map((cr) => {
             const sideColor =
@@ -347,16 +341,9 @@ export function FullDossierPanel({
         </section>
 
         <section className="oa-card" style={{ background: 'var(--card-bg)', border: '1px solid var(--card-border)', display: 'flex', flexDirection: 'column', gap: '12px' }}>
-          <div>
-            <h3 className="oa-serif" style={{ margin: 0, fontSize: '23px', color: 'var(--ink-strong)' }}>
-              {isIt ? '5 Pensatori per Ruolo' : '5 Thinkers by Role'}
-            </h3>
-            <p className="oa-muted" style={{ margin: '4px 0 0', fontSize: '0.8rem', lineHeight: 1.4 }}>
-              {isIt
-                ? 'Le righe "Solo Politica / Economia / Società" misurano solo quella singola area: per questo la % può essere diversa dalla media globale sui 6 assi.'
-                : '"Political / Economic / Social only" rows score that single area alone, so their % can differ from the overall 6-axis average.'}
-            </p>
-          </div>
+          <h3 className="oa-serif" style={{ margin: 0, fontSize: '23px', color: 'var(--ink-strong)' }}>
+            {isIt ? '5 Pensatori per Ruolo' : '5 Thinkers by Role'}
+          </h3>
           {leaders.map((ld, idx) => {
             const roleLabel =
               ld.role === 'overall'
@@ -580,16 +567,9 @@ export function FullDossierPanel({
       {showEmblemsValues && (
       <ScrollReveal>
       <section className="oa-card">
-        <div style={{ marginBottom: '1rem' }}>
-          <h2 className="oa-serif" style={{ margin: '0 0 4px', fontSize: '22px', color: 'var(--ink-strong)' }}>
-            {isIt ? 'Architettura economica (6 dimensioni)' : 'Economic Architecture (6 Dimensions)'}
-          </h2>
-          <p className="oa-muted" style={{ margin: 0, fontSize: '0.86rem', lineHeight: 1.45 }}>
-            {isIt
-              ? 'Separa il coordinamento di mercato dalla distribuzione e dal pluralismo della proprietà produttiva.'
-              : 'Separates market coordination from the distribution and pluralism of productive ownership.'}
-          </p>
-        </div>
+        <h2 className="oa-serif" style={{ margin: '0 0 1rem', fontSize: '22px', color: 'var(--ink-strong)' }}>
+          {isIt ? 'Architettura economica (6 dimensioni)' : 'Economic Architecture (6 Dimensions)'}
+        </h2>
         <div className="oa-grid-2" style={{ gap: '12px' }}>
           {econProfile.map((dim) => {
             const isPos = dim.score >= 0;

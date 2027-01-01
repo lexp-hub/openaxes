@@ -930,9 +930,7 @@ export default function ResultsPage() {
                         color: 'var(--quiet)',
                       }}
                     >
-                      {prevTag} · {locale === 'it'
-                        ? `Sim. ${Math.round(c.rawSimilarityPct)}% · ${c.relativeSharePct}% quota podio`
-                        : `Sim. ${Math.round(c.rawSimilarityPct)}% · ${c.relativeSharePct}% podium share`}
+                      {prevTag} · {c.relativeSharePct}%
                     </span>
                   </button>
                 );
@@ -1072,8 +1070,8 @@ export default function ResultsPage() {
                   <Compass size={18} color="var(--accent-em)" strokeWidth={2.05} />
                 </span>
                 <div style={{ minWidth: 0 }}>
-                  <div style={{ fontSize: '0.7rem', fontWeight: 600, color: 'var(--quiet)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                    {locale === 'it' ? 'Esito OpenValues derivato' : 'Derived OpenValues Archetype'}
+                  <div style={{ fontSize: '0.72rem', fontWeight: 600, color: 'var(--quiet)', letterSpacing: '0.03em' }}>
+                    OpenValues
                   </div>
                   <div style={{ fontSize: '0.96rem', fontWeight: 600, color: 'var(--ink-strong)' }}>
                     {locale === 'it' ? openValuesMatch.leaf.title_it : openValuesMatch.leaf.title_en}{' '}
@@ -1199,9 +1197,7 @@ export default function ResultsPage() {
             <div style={{ borderTop: '1px solid var(--hair)', paddingTop: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '8px' }}>
                 <span style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--ink-strong)' }}>
-                  {locale === 'it'
-                    ? 'Coerenza stimata delle risposte (6 assi)'
-                    : 'Model-estimated response coherence (6 axes)'}
+                  {locale === 'it' ? 'Coerenza risposte' : 'Response coherence'}
                 </span>
                 <span className="oa-mono" style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--accent-em)' }}>
                   {Math.round(coherence)}% {locale === 'it' ? 'media' : 'avg'}
@@ -1222,8 +1218,8 @@ export default function ResultsPage() {
                 >
                   <span style={{ color: 'var(--quiet)' }}>
                     {locale === 'it'
-                      ? `Certezza soggettiva dichiarata (${subjectiveCertainty.ratedCount} risposte)`
-                      : `Self-reported subjective certainty (${subjectiveCertainty.ratedCount} rated)`}
+                      ? `Tua sicurezza (${subjectiveCertainty.ratedCount} valutate)`
+                      : `Your certainty (${subjectiveCertainty.ratedCount} rated)`}
                   </span>
                   <span className="oa-mono" style={{ fontWeight: 700, color: 'var(--ink-strong)' }}>
                     {subjectiveCertainty.overallPct}%
@@ -1423,7 +1419,7 @@ export default function ResultsPage() {
       <ScrollReveal>
       <section className="oa-band-full-dark" style={{ marginTop: '56px' }}>
         <div className="oa-band-full-inner">
-          <h2 className="oa-serif" style={{ margin: '0 0 10px', fontSize: 'clamp(28px, 3.6vw, 40px)', color: '#FFFFFF' }}>
+          <h2 className="oa-serif" style={{ margin: '0 0 24px', fontSize: 'clamp(28px, 3.6vw, 40px)', color: '#FFFFFF' }}>
             {locale === 'it' ? (
               <>
                 Continua a <em>esplorare</em>.
@@ -1434,11 +1430,6 @@ export default function ResultsPage() {
               </>
             )}
           </h2>
-          <p className="oa-muted" style={{ margin: '0 0 26px', maxWidth: '540px', fontSize: '15.5px', lineHeight: 1.55 }}>
-            {locale === 'it'
-              ? 'Avvia una nuova valutazione, prova un test tematico nell’Archivio oppure ispeziona tutti i pensatori nell’Atlante.'
-              : 'Start a fresh evaluation, try a focused test in the Archive, or inspect every theorist in the Atlas.'}
-          </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center' }}>
             <button
               type="button"

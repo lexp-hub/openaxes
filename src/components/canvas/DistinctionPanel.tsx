@@ -246,14 +246,14 @@ export function DistinctionPanel({
                 <>
                   Solo <strong>{internalTension.sharedCount}</strong> ideologie su {internalTension.totalAnchors} mantengono entrambe queste posizioni insieme
                   {internalTension.graftCount > 0
-                    ? ` · ${internalTension.graftCount} innesti di revisione attivati nell’albero.`
+                    ? ` · ${internalTension.graftCount} revisioni attivate nell’albero.`
                     : '.'}
                 </>
               ) : (
                 <>
                   Only <strong>{internalTension.sharedCount}</strong> of {internalTension.totalAnchors} ideologies hold both positions at once
                   {internalTension.graftCount > 0
-                    ? ` · ${internalTension.graftCount} revision graft${internalTension.graftCount === 1 ? '' : 's'} triggered in your tree.`
+                    ? ` · ${internalTension.graftCount} revision${internalTension.graftCount === 1 ? '' : 's'} triggered in your tree.`
                     : '.'}
                 </>
               )}

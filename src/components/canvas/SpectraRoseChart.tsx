@@ -122,17 +122,10 @@ export function SpectraRoseChart({ positions, doubt }: SpectraRoseChartProps) {
         padding: 'clamp(20px, 2.8vw, 28px)',
       }}
     >
-      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-start', gap: '10px' }}>
-        <div>
-          <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 600, color: 'var(--ink-strong)' }}>
-            {isIt ? 'Spettri politici' : 'Political spectra'}
-          </h3>
-          <p className="oa-muted" style={{ margin: '2px 0 0', fontSize: '0.82rem' }}>
-            {isIt
-              ? 'Affinità media con le 8 famiglie politiche.'
-              : 'Average proximity across the 8 political families.'}
-          </p>
-        </div>
+      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}>
+        <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 600, color: 'var(--ink-strong)' }}>
+          {isIt ? 'Spettri politici' : 'Political spectra'}
+        </h3>
 
         <button
           type="button"

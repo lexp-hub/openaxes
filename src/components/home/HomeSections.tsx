@@ -35,8 +35,8 @@ const UNIQUE_FEATURES = [
     Icon: Compass,
     title_en: 'Position + Certainty',
     title_it: 'Posizione + Certezza',
-    desc_en: 'Doubt is tracked separately from direction.',
-    desc_it: 'Misura direzione e sicurezza a parte.',
+    desc_en: 'Measures direction and coherence separately.',
+    desc_it: 'Misura direzione e coerenza separatamente.',
   },
   {
     Icon: Landmark,
@@ -291,13 +291,10 @@ export function HomeFaqSection() {
         <div style={{ maxWidth: '380px' }}>
           <h2
             className="oa-serif"
-            style={{ margin: '0 0 10px', fontSize: 'clamp(26px, 3.2vw, 34px)', lineHeight: 1.08 }}
+            style={{ margin: 0, fontSize: 'clamp(26px, 3.2vw, 34px)', lineHeight: 1.08 }}
           >
             {isIt ? 'Domande frequenti.' : 'Frequently asked questions.'}
           </h2>
-          <p className="oa-muted" style={{ margin: 0, fontSize: '15px', lineHeight: 1.56 }}>
-            {faq.subtitle}
-          </p>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', minWidth: 0 }}>
@@ -337,7 +334,7 @@ export function HomeHowItWorksBand() {
       <div className="oa-band-full-inner">
         <h2
           className="oa-serif"
-          style={{ margin: '0 0 12px', fontSize: 'clamp(28px, 3.8vw, 44px)', lineHeight: 1.08, color: '#FFFFFF' }}
+          style={{ margin: '0 0 32px', fontSize: 'clamp(28px, 3.8vw, 44px)', lineHeight: 1.08, color: '#FFFFFF' }}
         >
           {isIt ? (
             <>
@@ -349,9 +346,6 @@ export function HomeHowItWorksBand() {
             </>
           )}
         </h2>
-        <p className="oa-muted" style={{ margin: '0 0 38px', maxWidth: '580px', fontSize: '15.5px', lineHeight: 1.55 }}>
-          {t.subtitle}
-        </p>
 
         <div className="oa-grid-3" style={{ gap: '28px' }}>
           {t.steps.map((s, idx) => (

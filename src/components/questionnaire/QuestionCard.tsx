@@ -166,7 +166,25 @@ export function QuestionCard({
           <GlossaryText text={promptText} locale={locale} onSelectTerm={setActiveTerm} />
         </h2>
 
-        {/* 3. Inline context-aware Glossary Definition */}
+        {/* 3. Understand trigger directly beneath the question */}
+        <div style={{ marginTop: '-6px' }}>
+          <button
+            type="button"
+            className="oa-ghost-btn"
+            style={{
+              fontSize: '0.84rem',
+              color: 'var(--quiet)',
+              fontWeight: 600,
+              padding: '4px 0',
+            }}
+            onClick={() => setShowUnderstand(true)}
+          >
+            <HelpCircle size={14} aria-hidden="true" />
+            {isIt ? 'Capisci' : 'Understand'}
+          </button>
+        </div>
+
+        {/* 4. Inline context-aware Glossary Definition */}
         {activeTerm && (
           <GlossaryTooltip
             entry={activeTerm}
@@ -242,19 +260,19 @@ export function QuestionCard({
           })}
         </div>
 
-        {/* 5. Single minimal action row */}
-        <div
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            gap: '0.6rem',
-            paddingTop: '0.65rem',
-            borderTop: '1px solid var(--hair)',
-          }}
-        >
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+        {/* 5. Minimal footer actions (only shown when Back or Skip is available) */}
+        {((canUndo && onUndo) || (canDefer && onDefer)) && (
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              justifyContent: 'flex-start',
+              alignItems: 'center',
+              gap: '0.5rem',
+              paddingTop: '0.65rem',
+              borderTop: '1px solid var(--hair)',
+            }}
+          >
             {canUndo && onUndo && (
               <button
                 type="button"
@@ -278,17 +296,7 @@ export function QuestionCard({
               </button>
             )}
           </div>
-
-          <button
-            type="button"
-            className="oa-ghost-btn"
-            style={{ fontSize: '0.86rem', color: 'var(--quiet)', fontWeight: 600 }}
-            onClick={() => setShowUnderstand(true)}
-          >
-            <HelpCircle size={15} aria-hidden="true" />
-            {isIt ? 'Capisci' : 'Understand'}
-          </button>
-        </div>
+        )}
       </article>
 
       {showUnderstand && (

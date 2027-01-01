@@ -131,8 +131,8 @@ export function buildFullMarkdownReport(input: FullReportInput): string {
 
   lines.push(
     isIt
-      ? `# OpenAxes — Resoconto Epistemico Completo (${dateStr})`
-      : `# OpenAxes — Complete Epistemic Report (${dateStr})`
+      ? `# OpenAxes — Report Profilo Politico (${dateStr})`
+      : `# OpenAxes — Political Profile Report (${dateStr})`
   );
   lines.push('');
   lines.push(
@@ -147,8 +147,8 @@ export function buildFullMarkdownReport(input: FullReportInput): string {
   );
   lines.push(
     isIt
-      ? `- **Innesti di Revisione:** ${recalibrationEvents.length}`
-      : `- **Revision Grafts:** ${recalibrationEvents.length}`
+      ? `- **Revisioni:** ${recalibrationEvents.length}`
+      : `- **Revisions:** ${recalibrationEvents.length}`
   );
   lines.push(
     isIt
@@ -220,8 +220,8 @@ export function buildFullMarkdownReport(input: FullReportInput): string {
   // 6-Axis Table
   lines.push(
     isIt
-      ? '## 2. Profilo Dual-State sui 6 Assi (Posizione Pᵢ & Dubbio Epistemico Dᵢ)'
-      : '## 2. Dual-State 6-Axis Profile (Position Pᵢ & Epistemic Doubt Dᵢ)'
+      ? '## 2. Profilo sui 6 Assi (Posizione Pᵢ & Incertezza Dᵢ)'
+      : '## 2. 6-Axis Profile (Position Pᵢ & Uncertainty Dᵢ)'
   );
   lines.push('');
   lines.push(
@@ -283,14 +283,14 @@ export function buildFullMarkdownReport(input: FullReportInput): string {
   lines.push('```');
   lines.push('');
 
-  // Revision Grafts
-  lines.push(isIt ? '## 5. Innesti di Revisione' : '## 5. Revision Grafts');
+  // Revisions
+  lines.push(isIt ? '## 5. Revisioni' : '## 5. Revisions');
   lines.push('');
   if (recalibrationEvents.length === 0) {
     lines.push(
       isIt
-        ? 'Nessuna contraddizione assiomatica ha attivato un innesto di revisione.'
-        : 'No axiomatic contradictions triggered a revision graft in this session.'
+        ? 'Nessuna contraddizione rilevata in questa sessione.'
+        : 'No contradictions detected in this session.'
     );
   } else {
     for (const ev of recalibrationEvents) {

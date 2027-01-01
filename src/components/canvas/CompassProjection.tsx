@@ -441,9 +441,7 @@ export function CompassProjection({
           </>
         ) : (
           <span>
-            {isIt
-              ? 'Passa il mouse o clicca un punto per ispezionare il pensatore.'
-              : 'Hover or tap any dot to inspect the thinker.'}
+            {isIt ? 'Clicca un punto per i dettagli' : 'Click a dot to inspect'}
           </span>
         )}
       </div>

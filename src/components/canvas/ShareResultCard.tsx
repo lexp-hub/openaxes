@@ -1871,14 +1871,9 @@ export function ShareResultCard({
 
   const controlsBlock = (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', minWidth: 0 }}>
-      <div>
-        <h2 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(24px, 3vw, 30px)', color: 'var(--ink-strong)', lineHeight: 1.1 }}>
-          {t.shareTitle}
-        </h2>
-        <p className="oa-muted" style={{ fontSize: '14.5px', lineHeight: 1.5, margin: '6px 0 0', maxWidth: '520px' }}>
-          {t.shareDesc}
-        </p>
-      </div>
+      <h2 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(24px, 3vw, 30px)', color: 'var(--ink-strong)', lineHeight: 1.1 }}>
+        {t.shareTitle}
+      </h2>
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center' }}>
         <div

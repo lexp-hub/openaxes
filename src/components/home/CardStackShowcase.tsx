@@ -102,12 +102,12 @@ export function CardStackShowcase() {
     const items: DeckCard[] = [
       {
         id: 'openaxes_core',
-        tag_en: 'Main Diagnostic',
-        tag_it: 'Percorso Principale',
+        tag_en: 'Main Test',
+        tag_it: 'Test principale',
         title_en: 'OpenAxes',
         title_it: 'OpenAxes',
-        desc_en: 'Six axes, branching follow-ups, revision grafts, reasoning tree, and full profile.',
-        desc_it: 'Sei assi, domande ramificate, innesti di revisione, albero navigabile e profilo completo.',
+        desc_en: 'Six axes, branching follow-ups, reasoning tree, and full profile.',
+        desc_it: 'Sei assi, approfondimenti ramificati, albero delle scelte e profilo completo.',
         accent: '#234739',
         icon: 'compass',
         kind: 'openaxes',
@@ -211,16 +211,9 @@ export function CardStackShowcase() {
           gap: '12px',
         }}
       >
-        <div>
-          <h2 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(26px, 3.2vw, 34px)' }}>
-            {isIt ? 'Esplora gli altri test.' : 'Browse other tests.'}
-          </h2>
-          <p className="oa-muted" style={{ margin: '4px 0 0', fontSize: '15px' }}>
-            {isIt
-              ? 'Trascina la scheda a destra o sinistra per scoprire i percorsi tematici dell’Archivio.'
-              : 'Swipe or drag the deck to explore thematic tests from the Archive.'}
-          </p>
-        </div>
+        <h2 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(26px, 3.2vw, 34px)' }}>
+          {isIt ? 'Esplora gli altri test.' : 'Browse other tests.'}
+        </h2>
 
         <Link href="/tests" className="oa-btn oa-btn-secondary" style={{ fontSize: '13.5px', padding: '9px 16px' }}>
           {isIt ? 'Apri Archivio completo →' : 'Open full Archive →'}

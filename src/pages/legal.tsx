@@ -93,7 +93,7 @@ export default function LegalPage() {
               </>
             ) : (
               <>
-                <li><strong>Browser-side processing:</strong> all answers, vector math, revision grafts, PNG posters, JSON/Markdown exports, and PDF reports are computed strictly on your device hardware inside your browser.</li>
+                <li><strong>Browser-side processing:</strong> all answers, vector math, revisions, PNG posters, JSON/Markdown exports, and PDF reports are computed strictly on your device hardware inside your browser.</li>
                 <li><strong>No application server:</strong> OpenAxes is a purely static web app. There is no backend, no storage API, no user database, and no login required.</li>
                 <li><strong>Zero tracking cookies &amp; zero analytics:</strong> we do not load analytics trackers, ad pixels, fingerprinting tools, session replay, or third-party behavioral scripts.</li>
                 <li><strong>Nothing to sell or leak:</strong> because no personal data or test answers are ever collected, there is no server-side copy to sell, share, or breach.</li>
@@ -119,7 +119,7 @@ export default function LegalPage() {
               : 'To support automatic pause/resume checkpoints and include completed Archive sub-tests in your PDF report, the site uses only your browser’s localStorage. These entries remain strictly on your device and are never transmitted over the network.'}
           </p>
           <ul style={{ margin: '0 0 16px', paddingLeft: '1.2rem', display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '13.5px', color: 'var(--quiet)' }}>
-            <li><code>openaxes_checkpoint_v1</code> — {isIt ? 'stato e risposte del test principale in corso o completato.' : 'current or completed main diagnostic checkpoint.'}</li>
+            <li><code>openaxes_checkpoint_v1</code> — {isIt ? 'stato e risposte del test principale in corso o completato.' : 'current or completed main test checkpoint.'}</li>
             <li><code>openaxes_archive_results_v1</code> — {isIt ? 'ultimi risultati dei test dell’Archivio (max 20) per il report PDF.' : 'latest Archive sub-test results (max 20) for PDF export.'}</li>
           </ul>
 

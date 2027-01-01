@@ -73,8 +73,8 @@ const FLAGSHIP_ENTRIES: ArchiveEntry[] = [
     title_it: 'OpenAxes',
     subtitle_en: 'Main branching evaluation',
     subtitle_it: 'Valutazione ramificata principale',
-    desc_en: 'Six axes, revision grafts, reasoning tree, 130 thinkers, 30 values, 75 states, and 48 forms of government.',
-    desc_it: 'Sei assi, innesti di revisione, albero navigabile, 130 pensatori, 30 valori, 75 stati e 48 forme di governo.',
+    desc_en: 'Six axes, revisions, reasoning tree, 130 thinkers, 30 values, 75 states, and 48 forms of government.',
+    desc_it: 'Sei assi, revisioni, albero navigabile, 130 pensatori, 30 valori, 75 stati e 48 forme di governo.',
     tags: ['openaxes', 'politics', 'core', 'dag', 'bodhi', 'irminsul', 'yggdrasil'],
     chipLabels_en: ['6 Axes', '30 Values', '130 Thinkers', '48 Govs'],
     chipLabels_it: ['6 Assi', '30 Valori', '130 Pensatori', '48 Governi'],
@@ -258,11 +258,6 @@ export default function TestsArchivePage() {
           <h1 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(28px, 4vw, 42px)', color: 'var(--ink-strong)', lineHeight: 1.06 }}>
             {isIt ? 'Archivio Test' : 'Test Archive'}
           </h1>
-          <p className="oa-muted" style={{ margin: 0, maxWidth: '620px', fontSize: '0.96rem', lineHeight: 1.5 }}>
-            {isIt
-              ? 'Scegli la durata una volta qui sotto e avvia subito qualsiasi percorso tematico.'
-              : 'Pick your depth once below and launch straight into any diagnostic.'}
-          </p>
         </section>
 
         {/* Flush Underline Category Tabs */}
