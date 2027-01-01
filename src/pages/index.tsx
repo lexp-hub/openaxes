@@ -18,7 +18,7 @@ import coreAxes from '@/data/axes/core_axes.json';
 import { MODE_CONFIGS } from '@/engine/dag/traversal';
 import type { AxisDefinition, TestMode } from '@/engine/dag/types';
 import { useOpenAxesStore } from '@/engine/state/store';
-import { AXIS_IT, MODE_IT, UI_COPY } from '@/i18n/translations';
+import { AXIS_IT, AXIS_PL, L, MODE_IT, MODE_PL, UI_COPY } from '@/i18n/translations';
 import { useLocaleStore } from '@/i18n/useLocale';
 
 const HeroPosterDeck = dynamic(
@@ -44,28 +44,34 @@ const MODES: TestMode[] = ['bodhi', 'irminsul', 'yggdrasil'];
 
 const FORMAT_META: Record<
   TestMode,
-  { time: string; label_en: string; label_it: string; cta_en: string; cta_it: string }
+  { time: string; label_en: string; label_it: string; label_pl: string; cta_en: string; cta_it: string; cta_pl: string }
 > = {
   bodhi: {
     time: '5 min',
     label_en: 'Quick',
     label_it: 'Breve',
+    label_pl: 'Krótki',
     cta_en: 'Start Quick →',
     cta_it: 'Avvia Breve →',
+    cta_pl: 'Start Krótki →',
   },
   irminsul: {
     time: '12 min',
     label_en: 'Standard',
     label_it: 'Standard',
+    label_pl: 'Standard',
     cta_en: 'Start Standard →',
     cta_it: 'Avvia Standard →',
+    cta_pl: 'Start Standard →',
   },
   yggdrasil: {
     time: '25 min',
     label_en: 'Deep',
     label_it: 'Completo',
+    label_pl: 'Pełny',
     cta_en: 'Start Deep →',
     cta_it: 'Avvia Completo →',
+    cta_pl: 'Start Pełny →',
   },
 };
 
@@ -139,7 +145,7 @@ export default function HomePage() {
                 }}
               >
                 <span>
-                  {t.hero.resumeBtn} ({visitedNodeIds.length}/{totalTarget} {isIt ? 'domande' : 'questions'})
+                  {t.hero.resumeBtn} ({visitedNodeIds.length}/{totalTarget} {L(locale, 'questions', 'domande', 'pytań')})
                 </span>
                 <ArrowRight size={16} aria-hidden="true" />
               </Link>
@@ -158,7 +164,7 @@ export default function HomePage() {
                 boxShadow: 'var(--shadow-card)',
               }}
             >
-              <span>{isIt ? 'Inizia il test consigliato · ~12 min' : 'Start recommended test · ~12 min'}</span>
+              <span>{L(locale, 'Start recommended test · ~12 min', 'Inizia il test consigliato · ~12 min', 'Rozpocznij zalecany test · ~12 min')}</span>
               <ArrowRight size={17} aria-hidden="true" />
             </button>
 
@@ -171,7 +177,7 @@ export default function HomePage() {
                   color: 'var(--accent-em)',
                 }}
               >
-                {isIt ? 'Scegli la durata (5 / 12 / 25 min) ↓' : 'Choose depth (5 / 12 / 25 min) ↓'}
+                {L(locale, 'Choose depth (5 / 12 / 25 min) ↓', 'Scegli la durata (5 / 12 / 25 min) ↓', 'Wybierz długość (5 / 12 / 25 min) ↓')}
               </a>
               <Link
                 href="/tests"
@@ -181,7 +187,7 @@ export default function HomePage() {
                   color: 'var(--quiet)',
                 }}
               >
-                {isIt ? 'Esplora i 18 test →' : 'Browse Archive (18 tests) →'}
+                {L(locale, 'Browse Archive (18 tests) →', 'Esplora i 18 test →', 'Przeglądaj Archiwum (18 testów) →')}
               </Link>
             </div>
           </div>
@@ -219,13 +225,13 @@ export default function HomePage() {
           }}
         >
           <h2 className="oa-serif" style={{ fontSize: 'clamp(26px, 3.2vw, 34px)', margin: 0, lineHeight: 1.08 }}>
-            {isIt ? 'I 6 valori principali.' : 'The 6 core axes.'}
+            {L(locale, 'The 6 core axes.', 'I 6 valori principali.', '6 głównych osi.')}
           </h2>
           <Link
             href="/atlas"
             style={{ fontSize: '14px', fontWeight: 700, color: 'var(--accent-em)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
           >
-            {isIt ? 'Atlante completo →' : 'Full Atlas →'}
+            {L(locale, 'Full Atlas →', 'Atlante completo →', 'Pełny Atlas →')}
           </Link>
         </div>
 
@@ -252,7 +258,7 @@ export default function HomePage() {
 
         <div className="oa-grid-3" style={{ gap: '16px' }}>
           {AXES.map((axis, idx) => {
-            const it = isIt ? AXIS_IT[axis.name] : null;
+            const loc = isIt ? AXIS_IT[axis.name] : locale === 'pl' ? AXIS_PL[axis.name] : null;
             return (
               <div
                 key={axis.id}
@@ -277,7 +283,7 @@ export default function HomePage() {
 
                 <div>
                   <h3 style={{ margin: '0 0 8px', fontSize: '18px', fontWeight: 700, color: 'var(--ink-strong)', lineHeight: 1.2 }}>
-                    {it ? it.name : axis.name}
+                    {loc ? loc.name : axis.name}
                   </h3>
                   <div
                     style={{
@@ -295,9 +301,9 @@ export default function HomePage() {
                       lineHeight: 1.35,
                     }}
                   >
-                    <span>{it ? it.negative_pole : axis.negative_pole}</span>
+                    <span>{loc ? loc.negative_pole : axis.negative_pole}</span>
                     <span style={{ color: 'var(--accent-em)', fontWeight: 700 }}>↔</span>
-                    <span>{it ? it.positive_pole : axis.positive_pole}</span>
+                    <span>{loc ? loc.positive_pole : axis.positive_pole}</span>
                   </div>
                 </div>
               </div>
@@ -323,9 +329,13 @@ export default function HomePage() {
       <section id="depth" ref={depthView.ref} data-reveal-group={depthView.state} className="oa-band-full-dark" style={{ scrollMarginTop: '96px' }}>
         <div className="oa-band-full-inner">
           <h2 className="oa-serif" style={{ fontSize: 'clamp(26px, 3.4vw, 38px)', margin: '0 0 28px', color: '#FFFFFF' }}>
-            {isIt ? (
+            {locale === 'it' ? (
               <>
                 Scegli la tua <em>profondità</em>.
+              </>
+            ) : locale === 'pl' ? (
+              <>
+                Wybierz swoją <em>głębokość</em>.
               </>
             ) : (
               <>
@@ -338,7 +348,7 @@ export default function HomePage() {
             {MODES.map((modeKey, idx) => {
               const cfg = MODE_CONFIGS[modeKey];
               const fmt = FORMAT_META[modeKey];
-              const itDesc = isIt ? MODE_IT[modeKey].description : cfg.description;
+              const itDesc = isIt ? MODE_IT[modeKey].description : locale === 'pl' ? MODE_PL[modeKey].description : cfg.description;
               const isRec = modeKey === 'irminsul';
               return (
                 <div
@@ -367,7 +377,7 @@ export default function HomePage() {
                       }}
                     >
                       <h3 style={{ margin: 0, fontSize: '22px', fontWeight: 800, letterSpacing: '-0.02em', color: isRec ? '#15211C' : '#FFFFFF', lineHeight: 1.15 }}>
-                        {fmt.time} · {isIt ? fmt.label_it : fmt.label_en}
+                        {fmt.time} · {L(locale, fmt.label_en, fmt.label_it, fmt.label_pl)}
                       </h3>
                       {isRec && (
                         <span
@@ -382,7 +392,7 @@ export default function HomePage() {
                             flexShrink: 0,
                           }}
                         >
-                          {isIt ? 'CONSIGLIATO' : 'RECOMMENDED'}
+                          {L(locale, 'RECOMMENDED', 'CONSIGLIATO', 'ZALECANY')}
                         </span>
                       )}
                     </div>
@@ -395,7 +405,7 @@ export default function HomePage() {
                         color: isRec ? '#234739' : '#B8CFC2',
                       }}
                     >
-                      {cfg.label} · {cfg.targetNodes} {isIt ? 'domande' : 'questions'}
+                      {cfg.label} · {cfg.targetNodes} {L(locale, 'questions', 'domande', 'pytań')}
                     </div>
                     <p
                       style={{

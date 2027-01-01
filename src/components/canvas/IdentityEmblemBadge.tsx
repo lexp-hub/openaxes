@@ -19,6 +19,8 @@ import {
 } from 'lucide-react';
 import { getFlagPrimitives } from '@/engine/flags/flagRenderer';
 import type { EmblemIcon, IdeologyEmblem } from '@/engine/math/projectionsExtended';
+import { EMBLEM_PL, pickText } from '@/i18n/pl_labels';
+import type { Locale } from '@/i18n/useLocale';
 
 /** Miniature crisp vexillological vector flag rendered from the unified 30×20 renderer. */
 export function MiniFlag({
@@ -132,11 +134,14 @@ export function IdentityEmblemBadge({
   size = 76,
 }: {
   emblem: IdeologyEmblem;
-  locale: 'en' | 'it';
+  locale: Locale;
   size?: number;
 }) {
-  const isIt = locale === 'it';
   const iconSize = Math.round(size * 0.44);
+  const plEmblem = EMBLEM_PL[emblem.label_en];
+  const label = locale === 'pl' ? (plEmblem?.label ?? emblem.label_en) : locale === 'it' ? emblem.label_it : emblem.label_en;
+  const slot = locale === 'pl' ? (plEmblem?.slot ?? emblem.slot_en) : locale === 'it' ? emblem.slot_it : emblem.slot_en;
+  void pickText;
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: '8px' }}>
@@ -181,10 +186,10 @@ export function IdentityEmblemBadge({
       </div>
       <div>
         <div style={{ fontWeight: 700, fontSize: '0.88rem', lineHeight: 1.2 }}>
-          {isIt ? emblem.label_it : emblem.label_en}
+          {label}
         </div>
         <div className="oa-mono" style={{ fontSize: '0.66rem', color: 'var(--quiet)', marginTop: '2px' }}>
-          {isIt ? emblem.slot_it : emblem.slot_en}
+          {slot}
         </div>
       </div>
     </div>

@@ -18,7 +18,8 @@ import type {
   SpectrumFamilyId,
 } from '@/engine/math/projectionsExtended';
 import { useThemeStore } from '@/engine/state/useTheme';
-import { UI_COPY } from '@/i18n/translations';
+import { L, UI_COPY } from '@/i18n/translations';
+import { CORE_VALUE_PL, SPECTRUM_PL } from '@/i18n/pl_labels';
 import { useLocaleStore } from '@/i18n/useLocale';
 
 const CORE_VALUES = coreValuesData as CoreValueDef[];
@@ -28,43 +29,55 @@ const UNIQUE_FEATURES = [
     Icon: GitBranch,
     title_en: 'Reasoning Tree',
     title_it: 'Albero delle scelte',
+    title_pl: 'Drzewo wyborów',
     desc_en: 'Every answer opens a tailored follow-up.',
     desc_it: 'Ogni risposta apre un bivio mirato.',
+    desc_pl: 'Każda odpowiedź otwiera trafne rozwinięcie.',
   },
   {
     Icon: Compass,
     title_en: 'Position + Certainty',
     title_it: 'Posizione + Certezza',
+    title_pl: 'Pozycja + Pewność',
     desc_en: 'Measures direction and coherence separately.',
     desc_it: 'Misura direzione e coerenza separatamente.',
+    desc_pl: 'Mierzy kierunek i spójność osobno.',
   },
   {
     Icon: Landmark,
     title_en: '48 Governments',
     title_it: '48 Forme di Governo',
+    title_pl: '48 form ustrojowych',
     desc_en: 'Grouped into 8 clear institutional types.',
     desc_it: 'Divise in 8 famiglie istituzionali.',
+    desc_pl: 'Podzielonych na 8 jasnych typów.',
   },
   {
     Icon: BookOpen,
     title_en: '130 Thinkers',
     title_it: '130 Pensatori',
+    title_pl: '130 myślicieli',
     desc_en: 'Mainstream to niche with primary books.',
     desc_it: 'Classici ed eterodossi con testi reali.',
+    desc_pl: 'Od klasyków po nurty niszowe z lekturami.',
   },
   {
     Icon: Globe,
     title_en: '75 States',
     title_it: '75 Stati',
+    title_pl: '75 państw',
     desc_en: 'Modern democracies and historical systems.',
     desc_it: 'Democrazie attuali e sistemi storici.',
+    desc_pl: 'Współczesne demokracje i systemy historyczne.',
   },
   {
     Icon: Share2,
     title_en: 'Posters, ZIP & PDF',
     title_it: 'Poster, ZIP e PDF',
+    title_pl: 'Plakaty, ZIP i PDF',
     desc_en: 'Ready-to-share cards and full dossier.',
     desc_it: 'Schede social, carosello e report PDF.',
+    desc_pl: 'Gotowe karty social, karuzela i raport PDF.',
   },
 ];
 
@@ -85,7 +98,7 @@ export function HomePortraitSection() {
           className="oa-serif"
           style={{ margin: 0, fontSize: 'clamp(26px, 3.2vw, 34px)', lineHeight: 1.08 }}
         >
-          {isIt ? 'Cosa rende diverso OpenAxes.' : 'What makes OpenAxes different.'}
+          {L(locale, 'What makes OpenAxes different.', 'Cosa rende diverso OpenAxes.', 'Co wyróżnia OpenAxes.')}
         </h2>
       </div>
 
@@ -123,10 +136,10 @@ export function HomePortraitSection() {
               </span>
               <div style={{ minWidth: 0 }}>
                 <h3 style={{ margin: '0 0 3px', fontSize: '16px', fontWeight: 700, color: 'var(--ink-strong)', lineHeight: 1.25 }}>
-                  {isIt ? feat.title_it : feat.title_en}
+                  {L(locale, feat.title_en, feat.title_it, feat.title_pl)}
                 </h3>
                 <p className="oa-muted" style={{ margin: 0, fontSize: '13.5px', lineHeight: 1.48 }}>
-                  {isIt ? feat.desc_it : feat.desc_en}
+                  {L(locale, feat.desc_en, feat.desc_it, feat.desc_pl)}
                 </p>
               </div>
             </div>
@@ -168,7 +181,7 @@ export function HomeCoreValuesSection() {
             className="oa-serif"
             style={{ margin: 0, fontSize: 'clamp(26px, 3.2vw, 34px)', lineHeight: 1.08 }}
           >
-            {isIt ? '30 valori fondamentali mappati.' : '30 core values mapped.'}
+            {L(locale, '30 core values mapped.', '30 valori fondamentali mappati.', '30 zmapowanych wartości.')}
           </h2>
         </div>
 
@@ -184,7 +197,7 @@ export function HomeCoreValuesSection() {
             whiteSpace: 'nowrap',
           }}
         >
-          {isIt ? 'Vedi dossier di esempio →' : 'See sample dossier →'}
+          {L(locale, 'See sample dossier →', 'Vedi dossier di esempio →', 'Zobacz przykład →')}
         </Link>
       </div>
 
@@ -225,7 +238,7 @@ export function HomeCoreValuesSection() {
                     color: 'var(--ink-strong)',
                   }}
                 >
-                  {isIt ? cv.name_it : cv.name_en}
+                  {L(locale, cv.name_en, cv.name_it, CORE_VALUE_PL[cv.id]?.name ?? cv.name_en)}
                 </div>
                 <div
                   style={{
@@ -235,8 +248,10 @@ export function HomeCoreValuesSection() {
                     marginTop: '2px',
                   }}
                 >
-                  {isIt
+                  {locale === 'it'
                     ? `${cv.neg_label_it} ↔ ${cv.pos_label_it}`
+                    : locale === 'pl' && CORE_VALUE_PL[cv.id]
+                    ? `${CORE_VALUE_PL[cv.id]!.neg} ↔ ${CORE_VALUE_PL[cv.id]!.pos}`
                     : `${cv.neg_label_en} ↔ ${cv.pos_label_en}`}
                 </div>
               </div>
@@ -253,12 +268,13 @@ export function HomeCoreValuesSection() {
             style={{ fontSize: '13px', padding: '8px 18px' }}
           >
             {showAll
-              ? isIt
-                ? 'Mostra meno'
-                : 'Show fewer'
-              : isIt
-              ? `Mostra tutti i ${CORE_VALUES.length} valori (altri ${remaining})`
-              : `Show all ${CORE_VALUES.length} values (${remaining} more)`}
+              ? L(locale, 'Show fewer', 'Mostra meno', 'Pokaż mniej')
+              : L(
+                  locale,
+                  `Show all ${CORE_VALUES.length} values (${remaining} more)`,
+                  `Mostra tutti i ${CORE_VALUES.length} valori (altri ${remaining})`,
+                  `Pokaż wszystkie ${CORE_VALUES.length} wartości (+${remaining})`
+                )}
           </button>
         </div>
       </div>
@@ -293,7 +309,7 @@ export function HomeFaqSection() {
             className="oa-serif"
             style={{ margin: 0, fontSize: 'clamp(26px, 3.2vw, 34px)', lineHeight: 1.08 }}
           >
-            {isIt ? 'Domande frequenti.' : 'Frequently asked questions.'}
+            {L(locale, 'Frequently asked questions.', 'Domande frequenti.', 'Często zadawane pytania.')}
           </h2>
         </div>
 
@@ -336,9 +352,13 @@ export function HomeHowItWorksBand() {
           className="oa-serif"
           style={{ margin: '0 0 32px', fontSize: 'clamp(28px, 3.8vw, 44px)', lineHeight: 1.08, color: '#FFFFFF' }}
         >
-          {isIt ? (
+          {locale === 'it' ? (
             <>
               Come funziona <em>OpenAxes</em>.
+            </>
+          ) : locale === 'pl' ? (
+            <>
+              Jak działa <em>OpenAxes</em>.
             </>
           ) : (
             <>
@@ -483,9 +503,13 @@ export function HomeSpectrumSection() {
           className="oa-serif"
           style={{ margin: '0 0 10px', fontSize: 'clamp(28px, 3.6vw, 40px)', lineHeight: 1.08 }}
         >
-          {isIt ? (
+          {locale === 'it' ? (
             <>
               Scopri lo <em>spettro politico</em>.
+            </>
+          ) : locale === 'pl' ? (
+            <>
+              Poznaj <em>spektrum polityczne</em>.
             </>
           ) : (
             <>
@@ -494,9 +518,12 @@ export function HomeSpectrumSection() {
           )}
         </h2>
         <p className="oa-muted" style={{ margin: 0, fontSize: '15px', lineHeight: 1.56 }}>
-          {isIt
-            ? 'Oltre l’asse destra-sinistra: OpenAxes mappa otto grandi famiglie politiche, incluse tradizioni storiche, federaliste ed eterodosse.'
-            : 'Beyond left and right: OpenAxes maps eight broad political families, including historical, federalist, and heterodox traditions.'}
+          {L(
+            locale,
+            'Beyond left and right: OpenAxes maps eight broad political families, including historical, federalist, and heterodox traditions.',
+            'Oltre l’asse destra-sinistra: OpenAxes mappa otto grandi famiglie politiche, incluse tradizioni storiche, federaliste ed eterodosse.',
+            'Poza podziałem lewica-prawica: OpenAxes mapuje osiem rodzin politycznych, w tym tradycje historyczne, federalistyczne i heterodoksyjne.'
+          )}
         </p>
       </div>
 
@@ -544,11 +571,11 @@ export function HomeSpectrumSection() {
                 <SpectrumBadge id={tile.id} color={tile.color} size={26} iconSize={14} />
               </span>
               <strong style={{ fontSize: '14.5px', color: 'var(--ink-strong)', lineHeight: 1.25 }}>
-                {isIt ? tile.title_it : tile.title_en}
+                {L(locale, tile.title_en, tile.title_it, SPECTRUM_PL[tile.id]?.title ?? tile.title_en)}
               </strong>
             </div>
             <p style={{ margin: 0, fontSize: '13px', lineHeight: 1.48, color: 'var(--quiet)' }}>
-              {isIt ? tile.desc_it : tile.desc_en}
+              {L(locale, tile.desc_en, tile.desc_it, SPECTRUM_PL[tile.id]?.desc ?? tile.desc_en)}
             </p>
           </Link>
         ))}
@@ -603,12 +630,15 @@ export function HomeAccuracySection() {
           className="oa-serif"
           style={{ margin: '0 0 6px', fontSize: 'clamp(26px, 3.2vw, 34px)', lineHeight: 1.08 }}
         >
-          {isIt ? 'Accuratezza verificata.' : 'Verified accuracy.'}
+          {L(locale, 'Verified accuracy.', 'Accuratezza verificata.', 'Zweryfikowana dokładność.')}
         </h2>
         <p className="oa-muted" style={{ margin: 0, maxWidth: '580px', fontSize: '14.5px', lineHeight: 1.5 }}>
-          {isIt
-            ? 'Verificato su 10 ideologie di riferimento su tutte e tre le durate.'
-            : 'Tested across 10 reference ideologies on all three test lengths.'}
+          {L(
+            locale,
+            'Tested across 10 reference ideologies on all three test lengths.',
+            'Verificato su 10 ideologie di riferimento su tutte e tre le durate.',
+            'Sprawdzone na 10 referencyjnych ideologiach na wszystkich trzech długościach testu.'
+          )}
         </p>
       </div>
 
@@ -640,15 +670,15 @@ export function HomeAccuracySection() {
         >
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
             <span style={{ width: '9px', height: '9px', borderRadius: '3px', background: cRaw, display: 'inline-block' }} />
-            {isIt ? 'Base' : 'Baseline'}
+            {L(locale, 'Baseline', 'Base', 'Bazowy')}
           </span>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
             <span style={{ width: '9px', height: '9px', borderRadius: '3px', background: cNorm, display: 'inline-block' }} />
-            {isIt ? 'Calibrato' : 'Calibrated'}
+            {L(locale, 'Calibrated', 'Calibrato', 'Skalibrowany')}
           </span>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
             <span style={{ width: '9px', height: '9px', borderRadius: '3px', background: cExact, display: 'inline-block' }} />
-            {isIt ? '#1 esatto' : 'Exact #1'}
+            {L(locale, 'Exact #1', '#1 esatto', 'Dokładne #1')}
           </span>
         </div>
 
@@ -761,7 +791,7 @@ export function HomeAccuracySection() {
                   fill={cTick}
                   fontFamily="var(--sans)"
                 >
-                  {row.nodes} {isIt ? 'domande' : 'questions'}
+                  {row.nodes} {L(locale, 'questions', 'domande', 'pytań')}
                 </text>
               </g>
             );

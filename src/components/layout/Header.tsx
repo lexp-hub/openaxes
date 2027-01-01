@@ -17,10 +17,10 @@ import {
 } from 'lucide-react';
 import { clearAllSiteData } from '@/engine/state/clearSiteData';
 import { useThemeStore } from '@/engine/state/useTheme';
-import { UI_COPY } from '@/i18n/translations';
-import { useLocaleStore } from '@/i18n/useLocale';
+import { L, UI_COPY } from '@/i18n/translations';
+import { type Locale, useLocaleStore } from '@/i18n/useLocale';
 
-function CurrentFlagIcon({ locale }: { locale: 'en' | 'it' }) {
+function CurrentFlagIcon({ locale }: { locale: Locale }) {
   if (locale === 'it') {
     return (
       <svg
@@ -37,6 +37,26 @@ function CurrentFlagIcon({ locale }: { locale: 'en' | 'it' }) {
           <rect x="0" y="0" width="8" height="24" fill="#009246" />
           <rect x="8" y="0" width="8" height="24" fill="#FFFFFF" />
           <rect x="16" y="0" width="8" height="24" fill="#CE2B37" />
+        </g>
+      </svg>
+    );
+  }
+
+  if (locale === 'pl') {
+    return (
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        style={{ display: 'block', borderRadius: '999px', boxShadow: '0 0 0 1px rgba(0,0,0,0.14)', flexShrink: 0 }}
+      >
+        <clipPath id="oa-flag-pl">
+          <circle cx="12" cy="12" r="12" />
+        </clipPath>
+        <g clipPath="url(#oa-flag-pl)">
+          <rect x="0" y="0" width="24" height="12" fill="#FFFFFF" />
+          <rect x="0" y="12" width="24" height="12" fill="#DC143C" />
         </g>
       </svg>
     );
@@ -66,11 +86,10 @@ function CurrentFlagIcon({ locale }: { locale: 'en' | 'it' }) {
 
 export function Header() {
   const router = useRouter();
-  const { locale, setLocale } = useLocaleStore();
+  const { locale, setLocale, toggleLocale } = useLocaleStore();
   const theme = useThemeStore((s) => s.theme);
   const setTheme = useThemeStore((s) => s.setTheme);
   const t = UI_COPY[locale].nav;
-  const isIt = locale === 'it';
   const [menuOpen, setMenuOpen] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
   const [headerHidden, setHeaderHidden] = useState(false);
@@ -246,24 +265,24 @@ export function Header() {
     router.pathname === '/play';
 
   const navItems = [
-    { href: '/', label: isIt ? 'Home' : 'Home', Icon: Home, active: router.pathname === '/' },
+    { href: '/', label: 'Home', Icon: Home, active: router.pathname === '/' },
     {
       href: '/tests',
-      label: isIt ? 'Archivio Test' : t.tests,
+      label: L(locale, t.tests, 'Archivio Test', 'Archiwum Testów'),
       Icon: LayoutGrid,
       active: router.pathname === '/tests' || router.pathname === '/play',
     },
-    { href: '/atlas', label: isIt ? 'Atlante' : t.atlas, Icon: Compass, active: router.pathname === '/atlas' },
+    { href: '/atlas', label: t.atlas, Icon: Compass, active: router.pathname === '/atlas' },
     { href: '/values', label: 'OpenValues', Icon: Shield, active: router.pathname === '/values' },
     {
       href: '/results',
-      label: isIt ? 'Risultati' : t.results,
+      label: t.results,
       Icon: BarChart3,
       active: router.pathname === '/results' && router.query.demo !== '1',
     },
     {
       href: '/results?demo=1',
-      label: isIt ? 'Profilo di esempio' : 'Sample profile',
+      label: L(locale, 'Sample profile', 'Profilo di esempio', 'Przykładowy profil'),
       Icon: BookOpen,
       active: router.pathname === '/results' && router.query.demo === '1',
     },
@@ -316,27 +335,27 @@ export function Header() {
             <span>OpenAxes</span>
           </Link>
 
-          <nav className="oa-desktop-nav" aria-label={isIt ? 'Navigazione principale' : 'Primary navigation'}>
+          <nav className="oa-desktop-nav" aria-label={L(locale, 'Primary navigation', 'Navigazione principale', 'Nawigacja główna')}>
             <Link
               href="/tests"
               className="oa-nav-link"
               data-active={router.pathname === '/tests' || router.pathname === '/play'}
             >
-              {isIt ? 'Archivio' : t.tests}
+              {t.tests}
             </Link>
             <Link
               href="/atlas"
               className="oa-nav-link"
               data-active={router.pathname === '/atlas'}
             >
-              {isIt ? 'Atlante' : t.atlas}
+              {t.atlas}
             </Link>
             <Link
               href="/results"
               className="oa-nav-link"
               data-active={router.pathname === '/results'}
             >
-              {isIt ? 'Risultati' : t.results}
+              {t.results}
             </Link>
           </nav>
 
@@ -345,13 +364,14 @@ export function Header() {
               <button
                 type="button"
                 className="oa-flag-btn"
-                onClick={() => setLocale(locale === 'it' ? 'en' : 'it')}
-                aria-label={
-                  locale === 'it'
-                    ? 'Lingua attuale: Italiano. Passa a English'
-                    : 'Current language: English. Switch to Italiano'
-                }
-                title={locale === 'it' ? 'Italiano → English' : 'English → Italiano'}
+                onClick={toggleLocale}
+                aria-label={L(
+                  locale,
+                  'Current language: English. Switch to Italiano',
+                  'Lingua attuale: Italiano. Passa a Polski',
+                  'Aktualny język: Polski. Przełącz na English'
+                )}
+                title={L(locale, 'English → Italiano', 'Italiano → Polski', 'Polski → English')}
               >
                 <CurrentFlagIcon locale={locale} />
               </button>
@@ -362,10 +382,14 @@ export function Header() {
                 onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
                 aria-label={
                   theme === 'dark'
-                    ? isIt ? 'Passa al tema chiaro' : 'Switch to light theme'
-                    : isIt ? 'Passa al tema scuro' : 'Switch to dark theme'
+                    ? L(locale, 'Switch to light theme', 'Passa al tema chiaro', 'Przełącz na jasny motyw')
+                    : L(locale, 'Switch to dark theme', 'Passa al tema scuro', 'Przełącz na ciemny motyw')
                 }
-                title={theme === 'dark' ? (isIt ? 'Tema chiaro' : 'Light theme') : (isIt ? 'Tema scuro' : 'Dark theme')}
+                title={
+                  theme === 'dark'
+                    ? L(locale, 'Light theme', 'Tema chiaro', 'Jasny motyw')
+                    : L(locale, 'Dark theme', 'Tema scuro', 'Ciemny motyw')
+                }
               >
                 {theme === 'dark' ? <Sun size={15} aria-hidden="true" /> : <Moon size={15} aria-hidden="true" />}
               </button>
@@ -383,7 +407,7 @@ export function Header() {
                   boxShadow: '0 4px 14px rgba(15, 25, 20, 0.16)',
                 }}
               >
-                {isIt ? 'Inizia →' : 'Start →'}
+                {L(locale, 'Start →', 'Inizia →', 'Start →')}
               </Link>
             )}
 
@@ -395,8 +419,8 @@ export function Header() {
               aria-controls="oa-nav-drawer"
               aria-label={
                 menuOpen
-                  ? isIt ? 'Chiudi menu' : 'Close menu'
-                  : isIt ? 'Apri menu' : 'Open menu'
+                  ? L(locale, 'Close menu', 'Chiudi menu', 'Zamknij menu')
+                  : L(locale, 'Open menu', 'Apri menu', 'Otwórz menu')
               }
             >
               {menuOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
@@ -417,7 +441,7 @@ export function Header() {
             className="oa-drawer"
             role="dialog"
             aria-modal="true"
-            aria-label={isIt ? 'Menu principale' : 'Main menu'}
+            aria-label={L(locale, 'Main menu', 'Menu principale', 'Menu główne')}
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingBottom: '12px', borderBottom: '1px solid var(--hair)' }}>
               <span style={{ fontWeight: 700, fontSize: '17px', letterSpacing: '-0.02em', color: 'var(--ink-strong)' }}>
@@ -427,15 +451,15 @@ export function Header() {
                 type="button"
                 className="oa-menu-btn"
                 onClick={() => setMenuOpen(false)}
-                aria-label={isIt ? 'Chiudi menu' : 'Close menu'}
+                aria-label={L(locale, 'Close menu', 'Chiudi menu', 'Zamknij menu')}
                 style={{ width: '34px', height: '34px' }}
               >
                 <X size={16} aria-hidden="true" />
               </button>
             </div>
 
-            <nav className="oa-drawer-section" aria-label={isIt ? 'Navigazione' : 'Navigation'}>
-              <span className="oa-drawer-label">{isIt ? 'Esplora' : 'Explore'}</span>
+            <nav className="oa-drawer-section" aria-label={L(locale, 'Navigation', 'Navigazione', 'Nawigacja')}>
+              <span className="oa-drawer-label">{L(locale, 'Explore', 'Esplora', 'Eksploruj')}</span>
               {navItems.map(({ href, label, Icon, active }) => (
                 <Link
                   key={href}
@@ -451,51 +475,40 @@ export function Header() {
             </nav>
 
             <div className="oa-drawer-section" style={{ paddingTop: '14px', borderTop: '1px solid var(--hair)' }}>
-              <span className="oa-drawer-label">{isIt ? 'Preferenze' : 'Preferences'}</span>
+              <span className="oa-drawer-label">{L(locale, 'Preferences', 'Preferenze', 'Ustawienia')}</span>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px', padding: '0 4px 10px' }}>
-                <button
-                  type="button"
-                  onClick={() => setLocale('it')}
-                  aria-pressed={locale === 'it'}
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '7px',
-                    padding: '8px 10px',
-                    borderRadius: '10px',
-                    border: locale === 'it' ? '1px solid var(--accent-em)' : '1px solid var(--card-border)',
-                    background: locale === 'it' ? 'var(--brand-soft)' : 'var(--card-soft)',
-                    color: locale === 'it' ? 'var(--accent-em)' : 'var(--ink-strong)',
-                    fontSize: '13px',
-                    fontWeight: locale === 'it' ? 600 : 500,
-                  }}
-                >
-                  <CurrentFlagIcon locale="it" />
-                  <span>Italiano</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setLocale('en')}
-                  aria-pressed={locale === 'en'}
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '7px',
-                    padding: '8px 10px',
-                    borderRadius: '10px',
-                    border: locale === 'en' ? '1px solid var(--accent-em)' : '1px solid var(--card-border)',
-                    background: locale === 'en' ? 'var(--brand-soft)' : 'var(--card-soft)',
-                    color: locale === 'en' ? 'var(--accent-em)' : 'var(--ink-strong)',
-                    fontSize: '13px',
-                    fontWeight: locale === 'en' ? 600 : 500,
-                  }}
-                >
-                  <CurrentFlagIcon locale="en" />
-                  <span>English</span>
-                </button>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '6px', padding: '0 4px 10px' }}>
+                {(
+                  [
+                    ['it', 'Italiano'],
+                    ['en', 'English'],
+                    ['pl', 'Polski'],
+                  ] as const
+                ).map(([code, name]) => (
+                  <button
+                    key={code}
+                    type="button"
+                    onClick={() => setLocale(code)}
+                    aria-pressed={locale === code}
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: '5px',
+                      padding: '8px 6px',
+                      borderRadius: '10px',
+                      border: locale === code ? '1px solid var(--accent-em)' : '1px solid var(--card-border)',
+                      background: locale === code ? 'var(--brand-soft)' : 'var(--card-soft)',
+                      color: locale === code ? 'var(--accent-em)' : 'var(--ink-strong)',
+                      fontSize: '12px',
+                      fontWeight: locale === code ? 600 : 500,
+                      whiteSpace: 'nowrap',
+                    }}
+                  >
+                    <CurrentFlagIcon locale={code} />
+                    <span>{name}</span>
+                  </button>
+                ))}
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px', padding: '0 4px' }}>
@@ -518,7 +531,7 @@ export function Header() {
                   }}
                 >
                   <Sun size={15} aria-hidden="true" />
-                  <span>{isIt ? 'Chiaro' : 'Light'}</span>
+                  <span>{L(locale, 'Light', 'Chiaro', 'Jasny')}</span>
                 </button>
                 <button
                   type="button"
@@ -539,13 +552,13 @@ export function Header() {
                   }}
                 >
                   <Moon size={15} aria-hidden="true" />
-                  <span>{isIt ? 'Scuro' : 'Dark'}</span>
+                  <span>{L(locale, 'Dark', 'Scuro', 'Ciemny')}</span>
                 </button>
               </div>
             </div>
 
             <div className="oa-drawer-section" style={{ marginTop: 'auto', paddingTop: '14px', borderTop: '1px solid var(--hair)' }}>
-              <span className="oa-drawer-label">{isIt ? 'Dati e Test' : 'Test & Data'}</span>
+              <span className="oa-drawer-label">{L(locale, 'Test & Data', 'Dati e Test', 'Dane i test')}</span>
               <button
                 type="button"
                 className="oa-drawer-link"
@@ -562,23 +575,19 @@ export function Header() {
                 <RotateCcw size={16} strokeWidth={1.9} aria-hidden="true" />
                 <span>
                   {confirmReset
-                    ? isIt
-                      ? 'Clicca di nuovo per azzerare tutto'
-                      : 'Click again to wipe all data'
-                    : isIt
-                    ? 'Azzera test e cache'
-                    : 'Reset test & site data'}
+                    ? L(locale, 'Click again to wipe all data', 'Clicca di nuovo per azzerare tutto', 'Kliknij ponownie, aby wyczyścić')
+                    : L(locale, 'Reset test & site data', 'Azzera test e cache', 'Wyczyść test i dane')}
                 </span>
               </button>
             </div>
 
             <div className="oa-drawer-section" style={{ paddingTop: '14px', borderTop: '1px solid var(--hair)' }}>
-              <span className="oa-drawer-label">{isIt ? 'Progetto' : 'Project'}</span>
+              <span className="oa-drawer-label">{L(locale, 'Project', 'Progetto', 'Projekt')}</span>
               <Link href="/legal#privacy" className="oa-drawer-link" onClick={() => setMenuOpen(false)}>
-                <span>Privacy</span>
+                <span>{L(locale, 'Privacy', 'Privacy', 'Prywatność')}</span>
               </Link>
               <Link href="/legal#terms" className="oa-drawer-link" onClick={() => setMenuOpen(false)}>
-                <span>{isIt ? 'Termini' : 'Terms'}</span>
+                <span>{L(locale, 'Terms', 'Termini', 'Regulamin')}</span>
               </Link>
               <a
                 href="https://github.com/lexp-hub/openaxes"

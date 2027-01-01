@@ -70,7 +70,8 @@ import { DEFAULT_EXPORT_OPTIONS, ExportOptions } from '@/engine/export/types';
 import { buildFullMarkdownReport } from '@/engine/exportReport';
 import { clearAllSiteData } from '@/engine/state/clearSiteData';
 import { useOpenAxesStore } from '@/engine/state/store';
-import { AXIS_IT, RECAL_IT, UI_COPY } from '@/i18n/translations';
+import { SPECTRUM_PL, pickText } from '@/i18n/pl_labels';
+import { AXIS_IT, AXIS_PL, L, RECAL_IT, RECAL_PL, UI_COPY } from '@/i18n/translations';
 import { useLocaleStore } from '@/i18n/useLocale';
 
 const ANCHORS = theoreticalAnchors as TheoreticalAnchor[];
@@ -105,11 +106,11 @@ const DEMO_GRAFTS: RecalibrationEvent[] = [
   },
 ];
 
-const TENSION_TYPE_LABELS: Record<TensionType, { en: string; it: string }> = {
-  institutional_tradeoff: { en: 'Institutional trade-off', it: 'Compromesso istituzionale' },
-  normative_tension: { en: 'Normative tension', it: 'Tensione normativa' },
-  potential_inconsistency: { en: 'Potential inconsistency', it: 'Possibile incoerenza' },
-  logical_contradiction: { en: 'Logical contradiction', it: 'Contraddizione logica' },
+const TENSION_TYPE_LABELS: Record<TensionType, { en: string; it: string; pl: string }> = {
+  institutional_tradeoff: { en: 'Institutional trade-off', it: 'Compromesso istituzionale', pl: 'Kompromis instytucjonalny' },
+  normative_tension: { en: 'Normative tension', it: 'Tensione normativa', pl: 'Napięcie normatywne' },
+  potential_inconsistency: { en: 'Potential inconsistency', it: 'Possibile incoerenza', pl: 'Potencjalna niespójność' },
+  logical_contradiction: { en: 'Logical contradiction', it: 'Contraddizione logica', pl: 'Sprzeczność logiczna' },
 };
 
 export default function ResultsPage() {
@@ -223,10 +224,10 @@ export default function ResultsPage() {
   };
 
   const mainTabs = [
-    { key: 'overview' as const, en: 'Overview', it: 'Panoramica', Icon: Compass },
-    { key: 'tree' as const, en: 'Reasoning Tree', it: 'Albero', Icon: GitBranch },
-    { key: 'profile' as const, en: 'Deep Profile', it: 'Profilo', Icon: Shield },
-    { key: 'posters' as const, en: 'Posters & Compare', it: 'Poster e Confronto', Icon: ImageIcon },
+    { key: 'overview' as const, en: 'Overview', it: 'Panoramica', pl: 'Przegląd', Icon: Compass },
+    { key: 'tree' as const, en: 'Reasoning Tree', it: 'Albero', pl: 'Drzewo', Icon: GitBranch },
+    { key: 'profile' as const, en: 'Deep Profile', it: 'Profilo', pl: 'Profil', Icon: Shield },
+    { key: 'posters' as const, en: 'Posters & Compare', it: 'Poster e Confronto', pl: 'Plakaty i porównanie', Icon: ImageIcon },
   ];
 
   // Hash-aware initial jump + live scroll-spy across all 4 zones
@@ -447,21 +448,22 @@ export default function ResultsPage() {
     <Shell wide flushBottom>
       <Head>
         <title key="title">
-          {locale === 'it' ? 'Risultati — OpenAxes' : 'Results — OpenAxes'}
+          {L(locale, 'Results — OpenAxes', 'Risultati — OpenAxes', 'Wyniki — OpenAxes')}
         </title>
         <meta
           key="description"
           name="description"
-          content={
-            locale === 'it'
-              ? 'Esplora il tuo profilo politico su sei assi, albero delle risposte, bussola, pensatori e poster esportabili.'
-              : 'Explore your six-axis political profile, reasoning tree, compass, closest thinkers, and exportable posters.'
-          }
+          content={L(
+            locale,
+            'Explore your six-axis political profile, reasoning tree, compass, closest thinkers, and exportable posters.',
+            'Esplora il tuo profilo politico su sei assi, albero delle risposte, bussola, pensatori e poster esportabili.',
+            'Odkryj swój sześciowymiarowy profil polityczny, drzewo rozumowania, kompas, najbliższych myślicieli i plakaty.'
+          )}
         />
         <meta
           key="og:title"
           property="og:title"
-          content={locale === 'it' ? 'Risultati — OpenAxes' : 'Results — OpenAxes'}
+          content={L(locale, 'Results — OpenAxes', 'Risultati — OpenAxes', 'Wyniki — OpenAxes')}
         />
       </Head>
       {simulating && (
@@ -484,8 +486,8 @@ export default function ResultsPage() {
         >
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', fontSize: '0.88rem' }}>
             <SlidersHorizontal size={15} aria-hidden="true" />
-            <strong>{locale === 'it' ? 'Modalità simulazione attiva.' : 'Live simulation active.'}</strong>{' '}
-            {locale === 'it' ? 'Le modifiche non sovrascrivono il test salvato.' : 'Changes do not overwrite your saved test.'}
+            <strong>{L(locale, 'Live simulation active.', 'Modalità simulazione attiva.', 'Symulacja aktywna.')}</strong>{' '}
+            {L(locale, 'Changes do not overwrite your saved test.', 'Le modifiche non sovrascrivono il test salvato.', 'Zmiany nie nadpisują zapisanego testu.')}
           </span>
           <button
             type="button"
@@ -494,7 +496,7 @@ export default function ResultsPage() {
             onClick={() => setSimPositions(null)}
           >
             <RotateCcw size={12} aria-hidden="true" />
-            {locale === 'it' ? 'Ripristina il mio risultato' : 'Restore my result'}
+            {L(locale, 'Restore my result', 'Ripristina il mio risultato', 'Przywróć mój wynik')}
           </button>
         </div>
       )}
@@ -520,10 +522,13 @@ export default function ResultsPage() {
             }}
           >
             <span>
-              <strong style={{ color: 'var(--ink-strong)' }}>{locale === 'it' ? 'Anteprima di esempio:' : 'Sample preview:'}</strong>{' '}
-              {locale === 'it'
-                ? 'profilo dimostrativo per esplorare la pagina prima di fare il test.'
-                : 'sample profile so you can explore the results page before taking the test.'}
+              <strong style={{ color: 'var(--ink-strong)' }}>{L(locale, 'Sample preview:', 'Anteprima di esempio:', 'Podgląd przykładowy:')}</strong>{' '}
+              {L(
+                locale,
+                'sample profile so you can explore the results page before taking the test.',
+                'profilo dimostrativo per esplorare la pagina prima di fare il test.',
+                'przykładowy profil pozwalający obejrzeć wyniki przed rozpoczęciem testu.'
+              )}
             </span>
             <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
               {!queryDemo && storeResponses.length > 0 && (
@@ -533,7 +538,7 @@ export default function ResultsPage() {
                   style={{ padding: '5px 12px', fontSize: '12px' }}
                   onClick={() => setManualDemo(false)}
                 >
-                  {locale === 'it' ? 'Torna al mio risultato' : 'Back to my result'}
+                  {L(locale, 'Back to my result', 'Torna al mio risultato', 'Wróć do mojego wyniku')}
                 </button>
               )}
               <Link
@@ -541,7 +546,7 @@ export default function ResultsPage() {
                 className="oa-btn oa-btn-primary"
                 style={{ padding: '5px 14px', fontSize: '12px' }}
               >
-                {locale === 'it' ? 'Fai il tuo test →' : 'Take your own test →'}
+                {L(locale, 'Take your own test →', 'Fai il tuo test →', 'Zrób swój test →')}
               </Link>
             </div>
           </div>
@@ -552,7 +557,7 @@ export default function ResultsPage() {
           <div style={{ minWidth: 0 }}>
             <div className="oa-kicker" style={{ marginBottom: '12px', flexWrap: 'wrap', fontSize: '0.78rem' }}>
               <SpectrumIcon id={topFamily.id} size={14} color={topFamily.color} />
-              <span>{locale === 'it' ? topFamily.title_it : topFamily.title_en}</span>
+              <span>{pickText(locale, topFamily.title_en, topFamily.title_it, SPECTRUM_PL[topFamily.id]?.title)}</span>
             </div>
 
             <h1
@@ -602,7 +607,7 @@ export default function ResultsPage() {
                   />
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <span className="oa-kicker" style={{ fontSize: '0.76rem', marginBottom: '2px' }}>
-                      {locale === 'it' ? 'Pensatore più affine' : 'Closest Thinker'}
+                      {L(locale, 'Closest Thinker', 'Pensatore più affine', 'Najbliższy myśliciel')}
                     </span>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '8px' }}>
                       <strong style={{ fontSize: '0.96rem', color: 'var(--ink-strong)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
@@ -637,11 +642,11 @@ export default function ResultsPage() {
                       <MiniFlag id={topCountry.system.id} colors={topCountry.system.flag_colors} width={28} height={19} />
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <span className="oa-kicker" style={{ fontSize: '0.76rem', display: 'block', lineHeight: 1.15 }}>
-                          {locale === 'it' ? 'Stato più affine' : 'Closest State'}
+                          {L(locale, 'Closest State', 'Stato più affine', 'Najbliższe państwo')}
                         </span>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '6px' }}>
                           <strong style={{ fontSize: '0.92rem', color: 'var(--ink-strong)', lineHeight: 1.25, overflowWrap: 'break-word' }}>
-                            {locale === 'it' ? topCountry.system.name_it : topCountry.system.name_en}
+                            {pickText(locale, topCountry.system.name_en, topCountry.system.name_it)}
                           </strong>
                           <span className="oa-mono" style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--ink-strong)', flexShrink: 0 }}>
                             {Math.round(topCountry.fitPct)}%
@@ -664,11 +669,11 @@ export default function ResultsPage() {
                       <GovernmentCategoryBadge category={topGovCat} size={26} iconSize={13} />
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <span className="oa-kicker" style={{ fontSize: '0.76rem', display: 'block', lineHeight: 1.15 }}>
-                          {locale === 'it' ? 'Governo ideale' : 'Ideal Government'}
+                          {L(locale, 'Ideal Government', 'Governo ideale', 'Idealny rząd')}
                         </span>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '6px' }}>
                           <strong style={{ fontSize: '0.9rem', color: 'var(--ink-strong)', lineHeight: 1.25, overflowWrap: 'break-word' }}>
-                            {locale === 'it' ? topGov.government.name_it : topGov.government.name_en}
+                            {pickText(locale, topGov.government.name_en, topGov.government.name_it)}
                           </strong>
                           <span className="oa-mono" style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--ink-strong)', flexShrink: 0 }}>
                             {Math.round(topGov.fitPct)}%
@@ -689,7 +694,7 @@ export default function ResultsPage() {
                 style={{ padding: '9px 18px', fontSize: '13.5px' }}
                 onClick={() => selectMainTab('posters')}
               >
-                {locale === 'it' ? 'Personalizza Poster →' : 'Customize Poster →'}
+                {L(locale, 'Customize Poster →', 'Personalizza Poster →', 'Dostosuj plakat →')}
               </button>
 
               <div className="oa-dropdown-wrap">
@@ -702,7 +707,7 @@ export default function ResultsPage() {
                   onClick={() => setExportMenuOpen((prev) => !prev)}
                 >
                   <Download size={14} aria-hidden="true" />
-                  <span>{locale === 'it' ? 'Esporta' : 'Export'}</span>
+                  <span>{L(locale, 'Export', 'Esporta', 'Eksportuj')}</span>
                   <ChevronDown size={14} aria-hidden="true" />
                 </button>
 
@@ -719,7 +724,7 @@ export default function ResultsPage() {
                       }}
                     >
                       <FileDown size={15} aria-hidden="true" />
-                      <span>{pdfBusy ? 'PDF…' : locale === 'it' ? 'Report PDF' : 'PDF Report'}</span>
+                      <span>{pdfBusy ? 'PDF…' : L(locale, 'PDF Report', 'Report PDF', 'Raport PDF')}</span>
                     </button>
                     <button
                       type="button"
@@ -732,7 +737,7 @@ export default function ResultsPage() {
                       }}
                     >
                       <FolderArchive size={15} aria-hidden="true" />
-                      <span>{zipBusy ? 'ZIP…' : locale === 'it' ? 'Carosello ZIP' : 'Carousel ZIP'}</span>
+                      <span>{zipBusy ? 'ZIP…' : L(locale, 'Carousel ZIP', 'Carosello ZIP', 'Karuzela ZIP')}</span>
                     </button>
                     <button
                       type="button"
@@ -779,8 +784,8 @@ export default function ResultsPage() {
                 <RotateCcw size={13} aria-hidden="true" />
                 <span>
                   {confirmReset
-                    ? locale === 'it' ? 'Conferma azzeramento' : 'Confirm reset'
-                    : locale === 'it' ? 'Azzera test e dati' : 'Reset all data'}
+                    ? L(locale, 'Confirm reset', 'Conferma azzeramento', 'Potwierdź reset')
+                    : L(locale, 'Reset all data', 'Azzera test e dati', 'Wyczyść wszystkie dane')}
                 </span>
               </button>
             </div>
@@ -788,9 +793,12 @@ export default function ResultsPage() {
             {nextExtendMode && (
               <div style={{ marginTop: '18px', paddingTop: '14px', borderTop: '1px solid var(--hair)', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px' }}>
                 <span style={{ fontSize: '0.84rem', color: 'var(--quiet)' }}>
-                  {locale === 'it'
-                    ? `Prossimo livello: ${MODE_CONFIGS[nextExtendMode].label} (${responses.length}/${MODE_CONFIGS[nextExtendMode].targetNodes})`
-                    : `Next depth: ${MODE_CONFIGS[nextExtendMode].label} (${responses.length}/${MODE_CONFIGS[nextExtendMode].targetNodes})`}
+                  {L(
+                    locale,
+                    `Next depth: ${MODE_CONFIGS[nextExtendMode].label} (${responses.length}/${MODE_CONFIGS[nextExtendMode].targetNodes})`,
+                    `Prossimo livello: ${MODE_CONFIGS[nextExtendMode].label} (${responses.length}/${MODE_CONFIGS[nextExtendMode].targetNodes})`,
+                    `Kolejna głębokość: ${MODE_CONFIGS[nextExtendMode].label} (${responses.length}/${MODE_CONFIGS[nextExtendMode].targetNodes})`
+                  )}
                 </span>
                 <button
                   type="button"
@@ -798,7 +806,7 @@ export default function ResultsPage() {
                   style={{ color: 'var(--accent-em)', fontWeight: 600, padding: '4px 8px' }}
                   onClick={() => handleExtend(nextExtendMode)}
                 >
-                  <span>{locale === 'it' ? 'Continua il test' : 'Extend evaluation'}</span>
+                  <span>{L(locale, 'Extend evaluation', 'Continua il test', 'Rozszerz test')}</span>
                   <ArrowRight size={13} aria-hidden="true" />
                 </button>
               </div>
@@ -817,7 +825,7 @@ export default function ResultsPage() {
                   selectMainTab('posters');
                 }
               }}
-              aria-label={locale === 'it' ? 'Apri studio poster' : 'Open poster studio'}
+              aria-label={L(locale, 'Open poster studio', 'Apri studio poster', 'Otwórz studio plakatów')}
               style={{ width: '100%', cursor: 'pointer' }}
             >
               <ShareResultCard
@@ -844,7 +852,7 @@ export default function ResultsPage() {
                 style={{ fontSize: '0.8rem', color: 'var(--accent-em)', fontWeight: 600, padding: '3px 6px' }}
                 onClick={() => selectMainTab('posters')}
               >
-                {locale === 'it' ? 'Apri studio poster →' : 'Open full studio →'}
+                {L(locale, 'Open full studio →', 'Apri studio poster →', 'Otwórz studio plakatów →')}
               </button>
               <span aria-hidden="true" style={{ opacity: 0.4 }}>·</span>
               <button
@@ -854,7 +862,7 @@ export default function ResultsPage() {
                 disabled={zipBusy}
                 onClick={() => void handleExportCarouselZip()}
               >
-                {zipBusy ? 'ZIP…' : locale === 'it' ? 'Carosello ZIP' : 'Carousel ZIP'}
+                {zipBusy ? 'ZIP…' : L(locale, 'Carousel ZIP', 'Carosello ZIP', 'Karuzela ZIP')}
               </button>
             </div>
           </div>
@@ -875,14 +883,20 @@ export default function ResultsPage() {
           >
             <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'baseline', gap: '6px' }}>
               <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--ink-strong)' }}>
-                {locale === 'it'
-                  ? 'Podio ravvicinato — scegli la corrente più vicina a te o combinale'
-                  : 'Close podium match — choose your closest tradition or show both'}
+                {L(
+                  locale,
+                  'Close podium match — choose your closest tradition or show both',
+                  'Podio ravvicinato — scegli la corrente più vicina a te o combinale',
+                  'Bliskie podium — wybierz najbliższy nurt lub pokaż oba'
+                )}
               </span>
               <span className="oa-mono" style={{ fontSize: '0.78rem', color: 'var(--quiet)' }}>
-                {locale === 'it'
-                  ? `Margine Δ ${podium.classificationMargin.toFixed(1)} pt tra #1 e #2`
-                  : `Margin Δ ${podium.classificationMargin.toFixed(1)} pt between #1 & #2`}
+                {L(
+                  locale,
+                  `Margin Δ ${podium.classificationMargin.toFixed(1)} pt between #1 & #2`,
+                  `Margine Δ ${podium.classificationMargin.toFixed(1)} pt tra #1 e #2`,
+                  `Różnica Δ ${podium.classificationMargin.toFixed(1)} pkt między #1 a #2`
+                )}
               </span>
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '7px' }}>
@@ -892,10 +906,10 @@ export default function ResultsPage() {
                   (podiumMode === 'auto' && c.rank === 1);
                 const prevTag =
                   c.prevalence === 'mainstream'
-                    ? locale === 'it' ? 'Diffusa' : 'Mainstream'
+                    ? L(locale, 'Mainstream', 'Diffusa', 'Główny nurt')
                     : c.prevalence === 'established'
-                    ? locale === 'it' ? 'Classica' : 'Established'
-                    : locale === 'it' ? 'Di nicchia' : 'Niche';
+                    ? L(locale, 'Established', 'Classica', 'Ugruntowana')
+                    : L(locale, 'Niche', 'Di nicchia', 'Niszowa');
                 return (
                   <button
                     key={c.match.anchor.anchor_id}
@@ -954,7 +968,7 @@ export default function ResultsPage() {
                     cursor: 'pointer',
                   }}
                 >
-                  {locale === 'it' ? 'Mostra entrambe (#1 × #2)' : 'Show both (#1 × #2)'}
+                  {L(locale, 'Show both (#1 × #2)', 'Mostra entrambe (#1 × #2)', 'Pokaż oba (#1 × #2)')}
                 </button>
               )}
             </div>
@@ -967,7 +981,7 @@ export default function ResultsPage() {
       <nav
         className="oa-island-sticky"
         data-stuck={navStuck}
-        aria-label={locale === 'it' ? 'Sezioni del risultato' : 'Result sections'}
+        aria-label={L(locale, 'Result sections', 'Sezioni del risultato', 'Sekcje wyniku')}
       >
         <div className="oa-island-row">
           {mainTabs.map((tab) => {
@@ -983,7 +997,7 @@ export default function ResultsPage() {
                 className="oa-island-pill"
               >
                 <Icon size={14} aria-hidden="true" />
-                <span>{locale === 'it' ? tab.it : tab.en}</span>
+                <span>{L(locale, tab.en, tab.it, tab.pl)}</span>
               </button>
             );
           })}
@@ -1025,7 +1039,7 @@ export default function ResultsPage() {
         <div className="oa-card" style={{ display: 'flex', flexDirection: 'column', gap: '22px' }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'baseline', gap: '12px' }}>
             <h2 className="oa-serif" style={{ margin: 0, fontSize: '22px', color: 'var(--ink-strong)' }}>
-              {locale === 'it' ? 'Emblemi identitari' : 'Identity emblems'}
+              {L(locale, 'Identity emblems', 'Emblemi identitari', 'Emblematy tożsamości')}
             </h2>
             <button
               type="button"
@@ -1033,7 +1047,7 @@ export default function ResultsPage() {
               style={{ color: 'var(--accent-em)', fontWeight: 600 }}
               onClick={() => selectMainTab('profile')}
             >
-              {locale === 'it' ? 'Esplora profilo completo →' : 'Open full profile →'}
+              {L(locale, 'Open full profile →', 'Esplora profilo completo →', 'Otwórz pełny profil →')}
             </button>
           </div>
           <div className="oa-grid-4 oa-mobile-2col" style={{ gap: '24px 18px', justifyItems: 'center' }}>
@@ -1090,7 +1104,7 @@ export default function ResultsPage() {
                 className="oa-btn oa-btn-secondary"
                 style={{ padding: '7px 14px', fontSize: '0.8rem', whiteSpace: 'nowrap' }}
               >
-                {locale === 'it' ? 'Apri OpenValues →' : 'Open OpenValues →'}
+                {L(locale, 'Open OpenValues →', 'Apri OpenValues →', 'Otwórz OpenValues →')}
               </Link>
             </div>
           )}
@@ -1113,7 +1127,7 @@ export default function ResultsPage() {
         <ScrollReveal>
         <div>
           <h2 className="oa-serif" style={{ margin: '0 0 14px', fontSize: 'clamp(22px, 2.6vw, 28px)' }}>
-            {locale === 'it' ? 'Albero delle risposte' : 'Reasoning tree'}
+            {L(locale, 'Reasoning tree', 'Albero delle risposte', 'Drzewo rozumowania')}
           </h2>
 
           <TreeTopology
@@ -1140,7 +1154,7 @@ export default function ResultsPage() {
           >
             <div>
               <h3 className="oa-serif" style={{ margin: '0 0 0.65rem', fontSize: '20px' }}>
-                {locale === 'it' ? 'Revisioni e Correzioni' : 'Revisions & Self-Corrections'}
+                {L(locale, 'Revisions & Self-Corrections', 'Revisioni e Correzioni', 'Korekty i napięcia')}
               </h3>
               {recalibrationEvents.length === 0 ? (
                 <p className="oa-muted" style={{ margin: 0, fontSize: '0.9rem' }}>
@@ -1172,20 +1186,23 @@ export default function ResultsPage() {
                               color: 'var(--quiet)',
                             }}
                           >
-                            {locale === 'it'
-                              ? TENSION_TYPE_LABELS[ev.tension_type].it
-                              : TENSION_TYPE_LABELS[ev.tension_type].en}
+                            {L(
+                              locale,
+                              TENSION_TYPE_LABELS[ev.tension_type].en,
+                              TENSION_TYPE_LABELS[ev.tension_type].it,
+                              TENSION_TYPE_LABELS[ev.tension_type].pl
+                            )}
                           </span>
                         )}
                       </div>
                       <p style={{ margin: '0.25rem 0', fontSize: '0.88rem', lineHeight: 1.5 }}>
-                        {locale === 'it' ? RECAL_IT[ev.rule_id] ?? ev.description : ev.description}
+                        {L(locale, ev.description, RECAL_IT[ev.rule_id] ?? ev.description, RECAL_PL[ev.rule_id] ?? ev.description)}
                       </p>
                       <div className="oa-mono" style={{ fontSize: '0.75rem', color: 'var(--quiet)' }}>
                         {ev.applied_updates
                           .map(
                             (u) =>
-                              `${u.axis}: ${(u.recalibration_factor * 100).toFixed(0)}, +${u.uncertainty_penalty.toFixed(0)}% ${locale === 'it' ? 'dubbio' : 'doubt'}`
+                              `${u.axis}: ${(u.recalibration_factor * 100).toFixed(0)}, +${u.uncertainty_penalty.toFixed(0)}% ${L(locale, 'doubt', 'dubbio', 'niepewność')}`
                           )
                           .join(' | ')}
                       </div>
@@ -1199,10 +1216,10 @@ export default function ResultsPage() {
             <div style={{ borderTop: '1px solid var(--hair)', paddingTop: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '8px' }}>
                 <span style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--ink-strong)' }}>
-                  {locale === 'it' ? 'Coerenza risposte' : 'Response coherence'}
+                  {L(locale, 'Response coherence', 'Coerenza risposte', 'Spójność odpowiedzi')}
                 </span>
                 <span className="oa-mono" style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--accent-em)' }}>
-                  {Math.round(coherence)}% {locale === 'it' ? 'media' : 'avg'}
+                  {Math.round(coherence)}% {L(locale, 'avg', 'media', 'śr.')}
                 </span>
               </div>
               {subjectiveCertainty.ratedCount > 0 && subjectiveCertainty.overallPct !== null && (
@@ -1219,9 +1236,12 @@ export default function ResultsPage() {
                   }}
                 >
                   <span style={{ color: 'var(--quiet)' }}>
-                    {locale === 'it'
-                      ? `Tua sicurezza (${subjectiveCertainty.ratedCount} valutate)`
-                      : `Your certainty (${subjectiveCertainty.ratedCount} rated)`}
+                    {L(
+                      locale,
+                      `Your certainty (${subjectiveCertainty.ratedCount} rated)`,
+                      `Tua sicurezza (${subjectiveCertainty.ratedCount} valutate)`,
+                      `Twoja pewność (${subjectiveCertainty.ratedCount} ocenionych)`
+                    )}
                   </span>
                   <span className="oa-mono" style={{ fontWeight: 700, color: 'var(--ink-strong)' }}>
                     {subjectiveCertainty.overallPct}%
@@ -1232,7 +1252,7 @@ export default function ResultsPage() {
                 const certainty = Math.max(0, Math.min(100, Math.round(100 - (doubt[idx] ?? 0))));
                 const pos = Math.round(positions[idx] ?? 0);
                 const color = AXIS_COLORS[axisName];
-                const label = locale === 'it' ? AXIS_IT[axisName].name : axisName;
+                const label = L(locale, axisName, AXIS_IT[axisName].name, AXIS_PL[axisName].name);
                 return (
                   <div key={axisName} style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', fontSize: '0.84rem' }}>
@@ -1272,15 +1292,15 @@ export default function ResultsPage() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
             <h2 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(22px, 2.6vw, 28px)' }}>
-              {locale === 'it' ? 'Profilo approfondito' : 'Deep profile'}
+              {L(locale, 'Deep profile', 'Profilo approfondito', 'Szczegółowy profil')}
             </h2>
 
             <div className="oa-segmented" style={{ flexWrap: 'wrap' }}>
               {(
                 [
-                  ['emblems_values', locale === 'it' ? '30 Valori e Sotto-assi' : '30 Values & Sub-Axes', LayoutGrid],
-                  ['government_cabinet', locale === 'it' ? 'Governo e Gabinetto' : 'Government & Cabinet', Landmark],
-                  ['distinction', locale === 'it' ? 'Distinzione' : 'Distinction', Sparkles],
+                  ['emblems_values', L(locale, '30 Values & Sub-Axes', '30 Valori e Sotto-assi', '30 wartości i pod-osi'), LayoutGrid],
+                  ['government_cabinet', L(locale, 'Government & Cabinet', 'Governo e Gabinetto', 'Rząd i gabinet'), Landmark],
+                  ['distinction', L(locale, 'Distinction', 'Distinzione', 'Wyróżnik'), Sparkles],
                 ] as const
               ).map(([tabKey, tabLabel, Icon]) => (
                 <button
@@ -1327,7 +1347,7 @@ export default function ResultsPage() {
           <summary className="oa-disclosure-summary">
             <div style={{ display: 'flex', flexDirection: 'column', gap: '3px', minWidth: 0 }}>
               <span style={{ fontSize: '0.98rem', fontWeight: 600, color: 'var(--ink-strong)', display: 'inline-flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                {locale === 'it' ? 'Conflitti e Posizioni di Policy' : 'Conflicts & Policy Stances'}
+                {L(locale, 'Conflicts & Policy Stances', 'Conflitti e Posizioni di Policy', 'Konflikty i stanowiska')}
                 {conflictAnswerCount > 0 && (
                   <span
                     className="oa-mono"
@@ -1340,14 +1360,17 @@ export default function ResultsPage() {
                       color: 'var(--accent-em)',
                     }}
                   >
-                    {conflictAnswerCount} {locale === 'it' ? 'risposte' : 'answered'}
+                    {conflictAnswerCount} {L(locale, 'answered', 'risposte', 'odp.')}
                   </span>
                 )}
               </span>
               <span style={{ fontSize: '0.84rem', color: 'var(--quiet)' }}>
-                {locale === 'it'
-                  ? '18 dilemmi storici, moderni e personali · 8 temi di policy (facoltativi)'
-                  : '18 historical, modern & personal dilemmas · 8 policy issues (optional)'}
+                {L(
+                  locale,
+                  '18 historical, modern & personal dilemmas · 8 policy issues (optional)',
+                  '18 dilemmi storici, moderni e personali · 8 temi di policy (facoltativi)',
+                  '18 dylematów historycznych, współczesnych i osobistych · 8 tematów politycznych'
+                )}
               </span>
             </div>
             <ChevronDown size={18} className="oa-disclosure-chevron" aria-hidden="true" />
@@ -1355,7 +1378,7 @@ export default function ResultsPage() {
           <div className="oa-disclosure-body">
             <div style={{ display: 'flex', justifyContent: 'flex-end', paddingTop: '8px' }}>
               <Link href="/evaluate?step=conflicts" className="oa-btn oa-btn-secondary" style={{ padding: '7px 14px', fontSize: '0.8rem' }}>
-                {locale === 'it' ? 'Rispondi ai 6 dilemmi guidati →' : 'Answer 6 conflict dilemmas →'}
+                {L(locale, 'Answer 6 conflict dilemmas →', 'Rispondi ai 6 dilemmi guidati →', 'Odpowiedz na 6 dylematów →')}
               </Link>
             </div>
             <FullDossierPanel
@@ -1428,6 +1451,10 @@ export default function ResultsPage() {
               <>
                 Continua a <em>esplorare</em>.
               </>
+            ) : locale === 'pl' ? (
+              <>
+                Odkrywaj <em>dalej</em>.
+              </>
             ) : (
               <>
                 Continue <em>exploring</em>.
@@ -1444,13 +1471,13 @@ export default function ResultsPage() {
                 void router.push('/evaluate');
               }}
             >
-              {locale === 'it' ? 'Nuova valutazione →' : 'New Evaluation →'}
+              {L(locale, 'New Evaluation →', 'Nuova valutazione →', 'Nowy test →')}
             </button>
             <Link href="/tests" className="oa-footer-pill">
-              {locale === 'it' ? 'Esplora l’Archivio' : 'Browse Archive'}
+              {L(locale, 'Browse Archive', 'Esplora l’Archivio', 'Przeglądaj Archiwum')}
             </Link>
             <Link href="/atlas" className="oa-footer-pill">
-              {locale === 'it' ? 'Apri Atlante' : 'Inspect Atlas'}
+              {L(locale, 'Inspect Atlas', 'Apri Atlante', 'Otwórz Atlas')}
             </Link>
           </div>
         </div>

@@ -37,6 +37,14 @@ import {
   rankFormsOfGovernment,
 } from '@/engine/math/projectionsExtended';
 import { encodeQrVersion3L } from '@/engine/qr/encodeQr';
+import {
+  CABINET_SEAT_PL,
+  CORE_VALUE_PL,
+  EMBLEM_PL,
+  EVERYDAY12_PL,
+  pickText,
+} from '@/i18n/pl_labels';
+import { L } from '@/i18n/translations';
 import type { Locale } from '@/i18n/useLocale';
 import { drawEmblemCanvas } from './emblemCanvas';
 import {
@@ -290,7 +298,7 @@ function drawCompassBlock(
   size: number,
   cxVal: number,
   cyVal: number,
-  isIt: boolean,
+  locale: Locale,
   darkBg: boolean
 ): void {
   const steps = 16;
@@ -339,17 +347,17 @@ function drawCompassBlock(
   ctx.fillStyle = darkBg ? '#D7DFDA' : '#374151';
   ctx.font = `700 13px ${SANS}`;
   ctx.textAlign = 'center';
-  ctx.fillText(isIt ? 'AUTORITÀ' : 'AUTHORITY', x + size / 2, y - 12);
-  ctx.fillText(isIt ? 'LIBERTÀ' : 'LIBERTY', x + size / 2, y + size + 22);
+  ctx.fillText(L(locale, 'AUTHORITY', 'AUTORITÀ', 'AUTORYTET'), x + size / 2, y - 12);
+  ctx.fillText(L(locale, 'LIBERTY', 'LIBERTÀ', 'WOLNOŚĆ'), x + size / 2, y + size + 22);
   ctx.save();
   ctx.translate(x - 14, y + size / 2);
   ctx.rotate(-Math.PI / 2);
-  ctx.fillText(isIt ? 'SINISTRA' : 'LEFT', 0, 0);
+  ctx.fillText(L(locale, 'LEFT', 'SINISTRA', 'LEWICA'), 0, 0);
   ctx.restore();
   ctx.save();
   ctx.translate(x + size + 16, y + size / 2);
   ctx.rotate(Math.PI / 2);
-  ctx.fillText(isIt ? 'DESTRA' : 'RIGHT', 0, 0);
+  ctx.fillText(L(locale, 'RIGHT', 'DESTRA', 'PRAWICA'), 0, 0);
   ctx.restore();
   ctx.textAlign = 'left';
 
@@ -443,7 +451,7 @@ export async function renderCarouselSlides(
     basePath = process.env.NEXT_PUBLIC_BASE_PATH || '',
   } = input;
 
-  const isIt = locale === 'it';
+  const tr = (en: string, it: string, pl: string) => L(locale, en, it, pl);
   const W = 1080;
   const H = 1350;
 
@@ -514,7 +522,7 @@ export async function renderCarouselSlides(
       ctx.fillStyle = '#8EB3A0';
       ctx.font = `700 18px ${SANS}`;
       ctx.fillText(
-        (top?.anchor.school_of_thought ?? (isIt ? 'Profilo Politico' : 'Political Profile')).toUpperCase(),
+        (top?.anchor.school_of_thought ?? tr('Political Profile', 'Profilo Politico', 'Profil polityczny')).toUpperCase(),
         60,
         158
       );
@@ -550,7 +558,7 @@ export async function renderCarouselSlides(
       ctx.fillText(`${Math.round(top?.confidenceScore ?? 0)}%`, 464, heroY + 132);
       ctx.fillStyle = '#98A89E';
       ctx.font = `700 17px ${SANS}`;
-      ctx.fillText(isIt ? 'PENSATORE PIÙ AFFINE' : 'CLOSEST THINKER', 464, heroY + 172);
+      ctx.fillText(tr('CLOSEST THINKER', 'PENSATORE PIÙ AFFINE', 'NAJBLIŻSZY MYŚLICIEL'), 464, heroY + 172);
       ctx.fillStyle = '#FFFFFF';
       ctx.font = `800 40px ${SANS}`;
       ctx.fillText(trunc(top?.anchor.thinker_name ?? '—', 22), 464, heroY + 228);
@@ -560,7 +568,7 @@ export async function renderCarouselSlides(
       ctx.fillStyle = '#98A89E';
       ctx.font = `600 19px ${SANS}`;
       ctx.fillText(
-        `${Math.round(coherence)}% ${isIt ? 'coerenza' : 'coherence'} · (${compass.x >= 0 ? '+' : ''}${compass.x.toFixed(0)}, ${compass.y >= 0 ? '+' : ''}${compass.y.toFixed(0)})`,
+        `${Math.round(coherence)}% ${tr('coherence', 'coerenza', 'spójności')} · (${compass.x >= 0 ? '+' : ''}${compass.x.toFixed(0)}, ${compass.y >= 0 ? '+' : ''}${compass.y.toFixed(0)})`,
         464,
         heroY + 332
       );
@@ -579,7 +587,7 @@ export async function renderCarouselSlides(
         ctx.stroke();
         ctx.fillStyle = '#8EB3A0';
         ctx.font = `700 16px ${SANS}`;
-        ctx.fillText(isIt ? 'ALTRI PENSATORI' : 'CLOSEST THINKERS', 88, lowerY + 42);
+        ctx.fillText(tr('CLOSEST THINKERS', 'ALTRI PENSATORI', 'NAJBLIŻSI MYŚLICIELE'), 88, lowerY + 42);
         rankedAnchors.slice(1, 4).forEach((m, i) => {
           const ry = lowerY + 68 + i * 54;
           drawPortrait(ctx, portraits.get(m.anchor.anchor_id), m.anchor.thinker_name, 88, ry, 42, 42, 21);
@@ -594,13 +602,13 @@ export async function renderCarouselSlides(
 
         ctx.fillStyle = '#8EB3A0';
         ctx.font = `700 16px ${SANS}`;
-        ctx.fillText(isIt ? 'PAESI PIÙ AFFINI' : 'CLOSEST COUNTRIES', 88, lowerY + 260);
+        ctx.fillText(tr('CLOSEST COUNTRIES', 'PAESI PIÙ AFFINI', 'NAJBLIŻSZE KRAJE'), 88, lowerY + 260);
         dimStates.modern.slice(0, 3).forEach((dm, i) => {
           const ry = lowerY + 284 + i * 48;
           drawFlagOnCanvas(ctx, dm.item.id, dm.item.flag_colors, 88, ry + 4, 42, 28);
           ctx.fillStyle = '#FFFFFF';
           ctx.font = `700 20px ${SANS}`;
-          ctx.fillText(trunc(isIt ? dm.item.name_it : dm.item.name_en, 20), 144, ry + 26);
+          ctx.fillText(trunc(pickText(locale, dm.item.name_en, dm.item.name_it), 20), 144, ry + 26);
           ctx.textAlign = 'right';
           ctx.fillStyle = '#8EB3A0';
           ctx.fillText(`${Math.round(dm.fitPct)}%`, 502, ry + 26);
@@ -617,8 +625,8 @@ export async function renderCarouselSlides(
         ctx.stroke();
         ctx.fillStyle = '#8EB3A0';
         ctx.font = `700 16px ${SANS}`;
-        ctx.fillText(isIt ? 'BUSSOLA POLITICA' : 'POLITICAL COMPASS', 586, lowerY + 42);
-        drawCompassBlock(ctx, 646, lowerY + 90, 286, compass.x, compass.y, isIt, true);
+        ctx.fillText(tr('POLITICAL COMPASS', 'BUSSOLA POLITICA', 'KOMPAS POLITYCZNY'), 586, lowerY + 42);
+        drawCompassBlock(ctx, 646, lowerY + 90, 286, compass.x, compass.y, locale, true);
       } else if (options.showCompass) {
         ctx.fillStyle = '#171F1C';
         roundRect(ctx, 60, lowerY, W - 120, lowerH, 24);
@@ -627,7 +635,7 @@ export async function renderCarouselSlides(
         ctx.lineWidth = 1.2;
         roundRect(ctx, 60, lowerY, W - 120, lowerH, 24);
         ctx.stroke();
-        drawCompassBlock(ctx, W / 2 - 150, lowerY + 72, 300, compass.x, compass.y, isIt, true);
+        drawCompassBlock(ctx, W / 2 - 150, lowerY + 72, 300, compass.x, compass.y, locale, true);
       } else if (options.showThinkersStates) {
         ctx.fillStyle = '#171F1C';
         roundRect(ctx, 60, lowerY, W - 120, lowerH, 24);
@@ -638,7 +646,7 @@ export async function renderCarouselSlides(
         ctx.stroke();
         ctx.fillStyle = '#8EB3A0';
         ctx.font = `700 18px ${SANS}`;
-        ctx.fillText(isIt ? 'PENSATORI E PAESI PIÙ AFFINI' : 'CLOSEST THINKERS & COUNTRIES', 96, lowerY + 48);
+        ctx.fillText(tr('CLOSEST THINKERS & COUNTRIES', 'PENSATORI E PAESI PIÙ AFFINI', 'NAJBLIŻSI MYŚLICIELE I KRAJE'), 96, lowerY + 48);
         rankedAnchors.slice(1, 4).forEach((m, i) => {
           const ry = lowerY + 86 + i * 76;
           drawPortrait(ctx, portraits.get(m.anchor.anchor_id), m.anchor.thinker_name, 96, ry, 54, 54, 27);
@@ -655,7 +663,7 @@ export async function renderCarouselSlides(
           drawFlagOnCanvas(ctx, dm.item.id, dm.item.flag_colors, 570, ry, 52, 34);
           ctx.fillStyle = '#FFFFFF';
           ctx.font = `700 24px ${SANS}`;
-          ctx.fillText(trunc(isIt ? dm.item.name_it : dm.item.name_en, 18), 640, ry + 26);
+          ctx.fillText(trunc(pickText(locale, dm.item.name_en, dm.item.name_it), 18), 640, ry + 26);
           ctx.textAlign = 'right';
           ctx.fillStyle = '#8EB3A0';
           ctx.fillText(`${Math.round(dm.fitPct)}%`, W - 96, ry + 26);
@@ -677,7 +685,7 @@ export async function renderCarouselSlides(
       ctx.fillText('OpenAxes', 60, 74);
       ctx.fillStyle = '#17221D';
       ctx.font = `800 48px ${SANS}`;
-      ctx.fillText(isIt ? 'I tuoi 12 Assi' : 'Your 12 Axes', 60, 134);
+      ctx.fillText(tr('Your 12 Axes', 'I tuoi 12 Assi', 'Twoje 12 osi'), 60, 134);
 
       ctx.fillStyle = '#FFFFFF';
       roundRect(ctx, 60, 174, W - 120, 1054, 20);
@@ -696,7 +704,12 @@ export async function renderCarouselSlides(
 
         ctx.fillStyle = '#17221D';
         ctx.font = `700 25px ${SANS}`;
-        ctx.fillText(trunc(isIt ? ax.dominant_it : ax.dominant_en, 24), 164, ry + 32);
+        const plEa = EVERYDAY12_PL[ax.id];
+        const domLbl =
+          locale === 'pl' && plEa
+            ? (ax.score >= 0 ? plEa.pos : plEa.neg)
+            : pickText(locale, ax.dominant_en, ax.dominant_it);
+        ctx.fillText(trunc(domLbl, 24), 164, ry + 32);
 
         const barX = 528;
         const barW = 356;
@@ -730,7 +743,7 @@ export async function renderCarouselSlides(
 
       ctx.fillStyle = '#17221D';
       ctx.font = `800 48px ${SANS}`;
-      ctx.fillText(isIt ? 'I tuoi 8 Emblemi' : 'Your 8 Identity Emblems', 60, 134);
+      ctx.fillText(tr('Your 8 Identity Emblems', 'I tuoi 8 Emblemi', 'Twoje 8 emblematów'), 60, 134);
 
       ctx.fillStyle = '#FFFFFF';
       roundRect(ctx, 60, 174, W - 120, 980, 20);
@@ -742,7 +755,7 @@ export async function renderCarouselSlides(
 
       ctx.fillStyle = '#234739';
       ctx.font = `700 18px ${SANS}`;
-      ctx.fillText(isIt ? '8 EMBLEMI IDENTITARI' : '8 IDENTITY EMBLEMS', 96, 224);
+      ctx.fillText(tr('8 IDENTITY EMBLEMS', '8 EMBLEMI IDENTITARI', '8 EMBLEMATÓW TOŻSAMOŚCI'), 96, 224);
 
       const cols = 4;
       const cellW = (W - 120 - 72) / cols;
@@ -754,13 +767,14 @@ export async function renderCarouselSlides(
         const cx = 96 + col * cellW + cellW / 2;
         const cy = 410 + row * rowH;
         drawEmblemCanvas(ctx, em, cx, cy, radius);
+        const plEm = EMBLEM_PL[em.label_en];
         ctx.fillStyle = '#17221D';
         ctx.font = `700 21px ${SANS}`;
         ctx.textAlign = 'center';
-        ctx.fillText(trunc(isIt ? em.label_it : em.label_en, 18), cx, cy + radius + 34);
+        ctx.fillText(trunc(pickText(locale, em.label_en, em.label_it, plEm?.label), 18), cx, cy + radius + 34);
         ctx.fillStyle = '#5A625C';
         ctx.font = `500 16px ${SANS}`;
-        ctx.fillText(trunc(isIt ? em.slot_it : em.slot_en, 20), cx, cy + radius + 58);
+        ctx.fillText(trunc(pickText(locale, em.slot_en, em.slot_it, plEm?.slot), 20), cx, cy + radius + 58);
         ctx.textAlign = 'left';
       });
 
@@ -781,9 +795,7 @@ export async function renderCarouselSlides(
       ctx.fillStyle = '#17221D';
       ctx.font = `800 48px ${SANS}`;
       ctx.fillText(
-        isIt
-          ? `30 Valori (${rangeLabel})`
-          : `30 Core Values (${rangeLabel})`,
+        tr(`30 Core Values (${rangeLabel})`, `30 Valori (${rangeLabel})`, `30 wartości (${rangeLabel})`),
         60,
         134
       );
@@ -799,9 +811,11 @@ export async function renderCarouselSlides(
       ctx.fillStyle = '#234739';
       ctx.font = `700 18px ${SANS}`;
       ctx.fillText(
-        isIt
-          ? `VALORI ${rangeLabel} DI ${CORE_VALUES.length}`
-          : `VALUES ${rangeLabel} OF ${CORE_VALUES.length}`,
+        tr(
+          `VALUES ${rangeLabel} OF ${CORE_VALUES.length}`,
+          `VALORI ${rangeLabel} DI ${CORE_VALUES.length}`,
+          `WARTOŚCI ${rangeLabel} Z ${CORE_VALUES.length}`
+        ),
         96,
         220
       );
@@ -829,10 +843,11 @@ export async function renderCarouselSlides(
 
         const pos = cv.score >= 0;
         const domPct = pos ? cv.pct : 100 - cv.pct;
+        const plCv = CORE_VALUE_PL[cv.def.id];
         const label = pos
-          ? isIt ? cv.def.pos_label_it : cv.def.pos_label_en
-          : isIt ? cv.def.neg_label_it : cv.def.neg_label_en;
-        const cat = (isIt ? cv.def.name_it : cv.def.name_en).split(' vs.')[0] ?? '';
+          ? pickText(locale, cv.def.pos_label_en, cv.def.pos_label_it, plCv?.pos)
+          : pickText(locale, cv.def.neg_label_en, cv.def.neg_label_it, plCv?.neg);
+        const cat = pickText(locale, cv.def.name_en, cv.def.name_it, plCv?.name).split(' vs.')[0] ?? '';
 
         ctx.fillStyle = '#5A625C';
         ctx.font = `700 12.5px ${SANS}`;
@@ -859,7 +874,7 @@ export async function renderCarouselSlides(
       ctx.fillStyle = '#17221D';
       ctx.font = `800 48px ${SANS}`;
       ctx.fillText(
-        isIt ? 'Stati, Governo e Gabinetto' : 'States, Government & Cabinet',
+        tr('States, Government & Cabinet', 'Stati, Governo e Gabinetto', 'Państwa, rząd i gabinet'),
         60,
         134
       );
@@ -872,7 +887,7 @@ export async function renderCarouselSlides(
         ctx.fill();
         ctx.fillStyle = '#234739';
         ctx.font = `700 18px ${SANS}`;
-        ctx.fillText(isIt ? 'STATI MODERNI E STORICI' : 'MODERN & HISTORICAL STATES', 96, cursorY + 44);
+        ctx.fillText(tr('MODERN & HISTORICAL STATES', 'STATI MODERNI E STORICI', 'PAŃSTWA WSPÓŁCZESNE I HISTORYCZNE'), 96, cursorY + 44);
 
         const colW = (W - 120 - 72 - 24) / 2;
         dimStates.modern.slice(0, 4).forEach((dm, i) => {
@@ -883,7 +898,7 @@ export async function renderCarouselSlides(
           drawFlagOnCanvas(ctx, dm.item.id, dm.item.flag_colors, 112, ry + 13, 44, 30);
           ctx.fillStyle = '#17221D';
           ctx.font = `700 20px ${SANS}`;
-          ctx.fillText(trunc(isIt ? dm.item.name_it : dm.item.name_en, 18), 170, ry + 35);
+          ctx.fillText(trunc(pickText(locale, dm.item.name_en, dm.item.name_it), 18), 170, ry + 35);
           ctx.textAlign = 'right';
           ctx.fillStyle = '#234739';
           ctx.fillText(`${Math.round(dm.fitPct)}%`, 96 + colW - 16, ry + 35);
@@ -898,7 +913,7 @@ export async function renderCarouselSlides(
           drawFlagOnCanvas(ctx, dm.item.id, dm.item.flag_colors, rx + 16, ry + 13, 44, 30);
           ctx.fillStyle = '#17221D';
           ctx.font = `700 20px ${SANS}`;
-          ctx.fillText(trunc(isIt ? dm.item.name_it : dm.item.name_en, 18), rx + 74, ry + 35);
+          ctx.fillText(trunc(pickText(locale, dm.item.name_en, dm.item.name_it), 18), rx + 74, ry + 35);
           ctx.textAlign = 'right';
           ctx.fillStyle = '#234739';
           ctx.fillText(`${Math.round(dm.fitPct)}%`, rx + colW - 16, ry + 35);
@@ -915,10 +930,10 @@ export async function renderCarouselSlides(
         ctx.fill();
         ctx.fillStyle = '#234739';
         ctx.font = `700 18px ${SANS}`;
-        ctx.fillText(isIt ? 'FORMA DI GOVERNO IDEALE' : 'IDEAL FORM OF GOVERNMENT', 96, cursorY + 46);
+        ctx.fillText(tr('IDEAL FORM OF GOVERNMENT', 'FORMA DI GOVERNO IDEALE', 'IDEALNA FORMA RZĄDU'), 96, cursorY + 46);
         ctx.fillStyle = '#17221D';
         ctx.font = `800 34px ${SANS}`;
-        ctx.fillText(trunc(isIt ? topGov.government.name_it : topGov.government.name_en, 34), 96, cursorY + 96);
+        ctx.fillText(trunc(pickText(locale, topGov.government.name_en, topGov.government.name_it), 34), 96, cursorY + 96);
         ctx.fillStyle = '#234739';
         ctx.font = `800 28px ${SANS}`;
         ctx.textAlign = 'right';
@@ -927,7 +942,7 @@ export async function renderCarouselSlides(
 
         ctx.fillStyle = '#4A524C';
         ctx.font = `500 20px ${SANS}`;
-        const summary = isIt ? topGov.government.summary_it : topGov.government.summary_en;
+        const summary = pickText(locale, topGov.government.summary_en, topGov.government.summary_it);
         const words = summary.split(' ');
         let line = '';
         let ly = cursorY + 136;
@@ -945,7 +960,7 @@ export async function renderCarouselSlides(
 
         ctx.fillStyle = '#234739';
         ctx.font = `700 18px ${SANS}`;
-        ctx.fillText(isIt ? 'GABINETTO DI 5 MINISTERI' : '5-SEAT IDEAL CABINET', 96, cursorY + 266);
+        ctx.fillText(tr('5-SEAT IDEAL CABINET', 'GABINETTO DI 5 MINISTERI', 'GABINET 5 TEK'), 96, cursorY + 266);
 
         const cabCols = cabinet.slice(0, 5);
         cabCols.forEach((seat, i) => {
@@ -956,7 +971,7 @@ export async function renderCarouselSlides(
           drawPortrait(ctx, portraits.get(seat.anchor.anchor_id), seat.anchor.thinker_name, 108, ry + 6, 44, 44, 22);
           ctx.fillStyle = '#5A625C';
           ctx.font = `600 14px ${SANS}`;
-          ctx.fillText(trunc((isIt ? seat.title_it : seat.title_en).toUpperCase(), 28), 168, ry + 23);
+          ctx.fillText(trunc(pickText(locale, seat.title_en, seat.title_it, CABINET_SEAT_PL[seat.seat_id]).toUpperCase(), 28), 168, ry + 23);
           ctx.fillStyle = '#17221D';
           ctx.font = `700 20px ${SANS}`;
           ctx.fillText(trunc(seat.anchor.thinker_name, 30), 168, ry + 46);
@@ -978,7 +993,7 @@ export async function renderCarouselSlides(
       ctx.fillText('OpenAxes', 60, 74);
       ctx.fillStyle = '#17221D';
       ctx.font = `800 48px ${SANS}`;
-      ctx.fillText(isIt ? 'Test Completati' : 'Completed Archive Tests', 60, 134);
+      ctx.fillText(tr('Completed Archive Tests', 'Test Completati', 'Ukończone testy'), 60, 134);
 
       const shown = archiveResults.slice(0, 6);
       const cardH = Math.min(180, Math.floor((1040 - (shown.length - 1) * 18) / Math.max(1, shown.length)));
@@ -999,14 +1014,14 @@ export async function renderCarouselSlides(
         ctx.fillStyle = '#5A625C';
         ctx.font = `700 15px ${SANS}`;
         ctx.fillText(
-          `${(isIt ? entry.title_it : entry.title_en).toUpperCase()} · ${entry.mode.toUpperCase()}`,
+          `${pickText(locale, entry.title_en, entry.title_it).toUpperCase()} · ${entry.mode.toUpperCase()}`,
           98,
           cy + 40
         );
         ctx.fillStyle = '#17221D';
         ctx.font = `800 28px ${SANS}`;
         ctx.fillText(
-          trunc(isIt ? entry.topArchetype.title_it : entry.topArchetype.title_en, 34),
+          trunc(pickText(locale, entry.topArchetype.title_en, entry.topArchetype.title_it), 34),
           98,
           cy + 80
         );
@@ -1022,7 +1037,7 @@ export async function renderCarouselSlides(
           const axY = cy + cardH - 42;
           ctx.fillStyle = '#4A524C';
           ctx.font = `600 15px ${SANS}`;
-          ctx.fillText(trunc(`${isIt ? ax.name_it : ax.name_en}: ${ax.pct}%`, 30), axX, axY);
+          ctx.fillText(trunc(`${pickText(locale, ax.name_en, ax.name_it)}: ${ax.pct}%`, 30), axX, axY);
           ctx.fillStyle = '#E6EAE4';
           roundRect(ctx, axX, axY + 8, 360, 10, 5);
           ctx.fill();

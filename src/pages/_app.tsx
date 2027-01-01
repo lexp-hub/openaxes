@@ -7,7 +7,7 @@ import { useLocaleStore } from '@/i18n/useLocale';
 import '@/styles/globals.css';
 
 const inter = Inter({
-  subsets: ['latin'],
+  subsets: ['latin', 'latin-ext'],
   weight: ['400', '500', '600', '700'],
   variable: '--font-inter',
   display: 'swap',

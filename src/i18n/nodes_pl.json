@@ -1,0 +1,2492 @@
+{
+  "SOV_ROOT_001": {
+    "prompt": "Gdy poważny spór publiczny dzieli dzielnice lub regiony, kto powinien mieć ostateczny głos?",
+    "epistemic_context": "Bada, czy ostateczne decyzje należą do rządu krajowego, rad regionalnych, czy dobrowolnych porozumień lokalnych.",
+    "choices": {
+      "A": {
+        "label": "Jednolite prawo krajowe",
+        "reasoning": "Jedno suwerenne państwo zapobiega rozdrobnieniu i nierównym prawom lokalnym."
+      },
+      "B": {
+        "label": "Federalizm konstytucyjny",
+        "reasoning": "Władza powinna być podzielona między gminy lokalne a sąd federalny o jasno określonych uprawnieniach."
+      },
+      "C": {
+        "label": "Skonfederowane zgromadzenia lokalne",
+        "reasoning": "Rady lokalne decydują bezpośrednio, delegując odwoływalnych przedstawicieli do spraw wspólnych usług."
+      },
+      "D": {
+        "label": "Dobrowolny arbitraż policentryczny",
+        "reasoning": "Nakładające się dobrowolne zrzeszenia zastępują państwowy monopol prawny."
+      }
+    }
+  },
+  "ECO_ROOT_002": {
+    "prompt": "Podstawowa infrastruktura, taka jak sieci energetyczne, grunty mieszkaniowe i transport, jest dobrem ograniczonym. Jak powinna być koordynowana?",
+    "epistemic_context": "Zestawia planowanie publiczne, spółdzielcze dobra wspólne oraz rynkowy mechanizm cenowy.",
+    "choices": {
+      "A": {
+        "label": "Publiczne rady planistyczne",
+        "reasoning": "Demokratyczne instytucje publiczne powinny planować moce wytwórcze i gwarantować powszechny dostęp poza logiką zysku."
+      },
+      "B": {
+        "label": "Rynek mieszany z minimum socjalnym",
+        "reasoning": "Prywatne firmy powinny działać w ramach silnych regulacji publicznych i powszechnych usług podstawowych."
+      },
+      "C": {
+        "label": "Spółdzielnie pracownicze i wspólnotowe",
+        "reasoning": "Spółdzielnie i fundusze dóbr wspólnych zarządzają zasobami na poziomie lokalnym."
+      },
+      "D": {
+        "label": "Konkurencyjne rynki prywatne",
+        "reasoning": "Własność prywatna i ceny najlepiej koordynują rozproszoną wiedzę."
+      }
+    }
+  },
+  "CUL_ROOT_003": {
+    "prompt": "Jak instytucje publiczne powinny odnosić się do dziedziczonych tradycji, norm rodzinnych i nowych tożsamości?",
+    "epistemic_context": "Waży organiczną ciągłość kulturową wobec samodzielnie kształtowanego pluralizmu.",
+    "choices": {
+      "A": {
+        "label": "Ochrona fundamentalnych tradycji",
+        "reasoning": "Trwałe normy i więzi rodzinne podtrzymują praktyczną stabilność społeczną."
+      },
+      "B": {
+        "label": "Neutralność obywatelska",
+        "reasoning": "Prawo powinno pozostawać neutralne wobec systemów moralnych, chroniąc wolność zrzeszania się dla wszystkich."
+      },
+      "C": {
+        "label": "Aktywny pluralizm strukturalny",
+        "reasoning": "Instytucje powinny rozmontowywać odziedziczone hierarchie i uznawać płynne, samodzielnie określane tożsamości."
+      },
+      "D": {
+        "label": "Dobrowolne wspólnoty kulturowe",
+        "reasoning": "Każda wspólnota powinna ustalać własne standardy kulturowe, nie narzucając ich osobom z zewnątrz."
+      }
+    }
+  },
+  "PRG_ROOT_004": {
+    "prompt": "Przełomowa sztuczna inteligencja i biologia syntetyczna rozwijają się szybciej, niż nadąża za nimi prawo. Jakie podejście jest właściwe?",
+    "epistemic_context": "Zestawia ostrożnościowe zarządzanie ryzykiem z szybkim przyspieszeniem naukowo-technologicznym.",
+    "choices": {
+      "A": {
+        "label": "Moratoria ostrożnościowe",
+        "reasoning": "Należy wstrzymać wdrażanie technologii wysokiego ryzyka do czasu potwierdzenia ich długofalowego bezpieczeństwa ekologicznego i społecznego."
+      },
+      "B": {
+        "label": "Otwarty nadzór w interesie publicznym",
+        "reasoning": "Pozwolić na badania pod warunkiem przejrzystego, otwartego audytu i demokratycznych standardów."
+      },
+      "C": {
+        "label": "Celowane przyspieszenie przemysłowe",
+        "reasoning": "Przyspieszać przełomy w energetyce i automatyzacji, aby przezwyciężyć niedobory materialne."
+      },
+      "D": {
+        "label": "Innowacje bez zezwoleń",
+        "reasoning": "Całkowicie znieść bariery regulacyjne; adaptacja metodą prób i błędów przewyższa centralną kontrolę."
+      }
+    }
+  },
+  "ECL_ROOT_005": {
+    "prompt": "Gdy rozwój przemysłowy zderza się z kruchymi ekosystemami, jaka zasada powinna kierować polityką?",
+    "epistemic_context": "Waży stawianie bieżącego dobrobytu ludzi na pierwszym miejscu wobec wyznaczania ścisłych granic dla ochrony przyrody.",
+    "choices": {
+      "A": {
+        "label": "Dobrobyt człowieka na pierwszym miejscu",
+        "reasoning": "Przyroda jest zasobem do odpowiedzialnego wykorzystania na rzecz standardu życia; wzrost finansuje czystsze technologie w przyszłości."
+      },
+      "B": {
+        "label": "Rynkowa wycena efektów zewnętrznych",
+        "reasoning": "Należy precyzyjnie wycenić emisje i zanieczyszczenia, a potem pozwolić firmom i konsumentom szukać innowacji wokół tych kosztów."
+      },
+      "C": {
+        "label": "Twarde granice planetarne",
+        "reasoning": "Ograniczyć przepływ surowców i zmniejszyć destrukcyjne sektory, nawet jeśli spowolni to wzrost PKB."
+      },
+      "D": {
+        "label": "Dobra wspólne bioregionów",
+        "reasoning": "Przyznać ekosystemom podmiotowość prawną i organizować lokalne gospodarki w granicach zlewni."
+      }
+    }
+  },
+  "JUS_ROOT_006": {
+    "prompt": "Co powinno być priorytetem wymiaru sprawiedliwości po poważnym przestępstwie lub wyrządzeniu szkody społecznej?",
+    "epistemic_context": "Zestawia odstraszanie i karę odwetową z naprawą sprawiedliwości naprawczej i prewencją strukturalną.",
+    "choices": {
+      "A": {
+        "label": "Proporcjonalna kara",
+        "reasoning": "Jasne, przewidywalne kary odstraszają przed kolejnymi przestępstwami i podtrzymują odpowiedzialność moralną."
+      },
+      "B": {
+        "label": "Izolacja i porządek publiczny",
+        "reasoning": "Skupienie na wyłączeniu recydywistów z życia publicznego gwarantuje bezpieczeństwo społeczności."
+      },
+      "C": {
+        "label": "Resocjalizacja i reintegracja",
+        "reasoning": "Należy łączyć odpowiedzialność z edukacją, terapią i drogami powrotu do życia obywatelskiego."
+      },
+      "D": {
+        "label": "Wspólnotowa sprawiedliwość naprawcza",
+        "reasoning": "Zastąpić więzienia mediacją skupioną na ofierze, zadośćuczynieniem i usuwaniem materialnych przyczyn problemów."
+      }
+    }
+  },
+  "SOV_AX_007": {
+    "prompt": "Czy w czasie kryzysu geopolitycznego lub niepokojów wewnętrznych władza wykonawcza powinna móc omijać zwykłe zgromadzenia?",
+    "epistemic_context": "Bada centralizm kryzysowy wobec konstytucyjnych i lokalnych mechanizmów kontroli.",
+    "choices": {
+      "A": {
+        "label": "Zdecydowane dekrety wykonawcze",
+        "reasoning": "Szybka stabilizacja wymaga tymczasowych uprawnień nadzwyczajnych bez paraliżu legislacyjnego."
+      },
+      "B": {
+        "label": "Ścisła kontrola sądowa i parlamentarna",
+        "reasoning": "Środki nadzwyczajne muszą szybko wygasać i pozostawać pod kontrolą niezależnych sądów."
+      },
+      "C": {
+        "label": "Brak zawieszenia zwykłych procedur",
+        "reasoning": "Moment kryzysu to właśnie czas, gdy scentralizowana władza jest najbardziej niebezpieczna; decyzje powinny pozostać lokalne."
+      }
+    }
+  },
+  "ECO_AX_008": {
+    "prompt": "Co usprawiedliwia duże różnice majątkowe między ludźmi?",
+    "epistemic_context": "Pyta, kiedy znaczne różnice w majątku wydają się zasłużone i sprawiedliwe, a kiedy społeczeństwo powinno ingerować.",
+    "choices": {
+      "A": {
+        "label": "Dobrowolna wymiana jest sprawiedliwa",
+        "reasoning": "Jeśli majątek pochodzi z dobrowolnego handlu bez oszustwa, redystrybucja nie jest uzasadniona."
+      },
+      "B": {
+        "label": "Nagradzać innowacje, opodatkować rentę",
+        "reasoning": "Zapracowany dochód jest sprawiedliwy, ale monopole gruntowe i dziedziczone fortuny powinny finansować dywidendy publiczne."
+      },
+      "C": {
+        "label": "Nierówność podważa wolność",
+        "reasoning": "Skoncentrowany majątek kupuje władzę; podatki progresywne chronią wolność."
+      }
+    }
+  },
+  "CUL_AX_009": {
+    "prompt": "Jak szkoły i media publiczne powinny traktować historię narodową oraz wspólne wartości obywatelskie?",
+    "epistemic_context": "Ocenia spójność obywatelską wobec pluralistycznej krytyki.",
+    "choices": {
+      "A": {
+        "label": "Pielęgnować wspólne dziedzictwo",
+        "reasoning": "Szkoły powinny przekazywać spójną opowieść narodową i wspólne rytuały obywatelskie."
+      },
+      "B": {
+        "label": "Krytyczne podejście pluralistyczne",
+        "reasoning": "Należy uczyć wielu perspektyw, w tym historycznych niesprawiedliwości, aby obywatele sami kształtowali swoje wartości."
+      },
+      "C": {
+        "label": "Znieść monopol państwa na edukację",
+        "reasoning": "Rodziny powinny wybierać zróżnicowane szkoły bez jednej odgórnej podstawy programowej."
+      }
+    }
+  },
+  "PRG_AX_010": {
+    "prompt": "Jeśli automatyzacja może w ciągu dekady wyeliminować połowę rutynowej pracy najemnej, jak społeczeństwo powinno zareagować?",
+    "epistemic_context": "Łączy przyspieszenie technologiczne z kwestią podziału korzyści gospodarczych.",
+    "choices": {
+      "A": {
+        "label": "Spowolnić wdrażanie dla ochrony miejsc pracy",
+        "reasoning": "Opodatkować automatyzację i chronić istniejące zawody, aby społeczności nie uległy rozpadowi."
+      },
+      "B": {
+        "label": "Pozwolić rynkowi pracy się dostosować",
+        "reasoning": "Nowe branże wchłoną zwolnionych pracowników, jeśli rynki pozostaną elastyczne."
+      },
+      "C": {
+        "label": "Przyspieszyć i uspołecznić dywidendy",
+        "reasoning": "Automatyzować szybko i dzielić zyski poprzez krótszy tydzień pracy oraz dywidendy społeczne."
+      }
+    }
+  },
+  "ECL_AX_011": {
+    "prompt": "Która strategia energetyczna jest najbardziej wiarygodna dla dekarbonizacji społeczeństwa przemysłowego?",
+    "epistemic_context": "Zestawia energetykę jądrową i technologiczne rozwiązania z degrowthem opartym na ograniczaniu zużycia energii.",
+    "choices": {
+      "A": {
+        "label": "Obfitość energii jądrowej i geotermalnej",
+        "reasoning": "Budować gęste, czyste źródła podstawowe, aby poziom życia mógł nadal rosnąć."
+      },
+      "B": {
+        "label": "OZE i mniejsze zużycie",
+        "reasoning": "Łączyć energię słoneczną i wiatrową z niższym popytem na energię, transportem zbiorowym i lokalną produkcją."
+      },
+      "C": {
+        "label": "Nieograniczony miks energetyczny",
+        "reasoning": "Utrzymać przystępne cenowo paliwa kopalne i energię jądrową wszędzie tam, gdzie rozwijające się regiony potrzebują wzrostu."
+      }
+    }
+  },
+  "JUS_AX_012": {
+    "prompt": "Czy nadzór predykcyjny i algorytmiczne narzędzia oceny ryzyka powinny być stosowane w policji i przy wymierzaniu kar?",
+    "epistemic_context": "Konfrontuje odstraszanie oparte na bezpieczeństwie z wolnościami obywatelskimi i ostrożnością naprawczą.",
+    "choices": {
+      "A": {
+        "label": "Tak, jeśli zapobiega brutalnym przestępstwom",
+        "reasoning": "Działania policji oparte na danych i kamerach są uzasadnione, jeśli wymiernie zmniejszają skalę szkód."
+      },
+      "B": {
+        "label": "Tylko za nakazem i bez punktacji ryzyka",
+        "reasoning": "Dopuszczać celowane śledztwa za nakazem sądowym, nigdy zautomatyzowaną ocenę ryzyka."
+      },
+      "C": {
+        "label": "Zakazać policji biometrycznej i predykcyjnej",
+        "reasoning": "Masowy nadzór utrwala uprzedzenia strukturalne i rozszerza przymusową kontrolę państwa."
+      }
+    }
+  },
+  "SOV_EXEC_013": {
+    "prompt": "Gdy sąd krajowy i lokalne zgromadzenie demokratyczne utkną w impasie w sprawie wykorzystania zasobów, kto powinien zwyciężyć?",
+    "epistemic_context": "Sprawdza, czy zwolennicy centralizmu lub federalizmu akceptują lokalne prawo do sprzeciwu.",
+    "choices": {
+      "A": {
+        "label": "Sąd krajowy",
+        "reasoning": "Jednolite prawo krajowe musi przeważać nad lokalnym oporem, by zapobiec mozaice sprzecznych przepisów."
+      },
+      "B": {
+        "label": "Zgromadzenie lokalne",
+        "reasoning": "Ludzie, którzy na co dzień ponoszą konsekwencje decyzji, powinni posiadać ostateczne prawo weta."
+      },
+      "C": {
+        "label": "Niezależny panel obywatelski",
+        "reasoning": "Losowo dobrana rada regionalna powinna pośredniczyć między obiema stronami."
+      }
+    }
+  },
+  "ECO_PROP_014": {
+    "prompt": "Gdy roszczenia do własności prywatnej są kwestionowane przez strajki lub okupację lokali, jak powinno być egzekwowane prawo własności?",
+    "epistemic_context": "Rozpatruje sposób rozstrzygania sporów o własność, gdy pracownicy lub najemcy kwestionują tytuł właściciela.",
+    "choices": {
+      "A": {
+        "label": "Policja państwowa i nakazy w trybie pilnym",
+        "reasoning": "Natychmiast kierować służby porządkowe, by usunąć okupujących i chronić tytuł własności."
+      },
+      "B": {
+        "label": "Dobrowolny arbitraż i prywatna mediacja",
+        "reasoning": "Rozstrzygać spory poprzez neutralnych arbitrów bez siłowej interwencji państwa."
+      },
+      "C": {
+        "label": "Negocjacje funkcji społecznej i praw najemców",
+        "reasoning": "Prawa własności niosą zobowiązania społeczne; priorytetem jest dostęp do mieszkań i mediacja."
+      }
+    }
+  },
+  "ECO_PLAN_015": {
+    "prompt": "Jeśli zdecentralizowane spółdzielnie pracownicze nie osiągną krajowych celów mieszkaniowych lub energetycznych, co powinno nastąpić dalej?",
+    "epistemic_context": "Sprawdza, co powinno się wydarzyć, gdy lokalne spółdzielnie nie radzą sobie z pilnymi celami, takimi jak mieszkalnictwo czy energia.",
+    "choices": {
+      "A": {
+        "label": "Wprowadzić wiążące limity państwowe",
+        "reasoning": "Centralny organ planistyczny musi wkroczyć z obowiązkowymi celami produkcyjnymi."
+      },
+      "B": {
+        "label": "Dostosować kredyt i zachęty spółdzielcze",
+        "reasoning": "Utrzymać zdecentralizowaną własność i usuwać wąskie gardła poprzez sfederowany kredyt wzajemny."
+      },
+      "C": {
+        "label": "Otworzyć sektor dla podmiotów prywatnych",
+        "reasoning": "Dopuścić prywatną konkurencję, aby wypełnić lukę podażową tam, gdzie zawodzą modele publiczne."
+      }
+    }
+  },
+  "CUL_SYN_016": {
+    "prompt": "Czy stowarzyszenia religijne lub światopoglądowe powinny móc egzekwować tradycyjne zasady członkostwa w szkołach otwartych dla ogółu?",
+    "epistemic_context": "Bada granicę między pluralizmem, tradycją a wolnością zrzeszania się.",
+    "choices": {
+      "A": {
+        "label": "Tak, chronić autonomię zrzeszeń",
+        "reasoning": "Wspólnoty muszą mieć swobodę zachowywania swojego odrębnego charakteru moralnego."
+      },
+      "B": {
+        "label": "Nie, przestrzeń publiczna musi być inkluzywna",
+        "reasoning": "Zasady równego włączania obowiązują wszędzie tam, gdzie działają środki publiczne."
+      },
+      "C": {
+        "label": "Oddzielić finansowanie od autonomii prywatnej",
+        "reasoning": "Wyłącznie instytucje nieprzyjmujące żadnych środków publicznych mogą ustalać wyłączające zasady członkostwa."
+      }
+    }
+  },
+  "PRG_SYN_017": {
+    "prompt": "Czy wagi zaawansowanych modeli AI oraz zbiory danych naukowych powinny być publikowane otwarcie, czy zastrzeżone dla licencjonowanych laboratoriów?",
+    "epistemic_context": "Łączy przyspieszenie technologiczne z napięciem między otwartymi zasobami wspólnymi a ostrożnościową kontrolą dostępu.",
+    "choices": {
+      "A": {
+        "label": "Ograniczyć do licencjonowanych laboratoriów",
+        "reasoning": "Utrzymywać przełomowe możliwości za licencjami bezpieczeństwa, aby zapobiec nadużyciom."
+      },
+      "B": {
+        "label": "Domyślnie otwarte wagi i recenzja naukowa",
+        "reasoning": "Rozproszona, otwarta kontrola wykrywa wady szybciej niż zamknięte monopole korporacyjne lub państwowe."
+      },
+      "C": {
+        "label": "Dobra wspólne pod audytem publicznym",
+        "reasoning": "Utrzymywać modele w publicznych funduszach badawczych z poziomowanym dostępem dla zweryfikowanych naukowców."
+      }
+    }
+  },
+  "JUS_SYN_018": {
+    "prompt": "Gdy przestępstwo dotyczy kradzieży mienia wynikającej ze skrajnego ubóstwa, co sąd powinien potraktować priorytetowo?",
+    "epistemic_context": "Łączy wątki Sprawiedliwości, Gospodarki i Suwerenności.",
+    "choices": {
+      "A": {
+        "label": "Ścisła równość wobec prawa",
+        "reasoning": "Stosować taką samą ustawową karę niezależnie od sytuacji materialnej, aby chronić praworządność."
+      },
+      "B": {
+        "label": "Zadośćuczynienie i wsparcie socjalne",
+        "reasoning": "Zastąpić więzienie naprawieniem szkody na rzecz wspólnoty oraz wsparciem materialnym zapobiegającym recydywie."
+      },
+      "C": {
+        "label": "Mediacja prowadzona przez poszkodowanego",
+        "reasoning": "Pozwolić osobie poszkodowanej i społeczności wspólnie uzgodnić bezpośrednią naprawę szkody."
+      }
+    }
+  },
+  "SOV_FED_019": {
+    "prompt": "Czy jednostki regionalne powinny mieć konstytucyjne prawo do secesji na podstawie lokalnej kwalifikowanej większości?",
+    "epistemic_context": "Konfrontuje prawo do samostanowienia z integralnością terytorialną.",
+    "choices": {
+      "A": {
+        "label": "Nie, jedność narodowa jest niepodzielna",
+        "reasoning": "Dopuszczenie jednostronnej secesji destabilizuje wspólną infrastrukturę i prawa mniejszości."
+      },
+      "B": {
+        "label": "Tak, z negocjowanym okresem przejściowym",
+        "reasoning": "Zgoda rządzonych wymaga istnienia pokojowej ścieżki wystąpienia."
+      },
+      "C": {
+        "label": "Tylko w drodze referendum federacyjnego",
+        "reasoning": "Zarówno region, jak i cała federacja powinny głosować nad warunkami."
+      }
+    }
+  },
+  "ECO_LAND_020": {
+    "prompt": "Jak społeczeństwo powinno traktować rosnącą wartość gruntów miejskich wywołaną rozwojem transportu publicznego i lokalnych wspólnot?",
+    "epistemic_context": "Zestawia georgistowskie przechwytywanie wartości gruntu z prywatnym zyskiem z nieruchomości.",
+    "choices": {
+      "A": {
+        "label": "Właściciele prywatni zachowują pełny zysk",
+        "reasoning": "Opodatkowywanie niezrealizowanego wzrostu wartości ziemi podważa pewność własności."
+      },
+      "B": {
+        "label": "Opodatkować wartość samego gruntu",
+        "reasoning": "Przejmować 100% niezasłużonej renty gruntowej, by zastąpić podatki od płac i przedsiębiorczości."
+      },
+      "C": {
+        "label": "Społeczne fundusze gruntowe",
+        "reasoning": "Całkowicie wyłączyć grunty miejskie z rynków spekulacyjnych."
+      }
+    }
+  },
+  "CUL_SPEECH_021": {
+    "prompt": "Jak społeczności powinny reagować na wypowiedzi marginalizujące grupy wrażliwe?",
+    "epistemic_context": "Zestawia absolutyzm wolności słowa ze strukturalnym ograniczaniem szkód.",
+    "choices": {
+      "A": {
+        "label": "Chronić wszelką wypowiedź bez przemocy",
+        "reasoning": "Narzędzia cenzury zawsze kończą się jako broń skierowana przeciwko dysydentom."
+      },
+      "B": {
+        "label": "Odpowiedzialność społeczna, nie sądy",
+        "reasoning": "Przeciwdziałać szkodliwym wypowiedziom społecznie, bez oddawania państwu kontroli nad słowem."
+      },
+      "C": {
+        "label": "Egzekwować jasne granice prawne",
+        "reasoning": "Zakazać podżegania i mowy nienawiści, aby chronić równy status obywatelski."
+      }
+    }
+  },
+  "PRG_GEO_022": {
+    "prompt": "Jeśli globalne ocieplenie przekroczy krytyczne punkty zwrotne, czy państwa powinny zastosować geoinżynierię stratosferyczną?",
+    "epistemic_context": "Pyta, czy kraje powinny testować ryzykowne, wielkoskalowe interwencje klimatyczne bez czekania na globalne porozumienie.",
+    "choices": {
+      "A": {
+        "label": "Wdrożyć natychmiast, nawet jednostronnie",
+        "reasoning": "Zapobieżenie katastrofalnemu ociepleniu uzasadnia szybką interwencję technologiczną."
+      },
+      "B": {
+        "label": "Tylko na mocy globalnego traktatu demokratycznego",
+        "reasoning": "Interwencje na skalę planetarną wymagają najpierw szerokiej zgody międzynarodowej."
+      },
+      "C": {
+        "label": "Odrzucić geoinżynierię, ciąć emisje",
+        "reasoning": "Ingerencja w systemy atmosferyczne grozi nieodwracalnymi skutkami ubocznymi dla ekosystemu."
+      }
+    }
+  },
+  "ECL_REW_023": {
+    "prompt": "Czy rozległe korytarze dzikiej przyrody powinny być zamknięte dla eksploatacji, nawet jeśli pobliskie miejscowości stracą miejsca pracy?",
+    "epistemic_context": "Konfrontuje głęboką ochronę przyrody z lokalnym dobrobytem gospodarczym.",
+    "choices": {
+      "A": {
+        "label": "Chronić dziką przyrodę bezwarunkowo",
+        "reasoning": "Ekosystemów pozaludzkich nie wolno poświęcać dla krótkoterminowego wydobycia."
+      },
+      "B": {
+        "label": "Łączyć ochronę z funduszami transformacji",
+        "reasoning": "Chronić ekosystemy, gwarantując jednocześnie lokalnym pracownikom nowe zadania opiekuńczo-ochronne."
+      },
+      "C": {
+        "label": "Priorytet dla lokalnych źródeł utrzymania",
+        "reasoning": "Kontrolowana eksploatacja powinna być kontynuowana tam, gdzie zależą od niej lokalne społeczności."
+      }
+    }
+  },
+  "JUS_ABOL_024": {
+    "prompt": "Czy izolatka i obowiązkowe minimalne wyroki powinny zostać zniesione?",
+    "epistemic_context": "Ocenia granice polityki penitencjarnej.",
+    "choices": {
+      "A": {
+        "label": "Zachować w najcięższych przypadkach",
+        "reasoning": "Minimalne wyroki i izolacja utrzymują porządek oraz funkcję odstraszającą."
+      },
+      "B": {
+        "label": "Znieść oba rozwiązania całkowicie",
+        "reasoning": "Oba stanowią systemowe okrucieństwo i zwiększają recydywę."
+      },
+      "C": {
+        "label": "Znieść minima, ograniczyć izolatkę",
+        "reasoning": "Przywrócić sędziom swobodę orzekania, a izolację ograniczyć do wyjątkowych sytuacji nadzwyczajnych."
+      }
+    }
+  },
+  "SOV_SORT_025": {
+    "prompt": "Czy zgromadzenia obywatelskie wybierane w drodze losowania mogłyby rządzić lepiej niż wybierane parlamenty?",
+    "epistemic_context": "Zestawia sortycję (dobór losowy) z rządami wyborczymi lub eksperckimi.",
+    "choices": {
+      "A": {
+        "label": "Tak, zastąpić izby wyższe losowaniem",
+        "reasoning": "Losowo dobrani obywatele przełamują zawłaszczenie państwa przez partie i lobbing."
+      },
+      "B": {
+        "label": "Nie, zachować konkurencyjne wybory",
+        "reasoning": "Odpowiedzialnych przedstawicieli można odwołać w wyborach; wylosowanych delegatów już nie."
+      },
+      "C": {
+        "label": "Łączyć zgromadzenia z panelami ekspertów",
+        "reasoning": "Niech obywatele wyznaczają wartości, a eksperci dziedzinowi przygotowują rozwiązania techniczne."
+      }
+    }
+  },
+  "ECO_PAT_026": {
+    "prompt": "Czy leki i oprogramowanie finansowane ze środków publicznych powinny być wyłączone z prywatnych patentów?",
+    "epistemic_context": "Konfrontuje wspólne dobro wiedzy z zachętami płynącymi z własności intelektualnej.",
+    "choices": {
+      "A": {
+        "label": "Zachować patenty dla przyciągnięcia kapitału",
+        "reasoning": "Bez wyłączności patentowej inwestorzy nie sfinansują kosztownych badań klinicznych."
+      },
+      "B": {
+        "label": "Publiczne pieniądze, otwarty kod i patenty",
+        "reasoning": "Wszystko, co finansują podatnicy, należy do otwartej domeny publicznej."
+      },
+      "C": {
+        "label": "Nagrody pieniężne zamiast monopoli",
+        "reasoning": "Nagradzać przełomy publicznymi premiami i natychmiast otwierać receptury."
+      }
+    }
+  },
+  "CUL_ASSIM_028": {
+    "prompt": "Czy pełna integracja obywatelska powinna wymagać asymilacji językowej i kulturowej?",
+    "epistemic_context": "Bada, czy przybysze powinni przyjmować język i kulturę większości, czy zachowywać własne tradycje.",
+    "choices": {
+      "A": {
+        "label": "Tak, wymagać wspólnych norm kulturowych",
+        "reasoning": "Zaufanie społeczne opiera się na wspólnym języku i nawykach obywatelskich."
+      },
+      "B": {
+        "label": "Wspierać język, chronić pluralizm",
+        "reasoning": "Oferować bezpłatną naukę języka bez kontrolowania tożsamości kulturowej."
+      },
+      "C": {
+        "label": "Pełna autonomia wielokulturowa",
+        "reasoning": "Prawa obywatelskie przysługują wszystkim mieszkańcom niezależnie od pochodzenia kulturowego."
+      }
+    }
+  },
+  "PRG_BIO_029": {
+    "prompt": "Czy dorośli i rodziny powinny mieć swobodę korzystania z ulepszania genetycznego dla długowieczności lub zdolności poznawczych?",
+    "epistemic_context": "Bada napięcie między wolnością morfologiczną a ostrożnością bioetyczną.",
+    "choices": {
+      "A": {
+        "label": "Zakazać nieterapeutycznego ulepszania",
+        "reasoning": "Ulepszanie niesie ryzyko nowych biologicznych podziałów klasowych i niezamierzonych szkód."
+      },
+      "B": {
+        "label": "Dopuścić tylko przy powszechnym dostępie",
+        "reasoning": "Pozwalać na bezpieczne ulepszenia tylko wtedy, gdy nie są zarezerwowane dla zamożnych."
+      },
+      "C": {
+        "label": "Pełna wolność morfologiczna",
+        "reasoning": "Autonomia cielesna obejmuje także prawo do udoskonalania własnej biologii."
+      }
+    }
+  },
+  "ECL_WORK_030": {
+    "prompt": "Czy zamieniłbyś większą produkcję dóbr konsumpcyjnych na 20-godzinny tydzień pracy i mniejszy ślad ekologiczny?",
+    "epistemic_context": "Łączy zagadnienia Ekologii, Gospodarki i Kultury.",
+    "choices": {
+      "A": {
+        "label": "Utrzymać wysoką produkcję i wzrost",
+        "reasoning": "Dostatek materialny i konkurencyjny przemysł pozostają niezbędne."
+      },
+      "B": {
+        "label": "Wybrać krótszy czas pracy i umiar",
+        "reasoning": "Swobodny czas i stabilność ekologiczna są ważniejsze niż niekończąca się konsumpcja."
+      },
+      "C": {
+        "label": "Najpierw zautomatyzować, potem skracać czas",
+        "reasoning": "Wykorzystać wzrost produktywności do skrócenia godzin bez obniżania poziomu życia."
+      }
+    }
+  },
+  "JUS_MED_031": {
+    "prompt": "Czy ofiary i dotknięte społeczności powinny móc wybierać mediację naprawczą zamiast więzienia?",
+    "epistemic_context": "Zestawia sprawiedliwość skoncentrowaną na ofierze z oskarżeniem publicznym.",
+    "choices": {
+      "A": {
+        "label": "Nie, przestępstwa godzą w prawo publiczne",
+        "reasoning": "Prokuratura musi egzekwować jednolite wyroki niezależnie od prywatnej woli stron."
+      },
+      "B": {
+        "label": "Tak, priorytet dla naprawy z udziałem ofiary",
+        "reasoning": "Zadośćuczynienie i bezpośrednia odpowiedzialność leczą krzywdę znacznie lepiej niż cele więzienne."
+      },
+      "C": {
+        "label": "Tylko przy przestępstwach bez przemocy",
+        "reasoning": "Stosować mediację do szkód majątkowych i drobnych czynów, a sądy do przestępstw z użyciem przemocy."
+      }
+    }
+  },
+  "SOV_CONF_032": {
+    "prompt": "Czy sfederowane gminy mogą utrzymać wspólną obronę bez stałej armii i centralnego podatku?",
+    "epistemic_context": "Głębokie badanie idei bezpaństwowej konfederacji.",
+    "choices": {
+      "A": {
+        "label": "Nie, wspólna obrona wymaga podatku centralnego",
+        "reasoning": "Bez wiążących możliwości fiskalnych federacje upadają pod presją zewnętrzną."
+      },
+      "B": {
+        "label": "Tak, przez sfederowane pakty pomocy wzajemnej",
+        "reasoning": "Odwoływalne milicje i dobrowolne porozumienia pozwalają uniknąć stałej biurokracji wojskowej."
+      },
+      "C": {
+        "label": "Wyłącznie minimalna obrona federalna",
+        "reasoning": "Wspólną obronę należy skupić na szczeblu federalnym, pozostawiając sprawy wewnętrzne lokalnie."
+      }
+    }
+  },
+  "ECO_CYB_033": {
+    "prompt": "Czy rachunek rzeczowy w czasie rzeczywistym mógłby zastąpić ceny pieniężne w kluczowych łańcuchach dostaw?",
+    "epistemic_context": "Ocenia cybernetyczne planowanie rzeczowe wobec rynkowego odkrywania cen.",
+    "choices": {
+      "A": {
+        "label": "Tak, bezpośrednio obliczać nakłady fizyczne",
+        "reasoning": "Nowoczesna telemetria może równoważyć potrzeby materialne bez spekulacyjnych rynków."
+      },
+      "B": {
+        "label": "Nie, rozproszone preferencje wymagają cen",
+        "reasoning": "Żaden algorytm nie uchwyci milczących, zmiennych ludzkich wyborów tak jak ceny rynkowe."
+      },
+      "C": {
+        "label": "Budżety fizyczne tylko dla węgla i energii",
+        "reasoning": "Zachować ceny dla dóbr konsumpcyjnych, a limity rzeczowe wprowadzić dla granic ekologicznych."
+      }
+    }
+  },
+  "CUL_KIN_034": {
+    "prompt": "Czy prawne więzy pokrewieństwa i uprawnienia opiekuńcze powinny w równym stopniu obejmować gospodarstwa nienuklearne i rodziny z wyboru?",
+    "epistemic_context": "Głębokie badanie pluralizmu w prawie rodzinnym.",
+    "choices": {
+      "A": {
+        "label": "Oprzeć prawo na rodzinie nuklearnej",
+        "reasoning": "Stabilne więzi międzypokoleniowe najlepiej rozwijają się w jasnych, tradycyjnych formach prawnych."
+      },
+      "B": {
+        "label": "Uznać wszystkie dobrowolne sieci opiekuńcze",
+        "reasoning": "Prawo powinno wspierać realne relacje opiekuńcze, zamiast narzucać jeden model."
+      },
+      "C": {
+        "label": "Całkowicie oddzielić świadczenia od małżeństwa",
+        "reasoning": "Przypisać prawa socjalne i medyczne bezpośrednio do poszczególnych osób."
+      }
+    }
+  },
+  "PRG_SLOW_035": {
+    "prompt": "Czy algorytmiczne kanały informacji powinny być prawnie zobowiązane do spowalniania wirusowego rozprzestrzeniania treści?",
+    "epistemic_context": "Konfrontuje ostrożność w zakresie ekologii uwagi z otwartym przepływem informacji.",
+    "choices": {
+      "A": {
+        "label": "Tak, wymagać tarcia i kanałów chronologicznych",
+        "reasoning": "Ochrona uwagi sprzyjającej namysłowi jest ważniejsza niż wskaźniki zaangażowania platform."
+      },
+      "B": {
+        "label": "Wymagać otwartych, wybieralnych algorytmów",
+        "reasoning": "Pozwolić użytkownikom wybierać lub tworzyć własne algorytmy sortowania zamiast zakazywać wirusowości."
+      },
+      "C": {
+        "label": "Brak państwowej regulacji kanałów",
+        "reasoning": "Decyzje o wypowiedziach i kolejności treści należą do prywatnych platform i użytkowników."
+      }
+    }
+  },
+  "ECL_SEA_036": {
+    "prompt": "Jeśli górnictwo głębinowe przyspieszy produkcję baterii, czy ingerencja w dno morskie jest tego warta?",
+    "epistemic_context": "Trudny kompromis między przyspieszeniem zielonych technologii a ochroną ekosystemów oceanicznych.",
+    "choices": {
+      "A": {
+        "label": "Tak, przyspieszyć dostawy surowców",
+        "reasoning": "Szybka elektryfikacja przeważa nad lokalnymi zakłóceniami na dnie morskim."
+      },
+      "B": {
+        "label": "Moratorium na wydobycie głębinowe",
+        "reasoning": "Stawiać na recykling, mniejsze baterie i transport zbiorowy zamiast naruszać kruche oceany."
+      },
+      "C": {
+        "label": "Tylko pod ścisłymi zasadami międzynarodowymi",
+        "reasoning": "Dopuścić ograniczone wydobycie wyłącznie po pozytywnej ocenie niezależnej nauki o morzu."
+      }
+    }
+  },
+  "JUS_PREV_038": {
+    "prompt": "Czy osoby uznane za recydywistów wysokiego ryzyka powinny podlegać bezterminowej izolacji prewencyjnej?",
+    "epistemic_context": "Waży bezpieczeństwo publiczne wobec prawa do niepozostawania w więzieniu po odbyciu wyroku.",
+    "choices": {
+      "A": {
+        "label": "Tak, bezpieczeństwo publiczne ma pierwszeństwo",
+        "reasoning": "Zapobieganie przewidywalnym przyszłym szkodom uzasadnia przedłużoną izolację."
+      },
+      "B": {
+        "label": "Nigdy — karać wyłącznie za udowodnione czyny",
+        "reasoning": "Izolacja prewencyjna niszczy rzetelny proces i zakłada winę."
+      },
+      "C": {
+        "label": "Zastąpić izolację intensywnym wsparciem",
+        "reasoning": "Zapewnić mieszkanie, opiekę kliniczną oraz nadzór środowiskowy."
+      }
+    }
+  },
+  "YGG_SOV_039": {
+    "prompt": "Czy zgromadzenia sąsiedzkie powinny bezpośrednio kontrolować lokalne budżety policji?",
+    "epistemic_context": "Przygląda się z bliska trudnemu, praktycznemu dylematowi w obszarze Suwerenności.",
+    "choices": {
+      "A": {
+        "label": "Utrzymać policję miejską pod normami krajowymi",
+        "reasoning": "Centralny nadzór zapewnia jednolite egzekwowanie praw obywatelskich."
+      },
+      "B": {
+        "label": "Przekazać budżet policji radom sąsiedzkim",
+        "reasoning": "Mieszkańcy bezpośrednio wyznaczają zadania, priorytety i budżety policji."
+      },
+      "C": {
+        "label": "Wspólny nadzór z radami obywatelskimi",
+        "reasoning": "Zawodowa policja przestrzega prawa krajowego przy lokalnym prawie weta wobec budżetu."
+      }
+    }
+  },
+  "YGG_CUL_041": {
+    "prompt": "Czy środki publiczne powinny wspierać sztukę dekonstruującą mity narodowe?",
+    "epistemic_context": "Przygląda się z bliska trudnemu, praktycznemu dylematowi w obszarze Kultury.",
+    "choices": {
+      "A": {
+        "label": "Finansować sztukę krytyczną i obrazoburczą",
+        "reasoning": "Kultura publiczna rozkwita, gdy artyści mogą swobodnie kwestionować mity narodowe."
+      },
+      "B": {
+        "label": "Zastrzec dotacje dla wspólnego dziedzictwa",
+        "reasoning": "Publiczne granty powinny wzmacniać wspólne dziedzictwo i spójność."
+      },
+      "C": {
+        "label": "Niezależne jury środowiskowe",
+        "reasoning": "Całkowicie usunąć kryteria polityczne i powierzyć podział dotacji niezależnym komisjom artystycznym."
+      }
+    }
+  },
+  "YGG_PRO_042": {
+    "prompt": "Czy klastry obliczeniowe powyżej krytycznych progów powinny wymagać międzynarodowego licencjonowania?",
+    "epistemic_context": "Przygląda się z bliska trudnemu, praktycznemu dylematowi w obszarze Postępu.",
+    "choices": {
+      "A": {
+        "label": "Wymagać międzynarodowych licencji obliczeniowych",
+        "reasoning": "Trenowanie przełomowych modeli niesie globalne ryzyko wymagające weryfikowalnych zezwoleń."
+      },
+      "B": {
+        "label": "Utrzymać moc obliczeniową otwartą i bez zezwoleń",
+        "reasoning": "Licencjonowanie sprzętu utrwala przewagę obecnych laboratoriów i spowalnia otwarty postęp naukowy."
+      },
+      "C": {
+        "label": "Audytować wyniki, nie sam sprzęt",
+        "reasoning": "Regulować zastosowania wysokiego ryzyka zamiast ogólnej mocy obliczeniowej."
+      }
+    }
+  },
+  "YGG_ECO_043": {
+    "prompt": "Czy granice lokalnego samorządu powinny wyznaczać zlewnie rzek zamiast historycznych powiatów?",
+    "epistemic_context": "Przygląda się z bliska trudnemu, praktycznemu dylematowi w obszarze Ekologii.",
+    "choices": {
+      "A": {
+        "label": "Organizować zarządzanie wokół zlewni",
+        "reasoning": "Bioregiony dostosowują lokalną władzę do rzeczywistych granic wody i lądu."
+      },
+      "B": {
+        "label": "Zachować historyczne granice gmin",
+        "reasoning": "Historyczne miejscowości chronią stabilność i demokratyczną ciągłość."
+      },
+      "C": {
+        "label": "Dodać ponadgraniczne rady zlewni",
+        "reasoning": "Zachować istniejące gminy i dodać wiążące rady zlewni do spraw gospodarki wodnej."
+      }
+    }
+  },
+  "YGG_JUS_044": {
+    "prompt": "Czy nieodpłatna praca opiekuńcza w społeczności powinna liczyć się do emerytury na równi z zatrudnieniem formalnym?",
+    "epistemic_context": "Przygląda się z bliska trudnemu, praktycznemu dylematowi w obszarze Sprawiedliwości.",
+    "choices": {
+      "A": {
+        "label": "Zaliczać opiekę nieodpłatną na równi w emeryturze",
+        "reasoning": "Opieka nad dziećmi i osobami starszymi podtrzymuje społeczeństwo w takim samym stopniu jak praca płatna."
+      },
+      "B": {
+        "label": "Wiązać emerytury ściśle ze składkami formalnymi",
+        "reasoning": "System emerytalny pozostaje wypłacalny, gdy świadczenia wynikają wprost z opłaconych składek."
+      },
+      "C": {
+        "label": "Powszechna emerytura podstawowa plus dopłaty",
+        "reasoning": "Gwarantować równą emeryturę bazową dla wszystkich oraz dodatki z tytułu pracy."
+      }
+    }
+  },
+  "YGG_SOV_045": {
+    "prompt": "Czy samodzielne przechowywanie aktywów kryptograficznych powinno być chronione przed kontrolą przepływu kapitału?",
+    "epistemic_context": "Przygląda się z bliska trudnemu, praktycznemu dylematowi w obszarze Suwerenności.",
+    "choices": {
+      "A": {
+        "label": "Chronić samodzielne przechowywanie środków",
+        "reasoning": "Samodzielna kontrola nad kluczami chroni jednostki przed arbitralnym zamrożeniem majątku."
+      },
+      "B": {
+        "label": "Poddać cyfrową pieczę przepisom kapitałowym",
+        "reasoning": "Nieregulowane przechowywanie ułatwia unikanie podatków i osłabia politykę pieniężną."
+      },
+      "C": {
+        "label": "Dopuszczać je z przejrzystymi progami",
+        "reasoning": "Chronić portfele osobiste; stosować standardowe przepisy do dużych przepływów."
+      }
+    }
+  },
+  "YGG_ECO_046": {
+    "prompt": "Czy spółdzielnie pracownicze powinny otrzymywać preferencyjny kredyt względem spółek inwestorskich?",
+    "epistemic_context": "Porównuje równe zasady udzielania kredytów bankowych z ułatwianiem dostępu do finansowania firmom należącym do pracowników.",
+    "choices": {
+      "A": {
+        "label": "Utrzymać neutralność kredytową wobec form firm",
+        "reasoning": "Kapitał powinien płynąć do tych przedsiębiorstw, które najlepiej służą klientom."
+      },
+      "B": {
+        "label": "Przyznać spółdzielniom preferencyjny kredyt",
+        "reasoning": "Firmy demokratyczne zakorzeniają miejsca pracy i bardziej równomiernie dzielą bogactwo."
+      },
+      "C": {
+        "label": "Wspierać tylko fundusze wykupu pracowniczego",
+        "reasoning": "Finansować wykupy firm odchodzących właścicieli bez zakłócania zwykłego rynku kredytowego."
+      }
+    }
+  },
+  "YGG_CUL_047": {
+    "prompt": "Czy uroczystości obywatelskie powinny pozostawać wyłącznie świeckie i dobrowolne?",
+    "epistemic_context": "Przygląda się z bliska trudnemu, praktycznemu dylematowi w obszarze Kultury.",
+    "choices": {
+      "A": {
+        "label": "Zachować ściśle świecki charakter uroczystości",
+        "reasoning": "Każdy czuje się częścią wspólnoty, gdy publiczne rytuały są neutralne i dobrowolne."
+      },
+      "B": {
+        "label": "Utrzymać historyczne tradycje religijno-obywatelskie",
+        "reasoning": "Wspólne uroczystości budują przynależność i ciągłość międzypokoleniową."
+      },
+      "C": {
+        "label": "Włączać różne tradycje rotacyjnie",
+        "reasoning": "Odzwierciedlać pluralistyczny skład społeczności poprzez zapraszanie różnych dobrowolnych tradycji."
+      }
+    }
+  },
+  "YGG_PRO_048": {
+    "prompt": "Czy dane z badań klinicznych powinny być obowiązkowo dostępne publicznie od pierwszego dnia?",
+    "epistemic_context": "Przygląda się z bliska trudnemu, praktycznemu dylematowi w obszarze Postępu.",
+    "choices": {
+      "A": {
+        "label": "Wymagać otwartych danych z badań klinicznych",
+        "reasoning": "Jawność od pierwszego dnia ujawnia wyniki negatywne i przyspiesza opracowywanie terapii."
+      },
+      "B": {
+        "label": "Chronić zastrzeżone dane podczas badań",
+        "reasoning": "Poufność pomaga firmom biotechnologicznym odzyskać kosztowne nakłady badawczo-rozwojowe."
+      },
+      "C": {
+        "label": "Wymagać jawności dla badań ze środków publicznych",
+        "reasoning": "Nakładać obowiązek pełnej otwartości zawsze, gdy zaangażowane są granty publiczne lub uczelnie."
+      }
+    }
+  },
+  "YGG_ECO_049": {
+    "prompt": "Czy przemysłową hodowlę zwierząt należy stopniowo wygaszać poprzez ceny uwzględniające koszty ekologiczne?",
+    "epistemic_context": "Przygląda się bliżej trudnemu przypadkowi z praktyki w obszarze ekologii.",
+    "choices": {
+      "A": {
+        "label": "Wliczać koszty środowiskowe w cenę",
+        "reasoning": "Rzeczywiste ceny rzetelnie odzwierciedlają emisję metanu, zużycie wody oraz zajętość gruntów."
+      },
+      "B": {
+        "label": "Chronić przystępne ceny mięsa i produkcję rolną",
+        "reasoning": "Pozwala to utrzymać przystępność żywności i chronić źródła utrzymania gospodarstw na wsi."
+      },
+      "C": {
+        "label": "Dotować alternatywy roślinne i hodowane komórkowo",
+        "reasoning": "Obniża koszty zrównoważonych białek dzięki badaniom i rozwojowi, zamiast opodatkowywać codzienne zakupy."
+      }
+    }
+  },
+  "YGG_JUS_050": {
+    "prompt": "Czy widoczne egzekwowanie porządku wobec drobnych wykroczeń powinno pozostać priorytetem obywatelskim?",
+    "epistemic_context": "Przygląda się bliżej trudnemu przypadkowi z praktyki w obszarze sprawiedliwości.",
+    "choices": {
+      "A": {
+        "label": "Nadać priorytet widocznemu egzekwowaniu porządku",
+        "reasoning": "Wczesna reakcja na drobne naruszenia chroni wspólną przestrzeń publiczną i zapobiega głębszej degradacji."
+      },
+      "B": {
+        "label": "Zastąpić mandaty pracą socjalną w terenie",
+        "reasoning": "Wsparcie mieszkaniowe i praca środowiskowa lepiej usuwają przyczyny problemów niż kary finansowe."
+      },
+      "C": {
+        "label": "Powierzyć porządek nieuzbrojonym strażnikom sąsiedzkim",
+        "reasoning": "Pozwala utrzymywać bezpieczeństwo na ulicach poprzez niekarzących mediatorów obywatelskich."
+      }
+    }
+  },
+  "EX_T2_051": {
+    "prompt": "Czy pracodawcy i pracownicy powinni tworzyć jednolite syndykaty wertykalne, aby zastąpić konflikt klasowy?",
+    "epistemic_context": "Bada, czy pracownicy i pracodawcy powinni negocjować wewnątrz jednego wspólnego związku narodowego, czy osobno.",
+    "choices": {
+      "A": {
+        "label": "Tak, uznane przez państwo syndykaty wertykalne",
+        "reasoning": "Praca i kapitał powinny służyć jednej, spójnej gospodarce narodowej."
+      },
+      "B": {
+        "label": "Niezależne związki wyłącznie pracownicze",
+        "reasoning": "Wspólne zarządy zacierają rozbieżne interesy materialne i osłabiają pozycję pracowników."
+      },
+      "C": {
+        "label": "Parytetowe współdecydowanie (50/50)",
+        "reasoning": "Równa reprezentacja w radach równoważy stabilność społeczną z wydajnością gospodarczą."
+      },
+      "D": {
+        "label": "Indywidualne, dobrowolne umowy o pracę",
+        "reasoning": "Przymusowe rozwiązania zbiorowe mogą ograniczać mobilność, elastyczność płac i dynamikę rynku."
+      }
+    }
+  },
+  "EX_T2_052": {
+    "prompt": "Czy parlamenty powinny reprezentować partie terytorialne, czy zorganizowane zawody produkcyjne i cechy?",
+    "epistemic_context": "Pyta, czy parlamenty powinny reprezentować regiony geograficzne i partie, czy branże oraz zawody.",
+    "choices": {
+      "A": {
+        "label": "Organiczne izby zawodów i syndykatów",
+        "reasoning": "Obywatele podejmują najkompetentniejsze decyzje poprzez realną pracę, którą wykonują."
+      },
+      "B": {
+        "label": "Sfederowane rady zakładów pracy i gmin",
+        "reasoning": "Bezpośredni delegaci pracowniczy unikają machin partyjnych bez przejęcia władzy przez państwo."
+      },
+      "C": {
+        "label": "Konkurencyjny parlament wielopartyjny",
+        "reasoning": "Idee polityczne przecinają podziały zawodowe i wymagają otwartych wyborów powszechnych."
+      },
+      "D": {
+        "label": "Bezpartyjny senat technokratyczny oraz głosowanie lokalne",
+        "reasoning": "Oddziela długofalową wiedzę ekspercką od krótkowzrocznego zgiełku partyjnego."
+      }
+    }
+  },
+  "EX_T2_053": {
+    "prompt": "Czy naród jest przede wszystkim obywatelskim paktem praw, czy historyczną wspólnotą duchowo-organiczną?",
+    "epistemic_context": "Kluczowy podział między republikanizmem obywatelskim, organicystycznym tradycjonalizmem/falangizmem a stanowiskiem antyorganicznym.",
+    "choices": {
+      "A": {
+        "label": "Historyczną wspólnotą duchowo-organiczną",
+        "reasoning": "Wspólne przeznaczenie i obowiązek poprzedzają abstrakcyjne umowy między jednostkami."
+      },
+      "B": {
+        "label": "Narodem obywatelskim opartym na prawie konstytucyjnym",
+        "reasoning": "Każdy, kto przyjmuje wspólne prawa i język, należy do wspólnoty na równych zasadach."
+      },
+      "C": {
+        "label": "Federacją lokalnych wspólnot kulturowych",
+        "reasoning": "Sprowadza tożsamość do skali realnych sąsiedztw i regionów."
+      },
+      "D": {
+        "label": "Płynną siecią pozbawioną organicznej istoty",
+        "reasoning": "Narody są konstruktami wyobrażonymi; pierwszeństwo mają dobrowolne zrzeszenia."
+      }
+    }
+  },
+  "EX_T2_054": {
+    "prompt": "Czy społeczeństwo powinno ograniczać wielkość korporacji i aktywnie dzielić duże firmy na rodzinne oraz rzemieślnicze przedsiębiorstwa?",
+    "epistemic_context": "Sprawdza, czy rozproszenie własności wśród małych firm rodzinnych jest lepsze od istnienia dużych korporacji lub firm państwowych.",
+    "choices": {
+      "A": {
+        "label": "Tak — szeroka drobna własność ważniejsza niż skala",
+        "reasoning": "Niezależne firmy rodzinne są odporniejsze zarówno na presję korporacji, jak i państwa."
+      },
+      "B": {
+        "label": "Stosować prawo antymonopolowe tylko wobec faktycznych monopoli",
+        "reasoning": "Zachowuje skalę sprzyjającą innowacjom, jednocześnie ograniczając nadużycia dominacji rynkowej."
+      },
+      "C": {
+        "label": "Zachować duże zakłady, ale przekazać je spółdzielniom pracowniczym",
+        "reasoning": "Efektywność przemysłowa powinna pozostać, przy demokratycznej własności załogi."
+      },
+      "D": {
+        "label": "Pozwolić globalnym rynkom wyznaczać optymalną wielkość firm",
+        "reasoning": "Sztuczne limity podnoszą ceny dla konsumentów i spowalniają badania oraz rozwój."
+      }
+    }
+  },
+  "EX_T2_055": {
+    "prompt": "Czy lokalne cechy rzemieślnicze powinny ustalać normy jakości, zasady praktyk zawodowych i sprawiedliwe ceny?",
+    "epistemic_context": "Odróżnia socjalizm cechowy i cechy dystrybucjonistyczne od deregulacji otwartego rynku.",
+    "choices": {
+      "A": {
+        "label": "Tak, odrodzone demokratyczne cechy rzemieślnicze",
+        "reasoning": "Wzajemnie uzgodnione standardy chronią kunszt i zapobiegają wyścigowi na dno."
+      },
+      "B": {
+        "label": "Cechy wyłącznie dla sektora publicznego i strategicznych rzemiosł",
+        "reasoning": "Łączy zaufanie zawodowe z elastycznością prywatnych usług."
+      },
+      "C": {
+        "label": "Zastąpić licencjonowanie otwartymi ocenami konsumentów",
+        "reasoning": "Zamknięte cechy mogą utrudniać dostęp nowym rzemieślnikom."
+      },
+      "D": {
+        "label": "Bezpośrednie licencjonowanie przez ministerstwa i płace minimalne",
+        "reasoning": "Jednolite standardy krajowe traktują każdy region na równych zasadach."
+      }
+    }
+  },
+  "EX_T2_056": {
+    "prompt": "Czy prawo spadkowe powinno rozbijać wielkie majątki na mniejsze gospodarstwa i własności rodzinne?",
+    "epistemic_context": "Bada dystrybucjonistyczną i socjalliberalną politykę spadkową w zestawieniu z bezwarunkowym dziedziczeniem.",
+    "choices": {
+      "A": {
+        "label": "Dzielić skoncentrowane majątki między wielu właścicieli",
+        "reasoning": "Szerokie posiadanie własności chroni równość obywatelską między pokoleniami."
+      },
+      "B": {
+        "label": "Wysoki progresywny podatek spadkowy finansujący grant startowy dla młodych",
+        "reasoning": "Zapewnia każdej młodej osobie kapitał początkowy na edukację lub założenie warsztatu."
+      },
+      "C": {
+        "label": "Zwolnić domy i gospodarstwa rodzinne, opodatkować majątek finansowy",
+        "reasoning": "Chroni zakorzenione rodziny, jednocześnie ograniczając dynastyczną rentę."
+      },
+      "D": {
+        "label": "Brak podatku spadkowego — ochrona ciągłości rodziny",
+        "reasoning": "Majątek raz opodatkowany należy wyłącznie do spadkobierców."
+      }
+    }
+  },
+  "EX_T2_057": {
+    "prompt": "Czy własność ziemi i warsztatów powinna opierać się na faktycznym zamieszkaniu i użytkowaniu, a nie na absencyjnym tytule prawnym?",
+    "epistemic_context": "Pyta, czy posiadanie ziemi lub warsztatu powinno wymagać rzeczywistego korzystania z nich, a nie samego aktu własności.",
+    "choices": {
+      "A": {
+        "label": "Tak — wyłącznie zamieszkanie i aktywne użytkowanie",
+        "reasoning": "Likwidacja absencyjnego landlordyzmu uwalnia wymianę od pasywnej renty."
+      },
+      "B": {
+        "label": "Zachować tytuł prywatny, lecz wysoko opodatkować wartość gruntu",
+        "reasoning": "Georgizm przechwytuje niezasłużoną rentę gruntową bez naruszania stabilności posiadania."
+      },
+      "C": {
+        "label": "Pełna wspólna własność ziemi bez prywatnych działek",
+        "reasoning": "Zarządzanie jest przejrzystsze, gdy ziemia należy do całej wspólnoty."
+      },
+      "D": {
+        "label": "Absolutny tytuł prywatny obejmujący najem i dzierżawę",
+        "reasoning": "Rynek najmu zapewnia elastyczność i pobudza nowe inwestycje budowlane."
+      }
+    }
+  },
+  "EX_T2_058": {
+    "prompt": "Czy odsetki od bezczynnego pieniądza należy zastąpić walutą z opłatą postojową lub kredytem wzajemnym po cenie kosztów?",
+    "epistemic_context": "Oddziela Freiwirtschaft Silvia Gesella i bankowość wzajemną od ortodoksyjnego pieniądza fiducjarnego lub twardego.",
+    "choices": {
+      "A": {
+        "label": "Krążący pieniądz z opłatą postojową (Gesell)",
+        "reasoning": "Bezczynna gotówka powoli traci wartość, co kończy tezauryzację i lichwę."
+      },
+      "B": {
+        "label": "Wolne banki kredytu wzajemnego pobierające tylko koszty",
+        "reasoning": "Proudhonowski kredyt wzajemny znosi monopolistyczną rentę sektora bankowego."
+      },
+      "C": {
+        "label": "Publiczny bank centralny kierujący kredytem społecznym",
+        "reasoning": "Demokratyczny kredyt powinien finansować mieszkalnictwo, opiekę i zielone sieci energetyczne."
+      },
+      "D": {
+        "label": "Twardy pieniądz i rynkowa stopa procentowa",
+        "reasoning": "Procent koordynuje oszczędności z rzeczywistym kapitałem długoterminowym."
+      }
+    }
+  },
+  "EX_T2_059": {
+    "prompt": "Czy ceny powinny dążyć do kosztu pracy (koszt jako granica ceny), czy wynikać z subiektywnego popytu rynkowego?",
+    "epistemic_context": "Odróżnia klasyczny mutualizm od austriackiego i neoklasycznego marginalizmu.",
+    "choices": {
+      "A": {
+        "label": "Ku kosztowi pracy dzięki wolnej wymianie wzajemnej",
+        "reasoning": "Usunięcie prawnych monopoli eliminuje niezasłużone marże zysku."
+      },
+      "B": {
+        "label": "Bezpośrednia alokacja według potrzeb, bez cen",
+        "reasoning": "Dobra podstawowe nigdy nie powinny zależeć od siły nabywczej."
+      },
+      "C": {
+        "label": "Subiektywne ceny krańcowe w otwartej konkurencji",
+        "reasoning": "Tylko skłonność konsumentów do zapłaty ujawnia, co naprawdę warto wytwarzać."
+      }
+    }
+  },
+  "EX_T2_060": {
+    "prompt": "Czy masowy aktywizm ideologiczny sam w sobie jest alienujący — i lepiej zastąpić go nieformalnym powinowactwem oraz przeżywaną autonomią?",
+    "epistemic_context": "Oddaje sytuacjonistyczną i postlewicową krytykę spektaklu, partii oraz moralizatorstwa.",
+    "choices": {
+      "A": {
+        "label": "Tak — porzucić sztywną ideologię i żyć wolno już teraz",
+        "reasoning": "Organizacje zamieniają żywe pragnienia w puste hasła."
+      },
+      "B": {
+        "label": "Łączyć codzienną autonomię z poziomymi związkami",
+        "reasoning": "Przeciwwładza wciąż potrzebuje trwałej, wspólnej koordynacji."
+      },
+      "C": {
+        "label": "Zorganizowane partie masowe są niezbędne",
+        "reasoning": "Nieformalne kręgi nie zdołają obronić słabszych na wielką skalę."
+      }
+    }
+  },
+  "EX_T2_061": {
+    "prompt": "Czy jednostki powinny odrzucić święte obowiązki moralne (państwo, naród, powinność) na rzecz dobrowolnego interesu własnego?",
+    "epistemic_context": "Waży osobistą wolność od abstrakcyjnych obowiązków wobec lojalności względem wspólnych ideałów obywatelskich lub moralnych.",
+    "choices": {
+      "A": {
+        "label": "Tak — działać poprzez dobrowolne związki egoistów",
+        "reasoning": "Współpraca działa najlepiej, gdy jest jawnie wybrana, a nie wymuszona poczuciem winy."
+      },
+      "B": {
+        "label": "Szanować dobrowolną wzajemną troskę bez przymusowego państwa",
+        "reasoning": "Empatia jest realną częścią ludzkiego życia, a nie wyłącznie zewnętrznym fantomem."
+      },
+      "C": {
+        "label": "Obowiązek obywatelski umacnia wolne prawa i zaufanie",
+        "reasoning": "Wspólnoty rozpadają się, gdy nikt nie akceptuje wiążących zobowiązań."
+      }
+    }
+  },
+  "EX_T2_062": {
+    "prompt": "Czy powinniśmy dążyć do całkowitego zniesienia pracy najemnej, czy do nadania większej godności wykwalifikowanej pracy wytwórczej?",
+    "epistemic_context": "Pyta, czy społeczeństwo powinno ograniczać pracę płatną dzięki maszynom, czy chronić godność wykwalifikowanych zawodów.",
+    "choices": {
+      "A": {
+        "label": "Radykalnie ograniczyć pracę poprzez automatyzację i dobra wspólne",
+        "reasoning": "Ludzka kreatywność rozkwita poza przymusowym zatrudnieniem."
+      },
+      "B": {
+        "label": "Odrzucić konsumpcyjne tempo, ożywić wspólnotowe rzemiosło",
+        "reasoning": "Użyteczne lokalne rzemiosło daje sens bez przemysłowego wypalenia."
+      },
+      "C": {
+        "label": "Uhonorować pracę wytwórczą jako podstawową cnotę obywatelską",
+        "reasoning": "Budowniczowie i wytwórcy utrzymują naród i zasługują na pierwszeństwo."
+      }
+    }
+  },
+  "EX_T2_063": {
+    "prompt": "Czy kapitalizm jest z natury nie do pogodzenia z powstrzymaniem załamania ekologicznego?",
+    "epistemic_context": "Bada, czy gospodarka rynkowa może rozwiązać kryzys klimatyczny, czy też wymaga głębszych ograniczeń zysku i wzrostu.",
+    "choices": {
+      "A": {
+        "label": "Tak — zastąpić wzrost zysków ekologicznymi dobrami wspólnymi",
+        "reasoning": "Składana akumulacja kapitału nie potrafi przestać pochłaniać skończonej biosfery."
+      },
+      "B": {
+        "label": "Nie — czyste technologie i energetyka jądrowa oddzielają wzrost od emisji",
+        "reasoning": "Dobrobyt może rosnąć, podczas gdy ślad materiałowy gwałtownie maleje."
+      },
+      "C": {
+        "label": "Zreformować rynki poprzez limity emisji i zasady gospodarki obiegu zamkniętego",
+        "reasoning": "Zdecydowane wycenianie szkód kieruje prywatną pomysłowość ku zrównoważeniu."
+      }
+    }
+  },
+  "EX_T2_064": {
+    "prompt": "Czy ochrona środowiska powinna opierać się na scentralizowanych nakazach klimatycznych, czy na bioregionalnych radach obywatelskich?",
+    "epistemic_context": "Porównuje krajowe prawo ochrony środowiska z decyzjami podejmowanymi przez lokalne zgromadzenia dorzeczy i wspólnot.",
+    "choices": {
+      "A": {
+        "label": "Bioregionalne zgromadzenia zarządzające dorzeczami",
+        "reasoning": "Mieszkańcy szybciej dostrzegają lokalne granice ekologiczne niż odległe ministerstwa."
+      },
+      "B": {
+        "label": "Wiążące globalne i krajowe agencje klimatyczne",
+        "reasoning": "Atmosfera i oceany wymagają jednolitych, egzekwowalnych traktatów."
+      },
+      "C": {
+        "label": "Prawa własności i odpowiedzialność deliktowa dla trucicieli",
+        "reasoning": "Silna legitymacja procesowa pozwala poszkodowanym bezpośrednio pozywać emitentów."
+      }
+    }
+  },
+  "EX_T2_065": {
+    "prompt": "Czy narody europejskie powinny przekazać kluczową suwerenność federalnej Republice Europejskiej?",
+    "epistemic_context": "Pyta, jak dużą część uprawnień ustawodawczych państwa europejskie powinny dzielić w ramach jednej federacji.",
+    "choices": {
+      "A": {
+        "label": "Tak — pełna konstytucja federalna i parlament",
+        "reasoning": "Demokracja w skali kontynentu kładzie kres destrukcyjnym rywalizacjom narodowym."
+      },
+      "B": {
+        "label": "Luźna konfederacja z zachowaniem narodowego weta",
+        "reasoning": "Pozwala współpracować gospodarczo, utrzymując odpowiedzialność prawa przed każdym narodem."
+      },
+      "C": {
+        "label": "Rozwiązać bloki ponadnarodowe na rzecz lokalnych wspólnot",
+        "reasoning": "Prawdziwa wolność rozkwita w ludzkiej skali, nie w kontynentalnych stolicach."
+      }
+    }
+  },
+  "EX_T2_066": {
+    "prompt": "Czy żywy spór obywatelski i dynamika przedsiębiorczości są zdrowsze niż opiekuńczy paternalizm?",
+    "epistemic_context": "Oddaje radykalny liberalizm Piera Gobettiego („rewolucję liberalną”) w kontrze do paternalistycznego państwa opiekuńczego.",
+    "choices": {
+      "A": {
+        "label": "Tak — otwarty konflikt kształtuje samodzielnych obywateli",
+        "reasoning": "Zarówno państwowy patronat, jak i pasywne monopole tłumią odwagę obywatelską."
+      },
+      "B": {
+        "label": "Łączyć aktywną przedsiębiorczość z silną siatką bezpieczeństwa socjalnego",
+        "reasoning": "Podstawowe zabezpieczenie pozwala podejmować śmielsze ryzyko bez groźby ruiny."
+      },
+      "C": {
+        "label": "Stabilna harmonia i ochrona mają większe znaczenie",
+        "reasoning": "Nieustanny antagonizm rozbija solidarność i zaufanie społeczne."
+      }
+    }
+  },
+  "EX_T2_067": {
+    "prompt": "Czy konstytucyjne reguły zrównoważonego budżetu powinny krępować rządy nawet podczas spowolnienia gospodarczego?",
+    "epistemic_context": "Oddziela einaudiański liberalny konserwatyzm i ordoliberalizm od keynesowskiego zarządzania popytem.",
+    "choices": {
+      "A": {
+        "label": "Tak — twarde limity długu chronią przyszłych obywateli",
+        "reasoning": "Łatwe wydatkowanie z deficytu sprzyja inflacji i politycznemu klientelizmowi."
+      },
+      "B": {
+        "label": "Elastyczność oparta na regułach wyłącznie dla inwestycji publicznych",
+        "reasoning": "Warto pożyczać na trwałą infrastrukturę, a bieżące wydatki równoważyć."
+      },
+      "C": {
+        "label": "Aktywne deficyty antycykliczne przy spadku zatrudnienia",
+        "reasoning": "Oszczędności podczas dekoniunktury niepotrzebnie pogłębiają bezrobocie."
+      }
+    }
+  },
+  "EX_T2_068": {
+    "prompt": "Czy wolność oznacza jedynie brak ingerencji, czy gwarantowane środki materialne pozwalające na rozkwit?",
+    "epistemic_context": "Zestawia wolność od ingerencji państwa z posiadaniem realnego dochodu i zdrowia niezbędnych do działania.",
+    "choices": {
+      "A": {
+        "label": "Pozytywne możliwości: zdrowie, edukacja, mieszkanie",
+        "reasoning": "Formalne prawa brzmią pusto bez środków pozwalających z nich korzystać."
+      },
+      "B": {
+        "label": "Model mieszany: wolność prawna oraz minimalna siatka bezpieczeństwa",
+        "reasoning": "Zapobiega skrajnej nędzy, nie uprawniając państwa do daleko idącej kontroli."
+      },
+      "C": {
+        "label": "Ściśle negatywna wolność od przymusu",
+        "reasoning": "Roszczenia pozytywne nieuchronnie zmuszają innych do ich dostarczania."
+      }
+    }
+  },
+  "EX_T2_069": {
+    "prompt": "Czy związki zawodowe powinny pozostać ściśle niezależne od partii politycznych i państwa?",
+    "epistemic_context": "Odróżnia rewolucyjny i anarchosyndykalizm od związków partyjnych oraz narodowego syndykalizmu.",
+    "choices": {
+      "A": {
+        "label": "Tak — wyłącznie autonomiczne syndykaty zakładowe",
+        "reasoning": "Partie rozwadniają bezpośrednią siłę przetargową pracy w wyborcze kompromisy."
+      },
+      "B": {
+        "label": "Włączyć syndykaty w ramy prawa państwowego",
+        "reasoning": "Publiczne uznanie zapobiega chaotycznym strajkom i zapewnia moc wiążącą umów."
+      },
+      "C": {
+        "label": "Otwarcie współpracować z reformistycznymi partiami parlamentarnymi",
+        "reasoning": "Zdobycze pracownicze są trwalsze, gdy zostają zapisane w ustawach."
+      }
+    }
+  },
+  "EX_T2_070": {
+    "prompt": "Czy ceny dla konsumentów należy chronić przed globalnymi wstrząsami poprzez strategiczne cła krajowe?",
+    "epistemic_context": "Nacjonalizm gospodarczy i protekcjonizm wobec otwartej przewagi komparatywnej.",
+    "choices": {
+      "A": {
+        "label": "Wysokie cła ochronne i powrót produkcji do kraju",
+        "reasoning": "Odporność narodowa przeważa nad nieco tańszym importem."
+      },
+      "B": {
+        "label": "Wyłącznie graniczne opłaty wyrównawcze (ekologiczne i pracownicze)",
+        "reasoning": "Pozwala zachować otwarty handel bez premiowania zanieczyszczeń i wyzysku."
+      },
+      "C": {
+        "label": "Zerowe cła i jednostronny wolny handel",
+        "reasoning": "Otwarta wymiana zwiększa siłę nabywczą wszystkich obywateli."
+      }
+    }
+  },
+  "EX_T2_071": {
+    "prompt": "Czy obywatele powinni mieć płynne głosowanie przez pełnomocnika — przekazując głos w każdym temacie zaufanej osobie i odwołując go w dowolnej chwili?",
+    "epistemic_context": "Sprawdza cyfrową demokrację bezpośrednią/płynną w zestawieniu ze stałymi kadencjami i losowaniem.",
+    "choices": {
+      "A": {
+        "label": "Tak — płynna, odwoływalna delegacja",
+        "reasoning": "Łączy koncentrację na codziennych sprawach z natychmiastową rozliczalnością demokratyczną."
+      },
+      "B": {
+        "label": "Osobiste zgromadzenia sąsiedzkie zamiast głosowania cyfrowego",
+        "reasoning": "Rozmowa twarzą w twarz buduje empatię, której brakuje zdalnemu głosowaniu."
+      },
+      "C": {
+        "label": "Stałe kadencje parlamentarne dla stabilności",
+        "reasoning": "Nieustanne sondaże i głosowania utrudniają trudne rządzenie długoterminowe."
+      }
+    }
+  },
+  "EX_T2_072": {
+    "prompt": "Czy rząd kryzysowy powinien móc tymczasowo ominąć sądy, aby zabezpieczyć przetrwanie wspólnoty?",
+    "epistemic_context": "Bada schmittowski decyzjonizm wobec monteskiuszowskiego podziału władz.",
+    "choices": {
+      "A": {
+        "label": "Tak — suwerenny stan wyjątkowy chroni porządek",
+        "reasoning": "Normy zakładają sytuację normalną, którą może zagwarantować wyłącznie ład."
+      },
+      "B": {
+        "label": "Tylko przy automatycznym wygasaniu i większości kwalifikowanej",
+        "reasoning": "Zamyka nadzwyczajną elastyczność w ciasnych ramach prawnych."
+      },
+      "C": {
+        "label": "Nigdy — sądy i rady lokalne pozostają suwerenne",
+        "reasoning": "Niekontrolowane uprawnienia kryzysowe rzadko są płynnie oddawane."
+      }
+    }
+  },
+  "EX_T2_073": {
+    "prompt": "Czy życie publiczne powinno zachować ścisłą neutralność świecką, czy honorować historyczne dziedzictwo religijne?",
+    "epistemic_context": "Oddziela laickość, otwarty pluralizm i tradycjonalistyczną ciągłość kulturową.",
+    "choices": {
+      "A": {
+        "label": "Ścisłe oddzielenie świeckie w przestrzeni państwowej",
+        "reasoning": "Neutralne instytucje chronią jednakowo wierzących i niewierzących."
+      },
+      "B": {
+        "label": "Otwarty pluralizm równo witający wszystkie wyznania",
+        "reasoning": "Wolność sumienia rozkwita w sposób widoczny, a nie ukryty."
+      },
+      "C": {
+        "label": "Honorować historyczną wiarę jako wspólny korzeń kulturowy",
+        "reasoning": "Odziedziczone symbole zakorzeniają pamięć moralną i spójność społeczną."
+      }
+    }
+  },
+  "EX_T2_074": {
+    "prompt": "Czy wyrażający zgodę dorośli powinni być wolni od kontroli moralnej w kwestii stylu życia, wypowiedzi i osobistego ryzyka?",
+    "epistemic_context": "Podstawowy test libertarianizmu obyczajowego w poprzek profili lewicowych i prawicowych.",
+    "choices": {
+      "A": {
+        "label": "Tak — regulować jedynie bezpośrednią krzywdę wobec innych",
+        "reasoning": "Samowłasność stanowi fundament godności osobistej."
+      },
+      "B": {
+        "label": "Łagodnie zachęcać poprzez edukację i politykę zdrowotną",
+        "reasoning": "Informuje wybory bez zamieniania nawyków w przestępstwa."
+      },
+      "C": {
+        "label": "Prawo powinno podtrzymywać wspólne cnoty rodzinne i obywatelskie",
+        "reasoning": "Prywatne występki nieuchronnie osłabiają solidarność wspólnoty."
+      }
+    }
+  },
+  "EX_T2_075": {
+    "prompt": "Czy oprogramowanie otwarte, leki i nauka powinny omijać prywatne monopole patentowe?",
+    "epistemic_context": "Waży utrzymywanie patentów nagradzających wynalazców wobec otwarcia nauki i medycyny do swobodnego powielania.",
+    "choices": {
+      "A": {
+        "label": "Znieść większość patentów jako sztuczne monopole",
+        "reasoning": "Idee nie są dobrem rzadkim; ich kopiowanie nie powinno być grodzone."
+      },
+      "B": {
+        "label": "Nagrody publiczne zamiast praw wyłącznych",
+        "reasoning": "Pozwala raz sfinansować innowację i swobodnie udostępnić jej wynik."
+      },
+      "C": {
+        "label": "Silne patenty wynagradzają ryzykowne inwestycje prywatne",
+        "reasoning": "Bez gwarancji zwrotu kosztowne przełomy naukowe gwałtownie by zwolniły."
+      }
+    }
+  },
+  "EX_T2_076": {
+    "prompt": "Czy społeczeństwo powinno zezwolić na znaczne wydłużenie życia i ulepszanie genetyczne, jeśli okażą się bezpieczne?",
+    "epistemic_context": "Pyta, czy związki zawodowe powinny pozostać całkowicie niezależne od partii politycznych i rządu.",
+    "choices": {
+      "A": {
+        "label": "Tak — otwarcie wydłużać życie w zdrowiu",
+        "reasoning": "Pokonywanie starzenia i chorób stanowi kontynuację misji medycyny."
+      },
+      "B": {
+        "label": "Zezwolić wyłącznie na leczenie chorób, zakazać ulepszania",
+        "reasoning": "Pozwala łagodzić cierpienie bez tworzenia biologicznych kast."
+      },
+      "C": {
+        "label": "Wstrzymać edycję linii zarodkowej w poszanowaniu ludzkich granic",
+        "reasoning": "Traktowanie biologii jako surowego materiału inżynieryjnego podważa ludzką godność."
+      }
+    }
+  },
+  "EX_T2_077": {
+    "prompt": "Czy rzeki, lasy i ekosystemy powinny posiadać osobowość prawną i reprezentację przed sądem?",
+    "epistemic_context": "Pyta, czy rzeki i lasy powinny mieć własne prawa bronione bezpośrednio w sądzie.",
+    "choices": {
+      "A": {
+        "label": "Tak — prawnie wiążące prawa natury",
+        "reasoning": "Żywe systemy zasługują na opiekunów prawnych równych korporacjom."
+      },
+      "B": {
+        "label": "Prawo publicznej pieczy bez osobowości prawnej",
+        "reasoning": "Stanowczo chroni bioróżnorodność, zachowując odpowiedzialność po stronie ludzi."
+      },
+      "C": {
+        "label": "Nie — prawo istnieje wyłącznie dla praw człowieka",
+        "reasoning": "Pozwy ekologiczne blokują budownictwo mieszkaniowe i infrastrukturę."
+      }
+    }
+  },
+  "EX_T2_078": {
+    "prompt": "Czy energetyka jądrowa jest niezbędna dla niskoemisyjnej przyszłości, czy stanowi niebezpieczne, scentralizowane obciążenie?",
+    "epistemic_context": "Wyraźny podział w ekologii między ekomodernizmem a lokalistycznymi, konwiwialnymi zielonymi.",
+    "choices": {
+      "A": {
+        "label": "Niezbędna, czysta i gęsta energetycznie podstawa systemu",
+        "reasoning": "Rozszczepienie jądrowe oszczędza przestrzeń i zapewnia stabilną energię dla przemysłu."
+      },
+      "B": {
+        "label": "Wyłącznie odnawialne źródła i lokalne mikrosieci",
+        "reasoning": "Zdecentralizowana energia utrzymuje kontrolę z dala od monopoli państwowych."
+      },
+      "C": {
+        "label": "Zachować wszystkie przystępne paliwa w okresie przejściowym",
+        "reasoning": "Nagłe wyłączenia uderzają w pracujące rodziny i przemysł."
+      }
+    }
+  },
+  "EX_T2_079": {
+    "prompt": "Czy natura ludzka jest w większości skłonna do współpracy, gdy ustępuje niedobór, czy raczej żądna władzy bez stanowczych ograniczeń?",
+    "epistemic_context": "Bada, czy ludzie naturalnie współpracują po zaspokojeniu potrzeb, czy potrzebują twardych reguł, by unikać konfliktu.",
+    "choices": {
+      "A": {
+        "label": "W większości nastawiona na współpracę — strach rodzi konflikt",
+        "reasoning": "Solidarność rośnie, gdy ustępuje wymuszający rywalizację niedobór."
+      },
+      "B": {
+        "label": "Mieszana — warto zachęcać do cnoty dzięki mądrym zabezpieczeniom",
+        "reasoning": "Zrównoważone instytucje wydobywają z ludzi ich lepsze skłonności."
+      },
+      "C": {
+        "label": "Dążąca do władzy — silny porządek zapobiega ruinie",
+        "reasoning": "Bez twardych reguł przejmowanie państwa przez frakcje niszczy zaufanie społeczne."
+      }
+    }
+  },
+  "EX_T2_080": {
+    "prompt": "Czy przestępstwa gospodarcze w białych kołnierzykach powinny być karane surowiej niż kradzież uliczna?",
+    "epistemic_context": "Porównuje surowe karanie wielkich oszustw finansowych z traktowaniem ich podobnie do mniejszych przestępstw indywidualnych.",
+    "choices": {
+      "A": {
+        "label": "Tak — nadużycia systemowe krzywdzą tysiące osób",
+        "reasoning": "Naruszenie zaufania publicznego zasługuje na wyższe odszkodowania i zakazy."
+      },
+      "B": {
+        "label": "Skupić się na pełnym zadośćuczynieniu i zakazie zajmowania stanowisk",
+        "reasoning": "Bezpośrednio naprawia szkodę finansową bez polegania na długim więzieniu."
+      },
+      "C": {
+        "label": "Ścisła równość według wymiernej straty pieniężnej",
+        "reasoning": "Bezstronny sąd ocenia czyn, a nie pozycję społeczną oskarżonego."
+      }
+    }
+  },
+  "EX_T3_081": {
+    "prompt": "Jeśli narodowy syndykat ustala płace w branży, czy strajki powinny pozostać legalne poza jego sądem arbitrażowym?",
+    "epistemic_context": "Sprawdza, czy pracownicy powinni zachować prawo do strajku nawet wtedy, gdy płace negocjuje rada narodowa.",
+    "choices": {
+      "A": {
+        "label": "Nie — wiążące sądy pracy zastępują strajki",
+        "reasoning": "Przestoje w pracy podkopują wspólną produkcję narodową."
+      },
+      "B": {
+        "label": "Dopuścić strajki po okresie mediacji i ochłodzenia sporu",
+        "reasoning": "Równoważy płynność produkcji z ostateczną siłą nacisku pracowników."
+      },
+      "C": {
+        "label": "Strajk jest bezwarunkowym prawem podstawowym",
+        "reasoning": "Bez prawa do odmowy pracy reprezentacja staje się pusta."
+      }
+    }
+  },
+  "EX_T3_082": {
+    "prompt": "Czy sfederowane syndykaty pracownicze powinny docelowo całkowicie zastąpić terytorialne ministerstwa państwowe?",
+    "epistemic_context": "Pyta, czy sfederowane rady pracownicze mogłyby przejąć zadania zwykle pełnione przez ministerstwa rządowe.",
+    "choices": {
+      "A": {
+        "label": "Tak — bezpaństwowa federacja przemysłowa",
+        "reasoning": "Federacje wytwórców bardziej bezpośrednio koordynują łańcuchy dostaw."
+      },
+      "B": {
+        "label": "Zachować sądy publiczne i prawa obywatelskie poza związkami",
+        "reasoning": "Osoby niepracujące i mniejszości potrzebują równej reprezentacji obywatelskiej."
+      },
+      "C": {
+        "label": "Utrzymać związki wyłącznie jako doradcze wewnątrz rynków",
+        "reasoning": "Władza polityczna należy do obywateli jako wyborców, nie do sektorów."
+      }
+    }
+  },
+  "EX_T3_083": {
+    "prompt": "Czy partie polityczne należy rozwiązać, aby obywatele naradzali się poprzez ciała rodzinne, gminne i syndykalne?",
+    "epistemic_context": "Bezpośredni test falangistowski i organicystyczny przeciwstawiony pluralizmowi wielopartyjnemu.",
+    "choices": {
+      "A": {
+        "label": "Tak — zastąpić partie ciałami organicznymi",
+        "reasoning": "Partie dzielą naród na nieustannie zwalczające się frakcje."
+      },
+      "B": {
+        "label": "Połączyć zgromadzenia obywatelskie z wolnymi partiami lokalnymi",
+        "reasoning": "Szeroki udział społeczny osłabia monopol partyjny bez wprowadzania zakazów."
+      },
+      "C": {
+        "label": "Zakaz działania partii zawsze prowadzi do autorytaryzmu",
+        "reasoning": "Otwarta rywalizacja chroni pokojowe przekazywanie władzy."
+      }
+    }
+  },
+  "EX_T3_084": {
+    "prompt": "Czy delegaci do sfederowanych rad powinni podlegać mandatowi imperatywnemu z prawem natychmiastowego odwołania?",
+    "epistemic_context": "Porównuje reprezentantów związanych ścisłymi instrukcjami wyborców z delegatami mającymi swobodę własnego osądu.",
+    "choices": {
+      "A": {
+        "label": "Tak — ścisły mandat i natychmiastowe odwołanie",
+        "reasoning": "Reprezentanci muszą wykonywać wolę zgromadzenia, a nie rządzić ponad nim."
+      },
+      "B": {
+        "label": "Swoboda osądu między cyklicznymi wyborami",
+        "reasoning": "Negocjacje między regionami wymagają delegatów zdolnych do kompromisu."
+      },
+      "C": {
+        "label": "Odwołanie wyłącznie po zebraniu wysokiego progu podpisów",
+        "reasoning": "Ogranicza zdradę mandatu bez paraliżowania codziennych decyzji."
+      }
+    }
+  },
+  "EX_T3_085": {
+    "prompt": "Czy gospodarka powinna być podporządkowana solidarności narodowej i spójności duchowej, a nie zyskowi?",
+    "epistemic_context": "Pyta, czy jedność narodowa i wspólne wartości powinny przeważać nad zyskiem przy kształtowaniu polityki gospodarczej.",
+    "choices": {
+      "A": {
+        "label": "Tak — naród i obowiązek ponad finansami",
+        "reasoning": "Bogactwo materialne jest sługą cywilizacji, nigdy jej panem."
+      },
+      "B": {
+        "label": "Podporządkować finanse powszechnej ekologii i trosce",
+        "reasoning": "Granice biosfery i ludzka godność ważą więcej niż zysk akcjonariuszy."
+      },
+      "C": {
+        "label": "Utrzymać rynki wolne od moralnego nakazu",
+        "reasoning": "Neutralne sygnały cenowe działają lepiej niż wielkie zbiorowe misje."
+      }
+    }
+  },
+  "EX_T3_086": {
+    "prompt": "Jeśli tradycyjne normy kultury ścierają się z autokreacją jednostki, co powinno przeważyć?",
+    "epistemic_context": "Głęboki spór między antyorganicznym pluralizmem a dziedzictwem organicznym.",
+    "choices": {
+      "A": {
+        "label": "Zawsze samostanowienie jednostki",
+        "reasoning": "Żyjący ludzie nie są nic winni niewybranym scenariuszom."
+      },
+      "B": {
+        "label": "Szanować lokalną tradycję, zachowując otwarte prawo wyjścia",
+        "reasoning": "Wspólnoty utrzymują normy, a niezgadzający się pozostają wolni, by odejść."
+      },
+      "C": {
+        "label": "Chronić wspólne normy dla zaufania społecznego",
+        "reasoning": "Nieograniczone wymyślanie siebie na nowo rozbija poczucie przynależności i obowiązku."
+      }
+    }
+  },
+  "EX_T3_087": {
+    "prompt": "Czy planowanie przestrzenne powinno faworyzować gęste, przyjazne pieszym kwartały z lokalami i mieszkaniami w rękach mieszkańców zamiast rozlewających się przedmieść?",
+    "epistemic_context": "Łączy dystrybucjonistyczną i komunitariańską urbanistykę ze skalą ekologiczną.",
+    "choices": {
+      "A": {
+        "label": "Tak — gęste, rzemieślnicze sąsiedztwa w ludzkiej skali",
+        "reasoning": "Krótkie dojazdy i lokalna własność umacniają obywatelską więź."
+      },
+      "B": {
+        "label": "Znieść restrykcje planistyczne i pozwolić budować według popytu",
+        "reasoning": "Zderegulowana podaż najszybciej obniża koszty mieszkań."
+      },
+      "C": {
+        "label": "Publiczne wieżowce mieszkalne wokół szybkiego transportu",
+        "reasoning": "Planowanie o dużej skali zapewnia wszystkim przystępne mieszkania."
+      }
+    }
+  },
+  "EX_T3_088": {
+    "prompt": "Czy rodzinne gospodarstwa spółdzielcze powinny mieć pierwszeństwo przed przemysłowym agrobiznesem?",
+    "epistemic_context": "Sprawdza dystrybucjonistyczny agraryzm i suwerenność żywnościową wobec wysokowydajnego rolnictwa wielkoskalowego.",
+    "choices": {
+      "A": {
+        "label": "Tak — chronić wiejskie rodziny i żyzność gleby",
+        "reasoning": "Odporna lokalna żywność przetrwa dłużej niż kruche globalne łańcuchy dostaw."
+      },
+      "B": {
+        "label": "Nie — precyzyjne agrotechnologie taniej żywią miliardy ludzi",
+        "reasoning": "Wysokie plony chronią dzikie siedliska przed zajmowaniem ich pod uprawy."
+      },
+      "C": {
+        "label": "Zakończyć wszelkie dopłaty rolne i otworzyć rynki żywności",
+        "reasoning": "Kończy faworyzowanie zakorzenionych grup interesu kosztem konsumentów."
+      }
+    }
+  },
+  "EX_T3_089": {
+    "prompt": "Czy pracownicy powinni mieć prawne prawo do wykupienia zamykanej fabryki z wykorzystaniem wzajemnych pożyczek publicznych?",
+    "epistemic_context": "Wspiera spółdzielczy dystrybucjonizm i wykupy pracownicze w modelu Marcora.",
+    "choices": {
+      "A": {
+        "label": "Tak — prawo pierwokupu i kredyt spółdzielczy",
+        "reasoning": "Zachowuje wykwalifikowane lokalne bogactwo zamiast wyprzedawać majątek."
+      },
+      "B": {
+        "label": "Wyłącznie poprzez prywatne, dobrowolne umowy wykupu",
+        "reasoning": "Dotowanie upadających zakładów zamraża kapitał w schyłkowych branżach."
+      },
+      "C": {
+        "label": "Bezpośrednio znacjonalizować strategiczne fabryki",
+        "reasoning": "Państwo powinno zabezpieczać kluczowe moce przemysłowe."
+      }
+    }
+  },
+  "EX_T3_090": {
+    "prompt": "W ramach mutualistycznych zasad użytkowania, kto decyduje, kiedy pusty drugi dom zostaje otwarty dla nowych mieszkańców?",
+    "epistemic_context": "Poddaje próbie bezpaństwowy mutualizm wobec formalnych rejestrów prawnych.",
+    "choices": {
+      "A": {
+        "label": "Lokalne sąsiedzkie rady arbitrażowe",
+        "reasoning": "Sąsiedzi lepiej rozpoznają faktyczne opuszczenie niż odległe sądy."
+      },
+      "B": {
+        "label": "Publiczny podatek od pustostanów — bez bezpośredniego zajęcia",
+        "reasoning": "Presja ekonomiczna pokojowo wprowadza mieszkania z powrotem na rynek."
+      },
+      "C": {
+        "label": "Nikt — własność pustego lokalu pozostaje nienaruszalna",
+        "reasoning": "Własność bez ingerencji w sposób użytkowania gwarantuje pewność prawną."
+      }
+    }
+  },
+  "EX_T3_091": {
+    "prompt": "Czy georgistowski podatek od wartości gruntu powinien finansować bezwarunkową dywidendę obywatelską dla każdego mieszkańca?",
+    "epistemic_context": "Łączy jednolity podatek Henry’ego George’a z powszechną dywidendą w duchu Paine’a i Thomasa.",
+    "choices": {
+      "A": {
+        "label": "Tak — równo dzielić rentę z rzadkości natury",
+        "reasoning": "Nikt nie wynalazł ziemi; jej wartość należy równo do wszystkich."
+      },
+      "B": {
+        "label": "Przeznaczać rentę gruntową wyłącznie na infrastrukturę i transport",
+        "reasoning": "Bezpośrednio zwraca wartość publiczną w postaci lepszych wspólnych miast."
+      },
+      "C": {
+        "label": "Odrzucić podatki od ziemi — utrzymywać niskie, płaskie podatki dochodowe",
+        "reasoning": "Spory wokół wyceny tworzą arbitralną władzę państwa."
+      }
+    }
+  },
+  "EX_T3_092": {
+    "prompt": "Czy niewielka opłata za przetrzymywanie gromadzonych środków na kontach przyspieszyłaby powstawanie realnych miejsc pracy, czy zniszczyła oszczędności?",
+    "epistemic_context": "Sprawdza, czy niewielka opłata od bezczynnej gotówki utrzymałaby obieg pieniądza, czy zniechęciła do oszczędzania.",
+    "choices": {
+      "A": {
+        "label": "Pobudza realne miejsca pracy — ludzie lokują oszczędności w produktywnych aktywach",
+        "reasoning": "Obciążone jest tylko jałowe gromadzenie gotówki, a nie prawdziwe inwestycje."
+      },
+      "B": {
+        "label": "Wypróbować wyłącznie jako dobrowolną lokalną walutę uzupełniającą",
+        "reasoning": "Pozwala bezpiecznie eksperymentować w obrębie chętnych społeczności."
+      },
+      "C": {
+        "label": "Niszczy oszczędność i wypycha kapitał za granicę",
+        "reasoning": "Stabilne płynne oszczędności chronią rodziny w trakcie kryzysów."
+      }
+    }
+  },
+  "EX_T3_093": {
+    "prompt": "Czy wspólnoty powinny mieć swobodę emitowania konkurujących lokalnych walut wzajemnych bez zgody władz centralnych?",
+    "epistemic_context": "Pyta, czy miasta i sieci społeczne powinny móc prowadzić własne waluty lokalne.",
+    "choices": {
+      "A": {
+        "label": "Tak — pełny oddolny pluralizm walutowy",
+        "reasoning": "Monopol monetarny pobiera ukrytą daninę ze zwykłej pracy."
+      },
+      "B": {
+        "label": "Dopuścić małe lokalne kredyty powiązane z pieniądzem publicznym",
+        "reasoning": "Lokalna płynność wspiera sklepy bez rozbijania jednolitego handlu."
+      },
+      "C": {
+        "label": "Wyłącznie jeden publiczny prawny środek płatniczy",
+        "reasoning": "Jedna wspólna jednostka stabilizuje podatki, płace i solidarność."
+      }
+    }
+  },
+  "EX_T3_094": {
+    "prompt": "Czy algorytmy reklamowe i masowy spektakl wytwarzają fałszywe potrzeby, które powinniśmy aktywnie podważać?",
+    "epistemic_context": "Kluczowe pytanie sytuacjonistyczne (Guy Debord).",
+    "choices": {
+      "A": {
+        "label": "Tak — odzyskać przestrzeń publiczną i zakończyć reklamowy spektakl",
+        "reasoning": "Nieustanna perswazja zamienia obywateli w biernych widzów."
+      },
+      "B": {
+        "label": "Zakazać manipulacyjnego śledzenia, dopuścić przejrzyste reklamy",
+        "reasoning": "Ograniczyć kapitalizm nadzoru, jednocześnie zachowując finansowanie mediów."
+      },
+      "C": {
+        "label": "Reklamy finansują darmowe narzędzia — pozostawić swobodę przekazu",
+        "reasoning": "Konsumenci wciąż potrafią sami ocenić, czego naprawdę chcą."
+      }
+    }
+  },
+  "EX_T3_095": {
+    "prompt": "Jeśli dobrowolna umowa przestaje przynosić korzyść jednej ze stron, czy natychmiastowe wyjście z niej jest moralnie uzasadnione?",
+    "epistemic_context": "Oddziela egoistyczno-indywidualistyczny woluntaryzm od wiążących zobowiązań obywatelskich.",
+    "choices": {
+      "A": {
+        "label": "Tak — niewymuszone wyjście chroni szczerą zgodę",
+        "reasoning": "Wiążące pułapki rodzą urazę zamiast autentycznej wspólnoty."
+      },
+      "B": {
+        "label": "Najpierw dotrzymać okresów wypowiedzenia i uregulować wspólne długi",
+        "reasoning": "Uczciwe odejście chroni innych, którzy liczyli na tę umowę."
+      },
+      "C": {
+        "label": "Wspólne przysięgi są ważniejsze od zmiennych osobistych nastrojów",
+        "reasoning": "Zaufanie wymaga lojalności także w trudniejszych czasach."
+      }
+    }
+  },
+  "EX_T3_096": {
+    "prompt": "Czy luksusowa konsumpcja (prywatne odrzutowce, megajachty, szybka moda) powinna być racjonowana lub całkowicie zakazana?",
+    "epistemic_context": "Ekokomunistyczny test wystarczalności zestawiony z progresywnym opodatkowaniem lub swobodą konsumpcji.",
+    "choices": {
+      "A": {
+        "label": "Zakazać skrajnego marnotrawstwa i rozszerzyć bezpłatne usługi publiczne",
+        "reasoning": "Budżety węglowe powinny w pierwszej kolejności pokrywać podstawowe potrzeby, a nie wysokoemisyjny luksus."
+      },
+      "B": {
+        "label": "Wysokie podatki węglowe od luksusu finansujące transport publiczny",
+        "reasoning": "Surowo wyceniać koszty zewnętrzne bez wprowadzania całkowitych zakazów."
+      },
+      "C": {
+        "label": "Bez zakazów — skupić się na czystych paliwach syntetycznych",
+        "reasoning": "Zakazy dotyczące luksusu łatwo przeradzają się w małostkową kontrolę; należy dekarbonizować technologie."
+      }
+    }
+  },
+  "EX_T3_097": {
+    "prompt": "Czy miasta powinny stawiać na gęstą zabudowę wertykalną i szybkie koleje, aby pozostawić więcej dzikiej przyrody?",
+    "epistemic_context": "Kluczowa ekomodernistyczna strategia oszczędzania gruntów.",
+    "choices": {
+      "A": {
+        "label": "Tak — zwarte, nowoczesne miasta oszczędzają naturę",
+        "reasoning": "Gęstość zabudowy ogranicza straty energii i oddaje przestrzeń lasom."
+      },
+      "B": {
+        "label": "Umiarkowanie duże miasta połączone z lokalnymi strefami rolnymi",
+        "reasoning": "Łączy ludzką skalę z odpornością ekologiczną."
+      },
+      "C": {
+        "label": "Rozproszone gospodarstwa wiejskie i praca zdalna",
+        "reasoning": "Niska gęstość zaludnienia sprzyja samowystarczalności i zakorzenieniu rodzin na własnej ziemi."
+      }
+    }
+  },
+  "EX_T3_098": {
+    "prompt": "Jeśli powstanie Federacja Europejska, czy regiony członkowskie (Katalonia, Bawaria, Lombardia) powinny uzyskać równy głos?",
+    "epistemic_context": "Pyta, czy historyczne regiony powinny mieć taki sam głos jak państwa narodowe w federacji europejskiej.",
+    "choices": {
+      "A": {
+        "label": "Tak — Europa wolnych regionów i miast",
+        "reasoning": "Rozbicie przerośniętych stolic przybliża władzę do ludzi."
+      },
+      "B": {
+        "label": "Dwie izby: obywatele oraz państwa członkowskie",
+        "reasoning": "Równoważy bezpośrednią reprezentację z historyczną spójnością państw."
+      },
+      "C": {
+        "label": "Zachować pełnię władzy wyłącznie w państwach narodowych",
+        "reasoning": "Regionalizacja rozbija solidarność i osłabia obronność."
+      }
+    }
+  },
+  "EX_T3_099": {
+    "prompt": "Czy niezależni wydawcy i prasa obywatelska powinny pozostać całkowicie wolne od dotacji państwowych i nadzoru?",
+    "epistemic_context": "Radykalnie liberalny test autonomii (Gobetti / Mill).",
+    "choices": {
+      "A": {
+        "label": "Tak — dotacje po cichu kupują posłuszeństwo",
+        "reasoning": "Prawdziwie wolna prasa odpowiada wyłącznie przed swoimi czytelnikami."
+      },
+      "B": {
+        "label": "Neutralne bony dla czytelników bez żadnych wymogów redakcyjnych",
+        "reasoning": "Finansuje różnorodność głosów, nie dając urzędnikom kontroli nad treścią."
+      },
+      "C": {
+        "label": "Silny nadawca publiczny gwarantujący rzetelne informacje obywatelskie",
+        "reasoning": "Media czysto rynkowe częściej gonią za oburzeniem niż za spokojną prawdą."
+      }
+    }
+  },
+  "EX_T3_100": {
+    "prompt": "Czy banki centralne powinny pozostać ściśle niezależne od wybieranych rządów, aby bronić stabilności cen?",
+    "epistemic_context": "Kluczowa zasada liberalno-konserwatywna i ordoliberalna wobec demokratycznej suwerenności monetarnej.",
+    "choices": {
+      "A": {
+        "label": "Tak — chronić pieniądz przed krótkoterminowymi obietnicami wyborczymi",
+        "reasoning": "Politycy zawsze mają pokusę dodrukowywania pieniędzy przed wyborami."
+      },
+      "B": {
+        "label": "Niezależność bieżąca oraz podwójny mandat obejmujący zatrudnienie",
+        "reasoning": "Pozwala przejrzyście ważyć poziom zatrudnienia razem z inflacją."
+      },
+      "C": {
+        "label": "Pod bezpośrednią demokratyczną kontrolą skarbu państwa",
+        "reasoning": "Waluta steruje całą gospodarką i wymaga zgody wyborców."
+      }
+    }
+  },
+  "EX_T3_101": {
+    "prompt": "Czy dzielnice powinny prowadzić dobrowolne kręgi mediacyjne zamiast wzywać policję do sporów bez użycia przemocy?",
+    "epistemic_context": "Bada municypalizm naprawczy wobec formalnego monopolu prawnego.",
+    "choices": {
+      "A": {
+        "label": "Tak — rozwiązywać spory po ludzku i wspólnotowo",
+        "reasoning": "Uzbrojona interwencja eskaluje problemy, które mediacja potrafi uleczyć."
+      },
+      "B": {
+        "label": "Opcjonalna mediacja wsparta przez sądy publiczne",
+        "reasoning": "Szybkie pojednanie, gdy obie strony się zgadzają, oraz bezstronny sąd w przeciwnym razie."
+      },
+      "C": {
+        "label": "Formalna policja i sędziowie gwarantują neutralność",
+        "reasoning": "Lokalne kliki mogą łatwo zastraszać niepopularne osoby z zewnątrz."
+      }
+    }
+  },
+  "EX_T3_102": {
+    "prompt": "Czy skazani obywatele powinni tracić prawo wyborcze w czasie odbywania kary lub także po jej zakończeniu?",
+    "epistemic_context": "Bada włączenie obywatelskie wobec odwetowego pozbawienia praw.",
+    "choices": {
+      "A": {
+        "label": "Nigdy — prawo głosu pozostaje powszechnym prawem obywatelskim",
+        "reasoning": "Odbieranie głosu obywatelom utrudnia ich powrót do społeczeństwa."
+      },
+      "B": {
+        "label": "Zawiesić tylko na czas odbywania kary i przywrócić po wyjściu",
+        "reasoning": "Wiąże przywileje obywatelskie z pełnym poszanowaniem prawa."
+      },
+      "C": {
+        "label": "Na stałe odbierać prawo głosu za najcięższe zbrodnie",
+        "reasoning": "Poważna zdrada umowy społecznej pozbawia udziału w tworzeniu prawa."
+      }
+    }
+  },
+  "EX_T3_103": {
+    "prompt": "Czy obrona wojskowa powinna opierać się na milicji obywatelskiej, zawodowej armii ochotniczej, czy na rezygnacji ze stałej armii?",
+    "epistemic_context": "Zestawia szwajcarski republikanizm obywatelski, realistyczny profesjonalizm i pacyfistyczną abolicję.",
+    "choices": {
+      "A": {
+        "label": "Zdecentralizowana milicja obywatelska (model szwajcarski)",
+        "reasoning": "Uzbrojeni obywatele odstraszają najeźdźców i utrudniają zamachy stanu."
+      },
+      "B": {
+        "label": "Niewielka, zawodowa, ochotnicza armia obronna",
+        "reasoning": "Współczesna obrona wymaga wyspecjalizowanych umiejętności na pełny etat."
+      },
+      "C": {
+        "label": "Znieść stałe armie i polegać na dyplomacji oraz traktatach",
+        "reasoning": "Stałe armie kuszą rządy do prowadzenia wojen poza granicami."
+      }
+    }
+  },
+  "EX_T3_104": {
+    "prompt": "Czy miejski internet, światłowody i chmury cyfrowe powinny działać jako usługi publiczne lub spółdzielcze?",
+    "epistemic_context": "Cyfrowe dobra wspólne wobec konkurencyjnych firm telekomunikacyjnych.",
+    "choices": {
+      "A": {
+        "label": "Tak — miejskie światłowody i sfederowane, otwarte chmury",
+        "reasoning": "Kluczowa infrastruktura powinna służyć użytkownikom, a nie generować rentę monopolową."
+      },
+      "B": {
+        "label": "Hurtowa infrastruktura z otwartym dostępem i prywatni dostawcy",
+        "reasoning": "Zapobiega powielaniu sieci, utrzymując jednocześnie realny wybór dla klientów."
+      },
+      "C": {
+        "label": "Wyłącznie prywatna konkurencja operatorów i sieci satelitarnych",
+        "reasoning": "Prywatna konkurencja wprowadza innowacje szybciej niż zarządy miejskie."
+      }
+    }
+  },
+  "EX_T3_105": {
+    "prompt": "Czy mniejszościowe języki regionalne powinny mieć równy status urzędowy w lokalnych szkołach i sądach?",
+    "epistemic_context": "Pluralistyczny federalizm wobec unitarnej asymilacji językowej.",
+    "choices": {
+      "A": {
+        "label": "Tak — pełna równość urzędowa i szkoły dwujęzyczne",
+        "reasoning": "Żywe języki przechowują niezastąpioną ludzką pamięć."
+      },
+      "B": {
+        "label": "Ochrona kulturowa przy jednym narodowym języku prawnym",
+        "reasoning": "Jasność w sądach i mobilność zawodowa również mają znaczenie."
+      },
+      "C": {
+        "label": "Jeden wspólny język narodowy wszędzie",
+        "reasoning": "Wspólna mowa jednoczy obywateli ponad podziałami regionalnymi."
+      }
+    }
+  },
+  "EX_T3_106": {
+    "prompt": "Czy należy zakazać planowanego postarzania produktów poprzez ścisły wymóg 15-letniego prawa do naprawy?",
+    "epistemic_context": "Wystarczalność w gospodarce obiegu zamkniętego wobec nieograniczonej rotacji produktów.",
+    "choices": {
+      "A": {
+        "label": "Tak — obowiązkowa naprawialność i otwarte instrukcje",
+        "reasoning": "Trwałe produkty zmniejszają ilość odpadów i wzmacniają pozycję właścicieli."
+      },
+      "B": {
+        "label": "Wymagać etykiet trwałości i pozostawić wybór kupującym",
+        "reasoning": "Przejrzystość kieruje rynkiem bez sztywnych nakazów konstrukcyjnych."
+      },
+      "C": {
+        "label": "Nie — nakazy podnoszą ceny sprzętu i spowalniają rozwój",
+        "reasoning": "Szybkie iteracje szybciej przynoszą czystsze i bezpieczniejsze technologie."
+      }
+    }
+  },
+  "EX_T3_108": {
+    "prompt": "Czy szkoły publiczne powinny uczyć programowania, logiki i sceptycyzmu medialnego zamiast tradycyjnego zapamiętywania?",
+    "epistemic_context": "Eksperymentalna edukacja progresywna wobec klasycznego kanonu.",
+    "choices": {
+      "A": {
+        "label": "Tak — dociekanie, logika i biegłość cyfrowa",
+        "reasoning": "Przygotowanie obywateli do szybkich zmian jest ważniejsze niż sztywne ćwiczenia pamięciowe."
+      },
+      "B": {
+        "label": "Łączyć literaturę klasyczną i praktyczne rzemiosło z technologią",
+        "reasoning": "Głębokie korzenie kulturowe wyostrzają osąd wobec nowych narzędzi."
+      },
+      "C": {
+        "label": "Oprzeć edukację mocno na kanonie klasycznym i historii",
+        "reasoning": "Trwała mądrość chroni umysły przed przemijającymi modami."
+      }
+    }
+  },
+  "EX_T3_109": {
+    "prompt": "Czy globalne traktaty dotyczące pandemii lub bezpieczeństwa AI powinny przewidywać egzekwowalne sankcje międzynarodowe?",
+    "epistemic_context": "Kosmopolityczne zarządzanie globalne wobec suwerennej zgody państw.",
+    "choices": {
+      "A": {
+        "label": "Tak — zagrożenia egzystencjalne nie znają granic",
+        "reasoning": "Jeden nieodpowiedzialny podmiot może narazić na niebezpieczeństwo całą planetę."
+      },
+      "B": {
+        "label": "Wzajemna przejrzystość i otwarte inspekcje, bez sankcji",
+        "reasoning": "Współpraca buduje zaufanie lepiej niż przymusowe nakazy."
+      },
+      "C": {
+        "label": "Nigdy nie przekazywać egzekwowania prawa poza jurysdykcję krajową",
+        "reasoning": "Niewybieralne organy globalne łatwo nadużywają uprawnień nadzwyczajnych."
+      }
+    }
+  },
+  "EX_T3_110": {
+    "prompt": "Czy dziennikarze ujawniający nielegalną inwigilację państwową powinni cieszyć się całkowitym immunitetem prawnym?",
+    "epistemic_context": "Test wolności obywatelskich i jawności wobec tajemnicy bezpieczeństwa narodowego.",
+    "choices": {
+      "A": {
+        "label": "Tak — bezwzględny immunitet w interesie publicznym",
+        "reasoning": "Żaden rząd nie powinien ścigać ludzi, którzy ujawniają jego przestępstwa."
+      },
+      "B": {
+        "label": "Ochrona dopiero po wyczerpaniu wewnętrznych kanałów nadzoru",
+        "reasoning": "Równoważy rozliczalność z ochroną niewinnych informatorów."
+      },
+      "C": {
+        "label": "Nie — ujawnianie tajemnic państwowych wciąż podlega karze",
+        "reasoning": "Jednostronne przecieki zagrażają kluczowej obronności kraju."
+      }
+    }
+  },
+  "EX_T3_117": {
+    "prompt": "Czy miasta powinny móc przyjmować własne statuty dotyczące azylu, mieszkalnictwa i płacy minimalnej ponad prawem krajowym?",
+    "epistemic_context": "Autonomia municypalna i federalizm miast schronienia wobec jednolitości prawa krajowego.",
+    "choices": {
+      "A": {
+        "label": "Tak — miasta są głównym motorem samorządności",
+        "reasoning": "Lokalne statuty szybko dostosowują się do rzeczywistych codziennych potrzeb."
+      },
+      "B": {
+        "label": "Tylko w kwestii mieszkań i płac, bez granic i azylu",
+        "reasoning": "Ochrona granic zewnętrznych pozostaje wspólnym obowiązkiem państwa."
+      },
+      "C": {
+        "label": "Nie — równe prawo musi obowiązywać w całym kraju",
+        "reasoning": "Mozaika miejskich przepisów podważa równe obywatelstwo."
+      }
+    }
+  },
+  "EX_T3_118": {
+    "prompt": "Czy konfederacja powinna gwarantować każdej prowincji członkowskiej bezwzględne prawo weta wobec wspólnych podatków?",
+    "epistemic_context": "Twardy konfederalizm wobec większościowego opodatkowania federalnego.",
+    "choices": {
+      "A": {
+        "label": "Tak — opodatkowanie wymaga jednomyślnej zgody lokalnej",
+        "reasoning": "Zapobiega wyzyskowi mniejszych jednostek przez bogatsze lub większe bloki."
+      },
+      "B": {
+        "label": "Większość kwalifikowana (2/3) zapobiega szantażowi najmniejszych",
+        "reasoning": "Chroni mniejszości, nie paraliżując całej unii."
+      },
+      "C": {
+        "label": "Zwykła większość federalna ustala sprawiedliwe wspólne podatki",
+        "reasoning": "Budżety solidarnościowe nie przetrwają stałego prawa weta."
+      }
+    }
+  },
+  "EX_T3_119": {
+    "prompt": "Czy budżety miast powinny przeznaczać co najmniej 15% dochodów na bezpośrednie głosowanie w ramach budżetu obywatelskiego?",
+    "epistemic_context": "Budżet partycypacyjny z Porto Alegre wobec planowania fiskalnego przez przedstawicieli.",
+    "choices": {
+      "A": {
+        "label": "Tak — rozszerzyć budżety obywatelskie na całe miasto",
+        "reasoning": "Wybieranie realnych priorytetów uczy aktywnego osądu obywatelskiego."
+      },
+      "B": {
+        "label": "Tylko niewielkie mikrogranty dzielnicowe",
+        "reasoning": "Świetne dla parków, przy jednoczesnym profesjonalnym planowaniu dużego transportu."
+      },
+      "C": {
+        "label": "Nie — jednolity budżet wymaga odpowiedzialności wybranych władz",
+        "reasoning": "Rozdrobnione listy życzeń pomijają mniej efektowne, ale konieczne utrzymanie infrastruktury."
+      }
+    }
+  },
+  "EX_T3_120": {
+    "prompt": "Czy sędziów powinny powoływać niezależne rady prawników, wybierać bezpośrednio obywatele, czy wskazywać wybrane władze wykonawcze?",
+    "epistemic_context": "Test równowagi instytucjonalnej w różnych tradycjach konstytucyjnych.",
+    "choices": {
+      "A": {
+        "label": "Niezależne rady środowiskowe wolne od polityki",
+        "reasoning": "Bezstronne prawo wymaga niezależności od partyjnych sponsorów."
+      },
+      "B": {
+        "label": "Bezpośrednie wybory lokalne z limitem kadencji",
+        "reasoning": "Sędziowie odpowiadają bezpośrednio przed ludźmi, którym służą."
+      },
+      "C": {
+        "label": "Nominacja władzy wykonawczej i zatwierdzenie przez parlament",
+        "reasoning": "Łączy legitymację demokratyczną z kontrolą konstytucyjną."
+      }
+    }
+  },
+  "EX_T3_121": {
+    "prompt": "Czy międzynarodowy trybunał karny powinien mieć prymat nad suwerennością krajową w przypadku poważnych nadużyć?",
+    "epistemic_context": "Globalny kosmopolityzm prawny wobec ścisłej suwerenności narodowej.",
+    "choices": {
+      "A": {
+        "label": "Tak — uniwersalne prawa człowieka wiążą każdego przywódcę",
+        "reasoning": "Żaden lider nie zasługuje na bezkarność ukrytą za flagą państwową."
+      },
+      "B": {
+        "label": "Tylko wtedy, gdy sądy krajowe całkowicie zawiodą",
+        "reasoning": "Szanuje sądy krajowe jako pierwsze, z globalnym zabezpieczeniem w razie potrzeby."
+      },
+      "C": {
+        "label": "Nie — obce trybunały stają się bronią geopolityczną",
+        "reasoning": "Prawdziwa odpowiedzialność jest skuteczna tylko w ramach prawa krajowego."
+      }
+    }
+  },
+  "EX_T3_122": {
+    "prompt": "Czy pomniki historyczne związane z kontrowersyjnymi epokami należy zachować, opatrzyć kontekstem, czy usunąć?",
+    "epistemic_context": "Bada troskę o dziedzictwo wobec emancypacyjnej krytyki.",
+    "choices": {
+      "A": {
+        "label": "Usunąć i otwarcie przeprojektować przestrzeń publiczną",
+        "reasoning": "Place powinny upamiętniać żywe ideały obywatelskie, a nie dawne krzywdy."
+      },
+      "B": {
+        "label": "Zachować z wyraźnymi tablicami historycznymi i kontekstem",
+        "reasoning": "Uczciwie zachowuje pamięć bez wymazywania historii."
+      },
+      "C": {
+        "label": "Zachować w nienaruszonym stanie jako wspólne dziedzictwo kulturowe",
+        "reasoning": "Każda epoka zasługuje na osąd historii, a nie na czystki."
+      }
+    }
+  },
+  "EX_T3_123": {
+    "prompt": "Czy rządy powinny finansować tradycyjną sztukę ludową, lokalne festiwale i regionalne rzemiosło?",
+    "epistemic_context": "Komunitariańskie wsparcie dziedzictwa wobec neutralności rynku.",
+    "choices": {
+      "A": {
+        "label": "Tak — zakorzeniona kultura zasługuje na opiekę publiczną",
+        "reasoning": "Pamięć i rzemiosło spajają sąsiedzkie wspólnoty."
+      },
+      "B": {
+        "label": "Równo finansować różnorodną sztukę współczesną i tradycyjną",
+        "reasoning": "Żywa kultura łączy dziedzictwo z nowymi głosami."
+      },
+      "C": {
+        "label": "Bez dotacji — wspólnoty same finansują to, co cenią",
+        "reasoning": "Dobrowolny mecenat utrzymuje kulturę uczciwą i wolną."
+      }
+    }
+  },
+  "EX_T3_124": {
+    "prompt": "Czy obywatelstwo powinno opierać się przede wszystkim na miejscu urodzenia i zamieszkania (jus soli), czy na wspólnym pochodzeniu (jus sanguinis)?",
+    "epistemic_context": "Włączające obywatelstwo obywatelskie wobec ciągłości etniczno-kulturowej.",
+    "choices": {
+      "A": {
+        "label": "Zamieszkanie i przynależność obywatelska (jus soli / culturae)",
+        "reasoning": "Dorastanie w danym społeczeństwie czyni cię jego częścią."
+      },
+      "B": {
+        "label": "Wyważony test obywatelski oraz wieloletnia integracja",
+        "reasoning": "Otwiera drzwi przybyszom, gdy wzajemne zobowiązanie staje się jasne."
+      },
+      "C": {
+        "label": "Ścisła ciągłość dziedzictwa i pochodzenia",
+        "reasoning": "Obywatelstwo dziedziczy głębokie zaufanie międzypokoleniowe."
+      }
+    }
+  },
+  "EX_T3_125": {
+    "prompt": "Czy rodziny powinny otrzymywać hojne świadczenia pieniężne wspierające pozostawanie z dziećmi w lokalnym środowisku?",
+    "epistemic_context": "Pronatalistyczna i dystrybucjonistyczna polityka rodzinna wobec indywidualnej neutralności.",
+    "choices": {
+      "A": {
+        "label": "Tak — opieka rodzinna jest podstawowym bogactwem publicznym",
+        "reasoning": "Wychowywanie przyszłych obywateli znaczy więcej niż spekulacyjny PKB."
+      },
+      "B": {
+        "label": "Inwestować w darmowe żłobki publiczne i współdzieloną opiekę",
+        "reasoning": "Pozwala każdemu rodzicowi swobodnie łączyć pracę z opieką."
+      },
+      "C": {
+        "label": "Obniżyć podatki dla wszystkich i unikać celowych świadczeń",
+        "reasoning": "Neutralna polityka fiskalna szanuje różne wybory życiowe."
+      }
+    }
+  },
+  "EX_T3_126": {
+    "prompt": "Czy prywatność i szyfrowanie end-to-end powinny pozostać prawnie nienaruszalne nawet wobec policyjnych furtek dostępu?",
+    "epistemic_context": "Obrona kryptografii z perspektywy wolności obywatelskich wobec potrzeb organów ścigania.",
+    "choices": {
+      "A": {
+        "label": "Tak — żadna furtka nie działa wyłącznie dla dobrych ludzi",
+        "reasoning": "Silne szyfrowanie chroni zarówno demokrację, jak i dysydentów."
+      },
+      "B": {
+        "label": "Celowane nakazy sądowe dotyczące urządzeń, nie samej matematyki",
+        "reasoning": "Zachowuje bezpieczeństwo sieci, umożliwiając działanie w konkretnych sprawach."
+      },
+      "C": {
+        "label": "Legalny dostęp podsłuchowy w przypadku poważnych zagrożeń",
+        "reasoning": "Absolutne martwe punkty w sieci chronią przestępczość zorganizowaną."
+      }
+    }
+  },
+  "EX_T3_127": {
+    "prompt": "Czy rządy powinny finansować ambitną kolonizację kosmosu i energię termojądrową przed doraźnym wsparciem socjalnym?",
+    "epistemic_context": "Akceleracjonizm pogranicza wobec zakorzenionej troski o Ziemię.",
+    "choices": {
+      "A": {
+        "label": "Tak — wielkie granice otwierają dobrobyt dla wszystkich",
+        "reasoning": "Przełomy technologiczne podnoszą ludzkość znacznie bardziej niż drobne korekty."
+      },
+      "B": {
+        "label": "Finansować badania nad czystą energią i odłożyć kosmiczny luksus",
+        "reasoning": "Najpierw rozwiązać ziemskie ograniczenia energetyczne, myśląc długofalowo."
+      },
+      "C": {
+        "label": "Podstawowe potrzeby i ekosystemy Ziemi mają bezwzględne pierwszeństwo",
+        "reasoning": "Ucieczka od problemów w kosmos marnuje cenne realne zasoby."
+      }
+    }
+  },
+  "EX_T3_128": {
+    "prompt": "Czy algorytmy moderujące mowę i rekrutację powinny podlegać otwartym audytom niezależnych rad obywatelskich?",
+    "epistemic_context": "Przejrzyste zarządzanie technologią wobec tajemnicy przedsiębiorstwa.",
+    "choices": {
+      "A": {
+        "label": "Tak — obowiązkowe audyty open-source dla dużych modeli",
+        "reasoning": "Ukryta punktacja wpływa na prawdziwe życie i wymaga publicznej kontroli."
+      },
+      "B": {
+        "label": "Publikować wskaźniki trafności bez ujawniania kodu źródłowego",
+        "reasoning": "Wykrywa uprzedzenia, jednocześnie chroniąc uzasadnioną wartość badań."
+      },
+      "C": {
+        "label": "Zostawić moderację i ocenę prywatnej konkurencji",
+        "reasoning": "Użytkownicy mogą zmienić usługę bez udziału państwowych regulatorów."
+      }
+    }
+  },
+  "EX_T3_129": {
+    "prompt": "Czy autonomiczne pojazdy i drony powinny zastąpić kierowców, gdy tylko przewyższą średni poziom bezpieczeństwa?",
+    "epistemic_context": "Utylitarna akceleracja wobec ochrony miejsc pracy i konwiwialnej ostrożności.",
+    "choices": {
+      "A": {
+        "label": "Tak — wdrażać szybko, aby ratować życie i obniżać koszty",
+        "reasoning": "Opóźnianie bezpieczniejszej technologii kosztuje tysiące istnień każdego roku."
+      },
+      "B": {
+        "label": "Wdrażać stopniowo wraz z funduszami przekwalifikowania pracowników",
+        "reasoning": "Czerpać korzyści z bezpieczeństwa, nie zostawiając zwalnianych pracowników bez wsparcia."
+      },
+      "C": {
+        "label": "Utrzymać transport publiczny i kontrolę człowieka w centrum",
+        "reasoning": "Miasta rozkwitają dzięki niezawodnym kolejom, a nie ruchowi robotów."
+      }
+    }
+  },
+  "EX_T3_130": {
+    "prompt": "Czy krajowe środki na badania powinny wspierać przede wszystkim laboratoria wysokich technologii, czy oddolną technologię adekwatną?",
+    "epistemic_context": "Zestawia meganaukę (Srnicek / Thiel) z konwiwialnymi narzędziami (Schumacher / Illich).",
+    "choices": {
+      "A": {
+        "label": "Oddolne, naprawialne narzędzia na ludzką skalę",
+        "reasoning": "Technologia adekwatna wzmacnia miasta bez uzależniania ich od ekspertów."
+      },
+      "B": {
+        "label": "Zrównoważony podział między badania pionierskie a rzemiosło stosowane",
+        "reasoning": "Potrzebujemy zarówno szczepionek, jak i trwałych warsztatów w sąsiedztwie."
+      },
+      "C": {
+        "label": "Skupić się na przełomowych laboratoriach granicznych",
+        "reasoning": "Głębokie odkrycia przekształcają cywilizację znacznie szybciej."
+      }
+    }
+  },
+  "EX_T3_131": {
+    "prompt": "Czy produkcję mięsa i nabiału należy ograniczać podatkami i zamiennikami roślinnymi, czy pozostawić bez ingerencji?",
+    "epistemic_context": "Bada ekologiczną ingerencję w styl życia wobec wolności żywieniowej i kulturowej.",
+    "choices": {
+      "A": {
+        "label": "Wygasić chów przemysłowy i rozwijać wspólnotę żywności roślinnej",
+        "reasoning": "Oszczędza ogromne obszary ziemi, wody i jednocześnie ogranicza cierpienie."
+      },
+      "B": {
+        "label": "Wspierać lokalne gospodarstwa pastwiskowe oraz badania nad mięsem komórkowym",
+        "reasoning": "Chroni dziedzictwo wsi przy jednoczesnym ograniczaniu przemysłowych strat."
+      },
+      "C": {
+        "label": "Nigdy nie opodatkowywać ani nie kontrolować wyborów żywieniowych obywateli",
+        "reasoning": "Dieta należy wyłącznie do kultury i prywatnych gospodarstw domowych."
+      }
+    }
+  },
+  "EX_T3_132": {
+    "prompt": "Czy samochody w miastach powinny zostać w dużej mierze zastąpione darmowym transportem publicznym i sieciami rowerowymi?",
+    "epistemic_context": "Wspólnotowa mobilność wobec prywatnej wolności motoryzacyjnej.",
+    "choices": {
+      "A": {
+        "label": "Tak — centra bez samochodów i darmowy transport publiczny",
+        "reasoning": "Odzyskuje ulice dla ludzi, czystego powietrza i spokojnego życia."
+      },
+      "B": {
+        "label": "Dobry transport publiczny oraz dostęp dla aut elektrycznych z przedmieść",
+        "reasoning": "Praktyczne połączenie, które nie karze mieszkańców obszarów wiejskich."
+      },
+      "C": {
+        "label": "Chronić dostęp dla prywatnych samochodów i przepustowość dróg",
+        "reasoning": "Mobilność osobista zapewnia wolność i wspiera drobny biznes."
+      }
+    }
+  },
+  "EX_T3_133": {
+    "prompt": "Czy państwa o wysokiej konsumpcji powinny wypłacać bezpośrednie reparacje ekologiczne krajom narażonym na zmiany klimatu?",
+    "epistemic_context": "Globalna sprawiedliwość klimatyczna wobec suwerennych budżetów krajowych.",
+    "choices": {
+      "A": {
+        "label": "Tak — wiążące transfery i umorzenie długów",
+        "reasoning": "Historyczni emitenci winni są naprawę tym, którzy ponoszą koszty jako pierwsi."
+      },
+      "B": {
+        "label": "Swobodnie dzielić się patentami czystych technologii zamiast gotówki",
+        "reasoning": "Buduje trwałą odporność bez strat spowodowanych korupcją."
+      },
+      "C": {
+        "label": "Skupić budżety ściśle na krajowej adaptacji",
+        "reasoning": "Każdy rząd odpowiada w pierwszej kolejności przed własnymi podatnikami."
+      }
+    }
+  },
+  "EX_T3_134": {
+    "prompt": "Czy rodziny ofiar powinny móc blokować ugody procesowe i domagać się surowszych wyroków?",
+    "epistemic_context": "Prawa ofiar do odpłaty wobec bezstronnego wymiaru sprawiedliwości publicznej i naprawczej.",
+    "choices": {
+      "A": {
+        "label": "Tak — szanować żądanie sprawiedliwości ze strony ofiar",
+        "reasoning": "Sądy muszą stawiać w centrum realną krzywdę wyrządzoną niewinnym rodzinom."
+      },
+      "B": {
+        "label": "Wysłuchać ofiar w mediacji, ale sędzia pozostaje neutralny",
+        "reasoning": "Zapobiega nierównym karom zależnym od siły gniewu rodziny."
+      },
+      "C": {
+        "label": "Skupić się wyłącznie na zadośćuczynieniu i bezpiecznej resocjalizacji",
+        "reasoning": "Surowsze cele rzadko leczą żal lub skutecznie zmniejszają przestępczość."
+      }
+    }
+  },
+  "EX_T3_135": {
+    "prompt": "Czy więzienia powinny być projektowane wyłącznie jako humanitarne ośrodki resocjalizacyjne, nawet dla sprawców poważnych przestępstw?",
+    "epistemic_context": "Nordycki model naprawczo-resocjalizacyjny wobec odstraszania karnego.",
+    "choices": {
+      "A": {
+        "label": "Tak — poszanowanie godności znacząco obniża recydywę",
+        "reasoning": "Większość więźniów wraca do społeczeństwa, więc należy ich odpowiednio traktować."
+      },
+      "B": {
+        "label": "Resocjalizacja bez przemocy, surowsza izolacja dla groźnych sprawców",
+        "reasoning": "Dostosowuje dolegliwość kary do realnego zagrożenia publicznego."
+      },
+      "C": {
+        "label": "Nie — sprawiedliwość wymaga wyraźnej dolegliwości i odstraszania",
+        "reasoning": "Wygodne więzienia urażają ofiary i osłabiają powagę prawa."
+      }
+    }
+  },
+  "EX_T3_136": {
+    "prompt": "Czy zautomatyzowana kontrola prędkości, emisji i podatków powinna działać nieprzerwanie za pomocą czujników?",
+    "epistemic_context": "Technokracja ścisłego przestrzegania zasad wobec wolności obywatelskich i zaufania.",
+    "choices": {
+      "A": {
+        "label": "Tak — bezstronna automatyzacja usuwa wybiórcze traktowanie",
+        "reasoning": "Spójne zasady czynią drogi i system podatkowy bezpieczniejszymi dla wszystkich."
+      },
+      "B": {
+        "label": "Tylko na niebezpiecznych drogach, nigdy jako śledzenie osób",
+        "reasoning": "Ogranicza czujniki wyłącznie do wyraźnych zagrożeń fizycznych."
+      },
+      "C": {
+        "label": "Nie — ciągłe monitorowanie niszczy wolne życie",
+        "reasoning": "Ludzki osąd jest lepszy niż życie w cyfrowym panoptykonie."
+      }
+    }
+  },
+  "EX_T3_137": {
+    "prompt": "Czy w idealnym społeczeństwie obywatele powinni zachować bezwarunkowe prawo do odejścia i tworzenia autonomicznych mikrowspólnot?",
+    "epistemic_context": "Sprawdza, czy ludzie powinni zawsze mieć swobodę opuszczenia wspólnoty i budowania mniejszych społeczności według własnych zasad.",
+    "choices": {
+      "A": {
+        "label": "Tak — prawo do wyjścia utrzymuje każdą władzę w ryzach",
+        "reasoning": "Żaden monopol nie przetrwa, gdy ludzie mogą głosować nogami."
+      },
+      "B": {
+        "label": "Autonomia regionalna w ramach wspólnych praw podstawowych",
+        "reasoning": "Pozwala swobodnie eksperymentować, chroniąc jednocześnie najsłabszych członków."
+      },
+      "C": {
+        "label": "Nie — rozdrobnienie podważa wspólną solidarność",
+        "reasoning": "Obywatele mają obowiązek ulepszać społeczeństwo, które wspólnie tworzą."
+      }
+    }
+  },
+  "YGG_ECL_140": {
+    "prompt": "Aby niezawodnie ograniczyć paliwa kopalne, czy sieci powinny rozbudować bazową energetykę jądrową, czy polegać wyłącznie na OZE?",
+    "epistemic_context": "Oddziela wysokoenergetyczną, niskoemisyjną moc od zdecentralizowanej wystarczalności odnawialnej.",
+    "choices": {
+      "A": {
+        "label": "Rozbudować nowoczesną energetykę jądrową obok OZE",
+        "reasoning": "Stabilna, zeroemisyjna energia obniża emisje bez pogarszania poziomu życia."
+      },
+      "B": {
+        "label": "100% zdecentralizowanej energii słonecznej, wiatrowej i magazynów",
+        "reasoning": "Pozwala uniknąć długotrwałych odpadów i wielkich elektrowni dzięki lokalnym sieciom spółdzielczym."
+      },
+      "C": {
+        "label": "Najpierw zmniejszyć całkowite zapotrzebowanie na energię",
+        "reasoning": "Oszczędność i krótszy tydzień pracy zmniejszają ślad energetyczny przed budową nowych elektrowni."
+      },
+      "D": {
+        "label": "Pozwolić rynkom energii wybrać najtańszy miks",
+        "reasoning": "Sygnały cenowe najlepiej równoważą niezawodność, koszty i tempo transformacji."
+      }
+    }
+  },
+  "YGG_ECL_141": {
+    "prompt": "Jak powinno się przydzielać ograniczone prawa do wody słodkiej podczas poważnych susz regionalnych?",
+    "epistemic_context": "Waży ekologiczny przepływ rzek, produkcję żywności i zbywalne prawa do wody.",
+    "choices": {
+      "A": {
+        "label": "Gwarantowany stan rzek i priorytet publiczny",
+        "reasoning": "Ekosystemy i gospodarstwa domowe mają bezwzględne pierwszeństwo przed poborem przemysłowym."
+      },
+      "B": {
+        "label": "Lokalne zgromadzenia użytkowników zlewni",
+        "reasoning": "Rolnicy, miasta i opiekunowie przyrody bezpośrednio negocjują wiążące limity na czas suszy."
+      },
+      "C": {
+        "label": "Zbywalne prawa do wody i ceny niedoboru",
+        "reasoning": "Ceny rynkowe nagradzają oszczędność i kierują wodę do najbardziej wartościowych zastosowań."
+      }
+    }
+  },
+  "YGG_ECL_142": {
+    "prompt": "Czy rządy powinny wprowadzić ścisłe prawo do naprawy i 10-letnie standardy trwałości dla elektroniki?",
+    "epistemic_context": "Równoważy długowieczność w gospodarce obiegu zamkniętego z szybką innowacją sprzętową i niższą ceną zakupu.",
+    "choices": {
+      "A": {
+        "label": "Nakazać modułowe części i 10-letnią trwałość",
+        "reasoning": "Ograniczanie elektroodpadów i planowanego postarzania zmniejsza wydobycie surowców."
+      },
+      "B": {
+        "label": "Wymagać wyłącznie instrukcji naprawy i części zamiennych",
+        "reasoning": "Wspiera niezależne serwisy, pozostawiając projektantom swobodę konstrukcyjną."
+      },
+      "C": {
+        "label": "Bez nakazów dotyczących konstrukcji sprzętu",
+        "reasoning": "Przepisy spowalniają miniaturyzację i podnoszą początkowe ceny dla kupujących."
+      }
+    }
+  },
+  "YGG_JUS_143": {
+    "prompt": "Czy policja powinna używać kamer biometrycznych w czasie rzeczywistym i algorytmów predykcyjnych na placach publicznych?",
+    "epistemic_context": "Zestawia aktywne odstraszanie przestępczości z ochroną prywatności i zabezpieczeniami przed uprzedzeniami.",
+    "choices": {
+      "A": {
+        "label": "Tak, wdrażać w celu zapobiegania poważnym przestępstwom",
+        "reasoning": "Szybsza identyfikacja odstrasza przemoc i chroni zatłoczone miejsca."
+      },
+      "B": {
+        "label": "Ścisłe nakazy sądowe w konkretnych sprawach",
+        "reasoning": "Ogranicza inwigilację do poważnych zagrożeń pod niezależnym nadzorem sądowym."
+      },
+      "C": {
+        "label": "Całkowicie zakazać masowego śledzenia biometrycznego",
+        "reasoning": "Ciągły nadzór mrozi swobodę obywatelską i utrwala nieprzejrzyste uprzedzenia."
+      }
+    }
+  },
+  "YGG_JUS_144": {
+    "prompt": "Gdy nastolatkowie popełniają czyny bez użycia przemocy, czy sądy powinny stawiać na odstraszanie, czy programy alternatywne wobec kary?",
+    "epistemic_context": "Bada naprawczą resocjalizację młodzieży wobec stanowczych standardów odpowiedzialności.",
+    "choices": {
+      "A": {
+        "label": "Najpierw wsparcie środowiskowe i mentoring",
+        "reasoning": "Wczesna pomoc i naprawienie szkody skuteczniej zapobiegają powrotowi do przestępstwa niż wpis w rejestrze."
+      },
+      "B": {
+        "label": "Ustrukturyzowane zadośćuczynienie i mediacja rodzinna",
+        "reasoning": "Wymaga realnej odpowiedzialności, chroniąc jednocześnie młodych przed osadzeniem."
+      },
+      "C": {
+        "label": "Jasne formalne wyroki odstraszające przed eskalacją",
+        "reasoning": "Konsekwentne skutki chronią ofiary i uczą szacunku dla prawa."
+      }
+    }
+  },
+  "YGG_JUS_145": {
+    "prompt": "Czy członkowie zarządu powinni ponosić osobistą odpowiedzialność karną za poważne zanieczyszczenia lub zaniedbania pod ich nadzorem?",
+    "epistemic_context": "Oddziela indywidualną odpowiedzialność za szkody systemowe od cywilnych kar korporacyjnych.",
+    "choices": {
+      "A": {
+        "label": "Tak, osobista odpowiedzialność za świadome wyrządzanie szkody",
+        "reasoning": "Same grzywny dla firm są często wliczane w koszty działalności."
+      },
+      "B": {
+        "label": "Wysokie kary cywilne i odszkodowania dla poszkodowanych",
+        "reasoning": "Skupia środki prawne na odbudowie zniszczonych społeczności i siedlisk."
+      },
+      "C": {
+        "label": "Zachować odpowiedzialność wyłącznie korporacyjną poza przypadkami oszustwa",
+        "reasoning": "Szerokie zarzuty osobiste zniechęcają do obejmowania funkcji kierowniczych i podejmowania ryzyka."
+      }
+    }
+  },
+  "YGG_PRG_146": {
+    "prompt": "Jak miasta powinny podchodzić do pojazdów autonomicznych i komercyjnych dronów dostawczych?",
+    "epistemic_context": "Równoważy szybką automatyzację logistyki z bezpieczeństwem miejskim i ochroną przestrzeni publicznej.",
+    "choices": {
+      "A": {
+        "label": "Zatwierdzić szerokie wdrożenie, gdy będą bezpieczniejsze od ludzi",
+        "reasoning": "Zautomatyzowana mobilność zmniejsza liczbę ofiar wypadków i obniża koszty transportu."
+      },
+      "B": {
+        "label": "Ograniczone miejskie pilotaże ze ścisłymi audytami",
+        "reasoning": "Testuje technologię w wąskich strefach, chroniąc pracowników transportu i życie uliczne."
+      },
+      "C": {
+        "label": "Stawiać na kolej publiczną i ograniczać prywatne floty",
+        "reasoning": "Wspólny transport jest lepszy niż zapełnianie ulic i nieba automatycznymi pojazdami."
+      }
+    }
+  },
+  "YGG_PRG_147": {
+    "prompt": "Czy prawa do surowców na orbicie i asteroidach powinny być własnością prywatną, czy wspólnym dobrem ludzkości?",
+    "epistemic_context": "Rozszerza debaty o suwerenności, własności i akceleracji na przemysł kosmiczny.",
+    "choices": {
+      "A": {
+        "label": "Uznawać roszczenia prywatne, aby pobudzać inwestycje",
+        "reasoning": "Jasne prawa własności uruchamiają przemysł pozaziemski i ograniczają wydobycie na Ziemi."
+      },
+      "B": {
+        "label": "Międzynarodowe dobro wspólne z podziałem opłat licencyjnych",
+        "reasoning": "Kosmos należy do całej ludzkości; należy udzielać licencji na misje i dzielić się zyskami z surowców."
+      },
+      "C": {
+        "label": "Wstrzymać górnictwo komercyjne w celu ochrony naukowej",
+        "reasoning": "Chroni ciała niebieskie do czasu wypracowania dojrzałych międzynarodowych norm środowiskowych."
+      }
+    }
+  }
+}

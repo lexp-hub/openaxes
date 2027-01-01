@@ -1,7 +1,7 @@
 import { AxisSvgGlyph } from '@/components/icons/AxisIcon';
 import { CORE_AXES_ORDER, type AxisName } from '@/engine/dag/types';
 import { useThemeStore } from '@/engine/state/useTheme';
-import { AXIS_IT, UI_COPY } from '@/i18n/translations';
+import { AXIS_IT, AXIS_PL, L, UI_COPY } from '@/i18n/translations';
 import { useLocaleStore } from '@/i18n/useLocale';
 
 interface SpiderTopologyProps {
@@ -23,7 +23,6 @@ export function SpiderTopology({ positions, doubt }: SpiderTopologyProps) {
   const locale = useLocaleStore((s) => s.locale);
   const theme = useThemeStore((s) => s.theme);
   const isDark = theme === 'dark';
-  const isIt = locale === 'it';
   const t = UI_COPY[locale].results;
   const size = 440;
   const cx = size / 2;
@@ -143,7 +142,7 @@ export function SpiderTopology({ positions, doubt }: SpiderTopologyProps) {
             const posVal = positions[i] ?? 0;
             const pct = Math.round(((posVal + 100) / 200) * 100);
             const vCol = isDark ? VERTEX_COLORS[axis].dark : VERTEX_COLORS[axis].light;
-            const label = isIt ? AXIS_IT[axis].name : axis;
+            const label = L(locale, axis, AXIS_IT[axis].name, AXIS_PL[axis].name);
             const chipR = maxR + 48;
             const lx = cx + chipR * Math.cos(a);
             const ly = cy + chipR * Math.sin(a);

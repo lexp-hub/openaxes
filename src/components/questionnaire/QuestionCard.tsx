@@ -5,7 +5,8 @@ import { GlossaryText, GlossaryTooltip } from '@/components/questionnaire/Glossa
 import type { GlossaryEntry } from '@/data/glossary/terms';
 import type { QuestionNode, SubjectiveConfidence } from '@/engine/dag/types';
 import nodesItRaw from '@/i18n/nodes_it.json';
-import { AXIS_IT } from '@/i18n/translations';
+import nodesPlRaw from '@/i18n/nodes_pl.json';
+import { AXIS_IT, AXIS_PL, L } from '@/i18n/translations';
 import { useLocaleStore } from '@/i18n/useLocale';
 
 interface QuestionCardProps {
@@ -25,6 +26,16 @@ type NodeTranslation = {
 };
 
 const NODES_IT = nodesItRaw as Record<string, NodeTranslation>;
+const NODES_PL = nodesPlRaw as Record<string, NodeTranslation>;
+
+const AXIS_PLAIN_GUIDE_PL: Record<string, string> = {
+  Sovereignty: 'Pytanie dotyczy tego, kto ma ostateczne prawo podejmowania decyzji: instytucje centralne czy wspólnoty lokalne.',
+  Economy: 'Pytanie dotyczy organizacji zasobów, własności i wymiany: dobra wspólne, spółdzielnie czy wolne rynki.',
+  Culture: 'Pytanie dotyczy równowagi między wspólnymi tradycjami a pluralizmem i wolnością osobistą.',
+  Progress: 'Pytanie dotyczy tempa wdrażania nowych technologii (AI, biotech, energia) wobec ostrożności.',
+  Ecology: 'Pytanie dotyczy relacji między wzrostem przemysłowym a granicami ekologicznymi planety.',
+  Justice: 'Pytanie dotyczy celu systemu prawnego: kary i odstraszania czy mediacji i naprawy szkody.',
+};
 
 export function QuestionCard({
   node,
@@ -44,6 +55,7 @@ export function QuestionCard({
 
   const locale = useLocaleStore((s) => s.locale);
   const isIt = locale === 'it';
+  const isPl = locale === 'pl';
 
   useEffect(() => {
     setSelectedChoiceId(null);
@@ -56,12 +68,16 @@ export function QuestionCard({
     };
   }, [node.node_id]);
 
-  const itNode = isIt ? NODES_IT[node.node_id] : undefined;
-  const categoryName = isIt ? AXIS_IT[node.category].name : node.category;
+  const locNode = isIt ? NODES_IT[node.node_id] : isPl ? NODES_PL[node.node_id] : undefined;
+  const categoryName = isIt ? AXIS_IT[node.category].name : isPl ? AXIS_PL[node.category].name : node.category;
   const axisColor = AXIS_COLORS[node.category] ?? '#2D6F5B';
-  const plainGuide = isIt ? AXIS_PLAIN_GUIDE[node.category].it : AXIS_PLAIN_GUIDE[node.category].en;
-  const promptText = itNode?.prompt ?? node.prompt;
-  const contextText = itNode?.epistemic_context ?? node.epistemic_context;
+  const plainGuide = isIt
+    ? AXIS_PLAIN_GUIDE[node.category].it
+    : isPl
+    ? AXIS_PLAIN_GUIDE_PL[node.category] ?? AXIS_PLAIN_GUIDE[node.category].en
+    : AXIS_PLAIN_GUIDE[node.category].en;
+  const promptText = locNode?.prompt ?? node.prompt;
+  const contextText = locNode?.epistemic_context ?? node.epistemic_context;
 
   const handleOptionClick = useCallback(
     (choiceId: string) => {
@@ -166,7 +182,7 @@ export function QuestionCard({
             onClick={() => setShowUnderstand(true)}
           >
             <HelpCircle size={14} aria-hidden="true" />
-            {isIt ? 'Capisci' : 'Understand'}
+            {L(locale, 'Understand', 'Capisci', 'Wyjaśnij')}
           </button>
         </div>
 
@@ -184,9 +200,9 @@ export function QuestionCard({
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
           {node.choices.map((choice, idx) => {
             const isSelected = selectedChoiceId === choice.choice_id;
-            const itChoice = itNode?.choices?.[choice.choice_id];
-            const labelText = itChoice?.label ?? choice.label;
-            const reasoningText = itChoice?.reasoning ?? choice.reasoning;
+            const locChoice = locNode?.choices?.[choice.choice_id];
+            const labelText = locChoice?.label ?? choice.label;
+            const reasoningText = locChoice?.reasoning ?? choice.reasoning;
 
             return (
               <div
@@ -249,14 +265,14 @@ export function QuestionCard({
         {/* 5. Subjective certainty selector right below the answer choices */}
         <div className="oa-quiz-sure">
           <span style={{ color: 'var(--ink-strong)', fontWeight: 600 }}>
-            {isIt ? 'Quanto sei sicuro?' : 'How sure are you?'}
+            {L(locale, 'How sure are you?', 'Quanto sei sicuro?', 'Jak bardzo jesteś pewien?')}
           </span>
-          <div style={{ display: 'inline-flex', gap: '6px' }} role="group" aria-label={isIt ? 'Sicurezza soggettiva' : 'Subjective certainty'}>
+          <div style={{ display: 'inline-flex', gap: '6px' }} role="group" aria-label={L(locale, 'Subjective certainty', 'Sicurezza soggettiva', 'Pewność odpowiedzi')}>
             {(
               [
-                [1, isIt ? 'Poco' : 'Low'],
-                [2, isIt ? 'Media' : 'Medium'],
-                [3, isIt ? 'Alta' : 'High'],
+                [1, L(locale, 'Low', 'Poco', 'Słabo')],
+                [2, L(locale, 'Medium', 'Media', 'Średnio')],
+                [3, L(locale, 'High', 'Alta', 'Bardzo')],
               ] as [SubjectiveConfidence, string][]
             ).map(([level, lbl]) => {
               const active = confidence === level;
@@ -305,7 +321,7 @@ export function QuestionCard({
                 onClick={onUndo}
               >
                 <ArrowLeft size={14} aria-hidden="true" />
-                {isIt ? 'Indietro' : 'Back'}
+                {L(locale, 'Back', 'Indietro', 'Wstecz')}
               </button>
             )}
             {canDefer && onDefer && (
@@ -316,7 +332,7 @@ export function QuestionCard({
                 onClick={handleDefer}
               >
                 <RotateCcw size={13} aria-hidden="true" />
-                {isIt ? 'Rimanda' : 'Skip'}
+                {L(locale, 'Skip', 'Rimanda', 'Pomiń')}
               </button>
             )}
           </div>
@@ -328,14 +344,14 @@ export function QuestionCard({
           className="oa-modal-backdrop"
           role="dialog"
           aria-modal="true"
-          aria-label={isIt ? 'Capisci questa domanda' : 'Understand this question'}
+          aria-label={L(locale, 'Understand this question', 'Capisci questa domanda', 'Wyjaśnienie pytania')}
           onClick={() => setShowUnderstand(false)}
         >
           <div className="oa-modal-card" onClick={(e) => e.stopPropagation()}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px', marginBottom: '12px' }}>
               <div>
                 <h3 style={{ margin: '0 0 4px', fontSize: '1.18rem', color: 'var(--ink-strong)' }}>
-                  {isIt ? 'Capisci questa domanda' : 'Understand this question'}
+                  {L(locale, 'Understand this question', 'Capisci questa domanda', 'Wyjaśnienie pytania')}
                 </h3>
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.84rem', color: axisColor, fontWeight: 600 }}>
                   <AxisIcon axis={node.category} size={14} color={axisColor} />
@@ -346,7 +362,7 @@ export function QuestionCard({
                 type="button"
                 className="oa-theme-btn"
                 onClick={() => setShowUnderstand(false)}
-                aria-label={isIt ? 'Chiudi' : 'Close'}
+                aria-label={L(locale, 'Close', 'Chiudi', 'Zamknij')}
               >
                 <X size={16} aria-hidden="true" />
               </button>
@@ -364,9 +380,9 @@ export function QuestionCard({
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: 0 }}>
               {node.choices.map((choice, idx) => {
-                const itChoice = itNode?.choices?.[choice.choice_id];
-                const labelText = itChoice?.label ?? choice.label;
-                const reasoningText = itChoice?.reasoning ?? choice.reasoning;
+                const locChoice = locNode?.choices?.[choice.choice_id];
+                const labelText = locChoice?.label ?? choice.label;
+                const reasoningText = locChoice?.reasoning ?? choice.reasoning;
                 return (
                   <div
                     key={choice.choice_id}

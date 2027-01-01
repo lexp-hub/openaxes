@@ -8,6 +8,7 @@
  */
 
 import type { AxisName } from '@/engine/dag/types';
+import type { Locale } from '@/i18n/useLocale';
 
 export interface GlossaryEntry {
   id: string;
@@ -495,7 +496,7 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
 
 export function getGlossaryExplanation(
   entry: GlossaryEntry,
-  locale: 'en' | 'it',
+  locale: Locale,
   axis?: AxisName
 ): { text: string; contextual: boolean } {
   const ctx = axis ? entry.byAxis?.[axis] : undefined;
@@ -524,9 +525,9 @@ export interface GlossaryMatch {
  */
 export function findGlossaryTerms(
   text: string,
-  locale: 'en' | 'it'
+  locale: Locale
 ): GlossaryMatch[] {
-  if (!text) return [];
+  if (!text || locale === 'pl') return [];
   const lower = text.toLowerCase();
   const candidates: { pattern: string; entry: GlossaryEntry }[] = [];
   for (const entry of GLOSSARY_ENTRIES) {

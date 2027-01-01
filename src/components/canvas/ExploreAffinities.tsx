@@ -9,7 +9,7 @@ import {
   encodeCompareHash,
   projectToCompass,
 } from '@/engine/math/projection';
-import { AXIS_IT } from '@/i18n/translations';
+import { AXIS_IT, AXIS_PL, L } from '@/i18n/translations';
 import { useLocaleStore } from '@/i18n/useLocale';
 import { MiniFlag } from './IdentityEmblemBadge';
 
@@ -59,7 +59,7 @@ export function ExploreAffinities({
   rankedAnchors,
 }: ExploreAffinitiesProps) {
   const locale = useLocaleStore((s) => s.locale);
-  const isIt = locale === 'it';
+  const axisLabel = (axis: AxisName) => L(locale, axis, AXIS_IT[axis].name, AXIS_PL[axis].name);
 
   const [tab, setTab] = useState<TabKey>('thinkers');
   const [region, setRegion] = useState<RegionFilter>('all');
@@ -123,20 +123,20 @@ export function ExploreAffinities({
   const catalogEntries = [
     ...rankedAnchors.map((m) => ({
       id: `anchor:${m.anchor.anchor_id}`,
-      type: isIt ? 'Pensatore' : 'Thinker',
+      type: L(locale, 'Thinker', 'Pensatore', 'Myśliciel'),
       label: `${m.anchor.thinker_name} — ${m.anchor.label}`,
       vector: m.anchor.target_vector,
     })),
     ...SYSTEMS.map((s) => ({
       id: `sys:${s.id}`,
-      type: isIt ? 'Sistema' : 'Country',
-      label: isIt ? s.name_it : s.name_en,
+      type: L(locale, 'Country', 'Sistema', 'Kraj'),
+      label: locale === 'it' ? s.name_it : s.name_en,
       vector: s.vector,
     })),
     ...MOVEMENTS.map((m) => ({
       id: `mov:${m.id}`,
-      type: isIt ? 'Movimento' : 'Movement',
-      label: isIt ? m.name_it : m.name_en,
+      type: L(locale, 'Movement', 'Movimento', 'Ruch'),
+      label: locale === 'it' ? m.name_it : m.name_en,
       vector: m.vector,
     })),
   ];
@@ -149,10 +149,10 @@ export function ExploreAffinities({
   const peerCompass = peer ? projectToCompass(new Float64Array(peer.p)) : null;
 
   const tabs: { key: TabKey; label: string }[] = [
-    { key: 'thinkers', label: isIt ? 'Pensatori' : 'Thinkers' },
-    { key: 'countries', label: isIt ? 'Paesi & Sistemi' : 'Countries & Systems' },
-    { key: 'movements', label: isIt ? 'Movimenti & Partiti' : 'Movements & Parties' },
-    { key: 'compare', label: isIt ? 'Confronta' : 'Compare' },
+    { key: 'thinkers', label: L(locale, 'Thinkers', 'Pensatori', 'Myśliciele') },
+    { key: 'countries', label: L(locale, 'Countries & Systems', 'Paesi & Sistemi', 'Kraje i systemy') },
+    { key: 'movements', label: L(locale, 'Movements & Parties', 'Movimenti & Partiti', 'Ruchy i partie') },
+    { key: 'compare', label: L(locale, 'Compare', 'Confronta', 'Porównaj') },
   ];
 
   return (
@@ -177,12 +177,15 @@ export function ExploreAffinities({
       >
         <div>
           <h3 className="oa-serif" style={{ margin: 0, fontSize: '24px' }}>
-            {isIt ? 'Esplora Affinità' : 'Explore Affinities'}
+            {L(locale, 'Explore Affinities', 'Esplora Affinità', 'Odkryj zbieżności')}
           </h3>
           <p className="oa-muted" style={{ margin: '4px 0 0', fontSize: '0.82rem' }}>
-            {isIt
-              ? 'Scala 0–100%: vicinanza media sui 6 assi (100% = identico, 50% = metà strada, 0% = opposto), ordinata sempre in modo decrescente.'
-              : '0–100% scale: 6-axis average proximity (100% = identical, 50% = halfway, 0% = opposite), always sorted highest first.'}
+            {L(
+              locale,
+              '0–100% scale: 6-axis average proximity (100% = identical, 50% = halfway, 0% = opposite), always sorted highest first.',
+              'Scala 0–100%: vicinanza media sui 6 assi (100% = identico, 50% = metà strada, 0% = opposto), ordinata sempre in modo decrescente.',
+              'Skala 0–100%: średnie dopasowanie na 6 osiach (100% = identyczne, 50% = w połowie drogi, 0% = przeciwne), sortowane malejąco.'
+            )}
           </p>
         </div>
 
@@ -277,22 +280,22 @@ export function ExploreAffinities({
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
                   <MiniFlag id={sys.id} colors={sys.flag_colors} width={24} height={16} />
-                  <strong>{isIt ? sys.name_it : sys.name_en}</strong>
+                  <strong>{locale === 'it' ? sys.name_it : sys.name_en}</strong>
                 </div>
                 <span className="oa-mono" style={{ fontWeight: 700 }}>
                   {Math.round(sys.fitPct)}%
                 </span>
               </div>
               <div style={{ fontSize: '0.82rem', color: 'var(--quiet)', marginBottom: '6px' }}>
-                {isIt ? sys.system_it : sys.system_en}
+                {locale === 'it' ? sys.system_it : sys.system_en}
               </div>
               <div style={{ fontSize: '0.82rem' }}>
-                <strong>{isIt ? 'Allineamento:' : 'Alignment:'}</strong>{' '}
-                {isIt ? sys.alignment_it : sys.alignment_en}
+                <strong>{L(locale, 'Alignment:', 'Allineamento:', 'Zbieżność:')}</strong>{' '}
+                {locale === 'it' ? sys.alignment_it : sys.alignment_en}
               </div>
               <div style={{ fontSize: '0.82rem', color: 'var(--quiet)', marginTop: '2px' }}>
-                <strong>{isIt ? 'Attrito:' : 'Friction:'}</strong>{' '}
-                {isIt ? sys.friction_it : sys.friction_en}
+                <strong>{L(locale, 'Friction:', 'Attrito:', 'Napięcie:')}</strong>{' '}
+                {locale === 'it' ? sys.friction_it : sys.friction_en}
               </div>
             </div>
           ))}
@@ -304,14 +307,14 @@ export function ExploreAffinities({
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center' }}>
             <span className="oa-mono" style={{ fontSize: '12px', color: 'var(--quiet)' }}>
-              {isIt ? 'Filtro regionale:' : 'Region:'}
+              {L(locale, 'Region:', 'Filtro regionale:', 'Region:')}
             </span>
             {(
               [
-                ['all', isIt ? 'Tutti' : 'All'],
-                ['italia_eu', isIt ? 'Italia & Europa' : 'Italy & Europe'],
-                ['global', isIt ? 'Globale' : 'Global'],
-                ['historical', isIt ? 'Storici' : 'Historical'],
+                ['all', L(locale, 'All', 'Tutti', 'Wszystkie')],
+                ['italia_eu', L(locale, 'Italy & Europe', 'Italia & Europa', 'Włochy i Europa')],
+                ['global', L(locale, 'Global', 'Globale', 'Globalne')],
+                ['historical', L(locale, 'Historical', 'Storici', 'Historyczne')],
               ] as [RegionFilter, string][]
             ).map(([key, label]) => (
               <button
@@ -345,14 +348,14 @@ export function ExploreAffinities({
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
                     <MiniFlag id={mov.id} colors={mov.flag_colors} width={22} height={15} />
-                    <strong>{isIt ? mov.name_it : mov.name_en}</strong>
+                    <strong>{locale === 'it' ? mov.name_it : mov.name_en}</strong>
                   </div>
                   <span className="oa-mono" style={{ fontWeight: 700 }}>
                     {Math.round(mov.fitPct)}%
                   </span>
                 </div>
                 <p className="oa-muted" style={{ margin: '4px 0 0', fontSize: '0.84rem' }}>
-                  {isIt ? mov.summary_it : mov.summary_en}
+                  {locale === 'it' ? mov.summary_it : mov.summary_en}
                 </p>
               </div>
             ))}
@@ -377,17 +380,16 @@ export function ExploreAffinities({
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center' }}>
               <button type="button" className="oa-btn oa-btn-primary" onClick={handleCopyCompareLink}>
                 {copied
-                  ? isIt
-                    ? 'Link copiato ✓'
-                    : 'Link copied ✓'
-                  : isIt
-                  ? 'Copia link confronto'
-                  : 'Copy compare link'}
+                  ? L(locale, 'Link copied ✓', 'Link copiato ✓', 'Link skopiowany ✓')
+                  : L(locale, 'Copy compare link', 'Copia link confronto', 'Kopiuj link porównania')}
               </button>
               <span className="oa-muted" style={{ fontSize: '0.84rem' }}>
-                {isIt
-                  ? 'Condividi l’URL o incolla il link di un amico qui sotto per sovrapporre i due profili.'
-                  : 'Share your URL or paste a friend’s link below to overlay both profiles.'}
+                {L(
+                  locale,
+                  'Share your URL or paste a friend’s link below to overlay both profiles.',
+                  'Condividi l’URL o incolla il link di un amico qui sotto per sovrapporre i due profili.',
+                  'Udostępnij URL lub wklej link znajomego poniżej, aby nałożyć oba profile.'
+                )}
               </span>
             </div>
 
@@ -399,7 +401,7 @@ export function ExploreAffinities({
                   setPasteInput(e.target.value);
                   if (pasteError) setPasteError(false);
                 }}
-                placeholder={isIt ? 'Incolla link #compare=... di un amico' : 'Paste friend’s #compare=... link'}
+                placeholder={L(locale, 'Paste friend’s #compare=... link', 'Incolla link #compare=... di un amico', 'Wklej link #compare=... znajomego')}
                 style={{
                   flex: '1 1 240px',
                   minWidth: 0,
@@ -417,21 +419,26 @@ export function ExploreAffinities({
                 style={{ padding: '8px 14px', fontSize: '13px', fontWeight: 600 }}
                 onClick={handlePasteCompare}
               >
-                {isIt ? 'Confronta →' : 'Compare →'}
+                {L(locale, 'Compare →', 'Confronta →', 'Porównaj →')}
               </button>
             </div>
             {pasteError && (
               <span style={{ fontSize: '0.8rem', color: '#B45309' }}>
-                {isIt ? 'Link di confronto non valido. Verifica che contenga #compare=...' : 'Invalid compare link. Make sure it includes #compare=...'}
+                {L(
+                  locale,
+                  'Invalid compare link. Make sure it includes #compare=...',
+                  'Link di confronto non valido. Verifica che contenga #compare=...',
+                  'Nieprawidłowy link porównania. Upewnij się, że zawiera #compare=...'
+                )}
               </span>
             )}
 
             {peer && peerCompass && (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '4px' }}>
                 <div className="oa-mono" style={{ fontSize: '0.8rem', color: 'var(--quiet)' }}>
-                  {isIt ? 'Confronto attivo:' : 'Comparing with shared profile:'} ({peer.m}) ·{' '}
-                  {isIt ? 'Tu' : 'You'}: ({myCompass.x.toFixed(0)}, {myCompass.y.toFixed(0)}) vs{' '}
-                  {isIt ? 'Altro' : 'Peer'}: ({peerCompass.x.toFixed(0)}, {peerCompass.y.toFixed(0)})
+                  {L(locale, 'Comparing with shared profile:', 'Confronto attivo:', 'Porównanie z profilem:')} ({peer.m}) ·{' '}
+                  {L(locale, 'You', 'Tu', 'Ty')}: ({myCompass.x.toFixed(0)}, {myCompass.y.toFixed(0)}) vs{' '}
+                  {L(locale, 'Peer', 'Altro', 'Drugi')}: ({peerCompass.x.toFixed(0)}, {peerCompass.y.toFixed(0)})
                 </div>
 
                 <div className="oa-grid-2">
@@ -439,7 +446,7 @@ export function ExploreAffinities({
                     const mine = positions[idx] ?? 0;
                     const theirs = peer.p[idx] ?? 0;
                     const delta = Math.abs(mine - theirs);
-                    const label = isIt ? AXIS_IT[axis].name : axis;
+                    const label = axisLabel(axis);
                     return (
                       <div
                         key={axis}
@@ -479,12 +486,15 @@ export function ExploreAffinities({
           >
             <div>
               <strong style={{ fontSize: '0.96rem', color: 'var(--ink-strong)' }}>
-                {isIt ? 'Analisi comparativa con l’Atlante' : 'Compare against the Atlas'}
+                {L(locale, 'Compare against the Atlas', 'Analisi comparativa con l’Atlante', 'Porównaj z Atlasem')}
               </strong>
               <p className="oa-muted" style={{ margin: '2px 0 0', fontSize: '0.82rem' }}>
-                {isIt
-                  ? 'Confronta i tuoi 6 assi con qualsiasi pensatore, paese o movimento.'
-                  : 'Compare your 6 axes head-to-head with any thinker, country, or movement.'}
+                {L(
+                  locale,
+                  'Compare your 6 axes head-to-head with any thinker, country, or movement.',
+                  'Confronta i tuoi 6 assi con qualsiasi pensatore, paese o movimento.',
+                  'Porównaj swoje 6 osi z dowolnym myślicielem, krajem lub ruchem.'
+                )}
               </p>
             </div>
 
@@ -492,7 +502,7 @@ export function ExploreAffinities({
               type="search"
               value={catalogQuery}
               onChange={(e) => setCatalogQuery(e.target.value)}
-              placeholder={isIt ? 'Cerca es. Keynes, Svizzera, Chomsky…' : 'Search e.g. Keynes, Switzerland, Chomsky…'}
+              placeholder={L(locale, 'Search e.g. Keynes, Switzerland, Chomsky…', 'Cerca es. Keynes, Svizzera, Chomsky…', 'Szukaj np. Keynes, Szwajcaria, Chomsky…')}
               style={{
                 padding: '9px 13px',
                 borderRadius: '999px',
@@ -535,7 +545,7 @@ export function ExploreAffinities({
                       {selectedCatalog.label}
                     </strong>
                     <span className="oa-pill" style={{ background: 'var(--btn-primary-bg)', borderColor: 'var(--btn-primary-bg)', color: 'var(--btn-primary-fg)', fontWeight: 700 }}>
-                      {Math.round(overall.fitPct)}% {isIt ? 'affinità' : 'match'}
+                      {Math.round(overall.fitPct)}% {L(locale, 'match', 'affinità', 'zgodność')}
                     </span>
                   </div>
                   <div className="oa-grid-2">
@@ -543,7 +553,7 @@ export function ExploreAffinities({
                       const mine = positions[idx] ?? 0;
                       const theirs = selectedCatalog.vector[axis] ?? 0;
                       const delta = Math.abs(mine - theirs);
-                      const label = isIt ? AXIS_IT[axis].name : axis;
+                      const label = axisLabel(axis);
                       return (
                         <div
                           key={axis}

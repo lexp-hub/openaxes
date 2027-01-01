@@ -19,6 +19,7 @@ import catalogData from '@/data/catalog/tests.json';
 import { getQuestionsForLengthMode } from '@/engine/catalog/runner';
 import type { CatalogLengthMode, CatalogTestDef } from '@/engine/catalog/types';
 import { useOpenAxesStore } from '@/engine/state/store';
+import { L } from '@/i18n/translations';
 import { useLocaleStore } from '@/i18n/useLocale';
 
 const STANDALONE_TESTS = catalogData as CatalogTestDef[];
@@ -27,10 +28,13 @@ interface DeckCard {
   id: string;
   tag_en: string;
   tag_it: string;
+  tag_pl: string;
   title_en: string;
   title_it: string;
+  title_pl: string;
   desc_en: string;
   desc_it: string;
+  desc_pl: string;
   accent: string;
   icon: string;
   kind: 'openaxes' | 'values' | 'catalog';
@@ -49,16 +53,28 @@ const FEATURED_IDS = [
   'moral_ethics',
 ];
 
-const TAG_MAP: Record<string, { en: string; it: string }> = {
-  econ_architecture: { en: 'Economics', it: 'Economia' },
-  left_spectrum: { en: 'Ideologies', it: 'Ideologie' },
-  right_spectrum: { en: 'Ideologies', it: 'Ideologie' },
-  liberty_spectrum: { en: 'Ideologies', it: 'Ideologie' },
-  democracy_design: { en: 'Democracy & State', it: 'Democrazia e Stato' },
-  europe_identity: { en: 'Geopolitics & Europe', it: 'Geopolitica ed Europa' },
-  cultural_spectrum: { en: 'Ethics & Culture', it: 'Etica e Cultura' },
-  unorthodox_econ_minigame: { en: 'Economics', it: 'Economia' },
-  moral_ethics: { en: 'Ethics & Culture', it: 'Etica e Cultura' },
+const TAG_MAP: Record<string, { en: string; it: string; pl: string }> = {
+  econ_architecture: { en: 'Economics', it: 'Economia', pl: 'Ekonomia' },
+  left_spectrum: { en: 'Ideologies', it: 'Ideologie', pl: 'Ideologie' },
+  right_spectrum: { en: 'Ideologies', it: 'Ideologie', pl: 'Ideologie' },
+  liberty_spectrum: { en: 'Ideologies', it: 'Ideologie', pl: 'Ideologie' },
+  democracy_design: { en: 'Democracy & State', it: 'Democrazia e Stato', pl: 'Demokracja i państwo' },
+  europe_identity: { en: 'Geopolitics & Europe', it: 'Geopolitica ed Europa', pl: 'Geopolityka i Europa' },
+  cultural_spectrum: { en: 'Ethics & Culture', it: 'Etica e Cultura', pl: 'Etyka i kultura' },
+  unorthodox_econ_minigame: { en: 'Economics', it: 'Economia', pl: 'Ekonomia' },
+  moral_ethics: { en: 'Ethics & Culture', it: 'Etica e Cultura', pl: 'Etyka i kultura' },
+};
+
+const TEST_PL_DESC: Record<string, { title: string; desc: string }> = {
+  econ_architecture: { title: 'Architektura ekonomiczna', desc: 'Mapuje sposób organizacji własności, kredytu, cen i władzy w miejscu pracy.' },
+  left_spectrum: { title: 'Nurty lewicowe i socjalistyczne', desc: 'Rozróżnia socjaldemokrację, komunizm rad, anarchosyndykalizm i nurty postlewicowe.' },
+  right_spectrum: { title: 'Nurty prawicowe i konserwatywne', desc: 'Pokazuje różnice między liberalnym konserwatyzmem, tradycjonalizmem i dystrybucjonizmem.' },
+  liberty_spectrum: { title: 'Nurty wolnościowe i antyautorytarne', desc: 'Bada mutualizm, egoizm, komunalizm, wolnościowość obywatelską i anarchokapitalizm.' },
+  democracy_design: { title: 'Projektowanie demokracji', desc: 'Porównuje referenda, parlamenty, losowanie, sądownictwo i federalizm.' },
+  europe_identity: { title: 'Integracja i suwerenność Europy', desc: 'Ocenia federację europejską, konfederację narodów i unię społeczną.' },
+  cultural_spectrum: { title: 'Kultura, tożsamość i wolności', desc: 'Mierzy podejście do wolności słowa, autonomii, świeckości i ciągłości kulturowej.' },
+  unorthodox_econ_minigame: { title: 'Arena nieortodoksyjnych ekonomii', desc: 'Porównuje georgizm, Freiwirtschaft, dystrybucjonizm, mutualizm i planowanie cybernetyczne.' },
+  moral_ethics: { title: 'Fundamenty moralne i etyka', desc: 'Określa etyczny kompas między konsekwencjalizmem, obowiązkiem, cnotą i lojalnością.' },
 };
 
 function DeckIcon({ icon, color }: { icon: string; color: string }) {
@@ -95,7 +111,6 @@ function DeckIcon({ icon, color }: { icon: string; color: string }) {
 export function CardStackShowcase() {
   const router = useRouter();
   const locale = useLocaleStore((s) => s.locale);
-  const isIt = locale === 'it';
   const startSession = useOpenAxesStore((s) => s.startSession);
 
   const deck: DeckCard[] = useMemo(() => {
@@ -104,10 +119,13 @@ export function CardStackShowcase() {
         id: 'openaxes_core',
         tag_en: 'Main Test',
         tag_it: 'Test principale',
+        tag_pl: 'Test główny',
         title_en: 'OpenAxes',
         title_it: 'OpenAxes',
+        title_pl: 'OpenAxes',
         desc_en: 'Six axes, branching follow-ups, reasoning tree, and full profile.',
         desc_it: 'Sei assi, approfondimenti ramificati, albero delle scelte e profilo completo.',
+        desc_pl: 'Sześć osi, pytania pogłębiające, drzewo rozumowania i pełny profil.',
         accent: '#234739',
         icon: 'compass',
         kind: 'openaxes',
@@ -117,10 +135,13 @@ export function CardStackShowcase() {
         id: 'oa_openvalues',
         tag_en: 'Democracy & State',
         tag_it: 'Democrazia e Stato',
+        tag_pl: 'Demokracja i państwo',
         title_en: 'OpenValues',
         title_it: 'OpenValues',
+        title_pl: 'OpenValues',
         desc_en: 'Short decision tree mapping 36 outcomes, 8 emblems, and your matching form of government.',
         desc_it: 'Albero decisionale rapido con 36 esiti, 8 emblemi e forma di governo più affine.',
+        desc_pl: 'Krótkie drzewo decyzyjne z 36 wynikami, 8 emblematami i najbliższą formą rządu.',
         accent: '#0F766E',
         icon: 'shield',
         kind: 'values',
@@ -135,10 +156,13 @@ export function CardStackShowcase() {
         id: t.id,
         tag_en: TAG_MAP[id]?.en ?? 'Archive',
         tag_it: TAG_MAP[id]?.it ?? 'Archivio',
+        tag_pl: TAG_MAP[id]?.pl ?? 'Archiwum',
         title_en: t.title_en,
         title_it: t.title_it,
+        title_pl: TEST_PL_DESC[id]?.title ?? t.title_en,
         desc_en: t.desc_en,
         desc_it: t.desc_it,
+        desc_pl: TEST_PL_DESC[id]?.desc ?? t.desc_en,
         accent: t.accent,
         icon: t.icon,
         kind: 'catalog',
@@ -212,11 +236,11 @@ export function CardStackShowcase() {
         }}
       >
         <h2 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(26px, 3.2vw, 34px)' }}>
-          {isIt ? 'Esplora gli altri test.' : 'Browse other tests.'}
+          {L(locale, 'Browse other tests.', 'Esplora gli altri test.', 'Przeglądaj inne testy.')}
         </h2>
 
         <Link href="/tests" className="oa-btn oa-btn-secondary" style={{ fontSize: '13.5px', padding: '9px 16px' }}>
-          {isIt ? 'Apri Archivio completo →' : 'Open full Archive →'}
+          {L(locale, 'Open full Archive →', 'Apri Archivio completo →', 'Otwórz pełne Archiwum →')}
         </Link>
       </div>
 
@@ -236,7 +260,7 @@ export function CardStackShowcase() {
           type="button"
           className="oa-deck-arrow"
           onClick={goPrev}
-          aria-label={isIt ? 'Scheda precedente' : 'Previous card'}
+          aria-label={L(locale, 'Previous card', 'Scheda precedente', 'Poprzednia karta')}
           style={{
             width: '46px',
             height: '46px',
@@ -343,10 +367,10 @@ export function CardStackShowcase() {
                             marginBottom: '4px',
                           }}
                         >
-                          {(isIt ? card.tag_it : card.tag_en).toUpperCase()}
+                          {L(locale, card.tag_en, card.tag_it, card.tag_pl).toUpperCase()}
                         </span>
                         <h3 style={{ margin: 0, fontFamily: 'var(--sans)', fontWeight: 700, fontSize: '18px', lineHeight: 1.2, letterSpacing: '-0.015em', color: 'var(--ink-strong)' }}>
-                          {isIt ? card.title_it : card.title_en}
+                          {L(locale, card.title_en, card.title_it, card.title_pl)}
                         </h3>
                       </div>
                     </div>
@@ -364,7 +388,7 @@ export function CardStackShowcase() {
                         flexShrink: 0,
                       }}
                     >
-                      {String(cardIdx + 1).padStart(2, '0')} / {String(total).padStart(2, '0')} · {isIt ? 'Selezione' : 'Curated'}
+                      {String(cardIdx + 1).padStart(2, '0')} / {String(total).padStart(2, '0')} · {L(locale, 'Curated', 'Selezione', 'Wybrane')}
                     </span>
                   </div>
 
@@ -380,7 +404,7 @@ export function CardStackShowcase() {
                       overflow: 'hidden',
                     }}
                   >
-                    {isIt ? card.desc_it : card.desc_en}
+                    {L(locale, card.desc_en, card.desc_it, card.desc_pl)}
                   </p>
 
                   <div
@@ -396,10 +420,13 @@ export function CardStackShowcase() {
                   >
                     <span className="oa-mono" style={{ fontSize: '12px', color: 'var(--quiet)' }}>
                       {card.kind === 'values'
-                        ? isIt ? '4 bivi rapidi' : '4 branching steps'
-                        : isIt
-                          ? `3 durate · fino a ${card.counts.yggdrasil} dom.`
-                          : `3 lengths · up to ${card.counts.yggdrasil} Q`}
+                        ? L(locale, '4 branching steps', '4 bivi rapidi', '4 krótkie kroki')
+                        : L(
+                            locale,
+                            `3 lengths · up to ${card.counts.yggdrasil} Q`,
+                            `3 durate · fino a ${card.counts.yggdrasil} dom.`,
+                            `3 długości · do ${card.counts.yggdrasil} pyt.`
+                          )}
                     </span>
                     <button
                       type="button"
@@ -412,8 +439,8 @@ export function CardStackShowcase() {
                       }}
                     >
                       {card.kind === 'values'
-                        ? isIt ? 'Avvia OpenValues →' : 'Start OpenValues →'
-                        : isIt ? 'Avvia test →' : 'Start test →'}
+                        ? L(locale, 'Start OpenValues →', 'Avvia OpenValues →', 'Uruchom OpenValues →')
+                        : L(locale, 'Start test →', 'Avvia test →', 'Rozpocznij test →')}
                     </button>
                   </div>
                 </div>
@@ -425,7 +452,7 @@ export function CardStackShowcase() {
           type="button"
           className="oa-deck-arrow"
           onClick={goNext}
-          aria-label={isIt ? 'Scheda successiva' : 'Next card'}
+          aria-label={L(locale, 'Next card', 'Scheda successiva', 'Następna karta')}
           style={{
             width: '46px',
             height: '46px',
@@ -452,7 +479,7 @@ export function CardStackShowcase() {
             key={card.id}
             type="button"
             onClick={() => setActiveIndex(i)}
-            aria-label={`${isIt ? 'Vai a' : 'Go to'} ${isIt ? card.title_it : card.title_en}`}
+            aria-label={`${L(locale, 'Go to', 'Vai a', 'Przejdź do')} ${L(locale, card.title_en, card.title_it, card.title_pl)}`}
             style={{
               width: i === activeIndex ? '26px' : '9px',
               height: '9px',

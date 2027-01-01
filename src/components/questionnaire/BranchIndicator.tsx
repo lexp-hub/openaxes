@@ -1,5 +1,6 @@
 import { MODE_CONFIGS } from '@/engine/dag/traversal';
 import type { TestMode } from '@/engine/dag/types';
+import { L } from '@/i18n/translations';
 import { useLocaleStore } from '@/i18n/useLocale';
 
 interface BranchIndicatorProps {
@@ -14,7 +15,6 @@ export function BranchIndicator({
   isReviewingDeferred = false,
 }: BranchIndicatorProps) {
   const locale = useLocaleStore((s) => s.locale);
-  const isIt = locale === 'it';
   const config = MODE_CONFIGS[mode];
   const current = Math.min(config.targetNodes, visitedCount + 1);
   const progressPct = Math.min(100, Math.round((visitedCount / config.targetNodes) * 100));
@@ -55,7 +55,7 @@ export function BranchIndicator({
         </span>
         {isReviewingDeferred && (
           <span style={{ fontSize: '0.82rem', color: 'var(--accent-em)', fontWeight: 500 }}>
-            {isIt ? 'Ripasso rimandate' : 'Reviewing skipped'}
+            {L(locale, 'Reviewing skipped', 'Ripasso rimandate', 'Przegląd pominiętych')}
           </span>
         )}
       </div>

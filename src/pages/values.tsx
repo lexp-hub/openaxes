@@ -34,30 +34,32 @@ import {
   rankFormsOfGovernment,
 } from '@/engine/math/projectionsExtended';
 import { useOpenAxesStore } from '@/engine/state/store';
-import { useLocaleStore } from '@/i18n/useLocale';
+import { CORE_VALUE_PL, pickText } from '@/i18n/pl_labels';
+import { L } from '@/i18n/translations';
+import { Locale, useLocaleStore } from '@/i18n/useLocale';
 
-const QUESTION_TOPIC_LABELS: Record<string, { en: string; it: string }> = {
-  Q_ECON: { en: 'Economy', it: 'Economia' },
-  Q_COM_SOV: { en: 'Governance & Power', it: 'Governo e Potere' },
-  Q_COM_FOCUS: { en: 'Social Priorities', it: 'Priorità Sociali' },
-  Q_COM_JUST: { en: 'Justice & Law', it: 'Giustizia e Legge' },
-  Q_COM_ECO: { en: 'Ecology & Growth', it: 'Ecologia e Crescita' },
-  Q_COM_CORP: { en: 'Production & Work', it: 'Produzione e Lavoro' },
-  Q_COM_AUTON: { en: 'Local Autonomy', it: 'Autonomia Locale' },
-  Q_MIX_GOV: { en: 'Democratic Model', it: 'Modello Democratico' },
-  Q_MIX_WELFARE: { en: 'Welfare & Property', it: 'Welfare e Proprietà' },
-  Q_MIX_CIVIC: { en: 'Civic Identity', it: 'Identità Civica' },
-  Q_MIX_RULES: { en: 'Market Rules', it: 'Regole di Mercato' },
-  Q_MIX_HETERO: { en: 'Economic Alternatives', it: 'Modelli Economici' },
-  Q_MKT_SOV: { en: 'State & Freedom', it: 'Stato e Libertà' },
-  Q_MKT_TECH: { en: 'Progress & Society', it: 'Progresso e Società' },
-  Q_MKT_ORDER: { en: 'Authority & Order', it: 'Autorità e Ordine' },
-  CAL_SOV: { en: 'Sovereignty', it: 'Sovranità' },
-  CAL_ECON: { en: 'Economy', it: 'Economia' },
-  CAL_CULT: { en: 'Culture', it: 'Cultura' },
-  CAL_PROG: { en: 'Progress', it: 'Progresso' },
-  CAL_ECO: { en: 'Ecology', it: 'Ecologia' },
-  CAL_JUST: { en: 'Justice', it: 'Giustizia' },
+const QUESTION_TOPIC_LABELS: Record<string, { en: string; it: string; pl: string }> = {
+  Q_ECON: { en: 'Economy', it: 'Economia', pl: 'Ekonomia' },
+  Q_COM_SOV: { en: 'Governance & Power', it: 'Governo e Potere', pl: 'Rządy i władza' },
+  Q_COM_FOCUS: { en: 'Social Priorities', it: 'Priorità Sociali', pl: 'Priorytety społeczne' },
+  Q_COM_JUST: { en: 'Justice & Law', it: 'Giustizia e Legge', pl: 'Sprawiedliwość i prawo' },
+  Q_COM_ECO: { en: 'Ecology & Growth', it: 'Ecologia e Crescita', pl: 'Ekologia i wzrost' },
+  Q_COM_CORP: { en: 'Production & Work', it: 'Produzione e Lavoro', pl: 'Produkcja i praca' },
+  Q_COM_AUTON: { en: 'Local Autonomy', it: 'Autonomia Locale', pl: 'Autonomia lokalna' },
+  Q_MIX_GOV: { en: 'Democratic Model', it: 'Modello Democratico', pl: 'Model demokracji' },
+  Q_MIX_WELFARE: { en: 'Welfare & Property', it: 'Welfare e Proprietà', pl: 'Dobrobyt i własność' },
+  Q_MIX_CIVIC: { en: 'Civic Identity', it: 'Identità Civica', pl: 'Tożsamość obywatelska' },
+  Q_MIX_RULES: { en: 'Market Rules', it: 'Regole di Mercato', pl: 'Zasady rynku' },
+  Q_MIX_HETERO: { en: 'Economic Alternatives', it: 'Modelli Economici', pl: 'Modele ekonomiczne' },
+  Q_MKT_SOV: { en: 'State & Freedom', it: 'Stato e Libertà', pl: 'Państwo i wolność' },
+  Q_MKT_TECH: { en: 'Progress & Society', it: 'Progresso e Società', pl: 'Postęp i społeczeństwo' },
+  Q_MKT_ORDER: { en: 'Authority & Order', it: 'Autorità e Ordine', pl: 'Autorytet i porządek' },
+  CAL_SOV: { en: 'Sovereignty', it: 'Sovranità', pl: 'Suwerenność' },
+  CAL_ECON: { en: 'Economy', it: 'Economia', pl: 'Ekonomia' },
+  CAL_CULT: { en: 'Culture', it: 'Cultura', pl: 'Kultura' },
+  CAL_PROG: { en: 'Progress', it: 'Progresso', pl: 'Postęp' },
+  CAL_ECO: { en: 'Ecology', it: 'Ecologia', pl: 'Ekologia' },
+  CAL_JUST: { en: 'Justice', it: 'Giustizia', pl: 'Sprawiedliwość' },
 };
 
 function ValuesTopicIcon({ nodeId }: { nodeId: string }) {
@@ -80,10 +82,10 @@ function ValuesTopicIcon({ nodeId }: { nodeId: string }) {
   return nodeId.includes('WORLD') ? <Globe {...props} /> : <Compass {...props} />;
 }
 
-function getQuestionTopic(nodeId: string, isIt: boolean): string {
+function getQuestionTopic(nodeId: string, locale: Locale): string {
   const entry = QUESTION_TOPIC_LABELS[nodeId];
-  if (entry) return isIt ? entry.it : entry.en;
-  return isIt ? 'Valori fondamentali' : 'Core values';
+  if (entry) return L(locale, entry.en, entry.it, entry.pl);
+  return L(locale, 'Core values', 'Valori fondamentali', 'Kluczowe wartości');
 }
 
 interface TreeOption {
@@ -131,12 +133,15 @@ interface CalibrationQuestion {
   axisIdx: number;
   prompt_en: string;
   prompt_it: string;
+  prompt_pl: string;
   options: {
     score: -75 | 0 | 75;
     label_en: string;
     label_it: string;
+    label_pl: string;
     desc_en: string;
     desc_it: string;
+    desc_pl: string;
   }[];
 }
 
@@ -146,27 +151,34 @@ const CALIBRATION_QUESTIONS: CalibrationQuestion[] = [
     axisIdx: 0,
     prompt_en: 'Where should final decision-making power live?',
     prompt_it: 'Dove dovrebbe risiedere il potere decisionale finale?',
+    prompt_pl: 'Gdzie powinna spoczywać ostateczna władza decyzyjna?',
     options: [
       {
         score: -75,
         label_en: 'Unified National Institutions',
         label_it: 'Istituzioni Nazionali Unitarie',
+        label_pl: 'Jednolite instytucje narodowe',
         desc_en: 'A single sovereign authority ensures equal standards and decisive coordination.',
         desc_it: 'Un’autorità sovrana unitaria garantisce regole uguali e coordinamento efficace.',
+        desc_pl: 'Jedna suwerenna władza zapewnia równe standardy i sprawną koordynację.',
       },
       {
         score: 0,
         label_en: 'Shared Federal Balance',
         label_it: 'Equilibrio Federale Condiviso',
+        label_pl: 'Wspólna równowaga federalna',
         desc_en: 'Split powers between national charters and autonomous regional bodies.',
         desc_it: 'Dividere i poteri tra leggi nazionali e autonomie regionali.',
+        desc_pl: 'Podziel kompetencje między prawa krajowe i autonomiczne regiony.',
       },
       {
         score: 75,
         label_en: 'Local Communities & Voluntary Associations',
         label_it: 'Comunità Locali e Libere Associazioni',
+        label_pl: 'Wspólnoty lokalne i wolne zrzeszenia',
         desc_en: 'Decisions stay as close as possible to the people directly affected.',
         desc_it: 'Le decisioni restano il più vicino possibile alle persone coinvolte.',
+        desc_pl: 'Decyzje zapadają najbliżej osób, których bezpośrednio dotyczą.',
       },
     ],
   },
@@ -175,27 +187,34 @@ const CALIBRATION_QUESTIONS: CalibrationQuestion[] = [
     axisIdx: 1,
     prompt_en: 'How should markets and ownership interact in daily life?',
     prompt_it: 'Come dovrebbero interagire mercati e proprietà nella vita quotidiana?',
+    prompt_pl: 'Jak rynki i własność powinny współdziałać na co dzień?',
     options: [
       {
         score: -75,
         label_en: 'Shared Commons & Public Provision',
         label_it: 'Beni Comuni e Gestione Collettiva',
+        label_pl: 'Dobra wspólne i zarządzanie zbiorowe',
         desc_en: 'Essential goods and major industry belong to communities or workers directly.',
         desc_it: 'Beni essenziali e grandi industrie appartengono a comunità o lavoratori.',
+        desc_pl: 'Podstawowe dobra i kluczowy przemysł należą do wspólnot lub pracowników.',
       },
       {
         score: 0,
         label_en: 'Cooperative Markets & Mutual Credit',
         label_it: 'Mercati Cooperativi e Credito Mutualistico',
+        label_pl: 'Rynki spółdzielcze i kredyt mutualistyczny',
         desc_en: 'Decentralized exchange paired with widespread ownership and anti-monopoly rules.',
         desc_it: 'Scambio libero unito a proprietà diffusa, cooperative e limiti ai monopoli.',
+        desc_pl: 'Zdecentralizowana wymiana z rozproszoną własnością i ochroną przed monopolami.',
       },
       {
         score: 75,
         label_en: 'Open Competitive Markets',
         label_it: 'Mercati Aperti e Competitivi',
+        label_pl: 'Otwarte rynki konkurencyjne',
         desc_en: 'Private enterprise, free pricing, and capital mobility drive prosperity.',
         desc_it: 'Impresa privata, prezzi liberi e mobilità dei capitali guidano lo sviluppo.',
+        desc_pl: 'Prywatna przedsiębiorczość, wolne ceny i mobilność kapitału napędzają rozwój.',
       },
     ],
   },
@@ -204,27 +223,34 @@ const CALIBRATION_QUESTIONS: CalibrationQuestion[] = [
     axisIdx: 2,
     prompt_en: 'How should society balance tradition and personal freedom?',
     prompt_it: 'Come dovrebbe bilanciare la società tradizione e libertà personale?',
+    prompt_pl: 'Jak społeczeństwo powinno równoważyć tradycję i wolność osobistą?',
     options: [
       {
         score: -75,
         label_en: 'Protect Shared Heritage & Norms',
         label_it: 'Tutelare Tradizioni e Norme Condivise',
+        label_pl: 'Ochrona wspólnego dziedzictwa i norm',
         desc_en: 'Long-standing customs and family structures anchor civic trust.',
         desc_it: 'Usanze storiche e legami comunitari rafforzano la coesione civica.',
+        desc_pl: 'Wieloletnie zwyczaje i więzi rodzinne wzmacniają zaufanie społeczne.',
       },
       {
         score: 0,
         label_en: 'Gradual Civic Adaptation',
         label_it: 'Adattamento Civico Graduale',
+        label_pl: 'Stopniowa adaptacja obywatelska',
         desc_en: 'Keep useful shared foundations while steadily expanding individual rights.',
         desc_it: 'Mantenere basi comuni utili ampliando con equilibrio i diritti individuali.',
+        desc_pl: 'Zachowaj przydatne fundamenty, stopniowo poszerzając prawa jednostki.',
       },
       {
         score: 75,
         label_en: 'Full Pluralism & Self-Determination',
         label_it: 'Pieno Pluralismo e Autodeterminazione',
+        label_pl: 'Pełny pluralizm i samostanowienie',
         desc_en: 'Law should protect diverse lifestyles and individual autonomy equally.',
         desc_it: 'La legge deve tutelare allo stesso modo stili di vita diversi e autonomia personale.',
+        desc_pl: 'Prawo powinno równo chronić różne style życia i osobistą autonomię.',
       },
     ],
   },
@@ -233,27 +259,34 @@ const CALIBRATION_QUESTIONS: CalibrationQuestion[] = [
     axisIdx: 3,
     prompt_en: 'What pace should frontier technology (AI, biotech, energy) follow?',
     prompt_it: 'Che ritmo dovrebbero seguire le tecnologie di frontiera (IA, biotech, energia)?',
+    prompt_pl: 'W jakim tempie powinny rozwijać się nowe technologie (AI, biotech, energia)?',
     options: [
       {
         score: -75,
         label_en: 'Precaution First',
         label_it: 'Prima la Precauzione',
+        label_pl: 'Najpierw ostrożność',
         desc_en: 'Slow deployment until social, ethical, and safety risks are well understood.',
         desc_it: 'Rallentare finché i rischi sociali, etici e di sicurezza non siano chiari.',
+        desc_pl: 'Wstrzymaj wdrożenia, dopóki ryzyko społeczne i etyczne nie będzie jasne.',
       },
       {
         score: 0,
         label_en: 'Selective & Pragmatic Innovation',
         label_it: 'Innovazione Selettiva e Pragmatica',
+        label_pl: 'Selektywna, pragmatyczna innowacja',
         desc_en: 'Back proven breakthroughs with transparent public oversight.',
         desc_it: 'Sostenere le innovazioni utili con controlli trasparenti e mirati.',
+        desc_pl: 'Wspieraj sprawdzone przełomy przy przejrzystym nadzorze publicznym.',
       },
       {
         score: 75,
         label_en: 'Accelerate Deployment',
         label_it: 'Accelerare lo Sviluppo',
+        label_pl: 'Przyspieszaj wdrożenia',
         desc_en: 'Push innovation fast to unlock abundance, medicine, and clean energy.',
         desc_it: 'Spingere l’innovazione per ottenere abbondanza, cure ed energia pulita.',
+        desc_pl: 'Szybkie innowacje dają dostatek, lepszą medycynę i czystą energię.',
       },
     ],
   },
@@ -262,27 +295,34 @@ const CALIBRATION_QUESTIONS: CalibrationQuestion[] = [
     axisIdx: 4,
     prompt_en: 'How should economic growth relate to ecological limits?',
     prompt_it: 'Che rapporto dovrebbe esserci tra crescita economica e limiti ecologici?',
+    prompt_pl: 'Jak wzrost gospodarczy powinien odnosić się do granic ekologicznych?',
     options: [
       {
         score: -75,
         label_en: 'Prioritize Material Output',
         label_it: 'Priorità alla Produzione Umana',
+        label_pl: 'Priorytet produkcji materialnej',
         desc_en: 'Develop resources actively to raise living standards and industrial capacity.',
         desc_it: 'Sfruttare le risorse per aumentare benessere materiale e capacità industriale.',
+        desc_pl: 'Rozwijaj zasoby, aby podnosić poziom życia i potencjał przemysłowy.',
       },
       {
         score: 0,
         label_en: 'Balanced Green Modernization',
         label_it: 'Modernizzazione Verde Equilibrata',
+        label_pl: 'Zrównoważona zielona modernizacja',
         desc_en: 'Combine cleaner technology and efficiency with steady economic prosperity.',
         desc_it: 'Unire tecnologie pulite ed efficienza con stabilità economica.',
+        desc_pl: 'Łącz czyste technologie i efektywność ze stabilnym rozwojem.',
       },
       {
         score: 75,
         label_en: 'Strict Ecological Boundaries',
         label_it: 'Limiti Ecologici Rigorosi',
+        label_pl: 'Ścisłe granice ekologiczne',
         desc_en: 'Cap material throughput inside the planet’s regenerative capacity.',
         desc_it: 'Contenere i consumi entro la capacità rigenerativa del pianeta.',
+        desc_pl: 'Ogranicz zużycie surowców do zdolności regeneracyjnych planety.',
       },
     ],
   },
@@ -291,27 +331,34 @@ const CALIBRATION_QUESTIONS: CalibrationQuestion[] = [
     axisIdx: 5,
     prompt_en: 'What should be the main goal of the justice system after harm?',
     prompt_it: 'Quale dovrebbe essere l’obiettivo principale della giustizia dopo un danno?',
+    prompt_pl: 'Co powinno być głównym celem wymiaru sprawiedliwości po wyrządzeniu szkody?',
     options: [
       {
         score: -75,
         label_en: 'Deterrence & Proportional Punishment',
         label_it: 'Deterrenza e Pena Proporzionale',
+        label_pl: 'Odstraszanie i proporcjonalna kara',
         desc_en: 'Firm sanctions uphold the law and discourage repeat offenses.',
         desc_it: 'Sanzioni ferme tutelano la legge e scoraggiano nuovi reati.',
+        desc_pl: 'Stanowcze sankcje wzmacniają prawo i zniechęcają do recydywy.',
       },
       {
         score: 0,
         label_en: 'Rule of Law & Rehabilitation',
         label_it: 'Stato di Diritto e Reinserimento',
+        label_pl: 'Praworządność i resocjalizacja',
         desc_en: 'Pair clear accountability with realistic paths back into society.',
         desc_it: 'Unire responsabilità chiara a percorsi concreti di reinserimento.',
+        desc_pl: 'Połącz jasną odpowiedzialność z realną drogą powrotu do społeczeństwa.',
       },
       {
         score: 75,
         label_en: 'Mediation & Restorative Repair',
         label_it: 'Mediazione e Giustizia Riparativa',
+        label_pl: 'Mediacja i sprawiedliwość naprawcza',
         desc_en: 'Focus on repairing harm, addressing root causes, and minimizing coercion.',
         desc_it: 'Riparare il danno, affrontare le cause profonde e ridurre la coercizione.',
+        desc_pl: 'Skup się na naprawie szkody, przyczynach problemu i ograniczeniu przymusu.',
       },
     ],
   },
@@ -566,11 +613,12 @@ export default function ValuesTreePage() {
         <meta
           key="description"
           name="description"
-          content={
-            isIt
-              ? 'Percorso guidato con bivi e calibrazione sui 6 assi per scoprire i 30 valori e gli 8 emblemi identitari.'
-              : 'Guided branching and 6-axis calibration flow mapping your 30 core values and 8 identity emblems.'
-          }
+          content={L(
+            locale,
+            'Guided branching and 6-axis calibration flow mapping your 30 core values and 8 identity emblems.',
+            'Percorso guidato con bivi e calibrazione sui 6 assi per scoprire i 30 valori e gli 8 emblemi identitari.',
+            'Krótkie drzewo decyzyjne z kalibracją 6 osi dla 30 wartości i 8 emblematów.'
+          )}
         />
         <meta key="og:title" property="og:title" content="OpenValues — OpenAxes" />
       </Head>
@@ -581,20 +629,23 @@ export default function ValuesTreePage() {
               Open<em>Values</em>
             </h1>
             <p className="oa-muted" style={{ margin: 0, fontSize: '0.94rem', lineHeight: 1.5 }}>
-              {isIt
-                ? 'Percorso ramificato con calibrazione finale sui 6 assi.'
-                : 'Branching questions followed by 6-axis calibration.'}
+              {L(
+                locale,
+                'Branching questions followed by 6-axis calibration.',
+                'Percorso ramificato con calibrazione finale sui 6 assi.',
+                'Pytania rozgałęzione zakończone kalibracją na 6 osiach.'
+              )}
             </p>
           </div>
 
           <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
             {(history.length > 0 || phase !== 'tree') && (
               <button type="button" className="oa-btn oa-btn-secondary" onClick={handleBack} style={{ padding: '7px 14px', fontSize: '13px' }}>
-                ← {isIt ? 'Indietro' : 'Back'}
+                ← {L(locale, 'Back', 'Indietro', 'Wstecz')}
               </button>
             )}
             <button type="button" className="oa-btn oa-btn-secondary" onClick={handleRestart} style={{ padding: '7px 14px', fontSize: '13px' }}>
-              {isIt ? 'Ricomincia' : 'Restart'}
+              {L(locale, 'Restart', 'Ricomincia', 'Od nowa')}
             </button>
           </div>
         </div>
@@ -659,7 +710,7 @@ export default function ValuesTreePage() {
                 style={{ padding: '8px 15px', fontSize: '0.82rem', whiteSpace: 'nowrap' }}
                 onClick={handleViewDerived}
               >
-                {isIt ? 'Vedi risultato →' : 'View derived result →'}
+                {L(locale, 'View derived result →', 'Vedi risultato →', 'Zobacz wynik →')}
               </button>
             </div>
           </ScrollReveal>
@@ -693,7 +744,7 @@ export default function ValuesTreePage() {
                 >
                   <ValuesTopicIcon nodeId={treeNode.id} />
                 </span>
-                {getQuestionTopic(treeNode.id, isIt)}
+                {getQuestionTopic(treeNode.id, locale)}
               </span>
               <span className="oa-mono" style={{ fontSize: '0.78rem', color: 'var(--quiet)' }}>
                 {currentStep}
@@ -764,7 +815,7 @@ export default function ValuesTreePage() {
                 >
                   <ValuesTopicIcon nodeId={activeCalQuestion.id} />
                 </span>
-                {getQuestionTopic(activeCalQuestion.id, isIt)}
+                {getQuestionTopic(activeCalQuestion.id, locale)}
               </span>
               <span className="oa-mono" style={{ fontSize: '0.78rem', color: 'var(--quiet)' }}>
                 {currentStep} / {totalEstimated}
@@ -772,7 +823,7 @@ export default function ValuesTreePage() {
             </div>
 
             <h2 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(22px, 3vw, 30px)', lineHeight: 1.25 }}>
-              {isIt ? activeCalQuestion.prompt_it : activeCalQuestion.prompt_en}
+              {L(locale, activeCalQuestion.prompt_en, activeCalQuestion.prompt_it, activeCalQuestion.prompt_pl)}
             </h2>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '0.25rem' }}>
@@ -797,10 +848,10 @@ export default function ValuesTreePage() {
                     }}
                   >
                     <strong style={{ fontSize: '1rem' }}>
-                      {isIt ? opt.label_it : opt.label_en}
+                      {L(locale, opt.label_en, opt.label_it, opt.label_pl)}
                     </strong>
                     <span style={{ fontSize: '0.88rem', color: 'var(--quiet)', lineHeight: 1.45 }}>
-                      {isIt ? opt.desc_it : opt.desc_en}
+                      {L(locale, opt.desc_en, opt.desc_it, opt.desc_pl)}
                     </span>
                   </button>
                 );
@@ -856,7 +907,7 @@ export default function ValuesTreePage() {
                 {/* Circular Identity Emblems */}
                 <div>
                   <div className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--quiet)', marginBottom: '12px' }}>
-                    {isIt ? `I TUOI ${emblems.length} EMBLEMI` : `YOUR ${emblems.length} EMBLEMS`}
+                    {L(locale, `YOUR ${emblems.length} EMBLEMS`, `I TUOI ${emblems.length} EMBLEMI`, `TWOJE ${emblems.length} EMBLEMATY`)}
                   </div>
                   <div
                     style={{
@@ -881,7 +932,7 @@ export default function ValuesTreePage() {
                     }}
                   >
                     <div className="oa-mono" style={{ fontSize: '0.7rem', color: 'var(--quiet)' }}>
-                      {isIt ? 'FORMA DI GOVERNO' : 'FORM OF GOVERNMENT'}
+                      {L(locale, 'FORM OF GOVERNMENT', 'FORMA DI GOVERNO', 'FORMA RZĄDU')}
                     </div>
                     <strong style={{ display: 'block', marginTop: '2px', fontSize: '1.05rem' }}>
                       {isIt ? gov.name_it : gov.name_en}
@@ -895,16 +946,17 @@ export default function ValuesTreePage() {
                 <div>
                   <div className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--quiet)', marginBottom: '8px' }}>
                     {showAllValues
-                      ? isIt ? `TUTTI I ${CORE_VALUES.length} VALORI` : `ALL ${CORE_VALUES.length} VALUES`
-                      : isIt ? 'VALORI DOMINANTI' : 'DOMINANT VALUES'}
+                      ? L(locale, `ALL ${CORE_VALUES.length} VALUES`, `TUTTI I ${CORE_VALUES.length} VALORI`, `WSZYSTKIE ${CORE_VALUES.length} WARTOŚCI`)
+                      : L(locale, 'DOMINANT VALUES', 'VALORI DOMINANTI', 'DOMINUJĄCE WARTOŚCI')}
                   </div>
                   <div className="oa-grid-2" style={{ gap: '10px' }}>
                     {displayedValues.map((cv) => {
                       const pos = cv.score >= 0;
                       const pct = pos ? cv.pct : 100 - cv.pct;
+                      const plCv = CORE_VALUE_PL[cv.def.id];
                       const lbl = pos
-                        ? isIt ? cv.def.pos_label_it : cv.def.pos_label_en
-                        : isIt ? cv.def.neg_label_it : cv.def.neg_label_en;
+                        ? pickText(locale, cv.def.pos_label_en, cv.def.pos_label_it, plCv?.pos)
+                        : pickText(locale, cv.def.neg_label_en, cv.def.neg_label_it, plCv?.neg);
                       return (
                         <div
                           key={cv.def.id}
@@ -920,7 +972,7 @@ export default function ValuesTreePage() {
                         >
                           <CoreValueBadge id={cv.def.id} size={32} />
                           <div style={{ flex: 1, minWidth: 0 }}>
-                            <strong style={{ display: 'block', lineHeight: 1.25 }}>{isIt ? cv.def.name_it : cv.def.name_en}</strong>
+                            <strong style={{ display: 'block', lineHeight: 1.25 }}>{pickText(locale, cv.def.name_en, cv.def.name_it, plCv?.name)}</strong>
                             <span className="oa-mono" style={{ fontSize: '0.76rem', fontWeight: 600, color: 'var(--accent-em)' }}>
                               {pct}% {lbl}
                             </span>
@@ -937,10 +989,8 @@ export default function ValuesTreePage() {
                       onClick={() => setShowAllValues((prev) => !prev)}
                     >
                       {showAllValues
-                        ? isIt ? 'Mostra meno' : 'Show fewer'
-                        : isIt
-                        ? `Mostra tutti i ${CORE_VALUES.length} valori`
-                        : `Show all ${CORE_VALUES.length} values`}
+                        ? L(locale, 'Show fewer', 'Mostra meno', 'Pokaż mniej')
+                        : L(locale, `Show all ${CORE_VALUES.length} values`, `Mostra tutti i ${CORE_VALUES.length} valori`, `Pokaż wszystkie ${CORE_VALUES.length} wartości`)}
                     </button>
                   </div>
                 </div>
@@ -951,21 +1001,21 @@ export default function ValuesTreePage() {
                     className="oa-btn oa-btn-primary"
                     onClick={handleOpenDossier}
                   >
-                    {isIt ? 'Apri Risultati Completi →' : 'Open Full Results →'}
+                    {L(locale, 'Open Full Results →', 'Apri Risultati Completi →', 'Otwórz pełne wyniki →')}
                   </button>
                   <button
                     type="button"
                     className="oa-btn oa-btn-secondary"
                     onClick={handleVerifyDag}
                   >
-                    {isIt ? 'Verifica con OpenAxes' : 'Verify with OpenAxes'}
+                    {L(locale, 'Verify with OpenAxes', 'Verifica con OpenAxes', 'Zweryfikuj w OpenAxes')}
                   </button>
                   <button
                     type="button"
                     className="oa-btn oa-btn-secondary"
                     onClick={handleRestart}
                   >
-                    {isIt ? 'Ricomincia' : 'Restart'}
+                    {L(locale, 'Restart', 'Ricomincia', 'Od nowa')}
                   </button>
                 </div>
               </section>

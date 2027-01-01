@@ -5,6 +5,7 @@ import { ShareResultCard } from '@/components/canvas/ShareResultCard';
 import theoreticalAnchors from '@/data/anchors/theoretical_anchors.json';
 import type { TheoreticalAnchor } from '@/engine/dag/types';
 import { rankTheoreticalAnchors } from '@/engine/math/projection';
+import { L } from '@/i18n/translations';
 import { useLocaleStore } from '@/i18n/useLocale';
 
 const ANCHORS = theoreticalAnchors as TheoreticalAnchor[];
@@ -22,7 +23,6 @@ const SLIDES: SlideFormat[] = ['horizontal', 'compact'];
  */
 export function HeroPosterDeck() {
   const locale = useLocaleStore((s) => s.locale);
-  const isIt = locale === 'it';
   const [idx, setIdx] = useState(0);
   const [dragX, setDragX] = useState(0);
   const dragStartRef = useRef<number | null>(null);
@@ -75,7 +75,7 @@ export function HeroPosterDeck() {
       >
         <div
           role="tablist"
-          aria-label={isIt ? 'Formato anteprima' : 'Preview format'}
+          aria-label={L(locale, 'Preview format', 'Formato anteprima', 'Format podglądu')}
           style={{
             display: 'inline-flex',
             alignItems: 'center',
@@ -88,8 +88,8 @@ export function HeroPosterDeck() {
         >
           {(
             [
-              ['horizontal', isIt ? 'Completo' : 'Full'],
-              ['compact', isIt ? 'Compatto' : 'Compact'],
+              ['horizontal', L(locale, 'Full', 'Completo', 'Pełny')],
+              ['compact', L(locale, 'Compact', 'Compatto', 'Kompaktowy')],
             ] as const
           ).map(([key, label], sIdx) => {
             const active = format === key;
@@ -126,7 +126,7 @@ export function HeroPosterDeck() {
             color: 'var(--accent-em)',
           }}
         >
-          {isIt ? 'Vedi esempio →' : 'View sample →'}
+          {L(locale, 'View sample →', 'Vedi esempio →', 'Zobacz przykład →')}
         </Link>
       </div>
 
@@ -183,7 +183,7 @@ export function HeroPosterDeck() {
         <button
           type="button"
           onClick={() => goTo(idx - 1)}
-          aria-label={isIt ? 'Anteprima precedente' : 'Previous preview'}
+          aria-label={L(locale, 'Previous preview', 'Anteprima precedente', 'Poprzedni podgląd')}
           style={{
             width: '30px',
             height: '30px',
@@ -208,7 +208,11 @@ export function HeroPosterDeck() {
                 key={sKey}
                 type="button"
                 onClick={() => setIdx(sIdx)}
-                aria-label={sKey === 'compact' ? (isIt ? 'Anteprima compatta' : 'Compact preview') : (isIt ? 'Anteprima completa' : 'Full preview')}
+                aria-label={
+                  sKey === 'compact'
+                    ? L(locale, 'Compact preview', 'Anteprima compatta', 'Podgląd kompaktowy')
+                    : L(locale, 'Full preview', 'Anteprima completa', 'Pełny podgląd')
+                }
                 aria-current={active ? 'true' : undefined}
                 style={{
                   width: active ? '18px' : '7px',
@@ -228,7 +232,7 @@ export function HeroPosterDeck() {
         <button
           type="button"
           onClick={() => goTo(idx + 1)}
-          aria-label={isIt ? 'Anteprima successiva' : 'Next preview'}
+          aria-label={L(locale, 'Next preview', 'Anteprima successiva', 'Następny podgląd')}
           style={{
             width: '30px',
             height: '30px',

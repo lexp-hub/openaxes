@@ -7,6 +7,7 @@
  *   - `yggdrasil`: full set + 3 deep tradeoff/edge-case synthesis dilemmas
  */
 import { clamp } from '@/engine/math/vector';
+import type { Locale } from '@/i18n/useLocale';
 import type {
   CatalogArchetypeMatch,
   CatalogAxisScore,
@@ -327,9 +328,10 @@ export function scoreCatalogTest(
 /** Returns a short, everyday-language interpretation of one axis score. */
 export function getAxisPlainInsight(
   axisScore: CatalogAxisScore,
-  locale: 'en' | 'it'
+  locale: Locale
 ): string {
   const isIt = locale === 'it';
+  const isPl = locale === 'pl';
   const mag = Math.abs(axisScore.score);
   const pos = axisScore.score >= 0;
   const dom = pos
@@ -340,19 +342,31 @@ export function getAxisPlainInsight(
     : (isIt ? axisScore.axis.pos_it : axisScore.axis.pos_en);
 
   if (mag < 16) {
+    if (isPl) {
+      return `Bardzo zrównoważone stanowisko na osi ${axisScore.axis.name_en}: łączysz ${axisScore.axis.neg_en} i ${axisScore.axis.pos_en} zależnie od sytuacji.`;
+    }
     return isIt
       ? `Posizione molto equilibrata su ${axisScore.axis.name_it}: combini elementi di ${axisScore.axis.neg_it} e ${axisScore.axis.pos_it} secondo il caso.`
       : `Very balanced on ${axisScore.axis.name_en}: you mix ${axisScore.axis.neg_en} and ${axisScore.axis.pos_en} depending on the situation.`;
   }
   if (mag < 45) {
+    if (isPl) {
+      return `Umiarkowany przechył w stronę ${dom}, z zachowaniem miejsca na ${other}.`;
+    }
     return isIt
       ? `Tendenza moderata verso ${dom}, ma mantieni spazio per elementi di ${other}.`
       : `Moderate lean toward ${dom}, while still leaving room for ${other}.`;
   }
   if (mag < 72) {
+    if (isPl) {
+      return `Wyraźna preferencja dla ${dom}: to stały punkt odniesienia w Twoich odpowiedziach.`;
+    }
     return isIt
       ? `Orientamento chiaro verso ${dom}: è un punto fermo nelle tue scelte su questo tema.`
       : `Clear preference for ${dom}: this is a steady anchor across your answers.`;
+  }
+  if (isPl) {
+    return `Bardzo silne przekonanie co do ${dom}: prawie zawsze stawiasz je przed ${other}.`;
   }
   return isIt
     ? `Convizione molto forte per ${dom}: lo metti quasi sempre davanti a ${other}.`

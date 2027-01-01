@@ -3,7 +3,7 @@ import { AxisBadge } from '@/components/icons/AxisIcon';
 import coreAxes from '@/data/axes/core_axes.json';
 import { AxisDefinition, AxisName, CORE_AXES_ORDER } from '@/engine/dag/types';
 import { useThemeStore } from '@/engine/state/useTheme';
-import { AXIS_IT, UI_COPY } from '@/i18n/translations';
+import { AXIS_IT, AXIS_PL, L, UI_COPY } from '@/i18n/translations';
 import { useLocaleStore } from '@/i18n/useLocale';
 
 const HARMONIZED_AXIS_COLORS: Record<AxisName, { light: string; dark: string }> = {
@@ -73,7 +73,7 @@ export function UncertaintyBoundary({
                 onClick={onResetSimulation}
               >
                 <RotateCcw size={12} aria-hidden="true" />
-                {isIt ? 'Ripristina' : 'Reset'}
+                {L(locale, 'Reset', 'Ripristina', 'Resetuj')}
               </button>
             )}
             <button
@@ -91,8 +91,8 @@ export function UncertaintyBoundary({
             >
               <SlidersHorizontal size={12} aria-hidden="true" />
               {simulating
-                ? isIt ? 'Esci da simulazione' : 'Done simulating'
-                : isIt ? 'Simula liberamente' : 'Simulate freely'}
+                ? L(locale, 'Done simulating', 'Esci da simulazione', 'Zakończ symulację')
+                : L(locale, 'Simulate freely', 'Simula liberamente', 'Symuluj swobodnie')}
             </button>
           </div>
         )}
@@ -100,9 +100,12 @@ export function UncertaintyBoundary({
 
       {simulating && (
         <p style={{ margin: '-6px 0 0', fontSize: '0.8rem', color: 'var(--accent-em)', fontWeight: 500 }}>
-          {isIt
-            ? 'Trascina gli slider per simulare in tempo reale.'
-            : 'Drag sliders to preview live changes.'}
+          {L(
+            locale,
+            'Drag sliders to preview live changes.',
+            'Trascina gli slider per simulare in tempo reale.',
+            'Przeciągnij suwaki, aby zobaczyć zmiany na żywo.'
+          )}
         </p>
       )}
 
@@ -118,7 +121,7 @@ export function UncertaintyBoundary({
       >
         {CORE_AXES_ORDER.map((axisName, idx) => {
           const def = AXES_BY_NAME.get(axisName);
-          const it = isIt ? AXIS_IT[axisName] : null;
+          const it = isIt ? AXIS_IT[axisName] : locale === 'pl' ? AXIS_PL[axisName] : null;
           const pos = positions[idx] ?? 0;
           const d = doubt[idx] ?? 100;
           const posPct = ((pos + 100) / 200) * 100;

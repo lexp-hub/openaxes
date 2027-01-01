@@ -5,6 +5,8 @@ import theoreticalAnchors from '@/data/anchors/theoretical_anchors.json';
 import type { TheoreticalAnchor } from '@/engine/dag/types';
 import { computeSpectrumBreakdown } from '@/engine/math/projectionsExtended';
 import { useThemeStore } from '@/engine/state/useTheme';
+import { SPECTRUM_PL } from '@/i18n/pl_labels';
+import { L } from '@/i18n/translations';
 import { useLocaleStore } from '@/i18n/useLocale';
 
 interface SpectraRoseChartProps {
@@ -37,8 +39,9 @@ export function SpectraRoseChart({ positions, doubt }: SpectraRoseChartProps) {
   const locale = useLocaleStore((s) => s.locale);
   const theme = useThemeStore((s) => s.theme);
   const isDark = theme === 'dark';
-  const isIt = locale === 'it';
   const svgRef = useRef<SVGSVGElement | null>(null);
+  const specTitle = (id: string, en: string, it: string) =>
+    locale === 'pl' ? (SPECTRUM_PL[id]?.title ?? en) : locale === 'it' ? it : en;
 
   const breakdown = computeSpectrumBreakdown(positions, doubt, ANCHORS);
   const top = breakdown[0]!;
@@ -58,7 +61,7 @@ export function SpectraRoseChart({ positions, doubt }: SpectraRoseChartProps) {
     ctx.fillRect(0, 0, width, height);
     ctx.fillStyle = '#17221D';
     ctx.font = '700 26px -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif';
-    ctx.fillText(isIt ? 'Spettri politici · OpenAxes' : 'Political spectra · OpenAxes', 40, 52);
+    ctx.fillText(L(locale, 'Political spectra · OpenAxes', 'Spettri politici · OpenAxes', 'Spektra polityczne · OpenAxes'), 40, 52);
 
     const serialized = new XMLSerializer().serializeToString(svg);
     const img = new Image();
@@ -70,7 +73,7 @@ export function SpectraRoseChart({ positions, doubt }: SpectraRoseChartProps) {
 
       let y = 122;
       breakdown.forEach((row, idx) => {
-        const label = isIt ? row.family.title_it : row.family.title_en;
+        const label = specTitle(row.family.id, row.family.title_en, row.family.title_it);
         const barCol = idx === 0 ? '#234739' : '#94A39B';
         ctx.fillStyle = barCol;
         ctx.fillRect(452, y - 10, 8, 8);
@@ -124,7 +127,7 @@ export function SpectraRoseChart({ positions, doubt }: SpectraRoseChartProps) {
     >
       <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}>
         <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 600, color: 'var(--ink-strong)' }}>
-          {isIt ? 'Spettri politici' : 'Political spectra'}
+          {L(locale, 'Political spectra', 'Spettri politici', 'Spektra polityczne')}
         </h3>
 
         <button
@@ -154,7 +157,7 @@ export function SpectraRoseChart({ positions, doubt }: SpectraRoseChartProps) {
             height="240"
             style={{ maxWidth: '100%', height: 'auto', display: 'block' }}
             role="img"
-            aria-label={isIt ? 'Grafico a rosa degli spettri politici' : 'Political spectra polar rose chart'}
+            aria-label={L(locale, 'Political spectra polar rose chart', 'Grafico a rosa degli spettri politici', 'Wykres polarny spektrów politycznych')}
           >
             {/* Subtle concentric guide rings */}
             {[0.25, 0.5, 0.75, 1].map((t) => {
@@ -187,7 +190,7 @@ export function SpectraRoseChart({ positions, doubt }: SpectraRoseChartProps) {
                   />
                   <path d={wedgePath(cx, cy, innerR, rVal, startDeg, endDeg)} fill={wedgeFill}>
                     <title>
-                      {`${isIt ? entry.family.title_it : entry.family.title_en}: ${entry.scorePct}% (${entry.topAnchor.anchor.label})`}
+                      {`${specTitle(entry.family.id, entry.family.title_en, entry.family.title_it)}: ${entry.scorePct}% (${entry.topAnchor.anchor.label})`}
                     </title>
                   </path>
                 </g>
@@ -212,7 +215,7 @@ export function SpectraRoseChart({ positions, doubt }: SpectraRoseChartProps) {
               fontWeight="600"
               fill={isDark ? '#93A69B' : '#56635B'}
             >
-              {isIt ? top.family.title_it : top.family.title_en}
+              {specTitle(top.family.id, top.family.title_en, top.family.title_it)}
             </text>
           </svg>
         </div>
@@ -238,7 +241,7 @@ export function SpectraRoseChart({ positions, doubt }: SpectraRoseChartProps) {
                       color: idx === 0 ? 'var(--accent-em)' : 'var(--ink-strong)',
                     }}
                   >
-                    {isIt ? row.family.title_it : row.family.title_en}
+                    {specTitle(row.family.id, row.family.title_en, row.family.title_it)}
                   </strong>
                   <span
                     style={{

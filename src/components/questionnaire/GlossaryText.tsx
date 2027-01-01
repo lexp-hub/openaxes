@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { HelpCircle, X } from 'lucide-react';
 import { GlossaryEntry, findGlossaryTerms, getGlossaryExplanation } from '@/data/glossary/terms';
 import type { AxisName } from '@/engine/dag/types';
-import { AXIS_IT } from '@/i18n/translations';
+import { AXIS_IT, AXIS_PL, L } from '@/i18n/translations';
 import type { Locale } from '@/i18n/useLocale';
 
 interface GlossaryTextProps {
@@ -81,7 +81,7 @@ export function GlossaryTooltip({
 }) {
   const isIt = locale === 'it';
   const { text, contextual } = getGlossaryExplanation(entry, locale, axis);
-  const axisLabel = axis ? (isIt ? AXIS_IT[axis].name : axis) : null;
+  const axisLabel = axis ? (isIt ? AXIS_IT[axis].name : locale === 'pl' ? AXIS_PL[axis].name : axis) : null;
   return (
     <div
       role="status"
@@ -112,7 +112,7 @@ export function GlossaryTooltip({
       <button
         type="button"
         onClick={onClose}
-        aria-label={isIt ? 'Chiudi definizione' : 'Close definition'}
+        aria-label={L(locale, 'Close definition', 'Chiudi definizione', 'Zamknij definicję')}
         style={{
           border: 'none',
           background: 'transparent',

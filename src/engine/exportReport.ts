@@ -39,10 +39,15 @@ import {
   rankFormsOfGovernment,
 } from '@/engine/math/projectionsExtended';
 import nodesIt from '@/i18n/nodes_it.json';
+import nodesPl from '@/i18n/nodes_pl.json';
 import type { Locale } from '@/i18n/useLocale';
-import { AXIS_IT, RECAL_IT } from '@/i18n/translations';
+import { AXIS_IT, AXIS_PL, L, RECAL_IT, RECAL_PL } from '@/i18n/translations';
 
 const NODES_IT = nodesIt as Record<
+  string,
+  { choices?: Record<string, { label?: string }> }
+>;
+const NODES_PL = nodesPl as Record<
   string,
   { choices?: Record<string, { label?: string }> }
 >;
@@ -108,6 +113,8 @@ export function buildFullMarkdownReport(input: FullReportInput): string {
   } = input;
 
   const isIt = locale === 'it';
+  const tr = (en: string, it: string, pl: string) => L(locale, en, it, pl);
+  const axisName = (axis: keyof typeof AXIS_IT) => L(locale, axis, AXIS_IT[axis].name, AXIS_PL[axis].name);
   const dateStr = new Date().toISOString().slice(0, 10);
   const topAnchor = rankedAnchors[0];
 
@@ -130,30 +137,40 @@ export function buildFullMarkdownReport(input: FullReportInput): string {
   const lines: string[] = [];
 
   lines.push(
-    isIt
-      ? `# OpenAxes — Report Profilo Politico (${dateStr})`
-      : `# OpenAxes — Political Profile Report (${dateStr})`
+    tr(
+      `# OpenAxes — Political Profile Report (${dateStr})`,
+      `# OpenAxes — Report Profilo Politico (${dateStr})`,
+      `# OpenAxes — Raport profilu politycznego (${dateStr})`
+    )
   );
   lines.push('');
   lines.push(
-    isIt
-      ? `- **Modalità:** \`${mode}\` (${responses.length} nodi completati)`
-      : `- **Evaluation Mode:** \`${mode}\` (${responses.length} nodes completed)`
+    tr(
+      `- **Evaluation Mode:** \`${mode}\` (${responses.length} nodes completed)`,
+      `- **Modalità:** \`${mode}\` (${responses.length} nodi completati)`,
+      `- **Tryb oceny:** \`${mode}\` (${responses.length} ukończonych pytań)`
+    )
   );
   lines.push(
-    isIt
-      ? `- **Coerenza Complessiva:** ${coherence.toFixed(1)}%`
-      : `- **Aggregate Coherence:** ${coherence.toFixed(1)}%`
+    tr(
+      `- **Aggregate Coherence:** ${coherence.toFixed(1)}%`,
+      `- **Coerenza Complessiva:** ${coherence.toFixed(1)}%`,
+      `- **Łączna spójność:** ${coherence.toFixed(1)}%`
+    )
   );
   lines.push(
-    isIt
-      ? `- **Revisioni:** ${recalibrationEvents.length}`
-      : `- **Revisions:** ${recalibrationEvents.length}`
+    tr(
+      `- **Revisions:** ${recalibrationEvents.length}`,
+      `- **Revisioni:** ${recalibrationEvents.length}`,
+      `- **Korekty:** ${recalibrationEvents.length}`
+    )
   );
   lines.push(
-    isIt
-      ? `- **Coordinate Compasso 2D:** X = ${compass.x.toFixed(1)} (${compass.x < 0 ? 'Collettivo' : 'Mercato'}), Y = ${compass.y.toFixed(1)} (${compass.y < 0 ? 'Centralizzato' : 'Distribuito'})`
-      : `- **2D Compass Coordinates:** X = ${compass.x.toFixed(1)} (${compass.x < 0 ? 'Collective' : 'Market'}), Y = ${compass.y.toFixed(1)} (${compass.y < 0 ? 'Centralized' : 'Distributed'})`
+    tr(
+      `- **2D Compass Coordinates:** X = ${compass.x.toFixed(1)} (${compass.x < 0 ? 'Collective' : 'Market'}), Y = ${compass.y.toFixed(1)} (${compass.y < 0 ? 'Centralized' : 'Distributed'})`,
+      `- **Coordinate Compasso 2D:** X = ${compass.x.toFixed(1)} (${compass.x < 0 ? 'Collettivo' : 'Mercato'}), Y = ${compass.y.toFixed(1)} (${compass.y < 0 ? 'Centralizzato' : 'Distribuito'})`,
+      `- **Współrzędne kompasu 2D:** X = ${compass.x.toFixed(1)} (${compass.x < 0 ? 'Wspólnota' : 'Rynek'}), Y = ${compass.y.toFixed(1)} (${compass.y < 0 ? 'Centralizacja' : 'Decentralizacja'})`
+    )
   );
   lines.push('');
 
@@ -218,27 +235,25 @@ export function buildFullMarkdownReport(input: FullReportInput): string {
   }
 
   // 6-Axis Table
-  lines.push(
-    isIt
-      ? '## 2. Profilo sui 6 Assi (Posizione Pᵢ & Incertezza Dᵢ)'
-      : '## 2. 6-Axis Profile (Position Pᵢ & Uncertainty Dᵢ)'
-  );
+  lines.push(tr('## 2. 6-Axis Profile (Position Pᵢ & Uncertainty Dᵢ)', '## 2. Profilo sui 6 Assi (Posizione Pᵢ & Incertezza Dᵢ)', '## 2. Profil 6 osi (Pozycja Pᵢ i niepewność Dᵢ)'));
   lines.push('');
   lines.push(
-    isIt
-      ? '| Asse | Polo Negativo (-100) | Polo Positivo (+100) | Posizione Pᵢ | Dubbio Dᵢ |'
-      : '| Axis | Negative Pole (-100) | Positive Pole (+100) | Position Pᵢ | Doubt Dᵢ |'
+    tr(
+      '| Axis | Negative Pole (-100) | Positive Pole (+100) | Position Pᵢ | Doubt Dᵢ |',
+      '| Asse | Polo Negativo (-100) | Polo Positivo (+100) | Posizione Pᵢ | Dubbio Dᵢ |',
+      '| Oś | Biegun ujemny (-100) | Biegun dodatni (+100) | Pozycja Pᵢ | Niepewność Dᵢ |'
+    )
   );
   lines.push('| --- | --- | --- | ---: | ---: |');
   CORE_AXES_ORDER.forEach((axis, idx) => {
     const def = AXES.find((a) => a.name === axis);
-    const axisName = isIt ? AXIS_IT[axis].name : axis;
-    const negPole = isIt ? AXIS_IT[axis].negative_pole : (def?.negative_pole ?? '-100');
-    const posPole = isIt ? AXIS_IT[axis].positive_pole : (def?.positive_pole ?? '+100');
+    const name = axisName(axis);
+    const negPole = L(locale, def?.negative_pole ?? '-100', AXIS_IT[axis].negative_pole, AXIS_PL[axis].negative_pole);
+    const posPole = L(locale, def?.positive_pole ?? '+100', AXIS_IT[axis].positive_pole, AXIS_PL[axis].positive_pole);
     const p = positions[idx] ?? 0;
     const d = doubt[idx] ?? 100;
     lines.push(
-      `| ${axisName} | ${negPole} | ${posPole} | ${p >= 0 ? '+' : ''}${p.toFixed(1)} | ${d.toFixed(1)}% |`
+      `| ${name} | ${negPole} | ${posPole} | ${p >= 0 ? '+' : ''}${p.toFixed(1)} | ${d.toFixed(1)}% |`
     );
   });
   lines.push('');
@@ -294,7 +309,7 @@ export function buildFullMarkdownReport(input: FullReportInput): string {
     );
   } else {
     for (const ev of recalibrationEvents) {
-      const desc = isIt ? (RECAL_IT[ev.rule_id] ?? ev.description) : ev.description;
+      const desc = L(locale, ev.description, RECAL_IT[ev.rule_id] ?? ev.description, RECAL_PL[ev.rule_id] ?? ev.description);
       lines.push(`- **${ev.rule_id}** (${ev.triggered_by_node}): ${desc}`);
     }
   }
@@ -308,12 +323,15 @@ export function buildFullMarkdownReport(input: FullReportInput): string {
   );
   lines.push('');
   responses.forEach((resp, idx) => {
-    const axisName = isIt ? AXIS_IT[resp.category].name : resp.category;
-    const choiceText = isIt
-      ? (NODES_IT[resp.node_id]?.choices?.[resp.choice_id]?.label ?? resp.choice_label)
-      : resp.choice_label;
+    const label = axisName(resp.category);
+    const choiceText =
+      locale === 'it'
+        ? (NODES_IT[resp.node_id]?.choices?.[resp.choice_id]?.label ?? resp.choice_label)
+        : locale === 'pl'
+        ? (NODES_PL[resp.node_id]?.choices?.[resp.choice_id]?.label ?? resp.choice_label)
+        : resp.choice_label;
     lines.push(
-      `${idx + 1}. **[${axisName} · Tier ${resp.tier}]** \`${resp.node_id}\` → *${choiceText}*`
+      `${idx + 1}. **[${label} · Tier ${resp.tier}]** \`${resp.node_id}\` → *${choiceText}*`
     );
   });
   lines.push('');

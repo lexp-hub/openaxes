@@ -1,6 +1,7 @@
 import { BookOpen } from 'lucide-react';
 import type { AnchorMatch } from '@/engine/dag/types';
 import { computeReadingList } from '@/engine/math/projectionsExtended';
+import { L } from '@/i18n/translations';
 import { useLocaleStore } from '@/i18n/useLocale';
 
 interface ReadingListPanelProps {
@@ -31,7 +32,7 @@ export function ReadingListPanel({ rankedAnchors, limit = 4 }: ReadingListPanelP
       <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
         <BookOpen size={18} color="var(--accent-em)" aria-hidden="true" />
         <h3 className="oa-serif" style={{ margin: 0, fontSize: '21px', color: 'var(--ink-strong)' }}>
-          {isIt ? 'Letture consigliate' : 'Further reading'}
+          {L(locale, 'Further reading', 'Letture consigliate', 'Polecane lektury')}
         </h3>
       </div>
 

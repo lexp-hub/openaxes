@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useThemeStore } from '@/engine/state/useTheme';
+import { L } from '@/i18n/translations';
 import { useLocaleStore } from '@/i18n/useLocale';
 
 export interface AtlasWebNode {
@@ -30,7 +31,6 @@ interface PlottedNode {
 export function AtlasWebView({ nodes, userPoint, query }: AtlasWebViewProps) {
   const locale = useLocaleStore((s) => s.locale);
   const theme = useThemeStore((s) => s.theme);
-  const isIt = locale === 'it';
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
 
@@ -135,17 +135,17 @@ export function AtlasWebView({ nodes, userPoint, query }: AtlasWebViewProps) {
     ctx.fillStyle = isDark ? '#9EB0A5' : '#5A625C';
     ctx.font = '700 10.5px -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText(isIt ? 'AUTORITÀ / CENTRALIZZATO' : 'AUTHORITY / CENTRALIZED', midX, 22);
-    ctx.fillText(isIt ? 'LIBERTÀ / DISTRIBUITO' : 'LIBERTY / DISTRIBUTED', midX, dims.height - 14);
+    ctx.fillText(L(locale, 'AUTHORITY / CENTRALIZED', 'AUTORITÀ / CENTRALIZZATO', 'AUTORYTET / CENTRALIZACJA'), midX, 22);
+    ctx.fillText(L(locale, 'LIBERTY / DISTRIBUTED', 'LIBERTÀ / DISTRIBUITO', 'WOLNOŚĆ / DECENTRALIZACJA'), midX, dims.height - 14);
     ctx.save();
     ctx.translate(18, midY);
     ctx.rotate(-Math.PI / 2);
-    ctx.fillText(isIt ? 'BENI COMUNI' : 'COMMONS', 0, 0);
+    ctx.fillText(L(locale, 'COMMONS', 'BENI COMUNI', 'DOBRA WSPÓLNE'), 0, 0);
     ctx.restore();
     ctx.save();
     ctx.translate(dims.width - 18, midY);
     ctx.rotate(Math.PI / 2);
-    ctx.fillText(isIt ? 'MERCATI' : 'MARKETS', 0, 0);
+    ctx.fillText(L(locale, 'MARKETS', 'MERCATI', 'RYNKI'), 0, 0);
     ctx.restore();
 
     const q = query.trim().toLowerCase();
@@ -336,9 +336,9 @@ export function AtlasWebView({ nodes, userPoint, query }: AtlasWebViewProps) {
       ctx.font = '700 11px -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif';
       ctx.textAlign = 'center';
       ctx.fillStyle = isDark ? '#C6D8CE' : '#234739';
-      ctx.fillText(isIt ? 'Tu' : 'You', up.px, up.py - 13);
+      ctx.fillText(L(locale, 'You', 'Tu', 'Ty'), up.px, up.py - 13);
     }
-  }, [dims, edges, hoveredId, isIt, legend, nodes, query, selectedId, theme, userPoint]);
+  }, [dims, edges, hoveredId, locale, legend, nodes, query, selectedId, theme, userPoint]);
 
   const findNearest = (clientX: number, clientY: number): PlottedNode | null => {
     const canvas = canvasRef.current;
@@ -419,7 +419,7 @@ export function AtlasWebView({ nodes, userPoint, query }: AtlasWebViewProps) {
           </span>
         ))}
         <span style={{ marginLeft: 'auto', fontSize: '0.75rem', color: 'var(--quiet)' }}>
-          {isIt ? 'Passa il mouse o clicca un nodo' : 'Hover or click any node to inspect'}
+          {L(locale, 'Hover or click any node to inspect', 'Passa il mouse o clicca un nodo', 'Najedź lub kliknij węzeł')}
         </span>
       </div>
 

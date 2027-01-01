@@ -61,7 +61,15 @@ import {
   computeSubAxes,
   rankFormsOfGovernment,
 } from '@/engine/math/projectionsExtended';
-import { AXIS_IT, RECAL_IT } from '@/i18n/translations';
+import {
+  CORE_VALUE_PL,
+  DOMAIN_PL,
+  EMBLEM_PL,
+  POLICY_ISSUE_PL,
+  SUB_AXIS_PL,
+  pickText,
+} from '@/i18n/pl_labels';
+import { AXIS_IT, AXIS_PL, L, RECAL_IT, RECAL_PL } from '@/i18n/translations';
 import type { Locale } from '@/i18n/useLocale';
 
 const ANCHORS = theoreticalAnchors as TheoreticalAnchor[];
@@ -448,6 +456,8 @@ export function buildPrintablePdfReportHtml(input: PdfReportInput): string {
   } = input;
 
   const isIt = locale === 'it';
+  const tr = (en: string, it: string, pl: string) => L(locale, en, it, pl);
+  const axisName = (axis: AxisName) => L(locale, axis, AXIS_IT[axis].name, AXIS_PL[axis].name);
   const dateStr = new Date().toISOString().slice(0, 10);
   const topAnchor = rankedAnchors[0];
 
@@ -518,27 +528,25 @@ export function buildPrintablePdfReportHtml(input: PdfReportInput): string {
     .join('');
 
   const emblemsHtml = emblems
-    .map(
-      (em) => `<div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px">
+    .map((em) => {
+      const plEm = EMBLEM_PL[em.label_en];
+      return `<div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px">
         ${emblemSvg(em, 48)}
-        <div style="font-size:8.8px;font-weight:700;line-height:1.15;color:#111827">${esc(isIt ? em.label_it : em.label_en)}</div>
-        <div style="font-size:7.2px;color:#6B7280">${esc(isIt ? em.slot_it : em.slot_en)}</div>
-      </div>`
-    )
+        <div style="font-size:8.8px;font-weight:700;line-height:1.15;color:#111827">${esc(pickText(locale, em.label_en, em.label_it, plEm?.label))}</div>
+        <div style="font-size:7.2px;color:#6B7280">${esc(pickText(locale, em.slot_en, em.slot_it, plEm?.slot))}</div>
+      </div>`;
+    })
     .join('');
 
   const valuesHtml = coreValues
     .map((cv, idx) => {
       const pos = cv.score >= 0;
       const domPct = pos ? cv.pct : 100 - cv.pct;
+      const plCv = CORE_VALUE_PL[cv.def.id];
       const chosen = pos
-        ? isIt
-          ? cv.def.pos_label_it
-          : cv.def.pos_label_en
-        : isIt
-        ? cv.def.neg_label_it
-        : cv.def.neg_label_en;
-      const cat = (isIt ? cv.def.name_it : cv.def.name_en).split(' vs.')[0] ?? '';
+        ? pickText(locale, cv.def.pos_label_en, cv.def.pos_label_it, plCv?.pos)
+        : pickText(locale, cv.def.neg_label_en, cv.def.neg_label_it, plCv?.neg);
+      const cat = pickText(locale, cv.def.name_en, cv.def.name_it, plCv?.name).split(' vs.')[0] ?? '';
       return `<div style="background:${TILE_COLORS[idx % TILE_COLORS.length]};color:#FFFFFF;border-radius:10px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;gap:6px">
         <div style="min-width:0">
           <div style="font-size:6.4px;text-transform:uppercase;opacity:0.86;letter-spacing:0.05em;font-weight:700">${esc(cat)}</div>
@@ -551,15 +559,12 @@ export function buildPrintablePdfReportHtml(input: PdfReportInput): string {
 
   const issuesHtml = issues
     .map((item) => {
+      const plIs = POLICY_ISSUE_PL[item.def.id];
       const stance = item.dominantPositive
-        ? isIt
-          ? item.def.pos_stance_it
-          : item.def.pos_stance_en
-        : isIt
-        ? item.def.neg_stance_it
-        : item.def.neg_stance_en;
+        ? pickText(locale, item.def.pos_stance_en, item.def.pos_stance_it, plIs?.pos)
+        : pickText(locale, item.def.neg_stance_en, item.def.neg_stance_it, plIs?.neg);
       return `<div style="padding:8px 10px;border-radius:10px;background:#F6F7F5;border:1px solid #E5E7EB">
-        <div style="font-size:6.8px;color:#6B7280;text-transform:uppercase;letter-spacing:0.04em">${esc(isIt ? item.def.topic_it : item.def.topic_en)}</div>
+        <div style="font-size:6.8px;color:#6B7280;text-transform:uppercase;letter-spacing:0.04em">${esc(pickText(locale, item.def.topic_en, item.def.topic_it, plIs?.topic))}</div>
         <div style="display:flex;justify-content:space-between;align-items:baseline;margin:2px 0 4px;gap:6px">
           <strong style="font-size:9px;color:#111827">${esc(stance)}</strong>
           <span style="font-size:8.4px;font-weight:700;color:#111827;font-variant-numeric:tabular-nums">${item.dominantPct}%</span>
@@ -578,16 +583,13 @@ export function buildPrintablePdfReportHtml(input: PdfReportInput): string {
       const rows = items
         .map((sa) => {
           const domPos = sa.score >= 0;
+          const plSa = SUB_AXIS_PL[sa.def.id];
           const pole = domPos
-            ? isIt
-              ? sa.def.pos_pole_it
-              : sa.def.pos_pole_en
-            : isIt
-            ? sa.def.neg_pole_it
-            : sa.def.neg_pole_en;
+            ? pickText(locale, sa.def.pos_pole_en, sa.def.pos_pole_it, plSa?.pos)
+            : pickText(locale, sa.def.neg_pole_en, sa.def.neg_pole_it, plSa?.neg);
           return `<div>
             <div style="display:flex;justify-content:space-between;font-size:8.3px;margin-bottom:2px;gap:6px">
-              <strong style="color:#111827">${esc(isIt ? sa.def.name_it : sa.def.name_en)}</strong>
+              <strong style="color:#111827">${esc(pickText(locale, sa.def.name_en, sa.def.name_it, plSa?.name))}</strong>
               <span style="color:${sa.def.color};font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap">${sa.score >= 0 ? '+' : ''}${sa.score.toFixed(0)} · ${esc(pole)}</span>
             </div>
             <svg viewBox="0 0 100 4" width="100%" height="5" preserveAspectRatio="none" style="display:block;border-radius:99px">
@@ -596,14 +598,14 @@ export function buildPrintablePdfReportHtml(input: PdfReportInput): string {
               <rect x="49.6" y="0" width="0.8" height="4" fill="#111827"/>
             </svg>
             <div style="display:flex;justify-content:space-between;font-size:6.8px;color:#6B7280;margin-top:1.5px">
-              <span>${esc(isIt ? sa.def.neg_pole_it : sa.def.neg_pole_en)}</span>
-              <span>${esc(isIt ? sa.def.pos_pole_it : sa.def.pos_pole_en)}</span>
+              <span>${esc(pickText(locale, sa.def.neg_pole_en, sa.def.neg_pole_it, plSa?.neg))}</span>
+              <span>${esc(pickText(locale, sa.def.pos_pole_en, sa.def.pos_pole_it, plSa?.pos))}</span>
             </div>
           </div>`;
         })
         .join('');
       return `<div style="border:1px solid #E5E7EB;border-radius:12px;padding:10px 12px;background:#F6F7F5;display:flex;flex-direction:column;gap:8px">
-        <div style="font-size:7.2px;font-weight:700;text-transform:uppercase;color:#374151;letter-spacing:0.06em">${esc(isIt ? DOMAIN_META[dom].it : DOMAIN_META[dom].en)}</div>
+        <div style="font-size:7.2px;font-weight:700;text-transform:uppercase;color:#374151;letter-spacing:0.06em">${esc(pickText(locale, DOMAIN_META[dom].en, DOMAIN_META[dom].it, DOMAIN_PL[dom]))}</div>
         ${rows}
       </div>`;
     })
@@ -684,11 +686,11 @@ export function buildPrintablePdfReportHtml(input: PdfReportInput): string {
               <div style="font-size:7.8px;font-weight:700;color:#9A3412">
                 ${esc(ev.rule_id)} · ${isIt ? 'Attivato da' : 'Triggered by'} “${esc(ev.triggered_by_choice)}”
               </div>
-              <div style="font-size:8.2px;color:#1F2937;margin:2px 0">${esc(isIt ? (RECAL_IT[ev.rule_id] ?? ev.description) : ev.description)}</div>
+              <div style="font-size:8.2px;color:#1F2937;margin:2px 0">${esc(L(locale, ev.description, RECAL_IT[ev.rule_id] ?? ev.description, RECAL_PL[ev.rule_id] ?? ev.description))}</div>
               <div style="font-size:7.2px;color:#6B7280;font-variant-numeric:tabular-nums">${ev.applied_updates
                 .map(
                   (u) =>
-                    `${esc(isIt ? AXIS_IT[u.axis].name : u.axis)}: ${(u.recalibration_factor * 100).toFixed(0)}, +${u.uncertainty_penalty.toFixed(0)}% ${isIt ? 'dubbio' : 'doubt'}`
+                    `${esc(axisName(u.axis))}: ${(u.recalibration_factor * 100).toFixed(0)}, +${u.uncertainty_penalty.toFixed(0)}% ${tr('doubt', 'dubbio', 'niepewność')}`
                 )
                 .join(' | ')}</div>
             </div>`

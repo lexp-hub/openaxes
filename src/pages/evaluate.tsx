@@ -10,7 +10,7 @@ import { MODE_CONFIGS } from '@/engine/dag/traversal';
 import type { ConflictDef, ConflictSide } from '@/engine/math/projectionsExtended';
 import { clearAllSiteData } from '@/engine/state/clearSiteData';
 import { useOpenAxesStore } from '@/engine/state/store';
-import { UI_COPY } from '@/i18n/translations';
+import { L, UI_COPY } from '@/i18n/translations';
 import { useLocaleStore } from '@/i18n/useLocale';
 
 const CURATED_CONFLICT_IDS = [
@@ -139,21 +139,22 @@ export default function EvaluatePage() {
     <Shell>
       <Head>
         <title key="title">
-          {isIt ? 'Valutazione — OpenAxes' : 'Evaluation — OpenAxes'}
+          {L(locale, 'Evaluation — OpenAxes', 'Valutazione — OpenAxes', 'Ocena — OpenAxes')}
         </title>
         <meta
           key="description"
           name="description"
-          content={
-            isIt
-              ? 'Rispondi al percorso ramificato OpenAxes sui sei assi politici e albero delle risposte.'
-              : 'Take the branching OpenAxes evaluation across six political axes and reasoning tree.'
-          }
+          content={L(
+            locale,
+            'Take the branching OpenAxes evaluation across six political axes and reasoning tree.',
+            'Rispondi al percorso ramificato OpenAxes sui sei assi politici e albero delle risposte.',
+            'Przejdź rozgałęziony test OpenAxes na sześciu osiach politycznych z drzewem rozumowania.'
+          )}
         />
         <meta
           key="og:title"
           property="og:title"
-          content={isIt ? 'Valutazione — OpenAxes' : 'Evaluation — OpenAxes'}
+          content={L(locale, 'Evaluation — OpenAxes', 'Valutazione — OpenAxes', 'Ocena — OpenAxes')}
         />
       </Head>
       {showConflictsStep && CURATED_CONFLICTS[conflictIdx] ? (() => {
@@ -162,17 +163,20 @@ export default function EvaluatePage() {
         const progressPct = Math.round(((conflictIdx + 1) / CURATED_CONFLICTS.length) * 100);
         const catLabel =
           currentConflict.category === 'modern'
-            ? isIt ? 'Conflitto moderno' : 'Modern conflict'
-            : isIt ? 'Conflitto storico' : 'Historical conflict';
+            ? L(locale, 'Modern conflict', 'Conflitto moderno', 'Współczesny konflikt')
+            : L(locale, 'Historical conflict', 'Conflitto storico', 'Historyczny konflikt');
 
         return (
           <div style={{ maxWidth: '720px', margin: '1.5rem auto', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
               <span className="oa-kicker" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
                 <Scale size={14} color="var(--accent-em)" aria-hidden="true" />
-                {isIt
-                  ? `Dilemmi facoltativi · ${conflictIdx + 1} / ${CURATED_CONFLICTS.length}`
-                  : `Optional dilemmas · ${conflictIdx + 1} / ${CURATED_CONFLICTS.length}`}
+                {L(
+                  locale,
+                  `Optional dilemmas · ${conflictIdx + 1} / ${CURATED_CONFLICTS.length}`,
+                  `Dilemmi facoltativi · ${conflictIdx + 1} / ${CURATED_CONFLICTS.length}`,
+                  `Opcjonalne dylematy · ${conflictIdx + 1} / ${CURATED_CONFLICTS.length}`
+                )}
               </span>
               <button
                 type="button"
@@ -180,7 +184,7 @@ export default function EvaluatePage() {
                 style={{ fontSize: '0.84rem', color: 'var(--accent-em)', fontWeight: 600 }}
                 onClick={handleSkipToResults}
               >
-                {isIt ? 'Salta ai risultati →' : 'Skip to results →'}
+                {L(locale, 'Skip to results →', 'Salta ai risultati →', 'Przejdź do wyników →')}
               </button>
             </div>
 
@@ -210,7 +214,7 @@ export default function EvaluatePage() {
                 {(
                   [
                     ['A', isIt ? currentConflict.side_a_it : currentConflict.side_a_en],
-                    ['neutral', isIt ? 'Neutrale / Posizione mista' : 'Neutral / Balanced stance'],
+                    ['neutral', L(locale, 'Neutral / Balanced stance', 'Neutrale / Posizione mista', 'Neutralne / Wyważone')],
                     ['B', isIt ? currentConflict.side_b_it : currentConflict.side_b_en],
                   ] as [ConflictSide, string][]
                 ).map(([sideKey, label]) => {
@@ -251,7 +255,7 @@ export default function EvaluatePage() {
                   style={{ padding: '7px 14px', fontSize: '0.82rem', visibility: conflictIdx > 0 ? 'visible' : 'hidden' }}
                   onClick={() => setConflictIdx((i) => Math.max(0, i - 1))}
                 >
-                  ← {isIt ? 'Indietro' : 'Back'}
+                  ← {L(locale, 'Back', 'Indietro', 'Wstecz')}
                 </button>
                 <button
                   type="button"
@@ -259,7 +263,7 @@ export default function EvaluatePage() {
                   style={{ fontSize: '0.82rem', color: 'var(--quiet)' }}
                   onClick={handleSkipToResults}
                 >
-                  {isIt ? 'Vai subito ai risultati' : 'Go straight to results'}
+                  {L(locale, 'Go straight to results', 'Vai subito ai risultati', 'Idź od razu do wyników')}
                 </button>
               </div>
             </section>
@@ -360,8 +364,8 @@ export default function EvaluatePage() {
                   <RotateCcw size={13} aria-hidden="true" />
                   <span>
                     {confirmReset
-                      ? isIt ? 'Conferma azzeramento' : 'Confirm reset'
-                      : isIt ? 'Azzera test' : 'Reset test'}
+                      ? L(locale, 'Confirm reset', 'Conferma azzeramento', 'Potwierdź reset')
+                      : L(locale, 'Reset test', 'Azzera test', 'Resetuj test')}
                   </span>
                 </button>
               ) : (
@@ -375,7 +379,7 @@ export default function EvaluatePage() {
                   style={{ fontSize: '0.82rem', padding: '7px 15px' }}
                   onClick={finishEarly}
                 >
-                  {isIt ? 'Termina ora →' : 'Finish now →'}
+                  {L(locale, 'Finish now →', 'Termina ora →', 'Zakończ teraz →')}
                 </button>
               )}
             </div>

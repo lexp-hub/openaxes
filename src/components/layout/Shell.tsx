@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { useEffect, type ReactNode } from 'react';
 import { useThemeStore } from '@/engine/state/useTheme';
+import { L } from '@/i18n/translations';
 import { useLocaleStore } from '@/i18n/useLocale';
 import { Header } from './Header';
 
@@ -14,7 +15,6 @@ export function Shell({ children, flushBottom = false, wide = false }: ShellProp
   const locale = useLocaleStore((s) => s.locale);
   const hydrateLocale = useLocaleStore((s) => s.hydrateLocale);
   const hydrateTheme = useThemeStore((s) => s.hydrateTheme);
-  const isIt = locale === 'it';
 
   useEffect(() => {
     hydrateTheme();
@@ -75,32 +75,35 @@ export function Shell({ children, flushBottom = false, wide = false }: ShellProp
                   <span>OpenAxes</span>
                 </Link>
                 <p style={{ margin: 0, fontSize: '13px', color: '#7D8B82', maxWidth: '320px', lineHeight: 1.55 }}>
-                  {isIt
-                    ? 'Mappa politica ad albero su sei assi.'
-                    : 'Branching political map across six axes.'}
+                  {L(
+                    locale,
+                    'Branching political map across six axes.',
+                    'Mappa politica ad albero su sei assi.',
+                    'Rozgałęziona mapa polityczna na sześciu osiach.'
+                  )}
                 </p>
               </div>
 
               <div className="oa-footer-cols">
                 <div>
-                  <div className="oa-footer-col-title">{isIt ? 'Esplora' : 'Explore'}</div>
+                  <div className="oa-footer-col-title">{L(locale, 'Explore', 'Esplora', 'Eksploruj')}</div>
                   <div className="oa-footer-col-links">
-                    <Link href="/tests">{isIt ? 'Archivio' : 'Archive'}</Link>
-                    <Link href="/atlas">{isIt ? 'Atlante' : 'Atlas'}</Link>
+                    <Link href="/tests">{L(locale, 'Archive', 'Archivio', 'Archiwum')}</Link>
+                    <Link href="/atlas">Atlas</Link>
                     <Link href="/values">OpenValues</Link>
-                    <Link href="/results">{isIt ? 'Risultati' : 'Results'}</Link>
-                    <Link href="/results?demo=1">{isIt ? 'Esempio' : 'Sample'}</Link>
+                    <Link href="/results">{L(locale, 'Results', 'Risultati', 'Wyniki')}</Link>
+                    <Link href="/results?demo=1">{L(locale, 'Sample', 'Esempio', 'Przykład')}</Link>
                   </div>
                 </div>
 
                 <div>
-                  <div className="oa-footer-col-title">{isIt ? 'Progetto' : 'Project'}</div>
+                  <div className="oa-footer-col-title">{L(locale, 'Project', 'Progetto', 'Projekt')}</div>
                   <div className="oa-footer-col-links">
                     <Link href="/legal#privacy">
-                      Privacy
+                      {L(locale, 'Privacy', 'Privacy', 'Prywatność')}
                     </Link>
                     <Link href="/legal#terms">
-                      {isIt ? 'Termini di Servizio' : 'Terms of Service'}
+                      {L(locale, 'Terms of Service', 'Termini di Servizio', 'Regulamin')}
                     </Link>
                     <a
                       href="https://github.com/lexp-hub/openaxes"

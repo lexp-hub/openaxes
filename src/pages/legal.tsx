@@ -6,12 +6,14 @@ import { Shell } from '@/components/layout/Shell';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import { clearArchiveTestResults } from '@/engine/catalog/history';
 import { CHECKPOINT_STORAGE_KEY, useOpenAxesStore } from '@/engine/state/store';
+import { L } from '@/i18n/translations';
 import { useLocaleStore } from '@/i18n/useLocale';
 
 export default function LegalPage() {
   const locale = useLocaleStore((s) => s.locale);
   const resetSession = useOpenAxesStore((s) => s.resetSession);
   const isIt = locale === 'it';
+  const isPl = locale === 'pl';
   const [cleared, setCleared] = useState(false);
 
   const handleClearAllLocalData = () => {
@@ -32,21 +34,22 @@ export default function LegalPage() {
     <Shell>
       <Head>
         <title key="title">
-          {isIt ? 'Privacy e Termini — OpenAxes' : 'Privacy & Terms — OpenAxes'}
+          {L(locale, 'Privacy & Terms — OpenAxes', 'Privacy e Termini — OpenAxes', 'Prywatność i warunki — OpenAxes')}
         </title>
         <meta
           key="description"
           name="description"
-          content={
-            isIt
-              ? 'Informativa sulla privacy, termini d’uso e gestione dei dati salvati nel browser per OpenAxes.'
-              : 'Privacy notice, terms of use, and browser-stored data controls for OpenAxes.'
-          }
+          content={L(
+            locale,
+            'Privacy notice, terms of use, and browser-stored data controls for OpenAxes.',
+            'Informativa sulla privacy, termini d’uso e gestione dei dati salvati nel browser per OpenAxes.',
+            'Informacja o prywatności, warunkach korzystania i lokalnych danych przeglądarki OpenAxes.'
+          )}
         />
         <meta
           key="og:title"
           property="og:title"
-          content={isIt ? 'Privacy e Termini — OpenAxes' : 'Privacy & Terms — OpenAxes'}
+          content={L(locale, 'Privacy & Terms — OpenAxes', 'Privacy e Termini — OpenAxes', 'Prywatność i warunki — OpenAxes')}
         />
       </Head>
       <div style={{ maxWidth: '860px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
@@ -60,6 +63,10 @@ export default function LegalPage() {
               <>
                 Privacy e <em>termini</em>.
               </>
+            ) : isPl ? (
+              <>
+                Prywatność i <em>warunki</em>.
+              </>
             ) : (
               <>
                 Privacy &amp; <em>terms</em>.
@@ -67,9 +74,12 @@ export default function LegalPage() {
             )}
           </h1>
           <p className="oa-muted" style={{ margin: 0, fontSize: '15.5px', lineHeight: 1.55 }}>
-            {isIt
-              ? 'OpenAxes è progettato per funzionare interamente sul tuo dispositivo. Nessuna risposta, nessun risultato e nessun dato personale viene mai inviato o salvato su server esterni.'
-              : 'OpenAxes is engineered to run entirely on your device. No answers, results, or personal data are ever sent to or stored on any external server.'}
+            {L(
+              locale,
+              'OpenAxes is engineered to run entirely on your device. No answers, results, or personal data are ever sent to or stored on any external server.',
+              'OpenAxes è progettato per funzionare interamente sul tuo dispositivo. Nessuna risposta, nessun risultato e nessun dato personale viene mai inviato o salvato su server esterni.',
+              'OpenAxes działa w całości na Twoim urządzeniu. Żadne odpowiedzi, wyniki ani dane osobowe nie są wysyłane ani zapisywane na zewnętrznych serwerach.'
+            )}
           </p>
         </header>
 
@@ -81,7 +91,7 @@ export default function LegalPage() {
           style={{ background: 'var(--card-bg)', border: '1px solid var(--card-border)', scrollMarginTop: '92px' }}
         >
           <h2 className="oa-serif" style={{ margin: '0 0 10px', fontSize: '24px' }}>
-            {isIt ? 'Nessuna raccolta dati, nessuna profilazione' : 'Zero data collection, zero profiling'}
+            {L(locale, 'Zero data collection, zero profiling', 'Nessuna raccolta dati, nessuna profilazione', 'Brak zbierania danych i profilowania')}
           </h2>
           <ul style={{ margin: 0, paddingLeft: '1.2rem', display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '14.5px', lineHeight: 1.55, color: 'var(--quiet)' }}>
             {isIt ? (
@@ -111,7 +121,7 @@ export default function LegalPage() {
           style={{ background: 'var(--card-bg)', border: '1px solid var(--card-border)', scrollMarginTop: '92px' }}
         >
           <h2 className="oa-serif" style={{ margin: '0 0 10px', fontSize: '24px' }}>
-            {isIt ? 'Cosa resta sul tuo dispositivo' : 'What stays on your device'}
+            {L(locale, 'What stays on your device', 'Cosa resta sul tuo dispositivo', 'Co zostaje na Twoim urządzeniu')}
           </h2>
           <p style={{ margin: '0 0 12px', fontSize: '14.5px', lineHeight: 1.55, color: 'var(--quiet)' }}>
             {isIt
@@ -131,11 +141,11 @@ export default function LegalPage() {
               style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', borderColor: 'var(--accent-crimson)', color: 'var(--accent-crimson)' }}
             >
               <Trash2 size={15} aria-hidden="true" />
-              {isIt ? 'Cancella tutti i dati salvati in locale' : 'Clear all local browser data'}
+              {L(locale, 'Clear all local browser data', 'Cancella tutti i dati salvati in locale', 'Wyczyść wszystkie lokalne dane przeglądarki')}
             </button>
             {cleared && (
               <span style={{ fontSize: '13.5px', fontWeight: 600, color: 'var(--accent-em)' }}>
-                {isIt ? '✓ Memoria locale azzerata con successo.' : '✓ Local browser data cleared.'}
+                {L(locale, '✓ Local browser data cleared.', '✓ Memoria locale azzerata con successo.', '✓ Wyczyszczono lokalne dane przeglądarki.')}
               </span>
             )}
           </div>
@@ -218,10 +228,10 @@ export default function LegalPage() {
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', paddingBottom: '12px' }}>
           <Link href="/" className="oa-btn oa-btn-primary">
-            {isIt ? '← Torna alla Home' : '← Back to Home'}
+            {L(locale, '← Back to Home', '← Torna alla Home', '← Wróć na stronę główną')}
           </Link>
           <Link href="/evaluate" className="oa-btn oa-btn-secondary">
-            {isIt ? 'Inizia OpenAxes' : 'Start OpenAxes'}
+            {L(locale, 'Start OpenAxes', 'Inizia OpenAxes', 'Rozpocznij OpenAxes')}
           </Link>
         </div>
       </div>

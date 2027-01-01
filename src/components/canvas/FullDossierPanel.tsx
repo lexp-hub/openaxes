@@ -47,7 +47,17 @@ import {
   computeSubAxes,
   rankFormsOfGovernment,
 } from '@/engine/math/projectionsExtended';
-import { AXIS_IT } from '@/i18n/translations';
+import {
+  CABINET_SEAT_PL,
+  CORE_VALUE_PL,
+  DOMAIN_PL,
+  ECON_DIM_PL,
+  GOV_CAT_PL,
+  POLICY_ISSUE_PL,
+  SUB_AXIS_PL,
+  pickText,
+} from '@/i18n/pl_labels';
+import { AXIS_IT, AXIS_PL, L } from '@/i18n/translations';
 import { useLocaleStore } from '@/i18n/useLocale';
 import { IdentityEmblemBadge, MiniFlag } from './IdentityEmblemBadge';
 
@@ -61,11 +71,11 @@ const POLICY_ISSUES = policyIssuesData as PolicyIssueDef[];
 const CONFLICTS = conflictsData as ConflictDef[];
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || '';
 
-const DOMAIN_META: Record<SubAxisDomain, { en: string; it: string }> = {
-  governance: { en: 'Governance & Power', it: 'Governance e Potere' },
-  economy: { en: 'Economy & Property', it: 'Economia e Proprietà' },
-  society: { en: 'Society & Justice', it: 'Società e Giustizia' },
-  future_planet: { en: 'Future & Planet', it: 'Futuro e Pianeta' },
+const DOMAIN_META: Record<SubAxisDomain, { en: string; it: string; pl: string }> = {
+  governance: { en: 'Governance & Power', it: 'Governance e Potere', pl: DOMAIN_PL.governance! },
+  economy: { en: 'Economy & Property', it: 'Economia e Proprietà', pl: DOMAIN_PL.economy! },
+  society: { en: 'Society & Justice', it: 'Società e Giustizia', pl: DOMAIN_PL.society! },
+  future_planet: { en: 'Future & Planet', it: 'Futuro e Pianeta', pl: DOMAIN_PL.future_planet! },
 };
 
 const DOMAINS: SubAxisDomain[] = ['governance', 'economy', 'society', 'future_planet'];
@@ -93,8 +103,9 @@ export function FullDossierPanel({
   const locale = useLocaleStore((s) => s.locale);
   const theme = useThemeStore((s) => s.theme);
   const isDark = theme === 'dark';
-  const isIt = locale === 'it';
   const [conflictTab, setConflictTab] = useState<ConflictCategory>('personal');
+  const axisLabel = (axis: keyof typeof AXIS_IT) =>
+    L(locale, axis, AXIS_IT[axis].name, AXIS_PL[axis].name);
 
   const showEmblemsValues = section === 'all' || section === 'emblems_values';
   const showConflictsPolicy = section === 'all' || section === 'conflicts_policy';
@@ -126,7 +137,12 @@ export function FullDossierPanel({
       <ScrollReveal>
       <section className="oa-card">
         <h2 className="oa-serif" style={{ margin: '0 0 1.2rem', fontSize: '23px', color: 'var(--ink-strong)' }}>
-          {isIt ? `I Tuoi ${emblems.length} Emblemi` : `Your ${emblems.length} Identity Emblems`}
+          {L(
+            locale,
+            `Your ${emblems.length} Identity Emblems`,
+            `I Tuoi ${emblems.length} Emblemi`,
+            `Twoje ${emblems.length} emblematy`
+          )}
         </h2>
         <div
           className="oa-grid-4 oa-mobile-2col"
@@ -158,15 +174,15 @@ export function FullDossierPanel({
           }}
         >
           <h2 className="oa-serif" style={{ margin: 0, fontSize: '22px', color: 'var(--ink-strong)' }}>
-            {isIt ? 'Conflitti e Posizioni Personali' : 'Conflicts & Personal Stances'}
+            {L(locale, 'Conflicts & Personal Stances', 'Conflitti e Posizioni Personali', 'Konflikty i stanowiska osobiste')}
           </h2>
 
           <div className="oa-segmented">
             {(
               [
-                ['personal', isIt ? 'Personali' : 'Personal'],
-                ['modern', isIt ? 'Moderni' : 'Modern'],
-                ['historical', isIt ? 'Storici' : 'Historical'],
+                ['personal', L(locale, 'Personal', 'Personali', 'Osobiste')],
+                ['modern', L(locale, 'Modern', 'Moderni', 'Współczesne')],
+                ['historical', L(locale, 'Historical', 'Storici', 'Historyczne')],
               ] as [ConflictCategory, string][]
             ).map(([cat, lbl]) => {
               const active = conflictTab === cat;
@@ -195,10 +211,10 @@ export function FullDossierPanel({
                 : cr.def.side_b_color;
             const sideLabel =
               cr.side === 'neutral'
-                ? (isIt ? 'Neutrale' : 'Neutral')
+                ? L(locale, 'Neutral', 'Neutrale', 'Neutralne')
                 : cr.side === 'A'
-                ? (isIt ? cr.def.side_a_it : cr.def.side_a_en)
-                : (isIt ? cr.def.side_b_it : cr.def.side_b_en);
+                ? pickText(locale, cr.def.side_a_en, cr.def.side_a_it)
+                : pickText(locale, cr.def.side_b_en, cr.def.side_b_it);
 
             return (
               <div
@@ -214,7 +230,7 @@ export function FullDossierPanel({
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '8px' }}>
                   <strong style={{ fontSize: '0.92rem', color: 'var(--ink-strong)' }}>
-                    {isIt ? cr.def.title_it : cr.def.title_en}
+                    {pickText(locale, cr.def.title_en, cr.def.title_it)}
                   </strong>
                   <span className="oa-mono" style={{ fontSize: '0.78rem', fontWeight: 700, color: sideColor }}>
                     {sideLabel} · {cr.pct}%
@@ -241,9 +257,9 @@ export function FullDossierPanel({
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center' }}>
                     {(
                       [
-                        ['A', isIt ? cr.def.side_a_it : cr.def.side_a_en, cr.def.side_a_color],
-                        ['neutral', isIt ? 'Neutrale' : 'Neutral', '#6B7280'],
-                        ['B', isIt ? cr.def.side_b_it : cr.def.side_b_en, cr.def.side_b_color],
+                        ['A', pickText(locale, cr.def.side_a_en, cr.def.side_a_it), cr.def.side_a_color],
+                        ['neutral', L(locale, 'Neutral', 'Neutrale', 'Neutralne'), '#6B7280'],
+                        ['B', pickText(locale, cr.def.side_b_en, cr.def.side_b_it), cr.def.side_b_color],
                       ] as [ConflictSide, string, string][]
                     ).map(([sKey, sLbl, sCol]) => {
                       const active = cr.side === sKey;
@@ -279,7 +295,7 @@ export function FullDossierPanel({
                           fontSize: '0.68rem',
                           padding: '2px 4px',
                         }}
-                        title={isIt ? 'Ripristina stima automatica' : 'Reset to projected stance'}
+                        title={L(locale, 'Reset to projected stance', 'Ripristina stima automatica', 'Przywróć szacowane stanowisko')}
                       >
                         ↺
                       </button>
@@ -300,12 +316,12 @@ export function FullDossierPanel({
       <div className="oa-grid-2" style={{ gap: '1.25rem', alignItems: 'stretch' }}>
         <section className="oa-card" style={{ background: 'var(--card-bg)', border: '1px solid var(--card-border)', display: 'flex', flexDirection: 'column', gap: '14px' }}>
           <h3 className="oa-serif" style={{ margin: 0, fontSize: '23px', color: 'var(--ink-strong)' }}>
-            {isIt ? 'Stati Più Affini per Dimensione' : 'Closest States by Dimension'}
+            {L(locale, 'Closest States by Dimension', 'Stati Più Affini per Dimensione', 'Najbliższe państwa wg wymiaru')}
           </h3>
 
           <div>
             <div style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--quiet)', marginBottom: '6px' }}>
-              {isIt ? 'Stati moderni' : 'Modern states'}
+              {L(locale, 'Modern states', 'Stati moderni', 'Państwa współczesne')}
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               {dimStates.modern.map((dm) => (
@@ -313,7 +329,7 @@ export function FullDossierPanel({
                   <MiniFlag id={dm.item.id} colors={dm.item.flag_colors} width={28} height={18} />
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div className="oa-mono" style={{ fontSize: '0.76rem', color: 'var(--quiet)' }}>{dm.role.toUpperCase()}</div>
-                    <strong style={{ fontSize: '0.9rem', color: 'var(--ink-strong)' }}>{isIt ? dm.item.name_it : dm.item.name_en}</strong>
+                    <strong style={{ fontSize: '0.9rem', color: 'var(--ink-strong)' }}>{pickText(locale, dm.item.name_en, dm.item.name_it)}</strong>
                   </div>
                   <span className="oa-mono" style={{ fontWeight: 700, fontSize: '0.88rem', color: 'var(--ink-strong)' }}>{Math.round(dm.fitPct)}%</span>
                 </div>
@@ -323,7 +339,7 @@ export function FullDossierPanel({
 
           <div>
             <div style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--quiet)', marginBottom: '6px' }}>
-              {isIt ? 'Stati storici' : 'Historical states'}
+              {L(locale, 'Historical states', 'Stati storici', 'Państwa historyczne')}
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               {dimStates.historical.map((dm) => (
@@ -331,7 +347,7 @@ export function FullDossierPanel({
                   <MiniFlag id={dm.item.id} colors={dm.item.flag_colors} width={28} height={18} />
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div className="oa-mono" style={{ fontSize: '0.76rem', color: 'var(--quiet)' }}>{dm.role.toUpperCase()}</div>
-                    <strong style={{ fontSize: '0.9rem', color: 'var(--ink-strong)' }}>{isIt ? dm.item.name_it : dm.item.name_en}</strong>
+                    <strong style={{ fontSize: '0.9rem', color: 'var(--ink-strong)' }}>{pickText(locale, dm.item.name_en, dm.item.name_it)}</strong>
                   </div>
                   <span className="oa-mono" style={{ fontWeight: 700, fontSize: '0.88rem', color: 'var(--ink-strong)' }}>{Math.round(dm.fitPct)}%</span>
                 </div>
@@ -342,17 +358,17 @@ export function FullDossierPanel({
 
         <section className="oa-card" style={{ background: 'var(--card-bg)', border: '1px solid var(--card-border)', display: 'flex', flexDirection: 'column', gap: '12px' }}>
           <h3 className="oa-serif" style={{ margin: 0, fontSize: '23px', color: 'var(--ink-strong)' }}>
-            {isIt ? '5 Pensatori per Ruolo' : '5 Thinkers by Role'}
+            {L(locale, '5 Thinkers by Role', '5 Pensatori per Ruolo', '5 myślicieli według roli')}
           </h3>
           {leaders.map((ld, idx) => {
             const roleLabel =
               ld.role === 'overall'
-                ? (isIt ? 'GLOBALE · 6 ASSI' : 'OVERALL · 6 AXES')
+                ? L(locale, 'OVERALL · 6 AXES', 'GLOBALE · 6 ASSI', 'OGÓLNIE · 6 OSI')
                 : ld.role === 'politically'
-                ? (isIt ? 'SOLO POLITICA' : 'POLITICAL ONLY')
+                ? L(locale, 'POLITICAL ONLY', 'SOLO POLITICA', 'TYLKO POLITYKA')
                 : ld.role === 'economically'
-                ? (isIt ? 'SOLO ECONOMIA' : 'ECONOMIC ONLY')
-                : (isIt ? 'SOLO SOCIETÀ' : 'SOCIAL ONLY');
+                ? L(locale, 'ECONOMIC ONLY', 'SOLO ECONOMIA', 'TYLKO EKONOMIA')
+                : L(locale, 'SOCIAL ONLY', 'SOLO SOCIETÀ', 'TYLKO SPOŁECZEŃSTWO');
             return (
               <div key={`${ld.role}-${ld.anchor.anchor_id}-${idx}`} style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '7px 10px', borderRadius: '10px', background: 'var(--card-soft)' }}>
                 <img
@@ -372,14 +388,14 @@ export function FullDossierPanel({
           })}
 
           <div style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--quiet)', marginTop: '4px' }}>
-            {isIt ? 'Movimenti affini' : 'Closest movements'}
+            {L(locale, 'Closest movements', 'Movimenti affini', 'Najbliższe ruchy')}
           </div>
           {dimMovs.map((dm) => (
             <div key={`mov-${dm.role}`} style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '7px 10px', borderRadius: '10px', background: 'var(--card-soft)' }}>
               <MiniFlag id={dm.item.id} colors={dm.item.flag_colors} width={26} height={17} />
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div className="oa-mono" style={{ fontSize: '0.64rem', color: 'var(--quiet)' }}>{dm.role.toUpperCase()}</div>
-                <strong style={{ fontSize: '0.88rem', color: 'var(--ink-strong)' }}>{isIt ? dm.item.name_it : dm.item.name_en}</strong>
+                <strong style={{ fontSize: '0.88rem', color: 'var(--ink-strong)' }}>{pickText(locale, dm.item.name_en, dm.item.name_it)}</strong>
               </div>
               <span className="oa-mono" style={{ fontWeight: 700, fontSize: '0.86rem', color: 'var(--ink-strong)' }}>{Math.round(dm.fitPct)}%</span>
             </div>
@@ -394,7 +410,12 @@ export function FullDossierPanel({
       <ScrollReveal>
       <section className="oa-card">
         <h2 className="oa-serif" style={{ margin: '0 0 1rem', fontSize: '22px', color: 'var(--ink-strong)' }}>
-          {isIt ? `I Tuoi ${coreValues.length} Valori Fondamentali` : `Your ${coreValues.length} Core Values`}
+          {L(
+            locale,
+            `Your ${coreValues.length} Core Values`,
+            `I Tuoi ${coreValues.length} Valori Fondamentali`,
+            `Twoje ${coreValues.length} kluczowe wartości`
+          )}
         </h2>
         <div
           className="oa-grid-3 oa-mobile-2col"
@@ -405,10 +426,11 @@ export function FullDossierPanel({
           {coreValues.map((cv) => {
             const pos = cv.score >= 0;
             const domPct = pos ? cv.pct : 100 - cv.pct;
+            const plCv = CORE_VALUE_PL[cv.def.id];
             const chosen = pos
-              ? isIt ? cv.def.pos_label_it : cv.def.pos_label_en
-              : isIt ? cv.def.neg_label_it : cv.def.neg_label_en;
-            const cat = (isIt ? cv.def.name_it : cv.def.name_en).split(' vs.')[0];
+              ? pickText(locale, cv.def.pos_label_en, cv.def.pos_label_it, plCv?.pos)
+              : pickText(locale, cv.def.neg_label_en, cv.def.neg_label_it, plCv?.neg);
+            const cat = pickText(locale, cv.def.name_en, cv.def.name_it, plCv?.name).split(' vs.')[0];
             return (
               <div
                 key={cv.def.id}
@@ -446,7 +468,7 @@ export function FullDossierPanel({
       <ScrollReveal>
       <section className="oa-card">
         <h2 className="oa-serif" style={{ margin: '0 0 1rem', fontSize: '22px', color: 'var(--ink-strong)' }}>
-          {isIt ? '8 Temi di Policy' : '8 Policy Issues'}
+          {L(locale, '8 Policy Issues', '8 Temi di Policy', '8 zagadnień politycznych')}
         </h2>
         <div
           className="oa-grid-4"
@@ -455,15 +477,16 @@ export function FullDossierPanel({
           }}
         >
           {issues.map((is) => {
+            const plIs = POLICY_ISSUE_PL[is.def.id];
             const stance = is.dominantPositive
-              ? isIt ? is.def.pos_stance_it : is.def.pos_stance_en
-              : isIt ? is.def.neg_stance_it : is.def.neg_stance_en;
+              ? pickText(locale, is.def.pos_stance_en, is.def.pos_stance_it, plIs?.pos)
+              : pickText(locale, is.def.neg_stance_en, is.def.neg_stance_it, plIs?.neg);
             return (
               <div key={is.def.id} style={{ padding: '0.85rem 1rem', borderRadius: '10px', background: 'var(--card-soft)' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
                   <PolicyBadge id={is.def.id} color={is.def.color} size={24} iconSize={13} />
                   <span className="oa-mono" style={{ fontSize: '0.68rem', color: 'var(--quiet)', lineHeight: 1.2 }}>
-                    {isIt ? is.def.topic_it : is.def.topic_en}
+                    {pickText(locale, is.def.topic_en, is.def.topic_it, plIs?.topic)}
                   </span>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', margin: '3px 0 6px' }}>
@@ -492,7 +515,7 @@ export function FullDossierPanel({
         <section className="oa-card">
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '12px', marginBottom: '1rem' }}>
             <h2 className="oa-serif" style={{ margin: 0, fontSize: '22px', color: 'var(--ink-strong)' }}>
-              {isIt ? 'Forma di Governo Ideale' : 'Ideal Form of Government'}
+              {L(locale, 'Ideal Form of Government', 'Forma di Governo Ideale', 'Idealna forma rządu')}
             </h2>
             <span
               className="oa-pill"
@@ -503,7 +526,7 @@ export function FullDossierPanel({
                 borderColor: `${topGovMeta.color}44`,
               }}
             >
-              {isIt ? topGovMeta.label_it : topGovMeta.label_en} · {Math.round(topGov.fitPct)}%
+              {pickText(locale, topGovMeta.label_en, topGovMeta.label_it, GOV_CAT_PL[topGovCat])} · {Math.round(topGov.fitPct)}%
             </span>
           </div>
 
@@ -512,28 +535,28 @@ export function FullDossierPanel({
               <GovernmentCategoryBadge category={topGovCat} size={36} iconSize={18} />
               <div style={{ minWidth: 0 }}>
                 <strong style={{ fontSize: '1.2rem', color: 'var(--ink-strong)', display: 'block', lineHeight: 1.2 }}>
-                  {isIt ? topGov.government.name_it : topGov.government.name_en}
+                  {pickText(locale, topGov.government.name_en, topGov.government.name_it)}
                 </strong>
                 <span className="oa-mono" style={{ fontSize: '0.7rem', color: 'var(--quiet)' }}>
-                  {isIt ? topGov.government.category_it : topGov.government.category_en}
+                  {pickText(locale, topGov.government.category_en, topGov.government.category_it, GOV_CAT_PL[topGovCat])}
                 </span>
               </div>
             </div>
             <p className="oa-muted" style={{ margin: '6px 0 12px', fontSize: '0.94rem' }}>
-              {isIt ? topGov.government.summary_it : topGov.government.summary_en}
+              {pickText(locale, topGov.government.summary_en, topGov.government.summary_it)}
             </p>
             <div className="oa-grid-3" style={{ gap: '12px', fontSize: '0.84rem' }}>
               <div>
-                <div className="oa-mono" style={{ fontSize: '0.76rem', color: 'var(--quiet)' }}>{isIt ? 'ISTITUZIONI' : 'INSTITUTIONS'}</div>
-                {isIt ? topGov.government.institutions_it : topGov.government.institutions_en}
+                <div className="oa-mono" style={{ fontSize: '0.76rem', color: 'var(--quiet)' }}>{L(locale, 'INSTITUTIONS', 'ISTITUZIONI', 'INSTYTUCJE')}</div>
+                {pickText(locale, topGov.government.institutions_en, topGov.government.institutions_it)}
               </div>
               <div>
-                <div className="oa-mono" style={{ fontSize: '0.76rem', color: 'var(--quiet)' }}>{isIt ? 'CONTRAPPESI' : 'CHECKS & LIMITS'}</div>
-                {isIt ? topGov.government.checks_it : topGov.government.checks_en}
+                <div className="oa-mono" style={{ fontSize: '0.76rem', color: 'var(--quiet)' }}>{L(locale, 'CHECKS & LIMITS', 'CONTRAPPESI', 'BEZPIECZNIKI')}</div>
+                {pickText(locale, topGov.government.checks_en, topGov.government.checks_it)}
               </div>
               <div>
-                <div className="oa-mono" style={{ fontSize: '0.76rem', color: 'var(--quiet)' }}>{isIt ? 'RIFERIMENTI' : 'EXAMPLES'}</div>
-                {isIt ? topGov.government.examples_it : topGov.government.examples_en}
+                <div className="oa-mono" style={{ fontSize: '0.76rem', color: 'var(--quiet)' }}>{L(locale, 'EXAMPLES', 'RIFERIMENTI', 'PRZYKŁADY')}</div>
+                {pickText(locale, topGov.government.examples_en, topGov.government.examples_it)}
               </div>
             </div>
           </div>
@@ -547,11 +570,11 @@ export function FullDossierPanel({
                   <GovernmentCategoryBadge category={cat} size={28} iconSize={14} />
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', alignItems: 'baseline' }}>
-                      <strong style={{ color: 'var(--ink-strong)', fontSize: '0.94rem' }}>{idx + 2}. {isIt ? item.government.name_it : item.government.name_en}</strong>
+                      <strong style={{ color: 'var(--ink-strong)', fontSize: '0.94rem' }}>{idx + 2}. {pickText(locale, item.government.name_en, item.government.name_it)}</strong>
                       <span className="oa-mono" style={{ fontWeight: 700, fontSize: '0.85rem', color: 'var(--ink-strong)' }}>{Math.round(item.fitPct)}%</span>
                     </div>
                     <div style={{ fontSize: '0.78rem', color: 'var(--quiet)', marginTop: '2px' }}>
-                      {isIt ? meta.label_it : meta.label_en}
+                      {pickText(locale, meta.label_en, meta.label_it, GOV_CAT_PL[cat])}
                     </div>
                   </div>
                 </div>
@@ -568,12 +591,13 @@ export function FullDossierPanel({
       <ScrollReveal>
       <section className="oa-card">
         <h2 className="oa-serif" style={{ margin: '0 0 1rem', fontSize: '22px', color: 'var(--ink-strong)' }}>
-          {isIt ? 'Architettura economica (6 dimensioni)' : 'Economic Architecture (6 Dimensions)'}
+          {L(locale, 'Economic Architecture (6 Dimensions)', 'Architettura economica (6 dimensioni)', 'Architektura ekonomiczna (6 wymiarów)')}
         </h2>
         <div className="oa-grid-2" style={{ gap: '12px' }}>
           {econProfile.map((dim) => {
             const isPos = dim.score >= 0;
             const barColor = isPos ? '#2D6F5B' : '#B35243';
+            const plDim = ECON_DIM_PL[dim.id];
             return (
               <div
                 key={dim.id}
@@ -588,7 +612,7 @@ export function FullDossierPanel({
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '8px' }}>
                   <strong style={{ fontSize: '0.88rem', color: 'var(--ink-strong)' }}>
-                    {isIt ? dim.name_it : dim.name_en}
+                    {pickText(locale, dim.name_en, dim.name_it, plDim?.name)}
                   </strong>
                   <span className="oa-mono" style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--ink-strong)' }}>
                     {dim.score >= 0 ? `+${Math.round(dim.score)}` : Math.round(dim.score)}
@@ -617,8 +641,8 @@ export function FullDossierPanel({
                   />
                 </div>
                 <div className="oa-mono" style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.76rem', color: 'var(--quiet)' }}>
-                  <span>{isIt ? dim.neg_pole_it : dim.neg_pole_en}</span>
-                  <span>{isIt ? dim.pos_pole_it : dim.pos_pole_en}</span>
+                  <span>{pickText(locale, dim.neg_pole_en, dim.neg_pole_it, plDim?.neg)}</span>
+                  <span>{pickText(locale, dim.pos_pole_en, dim.pos_pole_it, plDim?.pos)}</span>
                 </div>
               </div>
             );
@@ -633,7 +657,7 @@ export function FullDossierPanel({
       <ScrollReveal>
       <section className="oa-card">
         <h2 className="oa-serif" style={{ margin: '0 0 1rem', fontSize: '22px', color: 'var(--ink-strong)' }}>
-          {isIt ? '12 Sottocategorie per Dominio' : '12 Domain Sub-Axes'}
+          {L(locale, '12 Domain Sub-Axes', '12 Sottocategorie per Dominio', '12 pod-osi domenowych')}
         </h2>
         <div className="oa-grid-2" style={{ gap: '16px' }}>
           {DOMAINS.map((domain) => {
@@ -642,14 +666,16 @@ export function FullDossierPanel({
               <div key={domain} style={{ padding: '1rem', borderRadius: '10px', background: 'var(--card-soft)', display: 'flex', flexDirection: 'column', gap: '12px' }}>
                 <div className="oa-mono" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.72rem', fontWeight: 700, color: 'var(--quiet)' }}>
                   <DomainIcon domain={domain} size={13} color="var(--accent-em)" />
-                  {isIt ? DOMAIN_META[domain].it.toUpperCase() : DOMAIN_META[domain].en.toUpperCase()}
+                  {L(locale, DOMAIN_META[domain].en, DOMAIN_META[domain].it, DOMAIN_META[domain].pl).toUpperCase()}
                 </div>
-                {items.map((sa) => (
+                {items.map((sa) => {
+                  const plSa = SUB_AXIS_PL[sa.def.id];
+                  return (
                   <div key={sa.def.id}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.84rem', marginBottom: '6px', gap: '8px' }}>
                       <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontWeight: 600, color: 'var(--ink-strong)', minWidth: 0 }}>
                         <SubAxisBadge id={sa.def.id} color={sa.def.color} size={22} iconSize={12} />
-                        <span>{isIt ? sa.def.name_it : sa.def.name_en}</span>
+                        <span>{pickText(locale, sa.def.name_en, sa.def.name_it, plSa?.name)}</span>
                       </span>
                       <span className="oa-mono" style={{ fontSize: '0.76rem', color: 'var(--quiet)' }}>
                         {sa.score >= 0 ? '+' : ''}{sa.score.toFixed(0)}
@@ -660,11 +686,12 @@ export function FullDossierPanel({
                       <div style={{ position: 'absolute', left: '50%', top: 0, bottom: 0, width: '1px', background: isDark ? 'rgba(241,245,242,0.35)' : 'rgba(17,24,39,0.35)' }} />
                     </div>
                     <div className="oa-mono" style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.76rem', color: 'var(--quiet)', marginTop: '3px' }}>
-                      <span>{isIt ? sa.def.neg_pole_it : sa.def.neg_pole_en}</span>
-                      <span>{isIt ? sa.def.pos_pole_it : sa.def.pos_pole_en}</span>
+                      <span>{pickText(locale, sa.def.neg_pole_en, sa.def.neg_pole_it, plSa?.neg)}</span>
+                      <span>{pickText(locale, sa.def.pos_pole_en, sa.def.pos_pole_it, plSa?.pos)}</span>
                     </div>
                   </div>
-                ))}
+                  );
+                })}
               </div>
             );
           })}
@@ -679,13 +706,13 @@ export function FullDossierPanel({
       <ScrollReveal>
       <section className="oa-card">
         <h2 className="oa-serif" style={{ margin: '0 0 1.1rem', fontSize: '22px', color: 'var(--ink-strong)' }}>
-          {isIt ? 'I 5 Ministeri del Tuo Gabinetto' : 'Your 5-Seat Ideal Cabinet'}
+          {L(locale, 'Your 5-Seat Ideal Cabinet', 'I 5 Ministeri del Tuo Gabinetto', 'Twój 5-osobowy gabinet idealny')}
         </h2>
         <div className="oa-grid-5 oa-mobile-2col">
           {cabinet.map((seat) => (
             <div key={seat.seat_id} style={{ padding: '0.9rem', borderRadius: '10px', background: 'var(--card-soft)', display: 'flex', flexDirection: 'column', gap: '8px' }}>
               <div className="oa-mono" style={{ fontSize: '0.76rem', color: 'var(--quiet)' }}>
-                {isIt ? seat.title_it.toUpperCase() : seat.title_en.toUpperCase()}
+                {pickText(locale, seat.title_en, seat.title_it, CABINET_SEAT_PL[seat.seat_id]).toUpperCase()}
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                 <img
@@ -710,30 +737,30 @@ export function FullDossierPanel({
       <ScrollReveal>
       <section className="oa-card">
         <h2 className="oa-serif" style={{ margin: '0 0 1rem', fontSize: '22px', color: 'var(--ink-strong)' }}>
-          {isIt ? 'Posizioni più distanti' : 'Farthest Opposites'}
+          {L(locale, 'Farthest Opposites', 'Posizioni più distanti', 'Najdalsze przeciwieństwa')}
         </h2>
         <div className="oa-grid-2" style={{ gap: '14px' }}>
           {opposites.anchor && (
             <div style={{ padding: '1rem', borderRadius: '10px', background: 'var(--card-soft)', borderLeft: '3px solid var(--accent-crimson)' }}>
-              <div className="oa-mono" style={{ fontSize: '0.76rem', color: oppLabel }}>{isIt ? 'IDEOLOGIA PIÙ LONTANA' : 'FARTHEST IDEOLOGY'}</div>
+              <div className="oa-mono" style={{ fontSize: '0.76rem', color: oppLabel }}>{L(locale, 'FARTHEST IDEOLOGY', 'IDEOLOGIA PIÙ LONTANA', 'NAJDALSZA IDEOLOGIA')}</div>
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', marginTop: '4px' }}>
                 <strong style={{ color: 'var(--ink-strong)' }}>{opposites.anchor.anchor.label} ({opposites.anchor.anchor.thinker_name})</strong>
                 <span className="oa-mono" style={{ fontWeight: 700, color: oppPct }}>{opposites.anchorDivergencePct}%</span>
               </div>
               <div style={{ fontSize: '0.82rem', color: 'var(--quiet)', marginTop: '6px' }}>
-                {opposites.anchorTopAxes.map((ax) => `${isIt ? AXIS_IT[ax.axis].name : ax.axis} (Δ${Math.round(ax.gap)})`).join(' · ')}
+                {opposites.anchorTopAxes.map((ax) => `${axisLabel(ax.axis)} (Δ${Math.round(ax.gap)})`).join(' · ')}
               </div>
             </div>
           )}
           {opposites.system && (
             <div style={{ padding: '1rem', borderRadius: '10px', background: 'var(--card-soft)', borderLeft: '3px solid var(--accent-crimson)' }}>
-              <div className="oa-mono" style={{ fontSize: '0.76rem', color: oppLabel }}>{isIt ? 'SISTEMA PIÙ LONTANO' : 'FARTHEST SYSTEM'}</div>
+              <div className="oa-mono" style={{ fontSize: '0.76rem', color: oppLabel }}>{L(locale, 'FARTHEST SYSTEM', 'SISTEMA PIÙ LONTANO', 'NAJDALSZY SYSTEM')}</div>
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: '8px', marginTop: '4px' }}>
-                <strong style={{ color: 'var(--ink-strong)' }}>{isIt ? opposites.system.entry.name_it : opposites.system.entry.name_en}</strong>
+                <strong style={{ color: 'var(--ink-strong)' }}>{pickText(locale, opposites.system.entry.name_en, opposites.system.entry.name_it)}</strong>
                 <span className="oa-mono" style={{ fontWeight: 700, color: oppPct }}>{opposites.systemDivergencePct}%</span>
               </div>
               <div style={{ fontSize: '0.82rem', color: 'var(--quiet)', marginTop: '6px' }}>
-                {opposites.systemTopAxes.map((ax) => `${isIt ? AXIS_IT[ax.axis].name : ax.axis} (Δ${Math.round(ax.gap)})`).join(' · ')}
+                {opposites.systemTopAxes.map((ax) => `${axisLabel(ax.axis)} (Δ${Math.round(ax.gap)})`).join(' · ')}
               </div>
             </div>
           )}

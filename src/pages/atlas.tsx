@@ -56,7 +56,15 @@ import {
 } from '@/engine/math/projectionsExtended';
 import { useOpenAxesStore } from '@/engine/state/store';
 import { useThemeStore } from '@/engine/state/useTheme';
-import { AXIS_IT } from '@/i18n/translations';
+import {
+  CORE_VALUE_PL,
+  GOV_CAT_PL,
+  POLICY_ISSUE_PL,
+  SPECTRUM_PL,
+  SUB_AXIS_PL,
+  pickText,
+} from '@/i18n/pl_labels';
+import { AXIS_IT, AXIS_PL, L } from '@/i18n/translations';
 import { useLocaleStore } from '@/i18n/useLocale';
 
 interface CountrySystem {
@@ -129,10 +137,10 @@ type DetailItem =
   | { kind: 'mov'; data: MovRow }
   | null;
 
-const PREVALENCE_LABEL: Record<string, { en: string; it: string; bg: string; fg: string; fgDark: string }> = {
-  mainstream: { en: 'Mainstream', it: 'Diffusa', bg: 'rgba(22, 163, 74, 0.14)', fg: '#15803D', fgDark: '#86EFAC' },
-  established: { en: 'Established', it: 'Consolidata', bg: 'rgba(37, 99, 235, 0.14)', fg: '#1D4ED8', fgDark: '#93C5FD' },
-  niche: { en: 'Niche', it: 'Nicchia', bg: 'rgba(180, 83, 9, 0.14)', fg: '#B45309', fgDark: '#FCD34D' },
+const PREVALENCE_LABEL: Record<string, { en: string; it: string; pl: string; bg: string; fg: string; fgDark: string }> = {
+  mainstream: { en: 'Mainstream', it: 'Diffusa', pl: 'Główny nurt', bg: 'rgba(22, 163, 74, 0.14)', fg: '#15803D', fgDark: '#86EFAC' },
+  established: { en: 'Established', it: 'Consolidata', pl: 'Ugruntowana', bg: 'rgba(37, 99, 235, 0.14)', fg: '#1D4ED8', fgDark: '#93C5FD' },
+  niche: { en: 'Niche', it: 'Nicchia', pl: 'Niszowa', bg: 'rgba(180, 83, 9, 0.14)', fg: '#B45309', fgDark: '#FCD34D' },
 };
 
 const FAMILY_ORDER = new Map<string, number>(SPECTRUM_FAMILIES.map((f, i) => [f.id, i]));
@@ -316,11 +324,11 @@ export default function AtlasPage() {
   }, [positions, doubt, region, q, hasProfile, sortMode, isIt]);
 
   const tabs: { key: AtlasTab; label: string; count: number; icon: ReactNode }[] = [
-    { key: 'ideologies', label: isIt ? 'Ideologie' : 'Ideologies', count: ANCHORS.length, icon: <Users size={13} aria-hidden="true" /> },
-    { key: 'governments', label: isIt ? 'Governi' : 'Governments', count: GOVERNMENTS.length, icon: <Landmark size={13} aria-hidden="true" /> },
-    { key: 'countries', label: isIt ? 'Paesi' : 'Countries', count: SYSTEMS.length, icon: <Flag size={13} aria-hidden="true" /> },
-    { key: 'movements', label: isIt ? 'Movimenti' : 'Movements', count: MOVEMENTS.length, icon: <Sparkles size={13} aria-hidden="true" /> },
-    { key: 'values', label: isIt ? 'Valori & Policy' : 'Values & Policy', count: CORE_VALUES.length + SUB_AXES.length + POLICY_ISSUES.length + CONFLICTS.length, icon: <BookOpen size={13} aria-hidden="true" /> },
+    { key: 'ideologies', label: L(locale, 'Ideologies', 'Ideologie', 'Ideologie'), count: ANCHORS.length, icon: <Users size={13} aria-hidden="true" /> },
+    { key: 'governments', label: L(locale, 'Governments', 'Governi', 'Rządy'), count: GOVERNMENTS.length, icon: <Landmark size={13} aria-hidden="true" /> },
+    { key: 'countries', label: L(locale, 'Countries', 'Paesi', 'Kraje'), count: SYSTEMS.length, icon: <Flag size={13} aria-hidden="true" /> },
+    { key: 'movements', label: L(locale, 'Movements', 'Movimenti', 'Ruchy'), count: MOVEMENTS.length, icon: <Sparkles size={13} aria-hidden="true" /> },
+    { key: 'values', label: L(locale, 'Values & Policy', 'Valori & Policy', 'Wartości i polityka'), count: CORE_VALUES.length + SUB_AXES.length + POLICY_ISSUES.length + CONFLICTS.length, icon: <BookOpen size={13} aria-hidden="true" /> },
   ];
 
   const activeTotal =
@@ -379,7 +387,7 @@ export default function AtlasPage() {
         <div className="oa-card" style={{ textAlign: 'center', padding: '2.5rem' }}>
           <strong style={{ display: 'block', marginBottom: '10px', color: 'var(--ink-strong)' }}>{emptyTitle}</strong>
           <button type="button" className="oa-btn oa-btn-secondary" onClick={onReset}>
-            {isIt ? 'Mostra tutto' : 'Reset filters'}
+            {L(locale, 'Reset filters', 'Mostra tutto', 'Resetuj filtry')}
           </button>
         </div>
       );
@@ -440,9 +448,12 @@ export default function AtlasPage() {
             }}
           >
             <span className="oa-mono" style={{ fontSize: '12.5px', color: 'var(--quiet)' }}>
-              {isIt
-                ? `Mostrando ${visibleItems.length} di ${items.length}`
-                : `Showing ${visibleItems.length} of ${items.length}`}
+              {L(
+                locale,
+                `Showing ${visibleItems.length} of ${items.length}`,
+                `Mostrando ${visibleItems.length} di ${items.length}`,
+                `Pokazano ${visibleItems.length} z ${items.length}`
+              )}
             </span>
             <button
               type="button"
@@ -450,9 +461,12 @@ export default function AtlasPage() {
               onClick={() => setVisibleLimit((prev) => prev + PAGE_SIZE)}
               style={{ padding: '9px 18px', fontSize: '13.5px' }}
             >
-              {isIt
-                ? `Mostra altri ${Math.min(PAGE_SIZE, remaining)}`
-                : `Show ${Math.min(PAGE_SIZE, remaining)} more`}
+              {L(
+                locale,
+                `Show ${Math.min(PAGE_SIZE, remaining)} more`,
+                `Mostra altri ${Math.min(PAGE_SIZE, remaining)}`,
+                `Pokaż jeszcze ${Math.min(PAGE_SIZE, remaining)}`
+              )}
             </button>
             <button
               type="button"
@@ -460,7 +474,7 @@ export default function AtlasPage() {
               onClick={() => setVisibleLimit(items.length)}
               style={{ padding: '9px 16px', fontSize: '13.5px' }}
             >
-              {isIt ? `Mostra tutti (${items.length})` : `Show all (${items.length})`}
+              {L(locale, `Show all (${items.length})`, `Mostra tutti (${items.length})`, `Pokaż wszystkie (${items.length})`)}
             </button>
           </div>
         )}
@@ -512,21 +526,22 @@ export default function AtlasPage() {
     <Shell>
       <Head>
         <title key="title">
-          {isIt ? 'Atlante — OpenAxes' : 'Atlas — OpenAxes'}
+          {L(locale, 'Atlas — OpenAxes', 'Atlante — OpenAxes', 'Atlas — OpenAxes')}
         </title>
         <meta
           key="description"
           name="description"
-          content={
-            isIt
-              ? 'Esplora 130 pensatori, 48 forme di governo, 75 stati e 64 movimenti sui sei assi politici.'
-              : 'Explore 130 thinkers, 48 forms of government, 75 states, and 64 movements across six political axes.'
-          }
+          content={L(
+            locale,
+            'Explore 130 thinkers, 48 forms of government, 75 states, and 64 movements across six political axes.',
+            'Esplora 130 pensatori, 48 forme di governo, 75 stati e 64 movimenti sui sei assi politici.',
+            'Poznaj 130 myślicieli, 48 form rządu, 75 państw i 64 ruchy na sześciu osiach.'
+          )}
         />
         <meta
           key="og:title"
           property="og:title"
-          content={isIt ? 'Atlante — OpenAxes' : 'Atlas — OpenAxes'}
+          content={L(locale, 'Atlas — OpenAxes', 'Atlante — OpenAxes', 'Atlas — OpenAxes')}
         />
       </Head>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1.15rem' }}>
@@ -550,30 +565,39 @@ export default function AtlasPage() {
                 color: 'var(--accent-em)',
               }}
             >
-              {isIt
-                ? `Profilo parziale (${visitedNodeIds.length} risp.)`
-                : `Partial profile (${visitedNodeIds.length} ans.)`}
+              {L(
+                locale,
+                `Partial profile (${visitedNodeIds.length} ans.)`,
+                `Profilo parziale (${visitedNodeIds.length} risp.)`,
+                `Częściowy profil (${visitedNodeIds.length} odp.)`
+              )}
             </span>
           )}
 
           <h1 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(28px, 4vw, 42px)', color: 'var(--ink-strong)', lineHeight: 1.06 }}>
-            {isIt ? 'Atlante OpenAxes' : 'Universal Atlas'}
+            {L(locale, 'Universal Atlas', 'Atlante OpenAxes', 'Atlas OpenAxes')}
           </h1>
           <p className="oa-muted" style={{ margin: 0, maxWidth: '620px', fontSize: '0.96rem', lineHeight: 1.5 }}>
             {hasProfile
-              ? isIt
-                ? 'Ogni scheda mostra la compatibilità sul tuo profilo e apre il dettaglio completo al clic.'
-                : 'Every card shows live fit against your profile and opens full details on click.'
-              : isIt
-                ? 'Clicca una scheda per aprire testi, istituzioni e profilo sui 6 assi.'
-                : 'Click any card to inspect primary texts, institutions, and its 6-axis profile.'}
+              ? L(
+                  locale,
+                  'Every card shows live fit against your profile and opens full details on click.',
+                  'Ogni scheda mostra la compatibilità sul tuo profilo e apre il dettaglio completo al clic.',
+                  'Każda karta pokazuje zgodność z Twoim profilem i otwiera szczegóły po kliknięciu.'
+                )
+              : L(
+                  locale,
+                  'Click any card to inspect primary texts, institutions, and its 6-axis profile.',
+                  'Clicca una scheda per aprire testi, istituzioni e profilo sui 6 assi.',
+                  'Kliknij kartę, aby zobaczyć teksty źródłowe, instytucje i profil 6 osi.'
+                )}
           </p>
         </section>
 
         {/* Transparent Dynamic-Island Floating Category Pill Tabs */}
         <div ref={sentinelRef} aria-hidden="true" style={{ height: '1px', marginBottom: '-1px', scrollMarginTop: '68px' }} />
         <div className="oa-island-sticky" data-stuck={navStuck} style={{ marginBottom: '4px' }}>
-          <div className="oa-island-row" role="tablist" aria-label={isIt ? 'Sezioni dell’Atlante' : 'Atlas sections'}>
+          <div className="oa-island-row" role="tablist" aria-label={L(locale, 'Atlas sections', 'Sezioni dell’Atlante', 'Sekcje Atlasu')}>
             {tabs.map((item) => {
               const active = tab === item.key;
               return (
@@ -621,11 +645,11 @@ export default function AtlasPage() {
                   <input
                     id="atlas-search"
                     name="atlas-search"
-                    aria-label={isIt ? 'Cerca nell’atlante' : 'Search atlas'}
+                    aria-label={L(locale, 'Search atlas', 'Cerca nell’atlante', 'Szukaj w atlasie')}
                     type="search"
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
-                    placeholder={isIt ? 'Cerca…' : 'Search…'}
+                    placeholder={L(locale, 'Search…', 'Cerca…', 'Szukaj…')}
                     className="oa-input-flat"
                     style={{ width: '100%', padding: '6px 12px 6px 32px', fontSize: '13px' }}
                   />
@@ -635,21 +659,21 @@ export default function AtlasPage() {
                   <select
                     id="atlas-sort"
                     name="atlas-sort"
-                    aria-label={isIt ? 'Ordina risultati' : 'Sort entries'}
+                    aria-label={L(locale, 'Sort entries', 'Ordina risultati', 'Sortuj wyniki')}
                     value={sortMode}
                     onChange={(e) => setSortMode(e.target.value as SortMode)}
                     className="oa-input-flat"
                     style={{ padding: '6px 10px', fontSize: '12.5px', fontWeight: 500, cursor: 'pointer' }}
                   >
-                    <option value="default">{isIt ? 'Per categoria' : 'By category'}</option>
-                    <option value="match">{isIt ? 'Più affini' : 'Best match'}</option>
-                    <option value="opposite">{isIt ? 'Più lontani' : 'Opposites'}</option>
+                    <option value="default">{L(locale, 'By category', 'Per categoria', 'Wg kategorii')}</option>
+                    <option value="match">{L(locale, 'Best match', 'Più affini', 'Najbliższe')}</option>
+                    <option value="opposite">{L(locale, 'Opposites', 'Più lontani', 'Najdalsze')}</option>
                   </select>
                 )}
               </div>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                <div className="oa-segmented" role="group" aria-label={isIt ? 'Modalità visualizzazione' : 'Display mode'}>
+                <div className="oa-segmented" role="group" aria-label={L(locale, 'Display mode', 'Modalità visualizzazione', 'Tryb widoku')}>
                   <button
                     type="button"
                     className="oa-seg-btn"
@@ -657,7 +681,7 @@ export default function AtlasPage() {
                     onClick={() => setViewMode('list')}
                   >
                     <LayoutGrid size={13} aria-hidden="true" />
-                    {isIt ? 'Lista' : 'Grid'}
+                    {L(locale, 'Grid', 'Lista', 'Siatka')}
                   </button>
                   <button
                     type="button"
@@ -666,7 +690,7 @@ export default function AtlasPage() {
                     onClick={() => setViewMode('web')}
                   >
                     <Network size={13} aria-hidden="true" />
-                    {isIt ? 'Rete' : 'Web'}
+                    {L(locale, 'Web', 'Rete', 'Sieć')}
                   </button>
                 </div>
 
@@ -685,7 +709,7 @@ export default function AtlasPage() {
                   style={{ padding: '6px 10px', border: '1px solid var(--card-border)' }}
                 >
                   <SlidersHorizontal size={13} aria-hidden="true" />
-                  <span>{isIt ? 'Filtri' : 'Filters'}</span>
+                  <span>{L(locale, 'Filters', 'Filtri', 'Filtry')}</span>
                 </button>
               </div>
             </div>
@@ -713,7 +737,7 @@ export default function AtlasPage() {
                         fontSize: '12px',
                       }}
                     >
-                      {isIt ? 'Tutte' : 'All'} ({ANCHORS.length})
+                      {L(locale, 'All', 'Tutte', 'Wszystkie')} ({ANCHORS.length})
                     </button>
                     {SPECTRUM_FAMILIES.map((fam) => {
                       const active = spectrumFilter === fam.id;
@@ -739,7 +763,7 @@ export default function AtlasPage() {
                           }}
                         >
                           <SpectrumIcon id={fam.id} size={12} color={active ? '#FFFFFF' : fam.color} />
-                          <span>{isIt ? fam.title_it : fam.title_en}</span>
+                          <span>{pickText(locale, fam.title_en, fam.title_it, SPECTRUM_PL[fam.id]?.title)}</span>
                           <span className="oa-mono" style={{ opacity: 0.72, fontSize: '10px' }}>{count}</span>
                         </button>
                       );
@@ -764,7 +788,7 @@ export default function AtlasPage() {
                         fontSize: '12px',
                       }}
                     >
-                      {isIt ? 'Tutte' : 'All'} ({GOVERNMENTS.length})
+                      {L(locale, 'All', 'Tutte', 'Wszystkie')} ({GOVERNMENTS.length})
                     </button>
                     {GOV_CATEGORIES.map((cat) => {
                       const active = govCategory === cat.id;
@@ -790,7 +814,7 @@ export default function AtlasPage() {
                           }}
                         >
                           <GovernmentCategoryIcon category={cat.id} size={12} color={active ? '#FFFFFF' : cat.color} />
-                          <span>{isIt ? cat.label_it : cat.label_en}</span>
+                          <span>{pickText(locale, cat.label_en, cat.label_it, GOV_CAT_PL[cat.id])}</span>
                           <span className="oa-mono" style={{ opacity: 0.72, fontSize: '10px' }}>{count}</span>
                         </button>
                       );
@@ -800,9 +824,9 @@ export default function AtlasPage() {
 
                 {tab === 'countries' &&
                   ([
-                    ['all', isIt ? `Tutti (${SYSTEMS.length})` : `All (${SYSTEMS.length})`],
-                    ['modern', isIt ? `Moderni (${SYSTEMS.filter((s) => (s.era ?? 'modern') === 'modern').length})` : `Modern (${SYSTEMS.filter((s) => (s.era ?? 'modern') === 'modern').length})`],
-                    ['historical', isIt ? `Storici (${SYSTEMS.filter((s) => s.era === 'historical').length})` : `Historical (${SYSTEMS.filter((s) => s.era === 'historical').length})`],
+                    ['all', `${L(locale, 'All', 'Tutti', 'Wszystkie')} (${SYSTEMS.length})`],
+                    ['modern', `${L(locale, 'Modern', 'Moderni', 'Współczesne')} (${SYSTEMS.filter((s) => (s.era ?? 'modern') === 'modern').length})`],
+                    ['historical', `${L(locale, 'Historical', 'Storici', 'Historyczne')} (${SYSTEMS.filter((s) => s.era === 'historical').length})`],
                   ] as const).map(([eKey, lbl]) => {
                     const active = era === eKey;
                     return (
@@ -829,10 +853,10 @@ export default function AtlasPage() {
 
                 {tab === 'movements' &&
                   ([
-                    ['all', isIt ? `Tutti (${MOVEMENTS.length})` : `All (${MOVEMENTS.length})`],
-                    ['italia_eu', isIt ? `Italia & Europa (${MOVEMENTS.filter((m) => m.region === 'italia_eu').length})` : `Italy & Europe (${MOVEMENTS.filter((m) => m.region === 'italia_eu').length})`],
-                    ['global', isIt ? `Globale (${MOVEMENTS.filter((m) => m.region === 'global').length})` : `Global (${MOVEMENTS.filter((m) => m.region === 'global').length})`],
-                    ['historical', isIt ? `Storici (${MOVEMENTS.filter((m) => m.region === 'historical').length})` : `Historical (${MOVEMENTS.filter((m) => m.region === 'historical').length})`],
+                    ['all', `${L(locale, 'All', 'Tutti', 'Wszystkie')} (${MOVEMENTS.length})`],
+                    ['italia_eu', `${L(locale, 'Italy & Europe', 'Italia & Europa', 'Włochy i Europa')} (${MOVEMENTS.filter((m) => m.region === 'italia_eu').length})`],
+                    ['global', `${L(locale, 'Global', 'Globale', 'Globalne')} (${MOVEMENTS.filter((m) => m.region === 'global').length})`],
+                    ['historical', `${L(locale, 'Historical', 'Storici', 'Historyczne')} (${MOVEMENTS.filter((m) => m.region === 'historical').length})`],
                   ] as const).map(([rKey, lbl]) => {
                     const active = region === rKey;
                     return (
@@ -941,12 +965,12 @@ export default function AtlasPage() {
               const fam = SPECTRUM_FAMILIES.find((f) => f.id === key) ?? SPECTRUM_FAMILIES[2]!;
               return renderGroupDivider(
                 <SpectrumBadge id={fam.id} color={fam.color} size={24} iconSize={13} />,
-                isIt ? fam.title_it : fam.title_en,
+                pickText(locale, fam.title_en, fam.title_it, SPECTRUM_PL[fam.id]?.title),
                 count,
                 fam.color
               );
             },
-            emptyTitle: isIt ? 'Nessun pensatore trovato' : 'No thinkers match your filter',
+            emptyTitle: L(locale, 'No thinkers match your filter', 'Nessun pensatore trovato', 'Brak pasujących myślicieli'),
             onReset: () => { setQuery(''); setSpectrumFilter('all'); },
             renderCard: (m) => {
               const fam = SPECTRUM_FAMILIES.find((f) => f.id === m.familyId) ?? SPECTRUM_FAMILIES[2]!;
@@ -1030,12 +1054,12 @@ export default function AtlasPage() {
               const cat = GOV_CATEGORY_MAP[key as GovCategoryId];
               return renderGroupDivider(
                 <GovernmentCategoryBadge category={cat.id} size={24} iconSize={13} />,
-                isIt ? cat.label_it : cat.label_en,
+                pickText(locale, cat.label_en, cat.label_it, GOV_CAT_PL[cat.id]),
                 count,
                 cat.color
               );
             },
-            emptyTitle: isIt ? 'Nessuna forma di governo trovata' : 'No forms of government match your filter',
+            emptyTitle: L(locale, 'No forms of government match your filter', 'Nessuna forma di governo trovata', 'Brak pasujących form rządu'),
             onReset: () => { setQuery(''); setGovCategory('all'); },
             renderCard: (row) => {
               const meta = GOV_CATEGORY_MAP[row.catId];
@@ -1231,36 +1255,41 @@ export default function AtlasPage() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
             <div>
               <h2 className="oa-serif" style={{ margin: '0 0 0.85rem', fontSize: '26px', color: 'var(--ink-strong)' }}>
-                {isIt ? `${CORE_VALUES.length} Valori Fondamentali` : `${CORE_VALUES.length} Core Values`}
+                {L(locale, `${CORE_VALUES.length} Core Values`, `${CORE_VALUES.length} Valori Fondamentali`, `${CORE_VALUES.length} kluczowych wartości`)}
               </h2>
               <div className="oa-atlas-grid">
-                {CORE_VALUES.map((cv) => (
+                {CORE_VALUES.map((cv) => {
+                  const plCv = CORE_VALUE_PL[cv.id];
+                  return (
                   <div key={cv.id} className="oa-card oa-card-hover" style={{ padding: '18px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '11px' }}>
                       <CoreValueBadge id={cv.id} size={34} />
                       <div style={{ minWidth: 0 }}>
                         <strong style={{ color: 'var(--ink-strong)', fontSize: '0.95rem', display: 'block', lineHeight: 1.22 }}>
-                          {isIt ? cv.name_it : cv.name_en}
+                          {pickText(locale, cv.name_en, cv.name_it, plCv?.name)}
                         </strong>
                         <div className="oa-mono" style={{ fontSize: '0.69rem', color: 'var(--quiet)', marginTop: '2px' }}>
-                          {isIt ? `${cv.neg_label_it} ↔ ${cv.pos_label_it}` : `${cv.neg_label_en} ↔ ${cv.pos_label_en}`}
+                          {`${pickText(locale, cv.neg_label_en, cv.neg_label_it, plCv?.neg)} ↔ ${pickText(locale, cv.pos_label_en, cv.pos_label_it, plCv?.pos)}`}
                         </div>
                       </div>
                     </div>
                     <p className="oa-muted" style={{ margin: 0, fontSize: '0.83rem', lineHeight: 1.48 }}>
-                      {isIt ? cv.desc_it : cv.desc_en}
+                      {pickText(locale, cv.desc_en, cv.desc_it)}
                     </p>
                   </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
 
             <div>
               <h2 className="oa-serif" style={{ margin: '0 0 0.85rem', fontSize: '26px', color: 'var(--ink-strong)' }}>
-                {isIt ? '12 Sottocategorie Analitiche' : '12 Analytical Sub-Axes'}
+                {L(locale, '12 Analytical Sub-Axes', '12 Sottocategorie Analitiche', '12 analitycznych pod-osi')}
               </h2>
               <div className="oa-atlas-grid">
-                {SUB_AXES.map((sa) => (
+                {SUB_AXES.map((sa) => {
+                  const plSa = SUB_AXIS_PL[sa.id];
+                  return (
                   <div key={sa.id} className="oa-card oa-card-hover" style={{ display: 'flex', flexDirection: 'column', gap: '8px', padding: '18px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                       <SubAxisBadge id={sa.id} color={sa.color} size={28} iconSize={15} />
@@ -1270,40 +1299,44 @@ export default function AtlasPage() {
                           {sa.domain.replace('_', ' ').toUpperCase()}
                         </span>
                         <div style={{ fontWeight: 700, fontSize: '0.96rem', lineHeight: 1.2, color: 'var(--ink-strong)' }}>
-                          {isIt ? sa.name_it : sa.name_en}
+                          {pickText(locale, sa.name_en, sa.name_it, plSa?.name)}
                         </div>
                       </div>
                     </div>
                     <div className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--quiet)' }}>
-                      {isIt ? `${sa.neg_pole_it} ↔ ${sa.pos_pole_it}` : `${sa.neg_pole_en} ↔ ${sa.pos_pole_en}`}
+                      {`${pickText(locale, sa.neg_pole_en, sa.neg_pole_it, plSa?.neg)} ↔ ${pickText(locale, sa.pos_pole_en, sa.pos_pole_it, plSa?.pos)}`}
                     </div>
                   </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
 
             <div>
               <h2 className="oa-serif" style={{ margin: '0 0 0.85rem', fontSize: '26px', color: 'var(--ink-strong)' }}>
-                {isIt ? '8 Temi di Policy' : '8 Policy Issues'}
+                {L(locale, '8 Policy Issues', '8 Temi di Policy', '8 zagadnień politycznych')}
               </h2>
               <div className="oa-grid-2">
-                {POLICY_ISSUES.map((pi) => (
+                {POLICY_ISSUES.map((pi) => {
+                  const plPi = POLICY_ISSUE_PL[pi.id];
+                  return (
                   <div key={pi.id} className="oa-card oa-card-hover" style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '18px' }}>
                     <PolicyBadge id={pi.id} color={pi.color} size={30} iconSize={16} />
                     <div style={{ minWidth: 0 }}>
-                      <strong style={{ display: 'block', color: 'var(--ink-strong)' }}>{isIt ? pi.topic_it : pi.topic_en}</strong>
+                      <strong style={{ display: 'block', color: 'var(--ink-strong)' }}>{pickText(locale, pi.topic_en, pi.topic_it, plPi?.topic)}</strong>
                       <div className="oa-mono" style={{ fontSize: '0.72rem', color: 'var(--quiet)', marginTop: '3px' }}>
-                        {isIt ? `${pi.neg_stance_it} ↔ ${pi.pos_stance_it}` : `${pi.neg_stance_en} ↔ ${pi.pos_stance_en}`}
+                        {`${pickText(locale, pi.neg_stance_en, pi.neg_stance_it, plPi?.neg)} ↔ ${pickText(locale, pi.pos_stance_en, pi.pos_stance_it, plPi?.pos)}`}
                       </div>
                     </div>
                   </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
 
             <div>
               <h2 className="oa-serif" style={{ margin: '0 0 0.85rem', fontSize: '26px', color: 'var(--ink-strong)' }}>
-                {isIt ? `${CONFLICTS.length} Conflitti e Dilemmi` : `${CONFLICTS.length} Conflicts & Dilemmas`}
+                {L(locale, `${CONFLICTS.length} Conflicts & Dilemmas`, `${CONFLICTS.length} Conflitti e Dilemmi`, `${CONFLICTS.length} konfliktów i dylematów`)}
               </h2>
               <div className="oa-atlas-grid">
                 {CONFLICTS.map((cf) => (
@@ -1457,7 +1490,7 @@ export default function AtlasPage() {
                       flexShrink: 0,
                     }}
                   >
-                    {isIt ? prev.it : prev.en}
+                    {L(locale, prev.en, prev.it, prev.pl)}
                   </span>
                 </div>
                 <div>
@@ -1532,20 +1565,20 @@ export default function AtlasPage() {
               return (
                 <div style={{ borderTop: '1px solid var(--hair)', paddingTop: '14px' }}>
                   <span className="oa-mono" style={{ display: 'block', fontSize: '0.68rem', color: 'var(--quiet)', marginBottom: '10px', letterSpacing: '0.05em' }}>
-                    {isIt ? 'PROFILO SUI 6 ASSI' : '6-AXIS SIGNATURE'}
+                    {L(locale, '6-AXIS SIGNATURE', 'PROFILO SUI 6 ASSI', 'PROFIL 6 OSI')}
                   </span>
                   <div className="oa-grid-2" style={{ gap: '10px 16px' }}>
                     {AXES.map((ax) => {
                       const val = vec[ax.name] ?? 0;
                       const pct = Math.max(0, Math.min(100, 50 + val / 2));
                       const axColor = AXIS_COLORS[ax.name];
-                      const axisIt = isIt ? AXIS_IT[ax.name] : null;
+                      const axisName = L(locale, ax.name, AXIS_IT[ax.name].name, AXIS_PL[ax.name].name);
                       return (
                         <div key={ax.id} style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
                           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.78rem' }}>
                             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontWeight: 600, color: 'var(--ink-strong)' }}>
                               <AxisIcon axis={ax.name} size={13} color={axColor} />
-                              {axisIt ? axisIt.name : ax.name}
+                              {axisName}
                             </span>
                             <span className="oa-mono" style={{ fontSize: '0.74rem', fontWeight: 700, color: 'var(--quiet)' }}>
                               {val > 0 ? `+${Math.round(val)}` : Math.round(val)}

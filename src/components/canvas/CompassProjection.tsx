@@ -3,7 +3,7 @@ import type { AnchorMatch } from '@/engine/dag/types';
 import { projectToCompass } from '@/engine/math/projection';
 import { useThemeStore } from '@/engine/state/useTheme';
 import { AXIS_INDEX_MAP, createPositionVector } from '@/engine/math/vector';
-import { UI_COPY } from '@/i18n/translations';
+import { L, UI_COPY } from '@/i18n/translations';
 import { useLocaleStore } from '@/i18n/useLocale';
 
 interface CompassProjectionProps {
@@ -350,12 +350,12 @@ export function CompassProjection({
 
   const familyLabel =
     point.x < 0 && point.y >= 0
-      ? isIt ? 'Comuni Distribuiti' : 'Distributed Commons'
+      ? L(locale, 'Distributed Commons', 'Comuni Distribuiti', 'Wspólnoty Rozproszone')
       : point.x < 0 && point.y < 0
-      ? isIt ? 'Sinistra Centralizzata' : 'Centralized Left'
+      ? L(locale, 'Centralized Left', 'Sinistra Centralizzata', 'Lewica Centralna')
       : point.x >= 0 && point.y >= 0
-      ? isIt ? 'Mercati Distribuiti' : 'Distributed Markets'
-      : isIt ? 'Mercati Centralizzati' : 'Centralized Markets';
+      ? L(locale, 'Distributed Markets', 'Mercati Distribuiti', 'Rynki Rozproszone')
+      : L(locale, 'Centralized Markets', 'Mercati Centralizzati', 'Rynki Centralne');
 
   return (
     <div
@@ -441,7 +441,7 @@ export function CompassProjection({
           </>
         ) : (
           <span>
-            {isIt ? 'Clicca un punto per i dettagli' : 'Click a dot to inspect'}
+            {L(locale, 'Click a dot to inspect', 'Clicca un punto per i dettagli', 'Kliknij punkt, aby zobaczyć szczegóły')}
           </span>
         )}
       </div>

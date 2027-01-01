@@ -30,6 +30,7 @@ import type {
 } from '@/engine/catalog/types';
 import { useOpenAxesStore } from '@/engine/state/store';
 import { useThemeStore } from '@/engine/state/useTheme';
+import { L } from '@/i18n/translations';
 import { useLocaleStore } from '@/i18n/useLocale';
 
 const STANDALONE_TESTS = catalogData as CatalogTestDef[];
@@ -119,10 +120,10 @@ const ALL_ENTRIES: ArchiveEntry[] = [
   })),
 ];
 
-const LENGTH_INFO: Record<CatalogLengthMode, { label: string; en: string; it: string; oaCount: number }> = {
-  bodhi: { label: 'Bodhi', en: 'Short', it: 'Breve', oaCount: 30 },
-  irminsul: { label: 'Irminsul', en: 'Standard', it: 'Standard', oaCount: 72 },
-  yggdrasil: { label: 'Yggdrasil', en: 'Deep', it: 'Lungo', oaCount: 135 },
+const LENGTH_INFO: Record<CatalogLengthMode, { label: string; en: string; it: string; pl: string; oaCount: number }> = {
+  bodhi: { label: 'Bodhi', en: 'Short', it: 'Breve', pl: 'Krótki', oaCount: 30 },
+  irminsul: { label: 'Irminsul', en: 'Standard', it: 'Standard', pl: 'Standard', oaCount: 72 },
+  yggdrasil: { label: 'Yggdrasil', en: 'Deep', it: 'Lungo', pl: 'Głęboki', oaCount: 135 },
 };
 
 const LENGTH_MODES: CatalogLengthMode[] = ['bodhi', 'irminsul', 'yggdrasil'];
@@ -166,8 +167,8 @@ export default function TestsArchivePage() {
   const router = useRouter();
   const locale = useLocaleStore((s) => s.locale);
   const isDark = useThemeStore((s) => s.theme) === 'dark';
-  const isIt = locale === 'it';
   const startSession = useOpenAxesStore((s) => s.startSession);
+  void isDark;
 
   const [query, setQuery] = useState('');
   const [subcategory, setSubcategory] = useState<'all' | ArchiveSubcategory>('all');
@@ -175,14 +176,14 @@ export default function TestsArchivePage() {
   const heroView = useInView<HTMLElement>();
 
   const subcategories: { key: 'all' | ArchiveSubcategory; label: string }[] = [
-    { key: 'all', label: isIt ? 'Tutti' : 'All' },
-    { key: 'ideologies', label: isIt ? 'Ideologie' : 'Ideologies' },
-    { key: 'democracy', label: isIt ? 'Democrazia e Stato' : 'Democracy & State' },
-    { key: 'economics', label: isIt ? 'Economia' : 'Economics' },
-    { key: 'ethics', label: isIt ? 'Etica e Cultura' : 'Ethics & Culture' },
-    { key: 'geopolitics', label: isIt ? 'Geopolitica ed Europa' : 'Geopolitics & Europe' },
-    { key: 'tech_ecology', label: isIt ? 'Tech ed Ecologia' : 'Tech & Ecology' },
-    { key: 'scenarios', label: isIt ? 'Scenari e Test' : 'Scenarios' },
+    { key: 'all', label: L(locale, 'All', 'Tutti', 'Wszystkie') },
+    { key: 'ideologies', label: L(locale, 'Ideologies', 'Ideologie', 'Ideologie') },
+    { key: 'democracy', label: L(locale, 'Democracy & State', 'Democrazia e Stato', 'Demokracja i państwo') },
+    { key: 'economics', label: L(locale, 'Economics', 'Economia', 'Ekonomia') },
+    { key: 'ethics', label: L(locale, 'Ethics & Culture', 'Etica e Cultura', 'Etyka i kultura') },
+    { key: 'geopolitics', label: L(locale, 'Geopolitics & Europe', 'Geopolitica ed Europa', 'Geopolityka i Europa') },
+    { key: 'tech_ecology', label: L(locale, 'Tech & Ecology', 'Tech ed Ecologia', 'Technologia i ekologia') },
+    { key: 'scenarios', label: L(locale, 'Scenarios', 'Scenari e Test', 'Scenariusze') },
   ];
 
   const subcatLabel = (key: ArchiveSubcategory) =>
@@ -226,21 +227,22 @@ export default function TestsArchivePage() {
     <Shell>
       <Head>
         <title key="title">
-          {isIt ? 'Archivio Test — OpenAxes' : 'Test Archive — OpenAxes'}
+          {L(locale, 'Test Archive — OpenAxes', 'Archivio Test — OpenAxes', 'Archiwum testów — OpenAxes')}
         </title>
         <meta
           key="description"
           name="description"
-          content={
-            isIt
-              ? '18 test politici ed etici divisi per categoria: ideologie, economia, democrazia, etica, geopolitica ed ecologia.'
-              : '18 political and ethical tests organized by topic: ideologies, economics, democracy, ethics, geopolitics, and ecology.'
-          }
+          content={L(
+            locale,
+            '18 political and ethical tests organized by topic: ideologies, economics, democracy, ethics, geopolitics, and ecology.',
+            '18 test politici ed etici divisi per categoria: ideologie, economia, democrazia, etica, geopolitica ed ecologia.',
+            '18 testów politycznych i etycznych podzielonych tematycznie.'
+          )}
         />
         <meta
           key="og:title"
           property="og:title"
-          content={isIt ? 'Archivio Test — OpenAxes' : 'Test Archive — OpenAxes'}
+          content={L(locale, 'Test Archive — OpenAxes', 'Archivio Test — OpenAxes', 'Archiwum testów — OpenAxes')}
         />
       </Head>
       <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
@@ -256,12 +258,12 @@ export default function TestsArchivePage() {
           }}
         >
           <h1 className="oa-serif" style={{ margin: 0, fontSize: 'clamp(28px, 4vw, 42px)', color: 'var(--ink-strong)', lineHeight: 1.06 }}>
-            {isIt ? 'Archivio Test' : 'Test Archive'}
+            {L(locale, 'Test Archive', 'Archivio Test', 'Archiwum testów')}
           </h1>
         </section>
 
         {/* Flush Underline Category Tabs */}
-        <div className="oa-tabs-bar" role="tablist" aria-label={isIt ? 'Categorie dei test' : 'Test categories'}>
+        <div className="oa-tabs-bar" role="tablist" aria-label={L(locale, 'Test categories', 'Categorie dei test', 'Kategorie testów')}>
           {subcategories.map((c) => {
             const active = subcategory === c.key;
             const count =
@@ -313,11 +315,11 @@ export default function TestsArchivePage() {
             <input
               id="archive-search"
               name="archive-search"
-              aria-label={isIt ? 'Cerca nell’archivio dei test' : 'Search test archive'}
+              aria-label={L(locale, 'Search test archive', 'Cerca nell’archivio dei test', 'Szukaj w archiwum testów')}
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder={isIt ? 'Cerca un test…' : 'Search tests…'}
+              placeholder={L(locale, 'Search tests…', 'Cerca un test…', 'Szukaj testu…')}
               className="oa-input-flat"
               style={{ width: '100%', paddingLeft: '36px' }}
             />
@@ -326,7 +328,7 @@ export default function TestsArchivePage() {
           <div
             className="oa-segmented"
             role="group"
-            aria-label={isIt ? 'Lunghezza test' : 'Test depth'}
+            aria-label={L(locale, 'Test depth', 'Lunghezza test', 'Długość testu')}
           >
             {LENGTH_MODES.map((m) => (
               <button
@@ -336,7 +338,7 @@ export default function TestsArchivePage() {
                 data-active={lengthMode === m}
                 onClick={() => setLengthMode(m)}
               >
-                <span>{isIt ? LENGTH_INFO[m].it : LENGTH_INFO[m].en}</span>
+                <span>{L(locale, LENGTH_INFO[m].en, LENGTH_INFO[m].it, LENGTH_INFO[m].pl)}</span>
                 <span className="oa-mono" style={{ opacity: 0.6, fontSize: '11px' }}>
                   {LENGTH_INFO[m].label}
                 </span>
@@ -349,7 +351,7 @@ export default function TestsArchivePage() {
         {filtered.length === 0 ? (
           <div className="oa-card" style={{ background: 'var(--card-bg)', textAlign: 'center', padding: '2.5rem' }}>
             <strong style={{ display: 'block', marginBottom: '6px' }}>
-              {isIt ? 'Nessun test trovato' : 'No tests match your search'}
+              {L(locale, 'No tests match your search', 'Nessun test trovato', 'Brak pasujących testów')}
             </strong>
             <button
               type="button"
@@ -359,7 +361,7 @@ export default function TestsArchivePage() {
                 setSubcategory('all');
               }}
             >
-              {isIt ? 'Mostra tutto l’archivio' : 'Show full archive'}
+              {L(locale, 'Show full archive', 'Mostra tutto l’archivio', 'Pokaż całe archiwum')}
             </button>
           </div>
         ) : (() => {
@@ -379,7 +381,7 @@ export default function TestsArchivePage() {
                   {featured.map((entry) => {
                     const qLabel =
                       entry.kind === 'values'
-                        ? isIt ? '4 passaggi' : '4 steps'
+                        ? L(locale, '4 steps', '4 passaggi', '4 kroki')
                         : `${LENGTH_INFO[lengthMode].label} · ${getQuestionCount(entry, lengthMode)} Q`;
                     return (
                       <article
@@ -397,7 +399,7 @@ export default function TestsArchivePage() {
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}>
                             <span className="oa-kicker" style={{ color: 'var(--accent-em)' }}>
-                              {isIt ? 'Principale' : 'Flagship'}
+                              {L(locale, 'Flagship', 'Principale', 'Główny')}
                             </span>
                             <span className="oa-mono" style={{ fontSize: '12px', color: 'var(--quiet)' }}>
                               {qLabel}
@@ -420,15 +422,15 @@ export default function TestsArchivePage() {
                             </div>
                             <div style={{ minWidth: 0 }}>
                               <h2 style={{ margin: 0, fontSize: '1.28rem', fontWeight: 600, letterSpacing: '-0.02em', color: 'var(--ink-strong)' }}>
-                                {isIt ? entry.title_it : entry.title_en}
+                                {locale === 'it' ? entry.title_it : entry.title_en}
                               </h2>
                               <div style={{ fontSize: '0.84rem', color: 'var(--quiet)' }}>
-                                {isIt ? entry.subtitle_it : entry.subtitle_en}
+                                {locale === 'it' ? entry.subtitle_it : entry.subtitle_en}
                               </div>
                             </div>
                           </div>
                           <p style={{ margin: 0, fontSize: '0.92rem', color: 'var(--quiet)', lineHeight: 1.55 }}>
-                            {isIt ? entry.desc_it : entry.desc_en}
+                            {locale === 'it' ? entry.desc_it : entry.desc_en}
                           </p>
                         </div>
 
@@ -439,10 +441,13 @@ export default function TestsArchivePage() {
                           style={{ alignSelf: 'flex-start', padding: '9px 18px', fontSize: '13.5px' }}
                         >
                           {entry.kind === 'values'
-                            ? isIt ? 'Avvia OpenValues →' : 'Start OpenValues →'
-                            : isIt
-                            ? `Avvia ${LENGTH_INFO[lengthMode].label} →`
-                            : `Start ${LENGTH_INFO[lengthMode].label} →`}
+                            ? L(locale, 'Start OpenValues →', 'Avvia OpenValues →', 'Uruchom OpenValues →')
+                            : L(
+                                locale,
+                                `Start ${LENGTH_INFO[lengthMode].label} →`,
+                                `Avvia ${LENGTH_INFO[lengthMode].label} →`,
+                                `Rozpocznij ${LENGTH_INFO[lengthMode].label} →`
+                              )}
                         </button>
                       </article>
                     );
@@ -456,7 +461,7 @@ export default function TestsArchivePage() {
                   {regular.map((entry, idx) => {
                     const qLabel =
                       entry.kind === 'values'
-                        ? isIt ? '4 passaggi' : '4 steps'
+                        ? L(locale, '4 steps', '4 passaggi', '4 kroki')
                         : `${getQuestionCount(entry, lengthMode)} Q`;
                     return (
                       <ScrollReveal key={entry.id} delayMs={(idx % 2) * 35} style={{ height: '100%' }}>
@@ -494,7 +499,7 @@ export default function TestsArchivePage() {
                                   <TestBadgeIcon icon={entry.icon} color={entry.accent} />
                                 </div>
                                 <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 600, letterSpacing: '-0.015em', color: 'var(--ink-strong)', lineHeight: 1.25 }}>
-                                  {isIt ? entry.title_it : entry.title_en}
+                                  {locale === 'it' ? entry.title_it : entry.title_en}
                                 </h3>
                               </div>
                               <span className="oa-mono" style={{ fontSize: '12px', color: 'var(--quiet)', flexShrink: 0, paddingTop: '2px' }}>
@@ -503,7 +508,7 @@ export default function TestsArchivePage() {
                             </div>
 
                             <p style={{ margin: 0, fontSize: '0.89rem', color: 'var(--quiet)', lineHeight: 1.5 }}>
-                              {isIt ? entry.desc_it : entry.desc_en}
+                              {locale === 'it' ? entry.desc_it : entry.desc_en}
                             </p>
                           </div>
 
@@ -524,7 +529,7 @@ export default function TestsArchivePage() {
                               {subcatLabel(entry.subcategory)}
                             </span>
                             <span style={{ fontWeight: 600, color: 'var(--accent-em)' }}>
-                              {isIt ? 'Inizia →' : 'Start →'}
+                              {L(locale, 'Start →', 'Inizia →', 'Rozpocznij →')}
                             </span>
                           </div>
                         </button>

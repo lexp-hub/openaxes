@@ -13,7 +13,8 @@ import {
 import { computeAggregateMeanDoubt } from '@/engine/math/doubt';
 import { useThemeStore } from '@/engine/state/useTheme';
 import nodesItRaw from '@/i18n/nodes_it.json';
-import { AXIS_IT, RECAL_IT, UI_COPY } from '@/i18n/translations';
+import nodesPlRaw from '@/i18n/nodes_pl.json';
+import { AXIS_IT, AXIS_PL, L, RECAL_IT, RECAL_PL, UI_COPY } from '@/i18n/translations';
 import { useLocaleStore } from '@/i18n/useLocale';
 
 type NodeTranslation = {
@@ -23,6 +24,7 @@ type NodeTranslation = {
 };
 
 const NODES_IT = nodesItRaw as Record<string, NodeTranslation>;
+const NODES_PL = nodesPlRaw as Record<string, NodeTranslation>;
 const NODES_EN = new Map<string, QuestionNode>(
   (yggdrasilNodesRaw as unknown as QuestionNode[]).map((n) => [n.node_id, n])
 );
@@ -291,7 +293,7 @@ export function TreeTopology({
     return counts;
   }, [byAxis, graftByNode]);
 
-  const getAxisLabel = (cat: AxisName) => (isIt ? AXIS_IT[cat].name : cat);
+  const getAxisLabel = (cat: AxisName) => (isIt ? AXIS_IT[cat].name : locale === 'pl' ? AXIS_PL[cat].name : cat);
 
   const getSubdomainLabel = (r: ResponseRecord) => {
     const exact = NODE_SUBDOMAIN[r.node_id];
@@ -305,11 +307,15 @@ export function TreeTopology({
   const getChoiceText = (r: ResponseRecord) =>
     isIt
       ? NODES_IT[r.node_id]?.choices?.[r.choice_id]?.label ?? r.choice_label
+      : locale === 'pl'
+      ? NODES_PL[r.node_id]?.choices?.[r.choice_id]?.label ?? r.choice_label
       : r.choice_label;
 
   const getPromptText = (r: ResponseRecord) =>
     isIt
       ? NODES_IT[r.node_id]?.prompt ?? NODES_EN.get(r.node_id)?.prompt ?? ''
+      : locale === 'pl'
+      ? NODES_PL[r.node_id]?.prompt ?? NODES_EN.get(r.node_id)?.prompt ?? ''
       : NODES_EN.get(r.node_id)?.prompt ?? '';
 
   // Compute vertical SVG mind-map layout (desktop 760px symmetric, mobile 360px single-column flowchart)
@@ -462,7 +468,7 @@ export function TreeTopology({
         emptyMsgs.push({
           key: `empty-msg-${ax}`,
           y: msgY,
-          text: isIt ? 'Nessuna revisione in questo asse.' : 'No revisions on this axis.',
+          text: L(locale, 'No revisions on this axis.', 'Nessuna revisione in questo asse.', 'Brak rewizji na tej osi.'),
         });
         prevAnchorY = msgY + 10;
         curY = msgY + 26;
@@ -470,9 +476,9 @@ export function TreeTopology({
       }
 
       const tiers: { tier: 1 | 2 | 3; label: string; items: ResponseRecord[] }[] = [
-        { tier: 1 as const, label: isIt ? 'Base · T1' : 'Core · T1', items: rows.filter((r) => r.tier === 1) },
-        { tier: 2 as const, label: isIt ? 'Approfondimenti · T2' : 'Follow-ups · T2', items: rows.filter((r) => r.tier === 2) },
-        { tier: 3 as const, label: isIt ? 'Casi limite · T3' : 'Deep trade-offs · T3', items: rows.filter((r) => r.tier === 3) },
+        { tier: 1 as const, label: L(locale, 'Core · T1', 'Base · T1', 'Bazowe · T1'), items: rows.filter((r) => r.tier === 1) },
+        { tier: 2 as const, label: L(locale, 'Follow-ups · T2', 'Approfondimenti · T2', 'Uzupełniające · T2'), items: rows.filter((r) => r.tier === 2) },
+        { tier: 3 as const, label: L(locale, 'Deep trade-offs · T3', 'Casi limite · T3', 'Kompromisy · T3'), items: rows.filter((r) => r.tier === 3) },
       ].filter((tg) => tg.items.length > 0);
 
       tiers.forEach((tg) => {
@@ -678,7 +684,7 @@ export function TreeTopology({
         }}
       >
         <span className="oa-mono" style={{ fontSize: '0.75rem', color: 'var(--quiet)', fontWeight: 600 }}>
-          {Math.round(coherence)}% {isIt ? 'coerenza' : 'coherence'} · {activeResponses.length} {isIt ? 'domande' : 'questions'}
+          {Math.round(coherence)}% {L(locale, 'coherence', 'coerenza', 'spójność')} · {activeResponses.length} {L(locale, 'questions', 'domande', 'pytań')}
         </span>
 
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
@@ -689,14 +695,19 @@ export function TreeTopology({
                 style={pillBtnStyle(!onlyRevisions)}
                 onClick={() => setOnlyRevisions(false)}
               >
-                {isIt ? 'Tutte' : 'All'}
+                {L(locale, 'All', 'Tutte', 'Wszystkie')}
               </button>
               <button
                 type="button"
                 style={pillBtnStyle(onlyRevisions)}
                 onClick={() => setOnlyRevisions((prev) => !prev)}
               >
-                {isIt ? `Revisioni (${activeGrafts.length})` : `Revisions (${activeGrafts.length})`}
+                {L(
+                  locale,
+                  `Revisions (${activeGrafts.length})`,
+                  `Revisioni (${activeGrafts.length})`,
+                  `Rewizje (${activeGrafts.length})`
+                )}
               </button>
             </>
           )}
@@ -708,18 +719,22 @@ export function TreeTopology({
             <Layers size={13} aria-hidden="true" />
             <span>
               {showAllAxes
-                ? isIt ? 'Un asse' : 'Single axis'
-                : isIt ? 'Tutti i 6 assi' : 'All 6 axes'}
+                ? L(locale, 'Single axis', 'Un asse', 'Jedna oś')
+                : L(locale, 'All 6 axes', 'Tutti i 6 assi', 'Wszystkie 6 osi')}
             </span>
           </button>
           <button
             type="button"
             style={pillBtnStyle(fullscreen)}
             onClick={() => setFullscreen((f) => !f)}
-            aria-label={fullscreen ? (isIt ? 'Chiudi schermo intero' : 'Exit fullscreen') : (isIt ? 'Schermo intero' : 'Fullscreen')}
+            aria-label={
+              fullscreen
+                ? L(locale, 'Exit fullscreen', 'Chiudi schermo intero', 'Wyjdź z pełnego ekranu')
+                : L(locale, 'Fullscreen', 'Schermo intero', 'Pełny ekran')
+            }
           >
             {fullscreen ? <X size={14} aria-hidden="true" /> : <Expand size={13} aria-hidden="true" />}
-            <span>{fullscreen ? (isIt ? 'Chiudi' : 'Close') : (isIt ? 'Espandi' : 'Fullscreen')}</span>
+            <span>{fullscreen ? L(locale, 'Close', 'Chiudi', 'Zamknij') : L(locale, 'Fullscreen', 'Espandi', 'Pełny ekran')}</span>
           </button>
         </div>
       </div>
@@ -811,10 +826,10 @@ export function TreeTopology({
               strokeWidth={isDark ? 1.4 : 1.8}
             />
             <text y="-3" textAnchor="middle" fill="#FFFFFF" fontSize="13.5" fontWeight="700" fontFamily={SANS}>
-              {isIt ? 'Inizio' : 'Start'}
+              {L(locale, 'Start', 'Inizio', 'Start')}
             </text>
             <text y="13" textAnchor="middle" fill="#C6D8CE" fontSize="10.2" fontFamily={SANS}>
-              {Math.round(coherence)}% {isIt ? 'Coerenza' : 'Coherence'} · {activeResponses.length} {isIt ? 'domande' : 'questions'}
+              {Math.round(coherence)}% {L(locale, 'Coherence', 'Coerenza', 'Spójność')} · {activeResponses.length} {L(locale, 'questions', 'domande', 'pytań')}
             </text>
           </g>
 
@@ -1086,7 +1101,11 @@ export function TreeTopology({
             {selectedGraft && (
               <div style={{ fontSize: '0.82rem', color: nodeTextGraft, marginTop: '1px' }}>
                 <strong>{t.retroactive}</strong>{' '}
-                {isIt ? RECAL_IT[selectedGraft.rule_id] ?? selectedGraft.description : selectedGraft.description}
+                {isIt
+                  ? RECAL_IT[selectedGraft.rule_id] ?? selectedGraft.description
+                  : locale === 'pl'
+                  ? RECAL_PL[selectedGraft.rule_id] ?? selectedGraft.description
+                  : selectedGraft.description}
               </div>
             )}
           </>
@@ -1146,7 +1165,7 @@ export function TreeTopology({
             color: 'var(--quiet)',
           }}
         >
-          {isIt ? 'Albero aperto a schermo intero.' : 'Reasoning tree open in fullscreen.'}
+          {L(locale, 'Reasoning tree open in fullscreen.', 'Albero aperto a schermo intero.', 'Drzewo otwarte na pełnym ekranie.')}
         </div>
       ) : (
         treeViewport

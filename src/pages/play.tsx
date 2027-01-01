@@ -31,6 +31,7 @@ import {
 } from '@/engine/catalog/runner';
 import type { CatalogLengthMode, CatalogTestDef } from '@/engine/catalog/types';
 import type { TheoreticalAnchor } from '@/engine/dag/types';
+import { L } from '@/i18n/translations';
 import { useLocaleStore } from '@/i18n/useLocale';
 import { useThemeStore } from '@/engine/state/useTheme';
 
@@ -57,10 +58,10 @@ const TEST_THINKER_MAP: Record<string, string[]> = {
   unorthodox_econ_minigame: ['GEOLIB', 'MUTUALISM', 'CHESTERTON_DIST', 'PRIMO_NATSYND'],
 };
 
-const LENGTH_META: Record<CatalogLengthMode, { label: string; en: string; it: string }> = {
-  bodhi: { label: 'Bodhi', en: 'Short', it: 'Breve' },
-  irminsul: { label: 'Irminsul', en: 'Standard', it: 'Standard' },
-  yggdrasil: { label: 'Yggdrasil', en: 'Deep', it: 'Lungo' },
+const LENGTH_META: Record<CatalogLengthMode, { label: string; en: string; it: string; pl: string }> = {
+  bodhi: { label: 'Bodhi', en: 'Short', it: 'Breve', pl: 'Krótki' },
+  irminsul: { label: 'Irminsul', en: 'Standard', it: 'Standard', pl: 'Standard' },
+  yggdrasil: { label: 'Yggdrasil', en: 'Deep', it: 'Lungo', pl: 'Głęboki' },
 };
 
 const LENGTH_MODES: CatalogLengthMode[] = ['bodhi', 'irminsul', 'yggdrasil'];
@@ -147,7 +148,7 @@ export default function PlayCatalogTestPage() {
     return (
       <Shell>
         <div className="oa-card" style={{ background: 'var(--card-bg)', textAlign: 'center', padding: '2rem' }}>
-          {isIt ? 'Caricamento test…' : 'Loading test…'}
+          {L(locale, 'Loading test…', 'Caricamento test…', 'Ładowanie testu…')}
         </div>
       </Shell>
     );
@@ -158,15 +159,13 @@ export default function PlayCatalogTestPage() {
       <Shell>
         <div className="oa-card" style={{ background: 'var(--card-bg)', maxWidth: '600px', margin: '2rem auto', textAlign: 'center' }}>
           <h1 className="oa-serif" style={{ marginTop: 0 }}>
-            {isIt ? 'Test non trovato' : 'Test not found'}
+            {L(locale, 'Test not found', 'Test non trovato', 'Nie znaleziono testu')}
           </h1>
           <p className="oa-muted">
-            {isIt
-              ? 'Scegli un test dall’Archivio.'
-              : 'Pick a test from the Archive.'}
+            {L(locale, 'Pick a test from the Archive.', 'Scegli un test dall’Archivio.', 'Wybierz test z Archiwum.')}
           </p>
           <Link href="/tests" className="oa-btn oa-btn-primary">
-            {isIt ? 'Vai all’Archivio →' : 'Open Archive →'}
+            {L(locale, 'Open Archive →', 'Vai all’Archivio →', 'Otwórz Archiwum →')}
           </Link>
         </div>
       </Shell>
@@ -505,7 +504,7 @@ export default function PlayCatalogTestPage() {
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
           <div>
             <Link href="/tests" className="oa-mono" style={{ fontSize: '0.74rem', color: 'var(--quiet)' }}>
-              ← {isIt ? 'Torna all’Archivio' : 'Back to Archive'}
+              ← {L(locale, 'Back to Archive', 'Torna all’Archivio', 'Wróć do Archiwum')}
             </Link>
             <h1 className="oa-serif" style={{ margin: '4px 0 0', fontSize: 'clamp(26px, 3.8vw, 38px)' }}>
               {isIt ? test.title_it : test.title_en}
@@ -516,18 +515,18 @@ export default function PlayCatalogTestPage() {
             {answeredOrder.length > 0 && (
               <button type="button" className="oa-btn oa-btn-secondary" onClick={handleBack} style={{ padding: '7px 14px', fontSize: '13px', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
                 <ArrowLeft size={14} aria-hidden="true" />
-                {isIt ? 'Indietro' : 'Back'}
+                {L(locale, 'Back', 'Indietro', 'Wstecz')}
               </button>
             )}
             <button type="button" className="oa-btn oa-btn-secondary" onClick={handleRestart} style={{ padding: '7px 14px', fontSize: '13px' }}>
-              {isIt ? 'Ricomincia' : 'Restart'}
+              {L(locale, 'Restart', 'Ricomincia', 'Od nowa')}
             </button>
           </div>
         </div>
 
         {/* Universal Depth Mode Selector (Bodhi / Irminsul / Yggdrasil) */}
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '10px' }}>
-          <div className="oa-segmented" role="group" aria-label={isIt ? 'Lunghezza' : 'Length'}>
+          <div className="oa-segmented" role="group" aria-label={L(locale, 'Length', 'Lunghezza', 'Długość')}>
             {LENGTH_MODES.map((m) => {
               const active = lengthMode === m;
               const qCount = getQuestionsForLengthMode(test, m).length;
@@ -539,7 +538,7 @@ export default function PlayCatalogTestPage() {
                   className="oa-seg-btn"
                   data-active={active}
                 >
-                  <span>{isIt ? LENGTH_META[m].it : LENGTH_META[m].en}</span>
+                  <span>{L(locale, LENGTH_META[m].en, LENGTH_META[m].it, LENGTH_META[m].pl)}</span>
                   <span className="oa-mono" style={{ opacity: 0.6, fontSize: '11px' }}>({qCount})</span>
                 </button>
               );
@@ -667,7 +666,7 @@ export default function PlayCatalogTestPage() {
                   onClick={handleDefer}
                 >
                   <RotateCcw size={13} aria-hidden="true" />
-                  {isIt ? 'Rimanda' : 'Skip'}
+                  {L(locale, 'Skip', 'Rimanda', 'Pomiń')}
                 </button>
               ) : (
                 <span />
@@ -780,7 +779,7 @@ export default function PlayCatalogTestPage() {
             <ScrollReveal>
             <section className="oa-card" style={{ background: 'var(--card-bg)', border: '1px solid var(--card-border)', display: 'flex', flexDirection: 'column', gap: '18px' }}>
               <h3 style={{ margin: 0, fontSize: '1.1rem', color: 'var(--ink-strong)' }}>
-                {isIt ? 'I Tuoi Assi Spiegati in Breve' : 'Your Axes in Plain Language'}
+                {L(locale, 'Your Axes in Plain Language', 'I Tuoi Assi Spiegati in Breve', 'Twoje osie w skrócie')}
               </h3>
               {result.axisScores.map((s) => {
                 const domPos = s.score >= 0;
@@ -826,7 +825,7 @@ export default function PlayCatalogTestPage() {
             <ScrollReveal>
             <section className="oa-card" style={{ background: 'var(--card-bg)', border: '1px solid var(--card-border)', display: 'flex', flexDirection: 'column', gap: '12px' }}>
               <h3 style={{ margin: 0, fontSize: '1.1rem', color: 'var(--ink-strong)' }}>
-                {isIt ? 'Classifica Completa dei Profili' : 'Full Archetype Spectrum'}
+                {L(locale, 'Full Archetype Spectrum', 'Classifica Completa dei Profili', 'Pełny ranking archetypów')}
               </h3>
               {result.rankedArchetypes.map((m, idx) => {
                 const pct = Math.round(m.fitPct);
@@ -868,7 +867,7 @@ export default function PlayCatalogTestPage() {
             <ScrollReveal>
             <section className="oa-card" style={{ background: 'var(--card-bg)', border: '1px solid var(--card-border)' }}>
               <h3 style={{ margin: '0 0 12px', fontSize: '1.05rem', color: 'var(--ink-strong)' }}>
-                {isIt ? 'Autori da approfondire su questo tema' : 'Thinkers to explore on this topic'}
+                {L(locale, 'Thinkers to explore on this topic', 'Autori da approfondire su questo tema', 'Myśliciele do poznania w tym temacie')}
               </h3>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 210px), 1fr))', gap: '10px' }}>
                 {relatedThinkers.map((th) => (
@@ -906,7 +905,7 @@ export default function PlayCatalogTestPage() {
             <ScrollReveal>
             <section className="oa-card" style={{ background: 'var(--card-bg)', border: '1px solid var(--card-border)' }}>
               <h3 style={{ margin: '0 0 10px', fontSize: '1.02rem', color: 'var(--ink-strong)' }}>
-                {isIt ? 'Prossimi test consigliati' : 'Suggested next tests'}
+                {L(locale, 'Suggested next tests', 'Prossimi test consigliati', 'Polecane kolejne testy')}
               </h3>
               <div className="oa-grid-2" style={{ gap: '10px' }}>
                 {relatedTests.map((rt) => (
@@ -935,16 +934,16 @@ export default function PlayCatalogTestPage() {
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
               <button type="button" className="oa-btn oa-btn-primary" onClick={handleDownloadPng}>
-                {isIt ? 'Scarica Poster PNG ↓' : 'Download PNG Poster ↓'}
+                {L(locale, 'Download PNG Poster ↓', 'Scarica Poster PNG ↓', 'Pobierz plakat PNG ↓')}
               </button>
               <button type="button" className="oa-btn oa-btn-secondary" onClick={handleExportJson}>
-                {isIt ? 'Esporta JSON' : 'Export JSON'}
+                {L(locale, 'Export JSON', 'Esporta JSON', 'Eksportuj JSON')}
               </button>
               <button type="button" className="oa-btn oa-btn-secondary" onClick={handleRestart}>
-                {isIt ? 'Ripeti test' : 'Retake'}
+                {L(locale, 'Retake', 'Ripeti test', 'Powtórz test')}
               </button>
               <Link href="/tests" className="oa-btn oa-btn-secondary">
-                {isIt ? 'Altri test nell’Archivio →' : 'More tests in Archive →'}
+                {L(locale, 'More tests in Archive →', 'Altri test nell’Archivio →', 'Więcej testów w Archiwum →')}
               </Link>
             </div>
           </div>

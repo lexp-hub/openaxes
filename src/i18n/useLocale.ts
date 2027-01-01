@@ -1,6 +1,8 @@
 import { create } from 'zustand';
 
-export type Locale = 'en' | 'it';
+export type Locale = 'en' | 'it' | 'pl';
+
+export const LOCALE_ORDER: Locale[] = ['en', 'it', 'pl'];
 
 const LOCALE_STORAGE_KEY = 'openaxes_locale_v1';
 
@@ -9,6 +11,10 @@ interface LocaleState {
   setLocale: (locale: Locale) => void;
   toggleLocale: () => void;
   hydrateLocale: () => void;
+}
+
+function isLocale(val: string | null): val is Locale {
+  return val === 'en' || val === 'it' || val === 'pl';
 }
 
 function applyLocaleAttr(locale: Locale): void {
@@ -32,7 +38,8 @@ export const useLocaleStore = create<LocaleState>((set, get) => ({
   },
 
   toggleLocale: () => {
-    const next: Locale = get().locale === 'en' ? 'it' : 'en';
+    const cur = get().locale;
+    const next: Locale = cur === 'en' ? 'it' : cur === 'it' ? 'pl' : 'en';
     get().setLocale(next);
   },
 
@@ -40,7 +47,7 @@ export const useLocaleStore = create<LocaleState>((set, get) => ({
     if (typeof window === 'undefined') return;
     try {
       const saved = window.localStorage.getItem(LOCALE_STORAGE_KEY);
-      if (saved === 'en' || saved === 'it') {
+      if (isLocale(saved)) {
         applyLocaleAttr(saved);
         if (get().locale !== saved) {
           set({ locale: saved });

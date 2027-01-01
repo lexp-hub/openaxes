@@ -1,6 +1,10 @@
 import type { AxisName, TestMode } from '@/engine/dag/types';
 import type { Locale } from './useLocale';
 
+export function L<T>(locale: Locale, en: T, it: T, pl: T): T {
+  return locale === 'it' ? it : locale === 'pl' ? pl : en;
+}
+
 export const UI_COPY: Record<
   Locale,
   {
@@ -407,6 +411,157 @@ export const UI_COPY: Record<
       dualStateTitle: 'I 6 Assi',
     },
   },
+  pl: {
+    nav: { axes: 'Osie', tests: 'Archiwum', evaluate: 'Ocena', values: 'Wartości', atlas: 'Atlas', results: 'Wyniki', start: 'START' },
+    footerRight: 'OpenAxes',
+    hero: {
+      titleStart: 'Lepszy sposób na mapowanie Twoich ',
+      titleEm: 'idei',
+      subtitle: 'Wybierz uzasadnienie stojące za Twoimi poglądami na sześciu osiach.',
+      startBtn: 'Rozpocznij OpenAxes →',
+      axesBtn: 'Otwórz Archiwum',
+      resumeBtn: 'Kontynuuj przerwany test',
+      resumeBanner: 'Znaleziono zapisany postęp',
+    },
+    portrait: {
+      titleStart: 'Pełny obraz Twoich ',
+      titleEm: 'przekonań',
+      subtitle:
+        'Więcej niż podział lewica-prawica: zobacz, jak rozgałęzia się Twoje myślenie, gdzie pojawiają się napięcia i którzy myśliciele podzielają Twoje założenia.',
+      features: [
+        { title: 'Ideologia i nurty heterodoksyjne', desc: 'Twoja główna rodzina ideowa wśród nurtów klasycznych i niszowych — od socjaldemokracji po mutualizm i dystrybucjonizm.' },
+        { title: 'Najbliższe państwa i ustroje', desc: 'Porównanie z 75 współczesnymi i historycznymi systemami politycznymi z flagami i punktami tarcia.' },
+        { title: 'Myśliciel i gabinet 5 ministerstw', desc: 'Dopasowanie do 130 teoretyków i skład gabinetu ważony Twoją spójnością.' },
+        { title: 'Lektury, wartości i emblematy', desc: '30 wartości kluczowych, 8 emblematów tożsamości, teksty źródłowe i 48 form ustrojowych.' },
+        { title: 'Drzewo rozumowania i rewizje', desc: 'Interaktywna mapa wyborów, gałęzi i 15 kontroli spójności.' },
+        { title: 'Porównanie i pełny eksport', desc: 'Linki porównawcze, 3 plakaty PNG (poziomy, pionowy, kompaktowy z QR), Markdown, JSON i PDF.' },
+      ],
+    },
+    preview: {
+      titleStart: 'Tak wygląda Twój ',
+      titleEm: 'wynik',
+      exampleTag: 'PRZYKŁADOWY PROFIL',
+      fit: 'zgodność',
+      desc: 'Silne nastawienie na lokalne zgromadzenia, wspólne zarządzanie zasobami i sprawiedliwość naprawczą przy wysokiej spójności.',
+      bars: [
+        { label: 'Suwerenność · Rozproszona autonomia', pct: 89 },
+        { label: 'Gospodarka · Dobra wspólne', pct: 87 },
+        { label: 'Sprawiedliwość · Naprawa', pct: 87 },
+      ],
+      thinkerTag: 'NAJBLIŻSZY MYŚLICIEL',
+    },
+    how: {
+      titleStart: 'Jak działa ',
+      titleEm: 'OpenAxes',
+      subtitle: '',
+      steps: [
+        { n: '01', t: 'Wybierz przesłankę', d: 'Wskaż argument, który najlepiej wyjaśnia, dlaczego popierasz dane stanowisko.' },
+        { n: '02', t: 'Rozwijaj gałęzie', d: 'Twoje odpowiedzi kierują Cię do trafnych dylematów uzupełniających na sześciu osiach.' },
+        { n: '03', t: 'Sprawdź drzewo i wynik', d: 'Przejrzyj drzewo wyborów, najbliższych myślicieli i eksportowalny plakat.' },
+      ],
+    },
+    axesSection: { titleStart: 'Sześć ', titleEm: 'osi' },
+    anchorsSection: { titleStart: 'Kotwice ', titleEm: 'teoretyczne' },
+    faqSection: {
+      titleStart: 'Często zadawane ',
+      titleEm: 'pytania',
+      subtitle: '',
+      items: [
+        {
+          q: 'Czy OpenAxes jest darmowy i open source?',
+          a: 'Tak. OpenAxes jest w pełni darmowy, nie wymaga konta ani reklam i udostępnia kod źródłowy oraz zbiory danych otwarcie.',
+        },
+        {
+          q: 'Ile trwa każdy tryb długości?',
+          a: 'Bodhi zajmuje 5–6 minut (30 pytań, po 5 na oś). Irminsul to ok. 12–15 minut (72 pytania i wszystkie 15 kontroli spójności). Yggdrasil to pełny test 135 pytań (~25 minut).',
+        },
+        {
+          q: 'Dlaczego wybory przesłanek zamiast suwaków zgadzam się / nie zgadzam?',
+          a: 'Dwie osoby mogą zgodzić się z tym samym zdaniem z przeciwnych powodów. Wybór jawnej argumentacji ujawnia zasadę i prowadzi do trafniejszych pytań.',
+        },
+        {
+          q: 'Jak mierzone są rewizje i spójność?',
+          a: 'Każda oś zaczyna się od niepewności i stabilizuje wraz ze spójnymi odpowiedziami. Gdy późniejszy wybór koliduje z wcześniejszym, OpenAxes odnotowuje rewizję i aktualizuje pozycję oraz pewność.',
+        },
+        {
+          q: 'Jak dopasowywani są myśliciele, państwa i ustroje?',
+          a: 'Dopasowanie wykorzystuje odległość euklidesową ważoną pewnością względem wektorów 6 osi dla 130 myślicieli, 75 państw, 64 ruchów i 48 form ustroju.',
+        },
+        {
+          q: 'Czy istnieje poprawna odpowiedź lub wbudowane skrzywienie?',
+          a: 'Nie. Każda przesłanka opisuje spójny punkt widzenia neutralnym językiem i obejmuje nurty lewicowe, prawicowe, liberalne, tradycjonalistyczne i heterodoksyjne.',
+        },
+        {
+          q: 'Czy mogę przerwać, wznowić lub powtórzyć test?',
+          a: 'Tak. Postęp zapisuje się automatycznie w pamięci przeglądarki, dzięki czemu możesz wrócić w dowolnym momencie.',
+        },
+        {
+          q: 'Jak mogę udostępnić lub wyeksportować wyniki?',
+          a: 'Na stronie Wyniki możesz pobrać raport PDF, 3 plakaty PNG (poziomy, pionowy i ciemny kompaktowy z kodem QR), Markdown, JSON lub link porównawczy.',
+        },
+        {
+          q: 'Czy moje dane są wysyłane na serwer?',
+          a: 'Nigdy. Wszystko działa wyłącznie lokalnie w przeglądarce. Żadne dane nie opuszczają urządzenia bez Twojej decyzji.',
+        },
+        {
+          q: 'Co jeszcze znajduje się w Archiwum?',
+          a: 'Oprócz głównego testu OpenAxes znajdziesz OpenValues (36 wyników i 8 emblematów) oraz 16 niezależnych testów z etyki, ekonomii, demokracji, Europy, ekologii i strategii politycznej.',
+        },
+      ],
+    },
+    depthSection: { titleStart: 'Wybierz ', titleEm: 'głębokość', nodes: 'pytań', begin: 'Start' },
+    evaluate: {
+      startTitle: 'Wybierz długość testu',
+      startSubtitle: 'Zdecyduj, jak głęboko chcesz przejść.',
+      liveTitle: 'Postęp',
+      coherence: 'Spójność',
+      doubt: 'niepewność',
+      viewTree: 'Zobacz dotychczasowe drzewo',
+      whyMatters: 'Dlaczego to pytanie jest ważne',
+      hideContext: 'Ukryj kontekst',
+      choosePrompt: 'Wybierz rozumowanie najbliższe Twojemu:',
+      branchesDeeper: 'Rozgałęzia głębiej →',
+      confirmBtn: 'Potwierdź przesłankę i kontynuuj →',
+      stages: { root: 'Pytania bazowe', branch: 'Uzupełniające', canopy: 'Trudne kompromisy' },
+      tierLabels: { 1: 'Pytanie bazowe', 2: 'Pytanie uzupełniające', 3: 'Trudny kompromis' },
+      queued: 'w kolejce',
+      grafts: 'rewizje',
+    },
+    results: {
+      titleStart: 'Twój ',
+      titleEm: 'Wynik',
+      nodes: 'Pytania',
+      coherence: 'Spójność',
+      grafts: 'Rewizje',
+      exportJson: 'Eksportuj JSON',
+      exportReport: 'Eksportuj raport PDF',
+      exportMarkdown: 'Markdown (.md)',
+      newEval: 'Nowa ocena',
+      exportPng: 'Eksportuj obraz PNG ↓',
+      shareTitle: 'Plakaty wyników',
+      shareDesc: '',
+      closestTitle: 'Najbliżsi myśliciele i kotwice',
+      processTag: 'PROCES ROZUMOWANIA',
+      treeTitleStart: 'Twoje drzewo ',
+      treeTitleEm: 'rozumowania',
+      confirmed: 'Potwierdzone',
+      revisedGraft: 'Rewizja',
+      openTension: 'Otwarte napięcie',
+      sampleNotice: 'Przykładowe drzewo — ukończ test, aby zobaczyć własną ścieżkę.',
+      selectBadge: 'Kliknij dowolny węzeł powyżej, aby sprawdzić pytanie, wybraną przesłankę i ewentualną korektę.',
+      chosenPremise: 'Wybrana przesłanka:',
+      retroactive: 'Korekta wsteczna:',
+      clear: 'Zamknij',
+      noGrafts: 'W tej sesji nie wykryto sprzeczności.',
+      triggeredBy: 'Wywołane przez:',
+      compassTitle: 'Kompas polityczny',
+      compassSub: 'Szerokość poświaty pokazuje pewność profilu na podstawie odpowiedzi',
+      polarTitle: 'Radar 6 osi',
+      polarSub: 'Siła i niepewność',
+      polarDesc: 'Przerywany okrąg oznacza neutralne zero (0). Wypełniony wielokąt pokazuje wynik.',
+      dualStateTitle: '6 głównych osi',
+    },
+  },
 };
 
 export const AXIS_IT: Record<
@@ -504,3 +659,117 @@ export const MODE_IT: Record<TestMode, { description: string; epistemicTarget: s
     epistemicTarget: 'Profondità completa e casi limite',
   },
 };
+
+export const AXIS_PL: Record<
+  AxisName,
+  { name: string; negative_pole: string; positive_pole: string; description: string }
+> = {
+  Sovereignty: {
+    name: 'Suwerenność',
+    negative_pole: 'Władza Centralna',
+    positive_pole: 'Rozproszona Autonomia',
+    description:
+      'Gdzie powinna spoczywać ostateczna władza decyzyjna: w jednolitym państwie narodowym czy w sfederowanych wspólnotach lokalnych?',
+  },
+  Economy: {
+    name: 'Gospodarka',
+    negative_pole: 'Dobra Wspólne',
+    positive_pole: 'Otwarte Rynki',
+    description:
+      'Jak koordynować ziemię, pracę i kapitał: poprzez planowanie publiczne i współwłasność czy własność prywatną i rynek?',
+  },
+  Culture: {
+    name: 'Kultura',
+    negative_pole: 'Tradycja Dziedziczona',
+    positive_pole: 'Pluralizm Emancypacyjny',
+    description:
+      'Czy instytucje powinny chronić utrwalone normy społeczne i wspólną tożsamość, czy raczej stawiać na samostanowienie i różnorodność?',
+  },
+  Progress: {
+    name: 'Postęp',
+    negative_pole: 'Zasada Ostrożności',
+    positive_pole: 'Akceleracja Technologiczna',
+    description:
+      'Wobec rozwoju AI i biotechnologii lepiej spowolnić dla bezpieczeństwa czy przyspieszać, by pokonywać niedobory?',
+  },
+  Ecology: {
+    name: 'Ekologia',
+    negative_pole: 'Użyteczność Człowieka',
+    positive_pole: 'Granice Ekologiczne',
+    description:
+      'Czy przyrodę należy traktować jako zasób dla dobrobytu człowieka, czy jako żywą granicę dla wzrostu przemysłowego?',
+  },
+  Justice: {
+    name: 'Sprawiedliwość',
+    negative_pole: 'Odstraszanie Karne',
+    positive_pole: 'Sprawiedliwość Naprawcza',
+    description:
+      'Jaki jest cel wymiaru sprawiedliwości po wyrządzeniu krzywdy: proporcjonalna kara i odstraszanie czy mediacja i naprawa?',
+  },
+};
+
+export const RECAL_PL: Record<string, string> = {
+  GRAFT_PROP_SOV_01:
+    'Suwerenność przesuwa się w stronę Władzy Centralnej, gdy ochrona własności rynkowej opiera się na policji państwowej i przymusowych eksmisjach.',
+  GRAFT_PLAN_SOV_02:
+    'Przesuwa Suwerenność w stronę Władzy Centralnej, gdy egalitarna dystrybucja wymaga wiążących limitów krajowych.',
+  GRAFT_GEO_ECL_03:
+    'Ekologia przesuwa się w stronę Użyteczności Człowieka, gdy rozwiązania klimatyczne opierają się na jednostronnej geoinżynierii.',
+  GRAFT_REST_JUS_04:
+    'Sprawiedliwość przesuwa się w stronę Odstraszania Karnego, gdy retoryka naprawcza dopuszcza bezterminowy areszt prewencyjny.',
+  GRAFT_CUL_SOV_05:
+    'Ochrona kultury wymaga czasem asymilacji narzucanej przez państwo. Suwerenność przesuwa się w stronę Władzy Centralnej.',
+  GRAFT_CORP_SOV_06:
+    'Suwerenność przesuwa się w stronę Władzy Centralnej, gdy pionowe syndykaty zastępują niezależny strajk państwowymi sądami pracy.',
+  GRAFT_PARTY_CUL_07:
+    'Kultura przesuwa się w stronę Tradycji, a Suwerenność ku centrum, gdy izby korporacyjne zastępują pluralizm partyjny.',
+  GRAFT_MUT_ECON_08:
+    'Gospodarka koryguje się ku mieszanej wzajemności, gdy posiadanie oparte na użytkowaniu wspierają lokalne rady arbitrażowe.',
+  GRAFT_GEO_TAX_09:
+    'Sprawiedliwość zbliża się do Naprawczej, gdy georgistowska renta gruntowa finansuje bezwarunkową dywidendę obywatelską.',
+  GRAFT_GESELL_SOV_10:
+    'Zwiększa niepewność na osi Gospodarka, gdy pieniądz tracący wartość jest narzucany poza dobrowolnymi wspólnotami.',
+  GRAFT_ECOCOM_PROG_11:
+    'Postęp przesuwa się w stronę Zasady Ostrożności, gdy limity ekologiczne na konsumpcję luksusową ograniczają wybór jednostki.',
+  GRAFT_ECOMOD_SOV_12:
+    'Suwerenność przesuwa się lekko ku centrum, gdy jądrowy ekomodernizm wymaga scentralizowanej infrastruktury.',
+  GRAFT_EXC_JUS_13:
+    'Sprawiedliwość mocno przesuwa się w stronę Odstraszania Karnego, gdy stan wyjątkowy omija kontrolę sądową.',
+  GRAFT_EXIT_SOV_14:
+    'Wzmacnia Rozproszoną Autonomię, gdy bezwarunkowe prawo wyjścia stanowi podstawę legitymacji politycznej.',
+  GRAFT_EGO_CUL_15:
+    'Kultura przesuwa się w stronę Pluralizmu Emancypacyjnego, gdy dobrowolne związki jednostek zastępują abstrakcyjne obowiązki moralne.',
+};
+
+export const MODE_PL: Record<TestMode, { description: string; epistemicTarget: string }> = {
+  bodhi: {
+    description: '30 zrównoważonych pytań obejmujących wszystkie sześć osi.',
+    epistemicTarget: 'Podstawowe pozycje i pierwsze sprawdzenia',
+  },
+  irminsul: {
+    description: '72 pytania z trafnymi rozwinięciami i kontrolami spójności.',
+    epistemicTarget: 'Rozwinięcia i spójność',
+  },
+  yggdrasil: {
+    description: '135 pytań obejmujących przypadki graniczne i nurty niszowe.',
+    epistemicTarget: 'Pełna głębokość i przypadki graniczne',
+  },
+};
+
+export function getAxisCopy(locale: Locale, axis: AxisName) {
+  if (locale === 'it') return AXIS_IT[axis];
+  if (locale === 'pl') return AXIS_PL[axis];
+  return null;
+}
+
+export function getRecalCopy(locale: Locale, ruleId: string, fallbackEn: string): string {
+  if (locale === 'it') return RECAL_IT[ruleId] ?? fallbackEn;
+  if (locale === 'pl') return RECAL_PL[ruleId] ?? fallbackEn;
+  return fallbackEn;
+}
+
+export function getModeCopy(locale: Locale, mode: TestMode) {
+  if (locale === 'it') return MODE_IT[mode];
+  if (locale === 'pl') return MODE_PL[mode];
+  return null;
+}
