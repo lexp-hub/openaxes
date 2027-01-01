@@ -672,10 +672,12 @@ export function computeIdentityEmblems(positions: Float64Array): IdeologyEmblem[
         : { id: 'em_econ', slot_en: 'Economic Order', slot_it: 'Ordine Economico', label_en: 'Social Planning', label_it: 'Pianificazione Sociale', bg: '#783330', accent: '#FFFFFF', icon: 'cog' }
       : econ <= -18 && cult <= -35 && sov <= -25
       ? { id: 'em_econ', slot_en: 'Economic Order', slot_it: 'Ordine Economico', label_en: 'National-Syndicalism', label_it: 'Nazional-Sindacalismo', bg: '#6E2F2C', secondaryBg: '#1E2421', accent: '#F3E7C8', icon: 'cog' }
+      : sov >= 45 && econ >= -35 && econ <= 35
+      ? econ >= 0
+        ? { id: 'em_econ', slot_en: 'Economic Order', slot_it: 'Ordine Economico', label_en: 'Free-Market Mutualism', label_it: 'Mutualismo di Mercato', bg: '#2B625D', accent: '#F7FAF8', icon: 'handshake' }
+        : { id: 'em_econ', slot_en: 'Economic Order', slot_it: 'Ordine Economico', label_en: 'Cooperative Mutualism', label_it: 'Mutualismo Cooperativo', bg: '#2B625D', accent: '#F7FAF8', icon: 'handshake' }
       : econ < -15
-      ? sov >= 35
-        ? { id: 'em_econ', slot_en: 'Economic Order', slot_it: 'Ordine Economico', label_en: 'Distributist Mutualism', label_it: 'Mutualismo Distributista', bg: '#2B625D', accent: '#F7FAF8', icon: 'handshake' }
-        : { id: 'em_econ', slot_en: 'Economic Order', slot_it: 'Ordine Economico', label_en: 'Social-Distributism', label_it: 'Social-Distributismo', bg: '#9A5638', accent: '#FFFFFF', icon: 'handshake' }
+      ? { id: 'em_econ', slot_en: 'Economic Order', slot_it: 'Ordine Economico', label_en: 'Social-Distributism', label_it: 'Social-Distributismo', bg: '#9A5638', accent: '#FFFFFF', icon: 'handshake' }
       : econ <= 28
       ? { id: 'em_econ', slot_en: 'Economic Order', slot_it: 'Ordine Economico', label_en: 'Social-Georgism', label_it: 'Social-Georgismo', bg: '#7F3B4A', accent: '#FFFFFF', icon: 'coins' }
       : { id: 'em_econ', slot_en: 'Economic Order', slot_it: 'Ordine Economico', label_en: 'Free Market Order', label_it: 'Ordine di Mercato', bg: '#9A7432', accent: '#FFFFFF', icon: 'coins' };
@@ -683,8 +685,10 @@ export function computeIdentityEmblems(positions: Float64Array): IdeologyEmblem[
   // 2. Governance Archetype
   const govEmblem: IdeologyEmblem =
     sov >= 55
-      ? econ >= 30
+      ? econ >= 35
         ? { id: 'em_gov', slot_en: 'State Model', slot_it: 'Modello Statale', label_en: 'Minarchism', label_it: 'Minarchismo', bg: '#8E7034', accent: '#FFFFFF', icon: 'shield' }
+        : econ >= -15
+        ? { id: 'em_gov', slot_en: 'State Model', slot_it: 'Modello Statale', label_en: 'Voluntary Association', label_it: 'Libera Associazione', bg: '#2E635B', accent: '#FFFFFF', icon: 'shield' }
         : { id: 'em_gov', slot_en: 'State Model', slot_it: 'Modello Statale', label_en: 'Communalism', label_it: 'Comunalismo', bg: '#275E58', accent: '#FFFFFF', icon: 'landmark' }
       : sov >= 10
       ? { id: 'em_gov', slot_en: 'State Model', slot_it: 'Modello Statale', label_en: 'Federal Consensus', label_it: 'Federalismo Consensuale', bg: '#345B7A', accent: '#FFFFFF', icon: 'landmark' }

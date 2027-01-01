@@ -453,7 +453,7 @@ export async function renderCarouselSlides(
   const coherence = Math.max(0, 100 - meanDoubt);
   const everyday12 = computeEveryday12Axes(positions, doubt, input.responses);
   const emblems = computeIdentityEmblems(positions);
-  const coreValues = computeCoreValues(positions, doubt, CORE_VALUES).slice(0, 16);
+  const coreValues = computeCoreValues(positions, doubt, CORE_VALUES);
   const dimStates = computeDimensionalStates(positions, doubt, SYSTEMS);
   const rankedGovs = rankFormsOfGovernment(positions, doubt, GOVERNMENTS);
   const topGov = rankedGovs[0];
@@ -476,7 +476,11 @@ export async function renderCarouselSlides(
   // Decide which slides are active
   const slidePlan: string[] = ['cover'];
   if (options.showAxes) slidePlan.push('axes');
-  if (options.showEmblems || options.showValues) slidePlan.push('emblems_values');
+  if (options.showEmblems) slidePlan.push('emblems');
+  if (options.showValues) {
+    slidePlan.push('values_1');
+    slidePlan.push('values_2');
+  }
   if (options.showThinkersStates || options.showGovCabinet) slidePlan.push('states_gov');
   if (options.showArchiveTests && archiveResults.length > 0) slidePlan.push('archive');
 
@@ -697,101 +701,119 @@ export async function renderCarouselSlides(
 
       drawSlideFooter(ctx, W, H, pageNum, totalPages, false);
       slides.push({ filename: `${String(pageNum).padStart(2, '0')}-12-axes.png`, canvas });
-    } else if (kind === 'emblems_values') {
+    } else if (kind === 'emblems') {
       ctx.fillStyle = '#ECEFE9';
       ctx.fillRect(0, 0, W, H);
       ctx.fillStyle = '#234739';
       ctx.font = `700 20px ${SANS}`;
       ctx.fillText('OpenAxes', 60, 74);
 
-      const headerTitle =
-        options.showEmblems && options.showValues
-          ? isIt ? 'Emblemi e Valori' : 'Emblems & Values'
-          : options.showEmblems
-          ? isIt ? 'I tuoi 8 Emblemi' : 'Your 8 Identity Emblems'
-          : isIt ? 'I tuoi 16 Valori' : 'Your 16 Core Values';
       ctx.fillStyle = '#17221D';
       ctx.font = `800 48px ${SANS}`;
-      ctx.fillText(headerTitle, 60, 134);
+      ctx.fillText(isIt ? 'I tuoi 8 Emblemi' : 'Your 8 Identity Emblems', 60, 134);
 
-      if (options.showEmblems) {
-        const emH = options.showValues ? 406 : 980;
-        ctx.fillStyle = '#FFFFFF';
-        roundRect(ctx, 60, 174, W - 120, emH, 28);
-        ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      roundRect(ctx, 60, 174, W - 120, 980, 28);
+      ctx.fill();
 
-        ctx.fillStyle = '#234739';
-        ctx.font = `700 18px ${SANS}`;
-        ctx.fillText(isIt ? '8 EMBLEMI IDENTITARI' : '8 IDENTITY EMBLEMS', 96, 218);
+      ctx.fillStyle = '#234739';
+      ctx.font = `700 18px ${SANS}`;
+      ctx.fillText(isIt ? '8 EMBLEMI IDENTITARI' : '8 IDENTITY EMBLEMS', 96, 224);
 
-        const cols = 4;
-        const cellW = (W - 120 - 72) / cols;
-        const rowH = options.showValues ? 168 : 228;
-        const radius = options.showValues ? 44 : 62;
-        emblems.forEach((em, i) => {
-          const col = i % cols;
-          const row = Math.floor(i / cols);
-          const cx = 96 + col * cellW + cellW / 2;
-          const cy = (options.showValues ? 286 : 360) + row * rowH;
-          drawEmblemCanvas(ctx, em, cx, cy, radius);
-          ctx.fillStyle = '#17221D';
-          ctx.font = `700 ${options.showValues ? 17 : 21}px ${SANS}`;
-          ctx.textAlign = 'center';
-          ctx.fillText(trunc(isIt ? em.label_it : em.label_en, 18), cx, cy + radius + 28);
-          ctx.fillStyle = '#5A625C';
-          ctx.font = `500 ${options.showValues ? 13 : 16}px ${SANS}`;
-          ctx.fillText(trunc(isIt ? em.slot_it : em.slot_en, 20), cx, cy + radius + 48);
-          ctx.textAlign = 'left';
-        });
-      }
-
-      if (options.showValues) {
-        const valY = options.showEmblems ? 604 : 174;
-        const valH = options.showEmblems ? 624 : 1054;
-        ctx.fillStyle = '#FFFFFF';
-        roundRect(ctx, 60, valY, W - 120, valH, 28);
-        ctx.fill();
-
-        ctx.fillStyle = '#234739';
-        ctx.font = `700 18px ${SANS}`;
-        ctx.fillText(isIt ? '16 VALORI PRINCIPALI' : '16 CORE VALUES', 96, valY + 44);
-
-        const cols = 2;
-        const gapX = 16;
-        const gapY = options.showEmblems ? 12 : 18;
-        const tw = (W - 120 - 72 - gapX) / cols;
-        const th = options.showEmblems ? 56 : 104;
-        coreValues.forEach((cv, i) => {
-          const col = i % cols;
-          const row = Math.floor(i / cols);
-          const tx = 96 + col * (tw + gapX);
-          const ty = valY + 66 + row * (th + gapY);
-          ctx.fillStyle = VALUE_TILE_COLORS[i % VALUE_TILE_COLORS.length]!;
-          roundRect(ctx, tx, ty, tw, th, 14);
-          ctx.fill();
-
-          const pos = cv.score >= 0;
-          const domPct = pos ? cv.pct : 100 - cv.pct;
-          const label = pos
-            ? isIt ? cv.def.pos_label_it : cv.def.pos_label_en
-            : isIt ? cv.def.neg_label_it : cv.def.neg_label_en;
-          const cat = (isIt ? cv.def.name_it : cv.def.name_en).split(' vs.')[0] ?? '';
-
-          ctx.fillStyle = 'rgba(255,255,255,0.82)';
-          ctx.font = `700 ${options.showEmblems ? 11 : 14}px ${SANS}`;
-          ctx.fillText(trunc(cat.toUpperCase(), 26), tx + 18, ty + (options.showEmblems ? 20 : 34));
-          ctx.fillStyle = '#FFFFFF';
-          ctx.font = `800 ${options.showEmblems ? 18 : 24}px ${SANS}`;
-          ctx.fillText(trunc(label, 24), tx + 18, ty + (options.showEmblems ? 43 : 72));
-          ctx.textAlign = 'right';
-          ctx.font = `800 ${options.showEmblems ? 20 : 28}px ${SANS}`;
-          ctx.fillText(`${domPct}%`, tx + tw - 18, ty + (options.showEmblems ? 36 : 62));
-          ctx.textAlign = 'left';
-        });
-      }
+      const cols = 4;
+      const cellW = (W - 120 - 72) / cols;
+      const rowH = 340;
+      const radius = 68;
+      emblems.forEach((em, i) => {
+        const col = i % cols;
+        const row = Math.floor(i / cols);
+        const cx = 96 + col * cellW + cellW / 2;
+        const cy = 410 + row * rowH;
+        drawEmblemCanvas(ctx, em, cx, cy, radius);
+        ctx.fillStyle = '#17221D';
+        ctx.font = `700 21px ${SANS}`;
+        ctx.textAlign = 'center';
+        ctx.fillText(trunc(isIt ? em.label_it : em.label_en, 18), cx, cy + radius + 34);
+        ctx.fillStyle = '#5A625C';
+        ctx.font = `500 16px ${SANS}`;
+        ctx.fillText(trunc(isIt ? em.slot_it : em.slot_en, 20), cx, cy + radius + 58);
+        ctx.textAlign = 'left';
+      });
 
       drawSlideFooter(ctx, W, H, pageNum, totalPages, false);
-      slides.push({ filename: `${String(pageNum).padStart(2, '0')}-emblems-and-values.png`, canvas });
+      slides.push({ filename: `${String(pageNum).padStart(2, '0')}-identity-emblems.png`, canvas });
+    } else if (kind === 'values_1' || kind === 'values_2') {
+      const partIdx = kind === 'values_1' ? 0 : 1;
+      const start = partIdx * 15;
+      const slice = coreValues.slice(start, start + 15);
+      const rangeLabel = `${start + 1}–${start + slice.length}`;
+
+      ctx.fillStyle = '#ECEFE9';
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#234739';
+      ctx.font = `700 20px ${SANS}`;
+      ctx.fillText('OpenAxes', 60, 74);
+
+      ctx.fillStyle = '#17221D';
+      ctx.font = `800 48px ${SANS}`;
+      ctx.fillText(
+        isIt
+          ? `30 Valori (${rangeLabel})`
+          : `30 Core Values (${rangeLabel})`,
+        60,
+        134
+      );
+
+      ctx.fillStyle = '#FFFFFF';
+      roundRect(ctx, 60, 174, W - 120, 1054, 28);
+      ctx.fill();
+
+      ctx.fillStyle = '#234739';
+      ctx.font = `700 18px ${SANS}`;
+      ctx.fillText(
+        isIt
+          ? `VALORI ${rangeLabel} DI ${CORE_VALUES.length}`
+          : `VALUES ${rangeLabel} OF ${CORE_VALUES.length}`,
+        96,
+        220
+      );
+
+      const cols = 3;
+      const gapX = 16;
+      const gapY = 18;
+      const tw = (W - 120 - 72 - gapX * (cols - 1)) / cols;
+      const th = 172;
+      slice.forEach((cv, i) => {
+        const col = i % cols;
+        const row = Math.floor(i / cols);
+        const tx = 96 + col * (tw + gapX);
+        const ty = 248 + row * (th + gapY);
+        ctx.fillStyle = VALUE_TILE_COLORS[(start + i) % VALUE_TILE_COLORS.length]!;
+        roundRect(ctx, tx, ty, tw, th, 16);
+        ctx.fill();
+
+        const pos = cv.score >= 0;
+        const domPct = pos ? cv.pct : 100 - cv.pct;
+        const label = pos
+          ? isIt ? cv.def.pos_label_it : cv.def.pos_label_en
+          : isIt ? cv.def.neg_label_it : cv.def.neg_label_en;
+        const cat = (isIt ? cv.def.name_it : cv.def.name_en).split(' vs.')[0] ?? '';
+
+        ctx.fillStyle = 'rgba(255,255,255,0.82)';
+        ctx.font = `700 12.5px ${SANS}`;
+        ctx.fillText(trunc(cat.toUpperCase(), 24), tx + 20, ty + 38);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = `800 22px ${SANS}`;
+        ctx.fillText(trunc(label, 19), tx + 20, ty + 88);
+        ctx.font = `800 32px ${SANS}`;
+        ctx.fillText(`${domPct}%`, tx + 20, ty + 140);
+      });
+
+      drawSlideFooter(ctx, W, H, pageNum, totalPages, false);
+      slides.push({
+        filename: `${String(pageNum).padStart(2, '0')}-core-values-${partIdx + 1}.png`,
+        canvas,
+      });
     } else if (kind === 'states_gov') {
       ctx.fillStyle = '#ECEFE9';
       ctx.fillRect(0, 0, W, H);

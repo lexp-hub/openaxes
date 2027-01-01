@@ -87,10 +87,10 @@ const FLAGSHIP_ENTRIES: ArchiveEntry[] = [
     icon: 'shield',
     title_en: 'OpenValues',
     title_it: 'OpenValues',
-    subtitle_en: 'Quick branching flowchart',
-    subtitle_it: 'Percorso rapido a bivio',
-    desc_en: 'Short decision tree mapping 36 ideological outcomes, 8 emblems, and your closest institutional form.',
-    desc_it: 'Albero decisionale rapido con 36 esiti, 8 emblemi e forma di governo più affine.',
+    subtitle_en: 'Branching & 6-axis calibration',
+    subtitle_it: 'Bivi e calibrazione su 6 assi',
+    desc_en: 'Decision tree plus 6-axis calibration mapping 36 outcomes, 8 emblems, and all 30 core values.',
+    desc_it: 'Albero decisionale e calibrazione su 6 assi con 36 esiti, 8 emblemi e tutti i 30 valori.',
     tags: ['politics', 'flowchart', 'quick', 'values', 'emblems', 'democracy'],
     chipLabels_en: ['36 Outcomes', '8 Emblems'],
     chipLabels_it: ['36 Esiti', '8 Emblemi'],
@@ -218,7 +218,7 @@ export default function TestsArchivePage() {
 
   const getQuestionCount = (entry: ArchiveEntry, mode: CatalogLengthMode) => {
     if (entry.kind === 'openaxes') return LENGTH_INFO[mode].oaCount;
-    if (entry.kind === 'values') return 4;
+    if (entry.kind === 'values') return 10;
     return entry.catalogRef ? getQuestionsForLengthMode(entry.catalogRef, mode).length : 0;
   };
 

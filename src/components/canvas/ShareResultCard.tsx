@@ -535,37 +535,44 @@ export function ShareResultCard({
       drawWhiteCard(ctx, x, y, w, h);
       drawSectionHeader(
         ctx,
-        isIt ? `I TUOI VALORI (${count} / ${CORE_VALUES.length})` : `YOUR VALUES (${count} / ${CORE_VALUES.length})`,
+        isIt ? `I TUOI ${count} VALORI` : `YOUR ${count} CORE VALUES`,
         x + 16,
         y + 22
       );
       const rows = Math.ceil(count / cols);
-      const gapX = 10;
+      const gapX = 8;
       const gapY = 6;
       const tileW = (w - 32 - gapX * (cols - 1)) / cols;
-      const tileH = Math.min(42, (h - 46 - gapY * (rows - 1)) / rows);
+      const tileH = Math.min(40, (h - 46 - gapY * (rows - 1)) / rows);
       coreValues.slice(0, count).forEach((cv, i) => {
         const col = i % cols;
         const row = Math.floor(i / cols);
         const tx = x + 16 + col * (tileW + gapX);
         const ty = y + 36 + row * (tileH + gapY);
         const domPos = cv.score >= 0;
+        const domPct = domPos ? cv.pct : 100 - cv.pct;
         const chosen = domPos
           ? (isIt ? cv.def.pos_label_it : cv.def.pos_label_en)
           : (isIt ? cv.def.neg_label_it : cv.def.neg_label_en);
         const cat = (isIt ? cv.def.name_it : cv.def.name_en).split(' vs.')[0];
         ctx.fillStyle = TILE_COLORS[i % TILE_COLORS.length]!;
-        drawRoundedRect(ctx, tx, ty, tileW, tileH, 8);
+        drawRoundedRect(ctx, tx, ty, tileW, tileH, 7);
         ctx.fill();
-        ctx.fillStyle = 'rgba(255,255,255,0.22)';
+        ctx.fillStyle = 'rgba(255,255,255,0.28)';
         ctx.beginPath();
-        ctx.arc(tx + 17, ty + tileH / 2, 9, 0, Math.PI * 2);
+        ctx.arc(tx + 12, ty + tileH / 2, 4, 0, Math.PI * 2);
         ctx.fill();
-        ctx.fillStyle = '#FFFFFF';
+        ctx.fillStyle = 'rgba(255,255,255,0.82)';
         ctx.font = `700 7.5px ${SOFT_SANS}`;
-        ctx.fillText(trunc((cat ?? '').toUpperCase(), cols === 3 ? 28 : 22), tx + 32, ty + 14);
-        ctx.font = `700 11px ${SOFT_SANS}`;
-        ctx.fillText(trunc(chosen, cols === 3 ? 28 : 22), tx + 32, ty + 28);
+        ctx.textAlign = 'left';
+        ctx.fillText(trunc((cat ?? '').toUpperCase(), cols >= 5 ? 24 : 26), tx + 22, ty + tileH * 0.36);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = `700 10.5px ${SOFT_SANS}`;
+        ctx.fillText(trunc(chosen, cols >= 5 ? 22 : 24), tx + 22, ty + tileH * 0.78);
+        ctx.textAlign = 'right';
+        ctx.font = `700 10.5px ${SOFT_SANS}`;
+        ctx.fillText(`${domPct}%`, tx + tileW - 9, ty + tileH * 0.6);
+        ctx.textAlign = 'left';
       });
     };
 
@@ -613,7 +620,7 @@ export function ShareResultCard({
     const renderHorizontal = (portraitMap: Map<string, HTMLImageElement>) => {
       if (cancelled) return;
       const W = 1600;
-      const H = 1280;
+      const H = 1580;
       canvas.width = W;
       canvas.height = H;
 
@@ -774,14 +781,34 @@ export function ShareResultCard({
 
       // COL 2
       drawAxesGrid(c2, topY, colW, 356);
-      drawValueTiles(c2, topY + 368, colW, 312, 2, 12);
+
+      // 8 Identity Emblems card (flush with Col 1 & Col 3)
+      const hEmbY = topY + 368;
+      drawWhiteCard(ctx, c2, hEmbY, colW, 248);
+      drawSectionHeader(ctx, isIt ? '8 EMBLEMI IDENTITARI' : '8 IDENTITY EMBLEMS', c2 + 16, hEmbY + 22);
+      const hEmbSlotW = (colW - 32) / 4;
+      identityEmblems.slice(0, 8).forEach((em, i) => {
+        const col = i % 4;
+        const row = Math.floor(i / 4);
+        const cx = c2 + 16 + col * hEmbSlotW + hEmbSlotW / 2;
+        const cy = hEmbY + 78 + row * 98;
+        drawEmblemCanvas(ctx, em, cx, cy, 24);
+        ctx.fillStyle = '#111827';
+        ctx.font = `700 9.5px ${SOFT_SANS}`;
+        ctx.textAlign = 'center';
+        ctx.fillText(trunc(isIt ? em.label_it : em.label_en, 16), cx, cy + 37);
+        ctx.fillStyle = '#6B7280';
+        ctx.font = `500 8px ${SOFT_SANS}`;
+        ctx.fillText(trunc(isIt ? em.slot_it : em.slot_en, 16), cx, cy + 49);
+        ctx.textAlign = 'left';
+      });
 
       // Forms of Government Top 3
-      const govY = topY + 692;
-      drawWhiteCard(ctx, c2, govY, colW, 148);
+      const govY = hEmbY + 260;
+      drawWhiteCard(ctx, c2, govY, colW, 152);
       drawSectionHeader(ctx, isIt ? 'FORME DI GOVERNO' : 'FORMS OF GOVERNMENT', c2 + 16, govY + 20);
       rankedGovs.slice(0, 3).forEach((gm, i) => {
-        const ry = govY + 34 + i * 36;
+        const ry = govY + 35 + i * 37;
         ctx.fillStyle = i === 0 ? bannerHex : '#E5E7EB';
         drawRoundedRect(ctx, c2 + 16, ry, 22, 22, 6);
         ctx.fill();
@@ -804,21 +831,21 @@ export function ShareResultCard({
       });
 
       // Cabinet
-      const cabY = govY + 160;
-      drawWhiteCard(ctx, c2, cabY, colW, 200);
-      drawSectionHeader(ctx, isIt ? 'GOVERNO IDEALE · 5 MINISTERI' : 'IDEAL CABINET · 5 PORTFOLIOS', c2 + 16, cabY + 20);
+      const cabY = govY + 164;
+      drawWhiteCard(ctx, c2, cabY, colW, 260);
+      drawSectionHeader(ctx, isIt ? 'GOVERNO IDEALE · 5 MINISTERI' : 'IDEAL CABINET · 5 PORTFOLIOS', c2 + 16, cabY + 22);
       cabinet.slice(0, 5).forEach((seat, i) => {
-        const ry = cabY + 34 + i * 32;
-        drawPortraitCover(ctx, portraitMap.get(seat.anchor.anchor_id) ?? null, c2 + 16, ry, 24, 24, 12);
+        const ry = cabY + 42 + i * 42;
+        drawPortraitCover(ctx, portraitMap.get(seat.anchor.anchor_id) ?? null, c2 + 16, ry, 28, 28, 14);
         ctx.fillStyle = '#6B7280';
         ctx.font = `700 8.5px ${SOFT_SANS}`;
-        ctx.fillText(trunc((isIt ? seat.title_it : seat.title_en).toUpperCase(), 24), c2 + 48, ry + 15);
+        ctx.fillText(trunc((isIt ? seat.title_it : seat.title_en).toUpperCase(), 24), c2 + 52, ry + 18);
         ctx.fillStyle = '#111827';
-        ctx.font = `700 11.5px ${SOFT_SANS}`;
-        ctx.fillText(trunc(seat.anchor.thinker_name, 22), c2 + 232, ry + 15);
+        ctx.font = `700 12px ${SOFT_SANS}`;
+        ctx.fillText(trunc(seat.anchor.thinker_name, 22), c2 + 232, ry + 18);
         ctx.textAlign = 'right';
-        ctx.font = `700 11.5px ${SOFT_SANS}`;
-        ctx.fillText(`${Math.round(seat.confidenceScore)}%`, c2 + colW - 18, ry + 15);
+        ctx.font = `700 12px ${SOFT_SANS}`;
+        ctx.fillText(`${Math.round(seat.confidenceScore)}%`, c2 + colW - 18, ry + 18);
         ctx.textAlign = 'left';
       });
 
@@ -899,6 +926,9 @@ export function ShareResultCard({
         ctx.fill();
       });
 
+      // Full-width bottom band with all 30 Core Values (5 × 6 grid)
+      drawValueTiles(m, 1236, W - m * 2, 298, 5, CORE_VALUES.length);
+
       ctx.fillStyle = '#4B5563';
       ctx.font = `700 13px ${SOFT_SANS}`;
       ctx.textAlign = 'left';
@@ -917,7 +947,7 @@ export function ShareResultCard({
     const renderVertical = (portraitMap: Map<string, HTMLImageElement>) => {
       if (cancelled) return;
       const W = 1080;
-      const H = 1980;
+      const H = 2200;
       canvas.width = W;
       canvas.height = H;
 
@@ -986,11 +1016,11 @@ export function ShareResultCard({
       drawGradientCompass(ctx, rx + 36, r2y + 52, 224, compass, meanDoubt, isIt);
       drawVerticalBarsAndPills(ctx, rx + 324, r2y + 52, rw, 224, positions, familyLabel, isIt);
 
-      // ROW 3: 12 Core Values full-width 3×4 grid (y=740..988)
-      drawValueTiles(m, 740, fullW, 240, 3, 12);
+      // ROW 3: All 30 Core Values full-width 3×10 grid (y=740..1196)
+      drawValueTiles(m, 740, fullW, 456, 3, CORE_VALUES.length);
 
-      // ROW 4: Closest Thinkers #2–#6 (left) + Modern & Historical States (right) (y=996..1310)
-      const r4y = 996;
+      // ROW 4: Closest Thinkers #2–#6 (left) + Modern & Historical States (right) (y=1212..1522)
+      const r4y = 1212;
       drawWhiteCard(ctx, m, r4y, lw, 310);
       drawSectionHeader(ctx, isIt ? 'ALTRI PENSATORI PIÙ AFFINI (6 ASSI)' : 'CLOSEST THINKERS (ALL 6 AXES)', m + 16, r4y + 22);
       rankedAnchors.slice(1, 6).forEach((an, i) => {
@@ -1040,8 +1070,8 @@ export function ShareResultCard({
         ctx.textAlign = 'left';
       });
 
-      // ROW 5: Forms of Gov + Cabinet (left) | Movements + Opposites (right) (y=1322..1612)
-      const r5y = 1322;
+      // ROW 5: Forms of Gov + Cabinet (left) | Movements + Opposites (right) (y=1538..1826)
+      const r5y = 1538;
       drawWhiteCard(ctx, m, r5y, lw, 288);
       drawSectionHeader(ctx, isIt ? 'GOVERNO & GABINETTO IDEALE' : 'GOVERNMENT & IDEAL CABINET', m + 16, r5y + 22);
       if (topGov) {
@@ -1114,8 +1144,8 @@ export function ShareResultCard({
         ctx.textAlign = 'left';
       }
 
-      // ROW 6: 8 Policy Issues (left) + 7 Conflicts (right) (y=1626..1932)
-      const r6y = 1626;
+      // ROW 6: 8 Policy Issues (left) + 7 Conflicts (right) (y=1842..2142)
+      const r6y = 1842;
       drawWhiteCard(ctx, m, r6y, lw, 300);
       drawSectionHeader(ctx, isIt ? '8 TEMI DI POLICY' : '8 POLICY ISSUES', m + 16, r6y + 22);
       const iw = (lw - 44) / 2;
@@ -1343,6 +1373,7 @@ export function ShareResultCard({
       const W = 900;
       const hasAxes = exportOptions.showAxes;
       const hasEmblems = exportOptions.showEmblems;
+      const hasValues = exportOptions.showValues;
       const hasThinkers = exportOptions.showThinkersStates;
       const hasCompass = exportOptions.showCompass;
       const hasLower = hasThinkers || hasCompass;
@@ -1357,6 +1388,8 @@ export function ShareResultCard({
       const embH = 148;
       const lowerGap = 16;
       const lowerH = hasThinkers && hasCompass ? 356 : hasCompass ? 344 : 228;
+      const valGap = 16;
+      const valH = 384;
       const archGap = 16;
       const archRows = Math.ceil(activeArchive.length / 2);
       const archH = hasArchive ? 48 + archRows * 68 : 0;
@@ -1367,6 +1400,8 @@ export function ShareResultCard({
       if (hasEmblems) cursor = embY + embH;
       const lowY = hasLower ? cursor + lowerGap : cursor;
       if (hasLower) cursor = lowY + lowerH;
+      const valY = hasValues ? cursor + valGap : cursor;
+      if (hasValues) cursor = valY + valH;
       const archY = hasArchive ? cursor + archGap : cursor;
       if (hasArchive) cursor = archY + archH;
       const footerY = cursor + 14;
@@ -1703,6 +1738,49 @@ export function ShareResultCard({
         }
       }
 
+      // Optional All 30 Core Values panel (3 × 10 compact dark pills)
+      if (hasValues) {
+        drawCompactPanel(44, valY, W - 88, valH, 20);
+        ctx.fillStyle = '#A7F3D0';
+        ctx.font = `700 11.5px ${SOFT_SANS}`;
+        ctx.fillText(
+          isIt ? `I TUOI ${CORE_VALUES.length} VALORI` : `YOUR ${CORE_VALUES.length} CORE VALUES`,
+          64,
+          valY + 27
+        );
+        const cols = 3;
+        const gapX = 10;
+        const gapY = 5;
+        const tw = (W - 88 - 40 - gapX * (cols - 1)) / cols;
+        const th = 28;
+        coreValues.slice(0, CORE_VALUES.length).forEach((cv, i) => {
+          const col = i % cols;
+          const row = Math.floor(i / cols);
+          const tx = 64 + col * (tw + gapX);
+          const ty = valY + 42 + row * (th + gapY);
+          const domPos = cv.score >= 0;
+          const domPct = domPos ? cv.pct : 100 - cv.pct;
+          const chosen = domPos
+            ? (isIt ? cv.def.pos_label_it : cv.def.pos_label_en)
+            : (isIt ? cv.def.neg_label_it : cv.def.neg_label_en);
+          ctx.fillStyle = 'rgba(255,255,255,0.06)';
+          drawRoundedRect(ctx, tx, ty, tw, th, 7);
+          ctx.fill();
+          ctx.fillStyle = TILE_COLORS[i % TILE_COLORS.length]!;
+          drawRoundedRect(ctx, tx, ty, 4, th, 2);
+          ctx.fill();
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = `600 10.5px ${SOFT_SANS}`;
+          ctx.textAlign = 'left';
+          ctx.fillText(trunc(chosen, 23), tx + 11, ty + 18);
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#A7F3D0';
+          ctx.font = `700 10.5px ${SOFT_SANS}`;
+          ctx.fillText(`${domPct}%`, tx + tw - 8, ty + 18);
+          ctx.textAlign = 'left';
+        });
+      }
+
       // Optional Completed Archive Tests Strip
       if (hasArchive) {
         drawCompactPanel(44, archY, W - 88, archH, 20);
@@ -1856,7 +1934,7 @@ export function ShareResultCard({
         style={{
           width: '100%',
           maxWidth: format === 'compact' ? '480px' : format === 'vertical' ? '520px' : '100%',
-          aspectRatio: format === 'compact' ? '900 / 1350' : format === 'vertical' ? '1080 / 1980' : '1600 / 1280',
+          aspectRatio: format === 'compact' ? undefined : format === 'vertical' ? '1080 / 2200' : '1600 / 1580',
           background: '#1C2229',
           height: 'auto',
           borderRadius: '16px',
@@ -2024,7 +2102,7 @@ export function ShareResultCard({
       style={{
         width: '100%',
         maxWidth: format === 'compact' ? '420px' : format === 'vertical' ? '460px' : '100%',
-        aspectRatio: format === 'compact' ? '900 / 1350' : format === 'vertical' ? '1080 / 1980' : '1600 / 1280',
+        aspectRatio: format === 'compact' ? undefined : format === 'vertical' ? '1080 / 2200' : '1600 / 1580',
         background: '#1C2229',
         height: 'auto',
         borderRadius: '14px',

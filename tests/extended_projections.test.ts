@@ -165,6 +165,16 @@ describe('Extended downstream projections', () => {
     const emblems = computeIdentityEmblems(pos);
     expect(emblems).toHaveLength(8);
 
+    // Individualist Mutualism & Proudhonian Mutualism produce coherent mutualist emblems
+    const indMut = computeIdentityEmblems(new Float64Array([92, 15, 65, 30, 25, 58]));
+    expect(indMut.find((e) => e.id === 'em_econ')?.label_en).toBe('Free-Market Mutualism');
+    expect(indMut.find((e) => e.id === 'em_gov')?.label_en).toBe('Voluntary Association');
+    expect(new Set(indMut.map((e) => e.icon)).size).toBe(8);
+
+    const proudhonMut = computeIdentityEmblems(new Float64Array([85, -25, 45, 15, 35, 65]));
+    expect(proudhonMut.find((e) => e.id === 'em_econ')?.label_en).toBe('Cooperative Mutualism');
+    expect(new Set(proudhonMut.map((e) => e.icon)).size).toBe(8);
+
     const conflicts = computeConflictStances(pos, doubt, CONFLICTS, {
       pers_corp_activism: 'neutral',
     });
