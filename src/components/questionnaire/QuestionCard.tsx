@@ -260,7 +260,58 @@ export function QuestionCard({
           })}
         </div>
 
-        {/* 5. Minimal footer actions (only shown when Back or Skip is available) */}
+        {/* 5. Subjective certainty selector right below the answer choices */}
+        <div
+          style={{
+            padding: '10px 14px',
+            borderRadius: '10px',
+            background: 'var(--card-soft)',
+            border: '1px solid var(--card-border)',
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '10px',
+            fontSize: '0.86rem',
+          }}
+        >
+          <span style={{ color: 'var(--ink-strong)', fontWeight: 600 }}>
+            {isIt ? 'Quanto sei sicuro?' : 'How sure are you?'}
+          </span>
+          <div style={{ display: 'inline-flex', gap: '6px' }} role="group" aria-label={isIt ? 'Sicurezza soggettiva' : 'Subjective certainty'}>
+            {(
+              [
+                [1, isIt ? 'Poco' : 'Low'],
+                [2, isIt ? 'Media' : 'Medium'],
+                [3, isIt ? 'Alta' : 'High'],
+              ] as [SubjectiveConfidence, string][]
+            ).map(([level, lbl]) => {
+              const active = confidence === level;
+              return (
+                <button
+                  key={level}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setConfidence((prev) => (prev === level ? undefined : level))}
+                  style={{
+                    padding: '5px 12px',
+                    borderRadius: '999px',
+                    fontSize: '0.82rem',
+                    fontWeight: active ? 600 : 500,
+                    border: active ? '1px solid var(--accent-em)' : '1px solid var(--card-border)',
+                    background: active ? 'var(--brand-soft)' : 'var(--card-bg)',
+                    color: active ? 'var(--accent-em)' : 'var(--quiet)',
+                    cursor: 'pointer',
+                  }}
+                >
+                  {lbl}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* 6. Minimal footer actions (only shown when Back or Skip is available) */}
         {((canUndo && onUndo) || (canDefer && onDefer)) && (
           <div
             style={{
@@ -338,7 +389,7 @@ export function QuestionCard({
               <GlossaryText text={contextText} locale={locale} onSelectTerm={setActiveTerm} />
             </p>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '16px' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: 0 }}>
               {node.choices.map((choice, idx) => {
                 const itChoice = itNode?.choices?.[choice.choice_id];
                 const labelText = itChoice?.label ?? choice.label;
@@ -362,56 +413,6 @@ export function QuestionCard({
                   </div>
                 );
               })}
-            </div>
-
-            {/* Optional self-reported subjective certainty tucked cleanly inside Understand */}
-            <div
-              style={{
-                padding: '12px 14px',
-                borderRadius: '10px',
-                background: 'var(--card-soft)',
-                display: 'flex',
-                flexWrap: 'wrap',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: '10px',
-                fontSize: '0.86rem',
-              }}
-            >
-              <span style={{ color: 'var(--ink-strong)', fontWeight: 500 }}>
-                {isIt ? 'Quanto sei sicuro? (opzionale)' : 'How sure are you? (optional)'}
-              </span>
-              <div style={{ display: 'inline-flex', gap: '6px' }} role="group" aria-label={isIt ? 'Sicurezza soggettiva' : 'Subjective certainty'}>
-                {(
-                  [
-                    [1, isIt ? 'Poco' : 'Low'],
-                    [2, isIt ? 'Media' : 'Medium'],
-                    [3, isIt ? 'Alta' : 'High'],
-                  ] as [SubjectiveConfidence, string][]
-                ).map(([level, lbl]) => {
-                  const active = confidence === level;
-                  return (
-                    <button
-                      key={level}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => setConfidence((prev) => (prev === level ? undefined : level))}
-                      style={{
-                        padding: '5px 11px',
-                        borderRadius: '999px',
-                        fontSize: '0.8rem',
-                        fontWeight: active ? 600 : 500,
-                        border: active ? '1px solid var(--accent-em)' : '1px solid var(--card-border)',
-                        background: active ? 'var(--brand-soft)' : 'var(--card-bg)',
-                        color: active ? 'var(--accent-em)' : 'var(--quiet)',
-                        cursor: 'pointer',
-                      }}
-                    >
-                      {lbl}
-                    </button>
-                  );
-                })}
-              </div>
             </div>
           </div>
         </div>
