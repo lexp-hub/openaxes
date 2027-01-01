@@ -1603,7 +1603,7 @@ html[data-theme='dark'] .oa-atlas-sticky {
 .oa-tree-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 94;
+  z-index: 120;
   background: rgba(8, 14, 11, 0.68);
   backdrop-filter: blur(5px);
 }
@@ -1611,7 +1611,7 @@ html[data-theme='dark'] .oa-atlas-sticky {
 .oa-tree-fullscreen {
   position: fixed;
   inset: 16px;
-  z-index: 95;
+  z-index: 121;
   background: var(--card-bg);
   border: 1px solid var(--card-border);
   border-radius: 20px;
